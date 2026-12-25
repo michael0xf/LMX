@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/control_extra_fusion.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [sensor](../bindings/sensor.lm2#L5).
+Адаптеры: [sensor](../bindings/sensor.lm2#L4).
 
 Версия: `snapshot a8d7224f36a0`.
 Записей: **56**; кандидатов вызова: **56**; scalar prototypes: **4**.

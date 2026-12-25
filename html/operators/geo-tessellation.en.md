@@ -12,7 +12,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libtess2 | [Help](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#example) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L5285) | Polygon tessellation produces vertices and element indices for contours under a selected winding rule. |
+| libtess2 | [Help](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#example) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L5284) | Polygon tessellation produces vertices and element indices for contours under a selected winding rule. |
 
 <a id="purpose-projection"></a>
 ## Contours and tessellation output
@@ -27,11 +27,11 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 | `vertexSize`, `normal` | Output vertex coordinate count (2/3) and plane normal; a null pointer requests normal calculation. |
 | `option`, `value` | Algorithm option and 0/1 to disable/enable it. |
 
-- [`geo.tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5354)
+- [`geo.tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5353)
 
   tessAddContour() - Adds a contour to be tesselated. The type of the vertex coordinates is assumed to be TESSreal. Parameters: tess - pointer to tesselator object. size - number of coordinates per vertex. Must be 2 or 3. pointer - pointer to the first coordinate of the first vertex in the array. stride - defines offset in bytes between consecutive vertices. count - number of vertices in contour.
 
-  **Call shape [`tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5354):**
+  **Call shape [`tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5353):**
 
   ```lm2
   geo.tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
@@ -39,7 +39,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-927)
 
-  Source: [tesselator.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-200) · [LMX adapter: geo.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5339) · [tesselator.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-208) · [LMX adapter: geo.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5339)
+  Source: [tesselator.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-200) · [LMX adapter: geo.lm2:5338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5338) · [tesselator.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-208) · [LMX adapter: geo.lm2:5338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5338)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_978eb2430789b8f5).
 
@@ -47,11 +47,11 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo.tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5475)
+- [`geo.tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5474)
 
   tessDeleteTess() - Deletes a tesselator. Parameters: tess - pointer to tesselator object to be deleted.
 
-  **Call shape [`tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5475):**
+  **Call shape [`tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5474):**
 
   ```lm2
   geo.tessellation\libtess2\tessDeleteTess(input_tess)
@@ -59,7 +59,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-665)
 
-  Source: [tesselator.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-195) · [LMX adapter: geo.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5470) · [tesselator.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-198) · [LMX adapter: geo.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5470)
+  Source: [tesselator.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-195) · [LMX adapter: geo.lm2:5469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5469) · [tesselator.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-198) · [LMX adapter: geo.lm2:5469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5469)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_5e43d201f0e80eea).
 
@@ -67,11 +67,11 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo.tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5428)
+- [`geo.tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5427)
 
   tessGetElementCount() - Returns number of elements in the the tesselated output.
 
-  **Call shape [`tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5428):**
+  **Call shape [`tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5427):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetElementCount(input_tess)
@@ -79,7 +79,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1119)
 
-  Source: [tesselator.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-241) · [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5421) · [tesselator.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-242) · [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5421)
+  Source: [tesselator.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-241) · [LMX adapter: geo.lm2:5420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5420) · [tesselator.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-242) · [LMX adapter: geo.lm2:5420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_91d3e09bf582cb8b).
 
@@ -87,11 +87,11 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo.tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5446)
+- [`geo.tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5445)
 
   tessGetElements() - Returns pointer to the first element.
 
-  **Call shape [`tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5446):**
+  **Call shape [`tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5445):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetElements(input_tess)
@@ -99,7 +99,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1124)
 
-  Source: [tesselator.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-244) · [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5439) · [tesselator.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-245) · [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5439)
+  Source: [tesselator.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-244) · [LMX adapter: geo.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5438) · [tesselator.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-245) · [LMX adapter: geo.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5438)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_79947d17440aa25a).
 
@@ -107,11 +107,11 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo.tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5417)
+- [`geo.tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5416)
 
   Return the success or failure status. If tessTesselate fails (or will fail, e.g. after invalid data is passed to tessAddContour), this can indicate more specifically why. It can also be checked after tessAddContour to see whether to bail out early.
 
-  **Call shape [`tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5417):**
+  **Call shape [`tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5416):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetStatus(input_tess)
@@ -119,7 +119,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1129)
 
-  Source: [tesselator.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-253) · [LMX adapter: geo.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5408) · [tesselator.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-257) · [LMX adapter: geo.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5408)
+  Source: [tesselator.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-253) · [LMX adapter: geo.lm2:5407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5407) · [tesselator.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-257) · [LMX adapter: geo.lm2:5407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_491fe1e976dbd214).
 
@@ -127,11 +127,11 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo.tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5435)
+- [`geo.tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5434)
 
   tessGetVertexCount() - Returns number of vertices in the tesselated output.
 
-  **Call shape [`tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5435):**
+  **Call shape [`tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5434):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetVertexCount(input_tess)
@@ -152,7 +152,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1104)
 
-  Source: [tesselator.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-229) · [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5421) · [tesselator.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-230) · [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5421)
+  Source: [tesselator.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-229) · [LMX adapter: geo.lm2:5420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5420) · [tesselator.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-230) · [LMX adapter: geo.lm2:5420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_26428dc780dcabde).
 
@@ -160,11 +160,11 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo.tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5455)
+- [`geo.tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5454)
 
   tessGetVertexIndices() - Returns pointer to first vertex index. Vertex indices can be used to map the generated vertices to the original vertices. Every point added using tessAddContour() will get a new index starting at 0. New vertices generated at the intersections of segments are assigned value TESS_UNDEF.
 
-  **Call shape [`tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5455):**
+  **Call shape [`tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5454):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetVertexIndices(input_tess)
@@ -172,7 +172,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1114)
 
-  Source: [tesselator.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-235) · [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5439) · [tesselator.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-239) · [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5439)
+  Source: [tesselator.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-235) · [LMX adapter: geo.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5438) · [tesselator.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-239) · [LMX adapter: geo.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5438)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_23b1ed6ae05fe9de).
 
@@ -180,11 +180,11 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo.tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5466)
+- [`geo.tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5465)
 
   tessGetVertices() - Returns pointer to first coordinate of first vertex.
 
-  **Call shape [`tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5466):**
+  **Call shape [`tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5465):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetVertices(input_tess)
@@ -192,7 +192,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1109)
 
-  Source: [tesselator.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-232) · [LMX adapter: geo.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5459) · [tesselator.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-233) · [LMX adapter: geo.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5459)
+  Source: [tesselator.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-232) · [LMX adapter: geo.lm2:5458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5458) · [tesselator.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-233) · [LMX adapter: geo.lm2:5458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5458)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_837d0492d29616a5).
 
@@ -200,13 +200,13 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo.tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5403)
+- [`geo.tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5402)
 
   Example use:
 
   **Result:** new tesselator object.
 
-  **Call shape [`tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5403):**
+  **Call shape [`tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5402):**
 
   ```lm2
   geo.tessellation\libtess2\tessNewTess(input_alloc)
@@ -224,7 +224,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-601)
 
-  Source: [tesselator.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-180) · [LMX adapter: geo.lm2:5396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5396) · [tesselator.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-193) · [LMX adapter: geo.lm2:5396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5396)
+  Source: [tesselator.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-180) · [LMX adapter: geo.lm2:5395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5395) · [tesselator.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-193) · [LMX adapter: geo.lm2:5395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_0523c7767eee8e2b).
 
@@ -232,11 +232,11 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo.tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5369)
+- [`geo.tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5368)
 
   tessSetOption() - Toggles optional tessellation parameters Parameters: option - one of TessOption value - 1 if enabled, 0 if disabled.
 
-  **Call shape [`tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5369):**
+  **Call shape [`tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5368):**
 
   ```lm2
   geo.tessellation\libtess2\tessSetOption(input_tess input_option input_value)
@@ -244,7 +244,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-999)
 
-  Source: [tesselator.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-210) · [LMX adapter: geo.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5359) · [tesselator.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-214) · [LMX adapter: geo.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5359)
+  Source: [tesselator.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-210) · [LMX adapter: geo.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5358) · [tesselator.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-214) · [LMX adapter: geo.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_62ed488404da0ee2).
 
@@ -252,14 +252,14 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo.tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5391)
+- [`geo.tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5390)
 
   tessTesselate() - tesselate contours. Parameters: tess - pointer to tesselator object. windingRule - winding rules used for tesselation, must be one of TessWindingRule. elementType - defines the tesselation result element type, must be one of TessElementType. polySize - defines maximum vertices per polygons if output is polygons. vertexSize - defines the number of coordinates in tesselation result vertex, must be 2 or 3. normal - defines the normal of the input contours, of null the normal is calculated automatically.
 
   **Result:** 1 if succeed, 0 if failed (tessGetStatus can be used after to get a more
   specific failure status)
 
-  **Call shape [`tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5391):**
+  **Call shape [`tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5390):**
 
   ```lm2
   geo.tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
@@ -267,7 +267,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **C implementation:** [tess.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1013)
 
-  Source: [tesselator.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-216) · [LMX adapter: geo.lm2:5374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5374) · [tesselator.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-227) · [LMX adapter: geo.lm2:5374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5374)
+  Source: [tesselator.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-216) · [LMX adapter: geo.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5373) · [tesselator.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-227) · [LMX adapter: geo.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5373)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_c8e1f5868b0f5b0f).
 
@@ -290,11 +290,11 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
       run:
           contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
           tess :@geo.tessellation\libtess2\TESStesselator geo.tessellation\tessNewTess(0)
-          Standard\assert(tess != 0)
+          standard.assert(tess != 0)
           geo.tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
-          Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native.oddWinding() LibTess2Native.polygonElements() 3 2 0))
+          standard.assert(geo.tessellation\tessTesselate(tess text_hash_extra_libtess2.oddWinding() text_hash_extra_libtess2.polygonElements() 3 2 0))
           count :int geo.tessellation\tessGetElementCount(tess)
-          Standard\assert(count = 2)
+          standard.assert(count = 2)
           const: vertices :@float geo.tessellation\tessGetVertices(tess)
           const: indices :@int geo.tessellation\tessGetElements(tess)
           area :double 0
@@ -304,7 +304,7 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
                   a := indices[3 * i]
                   b := indices[3 * i + 1]
                   third := indices[3 * i + 2]
-              Standard\assert(a != LibTess2Native.undefinedIndex() && b != LibTess2Native.undefinedIndex() && third != LibTess2Native.undefinedIndex())
+              standard.assert(a != text_hash_extra_libtess2.undefinedIndex() && b != text_hash_extra_libtess2.undefinedIndex() && third != text_hash_extra_libtess2.undefinedIndex())
               double:
                   ux := vertices[2 * b] - vertices[2 * a]
                   uy := vertices[2 * b + 1] - vertices[2 * a + 1]
@@ -312,9 +312,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
                   vy := vertices[2 * third + 1] - vertices[2 * a + 1]
               area := area + 0.5 * math.fabs(ux * vy - uy * vx)
               i := i + 1
-          Standard\assert(math.fabs(area - 4) < 1e-6)
+          standard.assert(math.fabs(area - 4) < 1e-6)
           geo.tessellation\tessDeleteTess(tess)
-          Standard\puts("square triangulation = 2 triangles; total area = 4")
+          standard.puts("square triangulation = 2 triangles; total area = 4")
           return: 0
   ```
 

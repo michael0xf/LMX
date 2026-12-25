@@ -269,10 +269,10 @@ Cursor уже установлен в первую cell строки. При п�
 
 ```lmx
 terminal :@ui.terminal\libvterm\VTerm ui.terminal\libvterm\vterm_new(2 8)
-Standard\assert(terminal != 0)
+standard.assert(terminal != 0)
 screen :@ui.terminal\libvterm\VTermScreen ui.terminal\libvterm\vterm_obtain_screen(terminal)
 ui.terminal\libvterm\vterm_screen_reset(screen 1)
-Standard\assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+standard.assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
 ```
 
 abc, carriage return и X оставляют на первой строке Xbc.
@@ -327,7 +327,7 @@ Libvterm — библиотека поведения terminal emulator. Назв
 ```lmx
 cursor :ui.terminal\libvterm\VTermPos
 ui.terminal\libvterm\vterm_state_get_cursorpos(ui.terminal\libvterm\vterm_obtain_state(terminal) @cursor)
-Standard\assert(cursor\row = 0 && cursor\col = 1)
+standard.assert(cursor\row = 0 && cursor\col = 1)
 ui.terminal\libvterm\vterm_free(terminal)
 ```
 
@@ -361,10 +361,10 @@ Cursor находится в row 0, column 1; это позиция следую
 
 ```lmx
 text :[]char "Aé猫"
-Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 0) = 1)
-Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 1) = 3)
-Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 3) = 6)
-Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 6) = -1)
+standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 0) = 1)
+standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 1) = 3)
+standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 3) = 6)
+standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 6) = -1)
 ```
 
 Offsets 0 → 1 → 3 → 6 учитывают разную длину code points.

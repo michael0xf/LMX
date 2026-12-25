@@ -71,7 +71,7 @@ for (i = file_start; i < argc; i++) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_close`](../archive.lm2#L838):**
+**Форма вызова [`zip_close`](../archive.lm2#L837):**
 
 ```lm2
 archive.kuba_zip\zip_close(input_zip)
@@ -79,7 +79,7 @@ archive.kuba_zip\zip_close(input_zip)
 
 **Реализация C:** [zip.c:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1685)
 
-Источник: [zip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-211) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-833) · [zip.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-216) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-833) · [zipcli.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-118)
+Источник: [zip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-211) · [LMX adapter: archive.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-832) · [zip.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-216) · [LMX adapter: archive.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-832) · [zipcli.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-118)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -105,7 +105,7 @@ extern ZIP_EXPORT int zip_create ( const char * zipname , const char * filenames
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_create`](../archive.lm2#L305):**
+**Форма вызова [`zip_create`](../archive.lm2#L304):**
 
 ```lm2
 archive.kuba_zip\zip_create(input_zipname input_filenames input_len)
@@ -113,7 +113,7 @@ archive.kuba_zip\zip_create(input_zipname input_filenames input_len)
 
 **Реализация C:** [zip.c:3333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3333)
 
-Источник: [zip.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-690) · [LMX adapter: archive.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-294) · [zip.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-699) · [LMX adapter: archive.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-294)
+Источник: [zip.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-690) · [LMX adapter: archive.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-293) · [zip.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-699) · [LMX adapter: archive.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-293)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -135,7 +135,7 @@ extern ZIP_EXPORT void zip_cstream_close ( struct zip_t * zip )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`zip_cstream_close`](../archive.lm2#L844):**
+**Форма вызова [`zip_cstream_close`](../archive.lm2#L843):**
 
 ```lm2
 archive.kuba_zip\zip_cstream_close(input_zip)
@@ -143,7 +143,7 @@ archive.kuba_zip\zip_cstream_close(input_zip)
 
 **Реализация C:** [zip.c:3327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3327)
 
-Источник: [zip.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-680) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-833) · [zip.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-686) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-833)
+Источник: [zip.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-680) · [LMX adapter: archive.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-832) · [zip.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-686) · [LMX adapter: archive.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-832)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -169,7 +169,7 @@ extern ZIP_EXPORT struct zip_t * zip_cstream_open ( FILE * stream , int level , 
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_cstream_open`](../archive.lm2#L499):**
+**Форма вызова [`zip_cstream_open`](../archive.lm2#L498):**
 
 ```lm2
 archive.kuba_zip\zip_cstream_open(input_stream input_level input_mode)
@@ -177,7 +177,7 @@ archive.kuba_zip\zip_cstream_open(input_stream input_level input_mode)
 
 **Реализация C:** [zip.c:3232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3232)
 
-Источник: [zip.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-645) · [LMX adapter: archive.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-485) · [zip.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-659) · [LMX adapter: archive.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-485)
+Источник: [zip.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-645) · [LMX adapter: archive.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-484) · [zip.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-659) · [LMX adapter: archive.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-484)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -204,7 +204,7 @@ extern ZIP_EXPORT struct zip_t * zip_cstream_openwitherror ( FILE * stream , int
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_cstream_openwitherror`](../archive.lm2#L519):**
+**Форма вызова [`zip_cstream_openwitherror`](../archive.lm2#L518):**
 
 ```lm2
 archive.kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
@@ -212,7 +212,7 @@ archive.kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode i
 
 **Реализация C:** [zip.c:3237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3237)
 
-Источник: [zip.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-662) · [LMX adapter: archive.lm2:504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-504) · [zip.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-678) · [LMX adapter: archive.lm2:504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-504)
+Источник: [zip.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-662) · [LMX adapter: archive.lm2:503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-503) · [zip.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-678) · [LMX adapter: archive.lm2:503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-503)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -238,7 +238,7 @@ extern ZIP_EXPORT ssize_t zip_entries_delete ( struct zip_t * zip , char * const
 
 **Результат:** количество удаленных записей или отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entries_delete`](../archive.lm2#L535):**
+**Форма вызова [`zip_entries_delete`](../archive.lm2#L534):**
 
 ```lm2
 archive.kuba_zip\zip_entries_delete(input_zip input_entries input_len)
@@ -263,7 +263,7 @@ ReadZipEntriesDelete:
 
 **Реализация C:** [zip.c:2958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2958)
 
-Источник: [zip.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-518) · [LMX adapter: archive.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-524) · [zip.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-526) · [LMX adapter: archive.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-524)
+Источник: [zip.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-518) · [LMX adapter: archive.lm2:523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-523) · [zip.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-526) · [LMX adapter: archive.lm2:523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-523)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -289,7 +289,7 @@ extern ZIP_EXPORT ssize_t zip_entries_deletebyindex ( struct zip_t * zip , size_
 
 **Результат:** количество удаленных записей или отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entries_deletebyindex`](../archive.lm2#L681):**
+**Форма вызова [`zip_entries_deletebyindex`](../archive.lm2#L680):**
 
 ```lm2
 archive.kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
@@ -297,7 +297,7 @@ archive.kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
 
 **Реализация C:** [zip.c:2996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2996)
 
-Источник: [zip.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-529) · [LMX adapter: archive.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-670) · [zip.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-537) · [LMX adapter: archive.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-670)
+Источник: [zip.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-529) · [LMX adapter: archive.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-669) · [zip.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-537) · [LMX adapter: archive.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-669)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -341,7 +341,7 @@ static int list_archive(struct zip_t *zip, char *const *entries, int nentries) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entries_total`](../archive.lm2#L771):**
+**Форма вызова [`zip_entries_total`](../archive.lm2#L770):**
 
 ```lm2
 archive.kuba_zip\zip_entries_total(input_zip)
@@ -349,7 +349,7 @@ archive.kuba_zip\zip_entries_total(input_zip)
 
 **Реализация C:** [zip.c:2947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2947)
 
-Источник: [zip.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-505) · [LMX adapter: archive.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-764) · [zip.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-514) · [LMX adapter: archive.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-764) · [unzipcli.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-127)
+Источник: [zip.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-505) · [LMX adapter: archive.lm2:763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-763) · [zip.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-514) · [LMX adapter: archive.lm2:763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-763) · [unzipcli.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-127)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -393,7 +393,7 @@ extern ZIP_EXPORT int zip_entry_close ( struct zip_t * zip )
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_close`](../archive.lm2#L739):**
+**Форма вызова [`zip_entry_close`](../archive.lm2#L738):**
 
 ```lm2
 archive.kuba_zip\zip_entry_close(input_zip)
@@ -412,7 +412,7 @@ int: status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0
 
 **Реализация C:** [zip.c:2098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2098)
 
-Источник: [zip.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-280) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-732) · [zip.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-287) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-732) · [zipcli.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-123)
+Источник: [zip.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-280) · [LMX adapter: archive.lm2:731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-731) · [zip.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-287) · [LMX adapter: archive.lm2:731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-731) · [zipcli.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-123)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -456,7 +456,7 @@ printf(" %11s", sbuf);
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_comp_size`](../archive.lm2#L800):**
+**Форма вызова [`zip_entry_comp_size`](../archive.lm2#L799):**
 
 ```lm2
 archive.kuba_zip\zip_entry_comp_size(input_zip)
@@ -476,7 +476,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [zip.c:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2389)
 
-Источник: [zip.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-353) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-793) · [zip.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-360) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-793) · [unzipcli.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-148)
+Источник: [zip.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-353) · [LMX adapter: archive.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-792) · [zip.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-360) · [LMX adapter: archive.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-792) · [unzipcli.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-148)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -520,7 +520,7 @@ printf(" %08x", crc);
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_crc32`](../archive.lm2#L789):**
+**Форма вызова [`zip_entry_crc32`](../archive.lm2#L788):**
 
 ```lm2
 archive.kuba_zip\zip_entry_crc32(input_zip)
@@ -528,7 +528,7 @@ archive.kuba_zip\zip_entry_crc32(input_zip)
 
 **Реализация C:** [zip.c:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2393)
 
-Источник: [zip.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-362) · [LMX adapter: archive.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-782) · [zip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-369) · [LMX adapter: archive.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-782) · [unzipcli.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-149)
+Источник: [zip.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-362) · [LMX adapter: archive.lm2:781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-781) · [zip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-369) · [LMX adapter: archive.lm2:781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-781) · [unzipcli.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-149)
 
 [По теме: Как checksum и CRC замечают повреждения данных](../../../../html/read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
@@ -552,7 +552,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_dir_offset ( struct zip_t * zip )
 
 **Результат:** offset в byte.
 
-**Форма вызова [`zip_entry_dir_offset`](../archive.lm2#L807):**
+**Форма вызова [`zip_entry_dir_offset`](../archive.lm2#L806):**
 
 ```lm2
 archive.kuba_zip\zip_entry_dir_offset(input_zip)
@@ -560,7 +560,7 @@ archive.kuba_zip\zip_entry_dir_offset(input_zip)
 
 **Реализация C:** [zip.c:2397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2397)
 
-Источник: [zip.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-371) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-793) · [zip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-379) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-793)
+Источник: [zip.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-371) · [LMX adapter: archive.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-792) · [zip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-379) · [LMX adapter: archive.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-792)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -586,7 +586,7 @@ extern ZIP_EXPORT int zip_entry_extract ( struct zip_t * zip , size_t ( * on_ext
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entry_extract`](../archive.lm2#L716):**
+**Форма вызова [`zip_entry_extract`](../archive.lm2#L715):**
 
 ```lm2
 archive.kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
@@ -594,7 +594,7 @@ archive.kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
 
 **Реализация C:** [zip.c:2906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2906)
 
-Источник: [zip.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-487) · [LMX adapter: archive.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-704) · [zip.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-498) · [LMX adapter: archive.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-704)
+Источник: [zip.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-487) · [LMX adapter: archive.lm2:703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-703) · [zip.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-498) · [LMX adapter: archive.lm2:703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-703)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -639,7 +639,7 @@ unsigned long long sz = zip_entry_size(zip);
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_fread`](../archive.lm2#L570):**
+**Форма вызова [`zip_entry_fread`](../archive.lm2#L569):**
 
 ```lm2
 archive.kuba_zip\zip_entry_fread(input_zip input_filename)
@@ -647,7 +647,7 @@ archive.kuba_zip\zip_entry_fread(input_zip input_filename)
 
 **Реализация C:** [zip.c:2837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2837)
 
-Источник: [zip.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-477) · [LMX adapter: archive.lm2:561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-561) · [zip.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-485) · [LMX adapter: archive.lm2:561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-561) · [unzipcli.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-252)
+Источник: [zip.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-477) · [LMX adapter: archive.lm2:560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-560) · [zip.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-485) · [LMX adapter: archive.lm2:560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-560) · [unzipcli.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-252)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -692,7 +692,7 @@ zip_entry_close(zip);
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_fwrite`](../archive.lm2#L578):**
+**Форма вызова [`zip_entry_fwrite`](../archive.lm2#L577):**
 
 ```lm2
 archive.kuba_zip\zip_entry_fwrite(input_zip input_filename)
@@ -700,7 +700,7 @@ archive.kuba_zip\zip_entry_fwrite(input_zip input_filename)
 
 **Реализация C:** [zip.c:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2461)
 
-Источник: [zip.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-404) · [LMX adapter: archive.lm2:561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-561) · [zip.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-412) · [LMX adapter: archive.lm2:561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-561) · [zipcli.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-121)
+Источник: [zip.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-404) · [LMX adapter: archive.lm2:560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-560) · [zip.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-412) · [LMX adapter: archive.lm2:560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-560) · [zipcli.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-121)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -724,7 +724,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_header_offset ( struct zip_t * zi
 
 **Результат:** offset локального файла заголовка записи в byte.
 
-**Форма вызова [`zip_entry_header_offset`](../archive.lm2#L814):**
+**Форма вызова [`zip_entry_header_offset`](../archive.lm2#L813):**
 
 ```lm2
 archive.kuba_zip\zip_entry_header_offset(input_zip)
@@ -732,7 +732,7 @@ archive.kuba_zip\zip_entry_header_offset(input_zip)
 
 **Реализация C:** [zip.c:2401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2401)
 
-Источник: [zip.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-381) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-793) · [zip.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-388) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-793)
+Источник: [zip.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-381) · [LMX adapter: archive.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-792) · [zip.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-388) · [LMX adapter: archive.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-792)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -756,7 +756,7 @@ extern ZIP_EXPORT ssize_t zip_entry_index ( struct zip_t * zip )
 
 **Результат:** index успеха, отрицательное число (< 0) — ошибка.
 
-**Форма вызова [`zip_entry_index`](../archive.lm2#L778):**
+**Форма вызова [`zip_entry_index`](../archive.lm2#L777):**
 
 ```lm2
 archive.kuba_zip\zip_entry_index(input_zip)
@@ -764,7 +764,7 @@ archive.kuba_zip\zip_entry_index(input_zip)
 
 **Реализация C:** [zip.c:2334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2334)
 
-Источник: [zip.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-305) · [LMX adapter: archive.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-764) · [zip.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-312) · [LMX adapter: archive.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-764)
+Источник: [zip.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-305) · [LMX adapter: archive.lm2:763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-763) · [zip.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-312) · [LMX adapter: archive.lm2:763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-763)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -808,7 +808,7 @@ printf("  %s%s\n", name, isdir ? "/" : "");
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_isdir`](../archive.lm2#L746):**
+**Форма вызова [`zip_entry_isdir`](../archive.lm2#L745):**
 
 ```lm2
 archive.kuba_zip\zip_entry_isdir(input_zip)
@@ -816,7 +816,7 @@ archive.kuba_zip\zip_entry_isdir(input_zip)
 
 **Реализация C:** [zip.c:2343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2343)
 
-Источник: [zip.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-314) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-732) · [zip.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-322) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-732) · [unzipcli.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-150)
+Источник: [zip.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-314) · [LMX adapter: archive.lm2:731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-731) · [zip.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-322) · [LMX adapter: archive.lm2:731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-731) · [unzipcli.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-150)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -840,7 +840,7 @@ extern ZIP_EXPORT int zip_entry_issymlink ( struct zip_t * zip )
 
 **Результат:** код возврата - 1 (истина), 0 (ложь), отрицательное число (< 0) при ошибке.
 
-**Форма вызова [`zip_entry_issymlink`](../archive.lm2#L753):**
+**Форма вызова [`zip_entry_issymlink`](../archive.lm2#L752):**
 
 ```lm2
 archive.kuba_zip\zip_entry_issymlink(input_zip)
@@ -848,7 +848,7 @@ archive.kuba_zip\zip_entry_issymlink(input_zip)
 
 **Реализация C:** [zip.c:2366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2366)
 
-Источник: [zip.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-324) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-732) · [zip.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-332) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-732)
+Источник: [zip.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-324) · [LMX adapter: archive.lm2:731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-731) · [zip.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-332) · [LMX adapter: archive.lm2:731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-731)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -892,7 +892,7 @@ for (i = 0; i < total; i++) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_name`](../archive.lm2#L728):**
+**Форма вызова [`zip_entry_name`](../archive.lm2#L727):**
 
 ```lm2
 archive.kuba_zip\zip_entry_name(input_zip)
@@ -909,7 +909,7 @@ archive.kuba_zip\zip_entry_name(input_zip)
 
 **Реализация C:** [zip.c:2326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2326)
 
-Источник: [zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-289) · [LMX adapter: archive.lm2:721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-721) · [zip.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-303) · [LMX adapter: archive.lm2:721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-721) · [unzipcli.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-141)
+Источник: [zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-289) · [LMX adapter: archive.lm2:720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-720) · [zip.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-303) · [LMX adapter: archive.lm2:720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-720) · [unzipcli.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-141)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -936,7 +936,7 @@ extern ZIP_EXPORT ssize_t zip_entry_noallocread ( struct zip_t * zip , void * bu
 **Результат:** код возврата — количество byte, фактически прочитанных в случае успеха.
 В противном случае отрицательное число (< 0) в случае ошибки (например, размер буфера недостаточно велик).
 
-**Форма вызова [`zip_entry_noallocread`](../archive.lm2#L611):**
+**Форма вызова [`zip_entry_noallocread`](../archive.lm2#L610):**
 
 ```lm2
 archive.kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
@@ -953,7 +953,7 @@ function zip_entry_size (возвращает несжатый размер те
 
 **Реализация C:** [zip.c:2713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2713)
 
-Источник: [zip.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-436) · [LMX adapter: archive.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-599) · [zip.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-453) · [LMX adapter: archive.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-599)
+Источник: [zip.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-436) · [LMX adapter: archive.lm2:598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-598) · [zip.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-453) · [LMX adapter: archive.lm2:598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-598)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -981,7 +981,7 @@ extern ZIP_EXPORT ssize_t zip_entry_noallocreadwithoffset ( struct zip_t * zip ,
 **Результат:** код возврата — количество byte, фактически прочитанных в случае успеха.
 В противном случае отрицательное число (< 0) в случае ошибки (например, offset слишком велико).
 
-**Форма вызова [`zip_entry_noallocreadwithoffset`](../archive.lm2#L699):**
+**Форма вызова [`zip_entry_noallocreadwithoffset`](../archive.lm2#L698):**
 
 ```lm2
 archive.kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
@@ -997,7 +997,7 @@ archive.kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_si
 
 **Реализация C:** [zip.c:2758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2758)
 
-Источник: [zip.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-456) · [LMX adapter: archive.lm2:686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-686) · [zip.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-472) · [LMX adapter: archive.lm2:686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-686)
+Источник: [zip.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-456) · [LMX adapter: archive.lm2:685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-685) · [zip.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-472) · [LMX adapter: archive.lm2:685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-685)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1042,7 +1042,7 @@ for (i = file_start; i < argc; i++) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_open`](../archive.lm2#L549):**
+**Форма вызова [`zip_entry_open`](../archive.lm2#L548):**
 
 ```lm2
 archive.kuba_zip\zip_entry_open(input_zip input_entryname)
@@ -1057,7 +1057,7 @@ archive.kuba_zip\zip_entry_open(input_zip input_entryname)
 
 **Реализация C:** [zip.c:2011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2011)
 
-Источник: [zip.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-238) · [LMX adapter: archive.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-540) · [zip.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-250) · [LMX adapter: archive.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-540) · [zipcli.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-116)
+Источник: [zip.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-238) · [LMX adapter: archive.lm2:539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-539) · [zip.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-250) · [LMX adapter: archive.lm2:539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-539) · [zipcli.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-116)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1102,7 +1102,7 @@ for (i = 0; i < total; i++) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_openbyindex`](../archive.lm2#L665):**
+**Форма вызова [`zip_entry_openbyindex`](../archive.lm2#L664):**
 
 ```lm2
 archive.kuba_zip\zip_entry_openbyindex(input_zip input_index)
@@ -1117,7 +1117,7 @@ archive.kuba_zip\zip_entry_openbyindex(input_zip input_index)
 
 **Реализация C:** [zip.c:2019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2019)
 
-Источник: [zip.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-267) · [LMX adapter: archive.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-656) · [zip.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-278) · [LMX adapter: archive.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-656) · [unzipcli.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-138)
+Источник: [zip.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-267) · [LMX adapter: archive.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-655) · [zip.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-278) · [LMX adapter: archive.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-655) · [unzipcli.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-138)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1142,7 +1142,7 @@ extern ZIP_EXPORT int zip_entry_opencasesensitive ( struct zip_t * zip , const c
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entry_opencasesensitive`](../archive.lm2#L557):**
+**Форма вызова [`zip_entry_opencasesensitive`](../archive.lm2#L556):**
 
 ```lm2
 archive.kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
@@ -1157,7 +1157,7 @@ archive.kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
 
 **Реализация C:** [zip.c:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2015)
 
-Источник: [zip.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-252) · [LMX adapter: archive.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-540) · [zip.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-264) · [LMX adapter: archive.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-540)
+Источник: [zip.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-252) · [LMX adapter: archive.lm2:539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-539) · [zip.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-264) · [LMX adapter: archive.lm2:539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-539)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1204,7 +1204,7 @@ if (password) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_read`](../archive.lm2#L628):**
+**Форма вызова [`zip_entry_read`](../archive.lm2#L627):**
 
 ```lm2
 archive.kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
@@ -1222,7 +1222,7 @@ function выделяет достаточно memory для output buffer.
 
 **Реализация C:** [zip.c:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2679)
 
-Источник: [zip.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-418) · [LMX adapter: archive.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-616) · [zip.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-433) · [LMX adapter: archive.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-616) · [unzipcli.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-235)
+Источник: [zip.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-418) · [LMX adapter: archive.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-615) · [zip.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-433) · [LMX adapter: archive.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-615) · [unzipcli.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-235)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1266,7 +1266,7 @@ size_human(comp, sbuf, sizeof(sbuf));
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_size`](../archive.lm2#L822):**
+**Форма вызова [`zip_entry_size`](../archive.lm2#L821):**
 
 ```lm2
 archive.kuba_zip\zip_entry_size(input_zip)
@@ -1274,7 +1274,7 @@ archive.kuba_zip\zip_entry_size(input_zip)
 
 **Реализация C:** [zip.c:2381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2381)
 
-Источник: [zip.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-334) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-793) · [zip.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-342) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-793) · [unzipcli.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-147)
+Источник: [zip.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-334) · [LMX adapter: archive.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-792) · [zip.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-342) · [LMX adapter: archive.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-792) · [unzipcli.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-147)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1298,7 +1298,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_uncomp_size ( struct zip_t * zip 
 
 **Результат:** несжатый размер в byte.
 
-**Форма вызова [`zip_entry_uncomp_size`](../archive.lm2#L829):**
+**Форма вызова [`zip_entry_uncomp_size`](../archive.lm2#L828):**
 
 ```lm2
 archive.kuba_zip\zip_entry_uncomp_size(input_zip)
@@ -1306,7 +1306,7 @@ archive.kuba_zip\zip_entry_uncomp_size(input_zip)
 
 **Реализация C:** [zip.c:2385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2385)
 
-Источник: [zip.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-344) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-793) · [zip.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-351) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-793)
+Источник: [zip.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-344) · [LMX adapter: archive.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-792) · [zip.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-351) · [LMX adapter: archive.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-792)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1332,7 +1332,7 @@ extern ZIP_EXPORT int zip_entry_write ( struct zip_t * zip , const void * buf , 
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entry_write`](../archive.lm2#L594):**
+**Форма вызова [`zip_entry_write`](../archive.lm2#L593):**
 
 ```lm2
 archive.kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
@@ -1340,7 +1340,7 @@ archive.kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
 
 **Реализация C:** [zip.c:2407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2407)
 
-Источник: [zip.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-392) · [LMX adapter: archive.lm2:583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-583) · [zip.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-401) · [LMX adapter: archive.lm2:583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-583)
+Источник: [zip.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-392) · [LMX adapter: archive.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-582) · [zip.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-401) · [LMX adapter: archive.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-582)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1358,20 +1358,20 @@ KubaZipEntry:
     run:
         zipArchive :@archive.kuba_zip\struct_zip_t archive.zip_open("notes.zip", 6, 'w')
         text :[6]char
-        Standard\memset(@text[0], 0, 6)
-        Standard\assert(zipArchive != 0)
-        Standard\assert(archive.zip_entry_open(zipArchive, "notes.txt") = 0)
-        Standard\assert(archive.zip_entry_write(zipArchive, "hello", 5) = 0)
-        Standard\assert(archive.zip_entry_close(zipArchive) = 0)
+        standard.memset(@text[0], 0, 6)
+        standard.assert(zipArchive != 0)
+        standard.assert(archive.zip_entry_open(zipArchive, "notes.txt") = 0)
+        standard.assert(archive.zip_entry_write(zipArchive, "hello", 5) = 0)
+        standard.assert(archive.zip_entry_close(zipArchive) = 0)
         archive.zip_close(zipArchive)
         zipArchive := archive.zip_open("notes.zip", 0, 'r')
-        Standard\assert(zipArchive != 0 && archive.zip_entry_open(zipArchive, "notes.txt") = 0)
-        Standard\assert(archive.zip_entry_size(zipArchive) = 5)
-        Standard\assert(archive.zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
-        Standard\assert(archive.zip_entry_close(zipArchive) = 0)
+        standard.assert(zipArchive != 0 && archive.zip_entry_open(zipArchive, "notes.txt") = 0)
+        standard.assert(archive.zip_entry_size(zipArchive) = 5)
+        standard.assert(archive.zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && standard.strcmp(@text[0], "hello") = 0)
+        standard.assert(archive.zip_entry_close(zipArchive) = 0)
         archive.zip_close(zipArchive)
-        Standard\assert(Standard\remove("notes.zip") = 0)
-        Standard\puts("ZIP notes.txt: hello")
+        standard.assert(standard.remove("notes.zip") = 0)
+        standard.puts("ZIP notes.txt: hello")
         return: 0
 ```
 
@@ -1402,7 +1402,7 @@ extern ZIP_EXPORT int zip_extract ( const char * zipname , const char * dir , in
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_extract`](../archive.lm2#L322):**
+**Форма вызова [`zip_extract`](../archive.lm2#L321):**
 
 ```lm2
 archive.kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
@@ -1418,7 +1418,7 @@ archive.kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry inpu
 
 **Реализация C:** [zip.c:3382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3382)
 
-Источник: [zip.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-706) · [LMX adapter: archive.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-310) · [zip.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-722) · [LMX adapter: archive.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-310)
+Источник: [zip.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-706) · [LMX adapter: archive.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-309) · [zip.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-722) · [LMX adapter: archive.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-309)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1442,7 +1442,7 @@ extern ZIP_EXPORT int zip_is64 ( struct zip_t * zip )
 
 **Результат:** код возврата - 1 (истина), 0 (ложь), отрицательное число (< 0) при ошибке.
 
-**Форма вызова [`zip_is64`](../archive.lm2#L760):**
+**Форма вызова [`zip_is64`](../archive.lm2#L759):**
 
 ```lm2
 archive.kuba_zip\zip_is64(input_zip)
@@ -1450,7 +1450,7 @@ archive.kuba_zip\zip_is64(input_zip)
 
 **Реализация C:** [zip.c:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1708)
 
-Источник: [zip.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-218) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-732) · [zip.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-226) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-732)
+Источник: [zip.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-218) · [LMX adapter: archive.lm2:731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-731) · [zip.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-226) · [LMX adapter: archive.lm2:731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-731)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1475,7 +1475,7 @@ extern ZIP_EXPORT int zip_offset ( struct zip_t * zip , uint64_t * offset )
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_offset`](../archive.lm2#L651):**
+**Форма вызова [`zip_offset`](../archive.lm2#L650):**
 
 ```lm2
 archive.kuba_zip\zip_offset(input_zip input_offset)
@@ -1483,7 +1483,7 @@ archive.kuba_zip\zip_offset(input_zip input_offset)
 
 **Реализация C:** [zip.c:1717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1717)
 
-Источник: [zip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-228) · [LMX adapter: archive.lm2:642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-642) · [zip.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-236) · [LMX adapter: archive.lm2:642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-642)
+Источник: [zip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-228) · [LMX adapter: archive.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-641) · [zip.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-236) · [LMX adapter: archive.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-641)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1529,7 +1529,7 @@ printf("Archive:  %s\n", archive);
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_open`](../archive.lm2#L339):**
+**Форма вызова [`zip_open`](../archive.lm2#L338):**
 
 ```lm2
 archive.kuba_zip\zip_open(input_zipname input_level input_mode)
@@ -1537,7 +1537,7 @@ archive.kuba_zip\zip_open(input_zipname input_level input_mode)
 
 **Реализация C:** [zip.c:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1482)
 
-Источник: [zip.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-147) · [LMX adapter: archive.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-327) · [zip.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-159) · [LMX adapter: archive.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-327) · [unzipcli.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-336)
+Источник: [zip.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-147) · [LMX adapter: archive.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-326) · [zip.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-159) · [LMX adapter: archive.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-326) · [unzipcli.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-336)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1584,7 +1584,7 @@ if (!zip) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_open_with_password`](../archive.lm2#L358):**
+**Форма вызова [`zip_open_with_password`](../archive.lm2#L357):**
 
 ```lm2
 archive.kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
@@ -1592,7 +1592,7 @@ archive.kuba_zip\zip_open_with_password(input_zipname input_level input_mode inp
 
 **Реализация C:** [zip.c:1587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1587)
 
-Источник: [zip.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-179) · [LMX adapter: archive.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-344) · [zip.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-191) · [LMX adapter: archive.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-344) · [unzipcli.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-334)
+Источник: [zip.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-179) · [LMX adapter: archive.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-343) · [zip.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-191) · [LMX adapter: archive.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-343) · [unzipcli.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-334)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1640,7 +1640,7 @@ if (!zip) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_open_with_password_and_error`](../archive.lm2#L379):**
+**Форма вызова [`zip_open_with_password_and_error`](../archive.lm2#L378):**
 
 ```lm2
 archive.kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
@@ -1648,7 +1648,7 @@ archive.kuba_zip\zip_open_with_password_and_error(input_zipname input_level inpu
 
 **Реализация C:** [zip.c:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1594)
 
-Источник: [zip.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-195) · [LMX adapter: archive.lm2:363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-363) · [zip.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-208) · [LMX adapter: archive.lm2:363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-363) · [zipcli.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-102)
+Источник: [zip.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-195) · [LMX adapter: archive.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-362) · [zip.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-208) · [LMX adapter: archive.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-362) · [zipcli.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-102)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1695,7 +1695,7 @@ if (!zip) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_openwitherror`](../archive.lm2#L398):**
+**Форма вызова [`zip_openwitherror`](../archive.lm2#L397):**
 
 ```lm2
 archive.kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
@@ -1703,7 +1703,7 @@ archive.kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_er
 
 **Реализация C:** [zip.c:1487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1487)
 
-Источник: [zip.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-162) · [LMX adapter: archive.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-384) · [zip.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-177) · [LMX adapter: archive.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-384) · [zipcli.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-105)
+Источник: [zip.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-162) · [LMX adapter: archive.lm2:383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-383) · [zip.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-177) · [LMX adapter: archive.lm2:383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-383) · [zipcli.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-105)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1725,7 +1725,7 @@ extern ZIP_EXPORT void zip_stream_close ( struct zip_t * zip )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`zip_stream_close`](../archive.lm2#L850):**
+**Форма вызова [`zip_stream_close`](../archive.lm2#L849):**
 
 ```lm2
 archive.kuba_zip\zip_stream_close(input_zip)
@@ -1733,7 +1733,7 @@ archive.kuba_zip\zip_stream_close(input_zip)
 
 **Реализация C:** [zip.c:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3207)
 
-Источник: [zip.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-636) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-833) · [zip.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-643) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-833)
+Источник: [zip.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-636) · [LMX adapter: archive.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-832) · [zip.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-643) · [LMX adapter: archive.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-832)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1759,7 +1759,7 @@ extern ZIP_EXPORT ssize_t zip_stream_copy ( struct zip_t * zip , void * * buf , 
 
 **Результат:** размер копии
 
-**Форма вызова [`zip_stream_copy`](../archive.lm2#L637):**
+**Форма вызова [`zip_stream_copy`](../archive.lm2#L636):**
 
 ```lm2
 archive.kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
@@ -1767,7 +1767,7 @@ archive.kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
 
 **Реализация C:** [zip.c:3176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3176)
 
-Источник: [zip.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-624) · [LMX adapter: archive.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-616) · [zip.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-633) · [LMX adapter: archive.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-616)
+Источник: [zip.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-624) · [LMX adapter: archive.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-615) · [zip.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-633) · [LMX adapter: archive.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-615)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1795,7 +1795,7 @@ extern ZIP_EXPORT int zip_stream_extract ( const char * stream , size_t size , c
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_stream_extract`](../archive.lm2#L418):**
+**Форма вызова [`zip_stream_extract`](../archive.lm2#L417):**
 
 ```lm2
 archive.kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
@@ -1811,7 +1811,7 @@ archive.kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_e
 
 **Реализация C:** [zip.c:3039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3039)
 
-Источник: [zip.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-545) · [LMX adapter: archive.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-403) · [zip.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-563) · [LMX adapter: archive.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-403)
+Источник: [zip.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-545) · [LMX adapter: archive.lm2:402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-402) · [zip.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-563) · [LMX adapter: archive.lm2:402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-402)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1838,7 +1838,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_open ( const char * stream , size_t 
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_stream_open`](../archive.lm2#L438):**
+**Форма вызова [`zip_stream_open`](../archive.lm2#L437):**
 
 ```lm2
 archive.kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
@@ -1846,7 +1846,7 @@ archive.kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
 
 **Реализация C:** [zip.c:3059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3059)
 
-Источник: [zip.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-569) · [LMX adapter: archive.lm2:423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-423) · [zip.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-584) · [LMX adapter: archive.lm2:423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-423)
+Источник: [zip.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-569) · [LMX adapter: archive.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-422) · [zip.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-584) · [LMX adapter: archive.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-422)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1874,7 +1874,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_open_with_password ( const char * st
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_stream_open_with_password`](../archive.lm2#L458):**
+**Форма вызова [`zip_stream_open_with_password`](../archive.lm2#L457):**
 
 ```lm2
 archive.kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
@@ -1882,7 +1882,7 @@ archive.kuba_zip\zip_stream_open_with_password(input_stream input_size input_lev
 
 **Реализация C:** [zip.c:3065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3065)
 
-Источник: [zip.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-587) · [LMX adapter: archive.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-443) · [zip.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-599) · [LMX adapter: archive.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-443)
+Источник: [zip.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-587) · [LMX adapter: archive.lm2:442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-442) · [zip.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-599) · [LMX adapter: archive.lm2:442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-442)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1910,7 +1910,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_openwitherror ( const char * stream 
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_stream_openwitherror`](../archive.lm2#L480):**
+**Форма вызова [`zip_stream_openwitherror`](../archive.lm2#L479):**
 
 ```lm2
 archive.kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
@@ -1918,7 +1918,7 @@ archive.kuba_zip\zip_stream_openwitherror(input_stream input_size input_level in
 
 **Реализация C:** [zip.c:3077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3077)
 
-Источник: [zip.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-602) · [LMX adapter: archive.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-463) · [zip.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-619) · [LMX adapter: archive.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-463)
+Источник: [zip.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-602) · [LMX adapter: archive.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-462) · [zip.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-619) · [LMX adapter: archive.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-462)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1962,7 +1962,7 @@ for (i = file_start; i < argc; i++) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_strerror`](../archive.lm2#L289):**
+**Форма вызова [`zip_strerror`](../archive.lm2#L288):**
 
 ```lm2
 archive.kuba_zip\zip_strerror(input_errnum)
@@ -1970,6 +1970,6 @@ archive.kuba_zip\zip_strerror(input_errnum)
 
 **Реализация C:** [zip.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-355)
 
-Источник: [zip.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-131) · [LMX adapter: archive.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-282) · [zip.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-137) · [LMX adapter: archive.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-282) · [zipcli.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-109)
+Источник: [zip.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-131) · [LMX adapter: archive.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-281) · [zip.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-137) · [LMX adapter: archive.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-281) · [zipcli.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-109)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)

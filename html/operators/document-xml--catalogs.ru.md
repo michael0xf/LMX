@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104977) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104976) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-catalogs"></a>
 ## Каталоги и внешние ресурсы
@@ -24,13 +24,13 @@ XML Catalog сопоставляет публичные или системны�
 | `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `catal`, `pubID`, `sysID`, `catalogs`, `filename`, `URI`, `type`, `orig` | Каталог и запись сопоставления: исходный идентификатор и заменяющий URI. Prefer/allow управляют выбором и разрешёнными источниками каталогов. |
 
-- [`document.xml\xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L108783)
+- [`document.xml\xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L108782)
 
   Добавьте запись в каталог, она может перезаписать существующие, но разные записи.
 
   **Результат:** 0 в случае успеха, -1 в противном случае.
 
-  **Форма вызова [`xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L108783):**
+  **Форма вызова [`xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L108782):**
 
   ```lm2
   document.xml\libxml2\xmlACatalogAdd(input_catal input_type input_orig input_replace)
@@ -45,7 +45,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3071)
 
-  Источник: [catalog.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3058) · [catalog.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-89) · [LMX adapter: document.lm2:108772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108772)
+  Источник: [catalog.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3058) · [catalog.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-89) · [LMX adapter: document.lm2:108771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108771)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_89339c5fffdbdea8).
 
@@ -53,11 +53,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L108699)
+- [`document.xml\xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L108698)
 
   Дамп данного каталога в данный файл.
 
-  **Форма вызова [`xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L108699):**
+  **Форма вызова [`xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L108698):**
 
   ```lm2
   document.xml\libxml2\xmlACatalogDump(input_catal input_out)
@@ -72,7 +72,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3043)
 
-  Источник: [catalog.c:3034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3034) · [catalog.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-117) · [LMX adapter: document.lm2:108691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108691)
+  Источник: [catalog.c:3034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3034) · [catalog.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-117) · [LMX adapter: document.lm2:108690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a291925821a19bd7).
 
@@ -80,13 +80,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L108752)
+- [`document.xml\xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L108751)
 
   Удалить запись из каталога
 
   **Результат:** количество удаленных записей в случае успеха, в противном случае -1
 
-  **Форма вызова [`xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L108752):**
+  **Форма вызова [`xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L108751):**
 
   ```lm2
   document.xml\libxml2\xmlACatalogRemove(input_catal input_value)
@@ -101,7 +101,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3113)
 
-  Источник: [catalog.c:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3103) · [catalog.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-95) · [LMX adapter: document.lm2:108743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108743)
+  Источник: [catalog.c:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3103) · [catalog.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-95) · [LMX adapter: document.lm2:108742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108742)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d2186d97afb4a6ad).
 
@@ -109,13 +109,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L108767)
+- [`document.xml\xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L108766)
 
   Выполните полный поиск разрешения внешнего идентификатора.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L108767):**
+  **Форма вызова [`xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L108766):**
 
   ```lm2
   document.xml\libxml2\xmlACatalogResolve(input_catal input_pubID input_sysID)
@@ -130,7 +130,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2957)
 
-  Источник: [catalog.c:2945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2945) · [catalog.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-99) · [LMX adapter: document.lm2:108757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108757)
+  Источник: [catalog.c:2945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2945) · [catalog.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-99) · [LMX adapter: document.lm2:108756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6093bc361447d843).
 
@@ -138,13 +138,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L108726)
+- [`document.xml\xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L108725)
 
   Попробуйте найти локальную ссылку каталога, связанную с общедоступным ID в этом каталоге.
 
   **Результат:** локальный ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова [`xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L108726):**
+  **Форма вызова [`xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L108725):**
 
   ```lm2
   document.xml\libxml2\xmlACatalogResolvePublic(input_catal input_pubID)
@@ -159,7 +159,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2918)
 
-  Источник: [catalog.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2907) · [catalog.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-108) · [LMX adapter: document.lm2:108717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108717)
+  Источник: [catalog.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2907) · [catalog.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-108) · [LMX adapter: document.lm2:108716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ce7ddaa55eb2fcf).
 
@@ -167,13 +167,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L108739)
+- [`document.xml\xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L108738)
 
   Попробуйте найти ресурс каталога для системы ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова [`xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L108739):**
+  **Форма вызова [`xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L108738):**
 
   ```lm2
   document.xml\libxml2\xmlACatalogResolveSystem(input_catal input_sysID)
@@ -188,7 +188,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2880)
 
-  Источник: [catalog.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2869) · [catalog.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-104) · [LMX adapter: document.lm2:108730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108730)
+  Источник: [catalog.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2869) · [catalog.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-104) · [LMX adapter: document.lm2:108729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108729)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b22186e1071b20e7).
 
@@ -196,13 +196,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L108713)
+- [`document.xml\xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L108712)
 
   Выполните полный поиск разрешения URI.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L108713):**
+  **Форма вызова [`xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L108712):**
 
   ```lm2
   document.xml\libxml2\xmlACatalogResolveURI(input_catal input_URI)
@@ -217,7 +217,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3006)
 
-  Источник: [catalog.c:2995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2995) · [catalog.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-112) · [LMX adapter: document.lm2:108704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108704)
+  Источник: [catalog.c:2995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2995) · [catalog.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-112) · [LMX adapter: document.lm2:108703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108703)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ffaa5a3de6188426).
 
@@ -225,13 +225,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L115327)
+- [`document.xml\xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L115326)
 
   Добавьте запись в каталог, она может перезаписать существующие, но разные записи. Если вызывается перед любой другой процедурой каталогизации, позволяет переопределить общий каталог по умолчанию, установленный #xmlInitializeCatalog;
 
   **Результат:** 0 в случае успеха, -1 в противном случае.
 
-  **Форма вызова [`xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L115327):**
+  **Форма вызова [`xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L115326):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogAdd(input_type input_orig input_replace)
@@ -239,7 +239,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3503)
 
-  Источник: [catalog.c:3491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3491) · [catalog.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-154) · [LMX adapter: document.lm2:115317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115317)
+  Источник: [catalog.c:3491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3491) · [catalog.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-154) · [LMX adapter: document.lm2:115316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115316)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ee7074fe1f03c41).
 
@@ -247,13 +247,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L106948)
+- [`document.xml\xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L106947)
 
   Добавить новую запись в список каталога
 
   **Результат:** обновленный список
 
-  **Форма вызова [`xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L106948):**
+  **Форма вызова [`xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L106947):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogAddLocal(input_catalogs input_URL)
@@ -261,7 +261,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3706)
 
-  Источник: [catalog.c:3698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3698) · [catalog.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-175) · [LMX adapter: document.lm2:106939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106939)
+  Источник: [catalog.c:3698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3698) · [catalog.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-175) · [LMX adapter: document.lm2:106938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106938)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0751473ea7883196).
 
@@ -269,11 +269,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L114597)
+- [`document.xml\xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L114596)
 
   Освободите всю memory, связанную с каталогами.
 
-  **Форма вызова [`xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L114597):**
+  **Форма вызова [`xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L114596):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogCleanup()
@@ -281,7 +281,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3361)
 
-  Источник: [catalog.c:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3357) · [catalog.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-137) · [LMX adapter: document.lm2:114592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114592)
+  Источник: [catalog.c:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3357) · [catalog.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-137) · [LMX adapter: document.lm2:114591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff09a2c23b6b00d8).
 
@@ -289,13 +289,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L114307)
+- [`document.xml\xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L114306)
 
   Преобразуйте все записи каталога SGML в записи XML.
 
   **Результат:** количество записей, преобразованных в случае успеха, -1 в противном случае
 
-  **Форма вызова [`xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L114307):**
+  **Форма вызова [`xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L114306):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogConvert()
@@ -303,7 +303,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3557)
 
-  Источник: [catalog.c:3551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3551) · [catalog.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-165) · [LMX adapter: document.lm2:114300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114300)
+  Источник: [catalog.c:3551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3551) · [catalog.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-165) · [LMX adapter: document.lm2:114299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114299)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e6ec5a301f6defcf).
 
@@ -311,11 +311,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L114893)
+- [`document.xml\xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L114892)
 
   Сохраните все содержимое глобального каталога в указанный файл.
 
-  **Форма вызова [`xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L114893):**
+  **Форма вызова [`xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L114892):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogDump(input_out)
@@ -323,7 +323,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3466)
 
-  Источник: [catalog.c:3460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3460) · [catalog.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-140) · [LMX adapter: document.lm2:114888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114888)
+  Источник: [catalog.c:3460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3460) · [catalog.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-140) · [LMX adapter: document.lm2:114887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114887)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2fb9dcf17c60ded8).
 
@@ -331,13 +331,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L114677)
+- [`document.xml\xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L114676)
 
   Дамп всего содержимого глобального каталога как xmlDoc. Эта function предназначена только для целей тестирования/отладки.
 
   **Результат:** Каталог как xmlDoc или NULL, в случае неудачи он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L114677):**
+  **Форма вызова [`xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L114676):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogDumpDoc()
@@ -345,7 +345,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3483)
 
-  Источник: [catalog.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3476) · [catalog.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-142) · [LMX adapter: document.lm2:114670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114670)
+  Источник: [catalog.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3476) · [catalog.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-142) · [LMX adapter: document.lm2:114669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_446a23928b7a74e5).
 
@@ -353,11 +353,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L114697)
+- [`document.xml\xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L114696)
 
   Строго минимальные интерфейсы для каталогов отдельных документов, используемых анализатором.
 
-  **Форма вызова [`xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L114697):**
+  **Форма вызова [`xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L114696):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogFreeLocal(input_catalogs)
@@ -372,7 +372,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3689)
 
-  Источник: [catalog.c:3683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3683) · [catalog.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-168) · [LMX adapter: document.lm2:114692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114692)
+  Источник: [catalog.c:3683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3683) · [catalog.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-168) · [LMX adapter: document.lm2:114691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114691)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6d27a69df2917383).
 
@@ -380,13 +380,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L114667)
+- [`document.xml\xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L114666)
 
   Используется для получения предпочтений пользователя относительно к каким каталогам следует принимать
 
   **Результат:** текущее значение xmlCatalogAllow
 
-  **Форма вызова [`xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L114667):**
+  **Форма вызова [`xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L114666):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogGetDefaults()
@@ -401,7 +401,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3586)
 
-  Источник: [catalog.c:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3576) · [catalog.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-195) · [LMX adapter: document.lm2:114660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114660)
+  Источник: [catalog.c:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3576) · [catalog.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-195) · [LMX adapter: document.lm2:114659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114659)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b2e2321241bf0809).
 
@@ -409,13 +409,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L115161)
+- [`document.xml\xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L115160)
 
   Попробуйте найти ссылку на каталог, связанную с общедоступным ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае.
 
-  **Форма вызова [`xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L115161):**
+  **Форма вызова [`xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L115160):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogGetPublic(input_pubID)
@@ -442,7 +442,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3863)
 
-  Источник: [catalog.c:3854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3854) · [catalog.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-204) · [LMX adapter: document.lm2:115154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115154)
+  Источник: [catalog.c:3854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3854) · [catalog.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-204) · [LMX adapter: document.lm2:115153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5984e74a3143a625).
 
@@ -450,13 +450,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L115290)
+- [`document.xml\xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L115289)
 
   устаревшие интерфейсы
 
   **Результат:** ресурс, если он найден, или NULL в противном случае.
 
-  **Форма вызова [`xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L115290):**
+  **Форма вызова [`xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L115289):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogGetSystem(input_sysID)
@@ -473,7 +473,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3818)
 
-  Источник: [catalog.c:3809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3809) · [catalog.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-198) · [LMX adapter: document.lm2:115283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115283)
+  Источник: [catalog.c:3809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3809) · [catalog.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-198) · [LMX adapter: document.lm2:115282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9b5903ca30ba19ea).
 
@@ -481,13 +481,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L115725)
+- [`document.xml\xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L115724)
 
   Проверьте, каталог пуст
 
   **Результат:** 1, если каталог пуст, 0, если нет, amd -1 в случае ошибки.
 
-  **Форма вызова [`xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L115725):**
+  **Форма вызова [`xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L115724):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogIsEmpty(input_catal)
@@ -502,7 +502,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3170)
 
-  Источник: [catalog.c:3161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3161) · [catalog.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-125) · [LMX adapter: document.lm2:115718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115718)
+  Источник: [catalog.c:3161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3161) · [catalog.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-125) · [LMX adapter: document.lm2:115717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7ae570e58ffe3839).
 
@@ -510,13 +510,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L107096)
+- [`document.xml\xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L107095)
 
   Выполните полный поиск разрешения внешнего идентификатора, используя список частного каталога документа.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L107096):**
+  **Форма вызова [`xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L107095):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogLocalResolve(input_catalogs input_pubID input_sysID)
@@ -524,7 +524,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3744)
 
-  Источник: [catalog.c:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3733) · [catalog.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-178) · [LMX adapter: document.lm2:107086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107086)
+  Источник: [catalog.c:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3733) · [catalog.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-178) · [LMX adapter: document.lm2:107085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e91805d5395923f4).
 
@@ -532,13 +532,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L106935)
+- [`document.xml\xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L106934)
 
   Выполните полный поиск разрешения URI, используя список частного каталога документа.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L106935):**
+  **Форма вызова [`xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L106934):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogLocalResolveURI(input_catalogs input_URI)
@@ -546,7 +546,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3784)
 
-  Источник: [catalog.c:3774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3774) · [catalog.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-182) · [LMX adapter: document.lm2:106926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106926)
+  Источник: [catalog.c:3774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3774) · [catalog.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-182) · [LMX adapter: document.lm2:106925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106925)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_165c3fdaf22992d1).
 
@@ -554,13 +554,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L115380)
+- [`document.xml\xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L115379)
 
   Удалить запись из каталога
 
   **Результат:** количество удаленных записей в случае успеха, в противном случае -1
 
-  **Форма вызова [`xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L115380):**
+  **Форма вызова [`xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L115379):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogRemove(input_value)
@@ -568,7 +568,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3538)
 
-  Источник: [catalog.c:3531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3531) · [catalog.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-158) · [LMX adapter: document.lm2:115373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115373)
+  Источник: [catalog.c:3531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3531) · [catalog.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-158) · [LMX adapter: document.lm2:115372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1d399b087a8b1892).
 
@@ -576,13 +576,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L115150)
+- [`document.xml\xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L115149)
 
   Выполните полный поиск разрешения внешнего идентификатора.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L115150):**
+  **Форма вызова [`xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L115149):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogResolve(input_pubID input_sysID)
@@ -590,7 +590,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3431)
 
-  Источник: [catalog.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3422) · [catalog.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-145) · [LMX adapter: document.lm2:115142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115142)
+  Источник: [catalog.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3422) · [catalog.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-145) · [LMX adapter: document.lm2:115141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115141)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8dd20d3e65733f2d).
 
@@ -598,13 +598,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L115172)
+- [`document.xml\xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L115171)
 
   Попробуйте найти ссылку на каталог, связанную с общедоступным ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L115172):**
+  **Форма вызова [`xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L115171):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogResolvePublic(input_pubID)
@@ -612,7 +612,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3412)
 
-  Источник: [catalog.c:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3404) · [catalog.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-150) · [LMX adapter: document.lm2:115165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115165)
+  Источник: [catalog.c:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3404) · [catalog.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-150) · [LMX adapter: document.lm2:115164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_04695c0c4711e518).
 
@@ -620,13 +620,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L115301)
+- [`document.xml\xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L115300)
 
   Попробуйте найти ресурс каталога для системы ID.
 
   **Результат:** ресурс, если он найден, или NULL в противном случае, возвращаемое значение должно быть освобождено вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L115301):**
+  **Форма вызова [`xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L115300):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogResolveSystem(input_sysID)
@@ -634,7 +634,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3394)
 
-  Источник: [catalog.c:3386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3386) · [catalog.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-148) · [LMX adapter: document.lm2:115294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115294)
+  Источник: [catalog.c:3386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3386) · [catalog.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-148) · [LMX adapter: document.lm2:115293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115293)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_938a52faaa1a5527).
 
@@ -642,13 +642,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L114974)
+- [`document.xml\xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L114973)
 
   Выполните полный поиск разрешения URI.
 
   **Результат:** URI ресурса или NULL, если он не найден, он должен быть освобожден вызывающей стороной.
 
-  **Форма вызова [`xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L114974):**
+  **Форма вызова [`xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L114973):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogResolveURI(input_URI)
@@ -656,7 +656,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3449)
 
-  Источник: [catalog.c:3441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3441) · [catalog.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-152) · [LMX adapter: document.lm2:114967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114967)
+  Источник: [catalog.c:3441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3441) · [catalog.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-152) · [LMX adapter: document.lm2:114966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114966)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e61c7ccbb16b9419).
 
@@ -664,13 +664,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L105682)
+- [`document.xml\xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L105681)
 
   Настройки предпочтений.
 
   **Результат:** предыдущее значение уровня отладки каталога
 
-  **Форма вызова [`xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L105682):**
+  **Форма вызова [`xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L105681):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogSetDebug(input_level)
@@ -685,7 +685,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3667)
 
-  Источник: [catalog.c:3659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3659) · [catalog.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-184) · [LMX adapter: document.lm2:105675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105675)
+  Источник: [catalog.c:3659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3659) · [catalog.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-184) · [LMX adapter: document.lm2:105674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fafced785fc0b10a).
 
@@ -693,13 +693,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L117911)
+- [`document.xml\xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L117910)
 
   Позволяет установить предпочтение между общедоступным и системным для удаления в разрешении каталога XML. Ср. раздел 4.1.1  спецификации. Допустимые значения: XML_CATA_PREFER_PUBLIC или XML_CATA_PREFER_SYSTEM.
 
   **Результат:** предыдущее значение настройки по умолчанию для делегирования
 
-  **Форма вызова [`xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L117911):**
+  **Форма вызова [`xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L117910):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogSetDefaultPrefer(input_prefer)
@@ -714,7 +714,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3635)
 
-  Источник: [catalog.c:3624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3624) · [catalog.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-191) · [LMX adapter: document.lm2:117903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117903)
+  Источник: [catalog.c:3624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3624) · [catalog.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-191) · [LMX adapter: document.lm2:117902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8f1fe395804babca).
 
@@ -722,11 +722,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L117898)
+- [`document.xml\xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L117897)
 
   Используется для установки предпочтений пользователя относительно к каким каталогам следует принимать
 
-  **Форма вызова [`xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L117898):**
+  **Форма вызова [`xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L117897):**
 
   ```lm2
   document.xml\libxml2\xmlCatalogSetDefaults(input_allow)
@@ -741,7 +741,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3600)
 
-  Источник: [catalog.c:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3590) · [catalog.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-193) · [LMX adapter: document.lm2:117893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117893)
+  Источник: [catalog.c:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3590) · [catalog.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-193) · [LMX adapter: document.lm2:117892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117892)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9f245c9379398ff8).
 
@@ -749,13 +749,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L115732)
+- [`document.xml\xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L115731)
 
   Преобразуйте все записи каталога SGML в записи XML.
 
   **Результат:** количество записей, преобразованных в случае успеха, -1 в противном случае
 
-  **Форма вызова [`xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L115732):**
+  **Форма вызова [`xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L115731):**
 
   ```lm2
   document.xml\libxml2\xmlConvertSGMLCatalog(input_catal)
@@ -770,7 +770,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-849)
 
-  Источник: [catalog.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-840) · [catalog.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-85) · [LMX adapter: document.lm2:115718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115718)
+  Источник: [catalog.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-840) · [catalog.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-85) · [LMX adapter: document.lm2:115717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fbd45aa7d8e4695e).
 
@@ -778,11 +778,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L116718)
+- [`document.xml\xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L116717)
 
   **Результат:** местные каталоги.
 
-  **Форма вызова [`xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L116718):**
+  **Форма вызова [`xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L116717):**
 
   ```lm2
   document.xml\libxml2\xmlCtxtGetCatalogs(input_ctxt)
@@ -797,7 +797,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parserInternals.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3107)
 
-  Источник: [parserInternals.c:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3100) · [parser.h:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1912) · [LMX adapter: document.lm2:116712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116712)
+  Источник: [parserInternals.c:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3100) · [parser.h:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1912) · [LMX adapter: document.lm2:116711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116711)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5920d2834aa6f6f4).
 
@@ -805,11 +805,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L111306)
+- [`document.xml\xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L111305)
 
   Установите локальные каталоги.
 
-  **Форма вызова [`xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L111306):**
+  **Форма вызова [`xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L111305):**
 
   ```lm2
   document.xml\libxml2\xmlCtxtSetCatalogs(input_ctxt input_catalogs)
@@ -824,7 +824,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parserInternals.c:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3123)
 
-  Источник: [parserInternals.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3114) · [parser.h:1914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1914) · [LMX adapter: document.lm2:111299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111299)
+  Источник: [parserInternals.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3114) · [parser.h:1914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1914) · [LMX adapter: document.lm2:111298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111298)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1affcae3b4b1add4).
 
@@ -832,11 +832,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L115742)
+- [`document.xml\xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L115741)
 
   Освободить memory, выделенную для каталога
 
-  **Форма вызова [`xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L115742):**
+  **Форма вызова [`xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L115741):**
 
   ```lm2
   document.xml\libxml2\xmlFreeCatalog(input_catal)
@@ -851,7 +851,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-486)
 
-  Источник: [catalog.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-478) · [catalog.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-122) · [LMX adapter: document.lm2:115736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115736)
+  Источник: [catalog.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-478) · [catalog.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-122) · [LMX adapter: document.lm2:115735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115735)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5fde0302a428e77f).
 
@@ -859,11 +859,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L114627)
+- [`document.xml\xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L114626)
 
   Глобальные операции.
 
-  **Форма вызова [`xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L114627):**
+  **Форма вызова [`xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L114626):**
 
   ```lm2
   document.xml\libxml2\xmlInitializeCatalog()
@@ -878,7 +878,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3221)
 
-  Источник: [catalog.c:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3217) · [catalog.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-127) · [LMX adapter: document.lm2:114592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114592)
+  Источник: [catalog.c:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3217) · [catalog.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-127) · [LMX adapter: document.lm2:114591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_004e3a0f8c120c85).
 
@@ -886,13 +886,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L105486)
+- [`document.xml\xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L105485)
 
   Загрузите каталог и постройте связанные structure данных. Это может быть либо каталог XML, либо каталог SGML. Он будет повторяться в SGML CATALOG entries. С другой стороны, каталоги XML не обрабатываются рекурсивно.
 
   **Результат:** каталог разобран или NULL в случае ошибки
 
-  **Форма вызова [`xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L105486):**
+  **Форма вызова [`xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L105485):**
 
   ```lm2
   document.xml\libxml2\xmlLoadACatalog(input_filename)
@@ -907,7 +907,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2768)
 
-  Источник: [catalog.c:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2756) · [catalog.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-78) · [LMX adapter: document.lm2:105478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105478)
+  Источник: [catalog.c:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2756) · [catalog.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-78) · [LMX adapter: document.lm2:105477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105477)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad1d31b887bd4559).
 
@@ -915,13 +915,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L105459)
+- [`document.xml\xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L105458)
 
   Загрузите каталог и сделайте его определения эффективными для loader внешних объектов по умолчанию. Это будет повторяться в SGML CATALOG entries. эта function не является thread-safe, инициализацию каталога желательно выполнять один раз при запуске
 
   **Результат:** 0 в случае успеха -1 в случае ошибки
 
-  **Форма вызова [`xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L105459):**
+  **Форма вызова [`xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L105458):**
 
   ```lm2
   document.xml\libxml2\xmlLoadCatalog(input_filename)
@@ -929,7 +929,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3284)
 
-  Источник: [catalog.c:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3274) · [catalog.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-133) · [LMX adapter: document.lm2:105450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105450)
+  Источник: [catalog.c:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3274) · [catalog.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-133) · [LMX adapter: document.lm2:105449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_79949bad6fcf4061).
 
@@ -937,11 +937,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L105611)
+- [`document.xml\xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L105610)
 
   Загрузите каталоги и сделайте их определения эффективными для внешнего loader объектов по умолчанию. эта function не является thread-safe, инициализацию каталога желательно выполнять один раз при запуске
 
-  **Форма вызова [`xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L105611):**
+  **Форма вызова [`xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L105610):**
 
   ```lm2
   document.xml\libxml2\xmlLoadCatalogs(input_paths)
@@ -949,7 +949,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3320)
 
-  Источник: [catalog.c:3311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3311) · [catalog.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-135) · [LMX adapter: document.lm2:105605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105605)
+  Источник: [catalog.c:3311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3311) · [catalog.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-135) · [LMX adapter: document.lm2:105604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_70a71a2cd5a64975).
 
@@ -957,13 +957,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L105494)
+- [`document.xml\xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L105493)
 
   Загрузите суперкаталог SGML. Он не будет расширять ссылки CATALOG или DELEGATE. Это необходимо только для управления суперкаталогами SGML, например для добавления и удаления записей CATALOG или DELEGATE.
 
   **Результат:** каталог разобран или NULL в случае ошибки
 
-  **Форма вызова [`xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L105494):**
+  **Форма вызова [`xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L105493):**
 
   ```lm2
   document.xml\libxml2\xmlLoadSGMLSuperCatalog(input_filename)
@@ -978,7 +978,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2730)
 
-  Источник: [catalog.c:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2719) · [catalog.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-82) · [LMX adapter: document.lm2:105478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105478)
+  Источник: [catalog.c:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2719) · [catalog.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-82) · [LMX adapter: document.lm2:105477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105477)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1d8f948e88831d2).
 
@@ -986,13 +986,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L105703)
+- [`document.xml\xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L105702)
 
   Операции над заданным каталогом.
 
   **Результат:** xmlCatalog или NULL в случае ошибки.
 
-  **Форма вызова [`xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L105703):**
+  **Форма вызова [`xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L105702):**
 
   ```lm2
   document.xml\libxml2\xmlNewCatalog(input_sgml)
@@ -1009,7 +1009,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3141)
 
-  Источник: [catalog.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3132) · [catalog.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-70) · [LMX adapter: document.lm2:105696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105696)
+  Источник: [catalog.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3132) · [catalog.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-70) · [LMX adapter: document.lm2:105695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105695)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_097fa967d21168a9).
 
@@ -1017,13 +1017,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L105505)
+- [`document.xml\xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L105504)
 
   проанализировать файл XML и построить дерево. Это похоже на #xmlParseFile, за исключением того, что он обходит все поиски по каталогу.
 
   **Результат:** результирующее дерево документа или NULL в случае ошибки
 
-  **Форма вызова [`xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L105505):**
+  **Форма вызова [`xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L105504):**
 
   ```lm2
   document.xml\libxml2\xmlParseCatalogFile(input_filename)
@@ -1038,7 +1038,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [catalog.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-944)
 
-  Источник: [catalog.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-933) · [catalog.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-161) · [LMX adapter: document.lm2:105498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105498)
+  Источник: [catalog.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-933) · [catalog.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=ru#line-161) · [LMX adapter: document.lm2:105497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_843544dfd8c6ed4f).
 
@@ -1053,13 +1053,13 @@ XML Catalog сопоставляет публичные или системны�
 | `ctxt`, `doc`, `ctx` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `name`, `publicId`, `systemId`, `URL`, `ID`, `content`, `type`, `entity` | Имя сущности, публичный/системный идентификатор и содержимое либо базовый URI для загрузки внешней сущности. |
 
-- [`document.xml\xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L109259)
+- [`document.xml\xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L109258)
 
   Добавьте новую сущность во внутреннее подмножество документа.
 
   **Результат:** pointer на сущность или NULL в случае ошибки
 
-  **Форма вызова [`xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L109259):**
+  **Форма вызова [`xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L109258):**
 
   ```lm2
   document.xml\libxml2\xmlAddDocEntity(input_doc input_name input_type input_publicId input_systemId input_content)
@@ -1074,7 +1074,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-370)
 
-  Источник: [entities.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-356) · [entities.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-113) · [LMX adapter: document.lm2:109244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109244)
+  Источник: [entities.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-356) · [entities.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-113) · [LMX adapter: document.lm2:109243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109243)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fbde31efbc5d0b9a).
 
@@ -1082,13 +1082,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L109113)
+- [`document.xml\xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L109112)
 
   Зарегистрируйте новую сущность для этого документа.
 
   **Результат:** error code xmlParserErrors.
 
-  **Форма вызова [`xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L109113):**
+  **Форма вызова [`xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L109112):**
 
   ```lm2
   document.xml\libxml2\xmlAddEntity(input_doc input_extSubset input_name input_type input_publicId input_systemId input_content input_out)
@@ -1103,7 +1103,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-186)
 
-  Источник: [entities.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-170) · [entities.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-104) · [LMX adapter: document.lm2:109094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109094)
+  Источник: [entities.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-170) · [entities.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-104) · [LMX adapter: document.lm2:109093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109093)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c57a4a4765df68f0).
 
@@ -1111,13 +1111,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115978)
+- [`document.xml\xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115977)
 
   Создайте копию таблицы сущностей.
 
   **Результат:** новый xmlEntitiesTable или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115978):**
+  **Форма вызова [`xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115977):**
 
   ```lm2
   document.xml\libxml2\xmlCopyEntitiesTable(input_table)
@@ -1132,7 +1132,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-665)
 
-  Источник: [entities.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-656) · [entities.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-148) · [LMX adapter: document.lm2:115971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115971)
+  Источник: [entities.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-656) · [entities.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-148) · [LMX adapter: document.lm2:115970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5e8043a2db11b06c).
 
@@ -1140,13 +1140,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L114498)
+- [`document.xml\xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L114497)
 
   Создайте и инициализируйте пустую hash table объектов.
 
   **Результат:** только что созданный xmlEntitiesTable или NULL в случае ошибки.
 
-  **Форма вызова [`xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L114498):**
+  **Форма вызова [`xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L114497):**
 
   ```lm2
   document.xml\libxml2\xmlCreateEntitiesTable()
@@ -1161,7 +1161,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-564)
 
-  Источник: [entities.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-556) · [entities.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-145) · [LMX adapter: document.lm2:114491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114491)
+  Источник: [entities.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-556) · [entities.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-145) · [LMX adapter: document.lm2:114490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114490)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c0e51e5b3092e85).
 
@@ -1169,13 +1169,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114988)
+- [`document.xml\xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114987)
 
   Создание context анализатора для внешнего объекта. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции.
 
   **Результат:** новый context parser или NULL
 
-  **Форма вызова [`xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114988):**
+  **Форма вызова [`xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114987):**
 
   ```lm2
   document.xml\libxml2\xmlCreateEntityParserCtxt(input_URL input_ID input_base)
@@ -1190,7 +1190,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parser.c:12408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12408)
 
-  Источник: [parser.c:12395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12395) · [parserInternals.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-274) · [LMX adapter: document.lm2:114978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114978)
+  Источник: [parser.c:12395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12395) · [parserInternals.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-274) · [LMX adapter: document.lm2:114977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114977)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d44b45075a1ef2ea).
 
@@ -1198,11 +1198,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L106758)
+- [`document.xml\xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L106757)
 
   Выводит отладочную информацию для всех объектов, используемых документом.
 
-  **Форма вызова [`xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L106758):**
+  **Форма вызова [`xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L106757):**
 
   ```lm2
   document.xml\libxml2\xmlDebugDumpEntities(input_output input_doc)
@@ -1210,7 +1210,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [debugXML.c:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1341)
 
-  Источник: [debugXML.c:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1334) · [debugXML.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=ru#line-64) · [LMX adapter: document.lm2:106737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106737)
+  Источник: [debugXML.c:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1334) · [debugXML.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=ru#line-64) · [LMX adapter: document.lm2:106736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eee96d4ac2a97c89).
 
@@ -1218,11 +1218,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L108602)
+- [`document.xml\xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L108601)
 
   При этом содержимое таблицы сущностей будет выгружено как определение XML DTD .
 
-  **Форма вызова [`xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L108602):**
+  **Форма вызова [`xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L108601):**
 
   ```lm2
   document.xml\libxml2\xmlDumpEntitiesTable(input_buf input_table)
@@ -1237,7 +1237,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-717)
 
-  Источник: [entities.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-707) · [entities.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-155) · [LMX adapter: document.lm2:108594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108594)
+  Источник: [entities.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-707) · [entities.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-155) · [LMX adapter: document.lm2:108593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108593)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e11269afd4d8ddad).
 
@@ -1245,11 +1245,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L108615)
+- [`document.xml\xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L108614)
 
   При этом содержимое таблицы сущностей будет выгружено как определение XML DTD .
 
-  **Форма вызова [`xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L108615):**
+  **Форма вызова [`xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L108614):**
 
   ```lm2
   document.xml\libxml2\xmlDumpEntityDecl(input_buf input_ent)
@@ -1264,7 +1264,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-681)
 
-  Источник: [entities.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-671) · [entities.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-159) · [LMX adapter: document.lm2:108607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108607)
+  Источник: [entities.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-671) · [entities.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-159) · [LMX adapter: document.lm2:108606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb79e9f89fdcace0).
 
@@ -1272,13 +1272,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L109166)
+- [`document.xml\xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L109165)
 
   Замените специальные символы предопределенными объектами или цифровыми ссылками на символы.
 
   **Результат:** вновь выделенная string с заменами.
 
-  **Форма вызова [`xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L109166):**
+  **Форма вызова [`xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L109165):**
 
   ```lm2
   document.xml\libxml2\xmlEncodeEntitiesReentrant(input_doc input_input)
@@ -1304,7 +1304,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-522)
 
-  Источник: [entities.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-500) · [entities.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-138) · [LMX adapter: document.lm2:109157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109157)
+  Источник: [entities.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-500) · [entities.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-138) · [LMX adapter: document.lm2:109156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109156)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3af3562d1b1ee7e3).
 
@@ -1312,11 +1312,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115967)
+- [`document.xml\xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115966)
 
   Освободите memory, используемую hash table объектов.
 
-  **Форма вызова [`xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115967):**
+  **Форма вызова [`xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115966):**
 
   ```lm2
   document.xml\libxml2\xmlFreeEntitiesTable(input_table)
@@ -1331,7 +1331,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-588)
 
-  Источник: [entities.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-580) · [entities.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-151) · [LMX adapter: document.lm2:115961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115961)
+  Источник: [entities.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-580) · [entities.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-151) · [LMX adapter: document.lm2:115960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c92929dd081cade6).
 
@@ -1339,11 +1339,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L115988)
+- [`document.xml\xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L115987)
 
   Освобождает сущность.
 
-  **Форма вызова [`xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L115988):**
+  **Форма вызова [`xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L115987):**
 
   ```lm2
   document.xml\libxml2\xmlFreeEntity(input_entity)
@@ -1351,7 +1351,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-84)
 
-  Источник: [entities.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-78) · [entities.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-102) · [LMX adapter: document.lm2:115983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115983)
+  Источник: [entities.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-78) · [entities.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-102) · [LMX adapter: document.lm2:115982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115982)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d69dfdac84890da4).
 
@@ -1359,13 +1359,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L107787)
+- [`document.xml\xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L107786)
 
   Найдите общую сущность во внутреннем и внешнем подмножестве `doc`. Также проверяет наличие предопределенных объектов.
 
   **Результат:** pointer на сущность или NULL, если не найден.
 
-  **Форма вызова [`xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L107787):**
+  **Форма вызова [`xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L107786):**
 
   ```lm2
   document.xml\libxml2\xmlGetDocEntity(input_doc input_name)
@@ -1373,7 +1373,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-476)
 
-  Источник: [entities.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-467) · [entities.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-129) · [LMX adapter: document.lm2:107778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107778)
+  Источник: [entities.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-467) · [entities.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-129) · [LMX adapter: document.lm2:107777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_843d83d1883a3f67).
 
@@ -1381,13 +1381,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L114687)
+- [`document.xml\xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L114686)
 
   Получите function разрешения внешних объектов по умолчанию для приложения.
 
   **Результат:** pointer function #xmlExternalEntityLoader
 
-  **Форма вызова [`xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L114687):**
+  **Форма вызова [`xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L114686):**
 
   ```lm2
   document.xml\libxml2\xmlGetExternalEntityLoader()
@@ -1402,7 +1402,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parserInternals.c:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2628)
 
-  Источник: [parserInternals.c:2620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2620) · [parser.h:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1677) · [LMX adapter: document.lm2:114680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114680)
+  Источник: [parserInternals.c:2620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2620) · [parser.h:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1677) · [LMX adapter: document.lm2:114679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114679)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f9a83d01ca80b58a).
 
@@ -1410,13 +1410,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L109201)
+- [`document.xml\xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L109200)
 
   Найдите объект параметра во внутреннем и внешнем подмножестве `doc`.
 
   **Результат:** pointer на сущность или NULL, если не найден.
 
-  **Форма вызова [`xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L109201):**
+  **Форма вызова [`xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L109200):**
 
   ```lm2
   document.xml\libxml2\xmlGetParameterEntity(input_doc input_name)
@@ -1424,7 +1424,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-428)
 
-  Источник: [entities.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-419) · [entities.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-135) · [LMX adapter: document.lm2:109184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109184)
+  Источник: [entities.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-419) · [entities.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-135) · [LMX adapter: document.lm2:109183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109183)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_796c59e50a6db516).
 
@@ -1432,13 +1432,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L115095)
+- [`document.xml\xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L115094)
 
   Найдите предопределенную сущность.
 
   **Результат:** сущность или NULL, если не найден.
 
-  **Форма вызова [`xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L115095):**
+  **Форма вызова [`xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L115094):**
 
   ```lm2
   document.xml\libxml2\xmlGetPredefinedEntity(input_name)
@@ -1458,7 +1458,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-306)
 
-  Источник: [entities.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-299) · [entities.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-127) · [LMX adapter: document.lm2:115088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115088)
+  Источник: [entities.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-299) · [entities.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-127) · [LMX adapter: document.lm2:115087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115087)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_60f6e7f179fb840f).
 
@@ -1466,13 +1466,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105985)
+- [`document.xml\xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105984)
 
   `URL` — имя файла или URL. Если if содержит подстроку "://", предполагается, что это устаревший расширенный IRI. В противном случае он рассматривается как путь к файловой системе.
 
   **Результат:** xmlParserInput или NULL
 
-  **Форма вызова [`xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105985):**
+  **Форма вызова [`xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105984):**
 
   ```lm2
   document.xml\libxml2\xmlLoadExternalEntity(input_URL input_ID input_ctxt)
@@ -1499,7 +1499,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parserInternals.c:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2743)
 
-  Источник: [parserInternals.c:2712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2712) · [parser.h:1679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1679) · [LMX adapter: document.lm2:105974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105974)
+  Источник: [parserInternals.c:2712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2712) · [parser.h:1679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1679) · [LMX adapter: document.lm2:105973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_55a646d247e9f701).
 
@@ -1507,13 +1507,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L109283)
+- [`document.xml\xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L109282)
 
   Создайте новую сущность.
 
   **Результат:** pointer на сущность или NULL в случае ошибки
 
-  **Форма вызова [`xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L109283):**
+  **Форма вызова [`xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L109282):**
 
   ```lm2
   document.xml\libxml2\xmlNewEntity(input_doc input_name input_type input_publicId input_systemId input_content)
@@ -1528,7 +1528,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-396)
 
-  Источник: [entities.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-379) · [entities.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-95) · [LMX adapter: document.lm2:109244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109244)
+  Источник: [entities.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-379) · [entities.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-95) · [LMX adapter: document.lm2:109243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109243)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b8288f2312938b35).
 
@@ -1536,13 +1536,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L111678)
+- [`document.xml\xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L111677)
 
   Создайте новый input stream на основе xmlEntity.
 
   **Результат:** новый input stream или NULL
 
-  **Форма вызова [`xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L111678):**
+  **Форма вызова [`xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L111677):**
 
   ```lm2
   document.xml\libxml2\xmlNewEntityInputStream(input_ctxt input_entity)
@@ -1557,7 +1557,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parserInternals.c:2224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2224)
 
-  Источник: [parserInternals.c:2214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2214) · [parserInternals.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-302) · [LMX adapter: document.lm2:111669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111669)
+  Источник: [parserInternals.c:2214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2214) · [parserInternals.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-302) · [LMX adapter: document.lm2:111668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111668)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25c2ec0b3d246763).
 
@@ -1565,13 +1565,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L105970)
+- [`document.xml\xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L105969)
 
   Определенный loader объектов, отключающий доступ к сети, но по-прежнему разрешающий доступ к локальному каталогу для разрешения.
 
   **Результат:** новый выделенный xmlParserInput или NULL.
 
-  **Форма вызова [`xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L105970):**
+  **Форма вызова [`xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L105969):**
 
   ```lm2
   document.xml\libxml2\xmlNoNetExternalEntityLoader(input_URL input_ID input_ctxt)
@@ -1586,7 +1586,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parserInternals.c:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2582)
 
-  Источник: [parserInternals.c:2570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2570) · [xmlIO.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=ru#line-327) · [LMX adapter: document.lm2:105959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105959)
+  Источник: [parserInternals.c:2570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2570) · [xmlIO.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=ru#line-327) · [LMX adapter: document.lm2:105958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105958)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3d8ca4d26d8c24f2).
 
@@ -1594,13 +1594,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L111437)
+- [`document.xml\xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L111436)
 
   Анализ внешнего общего объекта в существующем context анализа. Внешний общий анализируемый объект считается правильно сформированным, если он соответствует продукту, помеченному extParsedEnt.
 
   **Результат:** 0, если объект правильно сформирован, -1 в случае проблемы с аргументами и error code синтаксического анализатора в противном случае.
 
-  **Форма вызова [`xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L111437):**
+  **Форма вызова [`xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L111436):**
 
   ```lm2
   document.xml\libxml2\xmlParseCtxtExternalEntity(input_ctx input_URL input_ID input_lst)
@@ -1615,7 +1615,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parser.c:11920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11920)
 
-  Источник: [parser.c:11904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11904) · [parser.h:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1584) · [LMX adapter: document.lm2:111424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111424)
+  Источник: [parser.c:11904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11904) · [parser.h:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1584) · [LMX adapter: document.lm2:111423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111423)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7005b4344002d76f).
 
@@ -1623,13 +1623,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L105512)
+- [`document.xml\xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L105511)
 
   Разберите внешний объект XML вне context и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L105512):**
+  **Форма вызова [`xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L105511):**
 
   ```lm2
   document.xml\libxml2\xmlParseEntity(input_filename)
@@ -1650,7 +1650,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parser.c:12390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12390)
 
-  Источник: [parser.c:12373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12373) · [parser.h:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1520) · [LMX adapter: document.lm2:105498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105498)
+  Источник: [parser.c:12373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12373) · [parser.h:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1520) · [LMX adapter: document.lm2:105497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2fa7c4468f174e5e).
 
@@ -1658,11 +1658,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L116591)
+- [`document.xml\xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L116590)
 
   Разобрать объявление сущности. Всегда потребляет '<!'.
 
-  **Форма вызова [`xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L116591):**
+  **Форма вызова [`xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L116590):**
 
   ```lm2
   document.xml\libxml2\xmlParseEntityDecl(input_ctxt)
@@ -1691,7 +1691,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parser.c:5447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5447)
 
-  Источник: [parser.c:5423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5423) · [parserInternals.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-377) · [LMX adapter: document.lm2:116537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116537)
+  Источник: [parser.c:5423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5423) · [parserInternals.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-377) · [LMX adapter: document.lm2:116536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116536)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c2b4ead08016bf2).
 
@@ -1699,11 +1699,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L116827)
+- [`document.xml\xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L116826)
 
   **Результат:** xmlEntity, если он найден, или NULL в противном случае.
 
-  **Форма вызова [`xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L116827):**
+  **Форма вызова [`xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L116826):**
 
   ```lm2
   document.xml\libxml2\xmlParseEntityRef(input_ctxt)
@@ -1718,7 +1718,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parser.c:7530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-7530)
 
-  Источник: [parser.c:7523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-7523) · [parserInternals.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-425) · [LMX adapter: document.lm2:116821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116821)
+  Источник: [parser.c:7523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-7523) · [parserInternals.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-425) · [LMX adapter: document.lm2:116820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116820)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd9a566aff0f77f6).
 
@@ -1726,13 +1726,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L111543)
+- [`document.xml\xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L111542)
 
   Анализ значения для объявлений ENTITY
 
   **Результат:** EntityValue, проанализированный с заменой ссылки или NULL
 
-  **Форма вызова [`xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L111543):**
+  **Форма вызова [`xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L111542):**
 
   ```lm2
   document.xml\libxml2\xmlParseEntityValue(input_ctxt input_orig)
@@ -1750,7 +1750,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parser.c:3647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-3647)
 
-  Источник: [parser.c:3634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-3634) · [parserInternals.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-343) · [LMX adapter: document.lm2:111534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111534)
+  Источник: [parser.c:3634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-3634) · [parserInternals.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-343) · [LMX adapter: document.lm2:111533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25173f0af46ddca3).
 
@@ -1758,13 +1758,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L109801)
+- [`document.xml\xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L109800)
 
   Анализ внешнего общего объекта. Внешний общий анализируемый объект считается правильно сформированным, если он соответствует продукту с меткой extParsedEnt.
 
   **Результат:** 0, если объект правильно сформирован, -1 в случае проблемы с аргументами и error code синтаксического анализатора в противном случае.
 
-  **Форма вызова [`xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L109801):**
+  **Форма вызова [`xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L109800):**
 
   ```lm2
   document.xml\libxml2\xmlParseExternalEntity(input_doc input_sax input_user_data input_depth input_URL input_ID input_lst)
@@ -1783,7 +1783,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parser.c:11973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11973)
 
-  Источник: [parser.c:11949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11949) · [parser.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1575) · [LMX adapter: document.lm2:109782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109782)
+  Источник: [parser.c:11949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11949) · [parser.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1575) · [LMX adapter: document.lm2:109781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109781)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f385bdecab13f9a).
 
@@ -1791,11 +1791,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107065)
+- [`document.xml\xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107064)
 
   Определение сущности было проанализировано
 
-  **Форма вызова [`xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107065):**
+  **Форма вызова [`xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107064):**
 
   ```lm2
   document.xml\libxml2\xmlSAX2EntityDecl(input_ctx input_name input_type input_publicId input_systemId input_content)
@@ -1803,7 +1803,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [SAX2.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-520)
 
-  Источник: [SAX2.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-509) · [SAX2.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-66) · [LMX adapter: document.lm2:107051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107051)
+  Источник: [SAX2.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-509) · [SAX2.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-66) · [LMX adapter: document.lm2:107050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107050)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8f41acc9cb9c62fc).
 
@@ -1811,13 +1811,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L106972)
+- [`document.xml\xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L106971)
 
   Получить сущность по имени
 
   **Результат:** xmlEntity, если найден.
 
-  **Форма вызова [`xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L106972):**
+  **Форма вызова [`xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L106971):**
 
   ```lm2
   document.xml\libxml2\xmlSAX2GetEntity(input_ctx input_name)
@@ -1825,7 +1825,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [SAX2.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-453)
 
-  Источник: [SAX2.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-445) · [SAX2.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-55) · [LMX adapter: document.lm2:106963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106963)
+  Источник: [SAX2.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-445) · [SAX2.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-55) · [LMX adapter: document.lm2:106962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_57ec6985ef5a6228).
 
@@ -1833,13 +1833,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L106980)
+- [`document.xml\xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L106979)
 
   Получить объект parameter по имени
 
   **Результат:** xmlEntity, если найден.
 
-  **Форма вызова [`xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L106980):**
+  **Форма вызова [`xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L106979):**
 
   ```lm2
   document.xml\libxml2\xmlSAX2GetParameterEntity(input_ctx input_name)
@@ -1847,7 +1847,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [SAX2.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-497)
 
-  Источник: [SAX2.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-489) · [SAX2.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-58) · [LMX adapter: document.lm2:106963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106963)
+  Источник: [SAX2.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-489) · [SAX2.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-58) · [LMX adapter: document.lm2:106962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1c9353fee3578c16).
 
@@ -1855,13 +1855,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L107110)
+- [`document.xml\xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L107109)
 
   Это используется только для загрузки DTD. Предпочтительный способ установки пользовательских преобразователей — #xmlCtxtSetResourceLoader.
 
   **Результат:** вход parser.
 
-  **Форма вызова [`xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L107110):**
+  **Форма вызова [`xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L107109):**
 
   ```lm2
   document.xml\libxml2\xmlSAX2ResolveEntity(input_ctx input_publicId input_systemId)
@@ -1869,7 +1869,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [SAX2.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-394)
 
-  Источник: [SAX2.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-384) · [SAX2.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-61) · [LMX adapter: document.lm2:107100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107100)
+  Источник: [SAX2.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-384) · [SAX2.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-61) · [LMX adapter: document.lm2:107099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_051e20c268cda768).
 
@@ -1877,11 +1877,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107225)
+- [`document.xml\xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107224)
 
   Что делать, если анализируется неразобранное объявление объекта
 
-  **Форма вызова [`xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107225):**
+  **Форма вызова [`xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107224):**
 
   ```lm2
   document.xml\libxml2\xmlSAX2UnparsedEntityDecl(input_ctx input_name input_publicId input_systemId input_notationName)
@@ -1889,7 +1889,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [SAX2.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-766)
 
-  Источник: [SAX2.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-756) · [SAX2.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-91) · [LMX adapter: document.lm2:107215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107215)
+  Источник: [SAX2.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-756) · [SAX2.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-91) · [LMX adapter: document.lm2:107214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107214)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1b34fa161afb3f9).
 
@@ -1897,13 +1897,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L112196)
+- [`document.xml\xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L112195)
 
   Разберите внешний объект XML вне context и постройте дерево. Он использует данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L112196):**
+  **Форма вызова [`xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L112195):**
 
   ```lm2
   document.xml\libxml2\xmlSAXParseEntity(input_sax input_filename)
@@ -1924,7 +1924,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parser.c:12341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12341)
 
-  Источник: [parser.c:12321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12321) · [parser.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1516) · [LMX adapter: document.lm2:112186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112186)
+  Источник: [parser.c:12321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12321) · [parser.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1516) · [LMX adapter: document.lm2:112185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-112185)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_081fb6d8c61f1944).
 
@@ -1932,11 +1932,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L117974)
+- [`document.xml\xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L117973)
 
   Обработка внешних сущностей фактически реализована в xmlIO.
 
-  **Форма вызова [`xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L117974):**
+  **Форма вызова [`xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L117973):**
 
   ```lm2
   document.xml\libxml2\xmlSetExternalEntityLoader(input_f)
@@ -1954,7 +1954,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parserInternals.c:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2616)
 
-  Источник: [parserInternals.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2606) · [parser.h:1670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1670) · [LMX adapter: document.lm2:117969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117969)
+  Источник: [parserInternals.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2606) · [parser.h:1670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1670) · [LMX adapter: document.lm2:117968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117968)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2496e55456346fad).
 
@@ -1962,9 +1962,9 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111405)
+- [`document.xml\xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111404)
 
-  **Форма вызова [`xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111405):**
+  **Форма вызова [`xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111404):**
 
   ```lm2
   document.xml\libxml2\xmlStringDecodeEntities(input_ctxt input_str input_what input_end input_end2 input_end3)
@@ -1972,7 +1972,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parser.c:2823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-2823)
 
-  Источник: [parserInternals.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-490) · [LMX adapter: document.lm2:111391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111391) · [parserInternals.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-493) · [LMX adapter: document.lm2:111391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111391)
+  Источник: [parserInternals.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-490) · [LMX adapter: document.lm2:111390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111390) · [parserInternals.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-493) · [LMX adapter: document.lm2:111390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111390)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_963e1e2115358ba5).
 
@@ -1980,9 +1980,9 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111386)
+- [`document.xml\xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111385)
 
-  **Форма вызова [`xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111386):**
+  **Форма вызова [`xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111385):**
 
   ```lm2
   document.xml\libxml2\xmlStringLenDecodeEntities(input_ctxt input_str input_len input_what input_end input_end2 input_end3)
@@ -1990,7 +1990,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parser.c:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-2797)
 
-  Источник: [parserInternals.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-501) · [LMX adapter: document.lm2:111371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111371)
+  Источник: [parserInternals.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=ru#line-501) · [LMX adapter: document.lm2:111370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-111370)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a1ff2af3a272d8f4).
 
@@ -1998,13 +1998,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L105813)
+- [`document.xml\xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L105812)
 
   Установите и верните предыдущее значение для поддержки сущностей по умолчанию.
 
   **Результат:** последнее значение 0 для отсутствия замены, 1 для замены.
 
-  **Форма вызова [`xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L105813):**
+  **Форма вызова [`xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L105812):**
 
   ```lm2
   document.xml\libxml2\xmlSubstituteEntitiesDefault(input_val)
@@ -2019,7 +2019,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [parserInternals.c:3714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3714)
 
-  Источник: [parserInternals.c:3704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3704) · [parser.h:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1415) · [LMX adapter: document.lm2:105794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105794)
+  Источник: [parserInternals.c:3704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3704) · [parser.h:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1415) · [LMX adapter: document.lm2:105793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105793)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0000c583b0508da9).
 
@@ -2027,13 +2027,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105779)
+- [`document.xml\xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105778)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова [`xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105779):**
+  **Форма вызова [`xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105778):**
 
   ```lm2
   document.xml\libxml2\xmlThrDefSubstituteEntitiesDefaultValue(input_v)
@@ -2048,7 +2048,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [globals.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1052)
 
-  Источник: [globals.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1044) · [parser.h:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1429) · [LMX adapter: document.lm2:105718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105718)
+  Источник: [globals.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1044) · [parser.h:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=ru#line-1429) · [LMX adapter: document.lm2:105717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f7145269d39e963).
 
@@ -2063,13 +2063,13 @@ XML Catalog сопоставляет публичные или системны�
 | `ctxt`, `doc`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `doc`, `flags`, `tree`, `data`, `handler`, `node`, `func`, `loader` | Документ/поддерево для XInclude, флаги обработки и загрузчик с пользовательскими данными. Loader возвращает вход внешнего документа. |
 
-- [`document.xml\xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L114419)
+- [`document.xml\xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L114418)
 
   Подпрограмму обнаружения по умолчанию можно переопределить, они вызывают callback обнаружения по умолчанию.
 
   **Результат:** текущая function или NULL;
 
-  **Форма вызова [`xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L114419):**
+  **Форма вызова [`xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L114418):**
 
   ```lm2
   document.xml\libxml2\xlinkGetDefaultDetect()
@@ -2100,7 +2100,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xlink.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-69)
 
-  Источник: [xlink.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-61) · [xlink.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=ru#line-161) · [LMX adapter: document.lm2:114412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114412)
+  Источник: [xlink.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-61) · [xlink.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=ru#line-161) · [LMX adapter: document.lm2:114411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114411)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2276a243e749ca88).
 
@@ -2108,13 +2108,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L114478)
+- [`document.xml\xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L114477)
 
   Подпрограммы для установки/получения обработчиков по умолчанию.
 
   **Результат:** текущее значение xlinkHandler.
 
-  **Форма вызова [`xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L114478):**
+  **Форма вызова [`xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L114477):**
 
   ```lm2
   document.xml\libxml2\xlinkGetDefaultHandler()
@@ -2131,7 +2131,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xlink.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-44)
 
-  Источник: [xlink.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-36) · [xlink.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=ru#line-173) · [LMX adapter: document.lm2:114471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114471)
+  Источник: [xlink.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-36) · [xlink.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=ru#line-173) · [LMX adapter: document.lm2:114470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114470)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f13928b393602cf7).
 
@@ -2139,13 +2139,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L109502)
+- [`document.xml\xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L109501)
 
   Сам модуль обнаружения ссылок.
 
   **Результат:** xlinkType узла (XLINK_TYPE_NONE, если ссылка не обнаружена.
 
-  **Форма вызова [`xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L109502):**
+  **Форма вызова [`xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L109501):**
 
   ```lm2
   document.xml\libxml2\xlinkIsLink(input_doc input_node)
@@ -2163,7 +2163,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xlink.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-107)
 
-  Источник: [xlink.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-92) · [xlink.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=ru#line-183) · [LMX adapter: document.lm2:109493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109493)
+  Источник: [xlink.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-92) · [xlink.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=ru#line-183) · [LMX adapter: document.lm2:109492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6fb82afcdc6cd20c).
 
@@ -2171,11 +2171,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L117877)
+- [`document.xml\xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L117876)
 
   Установите процедуру обнаружения xlink по умолчанию
 
-  **Форма вызова [`xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L117877):**
+  **Форма вызова [`xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L117876):**
 
   ```lm2
   document.xml\libxml2\xlinkSetDefaultDetect(input_func)
@@ -2190,7 +2190,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xlink.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-81)
 
-  Источник: [xlink.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-73) · [xlink.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=ru#line-171) · [LMX adapter: document.lm2:117871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117871)
+  Источник: [xlink.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-73) · [xlink.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=ru#line-171) · [LMX adapter: document.lm2:117870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117870)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_474f7490d29d38f2).
 
@@ -2198,11 +2198,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L115563)
+- [`document.xml\xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L115562)
 
   Установите обработчики xlink по умолчанию
 
-  **Форма вызова [`xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L115563):**
+  **Форма вызова [`xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L115562):**
 
   ```lm2
   document.xml\libxml2\xlinkSetDefaultHandler(input_handler)
@@ -2217,7 +2217,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xlink.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-57)
 
-  Источник: [xlink.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-49) · [xlink.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=ru#line-181) · [LMX adapter: document.lm2:115557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115557)
+  Источник: [xlink.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-49) · [xlink.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=ru#line-181) · [LMX adapter: document.lm2:115556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36d9fc72e660c58d).
 
@@ -2225,9 +2225,9 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L107774)
+- [`document.xml\xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L107773)
 
-  **Форма вызова [`xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L107774):**
+  **Форма вызова [`xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L107773):**
 
   ```lm2
   document.xml\libxml2\xmlEncodeSpecialChars(input_doc input_input)
@@ -2235,7 +2235,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [entities.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-548)
 
-  Источник: [entities.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-141) · [LMX adapter: document.lm2:107767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107767)
+  Источник: [entities.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=ru#line-141) · [LMX adapter: document.lm2:107766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107766)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_33d3379b2bfc2fb2).
 
@@ -2243,11 +2243,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L117790)
+- [`document.xml\xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L117789)
 
   Освободите context XInclude
 
-  **Форма вызова [`xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L117790):**
+  **Форма вызова [`xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L117789):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeFreeContext(input_ctxt)
@@ -2255,7 +2255,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-281)
 
-  Источник: [xinclude.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-275) · [xinclude.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-112) · [LMX adapter: document.lm2:117785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117785)
+  Источник: [xinclude.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-275) · [xinclude.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-112) · [LMX adapter: document.lm2:117784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117784)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7afb7be9afdb3b06).
 
@@ -2263,11 +2263,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117781)
+- [`document.xml\xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117780)
 
   **Результат:** последний error code.
 
-  **Форма вызова [`xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117781):**
+  **Форма вызова [`xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117780):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeGetLastError(input_ctxt)
@@ -2282,7 +2282,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-1978)
 
-  Источник: [xinclude.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-1971) · [xinclude.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-110) · [LMX adapter: document.lm2:117775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117775)
+  Источник: [xinclude.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-1971) · [xinclude.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-110) · [LMX adapter: document.lm2:117774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64ba0307348ee735).
 
@@ -2290,13 +2290,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L115890)
+- [`document.xml\xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L115889)
 
   контекстная обработка
 
   **Результат:** новый набор
 
-  **Форма вызова [`xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L115890):**
+  **Форма вызова [`xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L115889):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeNewContext(input_doc)
@@ -2311,7 +2311,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-258)
 
-  Источник: [xinclude.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-251) · [xinclude.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-93) · [LMX adapter: document.lm2:115883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115883)
+  Источник: [xinclude.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-251) · [xinclude.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-93) · [LMX adapter: document.lm2:115882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115882)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b1f76d10f91fca44).
 
@@ -2319,13 +2319,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L115857)
+- [`document.xml\xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L115856)
 
   автономная обработка
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L115857):**
+  **Форма вызова [`xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L115856):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeProcess(input_doc)
@@ -2340,7 +2340,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:2126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2126)
 
-  Источник: [xinclude.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2118) · [xinclude.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-72) · [LMX adapter: document.lm2:115850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115850)
+  Источник: [xinclude.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2118) · [xinclude.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-72) · [LMX adapter: document.lm2:115849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115849)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fe3a5f8bf493eb1d).
 
@@ -2348,13 +2348,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L109048)
+- [`document.xml\xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L109047)
 
   Реализуйте замену XInclude в документе XML `doc`.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L109048):**
+  **Форма вызова [`xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L109047):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeProcessFlags(input_doc input_flags)
@@ -2362,7 +2362,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:2114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2114)
 
-  Источник: [xinclude.c:2105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2105) · [xinclude.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-78) · [LMX adapter: document.lm2:109039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109039)
+  Источник: [xinclude.c:2105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2105) · [xinclude.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-78) · [LMX adapter: document.lm2:109038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_54f835528add937a).
 
@@ -2370,13 +2370,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L109089)
+- [`document.xml\xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L109088)
 
   Реализуйте замену XInclude в документе XML `doc`.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L109089):**
+  **Форма вызова [`xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L109088):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeProcessFlagsData(input_doc input_flags input_data)
@@ -2384,7 +2384,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2094)
 
-  Источник: [xinclude.c:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2083) · [xinclude.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-81) · [LMX adapter: document.lm2:109077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109077)
+  Источник: [xinclude.c:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2083) · [xinclude.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-81) · [LMX adapter: document.lm2:109076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-109076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_804314a11c15a16a).
 
@@ -2392,13 +2392,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L114016)
+- [`document.xml\xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L114015)
 
   Реализуйте замену XInclude для данного поддерева, повторно используя информацию и данные, поступающие из данного context.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L114016):**
+  **Форма вызова [`xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L114015):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeProcessNode(input_ctxt input_tree)
@@ -2406,7 +2406,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:2180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2180)
 
-  Источник: [xinclude.c:2170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2170) · [xinclude.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-114) · [LMX adapter: document.lm2:114006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114006)
+  Источник: [xinclude.c:2170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2170) · [xinclude.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-114) · [LMX adapter: document.lm2:114005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114005)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ca24df80b2efd99).
 
@@ -2414,13 +2414,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L116368)
+- [`document.xml\xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L116367)
 
   Реализуйте замену XInclude для данного поддерева.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L116368):**
+  **Форма вызова [`xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L116367):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeProcessTree(input_tree)
@@ -2428,7 +2428,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:2166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2166)
 
-  Источник: [xinclude.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2158) · [xinclude.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-89) · [LMX adapter: document.lm2:116361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116361)
+  Источник: [xinclude.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2158) · [xinclude.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-89) · [LMX adapter: document.lm2:116360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-116360)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_09be2b1e7c486444).
 
@@ -2436,13 +2436,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L110578)
+- [`document.xml\xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L110577)
 
   Реализуйте замену XInclude для данного поддерева.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L110578):**
+  **Форма вызова [`xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L110577):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeProcessTreeFlags(input_tree input_flags)
@@ -2450,7 +2450,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2139)
 
-  Источник: [xinclude.c:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2130) · [xinclude.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-91) · [LMX adapter: document.lm2:110569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-110569)
+  Источник: [xinclude.c:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2130) · [xinclude.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-91) · [LMX adapter: document.lm2:110568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-110568)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb00ba9e08a6f1dd).
 
@@ -2458,13 +2458,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L110595)
+- [`document.xml\xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L110594)
 
   Реализуйте замену XInclude на узле XML `tree`.
 
   **Результат:** 0, если замена не была произведена, -1, если какая-то обработка завершилась неудачно или количество выполненных замен.
 
-  **Форма вызова [`xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L110595):**
+  **Форма вызова [`xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L110594):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeProcessTreeFlagsData(input_tree input_flags input_data)
@@ -2472,7 +2472,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:2062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2062)
 
-  Источник: [xinclude.c:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2050) · [xinclude.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-85) · [LMX adapter: document.lm2:110583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-110583)
+  Источник: [xinclude.c:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2050) · [xinclude.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-85) · [LMX adapter: document.lm2:110582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-110582)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3cde7367f71fb5ab).
 
@@ -2480,11 +2480,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L114045)
+- [`document.xml\xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L114044)
 
   Зарегистрируйте callback, которая будет вызываться при ошибках и предупреждениях. Если обработчик — NULL, обработчик ошибок будет деактивирован.
 
-  **Форма вызова [`xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L114045):**
+  **Форма вызова [`xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L114044):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeSetErrorHandler(input_ctxt input_handler input_data)
@@ -2499,7 +2499,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-1994)
 
-  Источник: [xinclude.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-1984) · [xinclude.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-102) · [LMX adapter: document.lm2:114035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114035)
+  Источник: [xinclude.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-1984) · [xinclude.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-102) · [LMX adapter: document.lm2:114034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114034)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25211cfa64b2d51d).
 
@@ -2507,13 +2507,13 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L114001)
+- [`document.xml\xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L114000)
 
   Установите flag, используемые для дальнейшей обработки ресурсов XML.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L114001):**
+  **Форма вызова [`xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L114000):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeSetFlags(input_ctxt input_flags)
@@ -2521,7 +2521,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2028)
 
-  Источник: [xinclude.c:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2020) · [xinclude.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-99) · [LMX adapter: document.lm2:113992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-113992)
+  Источник: [xinclude.c:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2020) · [xinclude.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-99) · [LMX adapter: document.lm2:113991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-113991)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad6a8e4b00b6af49).
 
@@ -2529,11 +2529,11 @@ XML Catalog сопоставляет публичные или системны�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L114030)
+- [`document.xml\xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L114029)
 
   Зарегистрируйте callback, которая будет вызываться для загрузки включенных документов.
 
-  **Форма вызова [`xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L114030):**
+  **Форма вызова [`xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L114029):**
 
   ```lm2
   document.xml\libxml2\xmlXIncludeSetResourceLoader(input_ctxt input_loader input_data)
@@ -2548,7 +2548,7 @@ XML Catalog сопоставляет публичные или системны�
 
   **Реализация C:** [xinclude.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2012)
 
-  Источник: [xinclude.c:2002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2002) · [xinclude.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-106) · [LMX adapter: document.lm2:114021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114021)
+  Источник: [xinclude.c:2002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2002) · [xinclude.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=ru#line-106) · [LMX adapter: document.lm2:114020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114020)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_90b0d45d45b785d7).
 

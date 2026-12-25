@@ -98,11 +98,11 @@ Note On and Note Off fall between the boundaries of one audio block. The voice i
 SystemsFixtures provides MIDI containing one note. Its onset and release events are read first.
 
 ```lmx
-first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
-Standard\assert(first != 0 && first\type = TinySoundFontNative.TML_NOTE_ON() && first\time = 0)
-Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
-Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative.TML_NOTE_OFF() && first\next\time = 500)
-Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
+first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(more_systems_media.SystemsFixtures\midi[0]) length(more_systems_media.SystemsFixtures\midi))
+standard.assert(first != 0 && first\type = media_tinysoundfont.TML_NOTE_ON() && first\time = 0)
+standard.assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
+standard.assert(first\next != 0 && first\next\type = media_tinysoundfont.TML_NOTE_OFF() && first\next\time = 500)
+standard.assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
 ```
 
 Key sixty starts at zero and is released at 500 ms. No waveform is stored here; the selected instrument determines the release tail.
@@ -133,8 +133,8 @@ TinySoundFont in the next quotation performs the software-synthesizer role using
 first points to a loaded MIDI list, an event sequence. Counters and time variables are already declared to inspect its properties.
 
 ```lmx
-Standard\assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
-Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
+standard.assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
+standard.assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
 audio.TinySoundFont\tml_free(first)
 ```
 

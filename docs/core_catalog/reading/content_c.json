@@ -1243,14 +1243,14 @@
             {
               "path": "docs/core_catalog/bindings/video.lm2",
               "symbol": "video\\pl_mpeg\\plm_get_framerate",
-              "line": 3717
+              "line": 3716
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/video.lm2",
               "symbol": "video\\pl_mpeg\\plm_get_framerate",
-              "line": 3717
+              "line": 3716
             }
           ]
         },
@@ -1278,14 +1278,14 @@
             {
               "path": "docs/core_catalog/bindings/video.lm2",
               "symbol": "video\\pl_mpeg\\plm_frame_to_rgb",
-              "line": 3310
+              "line": 3309
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/video.lm2",
               "symbol": "video\\pl_mpeg\\plm_frame_to_rgb",
-              "line": 3310
+              "line": 3309
             }
           ]
         },
@@ -1313,14 +1313,14 @@
             {
               "path": "docs/core_catalog/bindings/video.lm2",
               "symbol": "video\\nestegg\\nestegg_sniff_webm",
-              "line": 2376
+              "line": 2375
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/video.lm2",
               "symbol": "video\\nestegg\\nestegg_sniff_webm",
-              "line": 2376
+              "line": 2375
             }
           ]
         },

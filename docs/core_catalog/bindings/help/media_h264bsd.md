@@ -53,13 +53,13 @@ i32 abs ( i32 a )
 
 **Native result:** `i32`.
 
-**Call shape [`abs`](../video.lm2#L17):**
+**Call shape [`abs`](../video.lm2#L16):**
 
 ```lm2
 video.h264bsd\abs(input_a)
 ```
 
-Source: [h264bsd_util.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-178) · [LMX adapter: video.lm2:12](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-12)
+Source: [h264bsd_util.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-178) · [LMX adapter: video.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-11)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -83,13 +83,13 @@ i32 clip ( i32 x , i32 y , i32 z )
 
 **Native result:** `i32`.
 
-**Call shape [`clip`](../video.lm2#L28):**
+**Call shape [`clip`](../video.lm2#L27):**
 
 ```lm2
 video.h264bsd\clip(input_x input_y input_z)
 ```
 
-Source: [h264bsd_util.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-179) · [LMX adapter: video.lm2:21](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-21)
+Source: [h264bsd_util.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-179) · [LMX adapter: video.lm2:20](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-20)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -120,7 +120,7 @@ MEMORY_ALLOCATION_ERROR     failure in memory allocation
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdActivateParamSets`](../video.lm2#L680):**
+**Call shape [`h264bsdActivateParamSets`](../video.lm2#L679):**
 
 ```lm2
 video.h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
@@ -155,7 +155,7 @@ none
 
 **C implementation:** [h264bsd_storage.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-297)
 
-Source: [h264bsd_storage.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-265) · [h264bsd_storage.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-164) · [LMX adapter: video.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-667)
+Source: [h264bsd_storage.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-265) · [h264bsd_storage.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-164) · [LMX adapter: video.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-666)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -205,7 +205,7 @@ u8 * h264bsdAllocateDpbImage ( dpbStorage_t * dpb )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdAllocateDpbImage`](../video.lm2#L1452):**
+**Call shape [`h264bsdAllocateDpbImage`](../video.lm2#L1451):**
 
 ```lm2
 video.h264bsd\h264bsdAllocateDpbImage(input_dpb)
@@ -225,7 +225,7 @@ positions for decoding of current picture
 
 **C implementation:** [h264bsd_dpb.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-878)
 
-Source: [h264bsd_dpb.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-863) · [h264bsd_dpb.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-120) · [LMX adapter: video.lm2:1444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1444)
+Source: [h264bsd_dpb.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-863) · [h264bsd_dpb.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-120) · [LMX adapter: video.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1443)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -256,7 +256,7 @@ PARAM_SET_ERROR     invalid param set usage
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L770):**
+**Call shape [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L769):**
 
 ```lm2
 video.h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
@@ -295,7 +295,7 @@ access unit boundary, FALSE otherwise
 
 **C implementation:** [h264bsd_storage.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-626)
 
-Source: [h264bsd_storage.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-591) · [h264bsd_storage.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-168) · [LMX adapter: video.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-756)
+Source: [h264bsd_storage.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-591) · [h264bsd_storage.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-168) · [LMX adapter: video.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-755)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -326,7 +326,7 @@ HANTRO_NOK              invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L860):**
+**Call shape [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L859):**
 
 ```lm2
 video.h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
@@ -357,7 +357,7 @@ deltaPicOrderCnt        values are stored here
 
 **C implementation:** [h264bsd_slice_header.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1158)
 
-Source: [h264bsd_slice_header.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1132) · [h264bsd_slice_header.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-166) · [LMX adapter: video.lm2:843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-843)
+Source: [h264bsd_slice_header.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1132) · [h264bsd_slice_header.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-166) · [LMX adapter: video.lm2:842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-842)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -387,7 +387,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L819):**
+**Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L818):**
 
 ```lm2
 video.h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
@@ -416,7 +416,7 @@ deltaPicOrderCntBottom  value is stored here
 
 **C implementation:** [h264bsd_slice_header.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1051)
 
-Source: [h264bsd_slice_header.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1027) · [h264bsd_slice_header.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-160) · [LMX adapter: video.lm2:805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-805)
+Source: [h264bsd_slice_header.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1027) · [h264bsd_slice_header.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-160) · [LMX adapter: video.lm2:804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-804)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -445,7 +445,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckFrameNum`](../video.lm2#L1079):**
+**Call shape [`h264bsdCheckFrameNum`](../video.lm2#L1078):**
 
 ```lm2
 video.h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
@@ -473,7 +473,7 @@ frameNum        value is stored here
 
 **C implementation:** [h264bsd_slice_header.c:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-791)
 
-Source: [h264bsd_slice_header.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-768) · [h264bsd_slice_header.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-143) · [LMX adapter: video.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1067)
+Source: [h264bsd_slice_header.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-768) · [h264bsd_slice_header.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-143) · [LMX adapter: video.lm2:1066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1066)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -505,7 +505,7 @@ a reference picture
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckGapsInFrameNum`](../video.lm2#L134):**
+**Call shape [`h264bsdCheckGapsInFrameNum`](../video.lm2#L133):**
 
 ```lm2
 video.h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
@@ -537,7 +537,7 @@ pictures with sliding window marking process
 
 **C implementation:** [h264bsd_dpb.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1245)
 
-Source: [h264bsd_dpb.c:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1216) · [h264bsd_dpb.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-140) · [LMX adapter: video.lm2:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-121)
+Source: [h264bsd_dpb.c:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1216) · [h264bsd_dpb.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-140) · [LMX adapter: video.lm2:120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-120)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -567,7 +567,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckIdrPicId`](../video.lm2#L1062):**
+**Call shape [`h264bsdCheckIdrPicId`](../video.lm2#L1061):**
 
 ```lm2
 video.h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
@@ -596,7 +596,7 @@ idrPicId        value is stored here
 
 **C implementation:** [h264bsd_slice_header.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-866)
 
-Source: [h264bsd_slice_header.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-842) · [h264bsd_slice_header.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-148) · [LMX adapter: video.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1048)
+Source: [h264bsd_slice_header.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-842) · [h264bsd_slice_header.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-148) · [LMX adapter: video.lm2:1047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1047)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -626,7 +626,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L838):**
+**Call shape [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L837):**
 
 ```lm2
 video.h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
@@ -655,7 +655,7 @@ picOrderCntLsb  value is stored here
 
 **C implementation:** [h264bsd_slice_header.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-951)
 
-Source: [h264bsd_slice_header.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-927) · [h264bsd_slice_header.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-154) · [LMX adapter: video.lm2:824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-824)
+Source: [h264bsd_slice_header.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-927) · [h264bsd_slice_header.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-154) · [LMX adapter: video.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-823)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -683,7 +683,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckPpsId`](../video.lm2#L955):**
+**Call shape [`h264bsdCheckPpsId`](../video.lm2#L954):**
 
 ```lm2
 video.h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
@@ -710,7 +710,7 @@ picParamSetId   value is stored here
 
 **C implementation:** [h264bsd_slice_header.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-731)
 
-Source: [h264bsd_slice_header.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-709) · [h264bsd_slice_header.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-141) · [LMX adapter: video.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-945)
+Source: [h264bsd_slice_header.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-709) · [h264bsd_slice_header.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-141) · [LMX adapter: video.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-944)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -738,7 +738,7 @@ u32 h264bsdCheckPriorPicsFlag ( u32 * noOutputOfPriorPicsFlag , const strmData_t
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdCheckPriorPicsFlag`](../video.lm2#L1099):**
+**Call shape [`h264bsdCheckPriorPicsFlag`](../video.lm2#L1098):**
 
 ```lm2
 video.h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
@@ -746,7 +746,7 @@ video.h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStr
 
 **C implementation:** [h264bsd_slice_header.c:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1400)
 
-Source: [h264bsd_slice_header.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1399) · [h264bsd_slice_header.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-180) · [LMX adapter: video.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1084)
+Source: [h264bsd_slice_header.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1399) · [h264bsd_slice_header.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-180) · [LMX adapter: video.lm2:1083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1083)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -777,7 +777,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckRedundantPicCnt`](../video.lm2#L881):**
+**Call shape [`h264bsdCheckRedundantPicCnt`](../video.lm2#L880):**
 
 ```lm2
 video.h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
@@ -807,7 +807,7 @@ redundantPicCnt value is stored here
 
 **C implementation:** [h264bsd_slice_header.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1262)
 
-Source: [h264bsd_slice_header.c:1237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1237) · [h264bsd_slice_header.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-173) · [LMX adapter: video.lm2:865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-865)
+Source: [h264bsd_slice_header.c:1237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1237) · [h264bsd_slice_header.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-173) · [LMX adapter: video.lm2:864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-864)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -834,7 +834,7 @@ u32 h264bsdCheckValidParamSets ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCheckValidParamSets`](../video.lm2#L1513):**
+**Call shape [`h264bsdCheckValidParamSets`](../video.lm2#L1512):**
 
 ```lm2
 video.h264bsd\h264bsdCheckValidParamSets(input_pStorage)
@@ -855,7 +855,7 @@ pStorage    pointer to storage structure
 
 **C implementation:** [h264bsd_decoder.c:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-864)
 
-Source: [h264bsd_decoder.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-847) · [h264bsd_decoder.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-82) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
+Source: [h264bsd_decoder.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-847) · [h264bsd_decoder.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-82) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1504)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -878,13 +878,13 @@ u32 h264bsdClearMbLayer ( macroblockLayer_t * pMbLayer , u32 size )
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdClearMbLayer`](../video.lm2#L283):**
+**Call shape [`h264bsdClearMbLayer`](../video.lm2#L282):**
 
 ```lm2
 video.h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 ```
 
-Source: [h264bsd_macroblock_layer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-208) · [LMX adapter: video.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-276)
+Source: [h264bsd_macroblock_layer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-208) · [LMX adapter: video.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-275)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -909,7 +909,7 @@ u32 h264bsdCompareSeqParamSets ( seqParamSet_t * pSps1 , seqParamSet_t * pSps2 )
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdCompareSeqParamSets`](../video.lm2#L1500):**
+**Call shape [`h264bsdCompareSeqParamSets`](../video.lm2#L1499):**
 
 ```lm2
 video.h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
@@ -937,7 +937,7 @@ Outputs:
 
 **C implementation:** [h264bsd_seq_param_set.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-509)
 
-Source: [h264bsd_seq_param_set.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-492) · [h264bsd_seq_param_set.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=en#line-84) · [LMX adapter: video.lm2:1493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1493)
+Source: [h264bsd_seq_param_set.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-492) · [h264bsd_seq_param_set.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=en#line-84) · [LMX adapter: video.lm2:1492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1492)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -962,7 +962,7 @@ void h264bsdComputeSliceGroupMap ( storage_t * pStorage , u32 sliceGroupChangeCy
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdComputeSliceGroupMap`](../video.lm2#L662):**
+**Call shape [`h264bsdComputeSliceGroupMap`](../video.lm2#L661):**
 
 ```lm2
 video.h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
@@ -988,7 +988,7 @@ none
 
 **C implementation:** [h264bsd_storage.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-576)
 
-Source: [h264bsd_storage.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-556) · [h264bsd_storage.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-165) · [LMX adapter: video.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-654)
+Source: [h264bsd_storage.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-556) · [h264bsd_storage.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-165) · [LMX adapter: video.lm2:653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-653)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1016,7 +1016,7 @@ u32 h264bsdConceal ( storage_t * pStorage , image_t * currImage , u32 sliceType 
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdConceal`](../video.lm2#L487):**
+**Call shape [`h264bsdConceal`](../video.lm2#L486):**
 
 ```lm2
 video.h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
@@ -1085,7 +1085,7 @@ currImage       concealed macroblocks will be written here
 
 **C implementation:** [h264bsd_conceal.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=en#line-124)
 
-Source: [h264bsd_conceal.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=en#line-61) · [h264bsd_conceal.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.h&lang=en#line-52) · [LMX adapter: video.lm2:476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-476)
+Source: [h264bsd_conceal.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=en#line-61) · [h264bsd_conceal.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.h&lang=en#line-52) · [LMX adapter: video.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-475)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1112,7 +1112,7 @@ void h264bsdConvertToBGRA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdConvertToBGRA`](../video.lm2#L1407):**
+**Call shape [`h264bsdConvertToBGRA`](../video.lm2#L1406):**
 
 ```lm2
 video.h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
@@ -1143,7 +1143,7 @@ pOutput     pointer to the buffer where the BGRA data will be written
 
 **C implementation:** [h264bsd_decoder.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1244)
 
-Source: [h264bsd_decoder.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1219) · [h264bsd_decoder.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-92) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1396)
+Source: [h264bsd_decoder.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1219) · [h264bsd_decoder.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-92) · [LMX adapter: video.lm2:1395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1395)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1170,7 +1170,7 @@ void h264bsdConvertToRGBA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdConvertToRGBA`](../video.lm2#L1417):**
+**Call shape [`h264bsdConvertToRGBA`](../video.lm2#L1416):**
 
 ```lm2
 video.h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
@@ -1201,7 +1201,7 @@ pOutput     pointer to the buffer where the RGBA data will be written
 
 **C implementation:** [h264bsd_decoder.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1163)
 
-Source: [h264bsd_decoder.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1138) · [h264bsd_decoder.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-91) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1396)
+Source: [h264bsd_decoder.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1138) · [h264bsd_decoder.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-91) · [LMX adapter: video.lm2:1395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1395)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1228,7 +1228,7 @@ void h264bsdConvertToYCbCrA ( u32 width , u32 height , u8 * data , u32 * pOutput
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdConvertToYCbCrA`](../video.lm2#L1427):**
+**Call shape [`h264bsdConvertToYCbCrA`](../video.lm2#L1426):**
 
 ```lm2
 video.h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
@@ -1258,7 +1258,7 @@ pOutput     pointer to the buffer where the YCbCrA data will be written
 
 **C implementation:** [h264bsd_decoder.c:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1324)
 
-Source: [h264bsd_decoder.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1300) · [h264bsd_decoder.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-93) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1396)
+Source: [h264bsd_decoder.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1300) · [h264bsd_decoder.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-93) · [LMX adapter: video.lm2:1395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1395)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1285,7 +1285,7 @@ u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCountLeadingZeros`](../video.lm2#L1723):**
+**Call shape [`h264bsdCountLeadingZeros`](../video.lm2#L1722):**
 
 ```lm2
 video.h264bsd\h264bsdCountLeadingZeros(input_value input_length)
@@ -1311,7 +1311,7 @@ none
 
 **C implementation:** [h264bsd_util.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-81)
 
-Source: [h264bsd_util.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-61) · [h264bsd_util.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-166) · [LMX adapter: video.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1714)
+Source: [h264bsd_util.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-61) · [h264bsd_util.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-166) · [LMX adapter: video.lm2:1713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1713)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1340,7 +1340,7 @@ void h264bsdCroppingParams ( storage_t * pStorage , u32 * croppingFlag , u32 * l
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdCroppingParams`](../video.lm2#L602):**
+**Call shape [`h264bsdCroppingParams`](../video.lm2#L601):**
 
 ```lm2
 video.h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
@@ -1369,7 +1369,7 @@ height          height of the image after cropping is stored here
 
 **C implementation:** [h264bsd_decoder.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-970)
 
-Source: [h264bsd_decoder.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-947) · [h264bsd_decoder.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-78) · [LMX adapter: video.lm2:590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-590)
+Source: [h264bsd_decoder.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-947) · [h264bsd_decoder.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-78) · [LMX adapter: video.lm2:589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-589)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1405,7 +1405,7 @@ activate param sets
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecode`](../video.lm2#L624):**
+**Call shape [`h264bsdDecode`](../video.lm2#L623):**
 
 ```lm2
 video.h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
@@ -1442,7 +1442,7 @@ here
 
 **C implementation:** [h264bsd_decoder.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-152)
 
-Source: [h264bsd_decoder.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-115) · [h264bsd_decoder.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-65) · [LMX adapter: video.lm2:607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-607)
+Source: [h264bsd_decoder.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-115) · [h264bsd_decoder.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-65) · [LMX adapter: video.lm2:606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-606)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1471,7 +1471,7 @@ HANTRO_NOK      failure, no valid code word found
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1003):**
+**Call shape [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1002):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
@@ -1500,7 +1500,7 @@ value           decoded code word is stored here
 
 **C implementation:** [h264bsd_vlc.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-302)
 
-Source: [h264bsd_vlc.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-278) · [h264bsd_vlc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-57) · [LMX adapter: video.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-991)
+Source: [h264bsd_vlc.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-278) · [h264bsd_vlc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-57) · [LMX adapter: video.lm2:990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-990)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1528,7 +1528,7 @@ HANTRO_NOK      failure, no valid code word found
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeExpGolombSigned`](../video.lm2#L695):**
+**Call shape [`h264bsdDecodeExpGolombSigned`](../video.lm2#L694):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
@@ -1562,7 +1562,7 @@ value           decoded code word is stored here
 
 **C implementation:** [h264bsd_vlc.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-232)
 
-Source: [h264bsd_vlc.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-203) · [h264bsd_vlc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-55) · [LMX adapter: video.lm2:685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-685)
+Source: [h264bsd_vlc.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-203) · [h264bsd_vlc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-55) · [LMX adapter: video.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-684)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1591,7 +1591,7 @@ HANTRO_NOK      failure, no valid code word found
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L987):**
+**Call shape [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L986):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
@@ -1628,7 +1628,7 @@ value           decoded code word is stored here
 
 **C implementation:** [h264bsd_vlc.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-365)
 
-Source: [h264bsd_vlc.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-333) · [h264bsd_vlc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-60) · [LMX adapter: video.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-974)
+Source: [h264bsd_vlc.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-333) · [h264bsd_vlc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-60) · [LMX adapter: video.lm2:973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-973)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1657,7 +1657,7 @@ with BIG_CODE_NUM
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L969):**
+**Call shape [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L968):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
@@ -1695,7 +1695,7 @@ codeNum         decoded code word is stored here
 
 **C implementation:** [h264bsd_vlc.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-105)
 
-Source: [h264bsd_vlc.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-71) · [h264bsd_vlc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-53) · [LMX adapter: video.lm2:959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-959)
+Source: [h264bsd_vlc.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-71) · [h264bsd_vlc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-53) · [LMX adapter: video.lm2:958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-958)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1723,13 +1723,13 @@ MoreSystemsH264Golomb:
             value := 99
             expected := 0
         while: expected < 3
-            Standard\assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative.HANTRO_OK())
-            Standard\assert(value = expected)
+            standard.assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = media_h264bsd.HANTRO_OK())
+            standard.assert(value = expected)
             expected += 1
-        Standard\assert(stream\strmBuffReadBits = 7)
-        Standard\assert(video.h264bsd\h264bsdGetBits(@stream 1) = 0)
-        Standard\assert(stream\strmBuffReadBits = 8)
-        Standard\puts("Exp-Golomb values = 0, 1, 2; bits = 7")
+        standard.assert(stream\strmBuffReadBits = 7)
+        standard.assert(video.h264bsd\h264bsdGetBits(@stream 1) = 0)
+        standard.assert(stream\strmBuffReadBits = 8)
+        standard.puts("Exp-Golomb values = 0, 1, 2; bits = 7")
         return: 0
 ```
 
@@ -1767,7 +1767,7 @@ HANTRO_NOK    error in macroblock decoding
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeMacroblock`](../video.lm2#L350):**
+**Call shape [`h264bsdDecodeMacroblock`](../video.lm2#L349):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
@@ -1799,7 +1799,7 @@ currImage     decoded macroblock is written into output image
 
 **C implementation:** [h264bsd_macroblock_layer.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-965)
 
-Source: [h264bsd_macroblock_layer.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-938) · [h264bsd_macroblock_layer.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-200) · [LMX adapter: video.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-327)
+Source: [h264bsd_macroblock_layer.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-938) · [h264bsd_macroblock_layer.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-200) · [LMX adapter: video.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-326)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1830,7 +1830,7 @@ HANTRO_NOK        end of stream or error in stream
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeMacroblockLayer`](../video.lm2#L736):**
+**Call shape [`h264bsdDecodeMacroblockLayer`](../video.lm2#L735):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
@@ -1857,7 +1857,7 @@ pMbLayer          stores the macroblock data parsed from stream
 
 **C implementation:** [h264bsd_macroblock_layer.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-134)
 
-Source: [h264bsd_macroblock_layer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-112) · [h264bsd_macroblock_layer.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-191) · [LMX adapter: video.lm2:720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-720)
+Source: [h264bsd_macroblock_layer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-112) · [h264bsd_macroblock_layer.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-191) · [LMX adapter: video.lm2:719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-719)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1885,7 +1885,7 @@ HANTRO_NOK      invalid NAL unit header information
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeNalUnit`](../video.lm2#L751):**
+**Call shape [`h264bsdDecodeNalUnit`](../video.lm2#L750):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
@@ -1909,7 +1909,7 @@ pNalUnit        NAL unit header information is stored here
 
 **C implementation:** [h264bsd_nal_unit.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=en#line-69)
 
-Source: [h264bsd_nal_unit.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=en#line-50) · [h264bsd_nal_unit.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.h&lang=en#line-74) · [LMX adapter: video.lm2:741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-741)
+Source: [h264bsd_nal_unit.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=en#line-50) · [h264bsd_nal_unit.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.h&lang=en#line-74) · [LMX adapter: video.lm2:740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-740)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -1938,7 +1938,7 @@ i32 h264bsdDecodePicOrderCnt ( pocStorage_t * poc , seqParamSet_t * sps , sliceH
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodePicOrderCnt`](../video.lm2#L471):**
+**Call shape [`h264bsdDecodePicOrderCnt`](../video.lm2#L470):**
 
 ```lm2
 video.h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
@@ -1974,7 +1974,7 @@ poc         results stored here for computation of next POC
 
 **C implementation:** [h264bsd_pic_order_cnt.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=en#line-80)
 
-Source: [h264bsd_pic_order_cnt.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=en#line-50) · [h264bsd_pic_order_cnt.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.h&lang=en#line-65) · [LMX adapter: video.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-458)
+Source: [h264bsd_pic_order_cnt.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=en#line-50) · [h264bsd_pic_order_cnt.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.h&lang=en#line-65) · [LMX adapter: video.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-457)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2003,7 +2003,7 @@ MEMORY_ALLOCATION_ERROR for memory allocation failure
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodePicParamSet`](../video.lm2#L785):**
+**Call shape [`h264bsdDecodePicParamSet`](../video.lm2#L784):**
 
 ```lm2
 video.h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
@@ -2037,7 +2037,7 @@ pPicParamSet    decoded information is stored here
 
 **C implementation:** [h264bsd_pic_param_set.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=en#line-90)
 
-Source: [h264bsd_pic_param_set.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=en#line-59) · [h264bsd_pic_param_set.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.h&lang=en#line-74) · [LMX adapter: video.lm2:775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-775)
+Source: [h264bsd_pic_param_set.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=en#line-59) · [h264bsd_pic_param_set.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.h&lang=en#line-74) · [LMX adapter: video.lm2:774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-774)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2070,7 +2070,7 @@ HANTRO_NOK            end of stream or error in stream
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L715):**
+**Call shape [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L714):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
@@ -2097,7 +2097,7 @@ coeffLevel            stores decoded coefficient levels
 
 **C implementation:** [h264bsd_cavlc.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=en#line-749)
 
-Source: [h264bsd_cavlc.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=en#line-724) · [h264bsd_cavlc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.h&lang=en#line-52) · [LMX adapter: video.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-700)
+Source: [h264bsd_cavlc.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=en#line-724) · [h264bsd_cavlc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.h&lang=en#line-52) · [LMX adapter: video.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-699)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2124,7 +2124,7 @@ u32 h264bsdDecodeSeiMessage ( strmData_t * pStrmData , seqParamSet_t * pSeqParam
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdDecodeSeiMessage`](../video.lm2#L899):**
+**Call shape [`h264bsdDecodeSeiMessage`](../video.lm2#L898):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
@@ -2148,7 +2148,7 @@ Outputs:
 
 **C implementation:** [h264bsd_sei.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=en#line-179)
 
-Source: [h264bsd_sei.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=en#line-166) · [h264bsd_sei.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.h&lang=en#line-246) · [LMX adapter: video.lm2:886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-886)
+Source: [h264bsd_sei.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=en#line-166) · [h264bsd_sei.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.h&lang=en#line-246) · [LMX adapter: video.lm2:885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-885)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2177,7 +2177,7 @@ MEMORY_ALLOCATION_ERROR for memory allocation failure
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeSeqParamSet`](../video.lm2#L800):**
+**Call shape [`h264bsdDecodeSeqParamSet`](../video.lm2#L799):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
@@ -2205,7 +2205,7 @@ pSeqParamSet    decoded information is stored here
 
 **C implementation:** [h264bsd_seq_param_set.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-84)
 
-Source: [h264bsd_seq_param_set.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-60) · [h264bsd_seq_param_set.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=en#line-81) · [LMX adapter: video.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-790)
+Source: [h264bsd_seq_param_set.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-60) · [h264bsd_seq_param_set.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=en#line-81) · [LMX adapter: video.lm2:789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-789)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2235,7 +2235,7 @@ HANTRO_NOK      invalid stream data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeSliceData`](../video.lm2#L940):**
+**Call shape [`h264bsdDecodeSliceData`](../video.lm2#L939):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
@@ -2270,7 +2270,7 @@ is updated here
 
 **C implementation:** [h264bsd_slice_data.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-86)
 
-Source: [h264bsd_slice_data.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-56) · [h264bsd_slice_data.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=en#line-54) · [LMX adapter: video.lm2:925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-925)
+Source: [h264bsd_slice_data.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-56) · [h264bsd_slice_data.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=en#line-54) · [LMX adapter: video.lm2:924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-924)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2298,7 +2298,7 @@ void h264bsdDecodeSliceGroupMap ( u32 * map , picParamSet_t * pps , u32 sliceGro
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1116):**
+**Call shape [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1115):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
@@ -2328,7 +2328,7 @@ map                     slice group map is stored here
 
 **C implementation:** [h264bsd_slice_group_map.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=en#line-504)
 
-Source: [h264bsd_slice_group_map.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=en#line-480) · [h264bsd_slice_group_map.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.h&lang=en#line-53) · [LMX adapter: video.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1104)
+Source: [h264bsd_slice_group_map.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=en#line-480) · [h264bsd_slice_group_map.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.h&lang=en#line-53) · [LMX adapter: video.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1103)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2359,7 +2359,7 @@ HANTRO_NOK      invalid stream data or end of stream
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeSliceHeader`](../video.lm2#L920):**
+**Call shape [`h264bsdDecodeSliceHeader`](../video.lm2#L919):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
@@ -2386,7 +2386,7 @@ pSliceHeader    decoded data is stored here
 
 **C implementation:** [h264bsd_slice_header.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-96)
 
-Source: [h264bsd_slice_header.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-74) · [h264bsd_slice_header.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-135) · [LMX adapter: video.lm2:904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-904)
+Source: [h264bsd_slice_header.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-74) · [h264bsd_slice_header.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-135) · [LMX adapter: video.lm2:903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-903)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2414,7 +2414,7 @@ HANTRO_NOK      invalid stream data or end of stream
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDecodeVuiParameters`](../video.lm2#L1019):**
+**Call shape [`h264bsdDecodeVuiParameters`](../video.lm2#L1018):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
@@ -2438,7 +2438,7 @@ pVuiParameters  decoded information is stored here
 
 **C implementation:** [h264bsd_vui.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=en#line-82)
 
-Source: [h264bsd_vui.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=en#line-63) · [h264bsd_vui.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.h&lang=en#line-127) · [LMX adapter: video.lm2:1008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1008)
+Source: [h264bsd_vui.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=en#line-63) · [h264bsd_vui.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.h&lang=en#line-127) · [LMX adapter: video.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1007)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2465,7 +2465,7 @@ display
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdDpbOutputPicture`](../video.lm2#L1440):**
+**Call shape [`h264bsdDpbOutputPicture`](../video.lm2#L1439):**
 
 ```lm2
 video.h264bsd\h264bsdDpbOutputPicture(input_dpb)
@@ -2483,7 +2483,7 @@ Function to get next display order picture from the output buffer.
 
 **C implementation:** [h264bsd_dpb.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1473)
 
-Source: [h264bsd_dpb.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1460) · [h264bsd_dpb.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-143) · [LMX adapter: video.lm2:1432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1432)
+Source: [h264bsd_dpb.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1460) · [h264bsd_dpb.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-143) · [LMX adapter: video.lm2:1431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1431)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2513,7 +2513,7 @@ HANTRO_NOK      error in byte stream
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdExtractNalUnit`](../video.lm2#L1391):**
+**Call shape [`h264bsdExtractNalUnit`](../video.lm2#L1390):**
 
 ```lm2
 video.h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
@@ -2547,7 +2547,7 @@ readBytes       number of bytes "consumed" from the stream buffer
 
 **C implementation:** [h264bsd_byte_stream.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=en#line-81)
 
-Source: [h264bsd_byte_stream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=en#line-52) · [h264bsd_byte_stream.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.h&lang=en#line-51) · [LMX adapter: video.lm2:1377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1377)
+Source: [h264bsd_byte_stream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=en#line-52) · [h264bsd_byte_stream.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.h&lang=en#line-51) · [LMX adapter: video.lm2:1376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1376)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2577,7 +2577,7 @@ void h264bsdFillBlock ( u8 * ref , u8 * fill , i32 x0 , i32 y0 , u32 width , u32
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFillBlock`](../video.lm2#L1271):**
+**Call shape [`h264bsdFillBlock`](../video.lm2#L1270):**
 
 ```lm2
 video.h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
@@ -2610,7 +2610,7 @@ fill              pointer to array where output block is written
 
 **C implementation:** [h264bsd_reconstruct.c:2244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2244)
 
-Source: [h264bsd_reconstruct.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2222) · [h264bsd_reconstruct.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-72) · [LMX adapter: video.lm2:1256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1256)
+Source: [h264bsd_reconstruct.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2222) · [h264bsd_reconstruct.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-72) · [LMX adapter: video.lm2:1255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1255)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2636,7 +2636,7 @@ void h264bsdFillRow7 ( u8 * ref , u8 * fill , i32 left , i32 center , i32 right 
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFillRow7`](../video.lm2#L1168):**
+**Call shape [`h264bsdFillRow7`](../video.lm2#L1167):**
 
 ```lm2
 video.h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
@@ -2665,7 +2665,7 @@ fill      pointer where samples are stored
 
 **C implementation:** [h264bsd_reconstruct.c:2192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2192)
 
-Source: [h264bsd_reconstruct.c:2174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2174) · [h264bsd_reconstruct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-203) · [LMX adapter: video.lm2:1158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1158)
+Source: [h264bsd_reconstruct.c:2174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2174) · [h264bsd_reconstruct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-203) · [LMX adapter: video.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1157)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2686,7 +2686,7 @@ void h264bsdFilterPicture ( image_t * image , mbStorage_t * mb )
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFilterPicture`](../video.lm2#L213):**
+**Call shape [`h264bsdFilterPicture`](../video.lm2#L212):**
 
 ```lm2
 video.h264bsd\h264bsdFilterPicture(input_image input_mb)
@@ -2694,7 +2694,7 @@ video.h264bsd\h264bsdFilterPicture(input_image input_mb)
 
 **C implementation — source variants:** [h264bsd_deblocking.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=en#line-575) · [h264bsd_deblocking.c:1775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=en#line-1775)
 
-Source: [h264bsd_deblocking.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.h&lang=en#line-52) · [LMX adapter: video.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-207)
+Source: [h264bsd_deblocking.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.h&lang=en#line-52) · [LMX adapter: video.lm2:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-206)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2722,7 +2722,7 @@ END_OF_STREAM   not enough bits left
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdFlushBits`](../video.lm2#L1034):**
+**Call shape [`h264bsdFlushBits`](../video.lm2#L1033):**
 
 ```lm2
 video.h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
@@ -2747,7 +2747,7 @@ none
 
 **C implementation:** [h264bsd_stream.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-189)
 
-Source: [h264bsd_stream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-169) · [h264bsd_stream.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-63) · [LMX adapter: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1024)
+Source: [h264bsd_stream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-169) · [h264bsd_stream.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-63) · [LMX adapter: video.lm2:1023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1023)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2769,7 +2769,7 @@ void h264bsdFlushBuffer ( storage_t * pStorage )
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFlushBuffer`](../video.lm2#L1580):**
+**Call shape [`h264bsdFlushBuffer`](../video.lm2#L1579):**
 
 ```lm2
 video.h264bsd\h264bsdFlushBuffer(input_pStorage)
@@ -2792,7 +2792,7 @@ pStorage    pointer to storage data structure
 
 **C implementation:** [h264bsd_decoder.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-834)
 
-Source: [h264bsd_decoder.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-822) · [h264bsd_decoder.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-84) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1575)
+Source: [h264bsd_decoder.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-822) · [h264bsd_decoder.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-84) · [LMX adapter: video.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1574)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2814,7 +2814,7 @@ void h264bsdFlushDpb ( dpbStorage_t * dpb )
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFlushDpb`](../video.lm2#L1461):**
+**Call shape [`h264bsdFlushDpb`](../video.lm2#L1460):**
 
 ```lm2
 video.h264bsd\h264bsdFlushDpb(input_dpb)
@@ -2837,7 +2837,7 @@ re-ordering purposes.
 
 **C implementation:** [h264bsd_dpb.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1501)
 
-Source: [h264bsd_dpb.c:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1489) · [h264bsd_dpb.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-145) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1456)
+Source: [h264bsd_dpb.c:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1489) · [h264bsd_dpb.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-145) · [LMX adapter: video.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1455)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2861,7 +2861,7 @@ void h264bsdFree ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdFree`](../video.lm2#L1587):**
+**Call shape [`h264bsdFree`](../video.lm2#L1586):**
 
 ```lm2
 video.h264bsd\h264bsdFree(input_pStorage)
@@ -2885,7 +2885,7 @@ none
 
 **C implementation:** [h264bsd_decoder.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1133)
 
-Source: [h264bsd_decoder.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1115) · [h264bsd_decoder.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-89) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1575)
+Source: [h264bsd_decoder.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1115) · [h264bsd_decoder.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-89) · [LMX adapter: video.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1574)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2907,7 +2907,7 @@ void h264bsdFreeDpb ( dpbStorage_t * dpb )
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdFreeDpb`](../video.lm2#L1467):**
+**Call shape [`h264bsdFreeDpb`](../video.lm2#L1466):**
 
 ```lm2
 video.h264bsd\h264bsdFreeDpb(input_dpb)
@@ -2927,7 +2927,7 @@ Function to free memories reserved for the DPB.
 
 **C implementation:** [h264bsd_dpb.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1524)
 
-Source: [h264bsd_dpb.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1515) · [h264bsd_dpb.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-147) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1456)
+Source: [h264bsd_dpb.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1515) · [h264bsd_dpb.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-147) · [LMX adapter: video.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1455)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -2955,7 +2955,7 @@ END_OF_STREAM if not enough bits left
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdGetBits`](../video.lm2#L1043):**
+**Call shape [`h264bsdGetBits`](../video.lm2#L1042):**
 
 ```lm2
 video.h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
@@ -2980,7 +2980,7 @@ none
 
 **C implementation:** [h264bsd_stream.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-73)
 
-Source: [h264bsd_stream.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-53) · [h264bsd_stream.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-59) · [LMX adapter: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1024)
+Source: [h264bsd_stream.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-53) · [h264bsd_stream.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-59) · [LMX adapter: video.lm2:1023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1023)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3008,7 +3008,7 @@ NULL if not available
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdGetNeighbourMb`](../video.lm2#L298):**
+**Call shape [`h264bsdGetNeighbourMb`](../video.lm2#L297):**
 
 ```lm2
 video.h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
@@ -3034,7 +3034,7 @@ none
 
 **C implementation:** [h264bsd_neighbour.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-199)
 
-Source: [h264bsd_neighbour.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-178) · [h264bsd_neighbour.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-69) · [LMX adapter: video.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-288)
+Source: [h264bsd_neighbour.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-178) · [h264bsd_neighbour.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-69) · [LMX adapter: video.lm2:287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-287)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3059,7 +3059,7 @@ void h264bsdGetNeighbourPels ( image_t * image , u8 * above , u8 * left , u32 mb
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdGetNeighbourPels`](../video.lm2#L241):**
+**Call shape [`h264bsdGetNeighbourPels`](../video.lm2#L240):**
 
 ```lm2
 video.h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
@@ -3080,7 +3080,7 @@ and 'left' arrays.
 
 **C implementation:** [h264bsd_intra_prediction.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-545)
 
-Source: [h264bsd_intra_prediction.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-535) · [h264bsd_intra_prediction.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-64) · [LMX adapter: video.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-231)
+Source: [h264bsd_intra_prediction.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-535) · [h264bsd_intra_prediction.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-64) · [LMX adapter: video.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-230)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3108,7 +3108,7 @@ NULL if invalid index or non-existing picture referred
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdGetRefPicData`](../video.lm2#L116):**
+**Call shape [`h264bsdGetRefPicData`](../video.lm2#L115):**
 
 ```lm2
 video.h264bsd\h264bsdGetRefPicData(input_dpb input_index)
@@ -3127,7 +3127,7 @@ list
 
 **C implementation:** [h264bsd_dpb.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-847)
 
-Source: [h264bsd_dpb.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-833) · [h264bsd_dpb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-122) · [LMX adapter: video.lm2:106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-106)
+Source: [h264bsd_dpb.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-833) · [h264bsd_dpb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-122) · [LMX adapter: video.lm2:105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-105)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3154,7 +3154,7 @@ u32 h264bsdInit ( storage_t * pStorage , u32 noOutputReordering )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInit`](../video.lm2#L650):**
+**Call shape [`h264bsdInit`](../video.lm2#L649):**
 
 ```lm2
 video.h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
@@ -3179,7 +3179,7 @@ pStorage            pointer to initialized storage structure
 
 **C implementation:** [h264bsd_decoder.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-90)
 
-Source: [h264bsd_decoder.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-71) · [h264bsd_decoder.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-64) · [LMX adapter: video.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-641)
+Source: [h264bsd_decoder.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-71) · [h264bsd_decoder.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-64) · [LMX adapter: video.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-640)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3211,7 +3211,7 @@ MEMORY_ALLOCATION_ERROR if memory allocation failed
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInitDpb`](../video.lm2#L153):**
+**Call shape [`h264bsdInitDpb`](../video.lm2#L152):**
 
 ```lm2
 video.h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -3246,7 +3246,7 @@ dpb             pointer to dpb data storage
 
 **C implementation:** [h264bsd_dpb.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-981)
 
-Source: [h264bsd_dpb.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-951) · [h264bsd_dpb.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-102) · [LMX adapter: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-139)
+Source: [h264bsd_dpb.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-951) · [h264bsd_dpb.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-102) · [LMX adapter: video.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-138)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3272,7 +3272,7 @@ void h264bsdInitMbNeighbours ( mbStorage_t * pMbStorage , u32 picWidth , u32 pic
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInitMbNeighbours`](../video.lm2#L453):**
+**Call shape [`h264bsdInitMbNeighbours`](../video.lm2#L452):**
 
 ```lm2
 video.h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
@@ -3302,7 +3302,7 @@ stored here
 
 **C implementation:** [h264bsd_neighbour.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-128)
 
-Source: [h264bsd_neighbour.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-104) · [h264bsd_neighbour.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-66) · [LMX adapter: video.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-444)
+Source: [h264bsd_neighbour.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-104) · [h264bsd_neighbour.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-66) · [LMX adapter: video.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-443)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3326,7 +3326,7 @@ void h264bsdInitRefPicList ( dpbStorage_t * dpb )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInitRefPicList`](../video.lm2#L1474):**
+**Call shape [`h264bsdInitRefPicList`](../video.lm2#L1473):**
 
 ```lm2
 video.h264bsd\h264bsdInitRefPicList(input_dpb)
@@ -3353,7 +3353,7 @@ dpb     'list' field initialized
 
 **C implementation:** [h264bsd_dpb.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1105)
 
-Source: [h264bsd_dpb.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1084) · [h264bsd_dpb.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-118) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1456)
+Source: [h264bsd_dpb.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1084) · [h264bsd_dpb.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-118) · [LMX adapter: video.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1455)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3377,7 +3377,7 @@ void h264bsdInitStorage ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInitStorage`](../video.lm2#L1594):**
+**Call shape [`h264bsdInitStorage`](../video.lm2#L1593):**
 
 ```lm2
 video.h264bsd\h264bsdInitStorage(input_pStorage)
@@ -3402,7 +3402,7 @@ pStorage    initialized data stored here
 
 **C implementation:** [h264bsd_storage.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-87)
 
-Source: [h264bsd_storage.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-68) · [h264bsd_storage.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-158) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1575)
+Source: [h264bsd_storage.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-68) · [h264bsd_storage.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-158) · [LMX adapter: video.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1574)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3434,7 +3434,7 @@ HANTRO_NOK    error in motion vector prediction
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdInterPrediction`](../video.lm2#L322):**
+**Call shape [`h264bsdInterPrediction`](../video.lm2#L321):**
 
 ```lm2
 video.h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
@@ -3467,7 +3467,7 @@ data          prediction is stored here
 
 **C implementation — source variants:** [h264bsd_inter_prediction.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-198) · [h264bsd_inter_prediction.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-361)
 
-Source: [h264bsd_inter_prediction.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-171) · [h264bsd_inter_prediction.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.h&lang=en#line-53) · [LMX adapter: video.lm2:303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-303)
+Source: [h264bsd_inter_prediction.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-171) · [h264bsd_inter_prediction.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.h&lang=en#line-53) · [LMX adapter: video.lm2:302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-302)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3497,7 +3497,7 @@ void h264bsdInterpolateChromaHor ( u8 * pRef , u8 * predPartChroma , i32 x0 , i3
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateChromaHor`](../video.lm2#L1233):**
+**Call shape [`h264bsdInterpolateChromaHor`](../video.lm2#L1232):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3532,7 +3532,7 @@ predPartChroma    pointer where predicted part is written
 
 **C implementation:** [h264bsd_reconstruct.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-109)
 
-Source: [h264bsd_reconstruct.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-86) · [h264bsd_reconstruct.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-83) · [LMX adapter: video.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1218)
+Source: [h264bsd_reconstruct.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-86) · [h264bsd_reconstruct.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-83) · [LMX adapter: video.lm2:1217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1217)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3563,7 +3563,7 @@ void h264bsdInterpolateChromaHorVer ( u8 * ref , u8 * predPartChroma , i32 x0 , 
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1372):**
+**Call shape [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1371):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3586,7 +3586,7 @@ is written to macroblock's chrominance (predPartChroma)
 
 **C implementation:** [h264bsd_reconstruct.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-301)
 
-Source: [h264bsd_reconstruct.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-289) · [h264bsd_reconstruct.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-105) · [LMX adapter: video.lm2:1356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1356)
+Source: [h264bsd_reconstruct.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-289) · [h264bsd_reconstruct.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-105) · [LMX adapter: video.lm2:1355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1355)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3616,7 +3616,7 @@ void h264bsdInterpolateChromaVer ( u8 * pRef , u8 * predPartChroma , i32 x0 , i3
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateChromaVer`](../video.lm2#L1252):**
+**Call shape [`h264bsdInterpolateChromaVer`](../video.lm2#L1251):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3639,7 +3639,7 @@ macroblock's chrominance (predPartChroma)
 
 **C implementation:** [h264bsd_reconstruct.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-205)
 
-Source: [h264bsd_reconstruct.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-193) · [h264bsd_reconstruct.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-94) · [LMX adapter: video.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1237)
+Source: [h264bsd_reconstruct.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-193) · [h264bsd_reconstruct.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-94) · [LMX adapter: video.lm2:1236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1236)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3668,7 +3668,7 @@ void h264bsdInterpolateHorHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 widt
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateHorHalf`](../video.lm2#L1187):**
+**Call shape [`h264bsdInterpolateHorHalf`](../video.lm2#L1186):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3691,7 +3691,7 @@ is written to macroblock array (mb)
 
 **C implementation:** [h264bsd_reconstruct.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-742)
 
-Source: [h264bsd_reconstruct.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-730) · [h264bsd_reconstruct.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-138) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1173)
+Source: [h264bsd_reconstruct.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-730) · [h264bsd_reconstruct.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-138) · [LMX adapter: video.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1172)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3719,7 +3719,7 @@ void h264bsdInterpolateHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 w
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateHorQuarter`](../video.lm2#L1289):**
+**Call shape [`h264bsdInterpolateHorQuarter`](../video.lm2#L1288):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -3727,7 +3727,7 @@ video.h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 
 
 **C implementation:** [h264bsd_reconstruct.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-865)
 
-Source: [h264bsd_reconstruct.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-148) · [LMX adapter: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1275)
+Source: [h264bsd_reconstruct.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-148) · [LMX adapter: video.lm2:1274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1274)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3755,7 +3755,7 @@ void h264bsdInterpolateHorVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateHorVerQuarter`](../video.lm2#L1320):**
+**Call shape [`h264bsdInterpolateHorVerQuarter`](../video.lm2#L1319):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
@@ -3763,7 +3763,7 @@ video.h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_
 
 **C implementation:** [h264bsd_reconstruct.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1003)
 
-Source: [h264bsd_reconstruct.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-159) · [LMX adapter: video.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1306)
+Source: [h264bsd_reconstruct.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-159) · [LMX adapter: video.lm2:1305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1305)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3792,7 +3792,7 @@ void h264bsdInterpolateMidHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 widt
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateMidHalf`](../video.lm2#L1200):**
+**Call shape [`h264bsdInterpolateMidHalf`](../video.lm2#L1199):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3815,7 +3815,7 @@ part is written to macroblock array (mb)
 
 **C implementation:** [h264bsd_reconstruct.c:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1209)
 
-Source: [h264bsd_reconstruct.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1197) · [h264bsd_reconstruct.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-170) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1173)
+Source: [h264bsd_reconstruct.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1197) · [h264bsd_reconstruct.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-170) · [LMX adapter: video.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1172)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3843,7 +3843,7 @@ void h264bsdInterpolateMidHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateMidHorQuarter`](../video.lm2#L1302):**
+**Call shape [`h264bsdInterpolateMidHorQuarter`](../video.lm2#L1301):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -3851,7 +3851,7 @@ video.h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_
 
 **C implementation:** [h264bsd_reconstruct.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1599)
 
-Source: [h264bsd_reconstruct.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-191) · [LMX adapter: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1275)
+Source: [h264bsd_reconstruct.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-191) · [LMX adapter: video.lm2:1274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1274)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3879,7 +3879,7 @@ void h264bsdInterpolateMidVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateMidVerQuarter`](../video.lm2#L1338):**
+**Call shape [`h264bsdInterpolateMidVerQuarter`](../video.lm2#L1337):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3887,7 +3887,7 @@ video.h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_
 
 **C implementation:** [h264bsd_reconstruct.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1395)
 
-Source: [h264bsd_reconstruct.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-180) · [LMX adapter: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1324)
+Source: [h264bsd_reconstruct.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-180) · [LMX adapter: video.lm2:1323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1323)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3916,7 +3916,7 @@ void h264bsdInterpolateVerHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 widt
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateVerHalf`](../video.lm2#L1213):**
+**Call shape [`h264bsdInterpolateVerHalf`](../video.lm2#L1212):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3939,7 +3939,7 @@ is written to macroblock array (mb)
 
 **C implementation:** [h264bsd_reconstruct.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-490)
 
-Source: [h264bsd_reconstruct.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-478) · [h264bsd_reconstruct.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-117) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1173)
+Source: [h264bsd_reconstruct.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-478) · [h264bsd_reconstruct.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-117) · [LMX adapter: video.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1172)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -3967,7 +3967,7 @@ void h264bsdInterpolateVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 w
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdInterpolateVerQuarter`](../video.lm2#L1351):**
+**Call shape [`h264bsdInterpolateVerQuarter`](../video.lm2#L1350):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3975,7 +3975,7 @@ video.h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 
 
 **C implementation:** [h264bsd_reconstruct.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-608)
 
-Source: [h264bsd_reconstruct.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-127) · [LMX adapter: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1324)
+Source: [h264bsd_reconstruct.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-127) · [LMX adapter: video.lm2:1323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1323)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4004,7 +4004,7 @@ u32 h264bsdIntra16x16Prediction ( mbStorage_t * pMb , u8 * data , i32 residual [
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdIntra16x16Prediction`](../video.lm2#L395):**
+**Call shape [`h264bsdIntra16x16Prediction`](../video.lm2#L394):**
 
 ```lm2
 video.h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
@@ -4026,7 +4026,7 @@ stored in macroblock array 'data'.
 
 **C implementation:** [h264bsd_intra_prediction.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-627)
 
-Source: [h264bsd_intra_prediction.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-616) · [h264bsd_intra_prediction.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-58) · [LMX adapter: video.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-379)
+Source: [h264bsd_intra_prediction.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-616) · [h264bsd_intra_prediction.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-58) · [LMX adapter: video.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-378)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4055,7 +4055,7 @@ u32 h264bsdIntra4x4Prediction ( mbStorage_t * pMb , u8 * data , macroblockLayer_
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdIntra4x4Prediction`](../video.lm2#L439):**
+**Call shape [`h264bsdIntra4x4Prediction`](../video.lm2#L438):**
 
 ```lm2
 video.h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
@@ -4078,7 +4078,7 @@ block is stored in 'pMb' structure.
 
 **C implementation:** [h264bsd_intra_prediction.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-701)
 
-Source: [h264bsd_intra_prediction.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-689) · [h264bsd_intra_prediction.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-55) · [LMX adapter: video.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-422)
+Source: [h264bsd_intra_prediction.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-689) · [h264bsd_intra_prediction.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-55) · [LMX adapter: video.lm2:421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-421)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4108,7 +4108,7 @@ u32 h264bsdIntraChromaPrediction ( mbStorage_t * pMb , u8 * data , i32 residual 
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdIntraChromaPrediction`](../video.lm2#L417):**
+**Call shape [`h264bsdIntraChromaPrediction`](../video.lm2#L416):**
 
 ```lm2
 video.h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
@@ -4129,7 +4129,7 @@ into prediction. The resulting chroma pixels are stored in 'data'.
 
 **C implementation:** [h264bsd_intra_prediction.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-845)
 
-Source: [h264bsd_intra_prediction.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-835) · [h264bsd_intra_prediction.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-61) · [LMX adapter: video.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-400)
+Source: [h264bsd_intra_prediction.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-835) · [h264bsd_intra_prediction.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-61) · [LMX adapter: video.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-399)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4161,7 +4161,7 @@ HANTRO_NOK    error in intra prediction
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdIntraPrediction`](../video.lm2#L374):**
+**Call shape [`h264bsdIntraPrediction`](../video.lm2#L373):**
 
 ```lm2
 video.h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
@@ -4195,7 +4195,7 @@ data          current macroblock is stored here
 
 **C implementation:** [h264bsd_intra_prediction.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-478)
 
-Source: [h264bsd_intra_prediction.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-450) · [h264bsd_intra_prediction.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-52) · [LMX adapter: video.lm2:355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-355)
+Source: [h264bsd_intra_prediction.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-450) · [h264bsd_intra_prediction.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-52) · [LMX adapter: video.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-354)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4222,7 +4222,7 @@ FALSE       stream is not byte aligned
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdIsByteAligned`](../video.lm2#L1621):**
+**Call shape [`h264bsdIsByteAligned`](../video.lm2#L1620):**
 
 ```lm2
 video.h264bsd\h264bsdIsByteAligned(input_arg1)
@@ -4246,7 +4246,7 @@ none
 
 **C implementation:** [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-230)
 
-Source: [h264bsd_stream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-211) · [h264bsd_stream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-65) · [LMX adapter: video.lm2:1613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1613) · [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-230)
+Source: [h264bsd_stream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-211) · [h264bsd_stream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-65) · [LMX adapter: video.lm2:1612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1612) · [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-230)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4273,7 +4273,7 @@ HANTRO_FALSE       noup
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdIsEndOfPicture`](../video.lm2#L1521):**
+**Call shape [`h264bsdIsEndOfPicture`](../video.lm2#L1520):**
 
 ```lm2
 video.h264bsd\h264bsdIsEndOfPicture(input_pStorage)
@@ -4305,7 +4305,7 @@ none
 
 **C implementation:** [h264bsd_storage.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-528)
 
-Source: [h264bsd_storage.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-501) · [h264bsd_storage.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-161) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
+Source: [h264bsd_storage.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-501) · [h264bsd_storage.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-161) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1504)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4333,7 +4333,7 @@ FALSE   neighbour is not available
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdIsNeighbourAvailable`](../video.lm2#L1488):**
+**Call shape [`h264bsdIsNeighbourAvailable`](../video.lm2#L1487):**
 
 ```lm2
 video.h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
@@ -4360,7 +4360,7 @@ none
 
 **C implementation:** [h264bsd_neighbour.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-370)
 
-Source: [h264bsd_neighbour.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-348) · [h264bsd_neighbour.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-71) · [LMX adapter: video.lm2:1479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1479)
+Source: [h264bsd_neighbour.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-348) · [h264bsd_neighbour.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-71) · [LMX adapter: video.lm2:1478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1478)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4387,7 +4387,7 @@ HANTRO_FALSE       not starting
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdIsStartOfPicture`](../video.lm2#L1529):**
+**Call shape [`h264bsdIsStartOfPicture`](../video.lm2#L1528):**
 
 ```lm2
 video.h264bsd\h264bsdIsStartOfPicture(input_pStorage)
@@ -4415,7 +4415,7 @@ none
 
 **C implementation:** [h264bsd_storage.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-486)
 
-Source: [h264bsd_storage.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-463) · [h264bsd_storage.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-160) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
+Source: [h264bsd_storage.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-463) · [h264bsd_storage.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-160) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1504)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4449,7 +4449,7 @@ HANTRO_NOK  failure
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdMarkDecRefPic`](../video.lm2#L82):**
+**Call shape [`h264bsdMarkDecRefPic`](../video.lm2#L81):**
 
 ```lm2
 video.h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
@@ -4487,7 +4487,7 @@ dpb         'buffer' modified, possible output frames placed into
 
 **C implementation:** [h264bsd_dpb.c:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-629)
 
-Source: [h264bsd_dpb.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-596) · [h264bsd_dpb.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-130) · [LMX adapter: video.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-60)
+Source: [h264bsd_dpb.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-596) · [h264bsd_dpb.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-130) · [LMX adapter: video.lm2:59](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-59)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4512,7 +4512,7 @@ void h264bsdMarkSliceCorrupted ( storage_t * pStorage , u32 firstMbInSlice )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdMarkSliceCorrupted`](../video.lm2#L637):**
+**Call shape [`h264bsdMarkSliceCorrupted`](../video.lm2#L636):**
 
 ```lm2
 video.h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
@@ -4541,7 +4541,7 @@ pStorage        mbStorage for the corrupted macroblocks updated
 
 **C implementation:** [h264bsd_slice_data.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-298)
 
-Source: [h264bsd_slice_data.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-275) · [h264bsd_slice_data.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=en#line-57) · [LMX adapter: video.lm2:629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-629)
+Source: [h264bsd_slice_data.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-275) · [h264bsd_slice_data.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=en#line-57) · [LMX adapter: video.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-628)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4565,7 +4565,7 @@ u32 h264bsdMatrixCoefficients ( storage_t * pStorage )
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdMatrixCoefficients`](../video.lm2#L1535):**
+**Call shape [`h264bsdMatrixCoefficients`](../video.lm2#L1534):**
 
 ```lm2
 video.h264bsd\h264bsdMatrixCoefficients(input_pStorage)
@@ -4592,7 +4592,7 @@ value of matrix_coefficients if received
 
 **C implementation:** [h264bsd_decoder.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-928)
 
-Source: [h264bsd_decoder.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-912) · [h264bsd_decoder.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-77) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
+Source: [h264bsd_decoder.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-912) · [h264bsd_decoder.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-77) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1504)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4616,7 +4616,7 @@ mbPartPredMode_e h264bsdMbPartPredMode ( mbType_e mbType )
 
 **Native result:** `mbPartPredMode_e`.
 
-**Call shape [`h264bsdMbPartPredMode`](../video.lm2#L39):**
+**Call shape [`h264bsdMbPartPredMode`](../video.lm2#L38):**
 
 ```lm2
 video.h264bsd\h264bsdMbPartPredMode(input_mbType)
@@ -4636,7 +4636,7 @@ Returns the prediction mode of a macroblock type
 
 **C implementation:** [h264bsd_macroblock_layer.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-254)
 
-Source: [h264bsd_macroblock_layer.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-245) · [h264bsd_macroblock_layer.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-206) · [LMX adapter: video.lm2:33](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-33)
+Source: [h264bsd_macroblock_layer.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-245) · [h264bsd_macroblock_layer.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-206) · [LMX adapter: video.lm2:32](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-32)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4663,7 +4663,7 @@ HANTRO_FALSE   no more data
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdMoreRbspData`](../video.lm2#L1644):**
+**Call shape [`h264bsdMoreRbspData`](../video.lm2#L1643):**
 
 ```lm2
 video.h264bsd\h264bsdMoreRbspData(input_strmData)
@@ -4690,7 +4690,7 @@ none
 
 **C implementation:** [h264bsd_util.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-172)
 
-Source: [h264bsd_util.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-150) · [h264bsd_util.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-172) · [LMX adapter: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1636)
+Source: [h264bsd_util.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-150) · [h264bsd_util.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-172) · [LMX adapter: video.lm2:1635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1635)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4716,7 +4716,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockA ( u32 blockIndex )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNeighbour4x4BlockA`](../video.lm2#L1686):**
+**Call shape [`h264bsdNeighbour4x4BlockA`](../video.lm2#L1685):**
 
 ```lm2
 video.h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
@@ -4740,7 +4740,7 @@ Outputs:
 
 **C implementation:** [h264bsd_neighbour.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-242)
 
-Source: [h264bsd_neighbour.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-224) · [h264bsd_neighbour.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-73) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1678)
+Source: [h264bsd_neighbour.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-224) · [h264bsd_neighbour.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-73) · [LMX adapter: video.lm2:1677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1677)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4766,7 +4766,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockB ( u32 blockIndex )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNeighbour4x4BlockB`](../video.lm2#L1694):**
+**Call shape [`h264bsdNeighbour4x4BlockB`](../video.lm2#L1693):**
 
 ```lm2
 video.h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
@@ -4790,7 +4790,7 @@ Outputs:
 
 **C implementation:** [h264bsd_neighbour.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-273)
 
-Source: [h264bsd_neighbour.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-255) · [h264bsd_neighbour.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-74) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1678)
+Source: [h264bsd_neighbour.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-255) · [h264bsd_neighbour.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-74) · [LMX adapter: video.lm2:1677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1677)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4816,7 +4816,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockC ( u32 blockIndex )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNeighbour4x4BlockC`](../video.lm2#L1702):**
+**Call shape [`h264bsdNeighbour4x4BlockC`](../video.lm2#L1701):**
 
 ```lm2
 video.h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
@@ -4840,7 +4840,7 @@ Outputs:
 
 **C implementation:** [h264bsd_neighbour.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-304)
 
-Source: [h264bsd_neighbour.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-286) · [h264bsd_neighbour.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-75) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1678)
+Source: [h264bsd_neighbour.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-286) · [h264bsd_neighbour.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-75) · [LMX adapter: video.lm2:1677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1677)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4866,7 +4866,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockD ( u32 blockIndex )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNeighbour4x4BlockD`](../video.lm2#L1710):**
+**Call shape [`h264bsdNeighbour4x4BlockD`](../video.lm2#L1709):**
 
 ```lm2
 video.h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
@@ -4890,7 +4890,7 @@ Outputs:
 
 **C implementation:** [h264bsd_neighbour.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-335)
 
-Source: [h264bsd_neighbour.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-317) · [h264bsd_neighbour.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-76) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1678)
+Source: [h264bsd_neighbour.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-317) · [h264bsd_neighbour.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-76) · [LMX adapter: video.lm2:1677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1677)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4920,7 +4920,7 @@ group as currMbAddr
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNextMbAddress`](../video.lm2#L1132):**
+**Call shape [`h264bsdNextMbAddress`](../video.lm2#L1131):**
 
 ```lm2
 video.h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
@@ -4946,7 +4946,7 @@ none
 
 **C implementation:** [h264bsd_util.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-219)
 
-Source: [h264bsd_util.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-197) · [h264bsd_util.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-174) · [LMX adapter: video.lm2:1121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1121)
+Source: [h264bsd_util.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-197) · [h264bsd_util.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-174) · [LMX adapter: video.lm2:1120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1120)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -4976,7 +4976,7 @@ NULL if no pictures available for display
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNextOutputPicture`](../video.lm2#L585):**
+**Call shape [`h264bsdNextOutputPicture`](../video.lm2#L584):**
 
 ```lm2
 video.h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -5003,7 +5003,7 @@ will be stored here
 
 **C implementation:** [h264bsd_decoder.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-599)
 
-Source: [h264bsd_decoder.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-577) · [h264bsd_decoder.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-69) · [LMX adapter: video.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-573)
+Source: [h264bsd_decoder.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-577) · [h264bsd_decoder.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-69) · [LMX adapter: video.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-572)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5033,7 +5033,7 @@ NULL if no pictures available for display
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNextOutputPictureBGRA`](../video.lm2#L547):**
+**Call shape [`h264bsdNextOutputPictureBGRA`](../video.lm2#L546):**
 
 ```lm2
 video.h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -5061,7 +5061,7 @@ will be stored here
 
 **C implementation:** [h264bsd_decoder.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-690)
 
-Source: [h264bsd_decoder.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-668) · [h264bsd_decoder.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-71) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-535)
+Source: [h264bsd_decoder.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-668) · [h264bsd_decoder.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-71) · [LMX adapter: video.lm2:534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-534)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5091,7 +5091,7 @@ NULL if no pictures available for display
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNextOutputPictureRGBA`](../video.lm2#L558):**
+**Call shape [`h264bsdNextOutputPictureRGBA`](../video.lm2#L557):**
 
 ```lm2
 video.h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -5119,7 +5119,7 @@ will be stored here
 
 **C implementation:** [h264bsd_decoder.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-648)
 
-Source: [h264bsd_decoder.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-626) · [h264bsd_decoder.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-70) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-535)
+Source: [h264bsd_decoder.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-626) · [h264bsd_decoder.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-70) · [LMX adapter: video.lm2:534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-534)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5149,7 +5149,7 @@ NULL if no pictures available for display
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L569):**
+**Call shape [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L568):**
 
 ```lm2
 video.h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -5177,7 +5177,7 @@ will be stored here
 
 **C implementation:** [h264bsd_decoder.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-732)
 
-Source: [h264bsd_decoder.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-710) · [h264bsd_decoder.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-72) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-535)
+Source: [h264bsd_decoder.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-710) · [h264bsd_decoder.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-72) · [LMX adapter: video.lm2:534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-534)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5201,7 +5201,7 @@ u32 h264bsdNumMbPart ( mbType_e mbType )
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdNumMbPart`](../video.lm2#L49):**
+**Call shape [`h264bsdNumMbPart`](../video.lm2#L48):**
 
 ```lm2
 video.h264bsd\h264bsdNumMbPart(input_mbType)
@@ -5236,7 +5236,7 @@ Returns the amount of macroblock partitions in a macroblock type
 
 **C implementation:** [h264bsd_macroblock_layer.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-282)
 
-Source: [h264bsd_macroblock_layer.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-273) · [h264bsd_macroblock_layer.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-195) · [LMX adapter: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-43)
+Source: [h264bsd_macroblock_layer.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-273) · [h264bsd_macroblock_layer.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-195) · [LMX adapter: video.lm2:42](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-42)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5260,7 +5260,7 @@ u32 h264bsdNumSubMbPart ( subMbType_e subMbType )
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdNumSubMbPart`](../video.lm2#L1673):**
+**Call shape [`h264bsdNumSubMbPart`](../video.lm2#L1672):**
 
 ```lm2
 video.h264bsd\h264bsdNumSubMbPart(input_subMbType)
@@ -5280,7 +5280,7 @@ Returns the amount of sub-partitions in a sub-macroblock type
 
 **C implementation:** [h264bsd_macroblock_layer.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-318)
 
-Source: [h264bsd_macroblock_layer.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-309) · [h264bsd_macroblock_layer.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-196) · [LMX adapter: video.lm2:1667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1667)
+Source: [h264bsd_macroblock_layer.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-309) · [h264bsd_macroblock_layer.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-196) · [LMX adapter: video.lm2:1666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1666)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5307,7 +5307,7 @@ u32 h264bsdPicHeight ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdPicHeight`](../video.lm2#L1543):**
+**Call shape [`h264bsdPicHeight`](../video.lm2#L1542):**
 
 ```lm2
 video.h264bsd\h264bsdPicHeight(input_pStorage)
@@ -5331,7 +5331,7 @@ none
 
 **C implementation:** [h264bsd_decoder.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-806)
 
-Source: [h264bsd_decoder.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-787) · [h264bsd_decoder.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-75) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
+Source: [h264bsd_decoder.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-787) · [h264bsd_decoder.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-75) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1504)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5358,7 +5358,7 @@ u32 h264bsdPicWidth ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdPicWidth`](../video.lm2#L1551):**
+**Call shape [`h264bsdPicWidth`](../video.lm2#L1550):**
 
 ```lm2
 video.h264bsd\h264bsdPicWidth(input_pStorage)
@@ -5397,7 +5397,7 @@ none
 
 **C implementation:** [h264bsd_decoder.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-771)
 
-Source: [h264bsd_decoder.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-752) · [h264bsd_decoder.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-74) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
+Source: [h264bsd_decoder.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-752) · [h264bsd_decoder.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-74) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1504)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5421,7 +5421,7 @@ u32 h264bsdPredModeIntra16x16 ( mbType_e mbType )
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdPredModeIntra16x16`](../video.lm2#L55):**
+**Call shape [`h264bsdPredModeIntra16x16`](../video.lm2#L54):**
 
 ```lm2
 video.h264bsd\h264bsdPredModeIntra16x16(input_mbType)
@@ -5441,7 +5441,7 @@ Returns the prediction mode for intra 16x16 macroblock.
 
 **C implementation:** [h264bsd_macroblock_layer.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-919)
 
-Source: [h264bsd_macroblock_layer.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-910) · [h264bsd_macroblock_layer.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-204) · [LMX adapter: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-43)
+Source: [h264bsd_macroblock_layer.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-910) · [h264bsd_macroblock_layer.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-204) · [LMX adapter: video.lm2:42](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-42)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5471,7 +5471,7 @@ void h264bsdPredictSamples ( u8 * data , mv_t * mv , image_t * refPic , u32 xA ,
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdPredictSamples`](../video.lm2#L1153):**
+**Call shape [`h264bsdPredictSamples`](../video.lm2#L1152):**
 
 ```lm2
 video.h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
@@ -5509,7 +5509,7 @@ partition is stored at correct position
 
 **C implementation:** [h264bsd_reconstruct.c:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1818)
 
-Source: [h264bsd_reconstruct.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1793) · [h264bsd_reconstruct.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-52) · [LMX adapter: video.lm2:1137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1137)
+Source: [h264bsd_reconstruct.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1793) · [h264bsd_reconstruct.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-52) · [LMX adapter: video.lm2:1136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1136)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5539,7 +5539,7 @@ HANTRO_NOK      processed data not in valid range [-512, 511]
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdProcessBlock`](../video.lm2#L202):**
+**Call shape [`h264bsdProcessBlock`](../video.lm2#L201):**
 
 ```lm2
 video.h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
@@ -5569,7 +5569,7 @@ data            processed data
 
 **C implementation:** [h264bsd_transform.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-97)
 
-Source: [h264bsd_transform.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-73) · [h264bsd_transform.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-50) · [LMX adapter: video.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-190)
+Source: [h264bsd_transform.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-73) · [h264bsd_transform.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-50) · [LMX adapter: video.lm2:189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-189)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5594,7 +5594,7 @@ void h264bsdProcessChromaDc ( i32 * data , u32 qp )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdProcessChromaDc`](../video.lm2#L177):**
+**Call shape [`h264bsdProcessChromaDc`](../video.lm2#L176):**
 
 ```lm2
 video.h264bsd\h264bsdProcessChromaDc(input_data input_qp)
@@ -5620,7 +5620,7 @@ data            processed data
 
 **C implementation:** [h264bsd_transform.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-359)
 
-Source: [h264bsd_transform.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-340) · [h264bsd_transform.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-52) · [LMX adapter: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-169)
+Source: [h264bsd_transform.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-340) · [h264bsd_transform.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-52) · [LMX adapter: video.lm2:168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-168)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5645,7 +5645,7 @@ void h264bsdProcessLumaDc ( i32 * data , u32 qp )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdProcessLumaDc`](../video.lm2#L185):**
+**Call shape [`h264bsdProcessLumaDc`](../video.lm2#L184):**
 
 ```lm2
 video.h264bsd\h264bsdProcessLumaDc(input_data input_qp)
@@ -5671,7 +5671,7 @@ data            processed data
 
 **C implementation:** [h264bsd_transform.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-255)
 
-Source: [h264bsd_transform.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-236) · [h264bsd_transform.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-51) · [LMX adapter: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-169)
+Source: [h264bsd_transform.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-236) · [h264bsd_transform.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-51) · [LMX adapter: video.lm2:168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-168)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5695,7 +5695,7 @@ u32 h264bsdProfile ( storage_t * pStorage )
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdProfile`](../video.lm2#L1557):**
+**Call shape [`h264bsdProfile`](../video.lm2#L1556):**
 
 ```lm2
 video.h264bsd\h264bsdProfile(input_pStorage)
@@ -5721,7 +5721,7 @@ profile   current profile
 
 **C implementation:** [h264bsd_decoder.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1084)
 
-Source: [h264bsd_decoder.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1070) · [h264bsd_decoder.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-86) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
+Source: [h264bsd_decoder.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1070) · [h264bsd_decoder.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-86) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1504)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5748,7 +5748,7 @@ HANTRO_NOK     otherwise
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdRbspTrailingBits`](../video.lm2#L1652):**
+**Call shape [`h264bsdRbspTrailingBits`](../video.lm2#L1651):**
 
 ```lm2
 video.h264bsd\h264bsdRbspTrailingBits(input_strmData)
@@ -5775,7 +5775,7 @@ none
 
 **C implementation:** [h264bsd_util.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-124)
 
-Source: [h264bsd_util.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-102) · [h264bsd_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-170) · [LMX adapter: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1636)
+Source: [h264bsd_util.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-102) · [h264bsd_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-170) · [LMX adapter: video.lm2:1635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1635)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5806,7 +5806,7 @@ reordering commands
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdReorderRefPicList`](../video.lm2#L101):**
+**Call shape [`h264bsdReorderRefPicList`](../video.lm2#L100):**
 
 ```lm2
 video.h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
@@ -5836,7 +5836,7 @@ dpb             'list' field of the structure reordered
 
 **C implementation:** [h264bsd_dpb.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-225)
 
-Source: [h264bsd_dpb.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-199) · [h264bsd_dpb.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-124) · [LMX adapter: video.lm2:87](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-87)
+Source: [h264bsd_dpb.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-199) · [h264bsd_dpb.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-124) · [LMX adapter: video.lm2:86](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-86)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5865,7 +5865,7 @@ u32 h264bsdResetDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdResetDpb`](../video.lm2#L164):**
+**Call shape [`h264bsdResetDpb`](../video.lm2#L163):**
 
 ```lm2
 video.h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -5889,7 +5889,7 @@ returns as for h264bsdInitDpb.
 
 **C implementation:** [h264bsd_dpb.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1061)
 
-Source: [h264bsd_dpb.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1048) · [h264bsd_dpb.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-110) · [LMX adapter: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-139)
+Source: [h264bsd_dpb.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1048) · [h264bsd_dpb.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-110) · [LMX adapter: video.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-138)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5913,7 +5913,7 @@ void h264bsdResetStorage ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdResetStorage`](../video.lm2#L1601):**
+**Call shape [`h264bsdResetStorage`](../video.lm2#L1600):**
 
 ```lm2
 video.h264bsd\h264bsdResetStorage(input_pStorage)
@@ -5938,7 +5938,7 @@ none
 
 **C implementation:** [h264bsd_storage.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-441)
 
-Source: [h264bsd_storage.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-421) · [h264bsd_storage.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-159) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1575)
+Source: [h264bsd_storage.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-421) · [h264bsd_storage.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-159) · [LMX adapter: video.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1574)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -5962,7 +5962,7 @@ void h264bsdSampleAspectRatio ( storage_t * pStorage , u32 * sarWidth , u32 * sa
 
 **Native result:** `void`.
 
-**Call shape [`h264bsdSampleAspectRatio`](../video.lm2#L530):**
+**Call shape [`h264bsdSampleAspectRatio`](../video.lm2#L529):**
 
 ```lm2
 video.h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
@@ -5989,7 +5989,7 @@ sarHeight   sample aspect ratio width
 
 **C implementation:** [h264bsd_decoder.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1019)
 
-Source: [h264bsd_decoder.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1003) · [h264bsd_decoder.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-80) · [LMX adapter: video.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-522)
+Source: [h264bsd_decoder.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1003) · [h264bsd_decoder.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-80) · [LMX adapter: video.lm2:521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-521)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -6013,7 +6013,7 @@ void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
 **Result:** none
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdSetCurrImageMbPointers`](../video.lm2#L254):**
+**Call shape [`h264bsdSetCurrImageMbPointers`](../video.lm2#L253):**
 
 ```lm2
 video.h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
@@ -6038,7 +6038,7 @@ none
 
 **C implementation:** [h264bsd_util.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-265)
 
-Source: [h264bsd_util.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-248) · [h264bsd_util.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-176) · [LMX adapter: video.lm2:246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-246)
+Source: [h264bsd_util.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-248) · [h264bsd_util.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-176) · [LMX adapter: video.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-245)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -6064,7 +6064,7 @@ u32 h264bsdShowBits32 ( strmData_t * pStrmData )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdShowBits32`](../video.lm2#L1632):**
+**Call shape [`h264bsdShowBits32`](../video.lm2#L1631):**
 
 ```lm2
 video.h264bsd\h264bsdShowBits32(input_pStrmData)
@@ -6092,7 +6092,7 @@ none
 
 **C implementation:** [h264bsd_stream.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-116)
 
-Source: [h264bsd_stream.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-94) · [h264bsd_stream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-61) · [LMX adapter: video.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1625)
+Source: [h264bsd_stream.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-94) · [h264bsd_stream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-61) · [LMX adapter: video.lm2:1624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1624)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -6116,7 +6116,7 @@ void h264bsdShutdown ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdShutdown`](../video.lm2#L1608):**
+**Call shape [`h264bsdShutdown`](../video.lm2#L1607):**
 
 ```lm2
 video.h264bsd\h264bsdShutdown(input_pStorage)
@@ -6138,7 +6138,7 @@ pStorage    pointer to storage data structure
 
 **C implementation:** [h264bsd_decoder.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-534)
 
-Source: [h264bsd_decoder.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-517) · [h264bsd_decoder.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-67) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1575)
+Source: [h264bsd_decoder.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-517) · [h264bsd_decoder.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-67) · [LMX adapter: video.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1574)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -6166,7 +6166,7 @@ MEMORY_ALLOCATION_ERROR  failure in memory allocation
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdStorePicParamSet`](../video.lm2#L502):**
+**Call shape [`h264bsdStorePicParamSet`](../video.lm2#L501):**
 
 ```lm2
 video.h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
@@ -6193,7 +6193,7 @@ none
 
 **C implementation:** [h264bsd_storage.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-210)
 
-Source: [h264bsd_storage.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-188) · [h264bsd_storage.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-163) · [LMX adapter: video.lm2:492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-492)
+Source: [h264bsd_storage.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-188) · [h264bsd_storage.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-163) · [LMX adapter: video.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-491)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -6221,7 +6221,7 @@ MEMORY_ALLOCATION_ERROR  failure in memory allocation
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdStoreSeqParamSet`](../video.lm2#L517):**
+**Call shape [`h264bsdStoreSeqParamSet`](../video.lm2#L516):**
 
 ```lm2
 video.h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
@@ -6248,7 +6248,7 @@ none
 
 **C implementation:** [h264bsd_storage.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-127)
 
-Source: [h264bsd_storage.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-104) · [h264bsd_storage.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-162) · [LMX adapter: video.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-507)
+Source: [h264bsd_storage.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-104) · [h264bsd_storage.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-162) · [LMX adapter: video.lm2:506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-506)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -6272,7 +6272,7 @@ subMbPartMode_e h264bsdSubMbPartMode ( subMbType_e subMbType )
 
 **Native result:** `subMbPartMode_e`.
 
-**Call shape [`h264bsdSubMbPartMode`](../video.lm2#L1663):**
+**Call shape [`h264bsdSubMbPartMode`](../video.lm2#L1662):**
 
 ```lm2
 video.h264bsd\h264bsdSubMbPartMode(input_subMbType)
@@ -6292,7 +6292,7 @@ Returns the macroblock's sub-partition mode.
 
 **C implementation:** [h264bsd_macroblock_layer.c:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-1433)
 
-Source: [h264bsd_macroblock_layer.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-1424) · [h264bsd_macroblock_layer.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-198) · [LMX adapter: video.lm2:1657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1657)
+Source: [h264bsd_macroblock_layer.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-1424) · [h264bsd_macroblock_layer.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-198) · [LMX adapter: video.lm2:1656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1656)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -6316,7 +6316,7 @@ u32 h264bsdValidParamSets ( storage_t * pStorage )
 
 **Native result:** `u32`.
 
-**Call shape [`h264bsdValidParamSets`](../video.lm2#L1563):**
+**Call shape [`h264bsdValidParamSets`](../video.lm2#L1562):**
 
 ```lm2
 video.h264bsd\h264bsdValidParamSets(input_pStorage)
@@ -6346,7 +6346,7 @@ HANTRO_NOK  no valid combinations found
 
 **C implementation:** [h264bsd_storage.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-863)
 
-Source: [h264bsd_storage.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-843) · [h264bsd_storage.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-174) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
+Source: [h264bsd_storage.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-843) · [h264bsd_storage.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-174) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1504)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -6373,7 +6373,7 @@ u32 h264bsdVideoRange ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdVideoRange`](../video.lm2#L1571):**
+**Call shape [`h264bsdVideoRange`](../video.lm2#L1570):**
 
 ```lm2
 video.h264bsd\h264bsdVideoRange(input_pStorage)
@@ -6394,7 +6394,7 @@ pStorage    pointer to storage structure
 
 **C implementation:** [h264bsd_decoder.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-893)
 
-Source: [h264bsd_decoder.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-877) · [h264bsd_decoder.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-76) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1505)
+Source: [h264bsd_decoder.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-877) · [h264bsd_decoder.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-76) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1504)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -6419,7 +6419,7 @@ void h264bsdWriteMacroblock ( image_t * image , u8 * data )
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdWriteMacroblock`](../video.lm2#L226):**
+**Call shape [`h264bsdWriteMacroblock`](../video.lm2#L225):**
 
 ```lm2
 video.h264bsd\h264bsdWriteMacroblock(input_image input_data)
@@ -6445,7 +6445,7 @@ image   pointer to the image where the macroblock will be written
 
 **C implementation:** [h264bsd_image.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-81)
 
-Source: [h264bsd_image.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-61) · [h264bsd_image.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=en#line-61) · [LMX adapter: video.lm2:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-218)
+Source: [h264bsd_image.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-61) · [h264bsd_image.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=en#line-61) · [LMX adapter: video.lm2:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-217)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)
 
@@ -6472,7 +6472,7 @@ void h264bsdWriteOutputBlocks ( image_t * image , u32 mbNum , u8 * data , i32 re
 
 ------------------------------------------------------------------------------
 
-**Call shape [`h264bsdWriteOutputBlocks`](../video.lm2#L271):**
+**Call shape [`h264bsdWriteOutputBlocks`](../video.lm2#L270):**
 
 ```lm2
 video.h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
@@ -6503,6 +6503,6 @@ image       pointer to the image where the data will be written
 
 **C implementation:** [h264bsd_image.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-172)
 
-Source: [h264bsd_image.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-147) · [h264bsd_image.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=en#line-64) · [LMX adapter: video.lm2:259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-259)
+Source: [h264bsd_image.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-147) · [h264bsd_image.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=en#line-64) · [LMX adapter: video.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-258)
 
 [Explore: How frames, a codec and timestamps create moving pictures](../../../../html/read.html?doc=html/reading/video-frames.en.md&lang=en)

@@ -18,5 +18,5 @@ MonocypherBlake2bStream:
             return: 1
         if: crypto.crypto_verify32(@streamed[0] @expected[0]) != 0
             return: 1
-        Standard\puts("monocypher-blake2b-stream: ok")
+        standard.puts("monocypher-blake2b-stream: ok")
         return: 0

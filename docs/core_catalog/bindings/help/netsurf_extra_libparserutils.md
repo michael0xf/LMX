@@ -57,7 +57,7 @@ parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , cons
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-**Call shape [`parserutils_buffer_append`](../text.lm2#L10092):**
+**Call shape [`parserutils_buffer_append`](../text.lm2#L10091):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
@@ -65,7 +65,7 @@ text.unicode\libparserutils\parserutils_buffer_append(input_buffer input_data in
 
 **C implementation:** [buffer.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-120)
 
-Source: [buffer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-112) · [buffer.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-31) · [LMX adapter: text.lm2:10081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10081)
+Source: [buffer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-112) · [buffer.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-31) · [LMX adapter: text.lm2:10080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10080)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -121,7 +121,7 @@ parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )
 PARSERUTILS_BADPARM on bad parameters,
 PARSERUTILS_NOMEM on memory exhausion
 
-**Call shape [`parserutils_buffer_create`](../text.lm2#L10528):**
+**Call shape [`parserutils_buffer_create`](../text.lm2#L10527):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_create(input_buffer)
@@ -129,7 +129,7 @@ text.unicode\libparserutils\parserutils_buffer_create(input_buffer)
 
 **C implementation:** [buffer.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-23)
 
-Source: [buffer.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-15) · [buffer.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-28) · [LMX adapter: text.lm2:10521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10521)
+Source: [buffer.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-15) · [buffer.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-28) · [LMX adapter: text.lm2:10520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10520)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -153,7 +153,7 @@ parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_buffer_destroy`](../text.lm2#L10423):**
+**Call shape [`parserutils_buffer_destroy`](../text.lm2#L10422):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
@@ -161,7 +161,7 @@ text.unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
 
 **C implementation:** [buffer.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-55)
 
-Source: [buffer.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-49) · [buffer.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-29) · [LMX adapter: text.lm2:10416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10416)
+Source: [buffer.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-49) · [buffer.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-29) · [LMX adapter: text.lm2:10415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10415)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -187,7 +187,7 @@ parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , siz
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-**Call shape [`parserutils_buffer_discard`](../text.lm2#L10125):**
+**Call shape [`parserutils_buffer_discard`](../text.lm2#L10124):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
@@ -195,7 +195,7 @@ text.unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset
 
 **C implementation:** [buffer.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-208)
 
-Source: [buffer.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-200) · [buffer.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-37) · [LMX adapter: text.lm2:10115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10115)
+Source: [buffer.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-200) · [buffer.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-37) · [LMX adapter: text.lm2:10114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10114)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -219,7 +219,7 @@ parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-**Call shape [`parserutils_buffer_grow`](../text.lm2#L10430):**
+**Call shape [`parserutils_buffer_grow`](../text.lm2#L10429):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_grow(input_buffer)
@@ -227,7 +227,7 @@ text.unicode\libparserutils\parserutils_buffer_grow(input_buffer)
 
 **C implementation:** [buffer.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-235)
 
-Source: [buffer.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-229) · [buffer.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-40) · [LMX adapter: text.lm2:10416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10416)
+Source: [buffer.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-229) · [buffer.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-40) · [LMX adapter: text.lm2:10415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10415)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -254,7 +254,7 @@ parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_buffer_insert`](../text.lm2#L10110):**
+**Call shape [`parserutils_buffer_insert`](../text.lm2#L10109):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
@@ -262,7 +262,7 @@ text.unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset 
 
 **C implementation:** [buffer.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-175)
 
-Source: [buffer.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-166) · [buffer.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-35) · [LMX adapter: text.lm2:10097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10097)
+Source: [buffer.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-166) · [buffer.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-35) · [LMX adapter: text.lm2:10096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10096)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -284,7 +284,7 @@ parserutils_error parserutils_buffer_randomise ( parserutils_buffer * buffer )
 
 **Native result:** `parserutils_error`.
 
-**Call shape [`parserutils_buffer_randomise`](../text.lm2#L10436):**
+**Call shape [`parserutils_buffer_randomise`](../text.lm2#L10435):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
@@ -292,7 +292,7 @@ text.unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 
 **C implementation:** [buffer.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-249)
 
-Source: [buffer.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-42) · [LMX adapter: text.lm2:10416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10416)
+Source: [buffer.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-42) · [LMX adapter: text.lm2:10415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10415)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -320,7 +320,7 @@ PARSERUTILS_BADPARM on bad parameters,
 PARSERUTILS_NOMEM on memory exhaustion,
 PARSERUTILS_BADENCODING on unsupported charset
 
-**Call shape [`parserutils_charset_codec_create`](../text.lm2#L9853):**
+**Call shape [`parserutils_charset_codec_create`](../text.lm2#L9852):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
@@ -328,7 +328,7 @@ text.unicode\libparserutils\parserutils_charset_codec_create(input_charset input
 
 **C implementation:** [codec.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-38)
 
-Source: [codec.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-28) · [codec.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-91) · [LMX adapter: text.lm2:9843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9843) · [codec.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-92) · [LMX adapter: text.lm2:9843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9843)
+Source: [codec.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-28) · [codec.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-91) · [LMX adapter: text.lm2:9842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9842) · [codec.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-92) · [LMX adapter: text.lm2:9842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9842)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -360,7 +360,7 @@ source, sourcelen, dest and destlen will be updated appropriately on exit
 
 Call this with a source length of 0 to flush any buffers.
 
-**Call shape [`parserutils_charset_codec_decode`](../text.lm2#L10146):**
+**Call shape [`parserutils_charset_codec_decode`](../text.lm2#L10145):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -368,7 +368,7 @@ text.unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_s
 
 **C implementation:** [codec.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-163)
 
-Source: [codec.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-149) · [codec.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-110) · [LMX adapter: text.lm2:10130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10130) · [codec.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-111) · [LMX adapter: text.lm2:10130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10130)
+Source: [codec.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-149) · [codec.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-110) · [LMX adapter: text.lm2:10129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10129) · [codec.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-111) · [LMX adapter: text.lm2:10129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10129)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -392,7 +392,7 @@ parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec 
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_codec_destroy`](../text.lm2#L10448):**
+**Call shape [`parserutils_charset_codec_destroy`](../text.lm2#L10447):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
@@ -400,7 +400,7 @@ text.unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
 
 **C implementation:** [codec.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-86)
 
-Source: [codec.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-80) · [codec.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-94) · [LMX adapter: text.lm2:10441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10441) · [codec.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-95) · [LMX adapter: text.lm2:10441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10441)
+Source: [codec.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-80) · [codec.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-94) · [LMX adapter: text.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10440) · [codec.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-95) · [LMX adapter: text.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10440)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -430,7 +430,7 @@ parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec *
 
 source, sourcelen, dest and destlen will be updated appropriately on exit
 
-**Call shape [`parserutils_charset_codec_encode`](../text.lm2#L10158):**
+**Call shape [`parserutils_charset_codec_encode`](../text.lm2#L10157):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -438,7 +438,7 @@ text.unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_s
 
 **C implementation:** [codec.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-136)
 
-Source: [codec.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-124) · [codec.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-104) · [LMX adapter: text.lm2:10130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10130) · [codec.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-105) · [LMX adapter: text.lm2:10130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10130)
+Source: [codec.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-124) · [codec.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-104) · [LMX adapter: text.lm2:10129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10129) · [codec.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-105) · [LMX adapter: text.lm2:10129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10129)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -462,7 +462,7 @@ parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * 
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_codec_reset`](../text.lm2#L10455):**
+**Call shape [`parserutils_charset_codec_reset`](../text.lm2#L10454):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
@@ -477,7 +477,7 @@ Clear a charset codec's encoding state
 
 **C implementation:** [codec.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-182)
 
-Source: [codec.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-176) · [codec.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-116) · [LMX adapter: text.lm2:10441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10441) · [codec.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-117) · [LMX adapter: text.lm2:10441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10441)
+Source: [codec.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-176) · [codec.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-116) · [LMX adapter: text.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10440) · [codec.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-117) · [LMX adapter: text.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10440)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -503,7 +503,7 @@ parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec *
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_codec_setopt`](../text.lm2#L10174):**
+**Call shape [`parserutils_charset_codec_setopt`](../text.lm2#L10173):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
@@ -511,7 +511,7 @@ text.unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_t
 
 **C implementation:** [codec.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-107)
 
-Source: [codec.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-99) · [codec.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-98) · [LMX adapter: text.lm2:10163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10163) · [codec.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-99) · [LMX adapter: text.lm2:10163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10163)
+Source: [codec.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-99) · [codec.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-98) · [LMX adapter: text.lm2:10162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10162) · [codec.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-99) · [LMX adapter: text.lm2:10162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10162)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -536,7 +536,7 @@ uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len
 
 **Result:** The MIB enum value, or 0 if not found
 
-**Call shape [`parserutils_charset_mibenum_from_name`](../text.lm2#L9867):**
+**Call shape [`parserutils_charset_mibenum_from_name`](../text.lm2#L9866):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
@@ -551,7 +551,7 @@ Retrieve the MIB enum value assigned to an encoding name
 
 **C implementation:** [aliases.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-107)
 
-Source: [aliases.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-100) · [mibenum.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-22) · [LMX adapter: text.lm2:9858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9858) · [mibenum.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-23) · [LMX adapter: text.lm2:9858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9858)
+Source: [aliases.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-100) · [mibenum.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-22) · [LMX adapter: text.lm2:9857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9857) · [mibenum.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-23) · [LMX adapter: text.lm2:9857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9857)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -575,7 +575,7 @@ bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
 
 **Result:** true if a Unicode variant, false otherwise
 
-**Call shape [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L10551):**
+**Call shape [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L10550):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
@@ -590,7 +590,7 @@ Detect if a parserutils_charset is Unicode
 
 **C implementation:** [aliases.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-147)
 
-Source: [aliases.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-141) · [mibenum.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-26) · [LMX adapter: text.lm2:10544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10544) · [mibenum.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-27) · [LMX adapter: text.lm2:10544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10544)
+Source: [aliases.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-141) · [mibenum.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-26) · [LMX adapter: text.lm2:10543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10543) · [mibenum.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-27) · [LMX adapter: text.lm2:10543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10543)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -614,7 +614,7 @@ const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
 
 **Result:** Pointer to canonical name, or NULL if not found
 
-**Call shape [`parserutils_charset_mibenum_to_name`](../text.lm2#L10540):**
+**Call shape [`parserutils_charset_mibenum_to_name`](../text.lm2#L10539):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
@@ -641,7 +641,7 @@ Retrieve the canonical name of an encoding from the MIB enum
 
 **C implementation:** [aliases.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-127)
 
-Source: [aliases.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-121) · [mibenum.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-24) · [LMX adapter: text.lm2:10533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10533) · [mibenum.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-25) · [LMX adapter: text.lm2:10533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10533)
+Source: [aliases.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-121) · [mibenum.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-24) · [LMX adapter: text.lm2:10532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10532) · [mibenum.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-25) · [LMX adapter: text.lm2:10532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10532)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -666,7 +666,7 @@ parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf16_char_byte_length`](../text.lm2#L9915):**
+**Call shape [`parserutils_charset_utf16_char_byte_length`](../text.lm2#L9914):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
@@ -674,7 +674,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s i
 
 **C implementation:** [utf16.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-133)
 
-Source: [utf16.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-126) · [utf16.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-31) · [LMX adapter: text.lm2:9906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9906)
+Source: [utf16.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-126) · [utf16.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-31) · [LMX adapter: text.lm2:9905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9905)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -700,7 +700,7 @@ parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t 
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf16_from_ucs4`](../text.lm2#L10399):**
+**Call shape [`parserutils_charset_utf16_from_ucs4`](../text.lm2#L10398):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
@@ -708,7 +708,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input
 
 **C implementation:** [utf16.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-70)
 
-Source: [utf16.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-62) · [utf16.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-26) · [LMX adapter: text.lm2:10388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10388)
+Source: [utf16.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-62) · [utf16.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-26) · [LMX adapter: text.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10387)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -734,7 +734,7 @@ parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t 
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf16_length`](../text.lm2#L9939):**
+**Call shape [`parserutils_charset_utf16_length`](../text.lm2#L9938):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
@@ -742,7 +742,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max i
 
 **C implementation:** [utf16.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-102)
 
-Source: [utf16.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-94) · [utf16.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-29) · [LMX adapter: text.lm2:9928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9928)
+Source: [utf16.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-94) · [utf16.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-29) · [LMX adapter: text.lm2:9927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9927)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -769,7 +769,7 @@ parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t 
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf16_next`](../text.lm2#L10018):**
+**Call shape [`parserutils_charset_utf16_next`](../text.lm2#L10017):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
@@ -777,7 +777,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len inp
 
 **C implementation:** [utf16.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-186)
 
-Source: [utf16.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-176) · [utf16.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-36) · [LMX adapter: text.lm2:10006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10006)
+Source: [utf16.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-176) · [utf16.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-36) · [LMX adapter: text.lm2:10005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10005)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -804,7 +804,7 @@ parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , 
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf16_next_paranoid`](../text.lm2#L10028):**
+**Call shape [`parserutils_charset_utf16_next_paranoid`](../text.lm2#L10027):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
@@ -812,7 +812,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s inpu
 
 **C implementation:** [utf16.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-214)
 
-Source: [utf16.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-204) · [utf16.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-39) · [LMX adapter: text.lm2:10006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10006)
+Source: [utf16.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-204) · [utf16.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-39) · [LMX adapter: text.lm2:10005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10005)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -838,7 +838,7 @@ parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t 
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf16_prev`](../text.lm2#L9992):**
+**Call shape [`parserutils_charset_utf16_prev`](../text.lm2#L9991):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
@@ -846,7 +846,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off inp
 
 **C implementation:** [utf16.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-158)
 
-Source: [utf16.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-149) · [utf16.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-34) · [LMX adapter: text.lm2:9981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9981)
+Source: [utf16.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-149) · [utf16.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-34) · [LMX adapter: text.lm2:9980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9980)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -873,7 +873,7 @@ parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf16_to_ucs4`](../text.lm2#L9966):**
+**Call shape [`parserutils_charset_utf16_to_ucs4`](../text.lm2#L9965):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -881,7 +881,7 @@ text.unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len 
 
 **C implementation:** [utf16.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-27)
 
-Source: [utf16.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-18) · [utf16.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-24) · [LMX adapter: text.lm2:9953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9953)
+Source: [utf16.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-18) · [utf16.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-24) · [LMX adapter: text.lm2:9952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9952)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -906,7 +906,7 @@ parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s 
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf8_char_byte_length`](../text.lm2#L9923):**
+**Call shape [`parserutils_charset_utf8_char_byte_length`](../text.lm2#L9922):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
@@ -914,7 +914,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s in
 
 **C implementation:** [utf8.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-107)
 
-Source: [utf8.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-100) · [utf8.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-31) · [LMX adapter: text.lm2:9906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9906)
+Source: [utf8.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-100) · [utf8.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-31) · [LMX adapter: text.lm2:9905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9905)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -940,7 +940,7 @@ parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t *
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L10383):**
+**Call shape [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L10382):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
@@ -956,7 +956,7 @@ RFC3629. This function conforms to RFC2279, however.
 
 **C implementation:** [utf8.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-72)
 
-Source: [utf8.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-61) · [utf8.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-26) · [LMX adapter: text.lm2:10372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10372)
+Source: [utf8.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-61) · [utf8.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-26) · [LMX adapter: text.lm2:10371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10371)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -982,7 +982,7 @@ parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t m
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf8_length`](../text.lm2#L9948):**
+**Call shape [`parserutils_charset_utf8_length`](../text.lm2#L9947):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
@@ -990,7 +990,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max in
 
 **C implementation:** [utf8.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-90)
 
-Source: [utf8.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-82) · [utf8.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-29) · [LMX adapter: text.lm2:9928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9928)
+Source: [utf8.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-82) · [utf8.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-29) · [LMX adapter: text.lm2:9927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9927)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1017,7 +1017,7 @@ parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t l
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf8_next`](../text.lm2#L10038):**
+**Call shape [`parserutils_charset_utf8_next`](../text.lm2#L10037):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
@@ -1025,7 +1025,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len inpu
 
 **C implementation:** [utf8.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-146)
 
-Source: [utf8.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-136) · [utf8.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-36) · [LMX adapter: text.lm2:10006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10006)
+Source: [utf8.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-136) · [utf8.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-36) · [LMX adapter: text.lm2:10005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10005)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1052,7 +1052,7 @@ parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , u
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf8_next_paranoid`](../text.lm2#L10048):**
+**Call shape [`parserutils_charset_utf8_next_paranoid`](../text.lm2#L10047):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
@@ -1060,7 +1060,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input
 
 **C implementation:** [utf8.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-166)
 
-Source: [utf8.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-156) · [utf8.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-39) · [LMX adapter: text.lm2:10006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10006)
+Source: [utf8.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-156) · [utf8.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-39) · [LMX adapter: text.lm2:10005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10005)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1086,7 +1086,7 @@ parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t o
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf8_prev`](../text.lm2#L10001):**
+**Call shape [`parserutils_charset_utf8_prev`](../text.lm2#L10000):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
@@ -1094,7 +1094,7 @@ text.unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off inpu
 
 **C implementation:** [utf8.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-126)
 
-Source: [utf8.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-117) · [utf8.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-34) · [LMX adapter: text.lm2:9981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9981)
+Source: [utf8.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-117) · [utf8.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-34) · [LMX adapter: text.lm2:9980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9980)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1121,7 +1121,7 @@ parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t 
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L9976):**
+**Call shape [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L9975):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -1137,7 +1137,7 @@ RFC3629. This function conforms to RFC2279, however.
 
 **C implementation:** [utf8.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-51)
 
-Source: [utf8.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-39) · [utf8.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-24) · [LMX adapter: text.lm2:9953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9953)
+Source: [utf8.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-39) · [utf8.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-24) · [LMX adapter: text.lm2:9952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9952)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1158,15 +1158,15 @@ ParserutilsUtf8:
         output :[4]uint8_t
         codepoint :uint32_t 0
         length :size_t 0
-        Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative.PARSERUTILS_OK())
-        Standard\assert(codepoint = 0x03bb && length = 2)
+        standard.assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = netsurf_extra_libparserutils.PARSERUTILS_OK())
+        standard.assert(codepoint = 0x03bb && length = 2)
         cursor :@uint8_t @output[0]
         length := 4
-        Standard\assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative.PARSERUTILS_OK())
-        Standard\assert(cursor = @output[2])
-        Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
-        Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative.PARSERUTILS_NEEDDATA())
-        Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
+        standard.assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = netsurf_extra_libparserutils.PARSERUTILS_OK())
+        standard.assert(cursor = @output[2])
+        standard.assert(length = 2 && standard.memcmp(@input[0], @output[0], 2) = 0)
+        standard.assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = netsurf_extra_libparserutils.PARSERUTILS_NEEDDATA())
+        standard.puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
         return: 0
 ```
 
@@ -1195,7 +1195,7 @@ parserutils_error parserutils_error_from_string ( const char * str , size_t len 
 
 **Result:** Error code, or PARSERUTILS_OK if unknown
 
-**Call shape [`parserutils_error_from_string`](../text.lm2#L9880):**
+**Call shape [`parserutils_error_from_string`](../text.lm2#L9879):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_error_from_string(input_str input_len)
@@ -1210,7 +1210,7 @@ Convert a string representation of an error name to a parserutils error code
 
 **C implementation:** [errors.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-59)
 
-Source: [errors.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-52) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=en#line-32) · [LMX adapter: text.lm2:9871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9871) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=en#line-33) · [LMX adapter: text.lm2:9871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9871)
+Source: [errors.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-52) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=en#line-32) · [LMX adapter: text.lm2:9870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9870) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=en#line-33) · [LMX adapter: text.lm2:9870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9870)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1234,7 +1234,7 @@ const char * parserutils_error_to_string ( parserutils_error error )
 
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
-**Call shape [`parserutils_error_to_string`](../text.lm2#L10411):**
+**Call shape [`parserutils_error_to_string`](../text.lm2#L10410):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_error_to_string(input_error)
@@ -1249,7 +1249,7 @@ Convert a parserutils error code to a string
 
 **C implementation:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
-Source: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-12) · [errors.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=en#line-30) · [LMX adapter: text.lm2:10404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10404) · [errors.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=en#line-31) · [LMX adapter: text.lm2:10404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10404)
+Source: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-12) · [errors.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=en#line-30) · [LMX adapter: text.lm2:10403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10403) · [errors.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=en#line-31) · [LMX adapter: text.lm2:10403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10403)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1272,15 +1272,15 @@ static inline void parserutils_inputstream_advance ( parserutils_inputstream * s
 
 **Native result:** `void`.
 
-**Call shape [`parserutils_inputstream_advance`](../text.lm2#L10243):**
+**Call shape [`parserutils_inputstream_advance`](../text.lm2#L10242):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
 ```
 
-**Implementation in header:** [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-151) · [LMX adapter: text.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10236)
+**Implementation in header:** [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-151) · [LMX adapter: text.lm2:10235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10235)
 
-Source: [inputstream.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-145) · [LMX adapter: text.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10236) · [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-151) · [LMX adapter: text.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10236)
+Source: [inputstream.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-145) · [LMX adapter: text.lm2:10235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10235) · [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-151) · [LMX adapter: text.lm2:10235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10235)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1306,7 +1306,7 @@ parserutils_error parserutils_inputstream_append ( parserutils_inputstream * str
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_inputstream_append`](../text.lm2#L10208):**
+**Call shape [`parserutils_inputstream_append`](../text.lm2#L10207):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
@@ -1314,7 +1314,7 @@ text.unicode\libparserutils\parserutils_inputstream_append(input_stream input_da
 
 **C implementation:** [inputstream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-169)
 
-Source: [inputstream.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-161) · [inputstream.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-56) · [LMX adapter: text.lm2:10197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10197) · [inputstream.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-57) · [LMX adapter: text.lm2:10197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10197)
+Source: [inputstream.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-161) · [inputstream.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-56) · [LMX adapter: text.lm2:10196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10196) · [inputstream.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-57) · [LMX adapter: text.lm2:10196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10196)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1344,7 +1344,7 @@ PARSERUTILS_INVALID if called after data has been read from stream,
 PARSERUTILS_BADENCODING if the encoding is unsupported,
 PARSERUTILS_NOMEM on memory exhaustion.
 
-**Call shape [`parserutils_inputstream_change_charset`](../text.lm2#L10192):**
+**Call shape [`parserutils_inputstream_change_charset`](../text.lm2#L10191):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
@@ -1359,7 +1359,7 @@ Change the source charset of the input stream
 
 **C implementation:** [inputstream.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-321)
 
-Source: [inputstream.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-309) · [inputstream.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-174) · [LMX adapter: text.lm2:10179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10179) · [inputstream.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-175) · [LMX adapter: text.lm2:10179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10179)
+Source: [inputstream.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-309) · [inputstream.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-174) · [LMX adapter: text.lm2:10178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10178) · [inputstream.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-175) · [LMX adapter: text.lm2:10178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10178)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1393,7 +1393,7 @@ The value 0 is defined as being the lowest priority encoding source
 (i.e. the default fallback encoding). Beyond this, no further
 interpretation is made upon the encoding source.
 
-**Call shape [`parserutils_inputstream_create`](../text.lm2#L9901):**
+**Call shape [`parserutils_inputstream_create`](../text.lm2#L9900):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
@@ -1401,7 +1401,7 @@ text.unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsr
 
 **C implementation:** [inputstream.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-59)
 
-Source: [inputstream.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-43) · [inputstream.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-48) · [LMX adapter: text.lm2:9885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9885) · [inputstream.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-49) · [LMX adapter: text.lm2:9885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9885)
+Source: [inputstream.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-43) · [inputstream.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-48) · [LMX adapter: text.lm2:9884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9884) · [inputstream.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-49) · [LMX adapter: text.lm2:9884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9884)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1425,7 +1425,7 @@ parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * st
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_inputstream_destroy`](../text.lm2#L10467):**
+**Call shape [`parserutils_inputstream_destroy`](../text.lm2#L10466):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
@@ -1433,7 +1433,7 @@ text.unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
 
 **C implementation:** [inputstream.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-144)
 
-Source: [inputstream.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-138) · [inputstream.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-52) · [LMX adapter: text.lm2:10460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10460) · [inputstream.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-53) · [LMX adapter: text.lm2:10460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10460)
+Source: [inputstream.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-138) · [inputstream.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-52) · [LMX adapter: text.lm2:10459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10459) · [inputstream.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-53) · [LMX adapter: text.lm2:10459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10459)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1459,7 +1459,7 @@ parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * str
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_inputstream_insert`](../text.lm2#L10217):**
+**Call shape [`parserutils_inputstream_insert`](../text.lm2#L10216):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
@@ -1467,7 +1467,7 @@ text.unicode\libparserutils\parserutils_inputstream_insert(input_stream input_da
 
 **C implementation:** [inputstream.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-195)
 
-Source: [inputstream.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-187) · [inputstream.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-60) · [LMX adapter: text.lm2:10197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10197) · [inputstream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-61) · [LMX adapter: text.lm2:10197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10197)
+Source: [inputstream.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-187) · [inputstream.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-60) · [LMX adapter: text.lm2:10196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10196) · [inputstream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-61) · [LMX adapter: text.lm2:10196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10196)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1505,15 +1505,15 @@ pass over the character), then no guarantee is made as to the validity of
 the data pointed to. Thus, any attempt to dereference the pointer after
 advancing past the data it points to is a bug.
 
-**Call shape [`parserutils_inputstream_peek`](../text.lm2#L10266):**
+**Call shape [`parserutils_inputstream_peek`](../text.lm2#L10265):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
 ```
 
-**Implementation in header:** [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-91) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10248)
+**Implementation in header:** [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-91) · [LMX adapter: text.lm2:10247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10247)
 
-Source: [inputstream.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-70) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10248) · [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-91) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10248)
+Source: [inputstream.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-70) · [LMX adapter: text.lm2:10247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10247) · [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-91) · [LMX adapter: text.lm2:10247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10247)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1551,7 +1551,7 @@ pass over the character), then no guarantee is made as to the validity of
 the data pointed to. Thus, any attempt to dereference the pointer after
 advancing past the data it points to is a bug.
 
-**Call shape [`parserutils_inputstream_peek_slow`](../text.lm2#L10281):**
+**Call shape [`parserutils_inputstream_peek_slow`](../text.lm2#L10280):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
@@ -1567,7 +1567,7 @@ offset bytes from the cursor (slow version)
 
 **C implementation:** [inputstream.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-232)
 
-Source: [inputstream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-211) · [inputstream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-65) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10248) · [inputstream.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-66) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10248)
+Source: [inputstream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-211) · [inputstream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-65) · [LMX adapter: text.lm2:10247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10247) · [inputstream.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-66) · [LMX adapter: text.lm2:10247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10247)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1592,7 +1592,7 @@ const char * parserutils_inputstream_read_charset ( parserutils_inputstream * st
 
 **Result:** Pointer to charset name (constant; do not free)
 
-**Call shape [`parserutils_inputstream_read_charset`](../text.lm2#L10231):**
+**Call shape [`parserutils_inputstream_read_charset`](../text.lm2#L10230):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
@@ -1607,7 +1607,7 @@ Read the source charset of the input stream
 
 **C implementation:** [inputstream.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-292)
 
-Source: [inputstream.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-285) · [inputstream.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-171) · [LMX adapter: text.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10222) · [inputstream.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-172) · [LMX adapter: text.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10222)
+Source: [inputstream.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-285) · [inputstream.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-171) · [LMX adapter: text.lm2:10221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10221) · [inputstream.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-172) · [LMX adapter: text.lm2:10221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10221)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1635,7 +1635,7 @@ parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_siz
 PARSERUTILS_BADPARM on bad parameters
 PARSERUTILS_NOMEM on memory exhaustion
 
-**Call shape [`parserutils_stack_create`](../text.lm2#L10352):**
+**Call shape [`parserutils_stack_create`](../text.lm2#L10351):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
@@ -1643,7 +1643,7 @@ text.unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk
 
 **C implementation:** [stack.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-35)
 
-Source: [stack.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-25) · [stack.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-24) · [LMX adapter: text.lm2:10342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10342)
+Source: [stack.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-25) · [stack.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-24) · [LMX adapter: text.lm2:10341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10341)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1667,7 +1667,7 @@ parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-**Call shape [`parserutils_stack_destroy`](../text.lm2#L10479):**
+**Call shape [`parserutils_stack_destroy`](../text.lm2#L10478):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_stack_destroy(input_stack)
@@ -1675,7 +1675,7 @@ text.unicode\libparserutils\parserutils_stack_destroy(input_stack)
 
 **C implementation:** [stack.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-69)
 
-Source: [stack.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-63) · [stack.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-26) · [LMX adapter: text.lm2:10472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10472)
+Source: [stack.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-63) · [stack.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-26) · [LMX adapter: text.lm2:10471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10471)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1699,7 +1699,7 @@ void * parserutils_stack_get_current ( parserutils_stack * stack )
 
 **Result:** Pointer to item on stack, or NULL if none
 
-**Call shape [`parserutils_stack_get_current`](../text.lm2#L10490):**
+**Call shape [`parserutils_stack_get_current`](../text.lm2#L10489):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_stack_get_current(input_stack)
@@ -1707,7 +1707,7 @@ text.unicode\libparserutils\parserutils_stack_get_current(input_stack)
 
 **C implementation:** [stack.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-151)
 
-Source: [stack.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-145) · [stack.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-32) · [LMX adapter: text.lm2:10483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10483)
+Source: [stack.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-145) · [stack.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-32) · [LMX adapter: text.lm2:10482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10482)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1732,7 +1732,7 @@ parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * ite
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-**Call shape [`parserutils_stack_pop`](../text.lm2#L10309):**
+**Call shape [`parserutils_stack_pop`](../text.lm2#L10308):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
@@ -1740,7 +1740,7 @@ text.unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
 
 **C implementation:** [stack.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-126)
 
-Source: [stack.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-119) · [stack.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-30) · [LMX adapter: text.lm2:10300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10300)
+Source: [stack.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-119) · [stack.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-30) · [LMX adapter: text.lm2:10299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10299)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1765,7 +1765,7 @@ parserutils_error parserutils_stack_push ( parserutils_stack * stack , const voi
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_stack_push`](../text.lm2#L10295):**
+**Call shape [`parserutils_stack_push`](../text.lm2#L10294):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_stack_push(input_stack input_item)
@@ -1773,7 +1773,7 @@ text.unicode\libparserutils\parserutils_stack_push(input_stack input_item)
 
 **C implementation:** [stack.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-87)
 
-Source: [stack.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-80) · [stack.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-28) · [LMX adapter: text.lm2:10286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10286)
+Source: [stack.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-80) · [stack.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-28) · [LMX adapter: text.lm2:10285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10285)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1798,7 +1798,7 @@ parserutils_error parserutils_vector_append ( parserutils_vector * vector , void
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_vector_append`](../text.lm2#L10323):**
+**Call shape [`parserutils_vector_append`](../text.lm2#L10322):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_append(input_vector input_item)
@@ -1806,7 +1806,7 @@ text.unicode\libparserutils\parserutils_vector_append(input_vector input_item)
 
 **C implementation:** [vector.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-87)
 
-Source: [vector.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-80) · [vector.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-28) · [LMX adapter: text.lm2:10314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10314)
+Source: [vector.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-80) · [vector.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-28) · [LMX adapter: text.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10313)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1830,7 +1830,7 @@ parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-**Call shape [`parserutils_vector_clear`](../text.lm2#L10502):**
+**Call shape [`parserutils_vector_clear`](../text.lm2#L10501):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_clear(input_vector)
@@ -1838,7 +1838,7 @@ text.unicode\libparserutils\parserutils_vector_clear(input_vector)
 
 **C implementation:** [vector.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-136)
 
-Source: [vector.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-130) · [vector.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-30) · [LMX adapter: text.lm2:10495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10495)
+Source: [vector.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-130) · [vector.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-30) · [LMX adapter: text.lm2:10494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10494)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1866,7 +1866,7 @@ parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_si
 PARSERUTILS_BADPARM on bad parameters,
 PARSERUTILS_NOMEM on memory exhaustion
 
-**Call shape [`parserutils_vector_create`](../text.lm2#L10367):**
+**Call shape [`parserutils_vector_create`](../text.lm2#L10366):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
@@ -1874,7 +1874,7 @@ text.unicode\libparserutils\parserutils_vector_create(input_item_size input_chun
 
 **C implementation:** [vector.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-35)
 
-Source: [vector.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-25) · [vector.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-24) · [LMX adapter: text.lm2:10357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10357)
+Source: [vector.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-25) · [vector.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-24) · [LMX adapter: text.lm2:10356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10356)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1898,7 +1898,7 @@ parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-**Call shape [`parserutils_vector_destroy`](../text.lm2#L10509):**
+**Call shape [`parserutils_vector_destroy`](../text.lm2#L10508):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_destroy(input_vector)
@@ -1906,7 +1906,7 @@ text.unicode\libparserutils\parserutils_vector_destroy(input_vector)
 
 **C implementation:** [vector.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-69)
 
-Source: [vector.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-63) · [vector.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-26) · [LMX adapter: text.lm2:10495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10495)
+Source: [vector.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-63) · [vector.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-26) · [LMX adapter: text.lm2:10494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10494)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1931,7 +1931,7 @@ parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , 
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_vector_get_length`](../text.lm2#L10337):**
+**Call shape [`parserutils_vector_get_length`](../text.lm2#L10336):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
@@ -1955,7 +1955,7 @@ Calling `run` yields a `parserutils_error` value that another method of the same
 
 **C implementation:** [vector.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-175)
 
-Source: [vector.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-168) · [vector.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-32) · [LMX adapter: text.lm2:10328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10328)
+Source: [vector.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-168) · [vector.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-32) · [LMX adapter: text.lm2:10327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10327)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1980,7 +1980,7 @@ const void * parserutils_vector_iterate ( const parserutils_vector * vector , in
 
 **Result:** Pointer to current item, or NULL if no more
 
-**Call shape [`parserutils_vector_iterate`](../text.lm2#L10076):**
+**Call shape [`parserutils_vector_iterate`](../text.lm2#L10075):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
@@ -2007,7 +2007,7 @@ note: The value pointed to by `ctx` must be zero to begin the iteration.
 
 **C implementation:** [vector.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-198)
 
-Source: [vector.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-189) · [vector.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-34) · [LMX adapter: text.lm2:10067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10067)
+Source: [vector.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-189) · [vector.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-34) · [LMX adapter: text.lm2:10066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10066)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -2032,7 +2032,7 @@ const void * parserutils_vector_peek ( const parserutils_vector * vector , int32
 
 **Result:** Pointer to item, or NULL if no more
 
-**Call shape [`parserutils_vector_peek`](../text.lm2#L10062):**
+**Call shape [`parserutils_vector_peek`](../text.lm2#L10061):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
@@ -2040,7 +2040,7 @@ text.unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
 
 **C implementation:** [vector.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-223)
 
-Source: [vector.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-216) · [vector.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-36) · [LMX adapter: text.lm2:10053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10053)
+Source: [vector.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-216) · [vector.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-36) · [LMX adapter: text.lm2:10052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10052)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -2064,7 +2064,7 @@ parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-**Call shape [`parserutils_vector_remove_last`](../text.lm2#L10516):**
+**Call shape [`parserutils_vector_remove_last`](../text.lm2#L10515):**
 
 ```lm2
 text.unicode\libparserutils\parserutils_vector_remove_last(input_vector)
@@ -2072,6 +2072,6 @@ text.unicode\libparserutils\parserutils_vector_remove_last(input_vector)
 
 **C implementation:** [vector.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-155)
 
-Source: [vector.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-149) · [vector.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-31) · [LMX adapter: text.lm2:10495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10495)
+Source: [vector.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-149) · [vector.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-31) · [LMX adapter: text.lm2:10494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10494)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)

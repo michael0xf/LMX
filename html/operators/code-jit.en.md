@@ -12,7 +12,7 @@ A JIT builds machine code while the program runs. Create a compiler, describe it
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SLJIT | [Help](../../docs/core_catalog/bindings/base_sljit.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sljit.md#example) | [Adapters](../../docs/core_catalog/bindings/code.lm2#L696) | Portable low-level JIT code generation through an owned compiler object. |
+| SLJIT | [Help](../../docs/core_catalog/bindings/base_sljit.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sljit.md#example) | [Adapters](../../docs/core_catalog/bindings/code.lm2#L695) | Portable low-level JIT code generation through an owned compiler object. |
 
 ## Contents
 
@@ -37,11 +37,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 | `buffers` | An optional linked chain of buffer descriptions is placed after the label; each receives its own allocation and address label. |
 | `jump` | Jump is an existing jump descriptor; jump_is_mov_addr checks whether it was created by a mov_addr operation. |
 
-- [`code.jit\sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L991)
+- [`code.jit\sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L990)
 
   Emits a label which address is aligned to a power of 2 value. When some extra space needs to be added to align the label, that space is filled with SLJIT_NOP instructions. These labels usually represent the end of a compilation block, and a new function or some read-only data (e.g. a jump table) follows it. In these typical cases the SLJIT_NOPs are never executed.
 
-  **Call shape [`sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L991):**
+  **Call shape [`sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L990):**
 
   ```lm2
   code.jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
@@ -98,7 +98,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   </details>
 
-  Source: [sljitLir.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1681) · [LMX adapter: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-977) · [sljitLir.h:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1711) · [LMX adapter: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-977)
+  Source: [sljitLir.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1681) · [LMX adapter: code.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-976) · [sljitLir.h:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1711) · [LMX adapter: code.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-976)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_296c709d002e404d).
 
@@ -106,9 +106,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2085)
+- [`code.jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2084)
 
-  **Call shape [`sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2085):**
+  **Call shape [`sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2084):**
 
   ```lm2
   code.jit\sljit\sljit_jump_is_mov_addr(input_jump)
@@ -131,7 +131,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   **C implementation:** [sljitSerialize.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-45)
 
-  Source: [sljitLir.h:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2604) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
+  Source: [sljitLir.h:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2604) · [LMX adapter: code.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_2d956b71920baa4d).
 
@@ -151,11 +151,11 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 | `dst_reg`, `mem_reg`, `src_reg`, `temp_reg` | In atomic operations, `mem_reg` holds the memory address, `dst_reg` receives the loaded value, `src_reg` supplies the stored value and `temp_reg` is a temporary register. |
 | `vreg`, `dst_vreg`, `src1_vreg`, `lane_index`, `src_lane_index` | Source/destination vector registers and lane indices. SIMD flags specify register and element widths; the STORE flag of `lane_mov` selects transfer out of the vector register. |
 
-- [`code.jit\sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1055)
+- [`code.jit\sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1054)
 
   The sljit_emit_atomic_load and sljit_emit_atomic_store operation pair can perform an atomic read-modify-write operation. First, an unsigned value must be loaded from memory using sljit_emit_atomic_load. Then, the updated value must be written back to the same memory location by sljit_emit_atomic_store. A thread can only perform a single atomic operation at a time.
 
-  **Call shape [`sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1055):**
+  **Call shape [`sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1054):**
 
   ```lm2
   code.jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
@@ -199,7 +199,7 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   </details>
 
-  Source: [sljitLir.h:2378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2378) · [LMX adapter: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1042) · [sljitLir.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2401) · [LMX adapter: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1042)
+  Source: [sljitLir.h:2378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2378) · [LMX adapter: code.lm2:1041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1041) · [sljitLir.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2401) · [LMX adapter: code.lm2:1041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1041)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_6aa5a5f908f7baf1).
 
@@ -207,11 +207,11 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1148)
+- [`code.jit\sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1147)
 
   The sljit_emit_atomic_load and sljit_emit_atomic_store operations allows performing an atomic read-modify-write operation. See the description of sljit_emit_atomic_load.
 
-  **Call shape [`sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1148):**
+  **Call shape [`sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1147):**
 
   ```lm2
   code.jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
@@ -252,7 +252,7 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   </details>
 
-  Source: [sljitLir.h:2405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2405) · [LMX adapter: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1135) · [sljitLir.h:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2422) · [LMX adapter: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1135)
+  Source: [sljitLir.h:2405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2405) · [LMX adapter: code.lm2:1134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1134) · [sljitLir.h:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2422) · [LMX adapter: code.lm2:1134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_22365a0f0e1ca400).
 
@@ -260,11 +260,11 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1340)
+- [`code.jit\sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1339)
 
   Extend elements and stores them in a vector register. The extension operation increases the size of the elements (e.g. from 16 bit to 64 bit). For integer values, the extension can be signed or unsigned.
 
-  **Call shape [`sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1340):**
+  **Call shape [`sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1339):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
@@ -302,7 +302,7 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   </details>
 
-  Source: [sljitLir.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2295) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327) · [sljitLir.h:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2313) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327)
+  Source: [sljitLir.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2295) · [LMX adapter: code.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1326) · [sljitLir.h:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2313) · [LMX adapter: code.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1326)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_24434f760eb220a0).
 
@@ -310,11 +310,11 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1232)
+- [`code.jit\sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1231)
 
   Moves data between a vector register lane and a register or memory. If the srcdst argument is a register, it must be a floating point register when SLJIT_SIMD_FLOAT is specified, or a general purpose register otherwise.
 
-  **Call shape [`sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1232):**
+  **Call shape [`sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1231):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
@@ -361,7 +361,7 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   </details>
 
-  Source: [sljitLir.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2234) · [LMX adapter: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1218) · [sljitLir.h:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2261) · [LMX adapter: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1218)
+  Source: [sljitLir.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2234) · [LMX adapter: code.lm2:1217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1217) · [sljitLir.h:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2261) · [LMX adapter: code.lm2:1217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_f4e79027b1601892).
 
@@ -369,11 +369,11 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1163)
+- [`code.jit\sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1162)
 
   Replicates a scalar value from a lane to all lanes of a vector register.
 
-  **Call shape [`sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1163):**
+  **Call shape [`sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1162):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
@@ -410,7 +410,7 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   </details>
 
-  Source: [sljitLir.h:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2265) · [LMX adapter: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1152) · [sljitLir.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2280) · [LMX adapter: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1152)
+  Source: [sljitLir.h:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2265) · [LMX adapter: code.lm2:1151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1151) · [sljitLir.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2280) · [LMX adapter: code.lm2:1151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_35d416cd69e0bd0f).
 
@@ -418,11 +418,11 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1366)
+- [`code.jit\sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1365)
 
   Moves data between a vector register and memory.
 
-  **Call shape [`sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1366):**
+  **Call shape [`sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1365):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
@@ -482,7 +482,7 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   </details>
 
-  Source: [sljitLir.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2183) · [LMX adapter: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1354) · [sljitLir.h:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2201) · [LMX adapter: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1354)
+  Source: [sljitLir.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2183) · [LMX adapter: code.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1353) · [sljitLir.h:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2201) · [LMX adapter: code.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1353)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_fe406532e63186fd).
 
@@ -490,11 +490,11 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1214)
+- [`code.jit\sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1213)
 
   Perform simd operations using vector registers.
 
-  **Call shape [`sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1214):**
+  **Call shape [`sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1213):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
@@ -532,7 +532,7 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   </details>
 
-  Source: [sljitLir.h:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2346) · [LMX adapter: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1201) · [sljitLir.h:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2361) · [LMX adapter: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1201)
+  Source: [sljitLir.h:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2346) · [LMX adapter: code.lm2:1200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1200) · [sljitLir.h:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2361) · [LMX adapter: code.lm2:1200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_44249766b2c6bf1a).
 
@@ -540,11 +540,11 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1350)
+- [`code.jit\sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1349)
 
   Replicates a scalar value to all lanes of a vector register.
 
-  **Call shape [`sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1350):**
+  **Call shape [`sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1349):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
@@ -584,7 +584,7 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   </details>
 
-  Source: [sljitLir.h:2205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2205) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327) · [sljitLir.h:2223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2223) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327)
+  Source: [sljitLir.h:2205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2205) · [LMX adapter: code.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1326) · [sljitLir.h:2223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2223) · [LMX adapter: code.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1326)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_62fad6277fa678c6).
 
@@ -592,11 +592,11 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1323)
+- [`code.jit\sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1322)
 
   Extract the highest bit (usually the sign bit) from each elements of a vector.
 
-  **Call shape [`sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1323):**
+  **Call shape [`sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1322):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
@@ -632,7 +632,7 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   </details>
 
-  Source: [sljitLir.h:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2317) · [LMX adapter: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1311) · [sljitLir.h:2331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2331) · [LMX adapter: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1311)
+  Source: [sljitLir.h:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2317) · [LMX adapter: code.lm2:1310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1310) · [sljitLir.h:2331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2331) · [LMX adapter: code.lm2:1310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_df1a6fd74c14c05f).
 
@@ -653,11 +653,11 @@ This family specifies operations on registers, immediate values and memory opera
 | `shift_arg` | Left-shift bit count for the second operand in `sljit_emit_op2_shift`: adds `src1` and `src2 << shift_arg`. |
 | `instruction`, `size` | Encoded native instruction and byte length for `emit_op_custom`. |
 
-- [`code.jit\sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1574)
+- [`code.jit\sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1573)
 
   Integer comparison operation. In most architectures it is implemented as a compare (sljit_emit_op2u with SLJIT_SUB) operation followed by an sljit_emit_jump. However, some architectures (e.g: ARM64 or RISCV) may optimize the generated code further. It is suggested to use this comparison form when appropriate. type must be between SLJIT_EQUAL and SLJIT_SIG_LESS_EQUAL type can be combined (or'ed) with SLJIT_32 or SLJIT_REWRITABLE_JUMP
 
-  **Call shape [`sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1574):**
+  **Call shape [`sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1573):**
 
   ```lm2
   code.jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
@@ -672,7 +672,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   **C implementation — source variants:** [sljitLir.c:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3572) · [sljitNativeLOONGARCH_64.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2907) · [sljitNativeMIPS_common.c:3611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3611) · [sljitNativeRISCV_common.c:3561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3561)
 
-  Source: [sljitLir.h:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1866) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556) · [sljitLir.h:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1875) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556)
+  Source: [sljitLir.h:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1866) · [LMX adapter: code.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1555) · [sljitLir.h:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1875) · [LMX adapter: code.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1555)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_bf11b4c3cd5e9b56).
 
@@ -680,11 +680,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1295)
+- [`code.jit\sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1294)
 
   The sljit_emit_mem emits instructions for various memory operations:
 
-  **Call shape [`sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1295):**
+  **Call shape [`sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1294):**
 
   ```lm2
   code.jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
@@ -739,7 +739,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2051) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283) · [sljitLir.h:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2079) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283)
+  Source: [sljitLir.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2051) · [LMX adapter: code.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1282) · [sljitLir.h:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2079) · [LMX adapter: code.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_ddc85f4a8ee2b31e).
 
@@ -747,11 +747,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1307)
+- [`code.jit\sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1306)
 
   Emit a single memory load or store with update instruction. When the requested instruction form is not supported by the CPU, it returns with SLJIT_ERR_UNSUPPORTED instead of emulating the instruction. This allows specializing tight loops based on the supported instruction forms (see SLJIT_MEM_SUPP flag). Absolute address (SLJIT_MEM0) forms are never supported and the base (first) register specified by the mem argument must not be SLJIT_SP and must also be different from the register specified by the reg argument.
 
-  **Call shape [`sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1307):**
+  **Call shape [`sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1306):**
 
   ```lm2
   code.jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
@@ -780,7 +780,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2083) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283) · [sljitLir.h:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2100) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283)
+  Source: [sljitLir.h:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2083) · [LMX adapter: code.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1282) · [sljitLir.h:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2100) · [LMX adapter: code.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e53b20a91e5cd4b5).
 
@@ -788,11 +788,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L911)
+- [`code.jit\sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L910)
 
   Flags: - (may destroy flags) Skip stack frames before return when Intel Control-flow Enforcement Technology (CET) is enabled. No instructions are emitted for other architectures.
 
-  **Call shape [`sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L911):**
+  **Call shape [`sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L910):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op0(input_compiler input_op)
@@ -830,7 +830,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1224) · [LMX adapter: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-902) · [sljitLir.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1230) · [LMX adapter: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-902)
+  Source: [sljitLir.h:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1224) · [LMX adapter: code.lm2:901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-901) · [sljitLir.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1230) · [LMX adapter: code.lm2:901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-901)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_3d0c4359f8810532).
 
@@ -838,11 +838,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1533)
+- [`code.jit\sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1532)
 
   The following unary operations are supported by using sljit_emit_op2: - binary not: SLJIT_XOR with immedate -1 as src1 or src2 - negate: SLJIT_SUB with immedate 0 as src1
 
-  **Call shape [`sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1533):**
+  **Call shape [`sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1532):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
@@ -875,7 +875,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitNativeS390X.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-2118) · [sljitLir.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1313) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505)
+  Source: [sljitNativeS390X.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-2118) · [sljitLir.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1313) · [LMX adapter: code.lm2:1504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e9f435b919df9c97).
 
@@ -883,11 +883,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1651)
+- [`code.jit\sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1650)
 
   Flags: - (may destroy flags) Let bit_length be the length of the rotate operation: 32 or 64. The second operand is always masked by (bit_length - 1).
 
-  **Call shape [`sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1651):**
+  **Call shape [`sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1650):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -909,7 +909,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:1394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1394) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618) · [sljitLir.h:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1400) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618)
+  Source: [sljitLir.h:1394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1394) · [LMX adapter: code.lm2:1617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1617) · [sljitLir.h:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1400) · [LMX adapter: code.lm2:1617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_cee8276803d6605e).
 
@@ -917,11 +917,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1613)
+- [`code.jit\sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1612)
 
   Emits an addition operation, where the second argument is shifted by a value.
 
-  **Call shape [`sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1613):**
+  **Call shape [`sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1612):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
@@ -952,7 +952,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1477) · [LMX adapter: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1593) · [sljitLir.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1482) · [LMX adapter: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1593)
+  Source: [sljitLir.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1477) · [LMX adapter: code.lm2:1592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1592) · [sljitLir.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1482) · [LMX adapter: code.lm2:1592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_cd75c21c3dc411b2).
 
@@ -960,11 +960,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1677)
+- [`code.jit\sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1676)
 
   Perform an integer arithmetic operation, then its result is compared to zero. In most architectures it is implemented as an sljit_emit_op2 followed by an sljit_emit_jump. However, some architectures (e.g: RISCV) may optimize the generated code further. It is suggested to use this operation form when appropriate (e.g. for loops with counters).
 
-  **Call shape [`sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1677):**
+  **Call shape [`sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1676):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -986,7 +986,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   **C implementation — source variants:** [sljitLir.c:3683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3683) · [sljitLir.c:3700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3700)
 
-  Source: [sljitLir.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1897) · [LMX adapter: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1655) · [sljitLir.h:1911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1911) · [LMX adapter: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1655)
+  Source: [sljitLir.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1897) · [LMX adapter: code.lm2:1654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1654) · [sljitLir.h:1911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1911) · [LMX adapter: code.lm2:1654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1654)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_6544ad6fbf9e7e21).
 
@@ -994,11 +994,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1110)
+- [`code.jit\sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1109)
 
   Similar to sljit_emit_fop2, except the destination is always a register.
 
-  **Call shape [`sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1110):**
+  **Call shape [`sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1109):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
@@ -1020,7 +1020,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1419) · [LMX adapter: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1094) · [sljitLir.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1420) · [LMX adapter: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1094)
+  Source: [sljitLir.h:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1419) · [LMX adapter: code.lm2:1093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1093) · [sljitLir.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1420) · [LMX adapter: code.lm2:1093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1093)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e65778ab4885b559).
 
@@ -1028,11 +1028,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1552)
+- [`code.jit\sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1551)
 
   The sljit_emit_op2u function is the same as sljit_emit_op2 except the result is discarded.
 
-  **Call shape [`sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1552):**
+  **Call shape [`sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1551):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
@@ -1054,7 +1054,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1405) · [LMX adapter: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1537) · [sljitLir.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1408) · [LMX adapter: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1537)
+  Source: [sljitLir.h:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1405) · [LMX adapter: code.lm2:1536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1536) · [sljitLir.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1408) · [LMX adapter: code.lm2:1536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_7c9af844d1b221d1).
 
@@ -1062,11 +1062,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1439)
+- [`code.jit\sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1438)
 
   Store the value of a label (see: sljit_set_label / sljit_set_target) Flags: - (does not modify flags)
 
-  **Call shape [`sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1439):**
+  **Call shape [`sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1438):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
@@ -1088,7 +1088,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2463) · [LMX adapter: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1428) · [sljitLir.h:2465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2465) · [LMX adapter: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1428)
+  Source: [sljitLir.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2463) · [LMX adapter: code.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1427) · [sljitLir.h:2465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2465) · [LMX adapter: code.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1427)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b5375daf8329889f).
 
@@ -1096,11 +1096,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L883)
+- [`code.jit\sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L882)
 
   Any instruction can be inserted into the instruction stream by sljit_emit_op_custom. It has a similar purpose as inline assembly. The size parameter must match to the instruction size of the target architecture:
 
-  **Call shape [`sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L883):**
+  **Call shape [`sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L882):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
@@ -1133,7 +1133,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2529) · [LMX adapter: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-872) · [sljitLir.h:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2540) · [LMX adapter: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-872)
+  Source: [sljitLir.h:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2529) · [LMX adapter: code.lm2:871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-871) · [sljitLir.h:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2540) · [LMX adapter: code.lm2:871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-871)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_bada82f2c1c0695b).
 
@@ -1141,11 +1141,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1424)
+- [`code.jit\sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1423)
 
   Copies the return address into dst. The return address is the address where the execution continues after the called function returns (see: sljit_emit_return / sljit_emit_return_void). Flags: - (does not modify flags)
 
-  **Call shape [`sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1424):**
+  **Call shape [`sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1423):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
@@ -1167,7 +1167,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1532) · [LMX adapter: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1412) · [sljitLir.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1538) · [LMX adapter: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1412)
+  Source: [sljitLir.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1532) · [LMX adapter: code.lm2:1411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1411) · [sljitLir.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1538) · [LMX adapter: code.lm2:1411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1411)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_505ea03dc1f47d16).
 
@@ -1175,11 +1175,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1500)
+- [`code.jit\sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1499)
 
   Perform an operation using the conditional flags as the second argument. Type must always be between SLJIT_EQUAL and SLJIT_ORDERED_LESS_EQUAL. The value represented by the type is 1, if the condition represented by type is fulfilled, and 0 otherwise.
 
-  **Call shape [`sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1500):**
+  **Call shape [`sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1499):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
@@ -1214,7 +1214,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:1939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1939) · [LMX adapter: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485) · [sljitLir.h:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1951) · [LMX adapter: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485)
+  Source: [sljitLir.h:1939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1939) · [LMX adapter: code.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1484) · [sljitLir.h:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1951) · [LMX adapter: code.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_74952049f64c7b61).
 
@@ -1222,11 +1222,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1456)
+- [`code.jit\sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1455)
 
   Prefetch a value which is only used once (and can be discarded afterwards)
 
-  **Call shape [`sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1456):**
+  **Call shape [`sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1455):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
@@ -1259,7 +1259,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1518) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1443) · [sljitLir.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1525) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1443)
+  Source: [sljitLir.h:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1518) · [LMX adapter: code.lm2:1442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1442) · [sljitLir.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1525) · [LMX adapter: code.lm2:1442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1442)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b018c06c5401ee25).
 
@@ -1267,11 +1267,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1407)
+- [`code.jit\sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1406)
 
   Emit a conditional select instruction which moves src1 to dst_reg, if the conditional flag is set, or src2_reg to dst_reg otherwise. The conditional flag should be set before executing the select instruction unless SLJIT_COMPARE_SELECT is specified.
 
-  **Call shape [`sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1407):**
+  **Call shape [`sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1406):**
 
   ```lm2
   code.jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
@@ -1329,7 +1329,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1961) · [LMX adapter: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1391) · [sljitLir.h:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1995) · [LMX adapter: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1391)
+  Source: [sljitLir.h:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1961) · [LMX adapter: code.lm2:1390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1390) · [sljitLir.h:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1995) · [LMX adapter: code.lm2:1390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1390)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_710286f6686cd228).
 
@@ -1337,11 +1337,11 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1130)
+- [`code.jit\sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1129)
 
   The src3 operand contains a non-zero value. Improves the generated code on certain architectures, which provides a small performance improvement.
 
-  **Call shape [`sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1130):**
+  **Call shape [`sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1129):**
 
   ```lm2
   code.jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
@@ -1363,7 +1363,7 @@ This family specifies operations on registers, immediate values and memory opera
 
   </details>
 
-  Source: [sljitLir.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1459) · [LMX adapter: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1115) · [sljitLir.h:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1464) · [LMX adapter: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1115)
+  Source: [sljitLir.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1459) · [LMX adapter: code.lm2:1114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1114) · [sljitLir.h:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1464) · [LMX adapter: code.lm2:1114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_32703b839d146144).
 
@@ -1382,11 +1382,11 @@ These variants use floating-point registers, values and comparisons.
 | `src`, `srcw`, `src1`, `src1w`, `src2`, `src2w`, `dst`, `dstw`, `mem`, `memw` | Pairs such as `src/srcw` and `dst/dstw` specify a register, memory address or immediate. The extra word carries a value or displacement; destinations use register/address forms supported by the instruction. |
 | `freg`, `dst_freg`, `src2_freg`, `reg` | Floating-point registers and an integer register for copying representations; `dst_freg` receives the result. Memory-transfer flags select load/store direction. |
 
-- [`code.jit\sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1588)
+- [`code.jit\sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1587)
 
   Floating point comparison operation. In most architectures it is implemented as a SLJIT_CMP_F32/64 operation (setting appropriate flags) followed by a sljit_emit_jump. However, some architectures (e.g: MIPS) may optimize the generated code further. It is suggested to use this comparison form when appropriate. type must be between SLJIT_F_EQUAL and SLJIT_ORDERED_LESS_EQUAL type can be combined (or'ed) with SLJIT_32 or SLJIT_REWRITABLE_JUMP
 
-  **Call shape [`sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1588):**
+  **Call shape [`sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1587):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
@@ -1403,7 +1403,7 @@ These variants use floating-point registers, values and comparisons.
 
   **C implementation:** [sljitLir.c:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3665)
 
-  Source: [sljitLir.h:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1879) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556) · [sljitLir.h:1889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1889) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556)
+  Source: [sljitLir.h:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1879) · [LMX adapter: code.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1555) · [sljitLir.h:1889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1889) · [LMX adapter: code.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1555)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e0c4f88879c156c9).
 
@@ -1411,11 +1411,11 @@ These variants use floating-point registers, values and comparisons.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1069)
+- [`code.jit\sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1068)
 
   Special data copy which involves floating point registers.
 
-  **Call shape [`sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1069):**
+  **Call shape [`sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1068):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
@@ -1468,7 +1468,7 @@ These variants use floating-point registers, values and comparisons.
 
   </details>
 
-  Source: [sljitLir.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1656) · [LMX adapter: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1059) · [sljitLir.h:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1662) · [LMX adapter: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1059)
+  Source: [sljitLir.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1656) · [LMX adapter: code.lm2:1058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1058) · [sljitLir.h:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1662) · [LMX adapter: code.lm2:1058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1058)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_57c4dfc0095f6ae5).
 
@@ -1476,11 +1476,11 @@ These variants use floating-point registers, values and comparisons.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1269)
+- [`code.jit\sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1268)
 
   Same as sljit_emit_mem except the followings:
 
-  **Call shape [`sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1269):**
+  **Call shape [`sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1268):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
@@ -1512,7 +1512,7 @@ These variants use floating-point registers, values and comparisons.
 
   </details>
 
-  Source: [sljitLir.h:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2104) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257) · [sljitLir.h:2116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2116) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257)
+  Source: [sljitLir.h:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2104) · [LMX adapter: code.lm2:1256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1256) · [sljitLir.h:2116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2116) · [LMX adapter: code.lm2:1256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_12710799cc4f94d4).
 
@@ -1520,11 +1520,11 @@ These variants use floating-point registers, values and comparisons.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1279)
+- [`code.jit\sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1278)
 
   Same as sljit_emit_mem_update except the followings:
 
-  **Call shape [`sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1279):**
+  **Call shape [`sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1278):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
@@ -1545,7 +1545,7 @@ These variants use floating-point registers, values and comparisons.
 
   **C implementation — source variants:** [sljitLir.c:3760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3760) · [sljitNativeARM_64.c:2909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2909) · [sljitNativePPC_common.c:3271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3271)
 
-  Source: [sljitLir.h:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2120) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257) · [sljitLir.h:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2130) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257)
+  Source: [sljitLir.h:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2120) · [LMX adapter: code.lm2:1256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1256) · [sljitLir.h:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2130) · [LMX adapter: code.lm2:1256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_58369f4d532d513e).
 
@@ -1553,11 +1553,11 @@ These variants use floating-point registers, values and comparisons.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1520)
+- [`code.jit\sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1519)
 
   Flags: - (may destroy flags)
 
-  **Call shape [`sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1520):**
+  **Call shape [`sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1519):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
@@ -1579,7 +1579,7 @@ These variants use floating-point registers, values and comparisons.
 
   </details>
 
-  Source: [sljitLir.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1578) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505) · [sljitLir.h:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1582) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505)
+  Source: [sljitLir.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1578) · [LMX adapter: code.lm2:1504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1504) · [sljitLir.h:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1582) · [LMX adapter: code.lm2:1504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_83b455229edfb9da).
 
@@ -1587,11 +1587,11 @@ These variants use floating-point registers, values and comparisons.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1637)
+- [`code.jit\sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1636)
 
   Flags: - (may destroy flags)
 
-  **Call shape [`sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1637):**
+  **Call shape [`sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1636):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -1613,7 +1613,7 @@ These variants use floating-point registers, values and comparisons.
 
   </details>
 
-  Source: [sljitLir.h:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1598) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618) · [sljitLir.h:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1602) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618)
+  Source: [sljitLir.h:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1598) · [LMX adapter: code.lm2:1617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1617) · [sljitLir.h:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1602) · [LMX adapter: code.lm2:1617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b340ec0317bbb8ec).
 
@@ -1621,11 +1621,11 @@ These variants use floating-point registers, values and comparisons.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1090)
+- [`code.jit\sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1089)
 
   Similar to sljit_emit_fop2, except the destination is always a register.
 
-  **Call shape [`sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1090):**
+  **Call shape [`sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1089):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
@@ -1633,7 +1633,7 @@ These variants use floating-point registers, values and comparisons.
 
   **C implementation — source variants:** [sljitLir.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3552) · [sljitNativeLOONGARCH_64.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2650) · [sljitNativeS390X.c:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3590) · [sljitNativeX86_common.c:3525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3525)
 
-  Source: [sljitLir.h:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1614) · [LMX adapter: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1074) · [sljitLir.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1615) · [LMX adapter: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1074)
+  Source: [sljitLir.h:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1614) · [LMX adapter: code.lm2:1073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1073) · [sljitLir.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1615) · [LMX adapter: code.lm2:1073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1073)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b9f62ba062960d38).
 
@@ -1641,11 +1641,11 @@ These variants use floating-point registers, values and comparisons.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1387)
+- [`code.jit\sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1386)
 
   Emit a conditional floating point select instruction which moves src1 to dst_reg, if the conditional flag is set, or src2_reg to dst_reg otherwise. The conditional flag should be set before executing the select instruction.
 
-  **Call shape [`sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1387):**
+  **Call shape [`sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1386):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
@@ -1683,7 +1683,7 @@ These variants use floating-point registers, values and comparisons.
 
   </details>
 
-  Source: [sljitLir.h:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2000) · [LMX adapter: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1371) · [sljitLir.h:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2015) · [LMX adapter: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1371)
+  Source: [sljitLir.h:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2000) · [LMX adapter: code.lm2:1370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1370) · [sljitLir.h:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2015) · [LMX adapter: code.lm2:1370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_731e65a0d6314bfa).
 
@@ -1707,17 +1707,17 @@ Branches are bound to labels or addresses; return completes a generated call.
 | `addr`, `new_target`, `executable_offset` | Address of the jump to patch, new target address and offset between executable and writable mappings. |
 | `arg_types` | Call signature: return and argument types encoded with `SLJIT_ARGS*`. |
 
-- [`code.jit\sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L1984)
+- [`code.jit\sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L1983)
 
-  **Call shape [`sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L1984):**
+  **Call shape [`sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L1983):**
 
   ```lm2
   code.jit\sljit\sljit_get_first_jump(input_compiler)
   ```
 
-  **Implementation in header:** [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1979)
+  **Implementation in header:** [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:1978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1978)
 
-  Source: [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1979)
+  Source: [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:1978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1978)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_5a839b5f4ebd55b6).
 
@@ -1725,19 +1725,19 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L1996)
+- [`code.jit\sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L1995)
 
   Label/jump/const enumeration functions. The items in each group are enumerated in creation order. Serialization / deserialization preserves this order for each group. For example the fifth label after deserialization refers to the same machine code location as the fifth label before the serialization.
 
-  **Call shape [`sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L1996):**
+  **Call shape [`sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L1995):**
 
   ```lm2
   code.jit\sljit\sljit_get_first_label(input_compiler)
   ```
 
-  **Implementation in header:** [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1988)
+  **Implementation in header:** [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:1987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1987)
 
-  Source: [sljitLir.h:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2572) · [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1988) · [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1988)
+  Source: [sljitLir.h:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2572) · [LMX adapter: code.lm2:1987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1987) · [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:1987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_d095412b00b097f6).
 
@@ -1745,19 +1745,19 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2106)
+- [`code.jit\sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2105)
 
   Returns the address of jump and const instructions after sljit_generate_code is called, and before the compiler is freed by sljit_free_compiler. It is recommended to save these addresses elsewhere before sljit_free_compiler is called.
 
-  **Call shape [`sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2106):**
+  **Call shape [`sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2105):**
 
   ```lm2
   code.jit\sljit\sljit_get_jump_addr(input_jump)
   ```
 
-  **Implementation in header:** [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
+  **Implementation in header:** [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2097)
 
-  Source: [sljitLir.h:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2483) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098) · [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
+  Source: [sljitLir.h:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2483) · [LMX adapter: code.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2097) · [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2097)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_aee8914cb283a0d3).
 
@@ -1765,17 +1765,17 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2142)
+- [`code.jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2141)
 
-  **Call shape [`sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2142):**
+  **Call shape [`sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2141):**
 
   ```lm2
   code.jit\sljit\sljit_get_label_abs_addr(input_label)
   ```
 
-  **Implementation in header — source variants:** [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137) · [sljitLir.h:2480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2480) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
+  **Implementation in header — source variants:** [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2136) · [sljitLir.h:2480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2480) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2136)
 
-  Source: [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
+  Source: [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_0f1a0192338594a0).
 
@@ -1783,11 +1783,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2149)
+- [`code.jit\sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2148)
 
   Returns the address of a label after sljit_generate_code is called, and before the compiler is freed by sljit_free_compiler. It is recommended to save these addresses elsewhere before sljit_free_compiler is called.
 
-  **Call shape [`sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2149):**
+  **Call shape [`sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2148):**
 
   ```lm2
   code.jit\sljit\sljit_get_label_addr(input_label)
@@ -1802,9 +1802,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   </details>
 
-  **Implementation in header:** [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
+  **Implementation in header:** [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2136)
 
-  Source: [sljitLir.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2468) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137) · [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
+  Source: [sljitLir.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2468) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2136) · [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_1d168eeab7ab7dd9).
 
@@ -1812,11 +1812,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2133)
+- [`code.jit\sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2132)
 
   A number starting from 0 is assigned to each label, which represents its creation index. The first label created by the compiler has index 0, the second one has index 1, the third one has index 2, and so on. The returned value is unspecified after sljit_generate_code() is called.
 
-  **Call shape [`sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2133):**
+  **Call shape [`sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2132):**
 
   ```lm2
   code.jit\sljit\sljit_get_label_index(input_label)
@@ -1833,7 +1833,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   **C implementation:** [sljitSerialize.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-30)
 
-  Source: [sljitLir.h:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2585) · [LMX adapter: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2125) · [sljitLir.h:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2594) · [LMX adapter: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2125)
+  Source: [sljitLir.h:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2585) · [LMX adapter: code.lm2:2124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2124) · [sljitLir.h:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2594) · [LMX adapter: code.lm2:2124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_3e1db3cf0361fb88).
 
@@ -1841,17 +1841,17 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2063)
+- [`code.jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2062)
 
-  **Call shape [`sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2063):**
+  **Call shape [`sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2062):**
 
   ```lm2
   code.jit\sljit\sljit_get_next_jump(input_jump)
   ```
 
-  **Implementation in header:** [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2058)
+  **Implementation in header:** [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2057)
 
-  Source: [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2058)
+  Source: [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2057)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_2f7cc0cfca1c0862).
 
@@ -1859,17 +1859,17 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2121)
+- [`code.jit\sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2120)
 
-  **Call shape [`sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2121):**
+  **Call shape [`sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2120):**
 
   ```lm2
   code.jit\sljit\sljit_get_next_label(input_label)
   ```
 
-  **Implementation in header:** [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2116)
+  **Implementation in header:** [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2115)
 
-  Source: [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2116)
+  Source: [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_0f5e97140ac38178).
 
@@ -1877,17 +1877,17 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2094)
+- [`code.jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2093)
 
-  **Call shape [`sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2094):**
+  **Call shape [`sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2093):**
 
   ```lm2
   code.jit\sljit\sljit_jump_get_label(input_jump)
   ```
 
-  **Implementation in header:** [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2089)
+  **Implementation in header:** [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2088)
 
-  Source: [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2089)
+  Source: [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_20f5537baa7c3a08).
 
@@ -1895,17 +1895,17 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2111)
+- [`code.jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2110)
 
-  **Call shape [`sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2111):**
+  **Call shape [`sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2110):**
 
   ```lm2
   code.jit\sljit\sljit_jump_get_target(input_jump)
   ```
 
-  **Implementation in header:** [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
+  **Implementation in header:** [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2097)
 
-  Source: [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
+  Source: [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2097)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b4def31a1a0d27b6).
 
@@ -1913,11 +1913,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2075)
+- [`code.jit\sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2074)
 
   The sljit_jump_has_label() and sljit_jump_has_target() functions returns non-zero value if a label or target is set for the jump respectively. Both may return with a zero value. The other two functions return the value assigned to the jump.
 
-  **Call shape [`sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2075):**
+  **Call shape [`sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2074):**
 
   ```lm2
   code.jit\sljit\sljit_jump_has_label(input_jump)
@@ -1925,7 +1925,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   **C implementation:** [sljitSerialize.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-35)
 
-  Source: [sljitLir.h:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2596) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067) · [sljitLir.h:2600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2600) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
+  Source: [sljitLir.h:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2596) · [LMX adapter: code.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2066) · [sljitLir.h:2600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2600) · [LMX adapter: code.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_2fd3eb74e4e623bc).
 
@@ -1933,9 +1933,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2080)
+- [`code.jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2079)
 
-  **Call shape [`sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2080):**
+  **Call shape [`sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2079):**
 
   ```lm2
   code.jit\sljit\sljit_jump_has_target(input_jump)
@@ -1943,7 +1943,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   **C implementation:** [sljitSerialize.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-40)
 
-  Source: [sljitLir.h:2602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2602) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
+  Source: [sljitLir.h:2602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2602) · [LMX adapter: code.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_32cc30e5e6f91921).
 
@@ -1951,11 +1951,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1835)
+- [`code.jit\sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1834)
 
   Only the address and executable offset are required to perform dynamic code modifications. See sljit_get_executable_offset function.
 
-  **Call shape [`sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1835):**
+  **Call shape [`sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1834):**
 
   ```lm2
   code.jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
@@ -1980,7 +1980,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   </details>
 
-  Source: [sljitLir.h:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2490) · [LMX adapter: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1824) · [sljitLir.h:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2492) · [LMX adapter: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1824)
+  Source: [sljitLir.h:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2490) · [LMX adapter: code.lm2:1823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1823) · [sljitLir.h:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2492) · [LMX adapter: code.lm2:1823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1823)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_47e5e6375a190554).
 
@@ -1988,11 +1988,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1744)
+- [`code.jit\sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1743)
 
   Set the destination of the jump to this label.
 
-  **Call shape [`sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1744):**
+  **Call shape [`sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1743):**
 
   ```lm2
   code.jit\sljit\sljit_set_label(input_jump input_label)
@@ -2000,7 +2000,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   **C implementation:** [sljitLir.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-631)
 
-  Source: [sljitLir.h:1916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1916) · [LMX adapter: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1736) · [sljitLir.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1917) · [LMX adapter: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1736)
+  Source: [sljitLir.h:1916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1916) · [LMX adapter: code.lm2:1735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1735) · [sljitLir.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1917) · [LMX adapter: code.lm2:1735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1735)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_4c91f95f854e2630).
 
@@ -2008,11 +2008,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1037)
+- [`code.jit\sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1036)
 
   Emit a C compiler (ABI) compatible function call. type must be SLJIT_CALL or SLJIT_CALL_REG_ARG type can be combined (or'ed) with SLJIT_REWRITABLE_JUMP and/or SLJIT_CALL_RETURN arg_types can be specified by SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) macros
 
-  **Call shape [`sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1037):**
+  **Call shape [`sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1036):**
 
   ```lm2
   code.jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
@@ -2043,7 +2043,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   </details>
 
-  Source: [sljitLir.h:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1858) · [LMX adapter: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1025) · [sljitLir.h:1864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1864) · [LMX adapter: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1025)
+  Source: [sljitLir.h:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1858) · [LMX adapter: code.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1024) · [sljitLir.h:1864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1864) · [LMX adapter: code.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_6b9ddf9c8f47f674).
 
@@ -2051,11 +2051,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1253)
+- [`code.jit\sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1252)
 
   Emit a C compiler (ABI) compatible function call. Direct form: set src to SLJIT_IMM() and srcw to the address Indirect form: any other valid addressing mode type must be SLJIT_CALL or SLJIT_CALL_REG_ARG type can be combined (or'ed) with SLJIT_CALL_RETURN arg_types can be specified by SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) macros
 
-  **Call shape [`sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1253):**
+  **Call shape [`sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1252):**
 
   ```lm2
   code.jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
@@ -2086,7 +2086,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   </details>
 
-  Source: [sljitLir.h:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1929) · [LMX adapter: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1237) · [sljitLir.h:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1937) · [LMX adapter: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1237)
+  Source: [sljitLir.h:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1929) · [LMX adapter: code.lm2:1236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1236) · [sljitLir.h:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1937) · [LMX adapter: code.lm2:1236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_49bae83f20a9a67e).
 
@@ -2094,11 +2094,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1480)
+- [`code.jit\sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1479)
 
   Emit an indirect jump or fast call. Direct form: set src to SLJIT_IMM() and srcw to the address Indirect form: any other valid addressing mode type must be between SLJIT_JUMP and SLJIT_FAST_CALL
 
-  **Call shape [`sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1480):**
+  **Call shape [`sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1479):**
 
   ```lm2
   code.jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
@@ -2127,7 +2127,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   </details>
 
-  Source: [sljitLir.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1921) · [LMX adapter: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1468) · [sljitLir.h:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1927) · [LMX adapter: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1468)
+  Source: [sljitLir.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1921) · [LMX adapter: code.lm2:1467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1467) · [sljitLir.h:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1927) · [LMX adapter: code.lm2:1467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_749a507ea3af7d07).
 
@@ -2135,11 +2135,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L939)
+- [`code.jit\sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L938)
 
   Emit a jump instruction. The destination is not set, only the type of the jump. type must be between SLJIT_JUMP and SLJIT_FAST_CALL type can be combined (or'ed) with SLJIT_REWRITABLE_JUMP
 
-  **Call shape [`sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L939):**
+  **Call shape [`sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L938):**
 
   ```lm2
   code.jit\sljit\sljit_emit_jump(input_compiler input_type)
@@ -2168,7 +2168,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   </details>
 
-  Source: [sljitLir.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1851) · [LMX adapter: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-930) · [sljitLir.h:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1856) · [LMX adapter: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-930)
+  Source: [sljitLir.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1851) · [LMX adapter: code.lm2:929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-929) · [sljitLir.h:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1856) · [LMX adapter: code.lm2:929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-929)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_13cfe4257a58a99d).
 
@@ -2176,11 +2176,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1966)
+- [`code.jit\sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1965)
 
   Emits a label which can be the target of jump / mov_addr instructions.
 
-  **Call shape [`sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1966):**
+  **Call shape [`sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1965):**
 
   ```lm2
   code.jit\sljit\sljit_emit_label(input_compiler)
@@ -2214,7 +2214,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   </details>
 
-  Source: [sljitLir.h:1667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1667) · [LMX adapter: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1960) · [sljitLir.h:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1669) · [LMX adapter: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1960)
+  Source: [sljitLir.h:1667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1667) · [LMX adapter: code.lm2:1959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1959) · [sljitLir.h:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1669) · [LMX adapter: code.lm2:1959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_d88ccb833f6ff19b).
 
@@ -2222,9 +2222,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1464)
+- [`code.jit\sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1463)
 
-  **Call shape [`sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1464):**
+  **Call shape [`sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1463):**
 
   ```lm2
   code.jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
@@ -2232,7 +2232,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   **C implementation:** [sljitLir.c:3533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3533)
 
-  Source: [sljitLir.h:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-967) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1443)
+  Source: [sljitLir.h:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-967) · [LMX adapter: code.lm2:1442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1442)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_27c67c56ff6514d4).
 
@@ -2240,11 +2240,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1713)
+- [`code.jit\sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1712)
 
   Restores the saved registers and free the stack area, then the execution continues from the address specified by the source operand. This operation is similar to sljit_emit_return, but it ignores the return address. The code where the exection continues should use the same context as the caller function (see sljit_set_context). A word (pointer) value can be passed in the SLJIT_RETURN_REG register. This function can be used to jump to exception handlers.
 
-  **Call shape [`sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1713):**
+  **Call shape [`sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1712):**
 
   ```lm2
   code.jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
@@ -2267,7 +2267,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   </details>
 
-  Source: [sljitLir.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-970) · [LMX adapter: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1700) · [sljitLir.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-978) · [LMX adapter: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1700)
+  Source: [sljitLir.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-970) · [LMX adapter: code.lm2:1699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1699) · [sljitLir.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-978) · [LMX adapter: code.lm2:1699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1699)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_37a2c9f6df6f1bf7).
 
@@ -2275,11 +2275,11 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1923)
+- [`code.jit\sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1922)
 
   Return to the caller function. The sljit_emit_return_void function does not return with any value. The sljit_emit_return function returns with a single value loaded from its source operand. The load operation can be between SLJIT_MOV and SLJIT_MOV_P (see sljit_emit_op1) and SLJIT_MOV_F32/SLJIT_MOV_F64 (see sljit_emit_fop1) depending on the return value specified by sljit_emit_enter/sljit_set_context.
 
-  **Call shape [`sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1923):**
+  **Call shape [`sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1922):**
 
   ```lm2
   code.jit\sljit\sljit_emit_return_void(input_compiler)
@@ -2302,7 +2302,7 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   </details>
 
-  Source: [sljitLir.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-958) · [LMX adapter: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1914) · [sljitLir.h:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-965) · [LMX adapter: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1914)
+  Source: [sljitLir.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-958) · [LMX adapter: code.lm2:1913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1913) · [sljitLir.h:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-965) · [LMX adapter: code.lm2:1913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1913)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_f57e898c45e43f9c).
 
@@ -2325,11 +2325,11 @@ The call context defines available registers and stack space, while constants an
 | `stack`, `start_size`, `max_size`, `new_start`, `extra_allocation`, `allocator_data` | SLJIT stack, initial/maximum sizes and extra allocation in bytes, and new start boundary for resize; `allocator_data` is forwarded to the allocator. |
 | `func_ptr`, `context`, `func` | `set_function_context` fills `context` from `addr` and `func`; when supplied, `func_ptr` receives the descriptor address. |
 
-- [`code.jit\sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1819)
+- [`code.jit\sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1818)
 
   Allocates a new stack. Returns NULL if unsuccessful.
 
-  **Call shape [`sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1819):**
+  **Call shape [`sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1818):**
 
   ```lm2
   code.jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
@@ -2346,7 +2346,7 @@ The call context defines available registers and stack space, while constants an
 
   **C implementation — source variants:** [sljitUtils.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-190) · [sljitUtils.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-267)
 
-  Source: [sljitLir.h:2714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2714) · [LMX adapter: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1809) · [sljitLir.h:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2716) · [LMX adapter: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1809)
+  Source: [sljitLir.h:2714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2714) · [LMX adapter: code.lm2:1808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1808) · [sljitLir.h:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2716) · [LMX adapter: code.lm2:1808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_c0d0ccc561e36951).
 
@@ -2354,9 +2354,9 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1769)
+- [`code.jit\sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1768)
 
-  **Call shape [`sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1769):**
+  **Call shape [`sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1768):**
 
   ```lm2
   code.jit\sljit\sljit_free_stack(input_stack input_allocator_data)
@@ -2364,7 +2364,7 @@ The call context defines available registers and stack space, while constants an
 
   **C implementation — source variants:** [sljitUtils.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-220) · [sljitUtils.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-245) · [sljitUtils.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-255)
 
-  Source: [sljitLir.h:2717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2717) · [LMX adapter: code.lm2:1762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1762)
+  Source: [sljitLir.h:2717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2717) · [LMX adapter: code.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1761)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_4f0fb179182bcbb8).
 
@@ -2372,17 +2372,17 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2053)
+- [`code.jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2052)
 
-  **Call shape [`sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2053):**
+  **Call shape [`sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2052):**
 
   ```lm2
   code.jit\sljit\sljit_get_const_addr(input_const_)
   ```
 
-  **Implementation in header:** [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2047)
+  **Implementation in header:** [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2046)
 
-  Source: [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2047)
+  Source: [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_15d73ba7aaf58862).
 
@@ -2390,17 +2390,17 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L1975)
+- [`code.jit\sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L1974)
 
-  **Call shape [`sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L1975):**
+  **Call shape [`sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L1974):**
 
   ```lm2
   code.jit\sljit\sljit_get_first_const(input_compiler)
   ```
 
-  **Implementation in header:** [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1970)
+  **Implementation in header:** [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:1969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1969)
 
-  Source: [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1970)
+  Source: [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:1969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1969)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_46300508dc8ab139).
 
@@ -2408,11 +2408,11 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1731)
+- [`code.jit\sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1730)
 
   Copies the base address of SLJIT_SP + offset to dst. The offset can represent the starting address of a value in the local data (stack). The offset is not limited by the local data limits, it can be any value. For example if an array of bytes are stored on the stack from offset 0x40, and R0 contains the offset of an array item plus 0x120, this item can be changed by two SLJIT instructions:
 
-  **Call shape [`sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1731):**
+  **Call shape [`sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1730):**
 
   ```lm2
   code.jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
@@ -2430,7 +2430,7 @@ The call context defines available registers and stack space, while constants an
 
   **C implementation — source variants:** [sljitLir.c:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3893) · [sljitNativeARM_64.c:3669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3669) · [sljitNativeX86_common.c:5225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5225)
 
-  Source: [sljitLir.h:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2427) · [LMX adapter: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1718) · [sljitLir.h:2438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2438) · [LMX adapter: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1718)
+  Source: [sljitLir.h:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2427) · [LMX adapter: code.lm2:1717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1717) · [sljitLir.h:2438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2438) · [LMX adapter: code.lm2:1717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1717)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_a59a49327611f990).
 
@@ -2438,17 +2438,17 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2043)
+- [`code.jit\sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2042)
 
-  **Call shape [`sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2043):**
+  **Call shape [`sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2042):**
 
   ```lm2
   code.jit\sljit\sljit_get_next_const(input_const_)
   ```
 
-  **Implementation in header:** [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2037)
+  **Implementation in header:** [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2036)
 
-  Source: [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2037)
+  Source: [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2036)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_15e35a565499d4c7).
 
@@ -2456,11 +2456,11 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2171)
+- [`code.jit\sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2170)
 
   The following function is a helper function for sljit_emit_op_custom. It returns with the real machine register index ( >=0 ) of any registers.
 
-  **Call shape [`sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2171):**
+  **Call shape [`sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2170):**
 
   ```lm2
   code.jit\sljit\sljit_get_register_index(input_type input_reg)
@@ -2499,7 +2499,7 @@ The call context defines available registers and stack space, while constants an
 
   </details>
 
-  Source: [sljitLir.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2512) · [LMX adapter: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2163) · [sljitLir.h:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2527) · [LMX adapter: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2163)
+  Source: [sljitLir.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2512) · [LMX adapter: code.lm2:2162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2162) · [sljitLir.h:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2527) · [LMX adapter: code.lm2:2162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_c1043f8d4f46cc27).
 
@@ -2507,11 +2507,11 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1804)
+- [`code.jit\sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1803)
 
   The op opcode must be set to the same value that was passed to sljit_emit_const.
 
-  **Call shape [`sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1804):**
+  **Call shape [`sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1803):**
 
   ```lm2
   code.jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
@@ -2533,7 +2533,7 @@ The call context defines available registers and stack space, while constants an
 
   </details>
 
-  Source: [sljitLir.h:2493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2493) · [LMX adapter: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1792) · [sljitLir.h:2494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2494) · [LMX adapter: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1792)
+  Source: [sljitLir.h:2493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2493) · [LMX adapter: code.lm2:1791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1791) · [sljitLir.h:2494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2494) · [LMX adapter: code.lm2:1791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1791)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_2cd05aab0b797262).
 
@@ -2541,11 +2541,11 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1196)
+- [`code.jit\sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1195)
 
   The SLJIT compiler has a current context (which contains the local stack space size, number of used registers, etc.) which is initialized by sljit_emit_enter. Several functions (such as sljit_emit_return) requires this context to be able to generate the appropriate code. However, some code fragments (compiled separately) may have no normal entry point so their context is unknown to the compiler.
 
-  **Call shape [`sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1196):**
+  **Call shape [`sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1195):**
 
   ```lm2
   code.jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
@@ -2579,7 +2579,7 @@ The call context defines available registers and stack space, while constants an
 
   </details>
 
-  Source: [sljitLir.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-941) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168) · [sljitLir.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-954) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168)
+  Source: [sljitLir.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-941) · [LMX adapter: code.lm2:1167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1167) · [sljitLir.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-954) · [LMX adapter: code.lm2:1167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_0e16c90d30ed64b3).
 
@@ -2587,11 +2587,11 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L824)
+- [`code.jit\sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L823)
 
   Fill the context arguments using the addr and the function. If func_ptr is NULL, it will not be set to the address of context If addr is NULL, the function address also comes from the func pointer.
 
-  **Call shape [`sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L824):**
+  **Call shape [`sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L823):**
 
   ```lm2
   code.jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
@@ -2606,7 +2606,7 @@ The call context defines available registers and stack space, while constants an
 
   **C implementation:** [sljitNativePPC_common.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-295)
 
-  Source: [sljitNativePPC_common.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-270) · [sljitLir.h:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2768) · [LMX adapter: code.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-810)
+  Source: [sljitNativePPC_common.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-270) · [sljitLir.h:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2768) · [LMX adapter: code.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-809)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_97843b57a7cf1127).
 
@@ -2614,11 +2614,11 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1757)
+- [`code.jit\sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1756)
 
   Set the destination address of the jump to this label.
 
-  **Call shape [`sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1757):**
+  **Call shape [`sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1756):**
 
   ```lm2
   code.jit\sljit\sljit_set_target(input_jump input_target)
@@ -2626,7 +2626,7 @@ The call context defines available registers and stack space, while constants an
 
   **C implementation:** [sljitLir.c:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-639)
 
-  Source: [sljitLir.h:1918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1918) · [LMX adapter: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1749) · [sljitLir.h:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1919) · [LMX adapter: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1749)
+  Source: [sljitLir.h:1918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1918) · [LMX adapter: code.lm2:1748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1748) · [sljitLir.h:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1919) · [LMX adapter: code.lm2:1748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1748)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_d811d6781fc64e0e).
 
@@ -2634,11 +2634,11 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1787)
+- [`code.jit\sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1786)
 
   Can be used to increase (extend) or decrease (shrink) the stack memory area. The new start location inside the stack memory area is passed in the new_start argument. If the operation is successful, the returned value contains the start location. The start field of the stack object is also set to this value. In case of an error, the stack object is not changed, and the returned value is NULL. The function always fails if new_start is less than min_start or greater than end fields of the stack object.
 
-  **Call shape [`sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1787):**
+  **Call shape [`sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1786):**
 
   ```lm2
   code.jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)
@@ -2684,7 +2684,7 @@ The call context defines available registers and stack space, while constants an
 
   **C implementation — source variants:** [sljitUtils.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-227) · [sljitUtils.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-328)
 
-  Source: [sljitLir.h:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2719) · [LMX adapter: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1774) · [sljitLir.h:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2743) · [LMX adapter: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1774)
+  Source: [sljitLir.h:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2719) · [LMX adapter: code.lm2:1773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1773) · [sljitLir.h:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2743) · [LMX adapter: code.lm2:1773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1773)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_118ab28167165076).
 
@@ -2692,11 +2692,11 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1695)
+- [`code.jit\sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1694)
 
   Store a value that can be changed at runtime. The constant can be managed by sljit_get_const_addr and sljit_set_const.
 
-  **Call shape [`sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1695):**
+  **Call shape [`sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1694):**
 
   ```lm2
   code.jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
@@ -2731,7 +2731,7 @@ The call context defines available registers and stack space, while constants an
 
   </details>
 
-  Source: [sljitLir.h:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2440) · [LMX adapter: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1682) · [sljitLir.h:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2450) · [LMX adapter: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1682)
+  Source: [sljitLir.h:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2440) · [LMX adapter: code.lm2:1681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1681) · [sljitLir.h:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2450) · [LMX adapter: code.lm2:1681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1681)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_f8269fd3ab88345d).
 
@@ -2739,11 +2739,11 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1181)
+- [`code.jit\sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1180)
 
   The local_size must be >= 0 and <= SLJIT_MAX_LOCAL_SIZE.
 
-  **Call shape [`sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1181):**
+  **Call shape [`sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1180):**
 
   ```lm2
   code.jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
@@ -2766,7 +2766,7 @@ The call context defines available registers and stack space, while constants an
 
   </details>
 
-  Source: [sljitLir.h:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-934) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168) · [sljitLir.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-937) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168)
+  Source: [sljitLir.h:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-934) · [LMX adapter: code.lm2:1167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1167) · [sljitLir.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-937) · [LMX adapter: code.lm2:1167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b9e11618c06dbbf5).
 
@@ -2774,11 +2774,11 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1006)
+- [`code.jit\sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1005)
 
   Sets a floating point register to an immediate value.
 
-  **Call shape [`sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1006):**
+  **Call shape [`sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1005):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
@@ -2801,7 +2801,7 @@ The call context defines available registers and stack space, while constants an
 
   </details>
 
-  Source: [sljitLir.h:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1620) · [LMX adapter: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-996) · [sljitLir.h:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1622) · [LMX adapter: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-996)
+  Source: [sljitLir.h:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1620) · [LMX adapter: code.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-995) · [sljitLir.h:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1622) · [LMX adapter: code.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_a9ad0efac3ae5827).
 
@@ -2809,9 +2809,9 @@ The call context defines available registers and stack space, while constants an
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1020)
+- [`code.jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1019)
 
-  **Call shape [`sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1020):**
+  **Call shape [`sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1019):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
@@ -2837,7 +2837,7 @@ The call context defines available registers and stack space, while constants an
 
   </details>
 
-  Source: [sljitLir.h:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1624) · [LMX adapter: code.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1011)
+  Source: [sljitLir.h:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1624) · [LMX adapter: code.lm2:1010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1010)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_6da5fc994adf04f6).
 
@@ -2858,11 +2858,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 | `code`, `exec_allocator_data` | Generate_code returns executable code; options selects SLJIT_GENERATE_CODE_*. Exec_allocator_data belongs to the executable-memory allocator and is also passed to free_code. |
 | `verbose` | A FILE stream for diagnostic output; NULL disables output. |
 
-- [`code.jit\sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L926)
+- [`code.jit\sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L925)
 
   Allocate a small amount of memory.
 
-  **Call shape [`sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L926):**
+  **Call shape [`sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L925):**
 
   ```lm2
   code.jit\sljit\sljit_alloc_memory(input_compiler input_size)
@@ -2877,7 +2877,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   **C implementation:** [sljitLir.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-715)
 
-  Source: [sljitLir.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-690) · [LMX adapter: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-915) · [sljitLir.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-699) · [LMX adapter: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-915)
+  Source: [sljitLir.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-690) · [LMX adapter: code.lm2:914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-914) · [sljitLir.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-699) · [LMX adapter: code.lm2:914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-914)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e89b0a52ecf8cbb8).
 
@@ -2885,19 +2885,19 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1951)
+- [`code.jit\sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1950)
 
   Returns the allocator data passed to sljit_create_compiler.
 
-  **Call shape [`sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1951):**
+  **Call shape [`sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1950):**
 
   ```lm2
   code.jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
   ```
 
-  **Implementation in header:** [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
+  **Implementation in header:** [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1944)
 
-  Source: [sljitLir.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-701) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945) · [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
+  Source: [sljitLir.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-701) · [LMX adapter: code.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1944) · [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1944)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_fe7cf6c412eca20e).
 
@@ -2905,17 +2905,17 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1956)
+- [`code.jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1955)
 
-  **Call shape [`sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1956):**
+  **Call shape [`sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1955):**
 
   ```lm2
   code.jit\sljit\sljit_compiler_get_user_data(input_compiler)
   ```
 
-  **Implementation in header:** [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
+  **Implementation in header:** [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1944)
 
-  Source: [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
+  Source: [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1944)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b1e07e9c1248f388).
 
@@ -2923,19 +2923,19 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L854)
+- [`code.jit\sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L853)
 
   Sets/get the user data for a compiler.
 
-  **Call shape [`sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L854):**
+  **Call shape [`sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L853):**
 
   ```lm2
   code.jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
   ```
 
-  **Implementation in header:** [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-847)
+  **Implementation in header:** [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-846)
 
-  Source: [sljitLir.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-703) · [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-847) · [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-847)
+  Source: [sljitLir.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-703) · [LMX adapter: code.lm2:846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-846) · [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-846)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_48c07dc146d75ffa).
 
@@ -2943,11 +2943,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L867)
+- [`code.jit\sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L866)
 
   Passing NULL disables verbose.
 
-  **Call shape [`sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L867):**
+  **Call shape [`sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L866):**
 
   ```lm2
   code.jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
@@ -2955,7 +2955,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   **C implementation:** [sljitLir.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-1168)
 
-  Source: [sljitLir.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-708) · [LMX adapter: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-859) · [sljitLir.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-709) · [LMX adapter: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-859)
+  Source: [sljitLir.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-708) · [LMX adapter: code.lm2:858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-858) · [sljitLir.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-709) · [LMX adapter: code.lm2:858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_06b5b0ec035a99da).
 
@@ -2963,11 +2963,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1898)
+- [`code.jit\sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1897)
 
   Creates an SLJIT compiler. The allocator_data is required by some custom memory managers. This pointer is passed to SLJIT_MALLOC and SLJIT_FREE macros. Most allocators (including the default one) ignores this value, and it is recommended to pass NULL as a dummy value for allocator_data.
 
-  **Call shape [`sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1898):**
+  **Call shape [`sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1897):**
 
   ```lm2
   code.jit\sljit\sljit_create_compiler(input_allocator_data)
@@ -2982,7 +2982,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   **C implementation:** [sljitLir.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-486)
 
-  Source: [sljitLir.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-663) · [LMX adapter: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1890) · [sljitLir.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-670) · [LMX adapter: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1890)
+  Source: [sljitLir.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-663) · [LMX adapter: code.lm2:1889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1889) · [sljitLir.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-670) · [LMX adapter: code.lm2:1889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1889)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_a4af95035a7ed909).
 
@@ -3004,17 +3004,17 @@ After emitting instructions, obtain an executable block. Retain its memory durin
       return: int
       run:
           compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
-          Standard\assert(compiler != 0)
-          Standard\assert(code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative.SLJIT_SUCCESS())
-          Standard\assert(code.jit\sljit\sljit_emit_op2(compiler SljitNative.SLJIT_ADD() SljitNative.SLJIT_R0() 0 SljitNative.SLJIT_S0() 0 SljitNative.SLJIT_S1() 0) = SljitNative.SLJIT_SUCCESS())
-          Standard\assert(code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0) = SljitNative.SLJIT_SUCCESS())
+          standard.assert(compiler != 0)
+          standard.assert(code.jit\sljit\sljit_emit_enter(compiler 0 base_sljit.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = base_sljit.SLJIT_SUCCESS())
+          standard.assert(code.jit\sljit\sljit_emit_op2(compiler base_sljit.SLJIT_ADD() base_sljit.SLJIT_R0() 0 base_sljit.SLJIT_S0() 0 base_sljit.SLJIT_S1() 0) = base_sljit.SLJIT_SUCCESS())
+          standard.assert(code.jit\sljit\sljit_emit_return(compiler base_sljit.SLJIT_MOV() base_sljit.SLJIT_R0() 0) = base_sljit.SLJIT_SUCCESS())
           machineCode :@ code.jit\sljit\sljit_generate_code(compiler 0 0)
-          Standard\assert(machineCode != 0)
+          standard.assert(machineCode != 0)
           code.jit\sljit\sljit_free_compiler(compiler)
-          Standard\assert(SljitNative.callSum(machineCode 20 22) = 42)
-          Standard\assert(SljitNative.callSum(machineCode, -3, 4) = 1)
+          standard.assert(base_sljit.callSum(machineCode 20 22) = 42)
+          standard.assert(base_sljit.callSum(machineCode, -3, 4) = 1)
           code.jit\sljit\sljit_free_code(machineCode 0)
-          Standard\puts("JIT sums: 20 + 22 = 42; -3 + 4 = 1")
+          standard.puts("JIT sums: 20 + 22 = 42; -3 + 4 = 1")
           return: 0
   ```
 
@@ -3022,11 +3022,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sljit_sum.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sljit_sum.lm3&lang=en&ref=main#line-1)
 
-- [`code.jit\sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L842)
+- [`code.jit\sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L841)
 
   Construct a new compiler instance from a buffer produced by sljit_serialize_compiler(). If the operation is successful, the new compiler instance is returned. Otherwise the returned value is NULL.
 
-  **Call shape [`sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L842):**
+  **Call shape [`sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L841):**
 
   ```lm2
   code.jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
@@ -3059,7 +3059,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   **C implementation:** [sljitSerialize.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-323)
 
-  Source: [sljitLir.h:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2637) · [LMX adapter: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-829) · [sljitLir.h:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2661) · [LMX adapter: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-829)
+  Source: [sljitLir.h:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2637) · [LMX adapter: code.lm2:828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-828) · [sljitLir.h:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2661) · [LMX adapter: code.lm2:828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-828)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_872a5a2a475c00bb).
 
@@ -3067,11 +3067,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1909)
+- [`code.jit\sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1908)
 
   Free executable code.
 
-  **Call shape [`sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1909):**
+  **Call shape [`sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1908):**
 
   ```lm2
   code.jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
@@ -3079,7 +3079,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   **C implementation:** [sljitLir.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-624)
 
-  Source: [sljitLir.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-733) · [LMX adapter: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1902) · [sljitLir.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-735) · [LMX adapter: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1902)
+  Source: [sljitLir.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-733) · [LMX adapter: code.lm2:1901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1901) · [sljitLir.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-735) · [LMX adapter: code.lm2:1901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1901)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_9501204662de9933).
 
@@ -3087,11 +3087,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1933)
+- [`code.jit\sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1932)
 
   Frees everything except the compiled machine code.
 
-  **Call shape [`sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1933):**
+  **Call shape [`sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1932):**
 
   ```lm2
   code.jit\sljit\sljit_free_compiler(input_compiler)
@@ -3099,7 +3099,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   **C implementation:** [sljitLir.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-591)
 
-  Source: [sljitLir.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-672) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927) · [sljitLir.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-673) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927)
+  Source: [sljitLir.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-672) · [LMX adapter: code.lm2:1926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1926) · [sljitLir.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-673) · [LMX adapter: code.lm2:1926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1926)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_7dfaf473734e3b73).
 
@@ -3107,11 +3107,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1875)
+- [`code.jit\sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1874)
 
   Free unused executable memory. The allocator keeps some free memory around to reduce the number of OS executable memory allocations. This improves performance since these calls are costly. However it is sometimes desired to free all unused memory regions, e.g. before the application terminates.
 
-  **Call shape [`sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1875):**
+  **Call shape [`sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1874):**
 
   ```lm2
   code.jit\sljit\sljit_free_unused_memory_exec()
@@ -3119,7 +3119,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   **C implementation — source variants:** [sljitExecAllocatorCore.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitExecAllocatorCore.c&lang=en#line-297) · [sljitWXExecAllocatorPosix.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorPosix.c&lang=en#line-141) · [sljitWXExecAllocatorWindows.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorWindows.c&lang=en#line-99)
 
-  Source: [sljitLir.h:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2776) · [LMX adapter: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1867) · [sljitLir.h:2781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2781) · [LMX adapter: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1867)
+  Source: [sljitLir.h:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2776) · [LMX adapter: code.lm2:1866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1866) · [sljitLir.h:2781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2781) · [LMX adapter: code.lm2:1866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1866)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_56bef411404977c5).
 
@@ -3127,11 +3127,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L955)
+- [`code.jit\sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L954)
 
   Create executable code from the instruction stream. This is the final step of the code generation, and no more instructions can be emitted after this call.
 
-  **Call shape [`sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L955):**
+  **Call shape [`sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L954):**
 
   ```lm2
   code.jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
@@ -3162,7 +3162,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   </details>
 
-  Source: [sljitLir.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-724) · [LMX adapter: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-944) · [sljitLir.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-731) · [LMX adapter: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-944)
+  Source: [sljitLir.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-724) · [LMX adapter: code.lm2:943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-943) · [sljitLir.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-731) · [LMX adapter: code.lm2:943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-943)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_19caaac27d8c7c51).
 
@@ -3170,11 +3170,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2008)
+- [`code.jit\sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2007)
 
   Returns the current error code. If an error occurres, future calls which uses the same compiler argument returns early with the same error code. Thus there is no need for checking the error after every call, it is enough to do it after the code is compiled. Removing these checks increases the performance of the compiling process.
 
-  **Call shape [`sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2008):**
+  **Call shape [`sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2007):**
 
   ```lm2
   code.jit\sljit\sljit_get_compiler_error(input_compiler)
@@ -3192,9 +3192,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   The return code reports the generator’s error state. It is neither the generated function’s result nor proof that its algorithm is correct.
 
-  **Implementation in header:** [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000)
+  **Implementation in header:** [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:1999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1999)
 
-  Source: [sljitLir.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-675) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000) · [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000)
+  Source: [sljitLir.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-675) · [LMX adapter: code.lm2:1999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1999) · [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:1999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b9a63a4225f0c477).
 
@@ -3202,11 +3202,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2021)
+- [`code.jit\sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2020)
 
   When the protected executable allocator is used the JIT code is mapped twice. The first mapping has read/write and the second mapping has read/exec permissions. This function returns with the relative offset of the executable mapping using the writable mapping as the base after the machine code is successfully generated. The returned value is always 0 for the normal executable allocator, since it uses only one mapping with read/write/exec permissions. Dynamic code modifications requires this value.
 
-  **Call shape [`sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2021):**
+  **Call shape [`sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2020):**
 
   ```lm2
   code.jit\sljit\sljit_get_executable_offset(input_compiler)
@@ -3219,9 +3219,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   </details>
 
-  **Implementation in header:** [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012)
+  **Implementation in header:** [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2011)
 
-  Source: [sljitLir.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-737) · [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012) · [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012)
+  Source: [sljitLir.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-737) · [LMX adapter: code.lm2:2011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2011) · [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_37f7766a0f632dd7).
 
@@ -3229,11 +3229,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2032)
+- [`code.jit\sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2031)
 
   The executable memory consumption of the generated code can be retrieved by this function. The returned value can be used for statistical purposes.
 
-  **Call shape [`sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2032):**
+  **Call shape [`sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2031):**
 
   ```lm2
   code.jit\sljit\sljit_get_generated_code_size(input_compiler)
@@ -3246,8 +3246,8 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   ```lm2
   compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
-  code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)
-  code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)
+  code.jit\sljit\sljit_emit_enter(compiler 0 base_sljit.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)
+  code.jit\sljit\sljit_emit_return(compiler base_sljit.SLJIT_MOV() base_sljit.SLJIT_R0() 0)
   code.jit\sljit\sljit_generate_code(compiler 0 0)
   code.jit\sljit\sljit_get_generated_code_size(compiler)
   ```
@@ -3261,9 +3261,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   </details>
 
-  **Implementation in header:** [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2025)
+  **Implementation in header:** [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2024)
 
-  Source: [sljitLir.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-748) · [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2025) · [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2025)
+  Source: [sljitLir.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-748) · [LMX adapter: code.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2024) · [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_406080f344b99a1e).
 
@@ -3271,11 +3271,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L972)
+- [`code.jit\sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L971)
 
   Serialize the internal structure of the compiler into a buffer. If the serialization is successful, the returned value is a newly allocated buffer which is allocated by the memory allocator assigned to the compiler. Otherwise the returned value is NULL. Unlike sljit_generate_code(), serialization does not modify the internal state of the compiler, so the code generation can be continued.
 
-  **Call shape [`sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L972):**
+  **Call shape [`sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L971):**
 
   ```lm2
   code.jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
@@ -3303,7 +3303,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   **C implementation:** [sljitSerialize.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-129)
 
-  Source: [sljitLir.h:2612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2612) · [LMX adapter: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-960) · [sljitLir.h:2634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2634) · [LMX adapter: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-960)
+  Source: [sljitLir.h:2612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2612) · [LMX adapter: code.lm2:959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-959) · [sljitLir.h:2634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2634) · [LMX adapter: code.lm2:959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e2201e439a5d8198).
 
@@ -3311,11 +3311,11 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1941)
+- [`code.jit\sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1940)
 
   Sets the compiler error code to SLJIT_ERR_ALLOC_FAILED except if an error was detected before. After the error code is set the compiler behaves as if the allocation failure happened during an SLJIT function call. This can greatly simplify error checking, since it is enough to check the compiler status after the code is compiled.
 
-  **Call shape [`sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1941):**
+  **Call shape [`sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1940):**
 
   ```lm2
   code.jit\sljit\sljit_set_compiler_memory_error(input_compiler)
@@ -3323,7 +3323,7 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   **C implementation:** [sljitLir.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-618)
 
-  Source: [sljitLir.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-682) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927) · [sljitLir.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-688) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927)
+  Source: [sljitLir.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-682) · [LMX adapter: code.lm2:1926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1926) · [sljitLir.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-688) · [LMX adapter: code.lm2:1926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1926)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_7c032810fffdca05).
 
@@ -3364,11 +3364,11 @@ Check compiler state and required instruction support before using a code varian
 | `compiler`, `current_flags` | Set_current_flags tells the compiler which flags are already set before their next use. |
 | `addr`, `size`, `executable_offset` | The address and byte size select a read-only buffer; executable_offset relates its writable and executable mappings. A start_writing → end_writing pair permits changing one buffer at a time. |
 
-- [`code.jit\sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2183)
+- [`code.jit\sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2182)
 
   If type is between SLJIT_ORDERED_EQUAL and SLJIT_ORDERED_LESS_EQUAL, sljit_cmp_info returns with: zero - if the cpu supports the floating point comparison type one - if the comparison requires two machine instructions two - if the comparison requires more than two machine instructions
 
-  **Call shape [`sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2183):**
+  **Call shape [`sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2182):**
 
   ```lm2
   code.jit\sljit\sljit_cmp_info(input_type)
@@ -3399,7 +3399,7 @@ Check compiler state and required instruction support before using a code varian
 
   </details>
 
-  Source: [sljitLir.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-818) · [LMX adapter: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2175) · [sljitLir.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-828) · [LMX adapter: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2175)
+  Source: [sljitLir.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-818) · [LMX adapter: code.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2174) · [sljitLir.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-828) · [LMX adapter: code.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_242972bdfcc2c16c).
 
@@ -3407,11 +3407,11 @@ Check compiler state and required instruction support before using a code varian
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1885)
+- [`code.jit\sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1884)
 
   Get the human readable name of the platform. Can be useful on platforms like ARM, where ARM and Thumb2 functions can be mixed, and it is useful to know the type of the code generator.
 
-  **Call shape [`sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1885):**
+  **Call shape [`sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1884):**
 
   ```lm2
   code.jit\sljit\sljit_get_platform_name()
@@ -3433,7 +3433,7 @@ Check compiler state and required instruction support before using a code varian
 
   </details>
 
-  Source: [sljitLir.h:2668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2668) · [LMX adapter: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1878) · [sljitLir.h:2671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2671) · [LMX adapter: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1878)
+  Source: [sljitLir.h:2668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2668) · [LMX adapter: code.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1877) · [sljitLir.h:2671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2671) · [LMX adapter: code.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1877)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_33ffb3378d7e33f7).
 
@@ -3441,9 +3441,9 @@ Check compiler state and required instruction support before using a code varian
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2159)
+- [`code.jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2158)
 
-  **Call shape [`sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2159):**
+  **Call shape [`sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2158):**
 
   ```lm2
   code.jit\sljit\sljit_has_cpu_feature(input_feature_type)
@@ -3480,7 +3480,7 @@ Check compiler state and required instruction support before using a code varian
 
   </details>
 
-  Source: [sljitLir.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-816) · [LMX adapter: code.lm2:2154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2154)
+  Source: [sljitLir.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-816) · [LMX adapter: code.lm2:2153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_fa5718aae5b7d38b).
 
@@ -3488,9 +3488,9 @@ Check compiler state and required instruction support before using a code varian
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1848)
+- [`code.jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1847)
 
-  **Call shape [`sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1848):**
+  **Call shape [`sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1847):**
 
   ```lm2
   code.jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
@@ -3498,7 +3498,7 @@ Check compiler state and required instruction support before using a code varian
 
   **C implementation:** [sljitLir.c:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3918)
 
-  Source: [sljitLir.h:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2499) · [LMX adapter: code.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1839)
+  Source: [sljitLir.h:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2499) · [LMX adapter: code.lm2:1838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1838)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_a79ca1cd787517cf).
 
@@ -3506,11 +3506,11 @@ Check compiler state and required instruction support before using a code varian
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1863)
+- [`code.jit\sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1862)
 
   Only a single buffer is writable at a time, so sljit_read_only_buffer_end_writing() must be called before sljit_read_only_buffer_start_writing() is called again.
 
-  **Call shape [`sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1863):**
+  **Call shape [`sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1862):**
 
   ```lm2
   code.jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
@@ -3518,7 +3518,7 @@ Check compiler state and required instruction support before using a code varian
 
   **C implementation:** [sljitLir.c:3909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3909)
 
-  Source: [sljitLir.h:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2496) · [LMX adapter: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1852) · [sljitLir.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2498) · [LMX adapter: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1852)
+  Source: [sljitLir.h:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2496) · [LMX adapter: code.lm2:1851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1851) · [sljitLir.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2498) · [LMX adapter: code.lm2:1851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1851)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_ce2eda03dea317c4).
 
@@ -3526,11 +3526,11 @@ Check compiler state and required instruction support before using a code varian
 
   [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
-- [`code.jit\sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L898)
+- [`code.jit\sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L897)
 
   Define the currently available CPU status flags. It is usually used after an sljit_emit_label or sljit_emit_op_custom operations to define which CPU status flags are available.
 
-  **Call shape [`sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L898):**
+  **Call shape [`sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L897):**
 
   ```lm2
   code.jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
@@ -3546,7 +3546,7 @@ Check compiler state and required instruction support before using a code varian
 
   **C implementation:** [sljitLir.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-650)
 
-  Source: [sljitLir.h:2558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2558) · [LMX adapter: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-888) · [sljitLir.h:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2565) · [LMX adapter: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-888)
+  Source: [sljitLir.h:2558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2558) · [LMX adapter: code.lm2:887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-887) · [sljitLir.h:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2565) · [LMX adapter: code.lm2:887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-887)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_bfc39a8d1d233241).
 

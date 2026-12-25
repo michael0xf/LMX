@@ -158,7 +158,7 @@ def main():
         checks["retained_default_choices"] += 1
     texts = {name: (root / name).read_text(encoding="utf-8") for name in {r["adapter_file"] for r in index.values()}}
     lines = {name: list(alias_rows(text)) for name, text in texts.items()}
-    locations = {name: source_locations(text) for name, text in texts.items()}
+    locations = {name: source_locations(text, name) for name, text in texts.items()}
     help_texts = {}
     facts = {}
 

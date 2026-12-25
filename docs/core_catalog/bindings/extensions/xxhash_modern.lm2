@@ -1,10 +1,9 @@
 include: "../hash.lm2"
 include: "lmx_xxhash_modern.h"
 
-XxhashNative:
-    Canonical128:
-        lmxType :[]char "Canonical128"
-        cType :[]char "XXH128_canonical_t"
-        cRole :[]char "any"
-        header :[]char "lmx_xxhash_modern.h"
-        binding :[]char "native_alias"
+Canonical128:
+    lmxType :[]char "Canonical128"
+    cType :[]char "XXH128_canonical_t"
+    cRole :[]char "any"
+    header :[]char "lmx_xxhash_modern.h"
+    binding :[]char "native_alias"

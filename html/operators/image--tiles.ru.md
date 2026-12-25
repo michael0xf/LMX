@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_stb.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73773) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2236) | Работа с PNG и распаковка DEFLATE. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_stb.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73772) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2235) | Работа с PNG и распаковка DEFLATE. |
 
 <a id="purpose-tiles"></a>
 ## Плитки, воксели и связность
@@ -29,11 +29,11 @@
 | `pngs`, `png_count` | Массив исходных изображений и число изображений. |
 | `imgs_out` | Выходной массив описаний размещённых изображений; подготовьте запись на каждый вход. |
 
-- [`image.cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2363)
+- [`image.cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2362)
 
   Создает изображение атласа в memory. Пиксели атласа сохраняются в возвращенном изображении. освободите пиксели, когда закончите с ними. Пользователь должен предоставить array cp_atlas_image_t для параметра `imgs`. `imgs` содержит информацию об ультрафиолетовых координатах связанного изображения в array `pngs`. Выходное изображение имеет buffer пикселей NULL на случай ошибок.
 
-  **Форма вызова [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2363):**
+  **Форма вызова [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2362):**
 
   ```lm2
   image.cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
@@ -57,9 +57,9 @@
 
   При вызове `run` получим значение типа `cp_image_t`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [cute_png.h:1706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1706) · [LMX adapter: image.lm2:2346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2346)
+  **Реализация в заголовке:** [cute_png.h:1706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1706) · [LMX adapter: image.lm2:2345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2345)
 
-  Источник: [cute_png.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-157) · [LMX adapter: image.lm2:2346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2346) · [cute_png.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-161) · [LMX adapter: image.lm2:2346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2346)
+  Источник: [cute_png.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-157) · [LMX adapter: image.lm2:2345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2345) · [cute_png.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-161) · [LMX adapter: image.lm2:2345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2345)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_51dcaf983d581812).
 
@@ -78,19 +78,19 @@
 | `x`, `y`, `x1`, `y1`, `x2`, `y2` | Координаты клетки или двух проверяемых клеток. |
 | `solid` | Признак занятой клетки при обновлении карты. |
 
-- [`image.stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L74970)
+- [`image.stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L74969)
 
   получить уникальный идентификатор подключенного компонента, в котором он находится; он не обязательно маленький, вам понадобится hash table или что-то еще, чтобы переназначить его (или просто используйте
 
-  **Форма вызова [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L74970):**
+  **Форма вызова [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L74969):**
 
   ```lm2
   image.stb\stbcc_get_unique_id(input_g input_x input_y)
   ```
 
-  **Реализация в заголовке:** [stb_connected_components.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-297) · [LMX adapter: image.lm2:74960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960)
+  **Реализация в заголовке:** [stb_connected_components.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-297) · [LMX adapter: image.lm2:74959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74959)
 
-  Источник: [stb_connected_components.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-133) · [LMX adapter: image.lm2:74960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960) · [stb_connected_components.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-135) · [LMX adapter: image.lm2:74960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960)
+  Источник: [stb_connected_components.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-133) · [LMX adapter: image.lm2:74959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74959) · [stb_connected_components.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-135) · [LMX adapter: image.lm2:74959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9c40e5826bd2e1d6).
 
@@ -98,11 +98,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L76045)
+- [`image.stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L76044)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L76045):**
+  **Форма вызова [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L76044):**
 
   ```lm2
   image.stb\stbcc_grid_sizeof()
@@ -129,9 +129,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_connected_components.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-583) · [LMX adapter: image.lm2:76039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039)
+  **Реализация в заголовке:** [stb_connected_components.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-583) · [LMX adapter: image.lm2:76038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76038)
 
-  Источник: [stb_connected_components.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-95) · [LMX adapter: image.lm2:76039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039) · [stb_connected_components.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-101) · [LMX adapter: image.lm2:76039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039)
+  Источник: [stb_connected_components.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-95) · [LMX adapter: image.lm2:76038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76038) · [stb_connected_components.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-101) · [LMX adapter: image.lm2:76038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f4f68748e9e2c5b4).
 
@@ -139,19 +139,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L75015)
+- [`image.stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L75014)
 
   инициализировать сетку, значение карты [] равно 0 = проходимо, не-0 является сплошным
 
-  **Форма вызова [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L75015):**
+  **Форма вызова [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L75014):**
 
   ```lm2
   image.stb\stbcc_init_grid(input_g input_map input_w input_h)
   ```
 
-  **Реализация в заголовке:** [stb_connected_components.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-588) · [LMX adapter: image.lm2:75005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005)
+  **Реализация в заголовке:** [stb_connected_components.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-588) · [LMX adapter: image.lm2:75004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75004)
 
-  Источник: [stb_connected_components.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-103) · [LMX adapter: image.lm2:75005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005) · [stb_connected_components.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-104) · [LMX adapter: image.lm2:75005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005)
+  Источник: [stb_connected_components.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-103) · [LMX adapter: image.lm2:75004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75004) · [stb_connected_components.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-104) · [LMX adapter: image.lm2:75004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75004)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_467a2d02c0bdd49f).
 
@@ -159,19 +159,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L75000)
+- [`image.stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L74999)
 
   запрос, достижимы ли два квадрата сетки друг от друга
 
-  **Форма вызова [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L75000):**
+  **Форма вызова [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L74999):**
 
   ```lm2
   image.stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
   ```
 
-  **Реализация в заголовке:** [stb_connected_components.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-273) · [LMX adapter: image.lm2:74989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989)
+  **Реализация в заголовке:** [stb_connected_components.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-273) · [LMX adapter: image.lm2:74988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74988)
 
-  Источник: [stb_connected_components.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-116) · [LMX adapter: image.lm2:74989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989) · [stb_connected_components.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-117) · [LMX adapter: image.lm2:74989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989)
+  Источник: [stb_connected_components.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-116) · [LMX adapter: image.lm2:74988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74988) · [stb_connected_components.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-117) · [LMX adapter: image.lm2:74988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_10bfab31d13a94a6).
 
@@ -179,11 +179,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L76166)
+- [`image.stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L76165)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L76166):**
+  **Форма вызова [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L76165):**
 
   ```lm2
   image.stb\stbcc_update_batch_begin(input_g)
@@ -198,9 +198,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_connected_components.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-570) · [LMX adapter: image.lm2:76161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
+  **Реализация в заголовке:** [stb_connected_components.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-570) · [LMX adapter: image.lm2:76160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76160)
 
-  Источник: [stb_connected_components.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-120) · [LMX adapter: image.lm2:76161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-127) · [LMX adapter: image.lm2:76161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
+  Источник: [stb_connected_components.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-120) · [LMX adapter: image.lm2:76160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76160) · [stb_connected_components.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-127) · [LMX adapter: image.lm2:76160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_487151b028e10e0b).
 
@@ -208,17 +208,17 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L76171)
+- [`image.stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L76170)
 
-  **Форма вызова [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L76171):**
+  **Форма вызова [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L76170):**
 
   ```lm2
   image.stb\stbcc_update_batch_end(input_g)
   ```
 
-  **Реализация в заголовке:** [stb_connected_components.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-576) · [LMX adapter: image.lm2:76161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
+  **Реализация в заголовке:** [stb_connected_components.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-576) · [LMX adapter: image.lm2:76160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76160)
 
-  Источник: [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [LMX adapter: image.lm2:76161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [LMX adapter: image.lm2:76161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
+  Источник: [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [LMX adapter: image.lm2:76160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76160) · [stb_connected_components.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [LMX adapter: image.lm2:76160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_bec6d8d551a229a3).
 
@@ -226,11 +226,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L74984)
+- [`image.stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L74983)
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L74984):**
+  **Форма вызова [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L74983):**
 
   ```lm2
   image.stb\stbcc_update_grid(input_g input_x input_y input_solid)
@@ -245,9 +245,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_connected_components.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-529) · [LMX adapter: image.lm2:74975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975)
+  **Реализация в заголовке:** [stb_connected_components.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-529) · [LMX adapter: image.lm2:74974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74974)
 
-  Источник: [stb_connected_components.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-107) · [LMX adapter: image.lm2:74975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975) · [stb_connected_components.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-114) · [LMX adapter: image.lm2:74975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975)
+  Источник: [stb_connected_components.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-107) · [LMX adapter: image.lm2:74974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74974) · [stb_connected_components.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-114) · [LMX adapter: image.lm2:74974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74974)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_becf28a738447ad2).
 
@@ -255,19 +255,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L74956)
+- [`image.stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L74955)
 
   запросить structure данных сетки, является ли данный квадрат открытым или нет
 
-  **Форма вызова [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L74956):**
+  **Форма вызова [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L74955):**
 
   ```lm2
   image.stb\stbcc_query_grid_open(input_g input_x input_y)
   ```
 
-  **Реализация в заголовке:** [stb_connected_components.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-292) · [LMX adapter: image.lm2:74947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947)
+  **Реализация в заголовке:** [stb_connected_components.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-292) · [LMX adapter: image.lm2:74946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74946)
 
-  Источник: [stb_connected_components.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-130) · [LMX adapter: image.lm2:74947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947) · [stb_connected_components.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-131) · [LMX adapter: image.lm2:74947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947)
+  Источник: [stb_connected_components.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-130) · [LMX adapter: image.lm2:74946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74946) · [stb_connected_components.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-131) · [LMX adapter: image.lm2:74946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f782f266dbbe23e2).
 
@@ -286,19 +286,19 @@
 | `data`, `pixels`, `w`, `h`, `stride_in_bytes` | Пиксельные данные, размеры изображения и шаг строки в байтах. |
 | `weighting` | Весовые коэффициенты выбора вариантов плиток. |
 
-- [`image.stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L75085)
+- [`image.stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L75084)
 
   создайте набор плиток из изображения, соответствующего шаблону, созданному этой библиотекой. (вы выделяете memory для stbhw_tileset, и function заполняет ее; memory для отдельных плиток — malloc()ed). возвращает ненулевое значение в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L75085):**
+  **Форма вызова [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L75084):**
 
   ```lm2
   image.stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
   ```
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-882) · [LMX adapter: image.lm2:75071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-882) · [LMX adapter: image.lm2:75070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75070)
 
-  Источник: [stb_herringbone_wang_tile.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-179) · [LMX adapter: image.lm2:75071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071) · [stb_herringbone_wang_tile.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-183) · [LMX adapter: image.lm2:75071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071)
+  Источник: [stb_herringbone_wang_tile.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-179) · [LMX adapter: image.lm2:75070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75070) · [stb_herringbone_wang_tile.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-183) · [LMX adapter: image.lm2:75070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75070)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1a428404bb9918e3).
 
@@ -306,19 +306,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L76181)
+- [`image.stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L76180)
 
   бесплатно набор тайлов, созданный stbhw_build_tileset_from_image
 
-  **Форма вызова [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L76181):**
+  **Форма вызова [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L76180):**
 
   ```lm2
   image.stb\stbhw_free_tileset(input_ts)
   ```
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-950) · [LMX adapter: image.lm2:76176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-950) · [LMX adapter: image.lm2:76175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76175)
 
-  Источник: [stb_herringbone_wang_tile.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-186) · [LMX adapter: image.lm2:76176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176) · [stb_herringbone_wang_tile.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-187) · [LMX adapter: image.lm2:76176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176)
+  Источник: [stb_herringbone_wang_tile.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-186) · [LMX adapter: image.lm2:76175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76175) · [stb_herringbone_wang_tile.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-187) · [LMX adapter: image.lm2:76175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_88cde5c564e536f0).
 
@@ -326,19 +326,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L75066)
+- [`image.stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L75065)
 
   создать карту размером w * h пикселей (3-byte каждый) возвращает ненулевое значение в случае успеха, 0 в случае ошибки не является thread-safe (использует глобальную structure данных, чтобы избежать управления memory) взвешивание должно быть NULL, поскольку взвешивание, отличное от NULL, в настоящее время не проверено
 
-  **Форма вызова [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L75066):**
+  **Форма вызова [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L75065):**
 
   ```lm2
   image.stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
   ```
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-702) · [LMX adapter: image.lm2:75050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-702) · [LMX adapter: image.lm2:75049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75049)
 
-  Источник: [stb_herringbone_wang_tile.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-189) · [LMX adapter: image.lm2:75050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050) · [stb_herringbone_wang_tile.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-193) · [LMX adapter: image.lm2:75050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050)
+  Источник: [stb_herringbone_wang_tile.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-189) · [LMX adapter: image.lm2:75049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75049) · [stb_herringbone_wang_tile.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-193) · [LMX adapter: image.lm2:75049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75049)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8db19f06df79f425).
 
@@ -346,19 +346,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L76008)
+- [`image.stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L76007)
 
   возвращает описание последней ошибки, вызванной любой function (не thread-safe)
 
-  **Форма вызова [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L76008):**
+  **Форма вызова [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L76007):**
 
   ```lm2
   image.stb\stbhw_get_last_error()
   ```
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-357) · [LMX adapter: image.lm2:76002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-357) · [LMX adapter: image.lm2:76001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76001)
 
-  Источник: [stb_herringbone_wang_tile.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-176) · [LMX adapter: image.lm2:76002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002) · [stb_herringbone_wang_tile.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-177) · [LMX adapter: image.lm2:76002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
+  Источник: [stb_herringbone_wang_tile.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-176) · [LMX adapter: image.lm2:76001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76001) · [stb_herringbone_wang_tile.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-177) · [LMX adapter: image.lm2:76001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76001)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cacd7946fdd106cd).
 
@@ -366,11 +366,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L75028)
+- [`image.stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L75027)
 
   вычисляет размер, необходимый для изображения шаблона
 
-  **Форма вызова [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L75028):**
+  **Форма вызова [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L75027):**
 
   ```lm2
   image.stb\stbhw_get_template_size(input_c input_w input_h)
@@ -389,9 +389,9 @@
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-487) · [LMX adapter: image.lm2:75020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-487) · [LMX adapter: image.lm2:75019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75019)
 
-  Источник: [stb_herringbone_wang_tile.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-247) · [LMX adapter: image.lm2:75020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020) · [stb_herringbone_wang_tile.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-248) · [LMX adapter: image.lm2:75020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020)
+  Источник: [stb_herringbone_wang_tile.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-247) · [LMX adapter: image.lm2:75019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75019) · [stb_herringbone_wang_tile.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-248) · [LMX adapter: image.lm2:75019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75019)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0853a51ca9ccf512).
 
@@ -399,19 +399,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L75045)
+- [`image.stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L75044)
 
   генерирует изображение шаблона, предполагая, что данные имеют длину 3*w*h byte, format RGB
 
-  **Форма вызова [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L75045):**
+  **Форма вызова [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L75044):**
 
   ```lm2
   image.stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
   ```
 
-  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-1184) · [LMX adapter: image.lm2:75033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033)
+  **Реализация в заголовке:** [stb_herringbone_wang_tile.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-1184) · [LMX adapter: image.lm2:75032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75032)
 
-  Источник: [stb_herringbone_wang_tile.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-250) · [LMX adapter: image.lm2:75033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033) · [stb_herringbone_wang_tile.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-251) · [LMX adapter: image.lm2:75033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033)
+  Источник: [stb_herringbone_wang_tile.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-250) · [LMX adapter: image.lm2:75032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75032) · [stb_herringbone_wang_tile.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-251) · [LMX adapter: image.lm2:75032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75032)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_d6e525df10f9f125).
 
@@ -433,11 +433,11 @@
 | `x_stride_in_elements`, `y_stride_in_elements` | Шаги входной сетки по осям в элементах. |
 | `transform` | Выходное преобразование mesh и описание требуемого uniform. |
 
-- [`image.stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L76210)
+- [`image.stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L76209)
 
   Вызовите это, чтобы установить buffer, в который stbvox будет записывать созданную им сетку. Он может строить более одной сетки параллельно (отличается parameter 'mesh'), и каждая сетка может состоять из более чем одного buffer (отличается parameter 'slot').
 
-  **Форма вызова [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L76210):**
+  **Форма вызова [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L76209):**
 
   ```lm2
   image.stb\stbvox_get_buffer_count(input_mm)
@@ -458,9 +458,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3532) · [LMX adapter: image.lm2:76202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
+  **Реализация в заголовке:** [stb_voxel_render.h:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3532) · [LMX adapter: image.lm2:76201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76201)
 
-  Источник: [stb_voxel_render.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-364) · [LMX adapter: image.lm2:76202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202) · [stb_voxel_render.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-388) · [LMX adapter: image.lm2:76202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
+  Источник: [stb_voxel_render.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-364) · [LMX adapter: image.lm2:76201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76201) · [stb_voxel_render.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-388) · [LMX adapter: image.lm2:76201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76201)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c23a3aa620f90f15).
 
@@ -468,11 +468,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L75845)
+- [`image.stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L75844)
 
   Возвращает количество buffer, необходимых для каждой сетки, как описано выше.
 
-  **Форма вызова [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L75845):**
+  **Форма вызова [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L75844):**
 
   ```lm2
   image.stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
@@ -494,9 +494,9 @@
 
   При вызове `run` получим значение типа `STBVXDEC_int`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3538) · [LMX adapter: image.lm2:75837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837)
+  **Реализация в заголовке:** [stb_voxel_render.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3538) · [LMX adapter: image.lm2:75836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75836)
 
-  Источник: [stb_voxel_render.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-389) · [LMX adapter: image.lm2:75837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837) · [stb_voxel_render.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-391) · [LMX adapter: image.lm2:75837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837)
+  Источник: [stb_voxel_render.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-389) · [LMX adapter: image.lm2:75836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75836) · [stb_voxel_render.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-391) · [LMX adapter: image.lm2:75836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75836)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cad5b81aac518059).
 
@@ -504,19 +504,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L76022)
+- [`image.stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L76021)
 
   Возвращает вершинный shader (в настоящее время только для GLSL).
 
-  **Форма вызова [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L76022):**
+  **Форма вызова [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L76021):**
 
   ```lm2
   image.stb\stbvox_get_fragment_shader()
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1976) · [LMX adapter: image.lm2:76016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
+  **Реализация в заголовке:** [stb_voxel_render.h:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1976) · [LMX adapter: image.lm2:76015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76015)
 
-  Источник: [stb_voxel_render.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-517) · [LMX adapter: image.lm2:76016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-519) · [LMX adapter: image.lm2:76016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
+  Источник: [stb_voxel_render.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-517) · [LMX adapter: image.lm2:76015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76015) · [stb_voxel_render.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-519) · [LMX adapter: image.lm2:76015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76015)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9323da8a4d91dc5f).
 
@@ -524,19 +524,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L76248)
+- [`image.stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L76247)
 
   Выбирает, в какую сетку будет выводить сетка (см. предыдущую function), если на входе не указан селектор для каждого воксела. (Сомневаюсь, что это полезно, но на всякий случай это здесь.)
 
-  **Форма вызова [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L76248):**
+  **Форма вызова [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L76247):**
 
   ```lm2
   image.stb\stbvox_get_input_description(input_mm)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3577) · [LMX adapter: image.lm2:76241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241)
+  **Реализация в заголовке:** [stb_voxel_render.h:3577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3577) · [LMX adapter: image.lm2:76240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76240)
 
-  Источник: [stb_voxel_render.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-398) · [LMX adapter: image.lm2:76241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241) · [stb_voxel_render.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-402) · [LMX adapter: image.lm2:76241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241)
+  Источник: [stb_voxel_render.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-398) · [LMX adapter: image.lm2:76240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76240) · [stb_voxel_render.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-402) · [LMX adapter: image.lm2:76240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_47a5add2bf4f4318).
 
@@ -544,11 +544,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L75819)
+- [`image.stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L75818)
 
   Вызовите эту function, чтобы создать данные сетки для текущего настроенного набора входных данных. Это добавляется к текущему настроенному output buffer сетки. В случае успеха возвращает 1. Если в buffer недостаточно места, он выводит столько, сколько может, и возвращает 0; вам необходимо переключить output buffer (либо вызвав stbvox_set_buffer для установки новых buffer, либо скопировав данные и вызвав stbvox_reset_buffers), а затем снова вызвать эту function, не меняя никаких входных parameter.
 
-  **Форма вызова [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L75819):**
+  **Форма вызова [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L75818):**
 
   ```lm2
   image.stb\stbvox_get_quad_count(input_mm input_mesh)
@@ -563,9 +563,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3572) · [LMX adapter: image.lm2:75808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808)
+  **Реализация в заголовке:** [stb_voxel_render.h:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3572) · [LMX adapter: image.lm2:75807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75807)
 
-  Источник: [stb_voxel_render.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-447) · [LMX adapter: image.lm2:75808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808) · [stb_voxel_render.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-464) · [LMX adapter: image.lm2:75808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808)
+  Источник: [stb_voxel_render.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-447) · [LMX adapter: image.lm2:75807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75807) · [stb_voxel_render.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-464) · [LMX adapter: image.lm2:75807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75807)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_894c56fd76f583d9).
 
@@ -573,19 +573,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L75803)
+- [`image.stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L75802)
 
   Возвращает границы сетки в глобальных координатах. Используйте это, например. усеченная пирамида, отбраковывающая сетку. @BUG: здесь просто используются значения из stbvox_set_input_range(), поэтому, если вы строите путем добавления нескольких значений, это будет неправильно, и вам нужно установить stbvox_set_input_range() в полный размер. Однако когда-нибудь это переключится на отслеживание фактических границ *меша*.
 
-  **Форма вызова [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L75803):**
+  **Форма вызова [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L75802):**
 
   ```lm2
   image.stb\stbvox_get_transform(input_mm input_transform)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3599) · [LMX adapter: image.lm2:75792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792)
+  **Реализация в заголовке:** [stb_voxel_render.h:3599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3599) · [LMX adapter: image.lm2:75791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75791)
 
-  Источник: [stb_voxel_render.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-485) · [LMX adapter: image.lm2:75792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792) · [stb_voxel_render.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-492) · [LMX adapter: image.lm2:75792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792)
+  Источник: [stb_voxel_render.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-485) · [LMX adapter: image.lm2:75791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75791) · [stb_voxel_render.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-492) · [LMX adapter: image.lm2:75791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75791)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_33173954bd4faaad).
 
@@ -593,17 +593,17 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L75928)
+- [`image.stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L75927)
 
-  **Форма вызова [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L75928):**
+  **Форма вызова [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L75927):**
 
   ```lm2
   image.stb\stbvox_get_uniform_info(input_info input_uniform)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-2007) · [LMX adapter: image.lm2:75921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921)
+  **Реализация в заголовке:** [stb_voxel_render.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-2007) · [LMX adapter: image.lm2:75920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75920)
 
-  Источник: [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [LMX adapter: image.lm2:75921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921) · [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [LMX adapter: image.lm2:75921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921)
+  Источник: [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [LMX adapter: image.lm2:75920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75920) · [stb_voxel_render.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [LMX adapter: image.lm2:75920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75920)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4e6ed1e86da81520).
 
@@ -611,11 +611,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L76036)
+- [`image.stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L76035)
 
   Вызовите эту function, если вы закончили работу с текущим output buffer, но хотите использовать его повторно (например, вы закончили добавление с помощью stbvox_make_mesh и скопировали данные в графический API, поэтому можете повторно использовать buffer).
 
-  **Форма вызова [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L76036):**
+  **Форма вызова [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L76035):**
 
   ```lm2
   image.stb\stbvox_get_vertex_shader()
@@ -630,9 +630,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1971) · [LMX adapter: image.lm2:76016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
+  **Реализация в заголовке:** [stb_voxel_render.h:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1971) · [LMX adapter: image.lm2:76015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76015)
 
-  Источник: [stb_voxel_render.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-506) · [LMX adapter: image.lm2:76016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-516) · [LMX adapter: image.lm2:76016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
+  Источник: [stb_voxel_render.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-506) · [LMX adapter: image.lm2:76015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76015) · [stb_voxel_render.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-516) · [LMX adapter: image.lm2:76015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76015)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f74867018c1588ee).
 
@@ -640,11 +640,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L76228)
+- [`image.stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L76227)
 
   ///////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L76228):**
+  **Форма вызова [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L76227):**
 
   ```lm2
   image.stb\stbvox_init_mesh_maker(input_mm)
@@ -718,9 +718,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3523) · [LMX adapter: image.lm2:76222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
+  **Реализация в заголовке:** [stb_voxel_render.h:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3523) · [LMX adapter: image.lm2:76221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76221)
 
-  Источник: [stb_voxel_render.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-247) · [LMX adapter: image.lm2:76222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222) · [stb_voxel_render.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-358) · [LMX adapter: image.lm2:76222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
+  Источник: [stb_voxel_render.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-247) · [LMX adapter: image.lm2:76221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76221) · [stb_voxel_render.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-358) · [LMX adapter: image.lm2:76221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76221)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_96928e739589ca31).
 
@@ -728,11 +728,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L76218)
+- [`image.stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L76217)
 
   Это устанавливает диапазон значений в 3D-array для вокселей, которые преобразует генератор сетки. Нижние значения являются включенными, более высокие значения являются исключительными, поэтому (0,0,0) to (16,16,16)  генерирует данные сетки, связанные с вокселами, до (15,15,15) , но не выше.
 
-  **Форма вызова [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L76218):**
+  **Форма вызова [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L76217):**
 
   ```lm2
   image.stb\stbvox_make_mesh(input_mm)
@@ -755,9 +755,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3492) · [LMX adapter: image.lm2:76202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
+  **Реализация в заголовке:** [stb_voxel_render.h:3492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3492) · [LMX adapter: image.lm2:76201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76201)
 
-  Источник: [stb_voxel_render.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-416) · [LMX adapter: image.lm2:76202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202) · [stb_voxel_render.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-446) · [LMX adapter: image.lm2:76202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
+  Источник: [stb_voxel_render.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-416) · [LMX adapter: image.lm2:76201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76201) · [stb_voxel_render.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-446) · [LMX adapter: image.lm2:76201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76201)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_48c07bffc0480c33).
 
@@ -765,11 +765,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L76237)
+- [`image.stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L76236)
 
   Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки.
 
-  **Форма вызова [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L76237):**
+  **Форма вызова [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L76236):**
 
   ```lm2
   image.stb\stbvox_reset_buffers(input_mm)
@@ -786,9 +786,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3543) · [LMX adapter: image.lm2:76222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
+  **Реализация в заголовке:** [stb_voxel_render.h:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3543) · [LMX adapter: image.lm2:76221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76221)
 
-  Источник: [stb_voxel_render.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-493) · [LMX adapter: image.lm2:76222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222) · [stb_voxel_render.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-505) · [LMX adapter: image.lm2:76222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
+  Источник: [stb_voxel_render.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-493) · [LMX adapter: image.lm2:76221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76221) · [stb_voxel_render.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-505) · [LMX adapter: image.lm2:76221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76221)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_352cb68408eab05c).
 
@@ -796,19 +796,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L75916)
+- [`image.stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L75915)
 
   Вызовите эту function, чтобы инициализировать контекстную structure создателя сетки, используемую для построения сеток. У вас должен быть один context для каждого thread, создающего сетки.
 
-  **Форма вызова [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L75916):**
+  **Форма вызова [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L75915):**
 
   ```lm2
   image.stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3552) · [LMX adapter: image.lm2:75902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902)
+  **Реализация в заголовке:** [stb_voxel_render.h:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3552) · [LMX adapter: image.lm2:75901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75901)
 
-  Источник: [stb_voxel_render.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-359) · [LMX adapter: image.lm2:75902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902) · [stb_voxel_render.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-363) · [LMX adapter: image.lm2:75902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902)
+  Источник: [stb_voxel_render.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-359) · [LMX adapter: image.lm2:75901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75901) · [stb_voxel_render.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-363) · [LMX adapter: image.lm2:75901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75901)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1ff5891f545ded51).
 
@@ -816,19 +816,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L75833)
+- [`image.stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L75832)
 
   Возвращает, какая часть заданного buffer будет использована для каждого квадрата. Это позволяет вам выбирать правильные относительные размеры для каждого buffer, хотя значения фиксированы в зависимости от конфигурации, выбранной вами во время компиляции, а подробности описаны в stbvox_set_buffer.
 
-  **Форма вызова [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L75833):**
+  **Форма вызова [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L75832):**
 
   ```lm2
   image.stb\stbvox_set_default_mesh(input_mm input_mesh)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3567) · [LMX adapter: image.lm2:75823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823)
+  **Реализация в заголовке:** [stb_voxel_render.h:3567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3567) · [LMX adapter: image.lm2:75822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75822)
 
-  Источник: [stb_voxel_render.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-392) · [LMX adapter: image.lm2:75823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823) · [stb_voxel_render.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-397) · [LMX adapter: image.lm2:75823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823)
+  Источник: [stb_voxel_render.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-392) · [LMX adapter: image.lm2:75822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75822) · [stb_voxel_render.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-397) · [LMX adapter: image.lm2:75822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e807f3f0c7e7629b).
 
@@ -836,19 +836,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L75897)
+- [`image.stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L75896)
 
   Это устанавливает stride между последовательными элементами 3D-array в stbvox_input_description. Значения Z всегда сохраняются последовательно. (Предпочтительная система координат для stbvox — X вправо, Y вперед, Z вверх.)
 
-  **Форма вызова [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L75897):**
+  **Форма вызова [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L75896):**
 
   ```lm2
   image.stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
   ```
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3582) · [LMX adapter: image.lm2:75883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883)
+  **Реализация в заголовке:** [stb_voxel_render.h:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3582) · [LMX adapter: image.lm2:75882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75882)
 
-  Источник: [stb_voxel_render.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-411) · [LMX adapter: image.lm2:75883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883) · [stb_voxel_render.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-415) · [LMX adapter: image.lm2:75883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883)
+  Источник: [stb_voxel_render.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-411) · [LMX adapter: image.lm2:75882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75882) · [stb_voxel_render.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-415) · [LMX adapter: image.lm2:75882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75882)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8bb6498540afc200).
 
@@ -856,11 +856,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L75861)
+- [`image.stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L75860)
 
   Этот вызов function возвращает pointer на часть stbvox_input_description stbvox_mesh_maker (которую в противном случае следует рассматривать как непрозрачную). Вы обнуляете эту structure, затем заполняете соответствующие pointer на данные, описывающие ваш воксельный object/мир.
 
-  **Форма вызова [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L75861):**
+  **Форма вызова [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L75860):**
 
   ```lm2
   image.stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
@@ -873,9 +873,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3636) · [LMX adapter: image.lm2:75850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850)
+  **Реализация в заголовке:** [stb_voxel_render.h:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3636) · [LMX adapter: image.lm2:75849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75849)
 
-  Источник: [stb_voxel_render.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-403) · [LMX adapter: image.lm2:75850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850) · [stb_voxel_render.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-410) · [LMX adapter: image.lm2:75850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850)
+  Источник: [stb_voxel_render.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-403) · [LMX adapter: image.lm2:75849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75849) · [stb_voxel_render.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-410) · [LMX adapter: image.lm2:75849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75849)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5f1ff31e3abe52cd).
 
@@ -883,11 +883,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L75878)
+- [`image.stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L75877)
 
   Возвращает количество квадратов в сетке, сгенерированной в данный момент, в мм. Это сумма всех последовательных запусков stbvox_make_mesh, добавляющихся в один и тот же buffer. 'mesh' различает несколько пользовательских сеток, доступных через 'selector' или stbvox_set_default_mesh.
 
-  **Форма вызова [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L75878):**
+  **Форма вызова [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L75877):**
 
   ```lm2
   image.stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
@@ -903,9 +903,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3629) · [LMX adapter: image.lm2:75866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866)
+  **Реализация в заголовке:** [stb_voxel_render.h:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3629) · [LMX adapter: image.lm2:75865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75865)
 
-  Источник: [stb_voxel_render.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-465) · [LMX adapter: image.lm2:75866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866) · [stb_voxel_render.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-480) · [LMX adapter: image.lm2:75866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866)
+  Источник: [stb_voxel_render.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-465) · [LMX adapter: image.lm2:75865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75865) · [stb_voxel_render.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-480) · [LMX adapter: image.lm2:75865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75865)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_7a680001d3816fa5).
 
@@ -926,17 +926,17 @@
 | `x0`, `y0`, `x1`, `y1`, `xoffset`, `yoffset`, `xscale`, `yscale`, `spacing_x`, `spacing_y`, `palette_spacing_x`, `palette_spacing_y` | Область вывода, смещения, масштаб и расстояния между плитками карты и палитры. |
 | `time_in_seconds_since_last_frame` | Время после предыдущего кадра в секундах. |
 
-- [`image.stbte_action`](../../docs/core_catalog/bindings/image.lm2#L75540)
+- [`image.stbte_action`](../../docs/core_catalog/bindings/image.lm2#L75539)
 
-  **Форма вызова [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L75540):**
+  **Форма вызова [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L75539):**
 
   ```lm2
   image.stb\stbte_action(input_tm input_act)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4083) · [LMX adapter: image.lm2:75534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4083) · [LMX adapter: image.lm2:75533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75533)
 
-  Источник: [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [LMX adapter: image.lm2:75534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534) · [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [LMX adapter: image.lm2:75534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534)
+  Источник: [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [LMX adapter: image.lm2:75533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75533) · [stb_tilemap_editor.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [LMX adapter: image.lm2:75533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_715d3351c35f2904).
 
@@ -944,19 +944,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L76191)
+- [`image.stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L76190)
 
   устанавливает размеры уровня, переопределяет предыдущие значения stbte_create_map() или все, что изменил пользователь
 
-  **Форма вызова [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L76191):**
+  **Форма вызова [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L76190):**
 
   ```lm2
   image.stb\stbte_clear_map(input_tm)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1213) · [LMX adapter: image.lm2:76186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1213) · [LMX adapter: image.lm2:76185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76185)
 
-  Источник: [stb_tilemap_editor.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-467) · [LMX adapter: image.lm2:76186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186) · [stb_tilemap_editor.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-470) · [LMX adapter: image.lm2:76186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
+  Источник: [stb_tilemap_editor.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-467) · [LMX adapter: image.lm2:76185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76185) · [stb_tilemap_editor.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-470) · [LMX adapter: image.lm2:76185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76185)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_dabac9fe3dccbdce).
 
@@ -964,11 +964,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L73995)
+- [`image.stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L73994)
 
   /////
 
-  **Форма вызова [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L73995):**
+  **Форма вызова [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L73994):**
 
   ```lm2
   image.stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
@@ -981,9 +981,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1007) · [LMX adapter: image.lm2:73984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1007) · [LMX adapter: image.lm2:73983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73983)
 
-  Источник: [stb_tilemap_editor.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-362) · [LMX adapter: image.lm2:73984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984) · [stb_tilemap_editor.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-367) · [LMX adapter: image.lm2:73984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984)
+  Источник: [stb_tilemap_editor.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-362) · [LMX adapter: image.lm2:73983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73983) · [stb_tilemap_editor.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-367) · [LMX adapter: image.lm2:73983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73983)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_511292a4e83e5d18).
 
@@ -991,11 +991,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L75773)
+- [`image.stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L75772)
 
   создать редактируемую тайловую карту map_x : размеры карты по горизонтали (пользователь может изменить это в редакторе), <= STBTE_MAX_TILEMAP_X map_y : размеры карты по вертикали (пользователь может изменить это в редакторе) <= STBTE_MAX_TILEMAP_Y map_layers : количество слоев для использования (фиксированное), <= STBTE_MAX_LAYERS spacing_x : начальное горизонтальное расстояние между левыми краями фрагментов карты в stb_tilemap_editor пикселей spacing_y : начальное вертикальное расстояние между верхними краями фрагментов карты в пикселях stb_tilemap_editor max_tiles : максимальное количество фрагментов, которые можно определить
 
-  **Форма вызова [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L75773):**
+  **Форма вызова [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L75772):**
 
   ```lm2
   image.stb\stbte_define_tile(input_tm input_id input_layermask input_category)
@@ -1010,9 +1010,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1102) · [LMX adapter: image.lm2:75759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1102) · [LMX adapter: image.lm2:75758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75758)
 
-  Источник: [stb_tilemap_editor.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-368) · [LMX adapter: image.lm2:75759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759) · [stb_tilemap_editor.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-378) · [LMX adapter: image.lm2:75759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759)
+  Источник: [stb_tilemap_editor.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-368) · [LMX adapter: image.lm2:75758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75758) · [stb_tilemap_editor.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-378) · [LMX adapter: image.lm2:75758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75758)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4fb3a4259d2c5406).
 
@@ -1020,11 +1020,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L76197)
+- [`image.stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L76196)
 
   вызовите это один раз, чтобы установить размер; если вы измените размер, вызовите его снова
 
-  **Форма вызова [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L76197):**
+  **Форма вызова [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L76196):**
 
   ```lm2
   image.stb\stbte_draw(input_tm)
@@ -1039,9 +1039,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4053) · [LMX adapter: image.lm2:76186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4053) · [LMX adapter: image.lm2:76185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76185)
 
-  Источник: [stb_tilemap_editor.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-388) · [LMX adapter: image.lm2:76186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186) · [stb_tilemap_editor.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-396) · [LMX adapter: image.lm2:76186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
+  Источник: [stb_tilemap_editor.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-388) · [LMX adapter: image.lm2:76185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76185) · [stb_tilemap_editor.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-396) · [LMX adapter: image.lm2:76185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76185)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_806236b1268dae8d).
 
@@ -1049,11 +1049,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75742)
+- [`image.stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75741)
 
   /////////////
 
-  **Форма вызова [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75742):**
+  **Форма вызова [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75741):**
 
   ```lm2
   image.stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
@@ -1068,9 +1068,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1135) · [LMX adapter: image.lm2:75734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1135) · [LMX adapter: image.lm2:75733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75733)
 
-  Источник: [stb_tilemap_editor.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-440) · [LMX adapter: image.lm2:75734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734) · [stb_tilemap_editor.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-451) · [LMX adapter: image.lm2:75734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734)
+  Источник: [stb_tilemap_editor.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-440) · [LMX adapter: image.lm2:75733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75733) · [stb_tilemap_editor.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-451) · [LMX adapter: image.lm2:75733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75733)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a7605ed409c7cf0d).
 
@@ -1078,19 +1078,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L75729)
+- [`image.stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L75728)
 
   получить array свойств, связанный с плиткой по координатам x,y. это array чисел с плавающей запятой длиной STBTE_MAX_PROPERTIES; вам нужно интерпретировать слоты в соответствии с выбранной вами семантикой
 
-  **Форма вызова [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L75729):**
+  **Форма вызова [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L75728):**
 
   ```lm2
   image.stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1157) · [LMX adapter: image.lm2:75717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1157) · [LMX adapter: image.lm2:75716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75716)
 
-  Источник: [stb_tilemap_editor.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-459) · [LMX adapter: image.lm2:75717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717) · [stb_tilemap_editor.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-463) · [LMX adapter: image.lm2:75717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717)
+  Источник: [stb_tilemap_editor.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-459) · [LMX adapter: image.lm2:75716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75716) · [stb_tilemap_editor.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-463) · [LMX adapter: image.lm2:75716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_af3317934b98a7f6).
 
@@ -1098,19 +1098,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L75594)
+- [`image.stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L75593)
 
   возвращает array коротких фрагментов длиной 'map_layers'. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
-  **Форма вызова [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L75594):**
+  **Форма вызова [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L75593):**
 
   ```lm2
   image.stb\stbte_get_properties(input_tm input_x input_y)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1149) · [LMX adapter: image.lm2:75584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1149) · [LMX adapter: image.lm2:75583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75583)
 
-  Источник: [stb_tilemap_editor.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-455) · [LMX adapter: image.lm2:75584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584) · [stb_tilemap_editor.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-458) · [LMX adapter: image.lm2:75584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584)
+  Источник: [stb_tilemap_editor.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-455) · [LMX adapter: image.lm2:75583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75583) · [stb_tilemap_editor.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-458) · [LMX adapter: image.lm2:75583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4a0d48d8520c0ff9).
 
@@ -1118,19 +1118,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L75607)
+- [`image.stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L75606)
 
   получить размеры уровня, так как пользователь может их менять
 
-  **Форма вызова [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L75607):**
+  **Форма вызова [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L75606):**
 
   ```lm2
   image.stb\stbte_get_tile(input_tm input_x input_y)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1141) · [LMX adapter: image.lm2:75598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1141) · [LMX adapter: image.lm2:75597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75597)
 
-  Источник: [stb_tilemap_editor.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-452) · [LMX adapter: image.lm2:75598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598) · [stb_tilemap_editor.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-454) · [LMX adapter: image.lm2:75598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598)
+  Источник: [stb_tilemap_editor.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-452) · [LMX adapter: image.lm2:75597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75597) · [stb_tilemap_editor.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-454) · [LMX adapter: image.lm2:75597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75597)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_2c4cadb7c10b5f9c).
 
@@ -1138,17 +1138,17 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L75695)
+- [`image.stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L75694)
 
-  **Форма вызова [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L75695):**
+  **Форма вызова [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L75694):**
 
   ```lm2
   image.stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4067) · [LMX adapter: image.lm2:75684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4067) · [LMX adapter: image.lm2:75683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75683)
 
-  Источник: [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [LMX adapter: image.lm2:75684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684) · [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [LMX adapter: image.lm2:75684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684)
+  Источник: [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [LMX adapter: image.lm2:75683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75683) · [stb_tilemap_editor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [LMX adapter: image.lm2:75683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75683)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_5fc3b37f804d5b6f).
 
@@ -1156,19 +1156,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L75679)
+- [`image.stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L75678)
 
   в противном случае подключите их явно:
 
-  **Форма вызова [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L75679):**
+  **Форма вызова [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L75678):**
 
   ```lm2
   image.stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4059) · [LMX adapter: image.lm2:75669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4059) · [LMX adapter: image.lm2:75668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75668)
 
-  Источник: [stb_tilemap_editor.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-409) · [LMX adapter: image.lm2:75669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669) · [stb_tilemap_editor.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-410) · [LMX adapter: image.lm2:75669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669)
+  Источник: [stb_tilemap_editor.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-409) · [LMX adapter: image.lm2:75668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75668) · [stb_tilemap_editor.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-410) · [LMX adapter: image.lm2:75668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75668)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4d8c6aeb7b46cccf).
 
@@ -1176,11 +1176,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L75529)
+- [`image.stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L75528)
 
   /////////
 
-  **Форма вызова [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L75529):**
+  **Форма вызова [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L75528):**
 
   ```lm2
   image.stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
@@ -1196,9 +1196,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4114) · [LMX adapter: image.lm2:75516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4114) · [LMX adapter: image.lm2:75515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75515)
 
-  Источник: [stb_tilemap_editor.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-400) · [LMX adapter: image.lm2:75516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516) · [stb_tilemap_editor.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-407) · [LMX adapter: image.lm2:75516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516)
+  Источник: [stb_tilemap_editor.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-400) · [LMX adapter: image.lm2:75515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75515) · [stb_tilemap_editor.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-407) · [LMX adapter: image.lm2:75515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75515)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f6f9ee0790aaa186).
 
@@ -1206,17 +1206,17 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L75620)
+- [`image.stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L75619)
 
-  **Форма вызова [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L75620):**
+  **Форма вызова [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L75619):**
 
   ```lm2
   image.stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4078) · [LMX adapter: image.lm2:75612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4078) · [LMX adapter: image.lm2:75611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75611)
 
-  Источник: [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [LMX adapter: image.lm2:75612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612) · [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [LMX adapter: image.lm2:75612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612)
+  Источник: [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [LMX adapter: image.lm2:75611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75611) · [stb_tilemap_editor.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [LMX adapter: image.lm2:75611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75611)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6d06964fb6fff5d4).
 
@@ -1224,11 +1224,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L75754)
+- [`image.stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L75753)
 
   установить ссылку, идущую от x,y к destx,desty. чтобы принудительно отключить ссылку, используйте destx=desty=-1
 
-  **Форма вызова [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L75754):**
+  **Форма вызова [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L75753):**
 
   ```lm2
   image.stb\stbte_set_background_tile(input_tm input_id)
@@ -1243,9 +1243,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1067) · [LMX adapter: image.lm2:75747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1067) · [LMX adapter: image.lm2:75746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75746)
 
-  Источник: [stb_tilemap_editor.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-481) · [LMX adapter: image.lm2:75747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747) · [stb_tilemap_editor.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-489) · [LMX adapter: image.lm2:75747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747)
+  Источник: [stb_tilemap_editor.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-481) · [LMX adapter: image.lm2:75746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75746) · [stb_tilemap_editor.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-489) · [LMX adapter: image.lm2:75746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75746)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9588c99fd0c14ae8).
 
@@ -1253,19 +1253,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75580)
+- [`image.stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75579)
 
   возвращает array шорт map_layers. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
-  **Форма вызова [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75580):**
+  **Форма вызова [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75579):**
 
   ```lm2
   image.stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1203) · [LMX adapter: image.lm2:75571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1203) · [LMX adapter: image.lm2:75570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75570)
 
-  Источник: [stb_tilemap_editor.h:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1200) · [LMX adapter: image.lm2:75571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571) · [stb_tilemap_editor.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-466) · [LMX adapter: image.lm2:75571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571)
+  Источник: [stb_tilemap_editor.h:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1200) · [LMX adapter: image.lm2:75570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75570) · [stb_tilemap_editor.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-466) · [LMX adapter: image.lm2:75570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75570)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_ec07c5eec417aa7c).
 
@@ -1273,19 +1273,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L74059)
+- [`image.stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L74058)
 
   вызовите это несколько раз для каждого тайла, чтобы установить определения тайла в редактируемую карту тайлов tm : карта тайлов, созданная stbte_create_map id : уникальный идентификатор для каждого тайла, 0 <= id < 32768 Layermask : bitmask, на каких слоях разрешена плитка: 1 = слой 0, 255 = Слои 0..7 (Обратите внимание, что на экране редактор нумерует слои от 1, а не от 0) слой 0 — самый дальний назад, слой 1 — прямо перед слоем 0 и т. д. Категория: к какой категории относится эта плитка сгруппированы в
 
-  **Форма вызова [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L74059):**
+  **Форма вызова [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L74058):**
 
   ```lm2
   image.stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1094) · [LMX adapter: image.lm2:74048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1094) · [LMX adapter: image.lm2:74047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74047)
 
-  Источник: [stb_tilemap_editor.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-379) · [LMX adapter: image.lm2:74048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048) · [stb_tilemap_editor.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-387) · [LMX adapter: image.lm2:74048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048)
+  Источник: [stb_tilemap_editor.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-379) · [LMX adapter: image.lm2:74047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74047) · [stb_tilemap_editor.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-387) · [LMX adapter: image.lm2:74047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74047)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4df59943f9f126f7).
 
@@ -1293,19 +1293,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L75566)
+- [`image.stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L75565)
 
   вызовите это, чтобы установить интервал между фрагментами карты и интервал между фрагментами палитры. если вы измените масштаб отображения, вызовите его еще раз (например, вы можете реализовать масштабирование карты самостоятельно)
 
-  **Форма вызова [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L75566):**
+  **Форма вызова [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L75565):**
 
   ```lm2
   image.stb\stbte_set_layername(input_tm input_layer input_layername)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1123) · [LMX adapter: image.lm2:75556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1123) · [LMX adapter: image.lm2:75555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75555)
 
-  Источник: [stb_tilemap_editor.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-498) · [LMX adapter: image.lm2:75556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556) · [stb_tilemap_editor.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-501) · [LMX adapter: image.lm2:75556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556)
+  Источник: [stb_tilemap_editor.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-498) · [LMX adapter: image.lm2:75555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75555) · [stb_tilemap_editor.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-501) · [LMX adapter: image.lm2:75555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75555)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_d7c89bc5cab91b33).
 
@@ -1313,19 +1313,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L75665)
+- [`image.stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L75664)
 
   установите значение n-го слота плитки в координатах x,y
 
-  **Форма вызова [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L75665):**
+  **Форма вызова [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L75664):**
 
   ```lm2
   image.stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1190) · [LMX adapter: image.lm2:75655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1190) · [LMX adapter: image.lm2:75654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75654)
 
-  Источник: [stb_tilemap_editor.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-478) · [LMX adapter: image.lm2:75655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655) · [stb_tilemap_editor.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-480) · [LMX adapter: image.lm2:75655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655)
+  Источник: [stb_tilemap_editor.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-478) · [LMX adapter: image.lm2:75654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75654) · [stb_tilemap_editor.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-480) · [LMX adapter: image.lm2:75654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75654)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1191b307ec9adde5).
 
@@ -1333,19 +1333,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L75636)
+- [`image.stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L75635)
 
   плитка — это ваш tile_id из define_tile или STBTE_EMPTY
 
-  **Форма вызова [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L75636):**
+  **Форма вызова [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L75635):**
 
   ```lm2
   image.stb\stbte_set_property(input_tm input_x input_y input_n input_val)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1174) · [LMX adapter: image.lm2:75625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1174) · [LMX adapter: image.lm2:75624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75624)
 
-  Источник: [stb_tilemap_editor.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-475) · [LMX adapter: image.lm2:75625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625) · [stb_tilemap_editor.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-477) · [LMX adapter: image.lm2:75625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625)
+  Источник: [stb_tilemap_editor.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-475) · [LMX adapter: image.lm2:75624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75624) · [stb_tilemap_editor.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-477) · [LMX adapter: image.lm2:75624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75624)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e09398c2769cea36).
 
@@ -1353,11 +1353,11 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L73980)
+- [`image.stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L73979)
 
   выбирает плитку для заполнения нижнего слоя и используется для очистки нижних плиток; должен быть таким же ID, что и
 
-  **Форма вызова [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L73980):**
+  **Форма вызова [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L73979):**
 
   ```lm2
   image.stb\stbte_set_sidewidths(input_left input_right)
@@ -1376,9 +1376,9 @@
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1088) · [LMX adapter: image.lm2:73974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1088) · [LMX adapter: image.lm2:73973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73973)
 
-  Источник: [stb_tilemap_editor.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-490) · [LMX adapter: image.lm2:73974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974) · [stb_tilemap_editor.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-493) · [LMX adapter: image.lm2:73974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974)
+  Источник: [stb_tilemap_editor.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-490) · [LMX adapter: image.lm2:73973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73973) · [stb_tilemap_editor.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-493) · [LMX adapter: image.lm2:73973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_eeac7db476c9d225).
 
@@ -1386,19 +1386,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L75651)
+- [`image.stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L75650)
 
   вызовите это один раз, чтобы установить ширину левой и правой стороны. не вызывайте его снова, поскольку пользователь может его изменить
 
-  **Форма вызова [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L75651):**
+  **Форма вызова [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L75650):**
 
   ```lm2
   image.stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1080) · [LMX adapter: image.lm2:75641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1080) · [LMX adapter: image.lm2:75640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75640)
 
-  Источник: [stb_tilemap_editor.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-494) · [LMX adapter: image.lm2:75641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641) · [stb_tilemap_editor.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-497) · [LMX adapter: image.lm2:75641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641)
+  Источник: [stb_tilemap_editor.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-494) · [LMX adapter: image.lm2:75640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75640) · [stb_tilemap_editor.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-497) · [LMX adapter: image.lm2:75640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75640)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_05f69fb1070ac321).
 
@@ -1406,19 +1406,19 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L75712)
+- [`image.stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L75711)
 
   очищает карту, включая регион за пределами определенного региона, поэтому, если пользователь развернет карту, он не увидит там мусора
 
-  **Форма вызова [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L75712):**
+  **Форма вызова [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L75711):**
 
   ```lm2
   image.stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1230) · [LMX adapter: image.lm2:75700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1230) · [LMX adapter: image.lm2:75699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75699)
 
-  Источник: [stb_tilemap_editor.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-471) · [LMX adapter: image.lm2:75700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700) · [stb_tilemap_editor.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-474) · [LMX adapter: image.lm2:75700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700)
+  Источник: [stb_tilemap_editor.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-471) · [LMX adapter: image.lm2:75699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75699) · [stb_tilemap_editor.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-474) · [LMX adapter: image.lm2:75699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75699)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8b7857ec52df51c1).
 
@@ -1426,17 +1426,17 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`image.stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L75551)
+- [`image.stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L75550)
 
-  **Форма вызова [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L75551):**
+  **Форма вызова [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L75550):**
 
   ```lm2
   image.stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
   ```
 
-  **Реализация в заголовке:** [stb_tilemap_editor.h:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4106) · [LMX adapter: image.lm2:75545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545)
+  **Реализация в заголовке:** [stb_tilemap_editor.h:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4106) · [LMX adapter: image.lm2:75544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75544)
 
-  Источник: [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [LMX adapter: image.lm2:75545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545) · [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [LMX adapter: image.lm2:75545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545)
+  Источник: [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [LMX adapter: image.lm2:75544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75544) · [stb_tilemap_editor.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [LMX adapter: image.lm2:75544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75544)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a6f92922be9c6daf).
 

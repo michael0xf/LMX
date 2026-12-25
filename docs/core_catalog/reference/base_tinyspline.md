@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_tinyspline.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math.spline](../bindings/math.lm2#L37204).
+Адаптеры: [math.spline](../bindings/math.lm2#L37203).
 
 Версия: `0.6.0`.
 Записей: **106**; кандидатов вызова: **89**; scalar prototypes: **0**.

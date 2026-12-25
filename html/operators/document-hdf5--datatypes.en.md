@@ -10,7 +10,7 @@ Group: `document.hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39488) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39487) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 <a id="purpose-datatypes"></a>
 ## Datatypes
@@ -25,7 +25,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 | `size`, `prec`, `offset`, `spos`, `epos`, `esize`, `mpos`, `msize` | Datatype size, precision and field layout: sign/exponent/mantissa positions and sizes, byte order and string settings. Get reads a type setting; set changes it. |
 | `lock_count`, `acquired`, `count`, `num_threads` | H5TS locking state: acquisition count, successful-acquisition flag and thread count. |
 
-- [`document.hdf5\H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58204)
+- [`document.hdf5\H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58203)
 
   HDF5 global library lock routines
 
@@ -33,7 +33,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   --------------------------------------------------------------------------
 
-  **Call shape [`H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58204):**
+  **Call shape [`H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58203):**
 
   ```lm2
   document.hdf5\hdf5\H5TSmutex_acquire(input_lock_count input_acquired)
@@ -56,7 +56,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5TS.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-89)
 
-  Source: [H5TS.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-74) · [H5TSdevelop.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TSdevelop.h&lang=en#line-41) · [LMX adapter: document.lm2:58194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58194)
+  Source: [H5TS.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-74) · [H5TSdevelop.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TSdevelop.h&lang=en#line-41) · [LMX adapter: document.lm2:58193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_50460e24e50df682).
 
@@ -64,7 +64,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L58537)
+- [`document.hdf5\H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L58536)
 
   -------------------------------------------------------------------------- Function: H5TSmutex_get_attempt_count
 
@@ -75,7 +75,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   --------------------------------------------------------------------------
 
-  **Call shape [`H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L58537):**
+  **Call shape [`H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L58536):**
 
   ```lm2
   document.hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
@@ -102,7 +102,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5TS.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-116)
 
-  Source: [H5TS.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-103) · [H5TSdevelop.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TSdevelop.h&lang=en#line-44) · [LMX adapter: document.lm2:58529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58529)
+  Source: [H5TS.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-103) · [H5TSdevelop.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TSdevelop.h&lang=en#line-44) · [LMX adapter: document.lm2:58528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58528)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b56109f4d003fe2).
 
@@ -110,14 +110,14 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L58549)
+- [`document.hdf5\H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L58548)
 
   -------------------------------------------------------------------------- Function: H5TSmutex_release
 
   **Result:** Non-negative on success / Negative on failure
   --------------------------------------------------------------------------
 
-  **Call shape [`H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L58549):**
+  **Call shape [`H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L58548):**
 
   ```lm2
   document.hdf5\hdf5\H5TSmutex_release(input_lock_count)
@@ -140,7 +140,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5TS.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-144)
 
-  Source: [H5TS.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-127) · [H5TSdevelop.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TSdevelop.h&lang=en#line-43) · [LMX adapter: document.lm2:58541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58541)
+  Source: [H5TS.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-127) · [H5TSdevelop.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TSdevelop.h&lang=en#line-43) · [LMX adapter: document.lm2:58540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_47af2c3ad88d2863).
 
@@ -148,7 +148,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L58631)
+- [`document.hdf5\H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L58630)
 
   H5TSset_internal_threads() directs the HDF5 library to us num_threads threads to accelerate parallelizable operations.
 
@@ -157,7 +157,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   Non-negative on success / Negative on failure
   --------------------------------------------------------------------------
 
-  **Call shape [`H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L58631):**
+  **Call shape [`H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L58630):**
 
   ```lm2
   document.hdf5\hdf5\H5TSset_internal_threads(input_num_threads)
@@ -240,7 +240,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5TS.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-183)
 
-  Source: [H5TS.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-159) · [H5TSpublic.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TSpublic.h&lang=en#line-45) · [LMX adapter: document.lm2:58622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58622)
+  Source: [H5TS.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=en#line-159) · [H5TSpublic.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TSpublic.h&lang=en#line-45) · [LMX adapter: document.lm2:58621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_05b8e443f7e4c8ab).
 
@@ -248,7 +248,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46263)
+- [`document.hdf5\H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46262)
 
   H5Tset_cset() sets the character set to be used in a dataset with a string or character datatype.
 
@@ -258,7 +258,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46263):**
+  **Call shape [`H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46262):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_cset(input_type_id input_cset)
@@ -296,7 +296,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcset.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcset.c&lang=en#line-77)
 
-  Source: [H5Tcset.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcset.c&lang=en#line-65) · [H5Tpublic.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2969) · [LMX adapter: document.lm2:46253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46253)
+  Source: [H5Tcset.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcset.c&lang=en#line-65) · [H5Tpublic.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2969) · [LMX adapter: document.lm2:46252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_215755e41005b713).
 
@@ -304,7 +304,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L54892)
+- [`document.hdf5\H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L54891)
 
   H5Tset_ebias() sets the exponent bias of a floating-point type.
 
@@ -314,7 +314,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L54892):**
+  **Call shape [`H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L54891):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_ebias(input_type_id input_ebias)
@@ -334,7 +334,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfloat.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-177)
 
-  Source: [H5Tfloat.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-167) · [H5Tpublic.h:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2914) · [LMX adapter: document.lm2:54882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54882)
+  Source: [H5Tfloat.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-167) · [H5Tpublic.h:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2914) · [LMX adapter: document.lm2:54881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cbb0994cd6fcac71).
 
@@ -342,7 +342,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55293)
+- [`document.hdf5\H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55292)
 
   H5Tset_fields() sets the locations and sizes of the various floating-point bit fields. The field positions are bit positions in the significant region of the datatype. Bits are numbered with the least significant bit number zero.
 
@@ -352,7 +352,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55293):**
+  **Call shape [`H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55292):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
@@ -392,7 +392,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfloat.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-91)
 
-  Source: [H5Tfloat.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-75) · [H5Tpublic.h:2876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2876) · [LMX adapter: document.lm2:55277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55277)
+  Source: [H5Tfloat.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-75) · [H5Tpublic.h:2876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2876) · [LMX adapter: document.lm2:55276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55276)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_28b3da9970e88326).
 
@@ -400,7 +400,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46328)
+- [`document.hdf5\H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46327)
 
   H5Tset_inpad() If any internal bits of a floating point-type are unused (that is, those significant bits which are not part of the sign, exponent, or mantissa), then H5Tset_inpad() will be filled according to the value of the padding value property inpad. Valid padding types are: this H5T_pad_t_snip
 
@@ -410,7 +410,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46328):**
+  **Call shape [`H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46327):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_inpad(input_type_id input_pad)
@@ -433,7 +433,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfloat.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-323)
 
-  Source: [H5Tfloat.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-310) · [H5Tpublic.h:2948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2948) · [LMX adapter: document.lm2:46316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46316)
+  Source: [H5Tfloat.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-310) · [H5Tpublic.h:2948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2948) · [LMX adapter: document.lm2:46315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46315)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0faaa69725511b6b).
 
@@ -441,7 +441,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46294)
+- [`document.hdf5\H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46293)
 
   H5Tset_norm() sets the mantissa normalization of a floating-point datatype. Valid normalization types are: this H5T_norm_t_snip
 
@@ -451,7 +451,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46294):**
+  **Call shape [`H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46293):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_norm(input_type_id input_norm)
@@ -472,7 +472,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfloat.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-247)
 
-  Source: [H5Tfloat.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-236) · [H5Tpublic.h:2930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2930) · [LMX adapter: document.lm2:46283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46283)
+  Source: [H5Tfloat.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-236) · [H5Tpublic.h:2930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2930) · [LMX adapter: document.lm2:46282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9ecade3369b613cb).
 
@@ -480,7 +480,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L54909)
+- [`document.hdf5\H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L54908)
 
   H5Tset_offset() sets the bit offset of the first significant bit.
 
@@ -499,7 +499,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
            3:  [0x22]  [ pad]  [ pad]  [0x11]
   ```
 
-  **Call shape [`H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L54909):**
+  **Call shape [`H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L54908):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_offset(input_type_id input_offset)
@@ -549,7 +549,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Toffset.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Toffset.c&lang=en#line-153)
 
-  Source: [H5Toffset.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Toffset.c&lang=en#line-120) · [H5Tpublic.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2803) · [LMX adapter: document.lm2:54896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54896)
+  Source: [H5Toffset.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Toffset.c&lang=en#line-120) · [H5Tpublic.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2803) · [LMX adapter: document.lm2:54895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_07109a604cd98d8f).
 
@@ -557,7 +557,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46311)
+- [`document.hdf5\H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46310)
 
   H5Tset_order() sets the byte order of a datatype.\n Byte order can currently be set to any of the following: this H5T_order_t_snip #H5T_ORDER_MIXED (3) is a valid value for order only when returned by the function H5Tget_order(); it cannot be set with H5Tset_order().
 
@@ -567,7 +567,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46311):**
+  **Call shape [`H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46310):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_order(input_type_id input_order)
@@ -613,7 +613,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Torder.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Torder.c&lang=en#line-177)
 
-  Source: [H5Torder.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Torder.c&lang=en#line-159) · [H5Tpublic.h:2731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2731) · [LMX adapter: document.lm2:46299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46299)
+  Source: [H5Torder.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Torder.c&lang=en#line-159) · [H5Tpublic.h:2731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2731) · [LMX adapter: document.lm2:46298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b424179bd754d289).
 
@@ -621,7 +621,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46344)
+- [`document.hdf5\H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46343)
 
   H5Tset_pad() sets the least and most-significant bits padding types. Available values are: \padding_type
 
@@ -631,7 +631,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46344):**
+  **Call shape [`H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46343):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_pad(input_type_id input_lsb input_msb)
@@ -651,7 +651,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tpad.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpad.c&lang=en#line-72)
 
-  Source: [H5Tpad.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpad.c&lang=en#line-62) · [H5Tpublic.h:2840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2840) · [LMX adapter: document.lm2:46333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46333)
+  Source: [H5Tpad.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpad.c&lang=en#line-62) · [H5Tpublic.h:2840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2840) · [LMX adapter: document.lm2:46332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46332)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_492f7dc636809e9c).
 
@@ -659,7 +659,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L54924)
+- [`document.hdf5\H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L54923)
 
   H5Tset_precision() sets the precision of an atomic datatype. The precision is the number of significant bits which, unless padding is present, is 8 times larger than the value returned by H5Tget_size().
 
@@ -669,7 +669,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L54924):**
+  **Call shape [`H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L54923):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_precision(input_type_id input_prec)
@@ -716,7 +716,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tprecis.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tprecis.c&lang=en#line-120)
 
-  Source: [H5Tprecis.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tprecis.c&lang=en#line-97) · [H5Tpublic.h:2770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2770) · [LMX adapter: document.lm2:54913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54913)
+  Source: [H5Tprecis.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tprecis.c&lang=en#line-97) · [H5Tpublic.h:2770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2770) · [LMX adapter: document.lm2:54912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54912)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f6dbb04b9c86811c).
 
@@ -724,7 +724,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46359)
+- [`document.hdf5\H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46358)
 
   H5Tset_sign() sets the sign property for an integer type: \sign_prop
 
@@ -734,7 +734,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46359):**
+  **Call shape [`H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46358):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_sign(input_type_id input_sign)
@@ -754,7 +754,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfixed.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfixed.c&lang=en#line-98)
 
-  Source: [H5Tfixed.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfixed.c&lang=en#line-88) · [H5Tpublic.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2859) · [LMX adapter: document.lm2:46349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46349)
+  Source: [H5Tfixed.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfixed.c&lang=en#line-88) · [H5Tpublic.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2859) · [LMX adapter: document.lm2:46348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7f98079849508380).
 
@@ -762,7 +762,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L54938)
+- [`document.hdf5\H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L54937)
 
   H5Tset_size() sets the total size, `size`, in bytes, for a datatype.
 
@@ -772,7 +772,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L54938):**
+  **Call shape [`H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L54937):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_size(input_type_id input_size)
@@ -835,7 +835,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3092)
 
-  Source: [H5T.c:3070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3070) · [H5Tpublic.h:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2683) · [LMX adapter: document.lm2:54928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54928)
+  Source: [H5T.c:3070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3070) · [H5Tpublic.h:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2683) · [LMX adapter: document.lm2:54927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54927)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_64f4825519d26d70).
 
@@ -843,7 +843,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46374)
+- [`document.hdf5\H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46373)
 
   H5Tset_strpad() defines the type of padding used for a string datatype.
 
@@ -853,7 +853,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46374):**
+  **Call shape [`H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46373):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_strpad(input_type_id input_strpad)
@@ -901,7 +901,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tstrpad.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tstrpad.c&lang=en#line-88)
 
-  Source: [H5Tstrpad.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tstrpad.c&lang=en#line-65) · [H5Tpublic.h:3002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3002) · [LMX adapter: document.lm2:46364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46364)
+  Source: [H5Tstrpad.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tstrpad.c&lang=en#line-65) · [H5Tpublic.h:3002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3002) · [LMX adapter: document.lm2:46363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46363)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c768ec7712a6fbb).
 
@@ -909,7 +909,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47183)
+- [`document.hdf5\H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47182)
 
   H5Tset_tag() tags an opaque datatype `type` with a descriptive ASCII identifier, `tag.`
 
@@ -919,7 +919,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47183):**
+  **Call shape [`H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47182):**
 
   ```lm2
   document.hdf5\hdf5\H5Tset_tag(input_type input_tag)
@@ -947,7 +947,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Topaque.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Topaque.c&lang=en#line-36)
 
-  Source: [H5Topaque.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Topaque.c&lang=en#line-26) · [H5Tpublic.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2033) · [LMX adapter: document.lm2:47173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47173)
+  Source: [H5Topaque.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Topaque.c&lang=en#line-26) · [H5Tpublic.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2033) · [LMX adapter: document.lm2:47172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_77cce7978304ee44).
 
@@ -968,13 +968,13 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 | `name`, `ndims`, `dim`, `member_id`, `parent_id`, `value` | Array-type dimensions, compound member index/name or enum name/value. Two type IDs identify types to compare. |
 | `src_id`, `dst_id`, `pers`, `func`, `nelmts`, `buf`, `background`, `pcdata` | Source/destination conversion types, element count and mutable buffer. Background supplies auxiliary storage; func/pcdata identifies a registered converter and its state. |
 
-- [`document.hdf5\H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L51544)
+- [`document.hdf5\H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L51543)
 
   H5Tarray_create1() creates a new array datatype object.\n\n base_id is the datatype of every element of the array, i.e., of the number at each position in the array.
 
   **Result:** \hid_t{array datatype}
 
-  **Call shape [`H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L51544):**
+  **Call shape [`H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L51543):**
 
   ```lm2
   document.hdf5\hdf5\H5Tarray_create1(input_base_id input_ndims input_dim input_perm)
@@ -1005,7 +1005,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tarray.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=en#line-309)
 
-  Source: [H5Tpublic.h:3230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3230) · [LMX adapter: document.lm2:51530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51530) · [H5Tpublic.h:3265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3265) · [LMX adapter: document.lm2:51530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51530)
+  Source: [H5Tpublic.h:3230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3230) · [LMX adapter: document.lm2:51529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51529) · [H5Tpublic.h:3265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3265) · [LMX adapter: document.lm2:51529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e6ce748c51d49c5d).
 
@@ -1013,13 +1013,13 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L55776)
+- [`document.hdf5\H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L55775)
 
   H5Tarray_create2() creates a new array datatype object.\n\n base_id is the datatype of every element of the array, i.e., of the number at each position in the array.
 
   **Result:** \hid_t{array datatype}
 
-  **Call shape [`H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L55776):**
+  **Call shape [`H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L55775):**
 
   ```lm2
   document.hdf5\hdf5\H5Tarray_create2(input_base_id input_ndims input_dim)
@@ -1040,7 +1040,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tarray.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=en#line-81)
 
-  Source: [H5Tpublic.h:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1944) · [LMX adapter: document.lm2:55764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55764) · [H5Tpublic.h:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1968) · [LMX adapter: document.lm2:55764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55764)
+  Source: [H5Tpublic.h:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1944) · [LMX adapter: document.lm2:55763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55763) · [H5Tpublic.h:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1968) · [LMX adapter: document.lm2:55763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55763)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a77ce635069ed867).
 
@@ -1048,7 +1048,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L42976)
+- [`document.hdf5\H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L42975)
 
   ------------------------------------------------------------------------- Function: H5Tclose
 
@@ -1056,7 +1056,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L42976):**
+  **Call shape [`H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L42975):**
 
   ```lm2
   document.hdf5\hdf5\H5Tclose(input_type_id)
@@ -1071,7 +1071,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:2671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2671)
 
-  Source: [H5T.c:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2661) · [H5Tpublic.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1364) · [LMX adapter: document.lm2:42968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42968)
+  Source: [H5T.c:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2661) · [H5Tpublic.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1364) · [LMX adapter: document.lm2:42967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f4001680d6069497).
 
@@ -1079,7 +1079,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L44686)
+- [`document.hdf5\H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L44685)
 
   ------------------------------------------------------------------------- Function: H5Tclose_async
 
@@ -1087,7 +1087,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L44686):**
+  **Call shape [`H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L44685):**
 
   ```lm2
   document.hdf5\hdf5\H5Tclose_async(input_app_file input_app_func input_app_line input_type_id input_es_id)
@@ -1102,7 +1102,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:2702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2702)
 
-  Source: [H5T.c:2692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2692) · [H5Tpublic.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1381) · [LMX adapter: document.lm2:44672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44672)
+  Source: [H5T.c:2692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2692) · [H5Tpublic.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1381) · [LMX adapter: document.lm2:44671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44671)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_508b77be9f08a5ca).
 
@@ -1110,7 +1110,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L48968)
+- [`document.hdf5\H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L48967)
 
   H5Tcommit1() commits the transient datatype (not immutable) to a file, turning it into a named datatype.
 
@@ -1120,7 +1120,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L48968):**
+  **Call shape [`H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L48967):**
 
   ```lm2
   document.hdf5\hdf5\H5Tcommit1(input_loc_id input_name input_type_id)
@@ -1171,7 +1171,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tdeprec.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=en#line-92)
 
-  Source: [H5Tdeprec.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=en#line-79) · [H5Tpublic.h:3159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3159) · [LMX adapter: document.lm2:48956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48956)
+  Source: [H5Tdeprec.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=en#line-79) · [H5Tpublic.h:3159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3159) · [LMX adapter: document.lm2:48955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48955)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_144b479d3b59a469).
 
@@ -1179,7 +1179,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49238)
+- [`document.hdf5\H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49237)
 
   H5Tcommit2() saves a transient datatype as an immutable committed datatype in a file. The datatype specified by `dtype_id` is committed to the file with the name name at the location specified by `loc_id` and with the datatype creation and access property lists `tcpl_id` and `tapl_id`, respectively.
 
@@ -1189,7 +1189,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49238):**
+  **Call shape [`H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49237):**
 
   ```lm2
   document.hdf5\hdf5\H5Tcommit2(input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id)
@@ -1231,7 +1231,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcommit.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-160)
 
-  Source: [H5Tcommit.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-149) · [H5Tpublic.h:1431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1431) · [LMX adapter: document.lm2:49219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49219)
+  Source: [H5Tcommit.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-149) · [H5Tpublic.h:1431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1431) · [LMX adapter: document.lm2:49218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49218)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b3bf0e8f7a02355b).
 
@@ -1239,7 +1239,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42159)
+- [`document.hdf5\H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42158)
 
   H5Tcommit_anon() explicitly includes property lists, which provides for greater control of the creation process and of the properties of the new named datatype. H5Tcommit() always uses default properties. H5Tcommit_anon() neither provides the new named datatype's name nor links it into the HDF5 file structure; those actions must be performed separately through a call to H5Olink(), which offers greater control over linking.
 
@@ -1247,7 +1247,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42159):**
+  **Call shape [`H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42158):**
 
   ```lm2
   document.hdf5\hdf5\H5Tcommit_anon(input_loc_id input_type_id input_tcpl_id input_tapl_id)
@@ -1282,7 +1282,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcommit.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-309)
 
-  Source: [H5Tcommit.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-292) · [H5Tpublic.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1533) · [LMX adapter: document.lm2:42145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42145)
+  Source: [H5Tcommit.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-292) · [H5Tpublic.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1533) · [LMX adapter: document.lm2:42144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5662eefbfbafdf04).
 
@@ -1290,7 +1290,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44070)
+- [`document.hdf5\H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44069)
 
   ------------------------------------------------------------------------- Function: H5Tcommit_async
 
@@ -1298,7 +1298,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44070):**
+  **Call shape [`H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44069):**
 
   ```lm2
   document.hdf5\hdf5\H5Tcommit_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_es_id)
@@ -1313,7 +1313,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcommit.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-185)
 
-  Source: [H5Tcommit.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-175) · [H5Tpublic.h:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1479) · [LMX adapter: document.lm2:44049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44049)
+  Source: [H5Tcommit.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-175) · [H5Tpublic.h:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1479) · [LMX adapter: document.lm2:44048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_022f5538c7d4ba7e).
 
@@ -1321,7 +1321,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43019)
+- [`document.hdf5\H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43018)
 
   1.8.0 Fortran API was added
 
@@ -1329,7 +1329,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43019):**
+  **Call shape [`H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43018):**
 
   ```lm2
   document.hdf5\hdf5\H5Tcommitted(input_type_id)
@@ -1349,7 +1349,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcommit.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-568)
 
-  Source: [H5Tcommit.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-558) · [H5Tpublic.h:1606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1606) · [LMX adapter: document.lm2:43012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43012)
+  Source: [H5Tcommit.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-558) · [H5Tpublic.h:1606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1606) · [LMX adapter: document.lm2:43011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_484bdc346bc87c05).
 
@@ -1357,7 +1357,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51034)
+- [`document.hdf5\H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51033)
 
   -------------------------------------------------------------------------- H5Tconvert() converts `nelmts` elements from a source datatype, specified by `src_id`, to a destination datatype, `dst_id.` The source elements are packed in `buf` and on return the destination elements will be packed in `buf.` That is, the conversion is performed in place.
 
@@ -1367,7 +1367,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51034):**
+  **Call shape [`H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51033):**
 
   ```lm2
   document.hdf5\hdf5\H5Tconvert(input_src_id input_dst_id input_nelmts input_buf input_background input_plist_id)
@@ -1418,7 +1418,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3721)
 
-  Source: [H5T.c:3700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3700) · [H5Tpublic.h:3035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3035) · [LMX adapter: document.lm2:51015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51015)
+  Source: [H5T.c:3700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3700) · [H5Tpublic.h:3035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3035) · [LMX adapter: document.lm2:51014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51014)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5aab4e8865f5d8fc).
 
@@ -1426,7 +1426,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L42867)
+- [`document.hdf5\H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L42866)
 
   ------------------------------------------------------------------------- Function: H5Tcopy
 
@@ -1441,7 +1441,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L42867):**
+  **Call shape [`H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L42866):**
 
   ```lm2
   document.hdf5\hdf5\H5Tcopy(input_type_id)
@@ -1458,7 +1458,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:2575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2575)
 
-  Source: [H5T.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2556) · [H5Tpublic.h:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1339) · [LMX adapter: document.lm2:42857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42857)
+  Source: [H5T.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2556) · [H5Tpublic.h:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1339) · [LMX adapter: document.lm2:42856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42856)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_472001ced27346b9).
 
@@ -1466,7 +1466,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43303)
+- [`document.hdf5\H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43302)
 
   H5Tcreate() creates a new datatype of the specified class with the specified number of bytes. This function is used only with the following datatype classes: - #H5T_COMPOUND - #H5T_OPAQUE - #H5T_ENUM - #H5T_STRING
 
@@ -1483,7 +1483,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43303):**
+  **Call shape [`H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43302):**
 
   ```lm2
   document.hdf5\hdf5\H5Tcreate(input_type input_size)
@@ -1525,7 +1525,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:2533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2533)
 
-  Source: [H5T.c:2515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2515) · [H5Tpublic.h:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1296) · [LMX adapter: document.lm2:43291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43291)
+  Source: [H5T.c:2515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2515) · [H5Tpublic.h:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1296) · [LMX adapter: document.lm2:43290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e448afc3841faee2).
 
@@ -1533,7 +1533,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41482)
+- [`document.hdf5\H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41481)
 
   H5Tenum_create() creates a new enumeration datatype based on the specified base datatype, dtype_id, which must be an integer datatype.
 
@@ -1545,7 +1545,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41482):**
+  **Call shape [`H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41481):**
 
   ```lm2
   document.hdf5\hdf5\H5Tenum_create(input_base_id)
@@ -1586,7 +1586,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tenum.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=en#line-43)
 
-  Source: [H5Tenum.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=en#line-30) · [H5Tpublic.h:1798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1798) · [LMX adapter: document.lm2:41473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41473)
+  Source: [H5Tenum.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=en#line-30) · [H5Tpublic.h:1798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1798) · [LMX adapter: document.lm2:41472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9bc7c4fba3113347).
 
@@ -1594,7 +1594,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L48809)
+- [`document.hdf5\H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L48808)
 
   H5Tenum_insert() inserts a new enumeration datatype member into an enumeration datatype.
 
@@ -1606,7 +1606,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L48809):**
+  **Call shape [`H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L48808):**
 
   ```lm2
   document.hdf5\hdf5\H5Tenum_insert(input_type input_name input_value)
@@ -1644,7 +1644,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tenum.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=en#line-120)
 
-  Source: [H5Tenum.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=en#line-103) · [H5Tpublic.h:1820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1820) · [LMX adapter: document.lm2:48797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48797)
+  Source: [H5Tenum.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=en#line-103) · [H5Tpublic.h:1820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1820) · [LMX adapter: document.lm2:48796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48796)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2a28f77d5b4e27a5).
 
@@ -1652,14 +1652,14 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51010)
+- [`document.hdf5\H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51009)
 
   H5Tfind() finds a conversion function that can handle a conversion from type `src_id` to type `dst_id.` The `pcdata` argument is a pointer to a pointer to type conversion data which was created and initialized by the soft type conversion function of this path when the conversion function was installed on the path.
 
   **Result:** Returns a pointer to a suitable conversion function if successful.
   Otherwise returns NULL.
 
-  **Call shape [`H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51010):**
+  **Call shape [`H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51009):**
 
   ```lm2
   document.hdf5\hdf5\H5Tfind(input_src_id input_dst_id input_pcdata)
@@ -1667,7 +1667,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3636)
 
-  Source: [H5Tdevelop.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdevelop.h&lang=en#line-174) · [LMX adapter: document.lm2:50998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50998) · [H5Tdevelop.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdevelop.h&lang=en#line-193) · [LMX adapter: document.lm2:50998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50998)
+  Source: [H5Tdevelop.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdevelop.h&lang=en#line-174) · [LMX adapter: document.lm2:50997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50997) · [H5Tdevelop.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdevelop.h&lang=en#line-193) · [LMX adapter: document.lm2:50997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50997)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ef2f61dd6a89bff7).
 
@@ -1675,7 +1675,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50129)
+- [`document.hdf5\H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50128)
 
   H5Tinsert() adds another member to the compound datatype, specified type_id.
 
@@ -1691,7 +1691,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50129):**
+  **Call shape [`H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50128):**
 
   ```lm2
   document.hdf5\hdf5\H5Tinsert(input_parent_id input_name input_offset input_member_id)
@@ -1724,7 +1724,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcompound.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-317)
 
-  Source: [H5Tcompound.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-297) · [H5Tpublic.h:1752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1752) · [LMX adapter: document.lm2:50114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50114)
+  Source: [H5Tcompound.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-297) · [H5Tpublic.h:1752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1752) · [LMX adapter: document.lm2:50113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1904eaf9327c1d2f).
 
@@ -1732,7 +1732,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L42992)
+- [`document.hdf5\H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L42991)
 
   ------------------------------------------------------------------------- Function: H5Tlock
 
@@ -1740,7 +1740,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L42992):**
+  **Call shape [`H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L42991):**
 
   ```lm2
   document.hdf5\hdf5\H5Tlock(input_type_id)
@@ -1761,7 +1761,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:2799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2799)
 
-  Source: [H5T.c:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2783) · [H5Tpublic.h:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1412) · [LMX adapter: document.lm2:42968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42968)
+  Source: [H5T.c:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2783) · [H5Tpublic.h:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1412) · [LMX adapter: document.lm2:42967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b24512258d1a5d4).
 
@@ -1769,7 +1769,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L46986)
+- [`document.hdf5\H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L46985)
 
   H5Topen1() opens a named datatype at the location specified by loc_id and returns an identifier for the datatype. `loc_id` can be either a file or group identifier. The identifier should eventually be closed by calling H5Tclose() to release resources.
 
@@ -1781,7 +1781,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L46986):**
+  **Call shape [`H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L46985):**
 
   ```lm2
   document.hdf5\hdf5\H5Topen1(input_loc_id input_name)
@@ -1810,7 +1810,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tdeprec.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=en#line-154)
 
-  Source: [H5Tdeprec.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=en#line-140) · [H5Tpublic.h:3204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3204) · [LMX adapter: document.lm2:46939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46939)
+  Source: [H5Tdeprec.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=en#line-140) · [H5Tpublic.h:3204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3204) · [LMX adapter: document.lm2:46938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46938)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_24e3dd1234dd282d).
 
@@ -1818,7 +1818,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L48952)
+- [`document.hdf5\H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L48951)
 
   -------------------------------------------------------------------------- H5Topen2() opens a committed datatype at the location specified by `loc_id` and returns an identifier for the datatype. \p loc_id is either a file or group identifier. The identifier should eventually be closed by calling H5Tclose() to release resources.
 
@@ -1830,7 +1830,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L48952):**
+  **Call shape [`H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L48951):**
 
   ```lm2
   document.hdf5\hdf5\H5Topen2(input_loc_id input_name input_tapl_id)
@@ -1854,7 +1854,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcommit.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-680)
 
-  Source: [H5Tcommit.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-667) · [H5Tpublic.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1495) · [LMX adapter: document.lm2:48937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48937)
+  Source: [H5Tcommit.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-667) · [H5Tpublic.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1495) · [LMX adapter: document.lm2:48936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d15abcf0ce33dd57).
 
@@ -1862,7 +1862,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44280)
+- [`document.hdf5\H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44279)
 
   ------------------------------------------------------------------------- Function: H5Topen_async
 
@@ -1872,7 +1872,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44280):**
+  **Call shape [`H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44279):**
 
   ```lm2
   document.hdf5\hdf5\H5Topen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_tapl_id input_es_id)
@@ -1887,7 +1887,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcommit.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-706)
 
-  Source: [H5Tcommit.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-694) · [H5Tpublic.h:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1519) · [LMX adapter: document.lm2:44262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44262)
+  Source: [H5Tcommit.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-694) · [H5Tpublic.h:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1519) · [LMX adapter: document.lm2:44261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_63cd2072268c256e).
 
@@ -1895,7 +1895,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L43000)
+- [`document.hdf5\H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L42999)
 
   ------------------------------------------------------------------------- Function: H5Tpack
 
@@ -1903,7 +1903,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L43000):**
+  **Call shape [`H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L42999):**
 
   ```lm2
   document.hdf5\hdf5\H5Tpack(input_type_id)
@@ -1919,7 +1919,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcompound.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-357)
 
-  Source: [H5Tcompound.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-346) · [H5Tpublic.h:1780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1780) · [LMX adapter: document.lm2:42968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42968)
+  Source: [H5Tcompound.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-346) · [H5Tpublic.h:1780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1780) · [LMX adapter: document.lm2:42967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f0b4ffc4b1f51a1f).
 
@@ -1927,7 +1927,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43327)
+- [`document.hdf5\H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43326)
 
   H5Tregister() registers a hard or soft conversion function for a datatype conversion path. The parameter `pers` indicates whether a conversion function is hard (#H5T_PERS_HARD) or soft (#H5T_PERS_SOFT). User-defined functions employing compiler casting are designated as \Emph{hard}; other user-defined conversion functions registered with the HDF5 library (with H5Tregister() ) are designated as \Emph{soft}. The HDF5 library also has its own hard and soft conversion functions.
 
@@ -1937,7 +1937,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43327):**
+  **Call shape [`H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43326):**
 
   ```lm2
   document.hdf5\hdf5\H5Tregister(input_pers input_name input_src_id input_dst_id input_func)
@@ -1986,7 +1986,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3459)
 
-  Source: [H5T.c:3442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3442) · [H5Tdevelop.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdevelop.h&lang=en#line-91) · [LMX adapter: document.lm2:43308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43308)
+  Source: [H5T.c:3442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3442) · [H5Tdevelop.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdevelop.h&lang=en#line-91) · [LMX adapter: document.lm2:43307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b068f060dfbf4898).
 
@@ -1994,7 +1994,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43341)
+- [`document.hdf5\H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43340)
 
   H5Tunregister() removes a conversion function matching criteria such as soft or hard conversion, source and destination types, and the conversion function.
 
@@ -2006,7 +2006,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43341):**
+  **Call shape [`H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43340):**
 
   ```lm2
   document.hdf5\hdf5\H5Tunregister(input_pers input_name input_src_id input_dst_id input_func)
@@ -2042,7 +2042,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3600)
 
-  Source: [H5T.c:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3586) · [H5Tdevelop.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdevelop.h&lang=en#line-139) · [LMX adapter: document.lm2:43308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43308)
+  Source: [H5T.c:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3586) · [H5Tdevelop.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdevelop.h&lang=en#line-139) · [LMX adapter: document.lm2:43307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f418269c2e6bc7cc).
 
@@ -2050,7 +2050,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41490)
+- [`document.hdf5\H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41489)
 
   ------------------------------------------------------------------------- Function: H5Tvlen_create
 
@@ -2059,7 +2059,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41490):**
+  **Call shape [`H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41489):**
 
   ```lm2
   document.hdf5\hdf5\H5Tvlen_create(input_base_id)
@@ -2075,7 +2075,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tvlen.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tvlen.c&lang=en#line-139)
 
-  Source: [H5Tvlen.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tvlen.c&lang=en#line-127) · [H5Tpublic.h:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1906) · [LMX adapter: document.lm2:41473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41473)
+  Source: [H5Tvlen.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tvlen.c&lang=en#line-127) · [H5Tpublic.h:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1906) · [LMX adapter: document.lm2:41472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1463ac2e3791495a).
 
@@ -2095,7 +2095,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 | `size`, `spos`, `epos`, `esize`, `mpos`, `msize` | Datatype size, precision and field layout: sign/exponent/mantissa positions and sizes, byte order and string settings. Get reads a type setting; set changes it. |
 | `membno`, `name`, `value`, `dims`, `type1_id`, `type2_id` | Array-type dimensions, compound member index/name or enum name/value. Two type IDs identify types to compare. |
 
-- [`document.hdf5\H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42718)
+- [`document.hdf5\H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42717)
 
   ------------------------------------------------------------------------- Function: H5Tcompiler_conv
 
@@ -2105,7 +2105,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42718):**
+  **Call shape [`H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42717):**
 
   ```lm2
   document.hdf5\hdf5\H5Tcompiler_conv(input_src_id input_dst_id)
@@ -2123,7 +2123,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3680)
 
-  Source: [H5T.c:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3665) · [H5Tdevelop.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdevelop.h&lang=en#line-194) · [LMX adapter: document.lm2:42709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42709)
+  Source: [H5T.c:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3665) · [H5Tdevelop.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdevelop.h&lang=en#line-194) · [LMX adapter: document.lm2:42708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42708)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4f03f74fe27735cf).
 
@@ -2131,7 +2131,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41503)
+- [`document.hdf5\H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41502)
 
   ------------------------------------------------------------------------- Function: H5Tcomplex_create
 
@@ -2140,7 +2140,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41503):**
+  **Call shape [`H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41502):**
 
   ```lm2
   document.hdf5\hdf5\H5Tcomplex_create(input_base_type_id)
@@ -2156,7 +2156,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcomplex.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcomplex.c&lang=en#line-76)
 
-  Source: [H5Tcomplex.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcomplex.c&lang=en#line-64) · [H5Tpublic.h:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2006) · [LMX adapter: document.lm2:41494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41494)
+  Source: [H5Tcomplex.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcomplex.c&lang=en#line-64) · [H5Tpublic.h:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2006) · [LMX adapter: document.lm2:41493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_35547b0743645c3b).
 
@@ -2164,7 +2164,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41393)
+- [`document.hdf5\H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41392)
 
   H5Tdecode1() Given an object description of datatype in binary in a buffer, H5Tdecode() reconstructs the HDF5 datatype object and returns a new object handle for it. The binary description of the object is encoded by H5Tencode(). User is responsible for passing in the right buffer.
 
@@ -2176,7 +2176,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41393):**
+  **Call shape [`H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41392):**
 
   ```lm2
   document.hdf5\hdf5\H5Tdecode1(input_buf)
@@ -2209,7 +2209,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tdeprec.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=en#line-208)
 
-  Source: [H5Tdeprec.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=en#line-193) · [H5Tpublic.h:3130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3130) · [LMX adapter: document.lm2:41363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41363)
+  Source: [H5Tdeprec.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=en#line-193) · [H5Tpublic.h:3130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3130) · [LMX adapter: document.lm2:41362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e31ee69049adc3f).
 
@@ -2217,7 +2217,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45435)
+- [`document.hdf5\H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45434)
 
   H5Tdecode2() Given an object description of datatype in binary in a buffer, H5Tdecode2() reconstructs the HDF5 datatype object and returns a new object handle for it. The binary description of the object is encoded by H5Tencode(). User is responsible for passing in the right buffer.
 
@@ -2229,7 +2229,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45435):**
+  **Call shape [`H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45434):**
 
   ```lm2
   document.hdf5\hdf5\H5Tdecode2(input_buf input_buf_size)
@@ -2254,7 +2254,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3846)
 
-  Source: [H5T.c:3833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3833) · [H5Tpublic.h:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1663) · [LMX adapter: document.lm2:45423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45423)
+  Source: [H5T.c:3833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3833) · [H5Tpublic.h:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1663) · [LMX adapter: document.lm2:45422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_48c6cf05e3aa95a9).
 
@@ -2262,7 +2262,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46215)
+- [`document.hdf5\H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46214)
 
   H5Tdetect_class() determines whether the datatype specified in type_id contains any datatypes of the datatype class specified in `dtype_class.`
 
@@ -2272,7 +2272,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46215):**
+  **Call shape [`H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46214):**
 
   ```lm2
   document.hdf5\hdf5\H5Tdetect_class(input_type_id input_cls)
@@ -2300,7 +2300,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:2895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2895)
 
-  Source: [H5T.c:2884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2884) · [H5Tpublic.h:2127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2127) · [LMX adapter: document.lm2:46204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46204)
+  Source: [H5T.c:2884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2884) · [H5Tpublic.h:2127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2127) · [LMX adapter: document.lm2:46203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c93efa6b341fa86).
 
@@ -2308,7 +2308,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L52765)
+- [`document.hdf5\H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L52764)
 
   H5Tencode() Given datatype identifier, H5Tencode() converts a datatype description into binary form in a buffer. Using this binary form in the buffer, a datatype object can be reconstructed using H5Tdecode() to return a new object handle (`hid_t`) for this datatype.
 
@@ -2320,7 +2320,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L52765):**
+  **Call shape [`H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L52764):**
 
   ```lm2
   document.hdf5\hdf5\H5Tencode(input_obj_id input_buf input_nalloc)
@@ -2353,7 +2353,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3812)
 
-  Source: [H5T.c:3799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3799) · [H5Tpublic.h:1629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1629) · [LMX adapter: document.lm2:52738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52738)
+  Source: [H5T.c:3799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3799) · [H5Tpublic.h:1629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1629) · [LMX adapter: document.lm2:52737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_358340569b5b59ae).
 
@@ -2361,14 +2361,14 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50397)
+- [`document.hdf5\H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50396)
 
   H5Tenum_nameof() finds the symbol name that corresponds to the specified `value` of the enumeration datatype `type.`
 
   **Result:** Returns a non-negative value if successful. Otherwise returns a
   negative value
 
-  **Call shape [`H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50397):**
+  **Call shape [`H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50396):**
 
   ```lm2
   document.hdf5\hdf5\H5Tenum_nameof(input_type input_value input_name input_size)
@@ -2388,7 +2388,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tenum.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=en#line-284)
 
-  Source: [H5Tpublic.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1851) · [LMX adapter: document.lm2:50383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50383) · [H5Tpublic.h:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1876) · [LMX adapter: document.lm2:50383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50383)
+  Source: [H5Tpublic.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1851) · [LMX adapter: document.lm2:50382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50382) · [H5Tpublic.h:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1876) · [LMX adapter: document.lm2:50382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_092b29263296fde0).
 
@@ -2396,13 +2396,13 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L49630)
+- [`document.hdf5\H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L49629)
 
   H5Tenum_valueof() finds the value that corresponds to the specified name of the enumeration datatype `dtype_id.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L49630):**
+  **Call shape [`H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L49629):**
 
   ```lm2
   document.hdf5\hdf5\H5Tenum_valueof(input_type input_name input_value)
@@ -2425,7 +2425,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tenum.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=en#line-414)
 
-  Source: [H5Tpublic.h:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1877) · [LMX adapter: document.lm2:49619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49619) · [H5Tpublic.h:1903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1903) · [LMX adapter: document.lm2:49619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49619)
+  Source: [H5Tpublic.h:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1877) · [LMX adapter: document.lm2:49618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49618) · [H5Tpublic.h:1903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1903) · [LMX adapter: document.lm2:49618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49618)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3a391dfc89a81932).
 
@@ -2433,7 +2433,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L42853)
+- [`document.hdf5\H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L42852)
 
   ------------------------------------------------------------------------- Function: H5Tequal
 
@@ -2443,7 +2443,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L42853):**
+  **Call shape [`H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L42852):**
 
   ```lm2
   document.hdf5\hdf5\H5Tequal(input_type1_id input_type2_id)
@@ -2458,7 +2458,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:2763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2763)
 
-  Source: [H5T.c:2751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2751) · [H5Tpublic.h:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1395) · [LMX adapter: document.lm2:42844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42844)
+  Source: [H5T.c:2751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2751) · [H5Tpublic.h:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1395) · [LMX adapter: document.lm2:42843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4a13052c6caa1711).
 
@@ -2466,7 +2466,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L42984)
+- [`document.hdf5\H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L42983)
 
   type_id to be immediately flushed to disk without removing the data from the cache.
 
@@ -2476,7 +2476,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L42984):**
+  **Call shape [`H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L42983):**
 
   ```lm2
   document.hdf5\hdf5\H5Tflush(input_type_id)
@@ -2516,7 +2516,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcommit.c:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-818)
 
-  Source: [H5Tcommit.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-808) · [H5Tpublic.h:1689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1689) · [LMX adapter: document.lm2:42968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42968)
+  Source: [H5Tcommit.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-808) · [H5Tpublic.h:1689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1689) · [LMX adapter: document.lm2:42967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c20a3a088079b14d).
 
@@ -2524,14 +2524,14 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51375)
+- [`document.hdf5\H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51374)
 
   H5Tget_array_dims1() returns the sizes of the dimensions and the dimension permutations of the specified array datatype object.
 
   **Result:** Returns the non-negative number of dimensions of the array type
   if successful; otherwise, returns a negative value.
 
-  **Call shape [`H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51375):**
+  **Call shape [`H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51374):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_array_dims1(input_type_id input_dims input_perm)
@@ -2555,7 +2555,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tarray.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=en#line-357)
 
-  Source: [H5Tpublic.h:3267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3267) · [LMX adapter: document.lm2:51362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51362) · [H5Tpublic.h:3294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3294) · [LMX adapter: document.lm2:51362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51362)
+  Source: [H5Tpublic.h:3267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3267) · [LMX adapter: document.lm2:51361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51361) · [H5Tpublic.h:3294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3294) · [LMX adapter: document.lm2:51361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51361)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cb4dacd1105d9076).
 
@@ -2563,14 +2563,14 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51307)
+- [`document.hdf5\H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51306)
 
   H5Tget_array_dims2() returns the sizes of the dimensions of the specified array datatype object in the array `dims.`
 
   **Result:** Returns the non-negative number of dimensions of the array type
   if successful; otherwise returns a negative value.
 
-  **Call shape [`H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51307):**
+  **Call shape [`H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51306):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_array_dims2(input_type_id input_dims)
@@ -2585,7 +2585,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tarray.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=en#line-240)
 
-  Source: [H5Tpublic.h:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1986) · [LMX adapter: document.lm2:51296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51296) · [H5Tpublic.h:2003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2003) · [LMX adapter: document.lm2:51296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51296)
+  Source: [H5Tpublic.h:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1986) · [LMX adapter: document.lm2:51295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51295) · [H5Tpublic.h:2003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2003) · [LMX adapter: document.lm2:51295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51295)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5c0ae1644858d651).
 
@@ -2593,7 +2593,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43040)
+- [`document.hdf5\H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43039)
 
   ------------------------------------------------------------------------- Function: H5Tget_array_ndims
 
@@ -2602,7 +2602,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43040):**
+  **Call shape [`H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43039):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_array_ndims(input_type_id)
@@ -2617,7 +2617,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tarray.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=en#line-186)
 
-  Source: [H5Tarray.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=en#line-175) · [H5Tpublic.h:1969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1969) · [LMX adapter: document.lm2:43032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43032)
+  Source: [H5Tarray.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=en#line-175) · [H5Tpublic.h:1969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1969) · [LMX adapter: document.lm2:43031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43031)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bc115e02a1c53842).
 
@@ -2625,7 +2625,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L42888)
+- [`document.hdf5\H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L42887)
 
   this H5T_class_t_snip
 
@@ -2635,7 +2635,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L42888):**
+  **Call shape [`H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L42887):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_class(input_type_id)
@@ -2663,7 +2663,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:2831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2831)
 
-  Source: [H5T.c:2819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2819) · [H5Tpublic.h:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2102) · [LMX adapter: document.lm2:42880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42880)
+  Source: [H5T.c:2819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2819) · [H5Tpublic.h:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2102) · [LMX adapter: document.lm2:42879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42879)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b6feeda551dfd02).
 
@@ -2671,7 +2671,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42876)
+- [`document.hdf5\H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42875)
 
   ------------------------------------------------------------------------- Function: H5Tget_create_plist
 
@@ -2683,7 +2683,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42876):**
+  **Call shape [`H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42875):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_create_plist(input_type_id)
@@ -2701,7 +2701,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcommit.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-758)
 
-  Source: [H5Tcommit.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-741) · [H5Tpublic.h:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1586) · [LMX adapter: document.lm2:42857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42857)
+  Source: [H5Tcommit.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-741) · [H5Tpublic.h:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1586) · [LMX adapter: document.lm2:42856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42856)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_edbce227a796797a).
 
@@ -2709,7 +2709,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L42900)
+- [`document.hdf5\H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L42899)
 
   ------------------------------------------------------------------------- Function: H5Tget_cset
 
@@ -2719,7 +2719,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L42900):**
+  **Call shape [`H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L42899):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_cset(input_type_id)
@@ -2738,7 +2738,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcset.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcset.c&lang=en#line-39)
 
-  Source: [H5Tcset.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcset.c&lang=en#line-25) · [H5Tpublic.h:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2551) · [LMX adapter: document.lm2:42892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42892)
+  Source: [H5Tcset.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcset.c&lang=en#line-25) · [H5Tpublic.h:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2551) · [LMX adapter: document.lm2:42891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_10146c137cd71b0c).
 
@@ -2746,7 +2746,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43067)
+- [`document.hdf5\H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43066)
 
   ------------------------------------------------------------------------- Function: H5Tget_ebias
 
@@ -2756,7 +2756,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43067):**
+  **Call shape [`H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43066):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_ebias(input_type_id)
@@ -2771,7 +2771,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfloat.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-145)
 
-  Source: [H5Tfloat.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-133) · [H5Tpublic.h:2318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2318) · [LMX adapter: document.lm2:43060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43060)
+  Source: [H5Tfloat.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-133) · [H5Tpublic.h:2318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2318) · [LMX adapter: document.lm2:43059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43059)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_85efabddef1e9438).
 
@@ -2779,13 +2779,13 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54306)
+- [`document.hdf5\H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54305)
 
   H5Tget_fields() retrieves information about the locations of the various bit fields of a floating point datatype. The field positions are bit positions in the significant region of the datatype. Bits are numbered with the least significant bit number zero. Any (or even all) of the arguments can be null pointers.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54306):**
+  **Call shape [`H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54305):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
@@ -2800,7 +2800,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfloat.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-43)
 
-  Source: [H5Tpublic.h:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2293) · [LMX adapter: document.lm2:54291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54291) · [H5Tpublic.h:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2316) · [LMX adapter: document.lm2:54291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54291)
+  Source: [H5Tpublic.h:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2293) · [LMX adapter: document.lm2:54290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54290) · [H5Tpublic.h:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2316) · [LMX adapter: document.lm2:54290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_25a830f5de3c555a).
 
@@ -2808,7 +2808,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L42940)
+- [`document.hdf5\H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L42939)
 
   this H5T_pad_t_snip
 
@@ -2818,7 +2818,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L42940):**
+  **Call shape [`H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L42939):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_inpad(input_type_id)
@@ -2841,7 +2841,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfloat.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-288)
 
-  Source: [H5Tfloat.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-273) · [H5Tpublic.h:2352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2352) · [LMX adapter: document.lm2:42932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42932)
+  Source: [H5Tfloat.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-273) · [H5Tpublic.h:2352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2352) · [LMX adapter: document.lm2:42931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42931)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5f61c220dbce8d78).
 
@@ -2849,7 +2849,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L55625)
+- [`document.hdf5\H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L55624)
 
   Given a compound datatype, `dtype_id`, H5Tget_member_class() returns the datatype class of the member specified by `member_no.`
 
@@ -2862,7 +2862,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L55625):**
+  **Call shape [`H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L55624):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_member_class(input_type_id input_membno)
@@ -2885,7 +2885,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcompound.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-143)
 
-  Source: [H5Tcompound.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-131) · [H5Tpublic.h:2482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2482) · [LMX adapter: document.lm2:55613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55613)
+  Source: [H5Tcompound.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-131) · [H5Tpublic.h:2482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2482) · [LMX adapter: document.lm2:55612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55612)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a04afbc51d55cdff).
 
@@ -2893,7 +2893,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47169)
+- [`document.hdf5\H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47168)
 
   H5Tget_member_index() retrieves the index of a field of a compound datatype or an element of an enumeration datatype.
 
@@ -2904,7 +2904,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47169):**
+  **Call shape [`H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47168):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_member_index(input_type_id input_name)
@@ -2932,7 +2932,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfields.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=en#line-199)
 
-  Source: [H5Tfields.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=en#line-185) · [H5Tpublic.h:2436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2436) · [LMX adapter: document.lm2:47158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47158)
+  Source: [H5Tfields.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=en#line-185) · [H5Tpublic.h:2436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2436) · [LMX adapter: document.lm2:47157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9bf51447be4ce741).
 
@@ -2940,7 +2940,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L55641)
+- [`document.hdf5\H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L55640)
 
   H5Tget_member_name() retrieves the name of a field of a compound datatype or an element of an enumeration datatype.
 
@@ -2954,7 +2954,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L55641):**
+  **Call shape [`H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L55640):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_member_name(input_type_id input_membno)
@@ -2986,7 +2986,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfields.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=en#line-110)
 
-  Source: [H5Tfields.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=en#line-94) · [H5Tpublic.h:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2409) · [LMX adapter: document.lm2:55629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55629)
+  Source: [H5Tfields.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=en#line-94) · [H5Tpublic.h:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2409) · [LMX adapter: document.lm2:55628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7935e1bc00c68861).
 
@@ -2994,7 +2994,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L55657)
+- [`document.hdf5\H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L55656)
 
   H5Tget_member_offset() retrieves the byte offset of the beginning of a field within a compound datatype with respect to the beginning of the compound datatype datum.
 
@@ -3010,7 +3010,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L55657):**
+  **Call shape [`H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L55656):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_member_offset(input_type_id input_membno)
@@ -3036,7 +3036,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcompound.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-84)
 
-  Source: [H5Tcompound.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-68) · [H5Tpublic.h:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2458) · [LMX adapter: document.lm2:55645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55645)
+  Source: [H5Tcompound.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-68) · [H5Tpublic.h:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2458) · [LMX adapter: document.lm2:55644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55644)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bda2dd8fda275ad5).
 
@@ -3044,7 +3044,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L55609)
+- [`document.hdf5\H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L55608)
 
   H5Tget_member_type() returns the datatype of the specified member. The caller should invoke H5Tclose() to release resources associated with the type.
 
@@ -3059,7 +3059,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L55609):**
+  **Call shape [`H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L55608):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_member_type(input_type_id input_membno)
@@ -3083,7 +3083,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcompound.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-181)
 
-  Source: [H5Tcompound.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-165) · [H5Tpublic.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2503) · [LMX adapter: document.lm2:55596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55596)
+  Source: [H5Tcompound.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=en#line-165) · [H5Tpublic.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2503) · [LMX adapter: document.lm2:55595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2b53131081b34ca8).
 
@@ -3091,13 +3091,13 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L55833)
+- [`document.hdf5\H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L55832)
 
   H5Tget_member_value() returns the value of the enumeration datatype member `member_no.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L55833):**
+  **Call shape [`H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L55832):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_member_value(input_type_id input_membno input_value)
@@ -3121,7 +3121,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tenum.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=en#line-218)
 
-  Source: [H5Tpublic.h:2524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2524) · [LMX adapter: document.lm2:55822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55822) · [H5Tpublic.h:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2550) · [LMX adapter: document.lm2:55822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55822)
+  Source: [H5Tpublic.h:2524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2524) · [LMX adapter: document.lm2:55821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55821) · [H5Tpublic.h:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2550) · [LMX adapter: document.lm2:55821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9075d49807c4f6fd).
 
@@ -3129,7 +3129,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46278)
+- [`document.hdf5\H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46277)
 
   H5Tget_native_type() returns the equivalent native datatype identifier for the datatype specified by `type_id.`
 
@@ -3141,7 +3141,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46278):**
+  **Call shape [`H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46277):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_native_type(input_type_id input_direction)
@@ -3254,7 +3254,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tnative.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tnative.c&lang=en#line-71)
 
-  Source: [H5Tnative.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tnative.c&lang=en#line-38) · [H5Tpublic.h:2592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2592) · [LMX adapter: document.lm2:46268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46268)
+  Source: [H5Tnative.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tnative.c&lang=en#line-38) · [H5Tpublic.h:2592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2592) · [LMX adapter: document.lm2:46267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46267)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b01036661505c623).
 
@@ -3262,7 +3262,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43048)
+- [`document.hdf5\H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43047)
 
   ------------------------------------------------------------------------- Function: H5Tget_nmembers
 
@@ -3274,7 +3274,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43048):**
+  **Call shape [`H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43047):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_nmembers(input_type_id)
@@ -3290,7 +3290,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfields.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=en#line-41)
 
-  Source: [H5Tfields.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=en#line-26) · [H5Tpublic.h:2392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2392) · [LMX adapter: document.lm2:43032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43032)
+  Source: [H5Tfields.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=en#line-26) · [H5Tpublic.h:2392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2392) · [LMX adapter: document.lm2:43031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43031)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b1176765c8b6a925).
 
@@ -3298,7 +3298,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L42912)
+- [`document.hdf5\H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L42911)
 
   ------------------------------------------------------------------------- Function: H5Tget_norm
 
@@ -3308,7 +3308,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L42912):**
+  **Call shape [`H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L42911):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_norm(input_type_id)
@@ -3324,7 +3324,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfloat.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-214)
 
-  Source: [H5Tfloat.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-201) · [H5Tpublic.h:2351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2351) · [LMX adapter: document.lm2:42904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42904)
+  Source: [H5Tfloat.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=en#line-201) · [H5Tpublic.h:2351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2351) · [LMX adapter: document.lm2:42903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42903)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5e85b3995bb4d8af).
 
@@ -3332,7 +3332,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43056)
+- [`document.hdf5\H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43055)
 
   ------------------------------------------------------------------------- Function: H5Tget_offset
 
@@ -3350,7 +3350,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
            3:  [0x22]  [ pad]  [ pad]  [0x11]
   ```
 
-  **Call shape [`H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43056):**
+  **Call shape [`H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43055):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_offset(input_type_id)
@@ -3381,7 +3381,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Toffset.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Toffset.c&lang=en#line-55)
 
-  Source: [H5Toffset.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Toffset.c&lang=en#line-28) · [H5Tpublic.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2228) · [LMX adapter: document.lm2:43032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43032)
+  Source: [H5Toffset.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Toffset.c&lang=en#line-28) · [H5Tpublic.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2228) · [LMX adapter: document.lm2:43031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43031)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1440fa20857b55e4).
 
@@ -3389,7 +3389,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L42928)
+- [`document.hdf5\H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L42927)
 
   this H5T_order_t_snip Members of a compound datatype need not have the same byte order. If members of a compound datatype have more than one of little endian, big endian, or VAX byte order, H5Tget_order() will return #H5T_ORDER_MIXED for the compound datatype. A byte order of #H5T_ORDER_NONE will, however, be ignored; for example, if one or more members of a compound datatype have byte order #H5T_ORDER_NONE but all other members have byte order #H5T_ORDER_LE, H5Tget_order() will return #H5T_ORDER_LE for the compound datatype.
 
@@ -3400,7 +3400,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L42928):**
+  **Call shape [`H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L42927):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_order(input_type_id)
@@ -3420,7 +3420,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Torder.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Torder.c&lang=en#line-78)
 
-  Source: [H5Torder.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Torder.c&lang=en#line-65) · [H5Tpublic.h:2182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2182) · [LMX adapter: document.lm2:42916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42916)
+  Source: [H5Torder.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Torder.c&lang=en#line-65) · [H5Tpublic.h:2182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2182) · [LMX adapter: document.lm2:42915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42915)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_13854c1dd2f42d39).
 
@@ -3428,13 +3428,13 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L52695)
+- [`document.hdf5\H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L52694)
 
   H5Tget_pad() retrieves the padding type of the least and most-significant bit padding. Valid padding types are: this H5T_pad_t_snip
 
   **Result:** \herr_t
 
-  **Call shape [`H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L52695):**
+  **Call shape [`H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L52694):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_pad(input_type_id input_lsb input_msb)
@@ -3449,7 +3449,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tpad.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpad.c&lang=en#line-37)
 
-  Source: [H5Tpublic.h:2257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2257) · [LMX adapter: document.lm2:52684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52684) · [H5Tpublic.h:2275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2275) · [LMX adapter: document.lm2:52684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52684)
+  Source: [H5Tpublic.h:2257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2257) · [LMX adapter: document.lm2:52683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52683) · [H5Tpublic.h:2275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2275) · [LMX adapter: document.lm2:52683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52683)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_53a9abaa45f079b4).
 
@@ -3457,7 +3457,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43075)
+- [`document.hdf5\H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43074)
 
   ------------------------------------------------------------------------- Function: H5Tget_precision
 
@@ -3468,7 +3468,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43075):**
+  **Call shape [`H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43074):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_precision(input_type_id)
@@ -3486,7 +3486,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tprecis.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tprecis.c&lang=en#line-44)
 
-  Source: [H5Tprecis.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tprecis.c&lang=en#line-28) · [H5Tpublic.h:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2208) · [LMX adapter: document.lm2:43060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43060)
+  Source: [H5Tprecis.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tprecis.c&lang=en#line-28) · [H5Tpublic.h:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2208) · [LMX adapter: document.lm2:43059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43059)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d9f6b71d4198459e).
 
@@ -3494,7 +3494,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L42952)
+- [`document.hdf5\H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L42951)
 
   this H5T_sign_t_snip
 
@@ -3503,7 +3503,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L42952):**
+  **Call shape [`H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L42951):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_sign(input_type_id)
@@ -3523,7 +3523,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tfixed.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfixed.c&lang=en#line-36)
 
-  Source: [H5Tfixed.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfixed.c&lang=en#line-25) · [H5Tpublic.h:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2276) · [LMX adapter: document.lm2:42944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42944)
+  Source: [H5Tfixed.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfixed.c&lang=en#line-25) · [H5Tpublic.h:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2276) · [LMX adapter: document.lm2:42943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42943)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f3f9ed39c2c1cdee).
 
@@ -3531,7 +3531,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43087)
+- [`document.hdf5\H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43086)
 
   For atomic datatypes, array datatypes, compound datatypes, and other datatypes of a constant size, the returned value is the size of the actual datatype in bytes.
 
@@ -3543,7 +3543,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43087):**
+  **Call shape [`H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43086):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_size(input_type_id)
@@ -3579,7 +3579,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3052)
 
-  Source: [H5T.c:3038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3038) · [H5Tpublic.h:2153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2153) · [LMX adapter: document.lm2:43060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43060)
+  Source: [H5T.c:3038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3038) · [H5Tpublic.h:2153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2153) · [LMX adapter: document.lm2:43059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43059)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_95c876bbc59e84bd).
 
@@ -3587,7 +3587,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L42964)
+- [`document.hdf5\H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L42963)
 
   ------------------------------------------------------------------------- Function: H5Tget_strpad
 
@@ -3597,7 +3597,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L42964):**
+  **Call shape [`H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L42963):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_strpad(input_type_id)
@@ -3615,7 +3615,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tstrpad.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tstrpad.c&lang=en#line-40)
 
-  Source: [H5Tstrpad.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tstrpad.c&lang=en#line-25) · [H5Tpublic.h:2371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2371) · [LMX adapter: document.lm2:42956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42956)
+  Source: [H5Tstrpad.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tstrpad.c&lang=en#line-25) · [H5Tpublic.h:2371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2371) · [LMX adapter: document.lm2:42955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42955)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_20bba8a22f95efda).
 
@@ -3623,7 +3623,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42840)
+- [`document.hdf5\H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42839)
 
   type_id is derived. In the case of an enumeration type, the return value is an integer type.
 
@@ -3633,7 +3633,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42840):**
+  **Call shape [`H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42839):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_super(input_type)
@@ -3658,7 +3658,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3136)
 
-  Source: [H5T.c:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3123) · [H5Tpublic.h:2081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2081) · [LMX adapter: document.lm2:42832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42832)
+  Source: [H5T.c:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3123) · [H5Tpublic.h:2081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2081) · [LMX adapter: document.lm2:42831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8acd4fee6ada67e7).
 
@@ -3666,7 +3666,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43099)
+- [`document.hdf5\H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43098)
 
   type.
 
@@ -3675,7 +3675,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43099):**
+  **Call shape [`H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43098):**
 
   ```lm2
   document.hdf5\hdf5\H5Tget_tag(input_type)
@@ -3698,7 +3698,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Topaque.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Topaque.c&lang=en#line-76)
 
-  Source: [H5Topaque.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Topaque.c&lang=en#line-65) · [H5Tpublic.h:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2059) · [LMX adapter: document.lm2:43091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43091)
+  Source: [H5Topaque.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Topaque.c&lang=en#line-65) · [H5Tpublic.h:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2059) · [LMX adapter: document.lm2:43090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca27e6028bfa70e0).
 
@@ -3706,7 +3706,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43028)
+- [`document.hdf5\H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43027)
 
   a positive value if the specified datatype is a variable-length string 0 if the specified datatype is not a variable-length string a negative value when the function fails
 
@@ -3714,7 +3714,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43028):**
+  **Call shape [`H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43027):**
 
   ```lm2
   document.hdf5\hdf5\H5Tis_variable_str(input_type_id)
@@ -3740,7 +3740,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3002)
 
-  Source: [H5T.c:2992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2992) · [H5Tpublic.h:2569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2569) · [LMX adapter: document.lm2:43012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43012)
+  Source: [H5T.c:2992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-2992) · [H5Tpublic.h:2569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-2569) · [LMX adapter: document.lm2:43011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_be2e41bb736999dc).
 
@@ -3748,7 +3748,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L50782)
+- [`document.hdf5\H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L50781)
 
   H5Treclaim() reclaims memory buffers created to store VL datatypes. It only frees the variable length data in the selection defined in the dataspace specified by `space_id.` The dataset transfer property list `plist_id` is required to find the correct allocation and/or free methods for the variable-length data in the buffer.
 
@@ -3758,7 +3758,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L50782):**
+  **Call shape [`H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L50781):**
 
   ```lm2
   document.hdf5\hdf5\H5Treclaim(input_type_id input_space_id input_plist_id input_buf)
@@ -3781,7 +3781,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5T.c:3765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3765)
 
-  Source: [H5T.c:3752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3752) · [H5Tpublic.h:3079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3079) · [LMX adapter: document.lm2:50768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50768)
+  Source: [H5T.c:3752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3752) · [H5Tpublic.h:3079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-3079) · [LMX adapter: document.lm2:50767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50767)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d3945f9c857017e3).
 
@@ -3789,7 +3789,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document.hdf5\H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43008)
+- [`document.hdf5\H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43007)
 
   ------------------------------------------------------------------------- Function: H5Trefresh
 
@@ -3797,7 +3797,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43008):**
+  **Call shape [`H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43007):**
 
   ```lm2
   document.hdf5\hdf5\H5Trefresh(input_type_id)
@@ -3812,7 +3812,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   **C implementation:** [H5Tcommit.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-861)
 
-  Source: [H5Tcommit.c:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-851) · [H5Tpublic.h:1728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1728) · [LMX adapter: document.lm2:42968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42968)
+  Source: [H5Tcommit.c:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=en#line-851) · [H5Tpublic.h:1728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpublic.h&lang=en#line-1728) · [LMX adapter: document.lm2:42967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_540f73d2656ec759).
 

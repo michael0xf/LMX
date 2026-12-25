@@ -10,11 +10,11 @@ Group: `document.binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_cmp.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L646) | Read and write MessagePack through caller-supplied I/O callbacks. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L38) | Converting binary data to Base64 and other text representations. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L548) | Additional APR services: encoding, containers, XML and data access. |
-| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L8508) | CBOR encoding and decoding with semantic tags. |
-| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L15287) | A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results. |
+| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_cmp.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L645) | Read and write MessagePack through caller-supplied I/O callbacks. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L37) | Converting binary data to Base64 and other text representations. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L547) | Additional APR services: encoding, containers, XML and data access. |
+| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L8507) | CBOR encoding and decoding with semantic tags. |
+| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L15286) | A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results. |
 
 <a id="purpose-write"></a>
 ## Encoding and writing
@@ -33,19 +33,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 | `nMantissa`, `Mantissa`, `nBase2Exponent`, `nBase10Exponent`, `bIsNegative`, `BigNumber` | Mantissa, sign and exponent for CBOR big numbers/fractions; Base2 and Base10 variants specify the exponent base. |
 | `parentEncoder`, `containerEncoder` | A nested encoder is linked to its parent; Nanopb takes a field descriptor and source object. Finish returns the encoded range, while callbacks handle output and teardown. |
 
-- [`document.binary\QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11454)
+- [`document.binary\QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11453)
 
   Use QCBOREncode_AddTB64TextToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11454):**
+  **Call shape [`QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11453):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input_B64Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3756) · [LMX adapter: document.lm2:11445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11445)
+  **Implementation in header:** [qcbor_encode.h:3756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3756) · [LMX adapter: document.lm2:11444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11444)
 
-  Source: [qcbor_encode.h:2426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2426) · [LMX adapter: document.lm2:11445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11445) · [qcbor_encode.h:2428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2428) · [LMX adapter: document.lm2:11445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11445)
+  Source: [qcbor_encode.h:2426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2426) · [LMX adapter: document.lm2:11444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11444) · [qcbor_encode.h:2428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2428) · [LMX adapter: document.lm2:11444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7ba1112261d1cc6d).
 
@@ -53,19 +53,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12357)
+- [`document.binary\QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12356)
 
   Use QCBOREncode_AddTB64TextToMapN() instead
 
-  **Call shape [`QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12357):**
+  **Call shape [`QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12356):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input_B64Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3764) · [LMX adapter: document.lm2:12348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12348)
+  **Implementation in header:** [qcbor_encode.h:3764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3764) · [LMX adapter: document.lm2:12347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12347)
 
-  Source: [qcbor_encode.h:2430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2430) · [LMX adapter: document.lm2:12348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12348) · [qcbor_encode.h:2432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2432) · [LMX adapter: document.lm2:12348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12348)
+  Source: [qcbor_encode.h:2430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2430) · [LMX adapter: document.lm2:12347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12347) · [qcbor_encode.h:2432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2432) · [LMX adapter: document.lm2:12347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3b823661a0dadfe3).
 
@@ -73,19 +73,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11462)
+- [`document.binary\QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11461)
 
   Use QCBOREncode_AddTB64URLTextToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11462):**
+  **Call shape [`QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11461):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel input_B64Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3811) · [LMX adapter: document.lm2:11445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11445)
+  **Implementation in header:** [qcbor_encode.h:3811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3811) · [LMX adapter: document.lm2:11444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11444)
 
-  Source: [qcbor_encode.h:2438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2438) · [LMX adapter: document.lm2:11445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11445) · [qcbor_encode.h:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2440) · [LMX adapter: document.lm2:11445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11445)
+  Source: [qcbor_encode.h:2438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2438) · [LMX adapter: document.lm2:11444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11444) · [qcbor_encode.h:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2440) · [LMX adapter: document.lm2:11444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_121a34921b0888d9).
 
@@ -93,19 +93,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12365)
+- [`document.binary\QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12364)
 
   Use QCBOREncode_AddTB64URLTextToMapN() instead
 
-  **Call shape [`QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12365):**
+  **Call shape [`QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12364):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel input_B64Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3822) · [LMX adapter: document.lm2:12348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12348)
+  **Implementation in header:** [qcbor_encode.h:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3822) · [LMX adapter: document.lm2:12347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12347)
 
-  Source: [qcbor_encode.h:2444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2444) · [LMX adapter: document.lm2:12348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12348) · [qcbor_encode.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2446) · [LMX adapter: document.lm2:12348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12348)
+  Source: [qcbor_encode.h:2444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2444) · [LMX adapter: document.lm2:12347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12347) · [qcbor_encode.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2446) · [LMX adapter: document.lm2:12347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1c1b9df43a2c9bf8).
 
@@ -113,19 +113,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11632)
+- [`document.binary\QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11631)
 
   Use QCBOREncode_AddTBigFloatBigNumToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11632):**
+  **Call shape [`QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11631):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3632) · [LMX adapter: document.lm2:11619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11619)
+  **Implementation in header:** [qcbor_encode.h:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3632) · [LMX adapter: document.lm2:11618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11618)
 
-  Source: [qcbor_encode.h:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2393) · [LMX adapter: document.lm2:11619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11619) · [qcbor_encode.h:2395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2395) · [LMX adapter: document.lm2:11619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11619)
+  Source: [qcbor_encode.h:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2393) · [LMX adapter: document.lm2:11618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11618) · [qcbor_encode.h:2395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2395) · [LMX adapter: document.lm2:11618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11618)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_37ca9dadc56ab263).
 
@@ -133,19 +133,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12511)
+- [`document.binary\QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12510)
 
   Use QCBOREncode_AddTBigFloatBigNumToMapN() instead
 
-  **Call shape [`QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12511):**
+  **Call shape [`QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12510):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3647) · [LMX adapter: document.lm2:12498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12498)
+  **Implementation in header:** [qcbor_encode.h:3647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3647) · [LMX adapter: document.lm2:12497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12497)
 
-  Source: [qcbor_encode.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2401) · [LMX adapter: document.lm2:12498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12498) · [qcbor_encode.h:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2403) · [LMX adapter: document.lm2:12498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12498)
+  Source: [qcbor_encode.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2401) · [LMX adapter: document.lm2:12497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12497) · [qcbor_encode.h:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2403) · [LMX adapter: document.lm2:12497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8cc94a0cb03f6ac6).
 
@@ -153,19 +153,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11820)
+- [`document.binary\QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11819)
 
   Use QCBOREncode_AddTBigFloatToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11820):**
+  **Call shape [`QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11819):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel input_nMantissa input_nBase2Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3538) · [LMX adapter: document.lm2:11810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11810)
+  **Implementation in header:** [qcbor_encode.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3538) · [LMX adapter: document.lm2:11809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11809)
 
-  Source: [qcbor_encode.h:2372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2372) · [LMX adapter: document.lm2:11810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11810) · [qcbor_encode.h:2374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2374) · [LMX adapter: document.lm2:11810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11810)
+  Source: [qcbor_encode.h:2372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2372) · [LMX adapter: document.lm2:11809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11809) · [qcbor_encode.h:2374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2374) · [LMX adapter: document.lm2:11809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11809)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_27d3ed680c38701d).
 
@@ -173,19 +173,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12657)
+- [`document.binary\QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12656)
 
   Use QCBOREncode_AddTBigFloatToMapN() instead
 
-  **Call shape [`QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12657):**
+  **Call shape [`QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12656):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel input_nMantissa input_nBase2Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3551) · [LMX adapter: document.lm2:12648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12648)
+  **Implementation in header:** [qcbor_encode.h:3551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3551) · [LMX adapter: document.lm2:12647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12647)
 
-  Source: [qcbor_encode.h:2379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2379) · [LMX adapter: document.lm2:12648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12648) · [qcbor_encode.h:2381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2381) · [LMX adapter: document.lm2:12648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12648)
+  Source: [qcbor_encode.h:2379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2379) · [LMX adapter: document.lm2:12647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12647) · [qcbor_encode.h:2381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2381) · [LMX adapter: document.lm2:12647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12647)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2ddc351002304c94).
 
@@ -193,19 +193,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11496)
+- [`document.binary\QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11495)
 
   Use QCBOREncode_AddTBinaryUUIDToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11496):**
+  **Call shape [`QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11495):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3155) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
+  **Implementation in header:** [qcbor_encode.h:3155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3155) · [LMX adapter: document.lm2:11486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11486)
 
-  Source: [qcbor_encode.h:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2284) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487) · [qcbor_encode.h:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2286) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
+  Source: [qcbor_encode.h:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2284) · [LMX adapter: document.lm2:11486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11486) · [qcbor_encode.h:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2286) · [LMX adapter: document.lm2:11486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11486)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f96b159b6b25f8b2).
 
@@ -213,19 +213,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12399)
+- [`document.binary\QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12398)
 
   Use QCBOREncode_AddTBinaryUUIDToMapN() instead
 
-  **Call shape [`QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12399):**
+  **Call shape [`QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12398):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3163) · [LMX adapter: document.lm2:12390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12390)
+  **Implementation in header:** [qcbor_encode.h:3163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3163) · [LMX adapter: document.lm2:12389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12389)
 
-  Source: [qcbor_encode.h:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2288) · [LMX adapter: document.lm2:12390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12390) · [qcbor_encode.h:2290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2290) · [LMX adapter: document.lm2:12390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12390)
+  Source: [qcbor_encode.h:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2288) · [LMX adapter: document.lm2:12389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12389) · [qcbor_encode.h:2290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2290) · [LMX adapter: document.lm2:12389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fdfa761053be03b3).
 
@@ -233,19 +233,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11834)
+- [`document.binary\QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11833)
 
   Use QCBOREncode_AddBoolToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11834):**
+  **Call shape [`QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11833):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4085) · [LMX adapter: document.lm2:11825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11825)
+  **Implementation in header:** [qcbor_encode.h:4085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4085) · [LMX adapter: document.lm2:11824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11824)
 
-  Source: [qcbor_encode.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2498) · [LMX adapter: document.lm2:11825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11825) · [qcbor_encode.h:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2500) · [LMX adapter: document.lm2:11825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11825)
+  Source: [qcbor_encode.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2498) · [LMX adapter: document.lm2:11824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11824) · [qcbor_encode.h:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2500) · [LMX adapter: document.lm2:11824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11824)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0ed7036221e72333).
 
@@ -253,17 +253,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L12670)
+- [`document.binary\QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L12669)
 
-  **Call shape [`QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L12670):**
+  **Call shape [`QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L12669):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4091) · [LMX adapter: document.lm2:12662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12662)
+  **Implementation in header:** [qcbor_encode.h:4091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4091) · [LMX adapter: document.lm2:12661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12661)
 
-  Source: [qcbor_encode.h:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1557) · [LMX adapter: document.lm2:12662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12662)
+  Source: [qcbor_encode.h:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1557) · [LMX adapter: document.lm2:12661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5a9877ad6416b160).
 
@@ -271,17 +271,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11841)
+- [`document.binary\QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11840)
 
-  **Call shape [`QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11841):**
+  **Call shape [`QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11840):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_b)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4078) · [LMX adapter: document.lm2:11825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11825)
+  **Implementation in header:** [qcbor_encode.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4078) · [LMX adapter: document.lm2:11824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11824)
 
-  Source: [qcbor_encode.h:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1554) · [LMX adapter: document.lm2:11825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11825)
+  Source: [qcbor_encode.h:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1554) · [LMX adapter: document.lm2:11824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11824)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0053932039d23dda).
 
@@ -289,17 +289,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11503)
+- [`document.binary\QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11502)
 
-  **Call shape [`QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11503):**
+  **Call shape [`QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11502):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3099) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
+  **Implementation in header:** [qcbor_encode.h:3099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3099) · [LMX adapter: document.lm2:11486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11486)
 
-  Source: [qcbor_encode.h:2666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2666) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
+  Source: [qcbor_encode.h:2666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2666) · [LMX adapter: document.lm2:11486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11486)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8da220cfb562480a).
 
@@ -307,17 +307,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L12406)
+- [`document.binary\QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L12405)
 
-  **Call shape [`QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L12406):**
+  **Call shape [`QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L12405):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3108) · [LMX adapter: document.lm2:12390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12390)
+  **Implementation in header:** [qcbor_encode.h:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3108) · [LMX adapter: document.lm2:12389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12389)
 
-  Source: [qcbor_encode.h:2671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2671) · [LMX adapter: document.lm2:12390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12390)
+  Source: [qcbor_encode.h:2671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2671) · [LMX adapter: document.lm2:12389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b2b48ccfc2b1282e).
 
@@ -325,19 +325,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11511)
+- [`document.binary\QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11510)
 
   Use QCBOREncode_AddBytesToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11511):**
+  **Call shape [`QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11510):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3058) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
+  **Implementation in header:** [qcbor_encode.h:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3058) · [LMX adapter: document.lm2:11486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11486)
 
-  Source: [qcbor_encode.h:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2276) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487) · [qcbor_encode.h:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2278) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
+  Source: [qcbor_encode.h:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2276) · [LMX adapter: document.lm2:11486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11486) · [qcbor_encode.h:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2278) · [LMX adapter: document.lm2:11486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11486)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b183e9e1084f0b3a).
 
@@ -345,17 +345,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L12413)
+- [`document.binary\QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L12412)
 
-  **Call shape [`QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L12413):**
+  **Call shape [`QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L12412):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3064) · [LMX adapter: document.lm2:12390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12390)
+  **Implementation in header:** [qcbor_encode.h:3064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3064) · [LMX adapter: document.lm2:12389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12389)
 
-  Source: [qcbor_encode.h:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-888) · [LMX adapter: document.lm2:12390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12390)
+  Source: [qcbor_encode.h:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-888) · [LMX adapter: document.lm2:12389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_719be8c075a64963).
 
@@ -363,17 +363,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11518)
+- [`document.binary\QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11517)
 
-  **Call shape [`QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11518):**
+  **Call shape [`QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11517):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3049) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
+  **Implementation in header:** [qcbor_encode.h:3049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3049) · [LMX adapter: document.lm2:11486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11486)
 
-  Source: [qcbor_encode.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-885) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
+  Source: [qcbor_encode.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-885) · [LMX adapter: document.lm2:11486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11486)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f436095f1c2aca57).
 
@@ -381,19 +381,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11771)
+- [`document.binary\QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11770)
 
   Use QCBOREncode_AddTDateEpochToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11771):**
+  **Call shape [`QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11770):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel input_nDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2991) · [LMX adapter: document.lm2:11762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11762)
+  **Implementation in header:** [qcbor_encode.h:2991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2991) · [LMX adapter: document.lm2:11761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11761)
 
-  Source: [qcbor_encode.h:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2268) · [LMX adapter: document.lm2:11762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11762) · [qcbor_encode.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2270) · [LMX adapter: document.lm2:11762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11762)
+  Source: [qcbor_encode.h:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2268) · [LMX adapter: document.lm2:11761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11761) · [qcbor_encode.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2270) · [LMX adapter: document.lm2:11761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11761)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_16382eae73da181b).
 
@@ -401,19 +401,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12595)
+- [`document.binary\QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12594)
 
   Use QCBOREncode_AddTDateEpochToMapN() instead
 
-  **Call shape [`QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12595):**
+  **Call shape [`QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12594):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel input_nDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3000) · [LMX adapter: document.lm2:12587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12587)
+  **Implementation in header:** [qcbor_encode.h:3000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3000) · [LMX adapter: document.lm2:12586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12586)
 
-  Source: [qcbor_encode.h:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2272) · [LMX adapter: document.lm2:12587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12587) · [qcbor_encode.h:2274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2274) · [LMX adapter: document.lm2:12587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12587)
+  Source: [qcbor_encode.h:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2272) · [LMX adapter: document.lm2:12586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12586) · [qcbor_encode.h:2274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2274) · [LMX adapter: document.lm2:12586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12586)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_035901e701535699).
 
@@ -421,19 +421,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11645)
+- [`document.binary\QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11644)
 
   Use QCBOREncode_AddTDateStringToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11645):**
+  **Call shape [`QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11644):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel input_szDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3978) · [LMX adapter: document.lm2:11637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11637)
+  **Implementation in header:** [qcbor_encode.h:3978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3978) · [LMX adapter: document.lm2:11636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11636)
 
-  Source: [qcbor_encode.h:2486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2486) · [LMX adapter: document.lm2:11637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11637) · [qcbor_encode.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2488) · [LMX adapter: document.lm2:11637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11637)
+  Source: [qcbor_encode.h:2486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2486) · [LMX adapter: document.lm2:11636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11636) · [qcbor_encode.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2488) · [LMX adapter: document.lm2:11636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11636)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3fc331892ef1abe2).
 
@@ -441,19 +441,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12525)
+- [`document.binary\QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12524)
 
   Use QCBOREncode_AddTDateStringToMapN instead
 
-  **Call shape [`QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12525):**
+  **Call shape [`QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12524):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel input_szDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3986) · [LMX adapter: document.lm2:12516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12516)
+  **Implementation in header:** [qcbor_encode.h:3986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3986) · [LMX adapter: document.lm2:12515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12515)
 
-  Source: [qcbor_encode.h:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2492) · [LMX adapter: document.lm2:12516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12516) · [qcbor_encode.h:2494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2494) · [LMX adapter: document.lm2:12516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12516)
+  Source: [qcbor_encode.h:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2492) · [LMX adapter: document.lm2:12515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12515) · [qcbor_encode.h:2494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2494) · [LMX adapter: document.lm2:12515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0344642129de2da8).
 
@@ -461,19 +461,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12494)
+- [`document.binary\QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12493)
 
   Use QCBOREncode_AddTDecimalFractionBigNumToMapN() instead
 
-  **Call shape [`QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12494):**
+  **Call shape [`QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12493):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3466) · [LMX adapter: document.lm2:12481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12481)
+  **Implementation in header:** [qcbor_encode.h:3466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3466) · [LMX adapter: document.lm2:12480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12480)
 
-  Source: [qcbor_encode.h:2358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2358) · [LMX adapter: document.lm2:12481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12481) · [qcbor_encode.h:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2360) · [LMX adapter: document.lm2:12481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12481)
+  Source: [qcbor_encode.h:2358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2358) · [LMX adapter: document.lm2:12480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12480) · [qcbor_encode.h:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2360) · [LMX adapter: document.lm2:12480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12480)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3ce5209b9d31312a).
 
@@ -481,19 +481,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11615)
+- [`document.binary\QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11614)
 
   Use QCBOREncode_AddTDecimalFractionBigNumToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11615):**
+  **Call shape [`QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11614):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3451) · [LMX adapter: document.lm2:11602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11602)
+  **Implementation in header:** [qcbor_encode.h:3451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3451) · [LMX adapter: document.lm2:11601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11601)
 
-  Source: [qcbor_encode.h:2350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2350) · [LMX adapter: document.lm2:11602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11602) · [qcbor_encode.h:2352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2352) · [LMX adapter: document.lm2:11602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11602)
+  Source: [qcbor_encode.h:2350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2350) · [LMX adapter: document.lm2:11601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11601) · [qcbor_encode.h:2352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2352) · [LMX adapter: document.lm2:11601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_44f8bfbd2287a318).
 
@@ -501,19 +501,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11806)
+- [`document.binary\QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11805)
 
   Use QCBOREncode_AddTDecimalFractionToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11806):**
+  **Call shape [`QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11805):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLabel input_nMantissa input_nBase10Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3357) · [LMX adapter: document.lm2:11796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11796)
+  **Implementation in header:** [qcbor_encode.h:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3357) · [LMX adapter: document.lm2:11795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11795)
 
-  Source: [qcbor_encode.h:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2329) · [LMX adapter: document.lm2:11796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11796) · [qcbor_encode.h:2331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2331) · [LMX adapter: document.lm2:11796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11796)
+  Source: [qcbor_encode.h:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2329) · [LMX adapter: document.lm2:11795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11795) · [qcbor_encode.h:2331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2331) · [LMX adapter: document.lm2:11795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11795)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7a7cb70cfd82e704).
 
@@ -521,19 +521,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12644)
+- [`document.binary\QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12643)
 
   Use QCBOREncode_AddTDecimalFractionToMapN() instead
 
-  **Call shape [`QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12644):**
+  **Call shape [`QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12643):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLabel input_nMantissa input_nBase10Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3370) · [LMX adapter: document.lm2:12635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12635)
+  **Implementation in header:** [qcbor_encode.h:3370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3370) · [LMX adapter: document.lm2:12634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12634)
 
-  Source: [qcbor_encode.h:2336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2336) · [LMX adapter: document.lm2:12635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12635) · [qcbor_encode.h:2338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2338) · [LMX adapter: document.lm2:12635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12635)
+  Source: [qcbor_encode.h:2336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2336) · [LMX adapter: document.lm2:12634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12634) · [qcbor_encode.h:2338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2338) · [LMX adapter: document.lm2:12634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12634)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b0ed83355d8a7fbf).
 
@@ -541,19 +541,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11699)
+- [`document.binary\QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11698)
 
   Use QCBOREncode_AddDoubleNoPreferredToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11699):**
+  **Call shape [`QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11698):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szLabel input_dNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2909) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
+  **Implementation in header:** [qcbor_encode.h:2909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2909) · [LMX adapter: document.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11689)
 
-  Source: [qcbor_encode.h:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2255) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690) · [qcbor_encode.h:2257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2257) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
+  Source: [qcbor_encode.h:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2255) · [LMX adapter: document.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11689) · [qcbor_encode.h:2257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2257) · [LMX adapter: document.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a50fb9c72b6b14b7).
 
@@ -561,17 +561,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12550)
+- [`document.binary\QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12549)
 
-  **Call shape [`QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12550):**
+  **Call shape [`QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12549):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2915) · [LMX adapter: document.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12542)
+  **Implementation in header:** [qcbor_encode.h:2915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2915) · [LMX adapter: document.lm2:12541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12541)
 
-  Source: [qcbor_encode.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-720) · [LMX adapter: document.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12542)
+  Source: [qcbor_encode.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-720) · [LMX adapter: document.lm2:12541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12541)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e7c6824ddc443109).
 
@@ -579,17 +579,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11706)
+- [`document.binary\QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11705)
 
-  **Call shape [`QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11706):**
+  **Call shape [`QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11705):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_szLabel input_dNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2900) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
+  **Implementation in header:** [qcbor_encode.h:2900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2900) · [LMX adapter: document.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11689)
 
-  Source: [qcbor_encode.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-717) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
+  Source: [qcbor_encode.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-717) · [LMX adapter: document.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_01747b87feefaf81).
 
@@ -597,19 +597,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11714)
+- [`document.binary\QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11713)
 
   Use QCBOREncode_AddDoubleToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11714):**
+  **Call shape [`QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11713):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_dNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2850) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
+  **Implementation in header:** [qcbor_encode.h:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2850) · [LMX adapter: document.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11689)
 
-  Source: [qcbor_encode.h:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2247) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690) · [qcbor_encode.h:2249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2249) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
+  Source: [qcbor_encode.h:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2247) · [LMX adapter: document.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11689) · [qcbor_encode.h:2249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2249) · [LMX adapter: document.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ad97eb14f1dd8dfc).
 
@@ -617,17 +617,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12557)
+- [`document.binary\QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12556)
 
-  **Call shape [`QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12557):**
+  **Call shape [`QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12556):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2856) · [LMX adapter: document.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12542)
+  **Implementation in header:** [qcbor_encode.h:2856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2856) · [LMX adapter: document.lm2:12541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12541)
 
-  Source: [qcbor_encode.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-673) · [LMX adapter: document.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12542)
+  Source: [qcbor_encode.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-673) · [LMX adapter: document.lm2:12541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12541)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_df866b18f70bbfd8).
 
@@ -635,17 +635,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11721)
+- [`document.binary\QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11720)
 
-  **Call shape [`QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11721):**
+  **Call shape [`QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11720):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel input_dNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2841) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
+  **Implementation in header:** [qcbor_encode.h:2841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2841) · [LMX adapter: document.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11689)
 
-  Source: [qcbor_encode.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-670) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
+  Source: [qcbor_encode.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-670) · [LMX adapter: document.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_de62b74a3fea9251).
 
@@ -653,19 +653,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11531)
+- [`document.binary\QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11530)
 
   Use QCBOREncode_AddEncodedToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11531):**
+  **Call shape [`QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11530):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input_Encoded)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4334) · [LMX adapter: document.lm2:11522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11522)
+  **Implementation in header:** [qcbor_encode.h:4334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4334) · [LMX adapter: document.lm2:11521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11521)
 
-  Source: [qcbor_encode.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2538) · [LMX adapter: document.lm2:11522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11522) · [qcbor_encode.h:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2540) · [LMX adapter: document.lm2:11522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11522)
+  Source: [qcbor_encode.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2538) · [LMX adapter: document.lm2:11521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11521) · [qcbor_encode.h:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2540) · [LMX adapter: document.lm2:11521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2a8f5b6a50d16cbb).
 
@@ -673,17 +673,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L12425)
+- [`document.binary\QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L12424)
 
-  **Call shape [`QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L12425):**
+  **Call shape [`QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L12424):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input_Encoded)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4340) · [LMX adapter: document.lm2:12417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12417)
+  **Implementation in header:** [qcbor_encode.h:4340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4340) · [LMX adapter: document.lm2:12416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12416)
 
-  Source: [qcbor_encode.h:1973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1973) · [LMX adapter: document.lm2:12417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12417)
+  Source: [qcbor_encode.h:1973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1973) · [LMX adapter: document.lm2:12416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12416)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_90cfce567cc18a69).
 
@@ -691,17 +691,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11538)
+- [`document.binary\QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11537)
 
-  **Call shape [`QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11538):**
+  **Call shape [`QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11537):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel input_Encoded)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4325) · [LMX adapter: document.lm2:11522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11522)
+  **Implementation in header:** [qcbor_encode.h:4325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4325) · [LMX adapter: document.lm2:11521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11521)
 
-  Source: [qcbor_encode.h:1970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1970) · [LMX adapter: document.lm2:11522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11522)
+  Source: [qcbor_encode.h:1970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1970) · [LMX adapter: document.lm2:11521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_164ad9d8effa5cb0).
 
@@ -709,19 +709,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11735)
+- [`document.binary\QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11734)
 
   Use QCBOREncode_AddFloatNoPreferredToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11735):**
+  **Call shape [`QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11734):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLabel input_fNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2933) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
+  **Implementation in header:** [qcbor_encode.h:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2933) · [LMX adapter: document.lm2:11725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11725)
 
-  Source: [qcbor_encode.h:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2259) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726) · [qcbor_encode.h:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2261) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
+  Source: [qcbor_encode.h:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2259) · [LMX adapter: document.lm2:11725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11725) · [qcbor_encode.h:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2261) · [LMX adapter: document.lm2:11725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_93aa7cc12143f2de).
 
@@ -729,17 +729,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12582)
+- [`document.binary\QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12581)
 
-  **Call shape [`QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12582):**
+  **Call shape [`QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12581):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLabel input_fNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2939) · [LMX adapter: document.lm2:12574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12574)
+  **Implementation in header:** [qcbor_encode.h:2939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2939) · [LMX adapter: document.lm2:12573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12573)
 
-  Source: [qcbor_encode.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-744) · [LMX adapter: document.lm2:12574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12574)
+  Source: [qcbor_encode.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-744) · [LMX adapter: document.lm2:12573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12573)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_51e6c154aa3ab369).
 
@@ -747,17 +747,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11742)
+- [`document.binary\QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11741)
 
-  **Call shape [`QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11742):**
+  **Call shape [`QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11741):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_szLabel input_fNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2924) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
+  **Implementation in header:** [qcbor_encode.h:2924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2924) · [LMX adapter: document.lm2:11725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11725)
 
-  Source: [qcbor_encode.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-741) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
+  Source: [qcbor_encode.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-741) · [LMX adapter: document.lm2:11725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a95d01768ccc2e78).
 
@@ -765,19 +765,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11750)
+- [`document.binary\QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11749)
 
   Use QCBOREncode_AddFloatToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11750):**
+  **Call shape [`QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11749):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_fNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2885) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
+  **Implementation in header:** [qcbor_encode.h:2885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2885) · [LMX adapter: document.lm2:11725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11725)
 
-  Source: [qcbor_encode.h:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2251) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726) · [qcbor_encode.h:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2253) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
+  Source: [qcbor_encode.h:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2251) · [LMX adapter: document.lm2:11725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11725) · [qcbor_encode.h:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2253) · [LMX adapter: document.lm2:11725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_19607bfd5af0e6f4).
 
@@ -785,17 +785,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12570)
+- [`document.binary\QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12569)
 
-  **Call shape [`QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12570):**
+  **Call shape [`QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12569):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2891) · [LMX adapter: document.lm2:12562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12562)
+  **Implementation in header:** [qcbor_encode.h:2891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2891) · [LMX adapter: document.lm2:12561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12561)
 
-  Source: [qcbor_encode.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-696) · [LMX adapter: document.lm2:12562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12562)
+  Source: [qcbor_encode.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-696) · [LMX adapter: document.lm2:12561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3502ecff52828ed9).
 
@@ -803,17 +803,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11757)
+- [`document.binary\QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11756)
 
-  **Call shape [`QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11757):**
+  **Call shape [`QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11756):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input_fNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2876) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
+  **Implementation in header:** [qcbor_encode.h:2876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2876) · [LMX adapter: document.lm2:11725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11725)
 
-  Source: [qcbor_encode.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-693) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
+  Source: [qcbor_encode.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-693) · [LMX adapter: document.lm2:11725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_344730ac5fbda747).
 
@@ -821,19 +821,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11784)
+- [`document.binary\QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11783)
 
   Use QCBOREncode_AddInt64ToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11784):**
+  **Call shape [`QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11783):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_nNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2693) · [LMX adapter: document.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11775)
+  **Implementation in header:** [qcbor_encode.h:2693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2693) · [LMX adapter: document.lm2:11774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11774)
 
-  Source: [qcbor_encode.h:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2230) · [LMX adapter: document.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11775) · [qcbor_encode.h:2232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2232) · [LMX adapter: document.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11775)
+  Source: [qcbor_encode.h:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2230) · [LMX adapter: document.lm2:11774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11774) · [qcbor_encode.h:2232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2232) · [LMX adapter: document.lm2:11774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_780cfb63070e7bf0).
 
@@ -841,17 +841,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12606)
+- [`document.binary\QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12605)
 
-  **Call shape [`QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12606):**
+  **Call shape [`QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12605):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_nNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2699) · [LMX adapter: document.lm2:12599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12599)
+  **Implementation in header:** [qcbor_encode.h:2699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2699) · [LMX adapter: document.lm2:12598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12598)
 
-  Source: [qcbor_encode.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-536) · [LMX adapter: document.lm2:12599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12599)
+  Source: [qcbor_encode.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-536) · [LMX adapter: document.lm2:12598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_13ef46b2b70f4cf4).
 
@@ -859,17 +859,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11791)
+- [`document.binary\QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11790)
 
-  **Call shape [`QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11791):**
+  **Call shape [`QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11790):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input_nNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2684) · [LMX adapter: document.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11775)
+  **Implementation in header:** [qcbor_encode.h:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2684) · [LMX adapter: document.lm2:11774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11774)
 
-  Source: [qcbor_encode.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-533) · [LMX adapter: document.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11775)
+  Source: [qcbor_encode.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-533) · [LMX adapter: document.lm2:11774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1557746cbd4a3ba4).
 
@@ -877,19 +877,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11551)
+- [`document.binary\QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11550)
 
   Use QCBOREncode_AddTMIMEDataToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11551):**
+  **Call shape [`QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11550):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel input_MIMEData)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3924) · [LMX adapter: document.lm2:11542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11542)
+  **Implementation in header:** [qcbor_encode.h:3924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3924) · [LMX adapter: document.lm2:11541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11541)
 
-  Source: [qcbor_encode.h:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2470) · [LMX adapter: document.lm2:11542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11542) · [qcbor_encode.h:2472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2472) · [LMX adapter: document.lm2:11542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11542)
+  Source: [qcbor_encode.h:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2470) · [LMX adapter: document.lm2:11541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11541) · [qcbor_encode.h:2472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2472) · [LMX adapter: document.lm2:11541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11541)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6f8cc28fcd3defb0).
 
@@ -897,19 +897,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12438)
+- [`document.binary\QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12437)
 
   Use QCBOREncode_AddTMIMEDataToMapN() instead
 
-  **Call shape [`QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12438):**
+  **Call shape [`QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12437):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel input_MIMEData)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3932) · [LMX adapter: document.lm2:12429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12429)
+  **Implementation in header:** [qcbor_encode.h:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3932) · [LMX adapter: document.lm2:12428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12428)
 
-  Source: [qcbor_encode.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2476) · [LMX adapter: document.lm2:12429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12429) · [qcbor_encode.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2478) · [LMX adapter: document.lm2:12429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12429)
+  Source: [qcbor_encode.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2476) · [LMX adapter: document.lm2:12428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12428) · [qcbor_encode.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2478) · [LMX adapter: document.lm2:12428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fb5a5f99edd33a09).
 
@@ -917,19 +917,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11345)
+- [`document.binary\QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11344)
 
   Use QCBOREncode_AddNULLToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11345):**
+  **Call shape [`QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11344):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4112) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4112) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:2502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2502) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338) · [qcbor_encode.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2504) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:2502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2502) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337) · [qcbor_encode.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2504) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7b0023d2366f2dfa).
 
@@ -937,17 +937,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L12280)
+- [`document.binary\QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L12279)
 
-  **Call shape [`QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L12280):**
+  **Call shape [`QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L12279):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4118) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  **Implementation in header:** [qcbor_encode.h:4118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4118) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
-  Source: [qcbor_encode.h:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1579) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  Source: [qcbor_encode.h:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1579) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c981bce2b549e8e1).
 
@@ -955,17 +955,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11351)
+- [`document.binary\QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11350)
 
-  **Call shape [`QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11351):**
+  **Call shape [`QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11350):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4105) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4105) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:1576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1576) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:1576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1576) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2899ce3d63222ee0).
 
@@ -973,19 +973,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11475)
+- [`document.binary\QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11474)
 
   Use QCBOREncode_AddTNegativeBignumToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11475):**
+  **Call shape [`QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11474):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabel input_BigNumber)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3272) · [LMX adapter: document.lm2:11466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11466)
+  **Implementation in header:** [qcbor_encode.h:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3272) · [LMX adapter: document.lm2:11465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11465)
 
-  Source: [qcbor_encode.h:2312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2312) · [LMX adapter: document.lm2:11466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11466) · [qcbor_encode.h:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2314) · [LMX adapter: document.lm2:11466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11466)
+  Source: [qcbor_encode.h:2312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2312) · [LMX adapter: document.lm2:11465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11465) · [qcbor_encode.h:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2314) · [LMX adapter: document.lm2:11465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4b2b1b01655d335a).
 
@@ -993,19 +993,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12378)
+- [`document.binary\QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12377)
 
   Use QCBOREncode_AddTNegativeBignumToMapN() instead
 
-  **Call shape [`QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12378):**
+  **Call shape [`QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12377):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabel input_BigNumber)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3283) · [LMX adapter: document.lm2:12369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12369)
+  **Implementation in header:** [qcbor_encode.h:3283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3283) · [LMX adapter: document.lm2:12368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12368)
 
-  Source: [qcbor_encode.h:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2316) · [LMX adapter: document.lm2:12369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12369) · [qcbor_encode.h:2318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2318) · [LMX adapter: document.lm2:12369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12369)
+  Source: [qcbor_encode.h:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2316) · [LMX adapter: document.lm2:12368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12368) · [qcbor_encode.h:2318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2318) · [LMX adapter: document.lm2:12368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e11bb083eaaca0cf).
 
@@ -1013,19 +1013,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11483)
+- [`document.binary\QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11482)
 
   QCBOREncode_AddTPositiveBignumToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11483):**
+  **Call shape [`QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11482):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabel input_BigNumber)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3212) · [LMX adapter: document.lm2:11466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11466)
+  **Implementation in header:** [qcbor_encode.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3212) · [LMX adapter: document.lm2:11465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11465)
 
-  Source: [qcbor_encode.h:2296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2296) · [LMX adapter: document.lm2:11466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11466) · [qcbor_encode.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2298) · [LMX adapter: document.lm2:11466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11466)
+  Source: [qcbor_encode.h:2296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2296) · [LMX adapter: document.lm2:11465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11465) · [qcbor_encode.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2298) · [LMX adapter: document.lm2:11465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_56f5c3d79d6014ae).
 
@@ -1033,19 +1033,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12386)
+- [`document.binary\QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12385)
 
   Use QCBOREncode_AddTPositiveBignumToMapN() instead
 
-  **Call shape [`QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12386):**
+  **Call shape [`QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12385):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabel input_BigNumber)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3223) · [LMX adapter: document.lm2:12369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12369)
+  **Implementation in header:** [qcbor_encode.h:3223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3223) · [LMX adapter: document.lm2:12368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12368)
 
-  Source: [qcbor_encode.h:2302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2302) · [LMX adapter: document.lm2:12369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12369) · [qcbor_encode.h:2304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2304) · [LMX adapter: document.lm2:12369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12369)
+  Source: [qcbor_encode.h:2302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2302) · [LMX adapter: document.lm2:12368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12368) · [qcbor_encode.h:2304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2304) · [LMX adapter: document.lm2:12368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ec2badffec5df847).
 
@@ -1053,19 +1053,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11564)
+- [`document.binary\QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11563)
 
   Use QCBOREncode_AddTRegexToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11564):**
+  **Call shape [`QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11563):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_Regex)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3869) · [LMX adapter: document.lm2:11555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11555)
+  **Implementation in header:** [qcbor_encode.h:3869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3869) · [LMX adapter: document.lm2:11554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11554)
 
-  Source: [qcbor_encode.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2454) · [LMX adapter: document.lm2:11555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11555) · [qcbor_encode.h:2456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2456) · [LMX adapter: document.lm2:11555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11555)
+  Source: [qcbor_encode.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2454) · [LMX adapter: document.lm2:11554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11554) · [qcbor_encode.h:2456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2456) · [LMX adapter: document.lm2:11554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_327e3989f317dfc0).
 
@@ -1073,19 +1073,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12451)
+- [`document.binary\QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12450)
 
   Use QCBOREncode_AddTRegexToMapN() instead
 
-  **Call shape [`QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12451):**
+  **Call shape [`QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12450):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_Regex)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3877) · [LMX adapter: document.lm2:12442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12442)
+  **Implementation in header:** [qcbor_encode.h:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3877) · [LMX adapter: document.lm2:12441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12441)
 
-  Source: [qcbor_encode.h:2460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2460) · [LMX adapter: document.lm2:12442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12442) · [qcbor_encode.h:2462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2462) · [LMX adapter: document.lm2:12442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12442)
+  Source: [qcbor_encode.h:2460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2460) · [LMX adapter: document.lm2:12441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12441) · [qcbor_encode.h:2462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2462) · [LMX adapter: document.lm2:12441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12441)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a71ba1905f96956f).
 
@@ -1093,19 +1093,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11657)
+- [`document.binary\QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11656)
 
   Use QCBOREncode_AddSZStringToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11657):**
+  **Call shape [`QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11656):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel input_szString)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2787) · [LMX adapter: document.lm2:11649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11649)
+  **Implementation in header:** [qcbor_encode.h:2787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2787) · [LMX adapter: document.lm2:11648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11648)
 
-  Source: [qcbor_encode.h:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2242) · [LMX adapter: document.lm2:11649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11649) · [qcbor_encode.h:2244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2244) · [LMX adapter: document.lm2:11649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11649)
+  Source: [qcbor_encode.h:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2242) · [LMX adapter: document.lm2:11648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11648) · [qcbor_encode.h:2244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2244) · [LMX adapter: document.lm2:11648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_054857e7d082c95e).
 
@@ -1113,17 +1113,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12537)
+- [`document.binary\QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12536)
 
-  **Call shape [`QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12537):**
+  **Call shape [`QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12536):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel input_szString)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2793) · [LMX adapter: document.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12529)
+  **Implementation in header:** [qcbor_encode.h:2793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2793) · [LMX adapter: document.lm2:12528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12528)
 
-  Source: [qcbor_encode.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-626) · [LMX adapter: document.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12529)
+  Source: [qcbor_encode.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-626) · [LMX adapter: document.lm2:12528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12528)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2e8210011507e0c3).
 
@@ -1131,17 +1131,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11664)
+- [`document.binary\QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11663)
 
-  **Call shape [`QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11664):**
+  **Call shape [`QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11663):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel input_szString)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2778) · [LMX adapter: document.lm2:11649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11649)
+  **Implementation in header:** [qcbor_encode.h:2778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2778) · [LMX adapter: document.lm2:11648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11648)
 
-  Source: [qcbor_encode.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-623) · [LMX adapter: document.lm2:11649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11649)
+  Source: [qcbor_encode.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-623) · [LMX adapter: document.lm2:11648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_65fc61bb01abb08c).
 
@@ -1149,19 +1149,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11678)
+- [`document.binary\QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11677)
 
   Use QCBOREncode_AddSimpleToMapSZ instead
 
-  **Call shape [`QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11678):**
+  **Call shape [`QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11677):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_uSimple)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4050) · [LMX adapter: document.lm2:11669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11669)
+  **Implementation in header:** [qcbor_encode.h:4050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4050) · [LMX adapter: document.lm2:11668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11668)
 
-  Source: [qcbor_encode.h:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2510) · [LMX adapter: document.lm2:11669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11669) · [qcbor_encode.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2512) · [LMX adapter: document.lm2:11669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11669)
+  Source: [qcbor_encode.h:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2510) · [LMX adapter: document.lm2:11668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11668) · [qcbor_encode.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2512) · [LMX adapter: document.lm2:11668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11668)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_32bcf6e5b214ea13).
 
@@ -1169,17 +1169,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12135)
+- [`document.binary\QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12134)
 
-  **Call shape [`QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12135):**
+  **Call shape [`QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12134):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_uSimple)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4058) · [LMX adapter: document.lm2:12127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12127)
+  **Implementation in header:** [qcbor_encode.h:4058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4058) · [LMX adapter: document.lm2:12126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12126)
 
-  Source: [qcbor_encode.h:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1633) · [LMX adapter: document.lm2:12127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12127)
+  Source: [qcbor_encode.h:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1633) · [LMX adapter: document.lm2:12126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_bc99b056ae0b42f2).
 
@@ -1187,17 +1187,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11685)
+- [`document.binary\QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11684)
 
-  **Call shape [`QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11685):**
+  **Call shape [`QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11684):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel input_uSimple)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4041) · [LMX adapter: document.lm2:11669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11669)
+  **Implementation in header:** [qcbor_encode.h:4041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4041) · [LMX adapter: document.lm2:11668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11668)
 
-  Source: [qcbor_encode.h:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1628) · [LMX adapter: document.lm2:11669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11669)
+  Source: [qcbor_encode.h:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1628) · [LMX adapter: document.lm2:11668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11668)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_251619d97d4d44b1).
 
@@ -1205,17 +1205,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12711)
+- [`document.binary\QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12710)
 
-  **Call shape [`QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12711):**
+  **Call shape [`QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12710):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3740) · [LMX adapter: document.lm2:12701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12701)
+  **Implementation in header:** [qcbor_encode.h:3740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3740) · [LMX adapter: document.lm2:12700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12700)
 
-  Source: [qcbor_encode.h:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1339) · [LMX adapter: document.lm2:12701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12701)
+  Source: [qcbor_encode.h:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1339) · [LMX adapter: document.lm2:12700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12700)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_12c5ac79b6ced970).
 
@@ -1223,17 +1223,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11890)
+- [`document.binary\QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11889)
 
-  **Call shape [`QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11890):**
+  **Call shape [`QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11889):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3730) · [LMX adapter: document.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11880)
+  **Implementation in header:** [qcbor_encode.h:3730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3730) · [LMX adapter: document.lm2:11879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11879)
 
-  Source: [qcbor_encode.h:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1333) · [LMX adapter: document.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11880)
+  Source: [qcbor_encode.h:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1333) · [LMX adapter: document.lm2:11879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11879)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_04a385c5d41c0474).
 
@@ -1241,17 +1241,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12719)
+- [`document.binary\QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12718)
 
-  **Call shape [`QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12719):**
+  **Call shape [`QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12718):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3795) · [LMX adapter: document.lm2:12701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12701)
+  **Implementation in header:** [qcbor_encode.h:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3795) · [LMX adapter: document.lm2:12700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12700)
 
-  Source: [qcbor_encode.h:1372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1372) · [LMX adapter: document.lm2:12701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12701)
+  Source: [qcbor_encode.h:1372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1372) · [LMX adapter: document.lm2:12700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12700)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f688b0cdb69025f0).
 
@@ -1259,17 +1259,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11898)
+- [`document.binary\QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11897)
 
-  **Call shape [`QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11898):**
+  **Call shape [`QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11897):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3785) · [LMX adapter: document.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11880)
+  **Implementation in header:** [qcbor_encode.h:3785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3785) · [LMX adapter: document.lm2:11879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11879)
 
-  Source: [qcbor_encode.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1366) · [LMX adapter: document.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11880)
+  Source: [qcbor_encode.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1366) · [LMX adapter: document.lm2:11879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11879)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4a268222c72eb58e).
 
@@ -1277,17 +1277,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12834)
+- [`document.binary\QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12833)
 
-  **Call shape [`QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12834):**
+  **Call shape [`QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12833):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3603) · [LMX adapter: document.lm2:12820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12820)
+  **Implementation in header:** [qcbor_encode.h:3603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3603) · [LMX adapter: document.lm2:12819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12819)
 
-  Source: [qcbor_encode.h:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1266) · [LMX adapter: document.lm2:12820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12820)
+  Source: [qcbor_encode.h:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1266) · [LMX adapter: document.lm2:12819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12819)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9a72ba79a2b5f37e).
 
@@ -1295,17 +1295,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12013)
+- [`document.binary\QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12012)
 
-  **Call shape [`QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12013):**
+  **Call shape [`QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12012):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3587) · [LMX adapter: document.lm2:11999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11999)
+  **Implementation in header:** [qcbor_encode.h:3587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3587) · [LMX adapter: document.lm2:11998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11998)
 
-  Source: [qcbor_encode.h:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1258) · [LMX adapter: document.lm2:11999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11999)
+  Source: [qcbor_encode.h:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1258) · [LMX adapter: document.lm2:11998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11998)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_eb006b3997d8ea59).
 
@@ -1313,17 +1313,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12917)
+- [`document.binary\QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12916)
 
-  **Call shape [`QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12917):**
+  **Call shape [`QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12916):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3516) · [LMX adapter: document.lm2:12906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12906)
+  **Implementation in header:** [qcbor_encode.h:3516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3516) · [LMX adapter: document.lm2:12905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12905)
 
-  Source: [qcbor_encode.h:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1222) · [LMX adapter: document.lm2:12906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12906)
+  Source: [qcbor_encode.h:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1222) · [LMX adapter: document.lm2:12905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5e8829f96465394a).
 
@@ -1331,17 +1331,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12096)
+- [`document.binary\QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12095)
 
-  **Call shape [`QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12096):**
+  **Call shape [`QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12095):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3505) · [LMX adapter: document.lm2:12085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12085)
+  **Implementation in header:** [qcbor_encode.h:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3505) · [LMX adapter: document.lm2:12084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12084)
 
-  Source: [qcbor_encode.h:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1215) · [LMX adapter: document.lm2:12085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12085)
+  Source: [qcbor_encode.h:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1215) · [LMX adapter: document.lm2:12084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12084)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_631048c2ebae9c9b).
 
@@ -1349,17 +1349,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12755)
+- [`document.binary\QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12754)
 
-  **Call shape [`QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12755):**
+  **Call shape [`QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12754):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel input_uTagRequirement input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3139) · [LMX adapter: document.lm2:12745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12745)
+  **Implementation in header:** [qcbor_encode.h:3139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3139) · [LMX adapter: document.lm2:12744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12744)
 
-  Source: [qcbor_encode.h:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-981) · [LMX adapter: document.lm2:12745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12745)
+  Source: [qcbor_encode.h:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-981) · [LMX adapter: document.lm2:12744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12744)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_aa0be28e832b35a3).
 
@@ -1367,17 +1367,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11934)
+- [`document.binary\QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11933)
 
-  **Call shape [`QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11934):**
+  **Call shape [`QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11933):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3129) · [LMX adapter: document.lm2:11924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11924)
+  **Implementation in header:** [qcbor_encode.h:3129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3129) · [LMX adapter: document.lm2:11923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11923)
 
-  Source: [qcbor_encode.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-975) · [LMX adapter: document.lm2:11924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11924)
+  Source: [qcbor_encode.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-975) · [LMX adapter: document.lm2:11923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11923)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0fd299e8e665ce3e).
 
@@ -1385,17 +1385,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12872)
+- [`document.binary\QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12871)
 
-  **Call shape [`QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12872):**
+  **Call shape [`QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12871):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2974) · [LMX adapter: document.lm2:12862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12862)
+  **Implementation in header:** [qcbor_encode.h:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2974) · [LMX adapter: document.lm2:12861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12861)
 
-  Source: [qcbor_encode.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-821) · [LMX adapter: document.lm2:12862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12862)
+  Source: [qcbor_encode.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-821) · [LMX adapter: document.lm2:12861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12861)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fc5cf2b1b9973869).
 
@@ -1403,17 +1403,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12051)
+- [`document.binary\QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12050)
 
-  **Call shape [`QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12051):**
+  **Call shape [`QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12050):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2964) · [LMX adapter: document.lm2:12041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12041)
+  **Implementation in header:** [qcbor_encode.h:2964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2964) · [LMX adapter: document.lm2:12040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12040)
 
-  Source: [qcbor_encode.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-815) · [LMX adapter: document.lm2:12041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12041)
+  Source: [qcbor_encode.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-815) · [LMX adapter: document.lm2:12040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12040)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8e2d4a933906cc86).
 
@@ -1421,17 +1421,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12849)
+- [`document.binary\QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12848)
 
-  **Call shape [`QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12849):**
+  **Call shape [`QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12848):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3962) · [LMX adapter: document.lm2:12839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12839)
+  **Implementation in header:** [qcbor_encode.h:3962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3962) · [LMX adapter: document.lm2:12838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12838)
 
-  Source: [qcbor_encode.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1491) · [LMX adapter: document.lm2:12839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12839)
+  Source: [qcbor_encode.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1491) · [LMX adapter: document.lm2:12838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12838)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_53f42ccb6e963166).
 
@@ -1439,17 +1439,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12028)
+- [`document.binary\QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12027)
 
-  **Call shape [`QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12028):**
+  **Call shape [`QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12027):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3952) · [LMX adapter: document.lm2:12018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12018)
+  **Implementation in header:** [qcbor_encode.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3952) · [LMX adapter: document.lm2:12017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12017)
 
-  Source: [qcbor_encode.h:1485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1485) · [LMX adapter: document.lm2:12018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12018)
+  Source: [qcbor_encode.h:1485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1485) · [LMX adapter: document.lm2:12017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12017)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6f25c1a7900b4275).
 
@@ -1457,17 +1457,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12886)
+- [`document.binary\QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12885)
 
-  **Call shape [`QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12886):**
+  **Call shape [`QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12885):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDays)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3031) · [LMX adapter: document.lm2:12876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12876)
+  **Implementation in header:** [qcbor_encode.h:3031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3031) · [LMX adapter: document.lm2:12875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12875)
 
-  Source: [qcbor_encode.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-860) · [LMX adapter: document.lm2:12876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12876)
+  Source: [qcbor_encode.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-860) · [LMX adapter: document.lm2:12875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ba5fa92b55736a95).
 
@@ -1475,17 +1475,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12065)
+- [`document.binary\QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12064)
 
-  **Call shape [`QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12065):**
+  **Call shape [`QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12064):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDays)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3021) · [LMX adapter: document.lm2:12055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12055)
+  **Implementation in header:** [qcbor_encode.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3021) · [LMX adapter: document.lm2:12054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12054)
 
-  Source: [qcbor_encode.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-854) · [LMX adapter: document.lm2:12055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12055)
+  Source: [qcbor_encode.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-854) · [LMX adapter: document.lm2:12054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9e8a656d658d3f65).
 
@@ -1493,17 +1493,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12857)
+- [`document.binary\QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12856)
 
-  **Call shape [`QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12857):**
+  **Call shape [`QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12856):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4016) · [LMX adapter: document.lm2:12839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12839)
+  **Implementation in header:** [qcbor_encode.h:4016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4016) · [LMX adapter: document.lm2:12838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12838)
 
-  Source: [qcbor_encode.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1534) · [LMX adapter: document.lm2:12839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12839)
+  Source: [qcbor_encode.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1534) · [LMX adapter: document.lm2:12838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12838)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2c5c1eb91c14e6ba).
 
@@ -1511,17 +1511,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12036)
+- [`document.binary\QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12035)
 
-  **Call shape [`QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12036):**
+  **Call shape [`QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12035):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4006) · [LMX adapter: document.lm2:12018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12018)
+  **Implementation in header:** [qcbor_encode.h:4006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4006) · [LMX adapter: document.lm2:12017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12017)
 
-  Source: [qcbor_encode.h:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1528) · [LMX adapter: document.lm2:12018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12018)
+  Source: [qcbor_encode.h:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1528) · [LMX adapter: document.lm2:12017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12017)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0544e969399f74e6).
 
@@ -1529,17 +1529,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12816)
+- [`document.binary\QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12815)
 
-  **Call shape [`QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12816):**
+  **Call shape [`QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12815):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3422) · [LMX adapter: document.lm2:12802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12802)
+  **Implementation in header:** [qcbor_encode.h:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3422) · [LMX adapter: document.lm2:12801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12801)
 
-  Source: [qcbor_encode.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1164) · [LMX adapter: document.lm2:12802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12802)
+  Source: [qcbor_encode.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1164) · [LMX adapter: document.lm2:12801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12801)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0932281b956ed610).
 
@@ -1547,17 +1547,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11995)
+- [`document.binary\QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11994)
 
-  **Call shape [`QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11995):**
+  **Call shape [`QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11994):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3406) · [LMX adapter: document.lm2:11981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11981)
+  **Implementation in header:** [qcbor_encode.h:3406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3406) · [LMX adapter: document.lm2:11980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11980)
 
-  Source: [qcbor_encode.h:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1156) · [LMX adapter: document.lm2:11981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11981)
+  Source: [qcbor_encode.h:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1156) · [LMX adapter: document.lm2:11980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11980)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d48f6656486f4ed6).
 
@@ -1565,17 +1565,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12902)
+- [`document.binary\QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12901)
 
-  **Call shape [`QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12902):**
+  **Call shape [`QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12901):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3332) · [LMX adapter: document.lm2:12891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12891)
+  **Implementation in header:** [qcbor_encode.h:3332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3332) · [LMX adapter: document.lm2:12890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12890)
 
-  Source: [qcbor_encode.h:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1121) · [LMX adapter: document.lm2:12891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12891)
+  Source: [qcbor_encode.h:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1121) · [LMX adapter: document.lm2:12890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12890)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_bd3164b3a6d4b966).
 
@@ -1583,17 +1583,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12081)
+- [`document.binary\QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12080)
 
-  **Call shape [`QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12081):**
+  **Call shape [`QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12080):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3318) · [LMX adapter: document.lm2:12070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12070)
+  **Implementation in header:** [qcbor_encode.h:3318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3318) · [LMX adapter: document.lm2:12069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12069)
 
-  Source: [qcbor_encode.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1114) · [LMX adapter: document.lm2:12070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12070)
+  Source: [qcbor_encode.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1114) · [LMX adapter: document.lm2:12069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_00bb7e43f37c89d1).
 
@@ -1601,17 +1601,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12769)
+- [`document.binary\QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12768)
 
-  **Call shape [`QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12769):**
+  **Call shape [`QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12768):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel input_uTagRequirement input_MIMEData)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3908) · [LMX adapter: document.lm2:12759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12759)
+  **Implementation in header:** [qcbor_encode.h:3908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3908) · [LMX adapter: document.lm2:12758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12758)
 
-  Source: [qcbor_encode.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1450) · [LMX adapter: document.lm2:12759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12759)
+  Source: [qcbor_encode.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1450) · [LMX adapter: document.lm2:12758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b9eb0d9d2734316d).
 
@@ -1619,17 +1619,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11948)
+- [`document.binary\QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11947)
 
-  **Call shape [`QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11948):**
+  **Call shape [`QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11947):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MIMEData)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3898) · [LMX adapter: document.lm2:11938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11938)
+  **Implementation in header:** [qcbor_encode.h:3898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3898) · [LMX adapter: document.lm2:11937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11937)
 
-  Source: [qcbor_encode.h:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1444) · [LMX adapter: document.lm2:11938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11938)
+  Source: [qcbor_encode.h:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1444) · [LMX adapter: document.lm2:11937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11937)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cc7195ca69a186e1).
 
@@ -1637,17 +1637,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12733)
+- [`document.binary\QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12732)
 
-  **Call shape [`QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12733):**
+  **Call shape [`QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12732):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3256) · [LMX adapter: document.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12723)
+  **Implementation in header:** [qcbor_encode.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3256) · [LMX adapter: document.lm2:12722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12722)
 
-  Source: [qcbor_encode.h:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1060) · [LMX adapter: document.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12723)
+  Source: [qcbor_encode.h:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1060) · [LMX adapter: document.lm2:12722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_830f5bc244fe9a88).
 
@@ -1655,17 +1655,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11912)
+- [`document.binary\QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11911)
 
-  **Call shape [`QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11912):**
+  **Call shape [`QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11911):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3246) · [LMX adapter: document.lm2:11902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11902)
+  **Implementation in header:** [qcbor_encode.h:3246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3246) · [LMX adapter: document.lm2:11901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11901)
 
-  Source: [qcbor_encode.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1054) · [LMX adapter: document.lm2:11902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11902)
+  Source: [qcbor_encode.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1054) · [LMX adapter: document.lm2:11901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11901)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ea6b018e598b18a9).
 
@@ -1673,17 +1673,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12741)
+- [`document.binary\QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12740)
 
-  **Call shape [`QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12741):**
+  **Call shape [`QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12740):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3196) · [LMX adapter: document.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12723)
+  **Implementation in header:** [qcbor_encode.h:3196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3196) · [LMX adapter: document.lm2:12722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12722)
 
-  Source: [qcbor_encode.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1020) · [LMX adapter: document.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12723)
+  Source: [qcbor_encode.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1020) · [LMX adapter: document.lm2:12722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9798afdfb6834e41).
 
@@ -1691,17 +1691,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11920)
+- [`document.binary\QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11919)
 
-  **Call shape [`QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11920):**
+  **Call shape [`QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11919):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3186) · [LMX adapter: document.lm2:11902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11902)
+  **Implementation in header:** [qcbor_encode.h:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3186) · [LMX adapter: document.lm2:11901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11901)
 
-  Source: [qcbor_encode.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1014) · [LMX adapter: document.lm2:11902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11902)
+  Source: [qcbor_encode.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1014) · [LMX adapter: document.lm2:11901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11901)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_acf9068428c074a6).
 
@@ -1709,17 +1709,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12783)
+- [`document.binary\QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12782)
 
-  **Call shape [`QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12783):**
+  **Call shape [`QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12782):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_uTagRequirement input_Regex)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3853) · [LMX adapter: document.lm2:12773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12773)
+  **Implementation in header:** [qcbor_encode.h:3853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3853) · [LMX adapter: document.lm2:12772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12772)
 
-  Source: [qcbor_encode.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1404) · [LMX adapter: document.lm2:12773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12773)
+  Source: [qcbor_encode.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1404) · [LMX adapter: document.lm2:12772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12772)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_61a5a3fc23665851).
 
@@ -1727,17 +1727,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11962)
+- [`document.binary\QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11961)
 
-  **Call shape [`QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11962):**
+  **Call shape [`QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11961):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Regex)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3843) · [LMX adapter: document.lm2:11952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11952)
+  **Implementation in header:** [qcbor_encode.h:3843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3843) · [LMX adapter: document.lm2:11951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11951)
 
-  Source: [qcbor_encode.h:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1398) · [LMX adapter: document.lm2:11952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11952)
+  Source: [qcbor_encode.h:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1398) · [LMX adapter: document.lm2:11951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5460369e61ce1a73).
 
@@ -1745,17 +1745,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12797)
+- [`document.binary\QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12796)
 
-  **Call shape [`QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12797):**
+  **Call shape [`QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12796):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uTagRequirement input_URI)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3685) · [LMX adapter: document.lm2:12787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12787)
+  **Implementation in header:** [qcbor_encode.h:3685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3685) · [LMX adapter: document.lm2:12786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12786)
 
-  Source: [qcbor_encode.h:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1307) · [LMX adapter: document.lm2:12787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12787)
+  Source: [qcbor_encode.h:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1307) · [LMX adapter: document.lm2:12786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12786)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cf888e74f3f54918).
 
@@ -1763,17 +1763,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11976)
+- [`document.binary\QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11975)
 
-  **Call shape [`QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11976):**
+  **Call shape [`QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11975):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_URI)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3675) · [LMX adapter: document.lm2:11966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11966)
+  **Implementation in header:** [qcbor_encode.h:3675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3675) · [LMX adapter: document.lm2:11965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11965)
 
-  Source: [qcbor_encode.h:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1301) · [LMX adapter: document.lm2:11966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11966)
+  Source: [qcbor_encode.h:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1301) · [LMX adapter: document.lm2:11965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11965)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d9d8366878588873).
 
@@ -1781,19 +1781,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11577)
+- [`document.binary\QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11576)
 
   Use QCBOREncode_AddTextToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11577):**
+  **Call shape [`QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11576):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2756) · [LMX adapter: document.lm2:11568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11568)
+  **Implementation in header:** [qcbor_encode.h:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2756) · [LMX adapter: document.lm2:11567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11567)
 
-  Source: [qcbor_encode.h:2238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2238) · [LMX adapter: document.lm2:11568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11568) · [qcbor_encode.h:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2240) · [LMX adapter: document.lm2:11568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11568)
+  Source: [qcbor_encode.h:2238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2238) · [LMX adapter: document.lm2:11567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11567) · [qcbor_encode.h:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2240) · [LMX adapter: document.lm2:11567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c0e5a0811fc63ad3).
 
@@ -1801,17 +1801,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12463)
+- [`document.binary\QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12462)
 
-  **Call shape [`QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12463):**
+  **Call shape [`QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12462):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2762) · [LMX adapter: document.lm2:12455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12455)
+  **Implementation in header:** [qcbor_encode.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2762) · [LMX adapter: document.lm2:12454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12454)
 
-  Source: [qcbor_encode.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-608) · [LMX adapter: document.lm2:12455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12455)
+  Source: [qcbor_encode.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-608) · [LMX adapter: document.lm2:12454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e0d69865a7ced0e8).
 
@@ -1819,17 +1819,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11584)
+- [`document.binary\QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11583)
 
-  **Call shape [`QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11584):**
+  **Call shape [`QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11583):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2747) · [LMX adapter: document.lm2:11568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11568)
+  **Implementation in header:** [qcbor_encode.h:2747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2747) · [LMX adapter: document.lm2:11567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11567)
 
-  Source: [qcbor_encode.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-605) · [LMX adapter: document.lm2:11568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11568)
+  Source: [qcbor_encode.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-605) · [LMX adapter: document.lm2:11567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4e8ea98c25ae7037).
 
@@ -1837,19 +1837,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11868)
+- [`document.binary\QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11867)
 
   Use QCBOREncode_AddUInt64ToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11868):**
+  **Call shape [`QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11867):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_uNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2725) · [LMX adapter: document.lm2:11859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11859)
+  **Implementation in header:** [qcbor_encode.h:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2725) · [LMX adapter: document.lm2:11858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11858)
 
-  Source: [qcbor_encode.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2234) · [LMX adapter: document.lm2:11859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11859) · [qcbor_encode.h:2236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2236) · [LMX adapter: document.lm2:11859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11859)
+  Source: [qcbor_encode.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2234) · [LMX adapter: document.lm2:11858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11858) · [qcbor_encode.h:2236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2236) · [LMX adapter: document.lm2:11858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2a7477cfbf939be3).
 
@@ -1857,17 +1857,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12696)
+- [`document.binary\QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12695)
 
-  **Call shape [`QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12696):**
+  **Call shape [`QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12695):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_uNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2731) · [LMX adapter: document.lm2:12688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12688)
+  **Implementation in header:** [qcbor_encode.h:2731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2731) · [LMX adapter: document.lm2:12687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12687)
 
-  Source: [qcbor_encode.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-560) · [LMX adapter: document.lm2:12688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12688)
+  Source: [qcbor_encode.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-560) · [LMX adapter: document.lm2:12687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c53bdad16b9fc2a7).
 
@@ -1875,17 +1875,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11875)
+- [`document.binary\QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11874)
 
-  **Call shape [`QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11875):**
+  **Call shape [`QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11874):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel input_uNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2716) · [LMX adapter: document.lm2:11859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11859)
+  **Implementation in header:** [qcbor_encode.h:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2716) · [LMX adapter: document.lm2:11858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11858)
 
-  Source: [qcbor_encode.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-557) · [LMX adapter: document.lm2:11859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11859)
+  Source: [qcbor_encode.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-557) · [LMX adapter: document.lm2:11858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b096d533959ae064).
 
@@ -1893,19 +1893,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11597)
+- [`document.binary\QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11596)
 
   Use QCBOREncode_AddTURIToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11597):**
+  **Call shape [`QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11596):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3701) · [LMX adapter: document.lm2:11588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11588)
+  **Implementation in header:** [qcbor_encode.h:3701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3701) · [LMX adapter: document.lm2:11587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11587)
 
-  Source: [qcbor_encode.h:2414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2414) · [LMX adapter: document.lm2:11588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11588) · [qcbor_encode.h:2416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2416) · [LMX adapter: document.lm2:11588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11588)
+  Source: [qcbor_encode.h:2414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2414) · [LMX adapter: document.lm2:11587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11587) · [qcbor_encode.h:2416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2416) · [LMX adapter: document.lm2:11587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_12547a8e4ecf438f).
 
@@ -1913,19 +1913,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12476)
+- [`document.binary\QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12475)
 
   Use QCBOREncode_AddTURIToMapN() instead
 
-  **Call shape [`QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12476):**
+  **Call shape [`QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12475):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3709) · [LMX adapter: document.lm2:12467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12467)
+  **Implementation in header:** [qcbor_encode.h:3709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3709) · [LMX adapter: document.lm2:12466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12466)
 
-  Source: [qcbor_encode.h:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2418) · [LMX adapter: document.lm2:12467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12467) · [qcbor_encode.h:2420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2420) · [LMX adapter: document.lm2:12467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12467)
+  Source: [qcbor_encode.h:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2418) · [LMX adapter: document.lm2:12466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12466) · [qcbor_encode.h:2420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2420) · [LMX adapter: document.lm2:12466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12466)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_dd9b9a85a45f2216).
 
@@ -1933,19 +1933,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11358)
+- [`document.binary\QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11357)
 
   Use QCBOREncode_AddUndefToMapSZ() instead
 
-  **Call shape [`QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11358):**
+  **Call shape [`QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11357):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4139) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4139) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:2506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2506) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338) · [qcbor_encode.h:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2508) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:2506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2506) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337) · [qcbor_encode.h:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2508) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_85a1eb30673ab3bf).
 
@@ -1953,17 +1953,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L12286)
+- [`document.binary\QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L12285)
 
-  **Call shape [`QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L12286):**
+  **Call shape [`QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L12285):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4145) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  **Implementation in header:** [qcbor_encode.h:4145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4145) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
-  Source: [qcbor_encode.h:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1603) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  Source: [qcbor_encode.h:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1603) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ac918d3a4ad4e8a8).
 
@@ -1971,17 +1971,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11364)
+- [`document.binary\QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11363)
 
-  **Call shape [`QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11364):**
+  **Call shape [`QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11363):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4132) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4132) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:1600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1600) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:1600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1600) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_084b8200a1c96fcd).
 
@@ -1989,19 +1989,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11371)
+- [`document.binary\QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11370)
 
   Use QCBOREncode_BstrWrapInMapSZ() instead
 
-  **Call shape [`QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11371):**
+  **Call shape [`QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11370):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4304) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4304) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:2534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2534) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338) · [qcbor_encode.h:2536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2536) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:2534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2534) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337) · [qcbor_encode.h:2536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2536) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_900b5474c33caa54).
 
@@ -2009,17 +2009,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12292)
+- [`document.binary\QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12291)
 
-  **Call shape [`QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12292):**
+  **Call shape [`QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12291):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4310) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  **Implementation in header:** [qcbor_encode.h:4310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4310) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
-  Source: [qcbor_encode.h:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1883) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  Source: [qcbor_encode.h:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1883) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f4d41619faf0b2ed).
 
@@ -2027,17 +2027,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11377)
+- [`document.binary\QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11376)
 
-  **Call shape [`QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11377):**
+  **Call shape [`QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11376):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4297) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4297) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:1880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1880) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:1880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1880) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_256893b4f4da49a1).
 
@@ -2045,11 +2045,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L14135)
+- [`document.binary\QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L14134)
 
   Close an open array.
 
-  **Call shape [`QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L14135):**
+  **Call shape [`QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L14134):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
@@ -2067,9 +2067,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:4180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4180) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4180) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1681) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1703) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1681) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1703) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d33c3a9638e20e49).
 
@@ -2077,19 +2077,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14142)
+- [`document.binary\QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14141)
 
   Close an open indefinite length array.
 
-  **Call shape [`QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14142):**
+  **Call shape [`QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14141):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4248) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4248) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1795) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1804) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1795) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1804) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7211e07611f448e8).
 
@@ -2097,17 +2097,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13017)
+- [`document.binary\QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13016)
 
-  **Call shape [`QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13017):**
+  **Call shape [`QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13016):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4317) · [LMX adapter: document.lm2:13011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13011)
+  **Implementation in header:** [qcbor_encode.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4317) · [LMX adapter: document.lm2:13010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13010)
 
-  Source: [qcbor_encode.h:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1925) · [LMX adapter: document.lm2:13011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13011)
+  Source: [qcbor_encode.h:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1925) · [LMX adapter: document.lm2:13010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13010)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c615c401475ca0bd).
 
@@ -2115,11 +2115,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L12956)
+- [`document.binary\QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L12955)
 
   Close a wrapping bstr.
 
-  **Call shape [`QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L12956):**
+  **Call shape [`QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L12955):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHead input_pWrappedCBOR)
@@ -2127,7 +2127,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-926)
 
-  Source: [qcbor_encode.h:1886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1886) · [LMX adapter: document.lm2:12935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12935) · [qcbor_encode.h:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1922) · [LMX adapter: document.lm2:12935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12935)
+  Source: [qcbor_encode.h:1886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1886) · [LMX adapter: document.lm2:12934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12934) · [qcbor_encode.h:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1922) · [LMX adapter: document.lm2:12934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0ae4a9b3b9e4e298).
 
@@ -2135,11 +2135,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L13047)
+- [`document.binary\QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L13046)
 
   Close out a byte string written directly to encoded output.
 
-  **Call shape [`QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L13047):**
+  **Call shape [`QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L13046):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
@@ -2147,7 +2147,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1019)
 
-  Source: [qcbor_encode.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-936) · [LMX adapter: document.lm2:13037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13037) · [qcbor_encode.h:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-951) · [LMX adapter: document.lm2:13037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13037)
+  Source: [qcbor_encode.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-936) · [LMX adapter: document.lm2:13036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13036) · [qcbor_encode.h:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-951) · [LMX adapter: document.lm2:13036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13036)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_260e624667ba42cc).
 
@@ -2155,11 +2155,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L14151)
+- [`document.binary\QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L14150)
 
   Close an open map.
 
-  **Call shape [`QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L14151):**
+  **Call shape [`QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L14150):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
@@ -2177,9 +2177,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:4213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4213) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4213) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1749) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1770) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1749) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1770) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_87056016a159aa6f).
 
@@ -2187,19 +2187,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14158)
+- [`document.binary\QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14157)
 
   Close an open indefinite length map.
 
-  **Call shape [`QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14158):**
+  **Call shape [`QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14157):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4284) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4284) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1831) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1840) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1831) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1840) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f75c89fbe4b39e21).
 
@@ -2207,11 +2207,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L14165)
+- [`document.binary\QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L14164)
 
   Indicates that the next items added are in an array.
 
-  **Call shape [`QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L14165):**
+  **Call shape [`QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L14164):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
@@ -2248,9 +2248,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:4153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4153) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4153) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1638) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1672) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1638) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1672) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b0e45de2f7f5a22f).
 
@@ -2286,15 +2286,15 @@ An encoder writes values and container boundaries in sequence. Close each array 
           document.binary\QCBOREncode_AddInt64(@encoder, 7)
           document.binary\QCBOREncode_AddInt64(@encoder, -2)
           document.binary\QCBOREncode_CloseArray(@encoder)
-          Standard\assert(document.binary\QCBOREncode_Finish(@encoder, @encoded) = QcborNative.QCBOR_SUCCESS())
-          Standard\assert(encoded\len = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
-          document.binary\QCBORDecode_Init(@decoder, encoded, QcborNative.QCBOR_DECODE_MODE_NORMAL())
+          standard.assert(document.binary\QCBOREncode_Finish(@encoder, @encoded) = storage_extra_qcbor.QCBOR_SUCCESS())
+          standard.assert(encoded\len = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
+          document.binary\QCBORDecode_Init(@decoder, encoded, storage_extra_qcbor.QCBOR_DECODE_MODE_NORMAL())
           document.binary\QCBORDecode_EnterArray(@decoder, 0)
           document.binary\QCBORDecode_GetInt64(@decoder, @first)
           document.binary\QCBORDecode_GetInt64(@decoder, @second)
           document.binary\QCBORDecode_ExitArray(@decoder)
-          Standard\assert(document.binary\QCBORDecode_Finish(@decoder) = QcborNative.QCBOR_SUCCESS() && first = 7 && second = -2)
-          Standard\puts("QCBOR array: 7, -2; 3 bytes")
+          standard.assert(document.binary\QCBORDecode_Finish(@decoder) = storage_extra_qcbor.QCBOR_SUCCESS() && first = 7 && second = -2)
+          standard.puts("QCBOR array: 7, -2; 3 bytes")
           return: 0
   ```
 
@@ -2302,19 +2302,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_qcbor_array.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_qcbor_array.lm3&lang=en&ref=main#line-1)
 
-- [`document.binary\QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11384)
+- [`document.binary\QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11383)
 
   Use QCBOREncode_OpenArrayInMapSZ() instead
 
-  **Call shape [`QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11384):**
+  **Call shape [`QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11383):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4166) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4166) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2516) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338) · [qcbor_encode.h:2518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2518) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2516) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337) · [qcbor_encode.h:2518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2518) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2e086e284890ef6d).
 
@@ -2322,17 +2322,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L12298)
+- [`document.binary\QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L12297)
 
-  **Call shape [`QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L12298):**
+  **Call shape [`QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L12297):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4173) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  **Implementation in header:** [qcbor_encode.h:4173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4173) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
-  Source: [qcbor_encode.h:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1678) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  Source: [qcbor_encode.h:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1678) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_23e24a24707fa930).
 
@@ -2340,17 +2340,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11390)
+- [`document.binary\QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11389)
 
-  **Call shape [`QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11390):**
+  **Call shape [`QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11389):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4159) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4159) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1675) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1675) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_228fb5fe1e89db6e).
 
@@ -2358,19 +2358,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14173)
+- [`document.binary\QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14172)
 
   Indicates that the next items added are in an indefinite length array.
 
-  **Call shape [`QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14173):**
+  **Call shape [`QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14172):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4219) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4219) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1773) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1784) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1773) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1784) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0c95333196e102bb).
 
@@ -2378,19 +2378,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11397)
+- [`document.binary\QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11396)
 
   Use QCBOREncode_OpenArrayIndefiniteLengthInMapSZ() instead
 
-  **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11397):**
+  **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11396):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4233) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4233) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:2524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2524) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338) · [qcbor_encode.h:2526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2526) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:2524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2524) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337) · [qcbor_encode.h:2526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2526) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_15d20460473dbe26).
 
@@ -2398,17 +2398,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12304)
+- [`document.binary\QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12303)
 
-  **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12304):**
+  **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12303):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx input_nLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4240) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  **Implementation in header:** [qcbor_encode.h:4240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4240) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
-  Source: [qcbor_encode.h:1791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1791) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  Source: [qcbor_encode.h:1791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1791) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_608b0c7f1bef3437).
 
@@ -2416,17 +2416,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11403)
+- [`document.binary\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11402)
 
-  **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11403):**
+  **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11402):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4225) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4225) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:1787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1787) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:1787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1787) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1f07b21e5bb87a3a).
 
@@ -2434,11 +2434,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12979)
+- [`document.binary\QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12978)
 
   Set up to write a byte string value directly to encoded output.
 
-  **Call shape [`QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12979):**
+  **Call shape [`QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12978):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
@@ -2453,7 +2453,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-998)
 
-  Source: [qcbor_encode.c:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-994) · [qcbor_encode.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-891) · [LMX adapter: document.lm2:12961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12961)
+  Source: [qcbor_encode.c:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-994) · [qcbor_encode.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-891) · [LMX adapter: document.lm2:12960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0b32c8334303ff3f).
 
@@ -2461,17 +2461,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L12683)
+- [`document.binary\QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L12682)
 
-  **Call shape [`QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L12683):**
+  **Call shape [`QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L12682):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_pPlace)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3082) · [LMX adapter: document.lm2:12675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12675)
+  **Implementation in header:** [qcbor_encode.h:3082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3082) · [LMX adapter: document.lm2:12674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12674)
 
-  Source: [qcbor_encode.h:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-931) · [LMX adapter: document.lm2:12675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12675)
+  Source: [qcbor_encode.h:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-931) · [LMX adapter: document.lm2:12674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12674)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d3d3fc87c4e65db8).
 
@@ -2479,17 +2479,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11854)
+- [`document.binary\QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11853)
 
-  **Call shape [`QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11854):**
+  **Call shape [`QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11853):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel input_pPlace)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3073) · [LMX adapter: document.lm2:11846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11846)
+  **Implementation in header:** [qcbor_encode.h:3073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3073) · [LMX adapter: document.lm2:11845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11845)
 
-  Source: [qcbor_encode.h:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-926) · [LMX adapter: document.lm2:11846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11846)
+  Source: [qcbor_encode.h:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-926) · [LMX adapter: document.lm2:11845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11845)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8a360af2297c9be3).
 
@@ -2497,11 +2497,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L14184)
+- [`document.binary\QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L14183)
 
   Indicates that the next items added are in a map.
 
-  **Call shape [`QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L14184):**
+  **Call shape [`QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L14183):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
@@ -2524,9 +2524,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4187) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4187) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1708) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1740) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1708) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1740) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_51161fbcc30cd078).
 
@@ -2534,19 +2534,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11410)
+- [`document.binary\QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11409)
 
   Use QCBOREncode_OpenMapInMapSZ() instead
 
-  **Call shape [`QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11410):**
+  **Call shape [`QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11409):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4200) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4200) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:2520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2520) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338) · [qcbor_encode.h:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2522) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:2520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2520) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337) · [qcbor_encode.h:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2522) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_869021cfab6248c7).
 
@@ -2554,17 +2554,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12310)
+- [`document.binary\QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12309)
 
-  **Call shape [`QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12310):**
+  **Call shape [`QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12309):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4206) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  **Implementation in header:** [qcbor_encode.h:4206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4206) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
-  Source: [qcbor_encode.h:1746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1746) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  Source: [qcbor_encode.h:1746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1746) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_57fefece97acf1b9).
 
@@ -2572,17 +2572,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416)
+- [`document.binary\QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11415)
 
-  **Call shape [`QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416):**
+  **Call shape [`QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11415):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4193) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4193) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1743) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1743) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fca7b389d6e51444).
 
@@ -2590,11 +2590,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14192)
+- [`document.binary\QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14191)
 
   Indicates that the next items added are in an indefinite length map.
 
-  **Call shape [`QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14192):**
+  **Call shape [`QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14191):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
@@ -2613,9 +2613,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   The next pass skips the call. Set the flag again when the settings change.
 
-  **Implementation in header:** [qcbor_encode.h:4255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4255) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4255) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1807) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1818) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1807) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1818) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f5c16c4e87434922).
 
@@ -2623,19 +2623,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11423)
+- [`document.binary\QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11422)
 
   Use QCBOREncode_OpenMapIndefiniteLengthInMapSZ() instead
 
-  **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11423):**
+  **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11422):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4269) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4269) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2529) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338) · [qcbor_encode.h:2531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2531) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2529) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337) · [qcbor_encode.h:2531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2531) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_85f142e38ab6e7cc).
 
@@ -2643,17 +2643,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12316)
+- [`document.binary\QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12315)
 
-  **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12316):**
+  **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12315):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input_nLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4276) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  **Implementation in header:** [qcbor_encode.h:4276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4276) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
-  Source: [qcbor_encode.h:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1825) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
+  Source: [qcbor_encode.h:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1825) · [LMX adapter: document.lm2:12273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6e90be68541a1f51).
 
@@ -2661,17 +2661,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11429)
+- [`document.binary\QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11428)
 
-  **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11429):**
+  **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11428):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4261) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  **Implementation in header:** [qcbor_encode.h:4261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4261) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
-  Source: [qcbor_encode.h:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1821) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
+  Source: [qcbor_encode.h:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1821) · [LMX adapter: document.lm2:11337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_aaadf5865a951636).
 
@@ -2679,11 +2679,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13110)
+- [`document.binary\QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13109)
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape [`QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13110):**
+  **Call shape [`QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13109):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajorType)
@@ -2691,7 +2691,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-915)
 
-  Source: [qcbor_encode.h:2591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2591) · [LMX adapter: document.lm2:13103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13103) · [qcbor_encode.h:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2593) · [LMX adapter: document.lm2:13103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13103)
+  Source: [qcbor_encode.h:2591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2591) · [LMX adapter: document.lm2:13102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13102) · [qcbor_encode.h:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2593) · [LMX adapter: document.lm2:13102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6f3c03d3c34312da).
 
@@ -2699,11 +2699,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13117)
+- [`document.binary\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13116)
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape [`QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13117):**
+  **Call shape [`QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13116):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
@@ -2711,7 +2711,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1042)
 
-  Source: [qcbor_encode.h:2597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2597) · [LMX adapter: document.lm2:13103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13103) · [qcbor_encode.h:2599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2599) · [LMX adapter: document.lm2:13103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13103)
+  Source: [qcbor_encode.h:2597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2597) · [LMX adapter: document.lm2:13102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13102) · [qcbor_encode.h:2599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2599) · [LMX adapter: document.lm2:13102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_406f978d99005a8f).
 
@@ -2719,11 +2719,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13124)
+- [`document.binary\QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13123)
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape [`QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13124):**
+  **Call shape [`QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13123):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajorType)
@@ -2731,7 +2731,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-752)
 
-  Source: [qcbor_encode.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2579) · [LMX adapter: document.lm2:13103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13103) · [qcbor_encode.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2581) · [LMX adapter: document.lm2:13103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13103)
+  Source: [qcbor_encode.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2579) · [LMX adapter: document.lm2:13102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13102) · [qcbor_encode.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2581) · [LMX adapter: document.lm2:13102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fd49c6f2eb2ab14c).
 
@@ -2739,11 +2739,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13131)
+- [`document.binary\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13130)
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape [`QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13131):**
+  **Call shape [`QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13130):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
@@ -2751,7 +2751,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-797)
 
-  Source: [qcbor_encode.h:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2585) · [LMX adapter: document.lm2:13103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13103) · [qcbor_encode.h:2587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2587) · [LMX adapter: document.lm2:13103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13103)
+  Source: [qcbor_encode.h:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2585) · [LMX adapter: document.lm2:13102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13102) · [qcbor_encode.h:2587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2587) · [LMX adapter: document.lm2:13102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_44627be16f57cc3d).
 
@@ -2759,11 +2759,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15638)
+- [`document.binary\cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15637)
 
   Closes the CBOR container (array or map) provided by `containerEncoder` and updates the CBOR stream provided by `encoder.` Both parameters must be the same as were passed to cbor_encoder_create_array() or cbor_encoder_create_map().
 
-  **Call shape [`cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15638):**
+  **Call shape [`cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15637):**
 
   ```lm2
   document.binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
@@ -2782,7 +2782,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-580)
 
-  Source: [cborencoder.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-568) · [cbor.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-272) · [LMX adapter: document.lm2:15628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15628)
+  Source: [cborencoder.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-568) · [cbor.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-272) · [LMX adapter: document.lm2:15627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15627)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_ff38cfdaaceea25a).
 
@@ -2790,9 +2790,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15644)
+- [`document.binary\cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15643)
 
-  **Call shape [`cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15644):**
+  **Call shape [`cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15643):**
 
   ```lm2
   document.binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
@@ -2818,7 +2818,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder_close_container_checked.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_close_container_checked.c&lang=en#line-48)
 
-  Source: [cborencoder_close_container_checked.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_close_container_checked.c&lang=en#line-34) · [cbor.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-273) · [LMX adapter: document.lm2:15628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15628)
+  Source: [cborencoder_close_container_checked.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_close_container_checked.c&lang=en#line-34) · [cbor.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-273) · [LMX adapter: document.lm2:15627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15627)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_3be371876f420812).
 
@@ -2826,11 +2826,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1905)
+- [`document.binary\cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1904)
 
   Writes an array to the backend.
 
-  **Call shape [`cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1905):**
+  **Call shape [`cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1904):**
 
   ```lm2
   document.binary\cmp\cmp_write_array(input_ctx input_size)
@@ -2838,7 +2838,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1292)
 
-  Source: [cmp.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-220) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896) · [cmp.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-221) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+  Source: [cmp.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-220) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895) · [cmp.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-221) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_798f82f9d92ebb39).
 
@@ -2859,25 +2859,25 @@ An encoder writes values and container boundaries in sequence. Close each array 
   CmpMessagepack:
       return: int
       run:
-          file :@Standard\File Standard\tmpfile()
+          file :@standard.File standard.tmpfile()
           document.binary\cmp\cmp_ctx_t: writer reader
           uint32_t:
               count := 0
               capacity := 8
           number :int32_t 0
           text :[8]char
-          Standard\assert(file != 0)
-          document.binary\cmp_init(@writer, file, CmpNative.readerCallback(), CmpNative.skipCallback(), CmpNative.writerCallback())
-          Standard\assert(document.binary\cmp_write_array(@writer, 2))
-          Standard\assert(document.binary\cmp_write_integer(@writer, -7))
-          Standard\assert(document.binary\cmp_write_str(@writer, "ok", 2))
-          Standard\rewind(file)
-          document.binary\cmp_init(@reader, file, CmpNative.readerCallback(), CmpNative.skipCallback(), CmpNative.writerCallback())
-          Standard\assert(document.binary\cmp_read_array(@reader, @count) && count = 2)
-          Standard\assert(document.binary\cmp_read_int(@reader, @number) && number = -7)
-          Standard\assert(document.binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && Standard\strcmp(@text[0], "ok") = 0)
-          Standard\assert(Standard\fclose(file) = 0)
-          Standard\puts("MessagePack: [-7, ok]")
+          standard.assert(file != 0)
+          document.binary\cmp_init(@writer, file, archives_cmp.readerCallback(), archives_cmp.skipCallback(), archives_cmp.writerCallback())
+          standard.assert(document.binary\cmp_write_array(@writer, 2))
+          standard.assert(document.binary\cmp_write_integer(@writer, -7))
+          standard.assert(document.binary\cmp_write_str(@writer, "ok", 2))
+          standard.rewind(file)
+          document.binary\cmp_init(@reader, file, archives_cmp.readerCallback(), archives_cmp.skipCallback(), archives_cmp.writerCallback())
+          standard.assert(document.binary\cmp_read_array(@reader, @count) && count = 2)
+          standard.assert(document.binary\cmp_read_int(@reader, @number) && number = -7)
+          standard.assert(document.binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && standard.strcmp(@text[0], "ok") = 0)
+          standard.assert(standard.fclose(file) = 0)
+          standard.puts("MessagePack: [-7, ok]")
           return: 0
   ```
 
@@ -2885,9 +2885,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cmp_messagepack.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cmp_messagepack.lm3&lang=en&ref=main#line-1)
 
-- [`document.binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1856)
+- [`document.binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1855)
 
-  **Call shape [`cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1856):**
+  **Call shape [`cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1855):**
 
   ```lm2
   document.binary\cmp\cmp_write_array16(input_ctx input_size)
@@ -2895,7 +2895,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1266)
 
-  Source: [cmp.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-439) · [LMX adapter: document.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1848)
+  Source: [cmp.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-439) · [LMX adapter: document.lm2:1847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1847)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_aa08e38259e058c3).
 
@@ -2903,9 +2903,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document.binary\cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1912)
+- [`document.binary\cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1911)
 
-  **Call shape [`cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1912):**
+  **Call shape [`cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1911):**
 
   ```lm2
   document.binary\cmp\cmp_write_array32(input_ctx input_size)
@@ -2913,7 +2913,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1279)
 
-  Source: [cmp.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-440) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+  Source: [cmp.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-440) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_c7c04a6f37dcd583).
 
@@ -2931,19 +2931,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 | `uTagRequirement` | A format type or semantic tag. In Protocol Buffers, field_number selects a field and wiretype defines its representation. |
 | `nMantissa`, `Mantissa`, `nBase2Exponent`, `nBase10Exponent`, `bIsNegative`, `BigNumber` | Mantissa, sign and exponent for CBOR big numbers/fractions; Base2 and Base10 variants specify the exponent base. |
 
-- [`document.binary\QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12630)
+- [`document.binary\QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12629)
 
   Use QCBOREncode_AddTBigFloat() instead
 
-  **Call shape [`QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12630):**
+  **Call shape [`QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12629):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_nBase2Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3527) · [LMX adapter: document.lm2:12622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12622)
+  **Implementation in header:** [qcbor_encode.h:3527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3527) · [LMX adapter: document.lm2:12621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12621)
 
-  Source: [qcbor_encode.h:2366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2366) · [LMX adapter: document.lm2:12622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12622) · [qcbor_encode.h:2368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2368) · [LMX adapter: document.lm2:12622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12622)
+  Source: [qcbor_encode.h:2366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2366) · [LMX adapter: document.lm2:12621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12621) · [qcbor_encode.h:2368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2368) · [LMX adapter: document.lm2:12621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8c3310b3d1c98fb6).
 
@@ -2951,19 +2951,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L11322)
+- [`document.binary\QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L11321)
 
   Use QCBOREncode_AddTBigFloatBigNum() instead
 
-  **Call shape [`QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L11322):**
+  **Call shape [`QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L11321):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3620) · [LMX adapter: document.lm2:11311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11311)
+  **Implementation in header:** [qcbor_encode.h:3620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3620) · [LMX adapter: document.lm2:11310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11310)
 
-  Source: [qcbor_encode.h:2386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2386) · [LMX adapter: document.lm2:11311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11311) · [qcbor_encode.h:2388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2388) · [LMX adapter: document.lm2:11311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11311)
+  Source: [qcbor_encode.h:2386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2386) · [LMX adapter: document.lm2:11310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11310) · [qcbor_encode.h:2388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2388) · [LMX adapter: document.lm2:11310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8db36298ed9b31f1).
 
@@ -2971,19 +2971,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L12930)
+- [`document.binary\QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L12929)
 
   Add a standard Boolean.
 
-  **Call shape [`QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L12930):**
+  **Call shape [`QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L12929):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4068) · [LMX adapter: document.lm2:12922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12922)
+  **Implementation in header:** [qcbor_encode.h:4068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4068) · [LMX adapter: document.lm2:12921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12921)
 
-  Source: [qcbor_encode.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1540) · [LMX adapter: document.lm2:12922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12922) · [qcbor_encode.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1551) · [LMX adapter: document.lm2:12922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12922)
+  Source: [qcbor_encode.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1540) · [LMX adapter: document.lm2:12921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12921) · [qcbor_encode.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1551) · [LMX adapter: document.lm2:12921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8163573b9a7410f4).
 
@@ -2991,19 +2991,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12618)
+- [`document.binary\QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12617)
 
   Use QCBOREncode_AddTDecimalFraction() instead
 
-  **Call shape [`QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12618):**
+  **Call shape [`QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12617):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa input_nBase10Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3346) · [LMX adapter: document.lm2:12610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12610)
+  **Implementation in header:** [qcbor_encode.h:3346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3346) · [LMX adapter: document.lm2:12609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12609)
 
-  Source: [qcbor_encode.h:2323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2323) · [LMX adapter: document.lm2:12610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12610) · [qcbor_encode.h:2325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2325) · [LMX adapter: document.lm2:12610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12610)
+  Source: [qcbor_encode.h:2323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2323) · [LMX adapter: document.lm2:12609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12609) · [qcbor_encode.h:2325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2325) · [LMX adapter: document.lm2:12609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_de03b68b2e90f32d).
 
@@ -3011,19 +3011,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L11307)
+- [`document.binary\QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L11306)
 
   Use QCBOREncode_AddTDecimalFractionBigNum() instead
 
-  **Call shape [`QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L11307):**
+  **Call shape [`QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L11306):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3438) · [LMX adapter: document.lm2:11296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11296)
+  **Implementation in header:** [qcbor_encode.h:3438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3438) · [LMX adapter: document.lm2:11295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11295)
 
-  Source: [qcbor_encode.h:2343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2343) · [LMX adapter: document.lm2:11296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11296) · [qcbor_encode.h:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2345) · [LMX adapter: document.lm2:11296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11296)
+  Source: [qcbor_encode.h:2343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2343) · [LMX adapter: document.lm2:11295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11295) · [qcbor_encode.h:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2345) · [LMX adapter: document.lm2:11295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11295)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_67abd936248ab31a).
 
@@ -3031,19 +3031,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12225)
+- [`document.binary\QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12224)
 
   Add a double-precision floating-point number to the encoded output.
 
-  **Call shape [`QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12225):**
+  **Call shape [`QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12224):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2831) · [LMX adapter: document.lm2:12205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12205)
+  **Implementation in header:** [qcbor_encode.h:2831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2831) · [LMX adapter: document.lm2:12204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12204)
 
-  Source: [qcbor_encode.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-630) · [LMX adapter: document.lm2:12205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12205) · [qcbor_encode.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-667) · [LMX adapter: document.lm2:12205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12205)
+  Source: [qcbor_encode.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-630) · [LMX adapter: document.lm2:12204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12204) · [qcbor_encode.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-667) · [LMX adapter: document.lm2:12204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_22e9f0f1c56f8760).
 
@@ -3051,19 +3051,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12234)
+- [`document.binary\QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12233)
 
   Add a double-precision floating-point number without preferred encoding.
 
-  **Call shape [`QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12234):**
+  **Call shape [`QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12233):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2814) · [LMX adapter: document.lm2:12205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12205)
+  **Implementation in header:** [qcbor_encode.h:2814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2814) · [LMX adapter: document.lm2:12204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12204)
 
-  Source: [qcbor_encode.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-699) · [LMX adapter: document.lm2:12205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12205) · [qcbor_encode.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-714) · [LMX adapter: document.lm2:12205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12205)
+  Source: [qcbor_encode.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-699) · [LMX adapter: document.lm2:12204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12204) · [qcbor_encode.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-714) · [LMX adapter: document.lm2:12204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_44f541a9cdb257ab).
 
@@ -3071,19 +3071,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12249)
+- [`document.binary\QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12248)
 
   Add a single-precision floating-point number to the encoded output.
 
-  **Call shape [`QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12249):**
+  **Call shape [`QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12248):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2866) · [LMX adapter: document.lm2:12239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12239)
+  **Implementation in header:** [qcbor_encode.h:2866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2866) · [LMX adapter: document.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12238)
 
-  Source: [qcbor_encode.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-676) · [LMX adapter: document.lm2:12239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12239) · [qcbor_encode.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-690) · [LMX adapter: document.lm2:12239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12239)
+  Source: [qcbor_encode.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-676) · [LMX adapter: document.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12238) · [qcbor_encode.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-690) · [LMX adapter: document.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_599b14a0d22fed9c).
 
@@ -3091,19 +3091,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12258)
+- [`document.binary\QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12257)
 
   Add a single-precision floating-point number without preferred encoding.
 
-  **Call shape [`QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12258):**
+  **Call shape [`QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12257):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2822) · [LMX adapter: document.lm2:12239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12239)
+  **Implementation in header:** [qcbor_encode.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2822) · [LMX adapter: document.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12238)
 
-  Source: [qcbor_encode.h:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-723) · [LMX adapter: document.lm2:12239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12239) · [qcbor_encode.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-738) · [LMX adapter: document.lm2:12239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12239)
+  Source: [qcbor_encode.h:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-723) · [LMX adapter: document.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12238) · [qcbor_encode.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-738) · [LMX adapter: document.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f8379f8076741be0).
 
@@ -3111,11 +3111,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L12343)
+- [`document.binary\QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L12342)
 
   Add a signed 64-bit integer to the encoded output.
 
-  **Call shape [`QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L12343):**
+  **Call shape [`QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L12342):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
@@ -3123,7 +3123,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-585)
 
-  Source: [qcbor_encode.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-489) · [LMX adapter: document.lm2:12320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12320) · [qcbor_encode.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-530) · [LMX adapter: document.lm2:12320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12320)
+  Source: [qcbor_encode.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-489) · [LMX adapter: document.lm2:12319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12319) · [qcbor_encode.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-530) · [LMX adapter: document.lm2:12319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12319)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7d4a38de93f55aba).
 
@@ -3131,19 +3131,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L11177)
+- [`document.binary\QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L11176)
 
   Use QCBOREncode_AddTNegativeBignum() instead
 
-  **Call shape [`QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L11177):**
+  **Call shape [`QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L11176):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3266) · [LMX adapter: document.lm2:11170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11170)
+  **Implementation in header:** [qcbor_encode.h:3266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3266) · [LMX adapter: document.lm2:11169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11169)
 
-  Source: [qcbor_encode.h:2308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2308) · [LMX adapter: document.lm2:11170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11170) · [qcbor_encode.h:2310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2310) · [LMX adapter: document.lm2:11170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11170)
+  Source: [qcbor_encode.h:2308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2308) · [LMX adapter: document.lm2:11169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11169) · [qcbor_encode.h:2310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2310) · [LMX adapter: document.lm2:11169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3ae51b14838e83af).
 
@@ -3151,19 +3151,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L11184)
+- [`document.binary\QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L11183)
 
   Use QCBOREncode_AddTPositiveBignum() instead
 
-  **Call shape [`QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L11184):**
+  **Call shape [`QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L11183):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3206) · [LMX adapter: document.lm2:11170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11170)
+  **Implementation in header:** [qcbor_encode.h:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3206) · [LMX adapter: document.lm2:11169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11169)
 
-  Source: [qcbor_encode.h:2292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2292) · [LMX adapter: document.lm2:11170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11170) · [qcbor_encode.h:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2294) · [LMX adapter: document.lm2:11170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11170)
+  Source: [qcbor_encode.h:2292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2292) · [LMX adapter: document.lm2:11169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11169) · [qcbor_encode.h:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2294) · [LMX adapter: document.lm2:11169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e9d11a8d13690ba7).
 
@@ -3171,11 +3171,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13409)
+- [`document.binary\QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13408)
 
   Add a big floating-point number to the encoded output.
 
-  **Call shape [`QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13409):**
+  **Call shape [`QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13408):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
@@ -3200,9 +3200,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3485) · [LMX adapter: document.lm2:13393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13393)
+  **Implementation in header:** [qcbor_encode.h:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3485) · [LMX adapter: document.lm2:13392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13392)
 
-  Source: [qcbor_encode.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1171) · [LMX adapter: document.lm2:13393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13393) · [qcbor_encode.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1209) · [LMX adapter: document.lm2:13393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13393)
+  Source: [qcbor_encode.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1171) · [LMX adapter: document.lm2:13392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13392) · [qcbor_encode.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1209) · [LMX adapter: document.lm2:13392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b7ba66835d6933f7).
 
@@ -3210,11 +3210,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L13294)
+- [`document.binary\QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L13293)
 
   Add a big floating-point number with a big number mantissa to the encoded output.
 
-  **Call shape [`QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L13294):**
+  **Call shape [`QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L13293):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -3227,9 +3227,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3566) · [LMX adapter: document.lm2:13278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13278)
+  **Implementation in header:** [qcbor_encode.h:3566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3566) · [LMX adapter: document.lm2:13277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13277)
 
-  Source: [qcbor_encode.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1229) · [LMX adapter: document.lm2:13278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13278) · [qcbor_encode.h:1251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1251) · [LMX adapter: document.lm2:13278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13278)
+  Source: [qcbor_encode.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1229) · [LMX adapter: document.lm2:13277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13277) · [qcbor_encode.h:1251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1251) · [LMX adapter: document.lm2:13277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6ed93b9ce87ba9bb).
 
@@ -3237,11 +3237,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13389)
+- [`document.binary\QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13388)
 
   Add a decimal fraction to the encoded output.
 
-  **Call shape [`QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13389):**
+  **Call shape [`QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13388):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
@@ -3270,9 +3270,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3298) · [LMX adapter: document.lm2:13374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13374)
+  **Implementation in header:** [qcbor_encode.h:3298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3298) · [LMX adapter: document.lm2:13373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13373)
 
-  Source: [qcbor_encode.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1067) · [LMX adapter: document.lm2:13374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13374) · [qcbor_encode.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1108) · [LMX adapter: document.lm2:13374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13374)
+  Source: [qcbor_encode.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1067) · [LMX adapter: document.lm2:13373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13373) · [qcbor_encode.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1108) · [LMX adapter: document.lm2:13373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13373)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5541db1b82b5e91a).
 
@@ -3280,11 +3280,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L13274)
+- [`document.binary\QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L13273)
 
   Add a decimal fraction with a big number mantissa to the encoded output.
 
-  **Call shape [`QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L13274):**
+  **Call shape [`QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L13273):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -3297,9 +3297,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3385) · [LMX adapter: document.lm2:13257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13257)
+  **Implementation in header:** [qcbor_encode.h:3385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3385) · [LMX adapter: document.lm2:13256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13256)
 
-  Source: [qcbor_encode.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1128) · [LMX adapter: document.lm2:13257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13257) · [qcbor_encode.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1149) · [LMX adapter: document.lm2:13257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13257)
+  Source: [qcbor_encode.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1128) · [LMX adapter: document.lm2:13256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13256) · [qcbor_encode.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1149) · [LMX adapter: document.lm2:13256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_36cba87e48d12ce3).
 
@@ -3307,11 +3307,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L13183)
+- [`document.binary\QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L13182)
 
   Add a negative big number to the encoded output.
 
-  **Call shape [`QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L13183):**
+  **Call shape [`QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L13182):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
@@ -3337,9 +3337,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3235) · [LMX adapter: document.lm2:13174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13174)
+  **Implementation in header:** [qcbor_encode.h:3235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3235) · [LMX adapter: document.lm2:13173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13173)
 
-  Source: [qcbor_encode.h:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1026) · [LMX adapter: document.lm2:13174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13174) · [qcbor_encode.h:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1049) · [LMX adapter: document.lm2:13174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13174)
+  Source: [qcbor_encode.h:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1026) · [LMX adapter: document.lm2:13173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13173) · [qcbor_encode.h:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1049) · [LMX adapter: document.lm2:13173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_469a5eb2fc0558ed).
 
@@ -3347,11 +3347,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L13191)
+- [`document.binary\QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L13190)
 
   Add a positive big number to the encoded output.
 
-  **Call shape [`QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L13191):**
+  **Call shape [`QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L13190):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
@@ -3376,9 +3376,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3175) · [LMX adapter: document.lm2:13174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13174)
+  **Implementation in header:** [qcbor_encode.h:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3175) · [LMX adapter: document.lm2:13173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13173)
 
-  Source: [qcbor_encode.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-987) · [LMX adapter: document.lm2:13174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13174) · [qcbor_encode.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1009) · [LMX adapter: document.lm2:13174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13174)
+  Source: [qcbor_encode.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-987) · [LMX adapter: document.lm2:13173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13173) · [qcbor_encode.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1009) · [LMX adapter: document.lm2:13173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5c76516daae9f2c8).
 
@@ -3386,11 +3386,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L13060)
+- [`document.binary\QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L13059)
 
   Add an unsigned 64-bit integer to the encoded output.
 
-  **Call shape [`QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L13060):**
+  **Call shape [`QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L13059):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
@@ -3406,9 +3406,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:2709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2709) · [LMX adapter: document.lm2:13052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13052)
+  **Implementation in header:** [qcbor_encode.h:2709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2709) · [LMX adapter: document.lm2:13051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13051)
 
-  Source: [qcbor_encode.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-539) · [LMX adapter: document.lm2:13052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13052) · [qcbor_encode.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-554) · [LMX adapter: document.lm2:13052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13052)
+  Source: [qcbor_encode.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-539) · [LMX adapter: document.lm2:13051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13051) · [qcbor_encode.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-554) · [LMX adapter: document.lm2:13051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13051)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_bfb5b767ddb4cd21).
 
@@ -3416,11 +3416,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12109)
+- [`document.binary\QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12108)
 
   Semi-private function for adding a double with preferred encoding. See qcbor_encode.c
 
-  **Call shape [`QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12109):**
+  **Call shape [`QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12108):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
@@ -3435,7 +3435,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-653)
 
-  Source: [qcbor_encode.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-643) · [qcbor_encode.h:2569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2569) · [LMX adapter: document.lm2:12101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12101)
+  Source: [qcbor_encode.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-643) · [qcbor_encode.h:2569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2569) · [LMX adapter: document.lm2:12100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a8b3ab26eaa1c3a4).
 
@@ -3443,11 +3443,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12122)
+- [`document.binary\QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12121)
 
   Semi-private function for adding a float with preferred encoding. See qcbor_encode.c
 
-  **Call shape [`QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12122):**
+  **Call shape [`QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12121):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
@@ -3462,7 +3462,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-670)
 
-  Source: [qcbor_encode.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-660) · [qcbor_encode.h:2574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2574) · [LMX adapter: document.lm2:12114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12114)
+  Source: [qcbor_encode.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-660) · [qcbor_encode.h:2574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2574) · [LMX adapter: document.lm2:12113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_26edc01e051e9057).
 
@@ -3470,19 +3470,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13663)
+- [`document.binary\UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13662)
 
   Append a `double` to the `UsefulOutBuf`
 
-  **Call shape [`UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13663):**
+  **Call shape [`UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13662):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2234) · [LMX adapter: document.lm2:13655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13655)
+  **Implementation in header:** [UsefulBuf.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2234) · [LMX adapter: document.lm2:13654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13654)
 
-  Source: [UsefulBuf.h:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1235) · [LMX adapter: document.lm2:13655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13655) · [UsefulBuf.h:1246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1246) · [LMX adapter: document.lm2:13655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13655)
+  Source: [UsefulBuf.h:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1235) · [LMX adapter: document.lm2:13654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13654) · [UsefulBuf.h:1246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1246) · [LMX adapter: document.lm2:13654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13654)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_43b50ed29bf0b49d).
 
@@ -3490,19 +3490,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13692)
+- [`document.binary\UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13691)
 
   Append a `float` to the `UsefulOutBuf`
 
-  **Call shape [`UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13692):**
+  **Call shape [`UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13691):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2227) · [LMX adapter: document.lm2:13684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13684)
+  **Implementation in header:** [UsefulBuf.h:2227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2227) · [LMX adapter: document.lm2:13683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13683)
 
-  Source: [UsefulBuf.h:1220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1220) · [LMX adapter: document.lm2:13684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13684) · [UsefulBuf.h:1231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1231) · [LMX adapter: document.lm2:13684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13684)
+  Source: [UsefulBuf.h:1220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1220) · [LMX adapter: document.lm2:13683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13683) · [UsefulBuf.h:1231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1231) · [LMX adapter: document.lm2:13683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13683)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_92ff907c5b7ee3e9).
 
@@ -3510,19 +3510,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L13750)
+- [`document.binary\UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L13749)
 
   Append an integer to the `UsefulOutBuf`
 
-  **Call shape [`UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L13750):**
+  **Call shape [`UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L13749):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2206) · [LMX adapter: document.lm2:13741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13741)
+  **Implementation in header:** [UsefulBuf.h:2206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2206) · [LMX adapter: document.lm2:13740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13740)
 
-  Source: [UsefulBuf.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1174) · [LMX adapter: document.lm2:13741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13741) · [UsefulBuf.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1185) · [LMX adapter: document.lm2:13741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13741)
+  Source: [UsefulBuf.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1174) · [LMX adapter: document.lm2:13740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13740) · [UsefulBuf.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1185) · [LMX adapter: document.lm2:13740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13740)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_020a5200f25c469d).
 
@@ -3530,19 +3530,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L13780)
+- [`document.binary\UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L13779)
 
   Append an integer to the `UsefulOutBuf`
 
-  **Call shape [`UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L13780):**
+  **Call shape [`UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L13779):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2212) · [LMX adapter: document.lm2:13771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13771)
+  **Implementation in header:** [UsefulBuf.h:2212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2212) · [LMX adapter: document.lm2:13770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13770)
 
-  Source: [UsefulBuf.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1189) · [LMX adapter: document.lm2:13771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13771) · [UsefulBuf.h:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1200) · [LMX adapter: document.lm2:13771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13771)
+  Source: [UsefulBuf.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1189) · [LMX adapter: document.lm2:13770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13770) · [UsefulBuf.h:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1200) · [LMX adapter: document.lm2:13770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13770)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a5e96707dee58d99).
 
@@ -3550,19 +3550,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L13810)
+- [`document.binary\UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L13809)
 
   Append an integer to the `UsefulOutBuf`
 
-  **Call shape [`UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L13810):**
+  **Call shape [`UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L13809):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2219) · [LMX adapter: document.lm2:13801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13801)
+  **Implementation in header:** [UsefulBuf.h:2219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2219) · [LMX adapter: document.lm2:13800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13800)
 
-  Source: [UsefulBuf.h:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1204) · [LMX adapter: document.lm2:13801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13801) · [UsefulBuf.h:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1215) · [LMX adapter: document.lm2:13801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13801)
+  Source: [UsefulBuf.h:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1204) · [LMX adapter: document.lm2:13800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13800) · [UsefulBuf.h:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1215) · [LMX adapter: document.lm2:13800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13800)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_43f3c6950eea39d3).
 
@@ -3570,19 +3570,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13679)
+- [`document.binary\UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13678)
 
   Insert a `double` into the `UsefulOutBuf`.
 
-  **Call shape [`UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13679):**
+  **Call shape [`UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13678):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPos)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2162) · [LMX adapter: document.lm2:13668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13668)
+  **Implementation in header:** [UsefulBuf.h:2162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2162) · [LMX adapter: document.lm2:13667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13667)
 
-  Source: [UsefulBuf.h:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1105) · [LMX adapter: document.lm2:13668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13668) · [UsefulBuf.h:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1117) · [LMX adapter: document.lm2:13668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13668)
+  Source: [UsefulBuf.h:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1105) · [LMX adapter: document.lm2:13667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13667) · [UsefulBuf.h:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1117) · [LMX adapter: document.lm2:13667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13667)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a9bb2aaad58365c0).
 
@@ -3590,19 +3590,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13708)
+- [`document.binary\UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13707)
 
   Insert a `float` into the `UsefulOutBuf`.
 
-  **Call shape [`UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13708):**
+  **Call shape [`UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13707):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2154) · [LMX adapter: document.lm2:13697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13697)
+  **Implementation in header:** [UsefulBuf.h:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2154) · [LMX adapter: document.lm2:13696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13696)
 
-  Source: [UsefulBuf.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1088) · [LMX adapter: document.lm2:13697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13697) · [UsefulBuf.h:1100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1100) · [LMX adapter: document.lm2:13697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13697)
+  Source: [UsefulBuf.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1088) · [LMX adapter: document.lm2:13696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13696) · [UsefulBuf.h:1100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1100) · [LMX adapter: document.lm2:13696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13696)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6c88abef91a03ab9).
 
@@ -3610,19 +3610,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L13766)
+- [`document.binary\UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L13765)
 
   Insert a 16-bit integer into the `UsefulOutBuf`.
 
-  **Call shape [`UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L13766):**
+  **Call shape [`UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L13765):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 input_uPos)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2027) · [LMX adapter: document.lm2:13755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13755)
+  **Implementation in header:** [UsefulBuf.h:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2027) · [LMX adapter: document.lm2:13754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13754)
 
-  Source: [UsefulBuf.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1036) · [LMX adapter: document.lm2:13755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13755) · [UsefulBuf.h:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1048) · [LMX adapter: document.lm2:13755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13755)
+  Source: [UsefulBuf.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1036) · [LMX adapter: document.lm2:13754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13754) · [UsefulBuf.h:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1048) · [LMX adapter: document.lm2:13754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_623b83dc39a1f833).
 
@@ -3630,19 +3630,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L13796)
+- [`document.binary\UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L13795)
 
   Insert a 32-bit integer into the `UsefulOutBuf`.
 
-  **Call shape [`UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L13796):**
+  **Call shape [`UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L13795):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 input_uPos)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2059) · [LMX adapter: document.lm2:13785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13785)
+  **Implementation in header:** [UsefulBuf.h:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2059) · [LMX adapter: document.lm2:13784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13784)
 
-  Source: [UsefulBuf.h:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1053) · [LMX adapter: document.lm2:13785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13785) · [UsefulBuf.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1065) · [LMX adapter: document.lm2:13785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13785)
+  Source: [UsefulBuf.h:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1053) · [LMX adapter: document.lm2:13784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13784) · [UsefulBuf.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1065) · [LMX adapter: document.lm2:13784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13784)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b33894a3c4c3c0b3).
 
@@ -3650,19 +3650,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L13826)
+- [`document.binary\UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L13825)
 
   Insert a 64-bit integer into the `UsefulOutBuf`.
 
-  **Call shape [`UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L13826):**
+  **Call shape [`UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L13825):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 input_uPos)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2093) · [LMX adapter: document.lm2:13815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13815)
+  **Implementation in header:** [UsefulBuf.h:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2093) · [LMX adapter: document.lm2:13814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13814)
 
-  Source: [UsefulBuf.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1070) · [LMX adapter: document.lm2:13815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13815) · [UsefulBuf.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1082) · [LMX adapter: document.lm2:13815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13815)
+  Source: [UsefulBuf.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1070) · [LMX adapter: document.lm2:13814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13814) · [UsefulBuf.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1082) · [LMX adapter: document.lm2:13814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13814)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_931f2cbf7894f92a).
 
@@ -3670,17 +3670,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15590)
+- [`document.binary\cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15589)
 
-  **Call shape [`cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15590):**
+  **Call shape [`cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15589):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
   ```
 
-  **Implementation in header:** [cbor.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-255) · [LMX adapter: document.lm2:15583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15583)
+  **Implementation in header:** [cbor.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-255) · [LMX adapter: document.lm2:15582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15582)
 
-  Source: [cbor.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-255) · [LMX adapter: document.lm2:15583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15583)
+  Source: [cbor.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-255) · [LMX adapter: document.lm2:15582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_fd9b235559a8a400).
 
@@ -3688,17 +3688,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15547)
+- [`document.binary\cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15546)
 
-  **Call shape [`cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15547):**
+  **Call shape [`cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15546):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_double(input_encoder input_value)
   ```
 
-  **Implementation in header:** [cbor.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-267) · [LMX adapter: document.lm2:15540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15540)
+  **Implementation in header:** [cbor.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-267) · [LMX adapter: document.lm2:15539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15539)
 
-  Source: [cbor.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-267) · [LMX adapter: document.lm2:15540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15540)
+  Source: [cbor.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-267) · [LMX adapter: document.lm2:15539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_2ec45fef08afa3c8).
 
@@ -3706,17 +3706,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15559)
+- [`document.binary\cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15558)
 
-  **Call shape [`cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15559):**
+  **Call shape [`cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15558):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_float(input_encoder input_value)
   ```
 
-  **Implementation in header:** [cbor.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-265) · [LMX adapter: document.lm2:15552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15552)
+  **Implementation in header:** [cbor.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-265) · [LMX adapter: document.lm2:15551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15551)
 
-  Source: [cbor.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-265) · [LMX adapter: document.lm2:15552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15552)
+  Source: [cbor.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-265) · [LMX adapter: document.lm2:15551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_667e2f5d3be5a8fa).
 
@@ -3724,9 +3724,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15565)
+- [`document.binary\cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15564)
 
-  **Call shape [`cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15565):**
+  **Call shape [`cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15564):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
@@ -3734,7 +3734,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder_float.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_float.c&lang=en#line-32)
 
-  Source: [cbor.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-264) · [LMX adapter: document.lm2:15552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15552)
+  Source: [cbor.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-264) · [LMX adapter: document.lm2:15551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_5ad9e83294d022bc).
 
@@ -3742,11 +3742,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15461)
+- [`document.binary\cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15460)
 
   Appends the floating-point value of type `fpType` and pointed to by \a value to the CBOR stream provided by `encoder.` The value of `fpType` must be one of CborHalfFloatType, CborFloatType or CborDoubleType, otherwise the behavior of this function is undefined.
 
-  **Call shape [`cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15461):**
+  **Call shape [`cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15460):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
@@ -3764,7 +3764,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-409)
 
-  Source: [cborencoder.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-398) · [cbor.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-252) · [LMX adapter: document.lm2:15448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15448)
+  Source: [cborencoder.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-398) · [cbor.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-252) · [LMX adapter: document.lm2:15447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_7a72603aae96a3cf).
 
@@ -3772,17 +3772,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15535)
+- [`document.binary\cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15534)
 
-  **Call shape [`cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15535):**
+  **Call shape [`cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15534):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
   ```
 
-  **Implementation in header:** [cbor.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-262) · [LMX adapter: document.lm2:15527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15527)
+  **Implementation in header:** [cbor.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-262) · [LMX adapter: document.lm2:15526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15526)
 
-  Source: [cbor.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-262) · [LMX adapter: document.lm2:15527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15527)
+  Source: [cbor.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-262) · [LMX adapter: document.lm2:15526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_516d0e40f68be172).
 
@@ -3790,11 +3790,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15578)
+- [`document.binary\cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15577)
 
   Appends the signed 64-bit integer `value` to the CBOR stream provided by encoder.
 
-  **Call shape [`cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15578):**
+  **Call shape [`cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15577):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_int(input_encoder input_value)
@@ -3809,7 +3809,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-372)
 
-  Source: [cborencoder.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-366) · [cbor.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-244) · [LMX adapter: document.lm2:15570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15570)
+  Source: [cborencoder.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-366) · [cbor.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-244) · [LMX adapter: document.lm2:15569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15569)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_870a3e6cf75adef5).
 
@@ -3817,11 +3817,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15676)
+- [`document.binary\cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15675)
 
   Appends the negative 64-bit integer whose absolute value is \a absolute_value to the CBOR stream provided by `encoder.`
 
-  **Call shape [`cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15676):**
+  **Call shape [`cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15675):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
@@ -3838,7 +3838,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-361)
 
-  Source: [cborencoder.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-353) · [cbor.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-245) · [LMX adapter: document.lm2:15666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15666)
+  Source: [cborencoder.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-353) · [cbor.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-245) · [LMX adapter: document.lm2:15665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15665)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_804ef0db8e4520bf).
 
@@ -3846,11 +3846,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15688)
+- [`document.binary\cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15687)
 
   Appends the unsigned 64-bit integer `value` to the CBOR stream provided by encoder.
 
-  **Call shape [`cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15688):**
+  **Call shape [`cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15687):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_uint(input_encoder input_value)
@@ -3865,7 +3865,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-348)
 
-  Source: [cborencoder.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-342) · [cbor.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-243) · [LMX adapter: document.lm2:15680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15680)
+  Source: [cborencoder.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-342) · [cbor.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-243) · [LMX adapter: document.lm2:15679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15679)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0b001572144f2387).
 
@@ -3873,11 +3873,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L1121)
+- [`document.binary\cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L1120)
 
   Writes a boolean value to the backend
 
-  **Call shape [`cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L1121):**
+  **Call shape [`cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L1120):**
 
   ```lm2
   document.binary\cmp\cmp_write_bool(input_ctx input_b)
@@ -3899,7 +3899,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1006)
 
-  Source: [cmp.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-173) · [LMX adapter: document.lm2:1112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1112) · [cmp.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-174) · [LMX adapter: document.lm2:1112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1112)
+  Source: [cmp.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-173) · [LMX adapter: document.lm2:1111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1111) · [cmp.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-174) · [LMX adapter: document.lm2:1111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_b784a2e284b05fc3).
 
@@ -3907,11 +3907,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L797)
+- [`document.binary\cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L796)
 
   Writes a floating-point value (either single or double-precision) to the backend
 
-  **Call shape [`cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L797):**
+  **Call shape [`cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L796):**
 
   ```lm2
   document.binary\cmp\cmp_write_decimal(input_ctx input_d)
@@ -3919,7 +3919,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-983)
 
-  Source: [cmp.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-156) · [LMX adapter: document.lm2:788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-788) · [cmp.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-161) · [LMX adapter: document.lm2:788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-788)
+  Source: [cmp.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-156) · [LMX adapter: document.lm2:787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-787) · [cmp.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-161) · [LMX adapter: document.lm2:787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-787)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_28824b8a4487b1d1).
 
@@ -3927,9 +3927,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L804)
+- [`document.binary\cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L803)
 
-  **Call shape [`cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L804):**
+  **Call shape [`cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L803):**
 
   ```lm2
   document.binary\cmp\cmp_write_double(input_ctx input_d)
@@ -3937,7 +3937,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-964)
 
-  Source: [cmp.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-419) · [LMX adapter: document.lm2:788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-788)
+  Source: [cmp.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-419) · [LMX adapter: document.lm2:787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-787)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_bcd5e61b1a8445df).
 
@@ -3954,19 +3954,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 | `size`, `len`, `slen`, `length`, `uPos`, `uStart` | A container element count or string-data length; UsefulOutBuf positions and lengths are measured in bytes. |
 | `type`, `uTagRequirement`, `uTag`, `tag` | A format type or semantic tag. In Protocol Buffers, field_number selects a field and wiretype defines its representation. |
 
-- [`document.binary\QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L11159)
+- [`document.binary\QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L11158)
 
   Use QCBOREncode_AddTB64Text() instead
 
-  **Call shape [`QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L11159):**
+  **Call shape [`QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L11158):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3750) · [LMX adapter: document.lm2:11152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11152)
+  **Implementation in header:** [qcbor_encode.h:3750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3750) · [LMX adapter: document.lm2:11151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11151)
 
-  Source: [qcbor_encode.h:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2422) · [LMX adapter: document.lm2:11152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11152) · [qcbor_encode.h:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2424) · [LMX adapter: document.lm2:11152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11152)
+  Source: [qcbor_encode.h:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2422) · [LMX adapter: document.lm2:11151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11151) · [qcbor_encode.h:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2424) · [LMX adapter: document.lm2:11151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a616d2201b55f6ca).
 
@@ -3974,19 +3974,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L11166)
+- [`document.binary\QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L11165)
 
   Use QCBOREncode_AddTB64URLText() instead
 
-  **Call shape [`QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L11166):**
+  **Call shape [`QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L11165):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3805) · [LMX adapter: document.lm2:11152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11152)
+  **Implementation in header:** [qcbor_encode.h:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3805) · [LMX adapter: document.lm2:11151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11151)
 
-  Source: [qcbor_encode.h:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2434) · [LMX adapter: document.lm2:11152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11152) · [qcbor_encode.h:2436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2436) · [LMX adapter: document.lm2:11152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11152)
+  Source: [qcbor_encode.h:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2434) · [LMX adapter: document.lm2:11151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11151) · [qcbor_encode.h:2436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2436) · [LMX adapter: document.lm2:11151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_64240c88dd3bdd07).
 
@@ -3994,19 +3994,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11195)
+- [`document.binary\QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11194)
 
   Use QCBOREncode_AddTBinaryUUID() instead
 
-  **Call shape [`QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11195):**
+  **Call shape [`QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11194):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3149) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188)
+  **Implementation in header:** [qcbor_encode.h:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3149) · [LMX adapter: document.lm2:11187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11187)
 
-  Source: [qcbor_encode.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2280) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188) · [qcbor_encode.h:2282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2282) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188)
+  Source: [qcbor_encode.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2280) · [LMX adapter: document.lm2:11187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11187) · [qcbor_encode.h:2282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2282) · [LMX adapter: document.lm2:11187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b3c4a47ced47db59).
 
@@ -4014,19 +4014,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L11204)
+- [`document.binary\QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L11203)
 
   Add a byte string to the encoded output.
 
-  **Call shape [`QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L11204):**
+  **Call shape [`QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L11203):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3042) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188)
+  **Implementation in header:** [qcbor_encode.h:3042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3042) · [LMX adapter: document.lm2:11187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11187)
 
-  Source: [qcbor_encode.h:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-868) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188) · [qcbor_encode.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-882) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188)
+  Source: [qcbor_encode.h:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-868) · [LMX adapter: document.lm2:11187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11187) · [qcbor_encode.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-882) · [LMX adapter: document.lm2:11187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_123eb2a2fe9749e8).
 
@@ -4034,19 +4034,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L11219)
+- [`document.binary\QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L11218)
 
   Semi-private method to add only the type and length of a byte string.
 
-  **Call shape [`QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L11219):**
+  **Call shape [`QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L11218):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3092) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188)
+  **Implementation in header:** [qcbor_encode.h:3092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3092) · [LMX adapter: document.lm2:11187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11187)
 
-  Source: [qcbor_encode.h:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2637) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188) · [qcbor_encode.h:2662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2662) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188)
+  Source: [qcbor_encode.h:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2637) · [LMX adapter: document.lm2:11187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11187) · [qcbor_encode.h:2662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2662) · [LMX adapter: document.lm2:11187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_da18987150e50bfc).
 
@@ -4054,19 +4054,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12270)
+- [`document.binary\QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12269)
 
   Use QCBOREncode_AddTDateEpoch() instead
 
-  **Call shape [`QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12270):**
+  **Call shape [`QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12269):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2984) · [LMX adapter: document.lm2:12263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12263)
+  **Implementation in header:** [qcbor_encode.h:2984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2984) · [LMX adapter: document.lm2:12262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12262)
 
-  Source: [qcbor_encode.h:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2264) · [LMX adapter: document.lm2:12263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12263) · [qcbor_encode.h:2266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2266) · [LMX adapter: document.lm2:12263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12263)
+  Source: [qcbor_encode.h:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2264) · [LMX adapter: document.lm2:12262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12262) · [qcbor_encode.h:2266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2266) · [LMX adapter: document.lm2:12262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e7c7fa8af9fc6ed3).
 
@@ -4074,19 +4074,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11334)
+- [`document.binary\QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11333)
 
   Use QCBOREncode_AddTDateString() instead
 
-  **Call shape [`QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11334):**
+  **Call shape [`QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11333):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3972) · [LMX adapter: document.lm2:11327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11327)
+  **Implementation in header:** [qcbor_encode.h:3972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3972) · [LMX adapter: document.lm2:11326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11326)
 
-  Source: [qcbor_encode.h:2482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2482) · [LMX adapter: document.lm2:11327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11327) · [qcbor_encode.h:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2484) · [LMX adapter: document.lm2:11327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11327)
+  Source: [qcbor_encode.h:2482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2482) · [LMX adapter: document.lm2:11326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11326) · [qcbor_encode.h:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2484) · [LMX adapter: document.lm2:11326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11326)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_552b731ae8681f2c).
 
@@ -4094,19 +4094,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L11246)
+- [`document.binary\QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L11245)
 
   Use QCBOREncode_AddTMIMEData() instead
 
-  **Call shape [`QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L11246):**
+  **Call shape [`QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L11245):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3918) · [LMX adapter: document.lm2:11239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11239)
+  **Implementation in header:** [qcbor_encode.h:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3918) · [LMX adapter: document.lm2:11238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11238)
 
-  Source: [qcbor_encode.h:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2466) · [LMX adapter: document.lm2:11239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11239) · [qcbor_encode.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2468) · [LMX adapter: document.lm2:11239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11239)
+  Source: [qcbor_encode.h:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2466) · [LMX adapter: document.lm2:11238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11238) · [qcbor_encode.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2468) · [LMX adapter: document.lm2:11238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2825120695121111).
 
@@ -4114,19 +4114,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L14088)
+- [`document.binary\QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L14087)
 
   Add a NULL to the encoded output.
 
-  **Call shape [`QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L14088):**
+  **Call shape [`QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L14087):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4099) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4099) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1560) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1573) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1560) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1573) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_50773885ba193c4d).
 
@@ -4134,19 +4134,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11440)
+- [`document.binary\QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11439)
 
   Add a UTF-8 text string to the encoded output.
 
-  **Call shape [`QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11440):**
+  **Call shape [`QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11439):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2772) · [LMX adapter: document.lm2:11433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11433)
+  **Implementation in header:** [qcbor_encode.h:2772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2772) · [LMX adapter: document.lm2:11432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11432)
 
-  Source: [qcbor_encode.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-611) · [LMX adapter: document.lm2:11433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11433) · [qcbor_encode.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-620) · [LMX adapter: document.lm2:11433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11433)
+  Source: [qcbor_encode.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-611) · [LMX adapter: document.lm2:11432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11432) · [qcbor_encode.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-620) · [LMX adapter: document.lm2:11432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ae049ff88c80597f).
 
@@ -4154,19 +4154,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12166)
+- [`document.binary\QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12165)
 
   Add a simple value.
 
-  **Call shape [`QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12166):**
+  **Call shape [`QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12165):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4027) · [LMX adapter: document.lm2:12154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12154)
+  **Implementation in header:** [qcbor_encode.h:4027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4027) · [LMX adapter: document.lm2:12153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12153)
 
-  Source: [qcbor_encode.h:1606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1606) · [LMX adapter: document.lm2:12154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12154) · [qcbor_encode.h:1625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1625) · [LMX adapter: document.lm2:12154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12154)
+  Source: [qcbor_encode.h:1606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1606) · [LMX adapter: document.lm2:12153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12153) · [qcbor_encode.h:1625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1625) · [LMX adapter: document.lm2:12153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_11786bd6aa0f684a).
 
@@ -4174,11 +4174,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L13160)
+- [`document.binary\QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L13159)
 
   Add Base64-encoded text to encoded output.
 
-  **Call shape [`QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L13160):**
+  **Call shape [`QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L13159):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
@@ -4191,9 +4191,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3719) · [LMX adapter: document.lm2:13149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13149)
+  **Implementation in header:** [qcbor_encode.h:3719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3719) · [LMX adapter: document.lm2:13148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13148)
 
-  Source: [qcbor_encode.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1313) · [LMX adapter: document.lm2:13149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13149) · [qcbor_encode.h:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1328) · [LMX adapter: document.lm2:13149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13149)
+  Source: [qcbor_encode.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1313) · [LMX adapter: document.lm2:13148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13148) · [qcbor_encode.h:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1328) · [LMX adapter: document.lm2:13148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9c53e670c0032226).
 
@@ -4201,11 +4201,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L13170)
+- [`document.binary\QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L13169)
 
   Add base64url encoded data to encoded output.
 
-  **Call shape [`QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L13170):**
+  **Call shape [`QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L13169):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
@@ -4220,9 +4220,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3774) · [LMX adapter: document.lm2:13149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13149)
+  **Implementation in header:** [qcbor_encode.h:3774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3774) · [LMX adapter: document.lm2:13148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13148)
 
-  Source: [qcbor_encode.h:1345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1345) · [LMX adapter: document.lm2:13149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13149) · [qcbor_encode.h:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1361) · [LMX adapter: document.lm2:13149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13149)
+  Source: [qcbor_encode.h:1345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1345) · [LMX adapter: document.lm2:13148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13148) · [qcbor_encode.h:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1361) · [LMX adapter: document.lm2:13148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b4d69e1d64986e22).
 
@@ -4230,11 +4230,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13206)
+- [`document.binary\QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13205)
 
   Add a binary UUID to the encoded output.
 
-  **Call shape [`QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13206):**
+  **Call shape [`QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13205):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
@@ -4247,9 +4247,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3118) · [LMX adapter: document.lm2:13195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13195)
+  **Implementation in header:** [qcbor_encode.h:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3118) · [LMX adapter: document.lm2:13194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13194)
 
-  Source: [qcbor_encode.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-954) · [LMX adapter: document.lm2:13195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13195) · [qcbor_encode.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-970) · [LMX adapter: document.lm2:13195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13195)
+  Source: [qcbor_encode.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-954) · [LMX adapter: document.lm2:13194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13194) · [qcbor_encode.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-970) · [LMX adapter: document.lm2:13194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3553f495834444ec).
 
@@ -4257,11 +4257,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L13352)
+- [`document.binary\QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L13351)
 
   Add an epoch-based date.
 
-  **Call shape [`QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L13352):**
+  **Call shape [`QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L13351):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
@@ -4274,9 +4274,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2953) · [LMX adapter: document.lm2:13333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13333)
+  **Implementation in header:** [qcbor_encode.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2953) · [LMX adapter: document.lm2:13332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13332)
 
-  Source: [qcbor_encode.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-775) · [LMX adapter: document.lm2:13333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13333) · [qcbor_encode.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-810) · [LMX adapter: document.lm2:13333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13333)
+  Source: [qcbor_encode.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-775) · [LMX adapter: document.lm2:13332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13332) · [qcbor_encode.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-810) · [LMX adapter: document.lm2:13332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13332)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_65e617a5631f727e).
 
@@ -4284,11 +4284,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L13314)
+- [`document.binary\QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L13313)
 
   Add an RFC 3339 date string
 
-  **Call shape [`QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L13314):**
+  **Call shape [`QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L13313):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
@@ -4301,9 +4301,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3941) · [LMX adapter: document.lm2:13299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13299)
+  **Implementation in header:** [qcbor_encode.h:3941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3941) · [LMX adapter: document.lm2:13298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13298)
 
-  Source: [qcbor_encode.h:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1456) · [LMX adapter: document.lm2:13299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13299) · [qcbor_encode.h:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1480) · [LMX adapter: document.lm2:13299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13299)
+  Source: [qcbor_encode.h:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1456) · [LMX adapter: document.lm2:13298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13298) · [qcbor_encode.h:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1480) · [LMX adapter: document.lm2:13298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ee6cb086fff05157).
 
@@ -4311,11 +4311,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L13369)
+- [`document.binary\QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L13368)
 
   Add an epoch-based day-count date.
 
-  **Call shape [`QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L13369):**
+  **Call shape [`QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L13368):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
@@ -4328,9 +4328,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3010) · [LMX adapter: document.lm2:13356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13356)
+  **Implementation in header:** [qcbor_encode.h:3010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3010) · [LMX adapter: document.lm2:13355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13355)
 
-  Source: [qcbor_encode.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-830) · [LMX adapter: document.lm2:13356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13356) · [qcbor_encode.h:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-849) · [LMX adapter: document.lm2:13356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13356)
+  Source: [qcbor_encode.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-830) · [LMX adapter: document.lm2:13355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13355) · [qcbor_encode.h:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-849) · [LMX adapter: document.lm2:13355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13355)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ebd59f7fcb0761ea).
 
@@ -4338,11 +4338,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L13328)
+- [`document.binary\QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L13327)
 
   Add a date-only string.
 
-  **Call shape [`QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L13328):**
+  **Call shape [`QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L13327):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
@@ -4355,9 +4355,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3995) · [LMX adapter: document.lm2:13299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13299)
+  **Implementation in header:** [qcbor_encode.h:3995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3995) · [LMX adapter: document.lm2:13298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13298)
 
-  Source: [qcbor_encode.h:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1497) · [LMX adapter: document.lm2:13299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13299) · [qcbor_encode.h:1523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1523) · [LMX adapter: document.lm2:13299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13299)
+  Source: [qcbor_encode.h:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1497) · [LMX adapter: document.lm2:13298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13298) · [qcbor_encode.h:1523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1523) · [LMX adapter: document.lm2:13298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f0a3b53923ac2f85).
 
@@ -4365,11 +4365,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L13221)
+- [`document.binary\QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L13220)
 
   MIME encoded data to the encoded output.
 
-  **Call shape [`QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L13221):**
+  **Call shape [`QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L13220):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
@@ -4397,9 +4397,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3887) · [LMX adapter: document.lm2:13210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13210)
+  **Implementation in header:** [qcbor_encode.h:3887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3887) · [LMX adapter: document.lm2:13209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13209)
 
-  Source: [qcbor_encode.h:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1410) · [LMX adapter: document.lm2:13210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13210) · [qcbor_encode.h:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1439) · [LMX adapter: document.lm2:13210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13210)
+  Source: [qcbor_encode.h:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1410) · [LMX adapter: document.lm2:13209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13209) · [qcbor_encode.h:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1439) · [LMX adapter: document.lm2:13209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f776ee8e2d65153d).
 
@@ -4407,11 +4407,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L13252)
+- [`document.binary\QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L13251)
 
   Add a text URI to the encoded output.
 
-  **Call shape [`QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L13252):**
+  **Call shape [`QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L13251):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
@@ -4424,9 +4424,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3664) · [LMX adapter: document.lm2:13240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13240)
+  **Implementation in header:** [qcbor_encode.h:3664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3664) · [LMX adapter: document.lm2:13239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13239)
 
-  Source: [qcbor_encode.h:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1276) · [LMX adapter: document.lm2:13240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13240) · [qcbor_encode.h:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1296) · [LMX adapter: document.lm2:13240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13240)
+  Source: [qcbor_encode.h:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1276) · [LMX adapter: document.lm2:13239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13239) · [qcbor_encode.h:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1296) · [LMX adapter: document.lm2:13239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cdd691ed25ea22df).
 
@@ -4434,19 +4434,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L13078)
+- [`document.binary\QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L13077)
 
   Add a tag number.
 
-  **Call shape [`QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L13078):**
+  **Call shape [`QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L13077):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2803) · [LMX adapter: document.lm2:13064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13064)
+  **Implementation in header:** [qcbor_encode.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2803) · [LMX adapter: document.lm2:13063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13063)
 
-  Source: [qcbor_encode.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-748) · [LMX adapter: document.lm2:13064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13064) · [qcbor_encode.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-772) · [LMX adapter: document.lm2:13064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13064)
+  Source: [qcbor_encode.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-748) · [LMX adapter: document.lm2:13063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13063) · [qcbor_encode.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-772) · [LMX adapter: document.lm2:13063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9c30bd0346293e21).
 
@@ -4454,19 +4454,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L11280)
+- [`document.binary\QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L11279)
 
   Add a UTF-8 text string to the encoded output.
 
-  **Call shape [`QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L11280):**
+  **Call shape [`QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L11279):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2741) · [LMX adapter: document.lm2:11261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11261)
+  **Implementation in header:** [qcbor_encode.h:2741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2741) · [LMX adapter: document.lm2:11260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11260)
 
-  Source: [qcbor_encode.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-563) · [LMX adapter: document.lm2:11261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11261) · [qcbor_encode.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-602) · [LMX adapter: document.lm2:11261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11261)
+  Source: [qcbor_encode.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-563) · [LMX adapter: document.lm2:11260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11260) · [qcbor_encode.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-602) · [LMX adapter: document.lm2:11260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_03cbea4c681446d9).
 
@@ -4474,19 +4474,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L11291)
+- [`document.binary\QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L11290)
 
   Use QCBOREncode_AddTURI() instead
 
-  **Call shape [`QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L11291):**
+  **Call shape [`QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L11290):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3695) · [LMX adapter: document.lm2:11284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11284)
+  **Implementation in header:** [qcbor_encode.h:3695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3695) · [LMX adapter: document.lm2:11283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11283)
 
-  Source: [qcbor_encode.h:2410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2410) · [LMX adapter: document.lm2:11284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11284) · [qcbor_encode.h:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2412) · [LMX adapter: document.lm2:11284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11284)
+  Source: [qcbor_encode.h:2410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2410) · [LMX adapter: document.lm2:11283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11283) · [qcbor_encode.h:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2412) · [LMX adapter: document.lm2:11283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11283)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6c9e7ce7c1aacb3c).
 
@@ -4494,19 +4494,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14116)
+- [`document.binary\QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14115)
 
   Indicate start of encoded CBOR to be wrapped in a bstr.
 
-  **Call shape [`QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14116):**
+  **Call shape [`QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14115):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4291) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4291) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1845) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1877) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1845) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1877) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7c62738cdbecb7e2).
 
@@ -4514,11 +4514,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14125)
+- [`document.binary\QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14124)
 
   Cancel byte string wrapping.
 
-  **Call shape [`QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14125):**
+  **Call shape [`QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14124):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
@@ -4535,7 +4535,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-967)
 
-  Source: [qcbor_encode.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-963) · [qcbor_encode.h:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1928) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-963) · [qcbor_encode.h:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1928) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1ac16fb0aea0aec7).
 
@@ -4543,7 +4543,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14055)
+- [`document.binary\QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14054)
 
   Indicate whether the output storage buffer is NULL.
 
@@ -4552,15 +4552,15 @@ An encoder writes values and container boundaries in sequence. Close each array 
   As described in QCBOREncode_Init(), `Storage.ptr` may be give as `NULL`
   for output size calculation. This returns 1 when that is the true, and 0 if not.
 
-  **Call shape [`QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14055):**
+  **Call shape [`QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14054):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4350) · [LMX adapter: document.lm2:14047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14047)
+  **Implementation in header:** [qcbor_encode.h:4350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4350) · [LMX adapter: document.lm2:14046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14046)
 
-  Source: [qcbor_encode.h:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2066) · [LMX adapter: document.lm2:14047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14047) · [qcbor_encode.h:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2077) · [LMX adapter: document.lm2:14047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14047)
+  Source: [qcbor_encode.h:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2066) · [LMX adapter: document.lm2:14046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14046) · [qcbor_encode.h:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2077) · [LMX adapter: document.lm2:14046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c6a797e5dae0ace3).
 
@@ -4568,13 +4568,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12149)
+- [`document.binary\QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12148)
 
   Get a substring of encoded CBOR for cryptographic hash
 
   **Result:** Pointer and length of of substring.
 
-  **Call shape [`QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12149):**
+  **Call shape [`QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12148):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
@@ -4607,7 +4607,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1102)
 
-  Source: [qcbor_encode.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1098) · [qcbor_encode.h:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2148) · [LMX adapter: document.lm2:12140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12140)
+  Source: [qcbor_encode.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1098) · [qcbor_encode.h:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2148) · [LMX adapter: document.lm2:12139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5b5ac1f25193aeb2).
 
@@ -4615,19 +4615,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L13839)
+- [`document.binary\UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L13838)
 
   Append a byte to the `UsefulOutBuf`
 
-  **Call shape [`UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L13839):**
+  **Call shape [`UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L13838):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2199) · [LMX adapter: document.lm2:13831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13831)
+  **Implementation in header:** [UsefulBuf.h:2199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2199) · [LMX adapter: document.lm2:13830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13830)
 
-  Source: [UsefulBuf.h:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1161) · [LMX adapter: document.lm2:13831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13831) · [UsefulBuf.h:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1170) · [LMX adapter: document.lm2:13831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13831)
+  Source: [UsefulBuf.h:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1161) · [LMX adapter: document.lm2:13830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13830) · [UsefulBuf.h:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1170) · [LMX adapter: document.lm2:13830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3547bba9b6f8d936).
 
@@ -4635,19 +4635,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L13589)
+- [`document.binary\UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L13588)
 
   Append a NULL-terminated string to the `UsefulOutBuf`
 
-  **Call shape [`UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L13589):**
+  **Call shape [`UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L13588):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2188) · [LMX adapter: document.lm2:13582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13582)
+  **Implementation in header:** [UsefulBuf.h:2188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2188) · [LMX adapter: document.lm2:13581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13581)
 
-  Source: [UsefulBuf.h:1151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1151) · [LMX adapter: document.lm2:13582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13582) · [UsefulBuf.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1157) · [LMX adapter: document.lm2:13582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13582)
+  Source: [UsefulBuf.h:1151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1151) · [LMX adapter: document.lm2:13581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13581) · [UsefulBuf.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1157) · [LMX adapter: document.lm2:13581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13581)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_135389ac075ec40d).
 
@@ -4655,19 +4655,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L13854)
+- [`document.binary\UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L13853)
 
   Insert a byte into the `UsefulOutBuf`.
 
-  **Call shape [`UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L13854):**
+  **Call shape [`UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L13853):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uPos)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2019) · [LMX adapter: document.lm2:13844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13844)
+  **Implementation in header:** [UsefulBuf.h:2019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2019) · [LMX adapter: document.lm2:13843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13843)
 
-  Source: [UsefulBuf.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1021) · [LMX adapter: document.lm2:13844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13844) · [UsefulBuf.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1031) · [LMX adapter: document.lm2:13844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13844)
+  Source: [UsefulBuf.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1021) · [LMX adapter: document.lm2:13843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13843) · [UsefulBuf.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1031) · [LMX adapter: document.lm2:13843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f169a66743292d86).
 
@@ -4675,19 +4675,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L13603)
+- [`document.binary\UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L13602)
 
   Insert a NULL-terminated string into the UsefulOutBuf.
 
-  **Call shape [`UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L13603):**
+  **Call shape [`UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L13602):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString input_uPos)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2007) · [LMX adapter: document.lm2:13594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13594)
+  **Implementation in header:** [UsefulBuf.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2007) · [LMX adapter: document.lm2:13593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13593)
 
-  Source: [UsefulBuf.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1009) · [LMX adapter: document.lm2:13594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13594) · [UsefulBuf.h:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1016) · [LMX adapter: document.lm2:13594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13594)
+  Source: [UsefulBuf.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1009) · [LMX adapter: document.lm2:13593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13593) · [UsefulBuf.h:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1016) · [LMX adapter: document.lm2:13593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2aaf62a764bd359c).
 
@@ -4695,13 +4695,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L617)
+- [`document.binary\base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L616)
 
   Encode an EBCDIC string using base64encoding.
 
   **Result:** the length of the encoded string
 
-  **Call shape [`apr_base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L617):**
+  **Call shape [`apr_base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L616):**
 
   ```lm2
   document.binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
@@ -4709,7 +4709,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_base64.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-257)
 
-  Source: [apr_base64.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-72) · [LMX adapter: document.lm2:606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-606) · [apr_base64.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-79) · [LMX adapter: document.lm2:606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-606)
+  Source: [apr_base64.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-72) · [LMX adapter: document.lm2:605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-605) · [apr_base64.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-79) · [LMX adapter: document.lm2:605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-605)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_fbd6edc84e2fb2f8).
 
@@ -4717,7 +4717,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L475)
+- [`document.binary\decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L474)
 
   Convert base16 (hex) to binary data.
 
@@ -4729,7 +4729,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base16 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape [`apr_decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L475):**
+  **Call shape [`apr_decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L474):**
 
   ```lm2
   document.binary\apr\decode_base16_binary(input_dest input_src input_slen input_flags input_len)
@@ -4737,7 +4737,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1451)
 
-  Source: [apr_encode.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-585) · [LMX adapter: document.lm2:451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451) · [apr_encode.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-606) · [LMX adapter: document.lm2:451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451)
+  Source: [apr_encode.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-585) · [LMX adapter: document.lm2:450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-450) · [apr_encode.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-606) · [LMX adapter: document.lm2:450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-450)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4c9205777c369a1b).
 
@@ -4745,7 +4745,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L495)
+- [`document.binary\decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L494)
 
   Convert base32 or base32hex with or without padding to binary data.
 
@@ -4757,7 +4757,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base32 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape [`apr_decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L495):**
+  **Call shape [`apr_decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L494):**
 
   ```lm2
   document.binary\apr\decode_base32_binary(input_dest input_src input_slen input_flags input_len)
@@ -4765,7 +4765,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1031)
 
-  Source: [apr_encode.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-421) · [LMX adapter: document.lm2:451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451) · [apr_encode.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-442) · [LMX adapter: document.lm2:451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451)
+  Source: [apr_encode.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-421) · [LMX adapter: document.lm2:450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-450) · [apr_encode.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-442) · [LMX adapter: document.lm2:450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-450)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_caef99ffcca2ed3c).
 
@@ -4773,7 +4773,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L515)
+- [`document.binary\decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L514)
 
   Convert base64 or base64url with or without padding to binary data.
 
@@ -4785,7 +4785,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base64 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape [`apr_decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L515):**
+  **Call shape [`apr_decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L514):**
 
   ```lm2
   document.binary\apr\decode_base64_binary(input_dest input_src input_slen input_flags input_len)
@@ -4793,7 +4793,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-488)
 
-  Source: [apr_encode.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-253) · [LMX adapter: document.lm2:451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451) · [apr_encode.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-275) · [LMX adapter: document.lm2:451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451)
+  Source: [apr_encode.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-253) · [LMX adapter: document.lm2:450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-450) · [apr_encode.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-275) · [LMX adapter: document.lm2:450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-450)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_83e08e9cb4cb5d5d).
 
@@ -4801,7 +4801,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L413)
+- [`document.binary\encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L412)
 
   Convert binary data to base16 (hex).
 
@@ -4810,7 +4810,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
   encode.
 
-  **Call shape [`apr_encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L413):**
+  **Call shape [`apr_encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L412):**
 
   ```lm2
   document.binary\apr\encode_base16_binary(input_dest input_src input_slen input_flags input_len)
@@ -4818,7 +4818,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1269)
 
-  Source: [apr_encode.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-504) · [LMX adapter: document.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393) · [apr_encode.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-520) · [LMX adapter: document.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393)
+  Source: [apr_encode.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-504) · [LMX adapter: document.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-392) · [apr_encode.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-520) · [LMX adapter: document.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_707f4b5ed133e322).
 
@@ -4826,7 +4826,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L429)
+- [`document.binary\encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L428)
 
   Convert binary data to base32.
 
@@ -4835,7 +4835,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
   encode.
 
-  **Call shape [`apr_encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L429):**
+  **Call shape [`apr_encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L428):**
 
   ```lm2
   document.binary\apr\encode_base32_binary(input_dest input_src input_slen input_flags input_len)
@@ -4843,7 +4843,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-741)
 
-  Source: [apr_encode.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-340) · [LMX adapter: document.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393) · [apr_encode.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-357) · [LMX adapter: document.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393)
+  Source: [apr_encode.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-340) · [LMX adapter: document.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-392) · [apr_encode.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-357) · [LMX adapter: document.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_05475446fd031b31).
 
@@ -4851,7 +4851,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L446)
+- [`document.binary\encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L445)
 
   Convert binary data to base64.
 
@@ -4860,7 +4860,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
   encode.
 
-  **Call shape [`apr_encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L446):**
+  **Call shape [`apr_encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L445):**
 
   ```lm2
   document.binary\apr\encode_base64_binary(input_dest input_src input_slen input_flags input_len)
@@ -4868,7 +4868,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-280)
 
-  Source: [apr_encode.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-170) · [LMX adapter: document.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393) · [apr_encode.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-188) · [LMX adapter: document.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393)
+  Source: [apr_encode.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-170) · [LMX adapter: document.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-392) · [apr_encode.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-188) · [LMX adapter: document.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bddd0d97753e159).
 
@@ -4876,7 +4876,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L193)
+- [`document.binary\pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L192)
 
   Convert base16 (hex) to binary data, and return the results from a pool.
 
@@ -4884,7 +4884,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base16_binary errors).
 
-  **Call shape [`apr_pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L193):**
+  **Call shape [`apr_pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L192):**
 
   ```lm2
   document.binary\apr\pdecode_base16_binary(input_p input_src input_slen input_flags input_len)
@@ -4892,7 +4892,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1553)
 
-  Source: [apr_encode.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-627) · [LMX adapter: document.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175) · [apr_encode.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-641) · [LMX adapter: document.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175)
+  Source: [apr_encode.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-627) · [LMX adapter: document.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-174) · [apr_encode.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-641) · [LMX adapter: document.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cca1eb2b12f2f6c2).
 
@@ -4900,7 +4900,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L207)
+- [`document.binary\pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L206)
 
   Convert base32 or base32hex with or without padding to binary data, and return the results from a pool.
 
@@ -4908,7 +4908,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base32_binary errors).
 
-  **Call shape [`apr_pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L207):**
+  **Call shape [`apr_pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L206):**
 
   ```lm2
   document.binary\apr\pdecode_base32_binary(input_p input_src input_slen input_flags input_len)
@@ -4916,7 +4916,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1187)
 
-  Source: [apr_encode.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-464) · [LMX adapter: document.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175) · [apr_encode.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-479) · [LMX adapter: document.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175)
+  Source: [apr_encode.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-464) · [LMX adapter: document.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-174) · [apr_encode.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-479) · [LMX adapter: document.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4c71e00d05c83701).
 
@@ -4924,7 +4924,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L221)
+- [`document.binary\pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L220)
 
   Convert base64 or base64url with or without padding to binary data, and return the results from a pool.
 
@@ -4932,7 +4932,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base64_binary errors).
 
-  **Call shape [`apr_pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L221):**
+  **Call shape [`apr_pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L220):**
 
   ```lm2
   document.binary\apr\pdecode_base64_binary(input_p input_src input_slen input_flags input_len)
@@ -4940,7 +4940,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-604)
 
-  Source: [apr_encode.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-298) · [LMX adapter: document.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175) · [apr_encode.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-314) · [LMX adapter: document.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175)
+  Source: [apr_encode.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-298) · [LMX adapter: document.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-174) · [apr_encode.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-314) · [LMX adapter: document.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ce384f583f23f9e5).
 
@@ -4948,7 +4948,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L243)
+- [`document.binary\pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L242)
 
   Convert binary data to base16 (hex), and return the results from a pool.
 
@@ -4956,7 +4956,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base16_binary errors).
 
-  **Call shape [`apr_pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L243):**
+  **Call shape [`apr_pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L242):**
 
   ```lm2
   document.binary\apr\pencode_base16_binary(input_p input_src input_slen input_flags input_len)
@@ -4964,7 +4964,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1347)
 
-  Source: [apr_encode.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-543) · [LMX adapter: document.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226) · [apr_encode.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-557) · [LMX adapter: document.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226)
+  Source: [apr_encode.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-543) · [LMX adapter: document.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-225) · [apr_encode.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-557) · [LMX adapter: document.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e8dd1c9282f3be7).
 
@@ -4972,7 +4972,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L256)
+- [`document.binary\pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L255)
 
   Convert binary data to base32, and return the results from a pool.
 
@@ -4980,7 +4980,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base32_binary errors).
 
-  **Call shape [`apr_pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L256):**
+  **Call shape [`apr_pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L255):**
 
   ```lm2
   document.binary\apr\pencode_base32_binary(input_p input_src input_slen input_flags input_len)
@@ -4988,7 +4988,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-874)
 
-  Source: [apr_encode.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-379) · [LMX adapter: document.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226) · [apr_encode.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-393) · [LMX adapter: document.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226)
+  Source: [apr_encode.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-379) · [LMX adapter: document.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-225) · [apr_encode.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-393) · [LMX adapter: document.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_df90b5125e8ec03f).
 
@@ -4996,7 +4996,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L270)
+- [`document.binary\pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L269)
 
   Convert binary data to base64, and return the results from a pool.
 
@@ -5004,7 +5004,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base64_binary errors).
 
-  **Call shape [`apr_pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L270):**
+  **Call shape [`apr_pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L269):**
 
   ```lm2
   document.binary\apr\pencode_base64_binary(input_p input_src input_slen input_flags input_len)
@@ -5012,7 +5012,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-371)
 
-  Source: [apr_encode.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-210) · [LMX adapter: document.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226) · [apr_encode.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-225) · [LMX adapter: document.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226)
+  Source: [apr_encode.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-210) · [LMX adapter: document.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-225) · [apr_encode.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-225) · [LMX adapter: document.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8403892f34d54a45).
 
@@ -5020,11 +5020,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15522)
+- [`document.binary\cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15521)
 
   Appends the byte string `string` of length `length` to the CBOR stream provided by `encoder.` CBOR byte strings are arbitrary raw data.
 
-  **Call shape [`cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15522):**
+  **Call shape [`cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15521):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
@@ -5039,7 +5039,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-463)
 
-  Source: [cborencoder.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-457) · [cbor.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-251) · [LMX adapter: document.lm2:15511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15511)
+  Source: [cborencoder.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-457) · [cbor.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-251) · [LMX adapter: document.lm2:15510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15510)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_9897ab74852ae1c3).
 
@@ -5047,17 +5047,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L16146)
+- [`document.binary\cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L16145)
 
-  **Call shape [`cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L16146):**
+  **Call shape [`cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L16145):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_null(input_encoder)
   ```
 
-  **Implementation in header:** [cbor.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-257) · [LMX adapter: document.lm2:16141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16141)
+  **Implementation in header:** [cbor.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-257) · [LMX adapter: document.lm2:16140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16140)
 
-  Source: [cbor.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-257) · [LMX adapter: document.lm2:16141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16141)
+  Source: [cbor.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-257) · [LMX adapter: document.lm2:16140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0c319438c6713f6e).
 
@@ -5065,11 +5065,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15701)
+- [`document.binary\cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15700)
 
   Appends the CBOR Simple Type of value `value` to the CBOR stream provided by encoder.
 
-  **Call shape [`cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15701):**
+  **Call shape [`cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15700):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
@@ -5085,7 +5085,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-388)
 
-  Source: [cborencoder.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-381) · [cbor.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-246) · [LMX adapter: document.lm2:15693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15693)
+  Source: [cborencoder.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-381) · [cbor.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-246) · [LMX adapter: document.lm2:15692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15692)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_f09bcc52bab29783).
 
@@ -5093,11 +5093,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15443)
+- [`document.binary\cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15442)
 
   Appends the CBOR tag `tag` to the CBOR stream provided by `encoder.`
 
-  **Call shape [`cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15443):**
+  **Call shape [`cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15442):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
@@ -5112,7 +5112,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-432)
 
-  Source: [cborencoder.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-427) · [cbor.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-247) · [LMX adapter: document.lm2:15435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15435)
+  Source: [cborencoder.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-427) · [cbor.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-247) · [LMX adapter: document.lm2:15434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_3c731a0a6687cfab).
 
@@ -5120,11 +5120,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15489)
+- [`document.binary\cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15488)
 
   Appends the text string `string` of length `length` to the CBOR stream provided by `encoder.` CBOR requires that `string` be valid UTF-8, but TinyCBOR makes no verification of correctness.
 
-  **Call shape [`cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15489):**
+  **Call shape [`cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15488):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
@@ -5139,7 +5139,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-475)
 
-  Source: [cborencoder.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-468) · [cbor.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-248) · [LMX adapter: document.lm2:15478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15478)
+  Source: [cborencoder.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-468) · [cbor.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-248) · [LMX adapter: document.lm2:15477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0a4e4e1df444fd28).
 
@@ -5147,17 +5147,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15473)
+- [`document.binary\cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15472)
 
-  **Call shape [`cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15473):**
+  **Call shape [`cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15472):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
   ```
 
-  **Implementation in header:** [cbor.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-249) · [LMX adapter: document.lm2:15466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15466)
+  **Implementation in header:** [cbor.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-249) · [LMX adapter: document.lm2:15465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15465)
 
-  Source: [cbor.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-249) · [LMX adapter: document.lm2:15466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15466)
+  Source: [cbor.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-249) · [LMX adapter: document.lm2:15465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_2c514d2518f2afbb).
 
@@ -5165,17 +5165,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L16151)
+- [`document.binary\cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L16150)
 
-  **Call shape [`cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L16151):**
+  **Call shape [`cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L16150):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_undefined(input_encoder)
   ```
 
-  **Implementation in header:** [cbor.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-259) · [LMX adapter: document.lm2:16141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16141)
+  **Implementation in header:** [cbor.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-259) · [LMX adapter: document.lm2:16140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16140)
 
-  Source: [cbor.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-259) · [LMX adapter: document.lm2:16141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16141)
+  Source: [cbor.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-259) · [LMX adapter: document.lm2:16140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_e7f2f7406fd20a8b).
 
@@ -5183,9 +5183,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L16209)
+- [`document.binary\cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L16208)
 
-  **Call shape [`cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L16209):**
+  **Call shape [`cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L16208):**
 
   ```lm2
   document.binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
@@ -5203,9 +5203,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   The test is false for 15 and true for 16. The measured value remains available.
 
-  **Implementation in header:** [cbor.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-285) · [LMX adapter: document.lm2:16204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16204)
+  **Implementation in header:** [cbor.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-285) · [LMX adapter: document.lm2:16203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16203)
 
-  Source: [cbor.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-285) · [LMX adapter: document.lm2:16204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16204)
+  Source: [cbor.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-285) · [LMX adapter: document.lm2:16203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_a902960495df5f9d).
 
@@ -5213,17 +5213,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16199)
+- [`document.binary\cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16198)
 
-  **Call shape [`cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16199):**
+  **Call shape [`cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16198):**
 
   ```lm2
   document.binary\tinycbor\cbor_value_finish_string_iteration(input_value)
   ```
 
-  **Implementation in header:** [cbor.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-541) · [LMX adapter: document.lm2:16189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16189)
+  **Implementation in header:** [cbor.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-541) · [LMX adapter: document.lm2:16188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16188)
 
-  Source: [cbor.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-541) · [LMX adapter: document.lm2:16189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16189)
+  Source: [cbor.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-541) · [LMX adapter: document.lm2:16188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_fe4672b56ff872cf).
 
@@ -5231,11 +5231,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L758)
+- [`document.binary\cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L757)
 
   Writes binary data to the backend
 
-  **Call shape [`cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L758):**
+  **Call shape [`cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L757):**
 
   ```lm2
   document.binary\cmp\cmp_write_bin(input_ctx input_data input_size)
@@ -5243,7 +5243,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1249)
 
-  Source: [cmp.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-211) · [LMX adapter: document.lm2:746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-746) · [cmp.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-212) · [LMX adapter: document.lm2:746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-746)
+  Source: [cmp.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-211) · [LMX adapter: document.lm2:745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-745) · [cmp.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-212) · [LMX adapter: document.lm2:745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_f7319ee4b9eb8076).
 
@@ -5251,9 +5251,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L741)
+- [`document.binary\cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L740)
 
-  **Call shape [`cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L741):**
+  **Call shape [`cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L740):**
 
   ```lm2
   document.binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
@@ -5261,7 +5261,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1199)
 
-  Source: [cmp.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-434) · [LMX adapter: document.lm2:730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-730)
+  Source: [cmp.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-434) · [LMX adapter: document.lm2:729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-729)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_cd257871b9acd186).
 
@@ -5269,9 +5269,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1864)
+- [`document.binary\cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1863)
 
-  **Call shape [`cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1864):**
+  **Call shape [`cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1863):**
 
   ```lm2
   document.binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
@@ -5279,7 +5279,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1186)
 
-  Source: [cmp.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-433) · [LMX adapter: document.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1848)
+  Source: [cmp.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-433) · [LMX adapter: document.lm2:1847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1847)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_d69dafc0201525dd).
 
@@ -5287,9 +5287,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L767)
+- [`document.binary\cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L766)
 
-  **Call shape [`cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L767):**
+  **Call shape [`cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L766):**
 
   ```lm2
   document.binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
@@ -5297,7 +5297,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1226)
 
-  Source: [cmp.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-436) · [LMX adapter: document.lm2:746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-746)
+  Source: [cmp.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-436) · [LMX adapter: document.lm2:745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_cab43d4d75b94f6b).
 
@@ -5305,9 +5305,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1920)
+- [`document.binary\cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1919)
 
-  **Call shape [`cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1920):**
+  **Call shape [`cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1919):**
 
   ```lm2
   document.binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
@@ -5315,7 +5315,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1213)
 
-  Source: [cmp.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-435) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+  Source: [cmp.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-435) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_529e6dbe75ce9b71).
 
@@ -5323,9 +5323,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L783)
+- [`document.binary\cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L782)
 
-  **Call shape [`cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L783):**
+  **Call shape [`cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L782):**
 
   ```lm2
   document.binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
@@ -5333,7 +5333,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1172)
 
-  Source: [cmp.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-432) · [LMX adapter: document.lm2:772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-772)
+  Source: [cmp.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-432) · [LMX adapter: document.lm2:771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-771)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_ddb1239a2dd62fc1).
 
@@ -5341,9 +5341,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L2054)
+- [`document.binary\cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L2053)
 
-  **Call shape [`cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L2054):**
+  **Call shape [`cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L2053):**
 
   ```lm2
   document.binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
@@ -5351,7 +5351,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1161)
 
-  Source: [cmp.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-431) · [LMX adapter: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2045)
+  Source: [cmp.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-431) · [LMX adapter: document.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2044)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_c450b79a4cd29f78).
 
@@ -5359,11 +5359,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1930)
+- [`document.binary\cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1929)
 
   Writes the binary data marker to the backend. This is useful if you are writing data in chunks instead of a single shot.
 
-  **Call shape [`cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1930):**
+  **Call shape [`cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1929):**
 
   ```lm2
   document.binary\cmp\cmp_write_bin_marker(input_ctx input_size)
@@ -5371,7 +5371,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1240)
 
-  Source: [cmp.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-214) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896) · [cmp.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-218) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+  Source: [cmp.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-214) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895) · [cmp.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-218) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_47d19190a37e840b).
 
@@ -5379,11 +5379,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1063)
+- [`document.binary\cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1062)
 
   Writes an extended type to the backend
 
-  **Call shape [`cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1063):**
+  **Call shape [`cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1062):**
 
   ```lm2
   document.binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
@@ -5391,7 +5391,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1558)
 
-  Source: [cmp.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-226) · [LMX adapter: document.lm2:1049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1049) · [cmp.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-227) · [LMX adapter: document.lm2:1049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1049)
+  Source: [cmp.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-226) · [LMX adapter: document.lm2:1048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1048) · [cmp.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-227) · [LMX adapter: document.lm2:1048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3831e1bf4c984107).
 
@@ -5399,9 +5399,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1017)
+- [`document.binary\cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1016)
 
-  **Call shape [`cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1017):**
+  **Call shape [`cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1016):**
 
   ```lm2
   document.binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
@@ -5409,7 +5409,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1499)
 
-  Source: [cmp.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-461) · [LMX adapter: document.lm2:1004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1004)
+  Source: [cmp.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-461) · [LMX adapter: document.lm2:1003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1003)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_7e9e698e49a5f143).
 
@@ -5417,9 +5417,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L999)
+- [`document.binary\cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L998)
 
-  **Call shape [`cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L999):**
+  **Call shape [`cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L998):**
 
   ```lm2
   document.binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
@@ -5427,7 +5427,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1481)
 
-  Source: [cmp.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-460) · [LMX adapter: document.lm2:988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-988)
+  Source: [cmp.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-460) · [LMX adapter: document.lm2:987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_c06d5d9cbbb366bf).
 
@@ -5435,9 +5435,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1073)
+- [`document.binary\cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1072)
 
-  **Call shape [`cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1073):**
+  **Call shape [`cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1072):**
 
   ```lm2
   document.binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
@@ -5445,7 +5445,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1528)
 
-  Source: [cmp.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-464) · [LMX adapter: document.lm2:1049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1049)
+  Source: [cmp.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-464) · [LMX adapter: document.lm2:1048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_616527daebee7c3d).
 
@@ -5453,9 +5453,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1033)
+- [`document.binary\cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1032)
 
-  **Call shape [`cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1033):**
+  **Call shape [`cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1032):**
 
   ```lm2
   document.binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
@@ -5463,7 +5463,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1510)
 
-  Source: [cmp.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-463) · [LMX adapter: document.lm2:1022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1022)
+  Source: [cmp.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-463) · [LMX adapter: document.lm2:1021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_b0ab43f7200f8dfb).
 
@@ -5471,9 +5471,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1107)
+- [`document.binary\cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1106)
 
-  **Call shape [`cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1107):**
+  **Call shape [`cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1106):**
 
   ```lm2
   document.binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
@@ -5481,7 +5481,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1470)
 
-  Source: [cmp.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-458) · [LMX adapter: document.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1094)
+  Source: [cmp.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-458) · [LMX adapter: document.lm2:1093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1093)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_6bae142263d72eed).
 
@@ -5489,9 +5489,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1089)
+- [`document.binary\cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1088)
 
-  **Call shape [`cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1089):**
+  **Call shape [`cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1088):**
 
   ```lm2
   document.binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
@@ -5499,7 +5499,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1454)
 
-  Source: [cmp.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-457) · [LMX adapter: document.lm2:1078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1078)
+  Source: [cmp.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-457) · [LMX adapter: document.lm2:1077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1077)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_2e618ed425a6381b).
 
@@ -5507,11 +5507,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1044)
+- [`document.binary\cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1043)
 
   Writes the extended type marker to the backend. This is useful if you want to write the type's data in chunks instead of a single shot.
 
-  **Call shape [`cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1044):**
+  **Call shape [`cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1043):**
 
   ```lm2
   document.binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
@@ -5519,7 +5519,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1539)
 
-  Source: [cmp.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-230) · [LMX adapter: document.lm2:1022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1022) · [cmp.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-234) · [LMX adapter: document.lm2:1022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1022)
+  Source: [cmp.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-230) · [LMX adapter: document.lm2:1021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1021) · [cmp.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-234) · [LMX adapter: document.lm2:1021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_abf4f14fe8d5eb9b).
 
@@ -5527,9 +5527,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L951)
+- [`document.binary\cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L950)
 
-  **Call shape [`cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L951):**
+  **Call shape [`cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L950):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
@@ -5537,7 +5537,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1355)
 
-  Source: [cmp.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-447) · [LMX adapter: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-941)
+  Source: [cmp.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-447) · [LMX adapter: document.lm2:940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-940)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_8a2bfaef832b60d8).
 
@@ -5545,9 +5545,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L959)
+- [`document.binary\cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L958)
 
-  **Call shape [`cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L959):**
+  **Call shape [`cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L958):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
@@ -5555,7 +5555,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1443)
 
-  Source: [cmp.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-455) · [LMX adapter: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-941)
+  Source: [cmp.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-455) · [LMX adapter: document.lm2:940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-940)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_b1b62887f7b19663).
 
@@ -5574,11 +5574,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 | `nMantissa`, `nExponent`, `BigNumMantissa`, `bBigNumIsNegative` | Mantissa, sign and exponent for CBOR big numbers/fractions; Base2 and Base10 variants specify the exponent base. |
 | `parentEncoder`, `buffer`, `pBytes`, `Storage`, `pEncodedCBOR`, `uEncodedLen` | A nested encoder is linked to its parent; Nanopb takes a field descriptor and source object. Finish returns the encoded range, while callbacks handle output and teardown. |
 
-- [`document.binary\QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L11235)
+- [`document.binary\QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L11234)
 
   Add some already-encoded CBOR bytes.
 
-  **Call shape [`QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L11235):**
+  **Call shape [`QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L11234):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
@@ -5586,7 +5586,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-635)
 
-  Source: [qcbor_encode.h:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1948) · [LMX adapter: document.lm2:11223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11223) · [qcbor_encode.h:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1967) · [LMX adapter: document.lm2:11223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11223)
+  Source: [qcbor_encode.h:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1948) · [LMX adapter: document.lm2:11222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11222) · [qcbor_encode.h:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1967) · [LMX adapter: document.lm2:11222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_975fb575b95f18af).
 
@@ -5594,19 +5594,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L11257)
+- [`document.binary\QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L11256)
 
   Use QCBOREncode_AddTRegex() instead
 
-  **Call shape [`QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L11257):**
+  **Call shape [`QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L11256):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:3863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3863) · [LMX adapter: document.lm2:11250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11250)
+  **Implementation in header:** [qcbor_encode.h:3863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3863) · [LMX adapter: document.lm2:11249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11249)
 
-  Source: [qcbor_encode.h:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2450) · [LMX adapter: document.lm2:11250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11250) · [qcbor_encode.h:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2452) · [LMX adapter: document.lm2:11250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11250)
+  Source: [qcbor_encode.h:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2450) · [LMX adapter: document.lm2:11249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11249) · [qcbor_encode.h:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2452) · [LMX adapter: document.lm2:11249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2f82fea169b5d45a).
 
@@ -5614,11 +5614,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L13236)
+- [`document.binary\QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L13235)
 
   Add Perl Compatible Regular Expression.
 
-  **Call shape [`QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L13236):**
+  **Call shape [`QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L13235):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
@@ -5631,9 +5631,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [qcbor_encode.h:3832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3832) · [LMX adapter: document.lm2:13225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13225)
+  **Implementation in header:** [qcbor_encode.h:3832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3832) · [LMX adapter: document.lm2:13224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13224)
 
-  Source: [qcbor_encode.h:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1378) · [LMX adapter: document.lm2:13225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13225) · [qcbor_encode.h:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1393) · [LMX adapter: document.lm2:13225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13225)
+  Source: [qcbor_encode.h:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1378) · [LMX adapter: document.lm2:13224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13224) · [qcbor_encode.h:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1393) · [LMX adapter: document.lm2:13224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13224)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_aaa8ed91f7428828).
 
@@ -5641,19 +5641,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L14097)
+- [`document.binary\QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L14096)
 
   Add an "undef" to the encoded output.
 
-  **Call shape [`QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L14097):**
+  **Call shape [`QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L14096):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4126) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  **Implementation in header:** [qcbor_encode.h:4126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4126) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
-  Source: [qcbor_encode.h:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1582) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081) · [qcbor_encode.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1597) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
+  Source: [qcbor_encode.h:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1582) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080) · [qcbor_encode.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1597) · [LMX adapter: document.lm2:14080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8cb5ac618d0d2da8).
 
@@ -5661,13 +5661,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8979)
+- [`document.binary\QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8978)
 
   Encode the head of a CBOR data item.
 
   **Result:** Pointer and length of the encoded head or
 
-  **Call shape [`QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8979):**
+  **Call shape [`QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8978):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
@@ -5703,7 +5703,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-269)
 
-  Source: [qcbor_encode.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-265) · [qcbor_encode.h:2178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2178) · [LMX adapter: document.lm2:8964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8964)
+  Source: [qcbor_encode.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-265) · [qcbor_encode.h:2178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2178) · [LMX adapter: document.lm2:8963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8963)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ef6f1f9a89cb86b4).
 
@@ -5711,7 +5711,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13007)
+- [`document.binary\QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13006)
 
   Get the encoded result.
 
@@ -5757,7 +5757,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   The third type are due to limits in this implementation.
 
-  **Call shape [`QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13007):**
+  **Call shape [`QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13006):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
@@ -5794,7 +5794,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1060)
 
-  Source: [qcbor_encode.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1056) · [qcbor_encode.h:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1976) · [LMX adapter: document.lm2:12984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12984)
+  Source: [qcbor_encode.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1056) · [qcbor_encode.h:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-1976) · [LMX adapter: document.lm2:12983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e6647c020fd84248).
 
@@ -5802,7 +5802,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L13032)
+- [`document.binary\QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L13031)
 
   Get the encoded CBOR and error status.
 
@@ -5811,7 +5811,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   This functions the same as QCBOREncode_Finish(), but only returns the
   size of the encoded output.
 
-  **Call shape [`QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L13032):**
+  **Call shape [`QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L13031):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
@@ -5842,7 +5842,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1084)
 
-  Source: [qcbor_encode.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1080) · [qcbor_encode.h:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2050) · [LMX adapter: document.lm2:13022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13022)
+  Source: [qcbor_encode.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1080) · [qcbor_encode.h:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2050) · [LMX adapter: document.lm2:13021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a540d99b5d4e2cfc).
 
@@ -5850,7 +5850,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L14031)
+- [`document.binary\QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L14030)
 
   Get the encoding error state.
 
@@ -5862,15 +5862,15 @@ An encoder writes values and container boundaries in sequence. Close each array 
   get the error result before finish should there be a need to halt
   encoding before QCBOREncode_Finish() is called.
 
-  **Call shape [`QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L14031):**
+  **Call shape [`QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L14030):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4364) · [LMX adapter: document.lm2:14022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14022)
+  **Implementation in header:** [qcbor_encode.h:4364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4364) · [LMX adapter: document.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14021)
 
-  Source: [qcbor_encode.h:2095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2095) · [LMX adapter: document.lm2:14022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14022) · [qcbor_encode.h:2109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2109) · [LMX adapter: document.lm2:14022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14022)
+  Source: [qcbor_encode.h:2095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2095) · [LMX adapter: document.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14021) · [qcbor_encode.h:2109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2109) · [LMX adapter: document.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_70693b5c57065d9c).
 
@@ -5878,11 +5878,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L11147)
+- [`document.binary\QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L11146)
 
   Initialize the encoder.
 
-  **Call shape [`QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L11147):**
+  **Call shape [`QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L11146):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
@@ -5904,7 +5904,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-257)
 
-  Source: [qcbor_encode.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-253) · [qcbor_encode.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-430) · [LMX adapter: document.lm2:11122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11122)
+  Source: [qcbor_encode.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-253) · [qcbor_encode.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-430) · [LMX adapter: document.lm2:11121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_408f897c03725f99).
 
@@ -5912,11 +5912,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L13145)
+- [`document.binary\QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L13144)
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape [`QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L13145):**
+  **Call shape [`QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L13144):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType input_Bytes)
@@ -5924,7 +5924,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-622)
 
-  Source: [qcbor_encode.h:2562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2562) · [LMX adapter: document.lm2:13136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13136) · [qcbor_encode.h:2564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2564) · [LMX adapter: document.lm2:13136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13136)
+  Source: [qcbor_encode.h:2562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2562) · [LMX adapter: document.lm2:13135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13135) · [qcbor_encode.h:2564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2564) · [LMX adapter: document.lm2:13135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_af3d981c95ba879b).
 
@@ -5932,11 +5932,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L13098)
+- [`document.binary\QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L13097)
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape [`QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L13098):**
+  **Call shape [`QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L13097):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag input_BigNumMantissa input_bBigNumIsNegative input_nMantissa input_nExponent)
@@ -5944,7 +5944,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-710)
 
-  Source: [qcbor_encode.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2603) · [LMX adapter: document.lm2:13083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13083) · [qcbor_encode.h:2605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2605) · [LMX adapter: document.lm2:13083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13083)
+  Source: [qcbor_encode.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2603) · [LMX adapter: document.lm2:13082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13082) · [qcbor_encode.h:2605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2605) · [LMX adapter: document.lm2:13082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13082)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c5414ce7ed5ad81c).
 
@@ -5952,19 +5952,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12183)
+- [`document.binary\QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12182)
 
   Semi-private method to add simple items and floating-point.
 
-  **Call shape [`QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12183):**
+  **Call shape [`QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12182):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input_uArgument)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2629) · [LMX adapter: document.lm2:12171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12171)
+  **Implementation in header:** [qcbor_encode.h:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2629) · [LMX adapter: document.lm2:12170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12170)
 
-  Source: [qcbor_encode.h:2613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2613) · [LMX adapter: document.lm2:12171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12171) · [qcbor_encode.h:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2629) · [LMX adapter: document.lm2:12171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12171)
+  Source: [qcbor_encode.h:2613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2613) · [LMX adapter: document.lm2:12170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12170) · [qcbor_encode.h:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2629) · [LMX adapter: document.lm2:12170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12170)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1f0027d9b27dfd0a).
 
@@ -5972,11 +5972,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12200)
+- [`document.binary\QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12199)
 
   Semi-private funcion used by public inline functions. See qcbor_encode.c
 
-  **Call shape [`QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12200):**
+  **Call shape [`QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12199):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
@@ -5991,7 +5991,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [qcbor_encode.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-548)
 
-  Source: [qcbor_encode.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-535) · [qcbor_encode.h:2555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2555) · [LMX adapter: document.lm2:12188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12188)
+  Source: [qcbor_encode.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-535) · [qcbor_encode.h:2555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2555) · [LMX adapter: document.lm2:12187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ba0daeeb620d8333).
 
@@ -5999,7 +5999,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14043)
+- [`document.binary\QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14042)
 
   Retrieve the storage buffer passed in to QCBOREncode_Init().
 
@@ -6009,15 +6009,15 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or the error state. It just returns the exact `UsefulOutBuf` given
   to QCBOREncode_Init().
 
-  **Call shape [`QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14043):**
+  **Call shape [`QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14042):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4357) · [LMX adapter: document.lm2:14035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14035)
+  **Implementation in header:** [qcbor_encode.h:4357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4357) · [LMX adapter: document.lm2:14034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14034)
 
-  Source: [qcbor_encode.h:2080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2080) · [LMX adapter: document.lm2:14035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14035) · [qcbor_encode.h:2092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2092) · [LMX adapter: document.lm2:14035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14035)
+  Source: [qcbor_encode.h:2080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2080) · [LMX adapter: document.lm2:14034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14034) · [qcbor_encode.h:2092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2092) · [LMX adapter: document.lm2:14034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14034)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0c14e08a600a8956).
 
@@ -6025,7 +6025,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L14077)
+- [`document.binary\QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L14076)
 
   Returns current end of encoded data.
 
@@ -6056,15 +6056,15 @@ An encoder writes values and container boundaries in sequence. Close each array 
   and inserts the lengths of definite-length arrays and maps when
   they are closed. This insertion will make the offsets incorrect.
 
-  **Call shape [`QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L14077):**
+  **Call shape [`QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L14076):**
 
   ```lm2
   document.binary\qcbor\QCBOREncode_Tell(input_pCtx)
   ```
 
-  **Implementation in header:** [qcbor_encode.h:4385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4385) · [LMX adapter: document.lm2:14059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14059)
+  **Implementation in header:** [qcbor_encode.h:4385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4385) · [LMX adapter: document.lm2:14058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14058)
 
-  Source: [qcbor_encode.h:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2112) · [LMX adapter: document.lm2:14059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14059) · [qcbor_encode.h:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2145) · [LMX adapter: document.lm2:14059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14059)
+  Source: [qcbor_encode.h:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2112) · [LMX adapter: document.lm2:14058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14058) · [qcbor_encode.h:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2145) · [LMX adapter: document.lm2:14058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14058)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2df2ef5f2c86a43a).
 
@@ -6072,19 +6072,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L13634)
+- [`document.binary\UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L13633)
 
   Append bytes to the `UsefulOutBuf`.
 
-  **Call shape [`UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L13634):**
+  **Call shape [`UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L13633):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_uLen)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2179) · [LMX adapter: document.lm2:13624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13624)
+  **Implementation in header:** [UsefulBuf.h:2179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2179) · [LMX adapter: document.lm2:13623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13623)
 
-  Source: [UsefulBuf.h:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1136) · [LMX adapter: document.lm2:13624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13624) · [UsefulBuf.h:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1146) · [LMX adapter: document.lm2:13624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13624)
+  Source: [UsefulBuf.h:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1136) · [LMX adapter: document.lm2:13623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13623) · [UsefulBuf.h:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1146) · [LMX adapter: document.lm2:13623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13623)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_628d1844a1850c99).
 
@@ -6092,19 +6092,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13563)
+- [`document.binary\UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13562)
 
   Append a `UsefulBuf` into the `UsefulOutBuf`.
 
-  **Call shape [`UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13563):**
+  **Call shape [`UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13562):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2171) · [LMX adapter: document.lm2:13555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13555)
+  **Implementation in header:** [UsefulBuf.h:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2171) · [LMX adapter: document.lm2:13554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13554)
 
-  Source: [UsefulBuf.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1123) · [LMX adapter: document.lm2:13555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13555) · [UsefulBuf.h:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1132) · [LMX adapter: document.lm2:13555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13555)
+  Source: [UsefulBuf.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1123) · [LMX adapter: document.lm2:13554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13554) · [UsefulBuf.h:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1132) · [LMX adapter: document.lm2:13554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_878181554c338cce).
 
@@ -6112,21 +6112,21 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L14373)
+- [`document.binary\UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L14372)
 
   Returns whether any data has been added to the `UsefulOutBuf`.
 
   **Result:** 1 if output position is at start, 0 if not.
 
-  **Call shape [`UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L14373):**
+  **Call shape [`UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L14372):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
   ```
 
-  **Implementation in header:** [UsefulBuf.h:1991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1991) · [LMX adapter: document.lm2:14366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14366)
+  **Implementation in header:** [UsefulBuf.h:1991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1991) · [LMX adapter: document.lm2:14365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14365)
 
-  Source: [UsefulBuf.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-942) · [LMX adapter: document.lm2:14366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14366) · [UsefulBuf.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-949) · [LMX adapter: document.lm2:14366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14366)
+  Source: [UsefulBuf.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-942) · [LMX adapter: document.lm2:14365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14365) · [UsefulBuf.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-949) · [LMX adapter: document.lm2:14365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14365)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d9044b9d41ffac7d).
 
@@ -6134,11 +6134,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L13650)
+- [`document.binary\UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L13649)
 
   Insert a data buffer into the `UsefulOutBuf`.
 
-  **Call shape [`UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L13650):**
+  **Call shape [`UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L13649):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
@@ -6151,9 +6151,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   </details>
 
-  **Implementation in header:** [UsefulBuf.h:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1997) · [LMX adapter: document.lm2:13639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13639)
+  **Implementation in header:** [UsefulBuf.h:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1997) · [LMX adapter: document.lm2:13638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13638)
 
-  Source: [UsefulBuf.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-991) · [LMX adapter: document.lm2:13639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13639) · [UsefulBuf.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1003) · [LMX adapter: document.lm2:13639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13639)
+  Source: [UsefulBuf.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-991) · [LMX adapter: document.lm2:13638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13638) · [UsefulBuf.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1003) · [LMX adapter: document.lm2:13638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13638)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_aac6a6d14cfea7cc).
 
@@ -6161,11 +6161,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13577)
+- [`document.binary\UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13576)
 
   Inserts bytes into the `UsefulOutBuf`.
 
-  **Call shape [`UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13577):**
+  **Call shape [`UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13576):**
 
   ```lm2
   document.binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
@@ -6240,7 +6240,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [UsefulBuf.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-224)
 
-  Source: [UsefulBuf.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-187) · [UsefulBuf.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-952) · [LMX adapter: document.lm2:13568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13568)
+  Source: [UsefulBuf.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-187) · [UsefulBuf.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-952) · [LMX adapter: document.lm2:13567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a6ae11544afc013f).
 
@@ -6248,13 +6248,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\base64_encode`](../../docs/core_catalog/bindings/document.lm2#L601)
+- [`document.binary\base64_encode`](../../docs/core_catalog/bindings/document.lm2#L600)
 
   Encode a text string using base64encoding.
 
   **Result:** the length of the encoded string
 
-  **Call shape [`apr_base64_encode`](../../docs/core_catalog/bindings/document.lm2#L601):**
+  **Call shape [`apr_base64_encode`](../../docs/core_catalog/bindings/document.lm2#L600):**
 
   ```lm2
   document.binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
@@ -6262,7 +6262,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_base64.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-216)
 
-  Source: [apr_base64.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-62) · [LMX adapter: document.lm2:590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-590) · [apr_base64.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-69) · [LMX adapter: document.lm2:590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-590)
+  Source: [apr_base64.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-62) · [LMX adapter: document.lm2:589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-589) · [apr_base64.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-69) · [LMX adapter: document.lm2:589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_becddb92e2c387dc).
 
@@ -6270,14 +6270,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L571)
+- [`document.binary\base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L570)
 
   Given the length of an un-encoded string, get the length of the encoded string.
 
   **Result:** the length of the string after it is encoded, including the
   trailing \0
 
-  **Call shape [`apr_base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L571):**
+  **Call shape [`apr_base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L570):**
 
   ```lm2
   document.binary\apr_util\base64_encode_len(input_len)
@@ -6285,7 +6285,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_base64.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-209)
 
-  Source: [apr_base64.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-53) · [LMX adapter: document.lm2:564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-564) · [apr_base64.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-60) · [LMX adapter: document.lm2:564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-564)
+  Source: [apr_base64.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-53) · [LMX adapter: document.lm2:563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-563) · [apr_base64.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=en#line-60) · [LMX adapter: document.lm2:563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4995926417c4fdcd).
 
@@ -6293,7 +6293,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\decode_base16`](../../docs/core_catalog/bindings/document.lm2#L298)
+- [`document.binary\decode_base16`](../../docs/core_catalog/bindings/document.lm2#L297)
 
   Convert base16 (hex) to text data.
 
@@ -6305,7 +6305,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base16 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape [`apr_decode_base16`](../../docs/core_catalog/bindings/document.lm2#L298):**
+  **Call shape [`apr_decode_base16`](../../docs/core_catalog/bindings/document.lm2#L297):**
 
   ```lm2
   document.binary\apr\decode_base16(input_dest input_src input_slen input_flags input_len)
@@ -6313,7 +6313,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1373)
 
-  Source: [apr_encode.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-561) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-582) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
+  Source: [apr_encode.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-561) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274) · [apr_encode.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-582) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3165a34b7313dd81).
 
@@ -6321,7 +6321,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\decode_base32`](../../docs/core_catalog/bindings/document.lm2#L317)
+- [`document.binary\decode_base32`](../../docs/core_catalog/bindings/document.lm2#L316)
 
   Convert base32 or base32hex with or without padding to text data.
 
@@ -6333,7 +6333,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base32 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape [`apr_decode_base32`](../../docs/core_catalog/bindings/document.lm2#L317):**
+  **Call shape [`apr_decode_base32`](../../docs/core_catalog/bindings/document.lm2#L316):**
 
   ```lm2
   document.binary\apr\decode_base32(input_dest input_src input_slen input_flags input_len)
@@ -6341,7 +6341,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-899)
 
-  Source: [apr_encode.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-397) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-418) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
+  Source: [apr_encode.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-397) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274) · [apr_encode.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-418) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b5c1ce9bec8bffb5).
 
@@ -6349,7 +6349,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\decode_base64`](../../docs/core_catalog/bindings/document.lm2#L336)
+- [`document.binary\decode_base64`](../../docs/core_catalog/bindings/document.lm2#L335)
 
   Convert base64 or base64url with or without padding to text data.
 
@@ -6361,7 +6361,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   encoding, or APR_BADCH if a non base64 character is present and
   APR_ENCODE_RELAXED is not specified.
 
-  **Call shape [`apr_decode_base64`](../../docs/core_catalog/bindings/document.lm2#L336):**
+  **Call shape [`apr_decode_base64`](../../docs/core_catalog/bindings/document.lm2#L335):**
 
   ```lm2
   document.binary\apr\decode_base64(input_dest input_src input_slen input_flags input_len)
@@ -6369,7 +6369,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-396)
 
-  Source: [apr_encode.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-228) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-250) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
+  Source: [apr_encode.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-228) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274) · [apr_encode.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-250) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_688b34c38afc3349).
 
@@ -6377,7 +6377,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\encode_base16`](../../docs/core_catalog/bindings/document.lm2#L353)
+- [`document.binary\encode_base16`](../../docs/core_catalog/bindings/document.lm2#L352)
 
   Convert text data to base16 (hex).
 
@@ -6386,7 +6386,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
   APR_ENCODE_STRING) is too big to encode.
 
-  **Call shape [`apr_encode_base16`](../../docs/core_catalog/bindings/document.lm2#L353):**
+  **Call shape [`apr_encode_base16`](../../docs/core_catalog/bindings/document.lm2#L352):**
 
   ```lm2
   document.binary\apr\encode_base16(input_dest input_src input_slen input_flags input_len)
@@ -6394,7 +6394,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1213)
 
-  Source: [apr_encode.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-483) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-501) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
+  Source: [apr_encode.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-483) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274) · [apr_encode.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-501) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9db2edfa2a75cd61).
 
@@ -6402,7 +6402,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\encode_base32`](../../docs/core_catalog/bindings/document.lm2#L370)
+- [`document.binary\encode_base32`](../../docs/core_catalog/bindings/document.lm2#L369)
 
   Convert text data to base32.
 
@@ -6411,7 +6411,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
   APR_ENCODE_STRING) is too big to encode.
 
-  **Call shape [`apr_encode_base32`](../../docs/core_catalog/bindings/document.lm2#L370):**
+  **Call shape [`apr_encode_base32`](../../docs/core_catalog/bindings/document.lm2#L369):**
 
   ```lm2
   document.binary\apr\encode_base32(input_dest input_src input_slen input_flags input_len)
@@ -6419,7 +6419,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-630)
 
-  Source: [apr_encode.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-318) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-337) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
+  Source: [apr_encode.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-318) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274) · [apr_encode.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-337) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d72d6aac7a7af5e2).
 
@@ -6427,7 +6427,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\encode_base64`](../../docs/core_catalog/bindings/document.lm2#L388)
+- [`document.binary\encode_base64`](../../docs/core_catalog/bindings/document.lm2#L387)
 
   Convert text data to base64.
 
@@ -6436,7 +6436,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
   APR_ENCODE_STRING) is too big to encode.
 
-  **Call shape [`apr_encode_base64`](../../docs/core_catalog/bindings/document.lm2#L388):**
+  **Call shape [`apr_encode_base64`](../../docs/core_catalog/bindings/document.lm2#L387):**
 
   ```lm2
   document.binary\apr\encode_base64(input_dest input_src input_slen input_flags input_len)
@@ -6444,7 +6444,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-211)
 
-  Source: [apr_encode.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-147) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-167) · [LMX adapter: document.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
+  Source: [apr_encode.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-147) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274) · [apr_encode.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-167) · [LMX adapter: document.lm2:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c6abc19fc9e0d94b).
 
@@ -6452,7 +6452,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L100)
+- [`document.binary\pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L99)
 
   Convert base16 (hex) and return the results from a pool.
 
@@ -6460,7 +6460,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base16 errors).
 
-  **Call shape [`apr_pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L100):**
+  **Call shape [`apr_pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L99):**
 
   ```lm2
   document.binary\apr\pdecode_base16(input_p input_src input_slen input_flags input_len)
@@ -6468,7 +6468,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1528)
 
-  Source: [apr_encode.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-609) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-623) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
+  Source: [apr_encode.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-609) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81) · [apr_encode.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-623) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_226196d816cff592).
 
@@ -6476,7 +6476,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L114)
+- [`document.binary\pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L113)
 
   Convert base32 or base32hex with or without padding to text data, and return the results from a pool.
 
@@ -6484,7 +6484,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base32 errors).
 
-  **Call shape [`apr_pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L114):**
+  **Call shape [`apr_pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L113):**
 
   ```lm2
   document.binary\apr\pdecode_base32(input_p input_src input_slen input_flags input_len)
@@ -6492,7 +6492,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1162)
 
-  Source: [apr_encode.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-445) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-460) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
+  Source: [apr_encode.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-445) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81) · [apr_encode.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-460) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_297ece0fd111b1f5).
 
@@ -6500,7 +6500,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L128)
+- [`document.binary\pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L127)
 
   Convert base64 or base64url with or without padding to text data, and return the results from a pool.
 
@@ -6508,7 +6508,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the decoding is not
   possible (see apr_decode_base64_binary errors).
 
-  **Call shape [`apr_pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L128):**
+  **Call shape [`apr_pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L127):**
 
   ```lm2
   document.binary\apr\pdecode_base64(input_p input_src input_slen input_flags input_len)
@@ -6516,7 +6516,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-579)
 
-  Source: [apr_encode.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-278) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-294) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
+  Source: [apr_encode.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-278) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81) · [apr_encode.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-294) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d51f3374bdae55f3).
 
@@ -6524,7 +6524,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L142)
+- [`document.binary\pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L141)
 
   Convert text data to base16 (hex), and return the results from a pool.
 
@@ -6532,7 +6532,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base16 errors).
 
-  **Call shape [`apr_pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L142):**
+  **Call shape [`apr_pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L141):**
 
   ```lm2
   document.binary\apr\pencode_base16(input_p input_src input_slen input_flags input_len)
@@ -6540,7 +6540,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-1322)
 
-  Source: [apr_encode.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-524) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-539) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
+  Source: [apr_encode.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-524) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81) · [apr_encode.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-539) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6faed1cb2468169b).
 
@@ -6548,7 +6548,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L156)
+- [`document.binary\pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L155)
 
   Convert text data to base32, and return the results from a pool.
 
@@ -6556,7 +6556,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base32 errors).
 
-  **Call shape [`apr_pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L156):**
+  **Call shape [`apr_pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L155):**
 
   ```lm2
   document.binary\apr\pencode_base32(input_p input_src input_slen input_flags input_len)
@@ -6564,7 +6564,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-849)
 
-  Source: [apr_encode.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-360) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-375) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
+  Source: [apr_encode.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-360) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81) · [apr_encode.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-375) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8425c9b9605718ba).
 
@@ -6572,7 +6572,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`document.binary\pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L171)
+- [`document.binary\pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L170)
 
   Convert text data to base64, and return the results from a pool.
 
@@ -6580,7 +6580,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
   or NULL if src is NULL or allocation failed or the encoding is not
   possible (see apr_encode_base64 errors).
 
-  **Call shape [`apr_pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L171):**
+  **Call shape [`apr_pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L170):**
 
   ```lm2
   document.binary\apr\pencode_base64(input_p input_src input_slen input_flags input_len)
@@ -6588,7 +6588,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [apr_encode.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=en#line-346)
 
-  Source: [apr_encode.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-191) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-207) · [LMX adapter: document.lm2:82](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
+  Source: [apr_encode.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-191) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81) · [apr_encode.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-207) · [LMX adapter: document.lm2:81](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-81)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_68b889904b38692e).
 
@@ -6596,11 +6596,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`document.binary\cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15507)
+- [`document.binary\cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15506)
 
   Puts the data of length `length` in `raw` into to the encoding buffer of \a encoder. This function can be used if you have stored CBOR encoded data and want to push it to your current encoding buffer. Be aware, you are responsible for the data in `raw` is valid and that the validity of the resulting stream after this operation remains valid.
 
-  **Call shape [`cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15507):**
+  **Call shape [`cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15506):**
 
   ```lm2
   document.binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
@@ -6615,7 +6615,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-489)
 
-  Source: [cborencoder.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-480) · [cbor.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-253) · [LMX adapter: document.lm2:15494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15494)
+  Source: [cborencoder.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-480) · [cbor.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-253) · [LMX adapter: document.lm2:15493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_19d3364e050caf23).
 
@@ -6623,11 +6623,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15607)
+- [`document.binary\cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15606)
 
   Creates a CBOR array in the CBOR stream provided by `parentEncoder` and initializes `arrayEncoder` so that items can be added to the array using the CborEncoder functions. The array must be terminated by calling either cbor_encoder_close_container() or cbor_encoder_close_container_checked() with the same `encoder` and `arrayEncoder` parameters.
 
-  **Call shape [`cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15607):**
+  **Call shape [`cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15606):**
 
   ```lm2
   document.binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
@@ -6647,7 +6647,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-537)
 
-  Source: [cborencoder.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-523) · [cbor.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-270) · [LMX adapter: document.lm2:15595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15595)
+  Source: [cborencoder.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-523) · [cbor.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-270) · [LMX adapter: document.lm2:15594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_b6416bcee224a875).
 
@@ -6674,19 +6674,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
           document.binary\tinycbor\CborValue: root item
           int: first second
           document.binary\cbor_encoder_init(@encoder, @bytes[0], 32, 0)
-          Standard\assert(document.binary\cbor_encoder_create_array(@encoder, @array, 2) = TinyCborNative.CborNoError())
-          Standard\assert(document.binary\cbor_encode_int(@array, 7) = TinyCborNative.CborNoError() && document.binary\cbor_encode_int(@array, -2) = TinyCborNative.CborNoError())
-          Standard\assert(document.binary\cbor_encoder_close_container_checked(@encoder, @array) = TinyCborNative.CborNoError())
+          standard.assert(document.binary\cbor_encoder_create_array(@encoder, @array, 2) = storage_extra_tinycbor.CborNoError())
+          standard.assert(document.binary\cbor_encode_int(@array, 7) = storage_extra_tinycbor.CborNoError() && document.binary\cbor_encode_int(@array, -2) = storage_extra_tinycbor.CborNoError())
+          standard.assert(document.binary\cbor_encoder_close_container_checked(@encoder, @array) = storage_extra_tinycbor.CborNoError())
           length :size_t document.binary\cbor_encoder_get_buffer_size(@encoder, @bytes[0])
-          Standard\assert(length = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
-          Standard\assert(document.binary\cbor_parser_init(@bytes[0], length, 0, @parser, @root) = TinyCborNative.CborNoError())
-          Standard\assert(document.binary\cbor_value_enter_container(@root, @item) = TinyCborNative.CborNoError())
-          Standard\assert(document.binary\cbor_value_get_int(@item, @first) = TinyCborNative.CborNoError() && first = 7)
-          Standard\assert(document.binary\cbor_value_advance(@item) = TinyCborNative.CborNoError())
-          Standard\assert(document.binary\cbor_value_get_int(@item, @second) = TinyCborNative.CborNoError() && second = -2)
-          Standard\assert(document.binary\cbor_value_advance(@item) = TinyCborNative.CborNoError() && document.binary\cbor_value_at_end(@item))
-          Standard\assert(document.binary\cbor_value_leave_container(@root, @item) = TinyCborNative.CborNoError() && document.binary\cbor_value_at_end(@root))
-          Standard\puts("TinyCBOR array: 7, -2; 3 bytes")
+          standard.assert(length = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
+          standard.assert(document.binary\cbor_parser_init(@bytes[0], length, 0, @parser, @root) = storage_extra_tinycbor.CborNoError())
+          standard.assert(document.binary\cbor_value_enter_container(@root, @item) = storage_extra_tinycbor.CborNoError())
+          standard.assert(document.binary\cbor_value_get_int(@item, @first) = storage_extra_tinycbor.CborNoError() && first = 7)
+          standard.assert(document.binary\cbor_value_advance(@item) = storage_extra_tinycbor.CborNoError())
+          standard.assert(document.binary\cbor_value_get_int(@item, @second) = storage_extra_tinycbor.CborNoError() && second = -2)
+          standard.assert(document.binary\cbor_value_advance(@item) = storage_extra_tinycbor.CborNoError() && document.binary\cbor_value_at_end(@item))
+          standard.assert(document.binary\cbor_value_leave_container(@root, @item) = storage_extra_tinycbor.CborNoError() && document.binary\cbor_value_at_end(@root))
+          standard.puts("TinyCBOR array: 7, -2; 3 bytes")
           return: 0
   ```
 
@@ -6694,11 +6694,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tinycbor_array.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tinycbor_array.lm3&lang=en&ref=main#line-1)
 
-- [`document.binary\cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15623)
+- [`document.binary\cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15622)
 
   Creates a CBOR map in the CBOR stream provided by `parentEncoder` and initializes `mapEncoder` so that items can be added to the map using the CborEncoder functions. The map must be terminated by calling either cbor_encoder_close_container() or cbor_encoder_close_container_checked() with the same `encoder` and `mapEncoder` parameters.
 
-  **Call shape [`cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15623):**
+  **Call shape [`cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15622):**
 
   ```lm2
   document.binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
@@ -6723,7 +6723,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-561)
 
-  Source: [cborencoder.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-542) · [cbor.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-271) · [LMX adapter: document.lm2:15611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15611)
+  Source: [cborencoder.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-542) · [cbor.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-271) · [LMX adapter: document.lm2:15610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15610)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_51dca7d4afcb8b06).
 
@@ -6731,17 +6731,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L15770)
+- [`document.binary\cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L15769)
 
-  **Call shape [`cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L15770):**
+  **Call shape [`cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L15769):**
 
   ```lm2
   document.binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
   ```
 
-  **Implementation in header:** [cbor.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-280) · [LMX adapter: document.lm2:15763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15763)
+  **Implementation in header:** [cbor.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-280) · [LMX adapter: document.lm2:15762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15762)
 
-  Source: [cbor.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-280) · [LMX adapter: document.lm2:15763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15763)
+  Source: [cbor.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-280) · [LMX adapter: document.lm2:15762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15762)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_b4614a8ac8da2f6c).
 
@@ -6749,11 +6749,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15661)
+- [`document.binary\cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15660)
 
   Initializes a CborEncoder structure `encoder` by pointing it to buffer \a buffer of size `size.` The `flags` field is currently unused and must be zero.
 
-  **Call shape [`cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15661):**
+  **Call shape [`cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15660):**
 
   ```lm2
   document.binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
@@ -6761,7 +6761,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-195)
 
-  Source: [cborencoder.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-190) · [cbor.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-241) · [LMX adapter: document.lm2:15649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15649)
+  Source: [cborencoder.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-190) · [cbor.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-241) · [LMX adapter: document.lm2:15648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_1cbc8a834cc08c9e).
 
@@ -6769,9 +6769,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15430)
+- [`document.binary\cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15429)
 
-  **Call shape [`cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15430):**
+  **Call shape [`cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15429):**
 
   ```lm2
   document.binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
@@ -6779,7 +6779,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cborencoder.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-203)
 
-  Source: [cbor.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-242) · [LMX adapter: document.lm2:15421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15421) · [cborencoder.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-203)
+  Source: [cbor.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-242) · [LMX adapter: document.lm2:15420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15420) · [cborencoder.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0c0b86380a757226).
 
@@ -6787,11 +6787,11 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2334)
+- [`document.binary\cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2333)
 
   Writes false to the backend
 
-  **Call shape [`cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2334):**
+  **Call shape [`cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2333):**
 
   ```lm2
   document.binary\cmp\cmp_write_false(input_ctx)
@@ -6799,7 +6799,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1002)
 
-  Source: [cmp.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-170) · [LMX adapter: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313) · [cmp.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-171) · [LMX adapter: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313)
+  Source: [cmp.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-170) · [LMX adapter: document.lm2:2312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312) · [cmp.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-171) · [LMX adapter: document.lm2:2312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_a983a6e7bdc377da).
 
@@ -6807,9 +6807,9 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L2061)
+- [`document.binary\cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L2060)
 
-  **Call shape [`cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L2061):**
+  **Call shape [`cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L2060):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixarray(input_ctx input_size)
@@ -6817,7 +6817,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   **C implementation:** [cmp.c:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1258)
 
-  Source: [cmp.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-438) · [LMX adapter: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2045)
+  Source: [cmp.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-438) · [LMX adapter: document.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2044)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_5591b46df7cfe23f).
 

@@ -10,9 +10,9 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L646) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
-| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2756) | Чтение и запись MessagePack, теги и деревья. |
-| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7788) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
+| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L645) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2755) | Чтение и запись MessagePack, теги и деревья. |
+| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7787) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
 
 <a id="purpose-write"></a>
 ## Кодирование и запись
@@ -26,11 +26,11 @@
 | `writer`, `ctx` | Контекст кодирования/декодирования, reader/writer или текущая позиция обхода. Каждый объект продолжают операциями того формата, для которого он создан. |
 | `size`, `count` | Число элементов контейнера или длина строковых данных; позиции и длины UsefulOutBuf измеряются в байтах. |
 
-- [`document.binary\cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1938)
+- [`document.binary\cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1937)
 
   Записывает карту в бэкэнд.
 
-  **Форма вызова [`cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1938):**
+  **Форма вызова [`cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1937):**
 
   ```lm2
   document.binary\cmp\cmp_write_map(input_ctx input_size)
@@ -52,7 +52,7 @@
 
   **Реализация C:** [cmp.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1335)
 
-  Источник: [cmp.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-223) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896) · [cmp.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-224) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
+  Источник: [cmp.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-223) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1895) · [cmp.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-224) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1895)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_587d1535266d2638).
 
@@ -60,9 +60,9 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1871)
+- [`document.binary\cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1870)
 
-  **Форма вызова [`cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1871):**
+  **Форма вызова [`cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1870):**
 
   ```lm2
   document.binary\cmp\cmp_write_map16(input_ctx input_size)
@@ -70,7 +70,7 @@
 
   **Реализация C:** [cmp.c:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1309)
 
-  Источник: [cmp.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-443) · [LMX adapter: document.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1848)
+  Источник: [cmp.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-443) · [LMX adapter: document.lm2:1847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1847)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_24493c349a6ed228).
 
@@ -78,9 +78,9 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1945)
+- [`document.binary\cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1944)
 
-  **Форма вызова [`cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1945):**
+  **Форма вызова [`cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1944):**
 
   ```lm2
   document.binary\cmp\cmp_write_map32(input_ctx input_size)
@@ -88,7 +88,7 @@
 
   **Реализация C:** [cmp.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1322)
 
-  Источник: [cmp.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-444) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
+  Источник: [cmp.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-444) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1895)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_dd7be8ae41042fa6).
 
@@ -96,11 +96,11 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.binary\mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6737)
+- [`document.binary\mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6736)
 
   Завершает запись array.
 
-  **Форма вызова [`mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6737):**
+  **Форма вызова [`mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6736):**
 
   ```lm2
   document.binary\mpack\mpack_finish_array(input_writer)
@@ -117,9 +117,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  **Реализация в заголовке:** [mpack-writer.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
-  Источник: [mpack-writer.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-731) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-731) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721) · [mpack-writer.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d71cbb29de71125c).
 
@@ -127,11 +127,11 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.binary\mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6755)
+- [`document.binary\mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6754)
 
   Заканчивает писать карту.
 
-  **Форма вызова [`mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6755):**
+  **Форма вызова [`mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6754):**
 
   ```lm2
   document.binary\mpack\mpack_finish_map(input_writer)
@@ -148,9 +148,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  **Реализация в заголовке:** [mpack-writer.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
-  Источник: [mpack-writer.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-747) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-747) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721) · [mpack-writer.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9e61dcedef2fc997).
 
@@ -158,11 +158,11 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.binary\mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5606)
+- [`document.binary\mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5605)
 
   Открывает array.
 
-  **Форма вызова [`mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5606):**
+  **Форма вызова [`mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5605):**
 
   ```lm2
   document.binary\mpack\mpack_start_array(input_writer input_count)
@@ -182,7 +182,7 @@
 
   **Реализация C:** [mpack-writer.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1143)
 
-  Источник: [mpack-writer.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-676) · [LMX adapter: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599) · [mpack-writer.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-688) · [LMX adapter: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599)
+  Источник: [mpack-writer.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-676) · [LMX adapter: document.lm2:5598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5598) · [mpack-writer.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-688) · [LMX adapter: document.lm2:5598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fb45552f692c8c72).
 
@@ -190,11 +190,11 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.binary\mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5621)
+- [`document.binary\mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5620)
 
   Открывает карту.
 
-  **Форма вызова [`mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5621):**
+  **Форма вызова [`mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5620):**
 
   ```lm2
   document.binary\mpack\mpack_start_map(input_writer input_count)
@@ -216,7 +216,7 @@
 
   **Реализация C:** [mpack-writer.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1150)
 
-  Источник: [mpack-writer.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-690) · [LMX adapter: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599) · [mpack-writer.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-706) · [LMX adapter: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599)
+  Источник: [mpack-writer.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-690) · [LMX adapter: document.lm2:5598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5598) · [mpack-writer.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-706) · [LMX adapter: document.lm2:5598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bd2f290699c30e4c).
 
@@ -232,9 +232,9 @@
 | `value`, `val`, `b`, `data` | Значение для кодирования: число, boolean, текст или байтовый диапазон. Длину текстового/байтового буфера передают в предусмотренном этим вариантом поле. |
 | `count` | Число элементов контейнера или длина строковых данных; позиции и длины UsefulOutBuf измеряются в байтах. |
 
-- [`document.binary\cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L817)
+- [`document.binary\cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L816)
 
-  **Форма вызова [`cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L817):**
+  **Форма вызова [`cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L816):**
 
   ```lm2
   document.binary\cmp\cmp_write_float(input_ctx input_f)
@@ -242,7 +242,7 @@
 
   **Реализация C:** [cmp.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-941)
 
-  Источник: [cmp.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-418) · [LMX adapter: document.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-809)
+  Источник: [cmp.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-418) · [LMX adapter: document.lm2:808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_03a5dad719bd7c3b).
 
@@ -250,11 +250,11 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L857)
+- [`document.binary\cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L856)
 
   Записывает integer со знаком в серверную часть
 
-  **Форма вызова [`cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L857):**
+  **Форма вызова [`cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L856):**
 
   ```lm2
   document.binary\cmp\cmp_write_integer(input_ctx input_d)
@@ -276,7 +276,7 @@
 
   **Реализация C:** [cmp.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-874)
 
-  Источник: [cmp.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-150) · [LMX adapter: document.lm2:848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-848) · [cmp.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-151) · [LMX adapter: document.lm2:848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-848)
+  Источник: [cmp.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-150) · [LMX adapter: document.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-847) · [cmp.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-151) · [LMX adapter: document.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-847)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c92bc0c0b3b53402).
 
@@ -284,9 +284,9 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L830)
+- [`document.binary\cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L829)
 
-  **Форма вызова [`cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L830):**
+  **Форма вызова [`cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L829):**
 
   ```lm2
   document.binary\cmp\cmp_write_s16(input_ctx input_s)
@@ -294,7 +294,7 @@
 
   **Реализация C:** [cmp.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-847)
 
-  Источник: [cmp.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-407) · [LMX adapter: document.lm2:822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-822)
+  Источник: [cmp.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-407) · [LMX adapter: document.lm2:821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-821)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1fbec8cea52790c4).
 
@@ -302,9 +302,9 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L843)
+- [`document.binary\cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L842)
 
-  **Форма вызова [`cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L843):**
+  **Форма вызова [`cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L842):**
 
   ```lm2
   document.binary\cmp\cmp_write_s32(input_ctx input_i)
@@ -312,7 +312,7 @@
 
   **Реализация C:** [cmp.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-856)
 
-  Источник: [cmp.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-408) · [LMX adapter: document.lm2:835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-835)
+  Источник: [cmp.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-408) · [LMX adapter: document.lm2:834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-834)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_25953c1b0b0d750b).
 
@@ -320,9 +320,9 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L869)
+- [`document.binary\cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L868)
 
-  **Форма вызова [`cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L869):**
+  **Форма вызова [`cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L868):**
 
   ```lm2
   document.binary\cmp\cmp_write_s64(input_ctx input_l)
@@ -330,7 +330,7 @@
 
   **Реализация C:** [cmp.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-865)
 
-  Источник: [cmp.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-409) · [LMX adapter: document.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-861)
+  Источник: [cmp.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-409) · [LMX adapter: document.lm2:860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-860)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_3d24718fc35f3030).
 
@@ -338,9 +338,9 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L889)
+- [`document.binary\cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L888)
 
-  **Форма вызова [`cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L889):**
+  **Форма вызова [`cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L888):**
 
   ```lm2
   document.binary\cmp\cmp_write_s8(input_ctx input_c)
@@ -348,7 +348,7 @@
 
   **Реализация C:** [cmp.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-840)
 
-  Источник: [cmp.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-406) · [LMX adapter: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
+  Источник: [cmp.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-406) · [LMX adapter: document.lm2:873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_50867ca57f36e0f1).
 
@@ -356,9 +356,9 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1844)
+- [`document.binary\cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1843)
 
-  **Форма вызова [`cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1844):**
+  **Форма вызова [`cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1843):**
 
   ```lm2
   document.binary\cmp\cmp_write_u16(input_ctx input_s)
@@ -366,7 +366,7 @@
 
   **Реализация C:** [cmp.c:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-900)
 
-  Источник: [cmp.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-413) · [LMX adapter: document.lm2:1836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1836)
+  Источник: [cmp.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-413) · [LMX adapter: document.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_58d3858325613e12).
 
@@ -374,9 +374,9 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1892)
+- [`document.binary\cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1891)
 
-  **Форма вызова [`cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1892):**
+  **Форма вызова [`cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1891):**
 
   ```lm2
   document.binary\cmp\cmp_write_u32(input_ctx input_i)
@@ -384,7 +384,7 @@
 
   **Реализация C:** [cmp.c:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-909)
 
-  Источник: [cmp.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-414) · [LMX adapter: document.lm2:1884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1884)
+  Источник: [cmp.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-414) · [LMX adapter: document.lm2:1883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_21fdd4ba2f3b4552).
 
@@ -392,9 +392,9 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1987)
+- [`document.binary\cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1986)
 
-  **Форма вызова [`cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1987):**
+  **Форма вызова [`cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1986):**
 
   ```lm2
   document.binary\cmp\cmp_write_u64(input_ctx input_l)
@@ -402,7 +402,7 @@
 
   **Реализация C:** [cmp.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-918)
 
-  Источник: [cmp.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-415) · [LMX adapter: document.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1979)
+  Источник: [cmp.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-415) · [LMX adapter: document.lm2:1978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1978)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_043abc8fada47c4b).
 
@@ -410,9 +410,9 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2034)
+- [`document.binary\cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2033)
 
-  **Форма вызова [`cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2034):**
+  **Форма вызова [`cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2033):**
 
   ```lm2
   document.binary\cmp\cmp_write_u8(input_ctx input_c)
@@ -420,7 +420,7 @@
 
   **Реализация C:** [cmp.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-893)
 
-  Источник: [cmp.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-412) · [LMX adapter: document.lm2:2019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2019)
+  Источник: [cmp.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-412) · [LMX adapter: document.lm2:2018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_cb8543a1759378ee).
 
@@ -428,11 +428,11 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2015)
+- [`document.binary\cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2014)
 
   Записывает unsigned значение char на серверную часть как boolean значение. Это полезно, если вы используете в своем приложении другой boolean type.
 
-  **Форма вызова [`cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2015):**
+  **Форма вызова [`cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2014):**
 
   ```lm2
   document.binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
@@ -440,7 +440,7 @@
 
   **Реализация C:** [cmp.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1013)
 
-  Источник: [cmp.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-176) · [LMX adapter: document.lm2:2005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2005) · [cmp.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-180) · [LMX adapter: document.lm2:2005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2005)
+  Источник: [cmp.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-176) · [LMX adapter: document.lm2:2004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2004) · [cmp.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-180) · [LMX adapter: document.lm2:2004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2004)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_ddda511c45fb181c).
 
@@ -448,11 +448,11 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2000)
+- [`document.binary\cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1999)
 
   Записывает integer без знака на серверную часть
 
-  **Форма вызова [`cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2000):**
+  **Форма вызова [`cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1999):**
 
   ```lm2
   document.binary\cmp\cmp_write_uinteger(input_ctx input_u)
@@ -460,7 +460,7 @@
 
   **Реализация C:** [cmp.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-927)
 
-  Источник: [cmp.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-153) · [LMX adapter: document.lm2:1991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1991) · [cmp.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-154) · [LMX adapter: document.lm2:1991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1991)
+  Источник: [cmp.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-153) · [LMX adapter: document.lm2:1990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1990) · [cmp.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-154) · [LMX adapter: document.lm2:1990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1990)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_5ad8b72c153de5cf).
 
@@ -468,9 +468,9 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3662)
+- [`document.binary\mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3661)
 
-  **Форма вызова [`mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3662):**
+  **Форма вызова [`mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3661):**
 
   ```lm2
   document.binary\mpack\mpack_print_append(input_print input_data input_count)
@@ -478,7 +478,7 @@
 
   **Реализация C:** [mpack-common.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-708)
 
-  Источник: [mpack-common.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-728) · [LMX adapter: document.lm2:3654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3654)
+  Источник: [mpack-common.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-728) · [LMX adapter: document.lm2:3653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_09c5fbd06acc061d).
 
@@ -486,17 +486,17 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3649)
+- [`document.binary\mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3648)
 
-  **Форма вызова [`mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3649):**
+  **Форма вызова [`mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3648):**
 
   ```lm2
   document.binary\mpack\mpack_print_append_cstr(input_print input_cstr)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [LMX adapter: document.lm2:3643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3643)
+  **Реализация в заголовке:** [mpack-common.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [LMX adapter: document.lm2:3642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3642)
 
-  Источник: [mpack-common.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [LMX adapter: document.lm2:3643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3643)
+  Источник: [mpack-common.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [LMX adapter: document.lm2:3642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_efe7902cc6c20e57).
 
@@ -504,17 +504,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3539)
+- [`document.binary\mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3538)
 
-  **Форма вызова [`mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3539):**
+  **Форма вызова [`mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3538):**
 
   ```lm2
   document.binary\mpack\mpack_store_double(input_p input_value)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [LMX adapter: document.lm2:3533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3533)
+  **Реализация в заголовке:** [mpack-common.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [LMX adapter: document.lm2:3532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3532)
 
-  Источник: [mpack-common.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [LMX adapter: document.lm2:3533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3533)
+  Источник: [mpack-common.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [LMX adapter: document.lm2:3532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3532)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_29274a4e3c6cc227).
 
@@ -522,17 +522,17 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document.binary\mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3550)
+- [`document.binary\mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3549)
 
-  **Форма вызова [`mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3550):**
+  **Форма вызова [`mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3549):**
 
   ```lm2
   document.binary\mpack\mpack_store_float(input_p input_value)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [LMX adapter: document.lm2:3544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3544)
+  **Реализация в заголовке:** [mpack-common.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [LMX adapter: document.lm2:3543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3543)
 
-  Источник: [mpack-common.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [LMX adapter: document.lm2:3544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3544)
+  Источник: [mpack-common.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [LMX adapter: document.lm2:3543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_25aa60895af49d20).
 
@@ -540,17 +540,17 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document.binary\mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3605)
+- [`document.binary\mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3604)
 
-  **Форма вызова [`mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3605):**
+  **Форма вызова [`mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3604):**
 
   ```lm2
   document.binary\mpack\mpack_store_u16(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [LMX adapter: document.lm2:3599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3599)
+  **Реализация в заголовке:** [mpack-common.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [LMX adapter: document.lm2:3598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3598)
 
-  Источник: [mpack-common.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [LMX adapter: document.lm2:3599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3599)
+  Источник: [mpack-common.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [LMX adapter: document.lm2:3598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ba6a49ea38e2fdb1).
 
@@ -558,17 +558,17 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3616)
+- [`document.binary\mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3615)
 
-  **Форма вызова [`mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3616):**
+  **Форма вызова [`mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3615):**
 
   ```lm2
   document.binary\mpack\mpack_store_u32(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [LMX adapter: document.lm2:3610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3610)
+  **Реализация в заголовке:** [mpack-common.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [LMX adapter: document.lm2:3609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3609)
 
-  Источник: [mpack-common.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [LMX adapter: document.lm2:3610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3610)
+  Источник: [mpack-common.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [LMX adapter: document.lm2:3609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3609)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4a1f90953d74d6e5).
 
@@ -576,17 +576,17 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3627)
+- [`document.binary\mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3626)
 
-  **Форма вызова [`mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3627):**
+  **Форма вызова [`mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3626):**
 
   ```lm2
   document.binary\mpack\mpack_store_u64(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [LMX adapter: document.lm2:3621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3621)
+  **Реализация в заголовке:** [mpack-common.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [LMX adapter: document.lm2:3620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3620)
 
-  Источник: [mpack-common.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [LMX adapter: document.lm2:3621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3621)
+  Источник: [mpack-common.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [LMX adapter: document.lm2:3620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e1353552cf7bf3d9).
 
@@ -594,17 +594,17 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3638)
+- [`document.binary\mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3637)
 
-  **Форма вызова [`mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3638):**
+  **Форма вызова [`mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3637):**
 
   ```lm2
   document.binary\mpack\mpack_store_u8(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [LMX adapter: document.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3632)
+  **Реализация в заголовке:** [mpack-common.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [LMX adapter: document.lm2:3631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3631)
 
-  Источник: [mpack-common.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [LMX adapter: document.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3632)
+  Источник: [mpack-common.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [LMX adapter: document.lm2:3631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3631)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2020525d38ffc6af).
 
@@ -612,11 +612,11 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5515)
+- [`document.binary\mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5514)
 
   Записывает boolean значение.
 
-  **Форма вызова [`mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5515):**
+  **Форма вызова [`mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5514):**
 
   ```lm2
   document.binary\mpack\mpack_write_bool(input_writer input_value)
@@ -624,7 +624,7 @@
 
   **Реализация C:** [mpack-writer.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-648)
 
-  Источник: [mpack-writer.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-618) · [LMX adapter: document.lm2:5508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5508) · [mpack-writer.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-619) · [LMX adapter: document.lm2:5508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5508)
+  Источник: [mpack-writer.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-618) · [LMX adapter: document.lm2:5507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5507) · [mpack-writer.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-619) · [LMX adapter: document.lm2:5507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_835683f852b2a7d8).
 
@@ -632,11 +632,11 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5233)
+- [`document.binary\mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5232)
 
   Пишет double.
 
-  **Форма вызова [`mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5233):**
+  **Форма вызова [`mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5232):**
 
   ```lm2
   document.binary\mpack\mpack_write_double(input_writer input_value)
@@ -644,7 +644,7 @@
 
   **Реализация C:** [mpack-writer.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1084)
 
-  Источник: [mpack-writer.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-611) · [LMX adapter: document.lm2:5226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5226) · [mpack-writer.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-612) · [LMX adapter: document.lm2:5226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5226)
+  Источник: [mpack-writer.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-611) · [LMX adapter: document.lm2:5225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5225) · [mpack-writer.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-612) · [LMX adapter: document.lm2:5225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7442950fa35fd528).
 
@@ -652,11 +652,11 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5245)
+- [`document.binary\mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5244)
 
   Пишет float.
 
-  **Форма вызова [`mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5245):**
+  **Форма вызова [`mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5244):**
 
   ```lm2
   document.binary\mpack\mpack_write_float(input_writer input_value)
@@ -664,7 +664,7 @@
 
   **Реализация C:** [mpack-writer.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1072)
 
-  Источник: [mpack-writer.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-603) · [LMX adapter: document.lm2:5238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5238) · [mpack-writer.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-604) · [LMX adapter: document.lm2:5238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5238)
+  Источник: [mpack-writer.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-603) · [LMX adapter: document.lm2:5237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5237) · [mpack-writer.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-604) · [LMX adapter: document.lm2:5237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5237)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_3e6baab94dd58df6).
 
@@ -672,19 +672,19 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5299)
+- [`document.binary\mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5298)
 
   Записывает integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5299):**
+  **Форма вызова [`mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5298):**
 
   ```lm2
   document.binary\mpack\mpack_write_int(input_writer input_value)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [LMX adapter: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285)
+  **Реализация в заголовке:** [mpack-writer.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [LMX adapter: document.lm2:5284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5284)
 
-  Источник: [mpack-writer.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-571) · [LMX adapter: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285) · [mpack-writer.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [LMX adapter: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285)
+  Источник: [mpack-writer.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-571) · [LMX adapter: document.lm2:5284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5284) · [mpack-writer.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [LMX adapter: document.lm2:5284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0bd2ec2bd48cd56d).
 
@@ -692,11 +692,11 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5663)
+- [`document.binary\mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5662)
 
   Записывает double из необработанного uint64_t.
 
-  **Форма вызова [`mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5663):**
+  **Форма вызова [`mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5662):**
 
   ```lm2
   document.binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
@@ -704,7 +704,7 @@
 
   **Реализация C:** [mpack-writer.c:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1089)
 
-  Источник: [mpack-writer.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-614) · [LMX adapter: document.lm2:5656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5656) · [mpack-writer.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-615) · [LMX adapter: document.lm2:5656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5656)
+  Источник: [mpack-writer.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-614) · [LMX adapter: document.lm2:5655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5655) · [mpack-writer.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-615) · [LMX adapter: document.lm2:5655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5655)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c7f5cd4217023529).
 
@@ -712,11 +712,11 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5640)
+- [`document.binary\mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5639)
 
   Записывает float из необработанного uint32_t.
 
-  **Форма вызова [`mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5640):**
+  **Форма вызова [`mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5639):**
 
   ```lm2
   document.binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
@@ -724,7 +724,7 @@
 
   **Реализация C:** [mpack-writer.c:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1077)
 
-  Источник: [mpack-writer.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-606) · [LMX adapter: document.lm2:5633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5633) · [mpack-writer.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-607) · [LMX adapter: document.lm2:5633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5633)
+  Источник: [mpack-writer.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-606) · [LMX adapter: document.lm2:5632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5632) · [mpack-writer.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-607) · [LMX adapter: document.lm2:5632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5632)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cfb729cd54ec5cb6).
 
@@ -732,11 +732,11 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5594)
+- [`document.binary\mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5593)
 
   Записывает 16-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5594):**
+  **Форма вызова [`mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5593):**
 
   ```lm2
   document.binary\mpack\mpack_write_u16(input_writer input_value)
@@ -744,7 +744,7 @@
 
   **Реализация C:** [mpack-writer.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-924)
 
-  Источник: [mpack-writer.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-579) · [LMX adapter: document.lm2:5587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5587) · [mpack-writer.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-580) · [LMX adapter: document.lm2:5587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5587)
+  Источник: [mpack-writer.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-579) · [LMX adapter: document.lm2:5586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5586) · [mpack-writer.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-580) · [LMX adapter: document.lm2:5586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5586)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d89ddcc75333315a).
 
@@ -752,11 +752,11 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5651)
+- [`document.binary\mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5650)
 
   Записывает 32-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5651):**
+  **Форма вызова [`mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5650):**
 
   ```lm2
   document.binary\mpack\mpack_write_u32(input_writer input_value)
@@ -764,7 +764,7 @@
 
   **Реализация C:** [mpack-writer.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-939)
 
-  Источник: [mpack-writer.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-582) · [LMX adapter: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644) · [mpack-writer.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-583) · [LMX adapter: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644)
+  Источник: [mpack-writer.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-582) · [LMX adapter: document.lm2:5643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5643) · [mpack-writer.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-583) · [LMX adapter: document.lm2:5643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2b697484f272de59).
 
@@ -772,11 +772,11 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5674)
+- [`document.binary\mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5673)
 
   Записывает 64-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5674):**
+  **Форма вызова [`mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5673):**
 
   ```lm2
   document.binary\mpack\mpack_write_u64(input_writer input_value)
@@ -784,7 +784,7 @@
 
   **Реализация C:** [mpack-writer.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-956)
 
-  Источник: [mpack-writer.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-585) · [LMX adapter: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667) · [mpack-writer.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-586) · [LMX adapter: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667)
+  Источник: [mpack-writer.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-585) · [LMX adapter: document.lm2:5666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5666) · [mpack-writer.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-586) · [LMX adapter: document.lm2:5666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5666)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2b40115b7786d8fa).
 
@@ -792,11 +792,11 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5693)
+- [`document.binary\mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5692)
 
   Записывает 8-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5693):**
+  **Форма вызова [`mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5692):**
 
   ```lm2
   document.binary\mpack\mpack_write_u8(input_writer input_value)
@@ -804,7 +804,7 @@
 
   **Реализация C:** [mpack-writer.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-911)
 
-  Источник: [mpack-writer.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-576) · [LMX adapter: document.lm2:5686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5686) · [mpack-writer.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-577) · [LMX adapter: document.lm2:5686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5686)
+  Источник: [mpack-writer.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-576) · [LMX adapter: document.lm2:5685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5685) · [mpack-writer.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-577) · [LMX adapter: document.lm2:5685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5685)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b442bbd42e269639).
 
@@ -812,19 +812,19 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5681)
+- [`document.binary\mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5680)
 
   Записывает integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5681):**
+  **Форма вызова [`mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5680):**
 
   ```lm2
   document.binary\mpack\mpack_write_uint(input_writer input_value)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [LMX adapter: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667)
+  **Реализация в заголовке:** [mpack-writer.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [LMX adapter: document.lm2:5666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5666)
 
-  Источник: [mpack-writer.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-588) · [LMX adapter: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667) · [mpack-writer.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [LMX adapter: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667)
+  Источник: [mpack-writer.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-588) · [LMX adapter: document.lm2:5666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5666) · [mpack-writer.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [LMX adapter: document.lm2:5666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5666)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_93efe0fac0270d80).
 
@@ -832,11 +832,11 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8149)
+- [`document.binary\pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8148)
 
   Закодируйте значение float, чтобы оно выглядело в закодированном сообщении как double.
 
-  **Форма вызова [`pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8149):**
+  **Форма вызова [`pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8148):**
 
   ```lm2
   document.binary\nanopb\pb_encode_float_as_double(input_stream input_value)
@@ -844,7 +844,7 @@
 
   **Реализация C:** [pb_encode.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-964)
 
-  Источник: [pb_encode.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-179) · [LMX adapter: document.lm2:8140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8140) · [pb_encode.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-181) · [LMX adapter: document.lm2:8140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8140)
+  Источник: [pb_encode.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-179) · [LMX adapter: document.lm2:8139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8139) · [pb_encode.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-181) · [LMX adapter: document.lm2:8139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8139)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_4d8e57d91903814f).
 
@@ -852,11 +852,11 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document.binary\pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8163)
+- [`document.binary\pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8162)
 
   Закодируйте integer в зигзагообразном format сварта. Это работает для sint32 и sint64.
 
-  **Форма вызова [`pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8163):**
+  **Форма вызова [`pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8162):**
 
   ```lm2
   document.binary\nanopb\pb_encode_svarint(input_stream input_value)
@@ -864,7 +864,7 @@
 
   **Реализация C:** [pb_encode.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-634)
 
-  Источник: [pb_encode.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-157) · [LMX adapter: document.lm2:8154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8154) · [pb_encode.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-160) · [LMX adapter: document.lm2:8154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8154)
+  Источник: [pb_encode.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-157) · [LMX adapter: document.lm2:8153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8153) · [pb_encode.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-160) · [LMX adapter: document.lm2:8153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_80b46ca6f04d3e98).
 
@@ -872,11 +872,11 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8294)
+- [`document.binary\pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8293)
 
   Закодируйте integer в format varint. Это работает для type field bool, enum, int32, int64, uint32 и uint64.
 
-  **Форма вызова [`pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8294):**
+  **Форма вызова [`pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8293):**
 
   ```lm2
   document.binary\nanopb\pb_encode_varint(input_stream input_value)
@@ -884,7 +884,7 @@
 
   **Реализация C:** [pb_encode.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-616)
 
-  Источник: [pb_encode.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-149) · [LMX adapter: document.lm2:8285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8285) · [pb_encode.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-152) · [LMX adapter: document.lm2:8285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8285)
+  Источник: [pb_encode.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-149) · [LMX adapter: document.lm2:8284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8284) · [pb_encode.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-152) · [LMX adapter: document.lm2:8284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_c147d1fb808842eb).
 
@@ -924,9 +924,9 @@ WriteCounter:
 | `type`, `exttype`, `tag`, `wiretype`, `field_number`, `field` | Тип или семантический тег формата. Для Protocol Buffers field_number выбирает поле, wiretype задаёт его представление. |
 | `buffer` | Вложенный encoder связывают с родительским; Nanopb получает описание полей и исходный объект. Finish возвращает закодированный диапазон, callbacks обслуживают вывод и завершение. |
 
-- [`document.binary\cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L908)
+- [`document.binary\cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L907)
 
-  **Форма вызова [`cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L908):**
+  **Форма вызова [`cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L907):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
@@ -934,7 +934,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1432)
 
-  Источник: [cmp.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-454) · [LMX adapter: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
+  Источник: [cmp.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-454) · [LMX adapter: document.lm2:899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b4e503628c013b0a).
 
@@ -942,9 +942,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L915)
+- [`document.binary\cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L914)
 
-  **Форма вызова [`cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L915):**
+  **Форма вызова [`cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L914):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
@@ -952,7 +952,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1344)
 
-  Источник: [cmp.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-446) · [LMX adapter: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
+  Источник: [cmp.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-446) · [LMX adapter: document.lm2:899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_ba41197947096747).
 
@@ -960,9 +960,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L967)
+- [`document.binary\cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L966)
 
-  **Форма вызова [`cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L967):**
+  **Форма вызова [`cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L966):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
@@ -970,7 +970,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1377)
 
-  Источник: [cmp.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-449) · [LMX adapter: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-941)
+  Источник: [cmp.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-449) · [LMX adapter: document.lm2:940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-940)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_2a800ce247d9cbdc).
 
@@ -978,9 +978,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L922)
+- [`document.binary\cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L921)
 
-  **Форма вызова [`cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L922):**
+  **Форма вызова [`cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L921):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
@@ -988,7 +988,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1366)
 
-  Источник: [cmp.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-448) · [LMX adapter: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
+  Источник: [cmp.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-448) · [LMX adapter: document.lm2:899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_7af59ec3d236ee05).
 
@@ -996,9 +996,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L975)
+- [`document.binary\cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L974)
 
-  **Форма вызова [`cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L975):**
+  **Форма вызова [`cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L974):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
@@ -1006,7 +1006,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1399)
 
-  Источник: [cmp.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-451) · [LMX adapter: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-941)
+  Источник: [cmp.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-451) · [LMX adapter: document.lm2:940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-940)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_bbaa73d8af176a04).
 
@@ -1014,9 +1014,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L929)
+- [`document.binary\cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L928)
 
-  **Форма вызова [`cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L929):**
+  **Форма вызова [`cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L928):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
@@ -1024,7 +1024,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1388)
 
-  Источник: [cmp.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-450) · [LMX adapter: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
+  Источник: [cmp.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-450) · [LMX adapter: document.lm2:899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_f799e18d25c89f2f).
 
@@ -1032,9 +1032,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L983)
+- [`document.binary\cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L982)
 
-  **Форма вызова [`cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L983):**
+  **Форма вызова [`cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L982):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
@@ -1042,7 +1042,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1421)
 
-  Источник: [cmp.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-453) · [LMX adapter: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-941)
+  Источник: [cmp.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-453) · [LMX adapter: document.lm2:940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-940)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d4609ac2e34c47af).
 
@@ -1050,9 +1050,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L936)
+- [`document.binary\cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L935)
 
-  **Форма вызова [`cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L936):**
+  **Форма вызова [`cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L935):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
@@ -1060,7 +1060,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1410)
 
-  Источник: [cmp.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-452) · [LMX adapter: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
+  Источник: [cmp.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-452) · [LMX adapter: document.lm2:899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1a28b87a4ad856e7).
 
@@ -1068,9 +1068,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L716)
+- [`document.binary\cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L715)
 
-  **Форма вызова [`cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L716):**
+  **Форма вызова [`cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L715):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
@@ -1078,7 +1078,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1028)
 
-  Источник: [cmp.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-423) · [LMX adapter: document.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-705)
+  Источник: [cmp.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-423) · [LMX adapter: document.lm2:704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_4d65966295a18e77).
 
@@ -1086,9 +1086,9 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2076)
+- [`document.binary\cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2075)
 
-  **Форма вызова [`cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2076):**
+  **Форма вызова [`cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2075):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
@@ -1096,7 +1096,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1020)
 
-  Источник: [cmp.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-422) · [LMX adapter: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2045)
+  Источник: [cmp.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-422) · [LMX adapter: document.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_cee901a9b04e0b15).
 
@@ -1104,11 +1104,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2341)
+- [`document.binary\cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2340)
 
   Записывает NULL на серверную часть.
 
-  **Форма вызова [`cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2341):**
+  **Форма вызова [`cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2340):**
 
   ```lm2
   document.binary\cmp\cmp_write_nil(input_ctx)
@@ -1130,7 +1130,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-994)
 
-  Источник: [cmp.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-164) · [LMX adapter: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2313) · [cmp.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-165) · [LMX adapter: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2313)
+  Источник: [cmp.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-164) · [LMX adapter: document.lm2:2312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2312) · [cmp.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-165) · [LMX adapter: document.lm2:2312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2312)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_8a6b8dfd0594c33f).
 
@@ -1138,11 +1138,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L679)
+- [`document.binary\cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L678)
 
   Записывает string в серверную часть; согласно спецификации MessagePack, это должно быть закодировано с использованием UTF-8, , но CMP оставляет эту работу программисту.
 
-  **Форма вызова [`cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L679):**
+  **Форма вызова [`cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L678):**
 
   ```lm2
   document.binary\cmp\cmp_write_str(input_ctx input_data input_size)
@@ -1150,7 +1150,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1141)
 
-  Источник: [cmp.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-182) · [LMX adapter: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666) · [cmp.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-186) · [LMX adapter: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666)
+  Источник: [cmp.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-182) · [LMX adapter: document.lm2:665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-665) · [cmp.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-186) · [LMX adapter: document.lm2:665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-665)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d98cbbd83f8b4c6f).
 
@@ -1158,9 +1158,9 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L661)
+- [`document.binary\cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L660)
 
-  **Форма вызова [`cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L661):**
+  **Форма вызова [`cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L660):**
 
   ```lm2
   document.binary\cmp\cmp_write_str16(input_ctx input_data input_size)
@@ -1168,7 +1168,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1080)
 
-  Источник: [cmp.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-427) · [LMX adapter: document.lm2:650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-650)
+  Источник: [cmp.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-427) · [LMX adapter: document.lm2:649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-649)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_82f40d3ba4b38e2a).
 
@@ -1176,9 +1176,9 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1879)
+- [`document.binary\cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1878)
 
-  **Форма вызова [`cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1879):**
+  **Форма вызова [`cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1878):**
 
   ```lm2
   document.binary\cmp\cmp_write_str16_marker(input_ctx input_size)
@@ -1186,7 +1186,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1067)
 
-  Источник: [cmp.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-426) · [LMX adapter: document.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1848)
+  Источник: [cmp.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-426) · [LMX adapter: document.lm2:1847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1847)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_9345929c8d49aee0).
 
@@ -1194,9 +1194,9 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L688)
+- [`document.binary\cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L687)
 
-  **Форма вызова [`cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L688):**
+  **Форма вызова [`cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L687):**
 
   ```lm2
   document.binary\cmp\cmp_write_str32(input_ctx input_data input_size)
@@ -1204,7 +1204,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1107)
 
-  Источник: [cmp.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-429) · [LMX adapter: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666)
+  Источник: [cmp.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-429) · [LMX adapter: document.lm2:665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-665)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_3313000eb1c39f14).
 
@@ -1212,9 +1212,9 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1953)
+- [`document.binary\cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1952)
 
-  **Форма вызова [`cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1953):**
+  **Форма вызова [`cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1952):**
 
   ```lm2
   document.binary\cmp\cmp_write_str32_marker(input_ctx input_size)
@@ -1222,7 +1222,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1094)
 
-  Источник: [cmp.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-428) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
+  Источник: [cmp.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-428) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1895)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_9b05a96305eddb4b).
 
@@ -1230,9 +1230,9 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L725)
+- [`document.binary\cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L724)
 
-  **Форма вызова [`cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L725):**
+  **Форма вызова [`cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L724):**
 
   ```lm2
   document.binary\cmp\cmp_write_str8(input_ctx input_data input_size)
@@ -1240,7 +1240,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1053)
 
-  Источник: [cmp.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-425) · [LMX adapter: document.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-705)
+  Источник: [cmp.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-425) · [LMX adapter: document.lm2:704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c63e11c28651fd46).
 
@@ -1248,9 +1248,9 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2084)
+- [`document.binary\cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2083)
 
-  **Форма вызова [`cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2084):**
+  **Форма вызова [`cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2083):**
 
   ```lm2
   document.binary\cmp\cmp_write_str8_marker(input_ctx input_size)
@@ -1258,7 +1258,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1042)
 
-  Источник: [cmp.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-424) · [LMX adapter: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2045)
+  Источник: [cmp.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-424) · [LMX adapter: document.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_8096cbc1ca38e988).
 
@@ -1266,11 +1266,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1963)
+- [`document.binary\cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1962)
 
   Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
-  **Форма вызова [`cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1963):**
+  **Форма вызова [`cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1962):**
 
   ```lm2
   document.binary\cmp\cmp_write_str_marker(input_ctx input_size)
@@ -1278,7 +1278,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1121)
 
-  Источник: [cmp.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-196) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896) · [cmp.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-200) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
+  Источник: [cmp.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-196) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1895) · [cmp.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-200) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1895)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_43010949c1792447).
 
@@ -1286,11 +1286,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1974)
+- [`document.binary\cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1973)
 
   Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
-  **Форма вызова [`cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1974):**
+  **Форма вызова [`cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1973):**
 
   ```lm2
   document.binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
@@ -1298,7 +1298,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1132)
 
-  Источник: [cmp.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-202) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896) · [cmp.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-209) · [LMX adapter: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
+  Источник: [cmp.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-202) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1895) · [cmp.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-209) · [LMX adapter: document.lm2:1895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1895)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1eeba44b5b193d99).
 
@@ -1306,11 +1306,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L700)
+- [`document.binary\cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L699)
 
   Записывает string в серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
-  **Форма вызова [`cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L700):**
+  **Форма вызова [`cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L699):**
 
   ```lm2
   document.binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
@@ -1318,7 +1318,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1152)
 
-  Источник: [cmp.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-188) · [LMX adapter: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666) · [cmp.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-194) · [LMX adapter: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666)
+  Источник: [cmp.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-188) · [LMX adapter: document.lm2:665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-665) · [cmp.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-194) · [LMX adapter: document.lm2:665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-665)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_49aca786596f7d3c).
 
@@ -1326,11 +1326,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6743)
+- [`document.binary\mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6742)
 
   Завершает запись двоичного объекта.
 
-  **Форма вызова [`mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6743):**
+  **Форма вызова [`mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6742):**
 
   ```lm2
   document.binary\mpack\mpack_finish_bin(input_writer)
@@ -1348,9 +1348,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  **Реализация в заголовке:** [mpack-writer.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
-  Источник: [mpack-writer.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1039) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1039) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721) · [mpack-writer.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7ccd7367ff5cd067).
 
@@ -1358,11 +1358,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6749)
+- [`document.binary\mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6748)
 
   Завершает запись двоичного объекта расширенного type.
 
-  **Форма вызова [`mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6749):**
+  **Форма вызова [`mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6748):**
 
   ```lm2
   document.binary\mpack\mpack_finish_ext(input_writer)
@@ -1382,9 +1382,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  **Реализация в заголовке:** [mpack-writer.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
-  Источник: [mpack-writer.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1055) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1055) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721) · [mpack-writer.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2a8809877d0dec24).
 
@@ -1392,11 +1392,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6761)
+- [`document.binary\mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6760)
 
   Завершает запись string.
 
-  **Форма вызова [`mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6761):**
+  **Форма вызова [`mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6760):**
 
   ```lm2
   document.binary\mpack\mpack_finish_str(input_writer)
@@ -1414,9 +1414,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  **Реализация в заголовке:** [mpack-writer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
-  Источник: [mpack-writer.h:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1024) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1024) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721) · [mpack-writer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9b51951e7af6ef4c).
 
@@ -1424,11 +1424,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5614)
+- [`document.binary\mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5613)
 
   Открывает двоичный объект. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_bin().
 
-  **Форма вызова [`mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5614):**
+  **Форма вызова [`mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5613):**
 
   ```lm2
   document.binary\mpack\mpack_start_bin(input_writer input_count)
@@ -1436,7 +1436,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1202)
 
-  Источник: [mpack-writer.h:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-979) · [LMX adapter: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599) · [mpack-writer.h:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-984) · [LMX adapter: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599)
+  Источник: [mpack-writer.h:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-979) · [LMX adapter: document.lm2:5598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5598) · [mpack-writer.h:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-984) · [LMX adapter: document.lm2:5598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ff07501cb1ac410a).
 
@@ -1444,11 +1444,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5368)
+- [`document.binary\mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5367)
 
   Открывает type расширения. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_ext().
 
-  **Форма вызова [`mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5368):**
+  **Форма вызова [`mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5367):**
 
   ```lm2
   document.binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
@@ -1465,7 +1465,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1209)
 
-  Источник: [mpack-writer.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-987) · [LMX adapter: document.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5358) · [mpack-writer.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-997) · [LMX adapter: document.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5358)
+  Источник: [mpack-writer.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-987) · [LMX adapter: document.lm2:5357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5357) · [mpack-writer.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-997) · [LMX adapter: document.lm2:5357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5357)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e3ccc3e330654e04).
 
@@ -1473,11 +1473,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5629)
+- [`document.binary\mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5628)
 
   Открывает string. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_str().
 
-  **Форма вызова [`mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5629):**
+  **Форма вызова [`mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5628):**
 
   ```lm2
   document.binary\mpack\mpack_start_str(input_writer input_count)
@@ -1494,7 +1494,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1196)
 
-  Источник: [mpack-writer.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-966) · [LMX adapter: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599) · [mpack-writer.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-977) · [LMX adapter: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599)
+  Источник: [mpack-writer.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-966) · [LMX adapter: document.lm2:5598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5598) · [mpack-writer.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-977) · [LMX adapter: document.lm2:5598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bb8280610c50e2db).
 
@@ -1502,11 +1502,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5200)
+- [`document.binary\mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5199)
 
   Записывает двоичный объект.
 
-  **Форма вызова [`mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5200):**
+  **Форма вызова [`mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5199):**
 
   ```lm2
   document.binary\mpack\mpack_write_bin(input_writer input_data input_count)
@@ -1523,7 +1523,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1303)
 
-  Источник: [mpack-writer.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-930) · [LMX adapter: document.lm2:5191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5191) · [mpack-writer.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-938) · [LMX adapter: document.lm2:5191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5191)
+  Источник: [mpack-writer.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-930) · [LMX adapter: document.lm2:5190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5190) · [mpack-writer.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-938) · [LMX adapter: document.lm2:5190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_41bdf82b81018ad8).
 
@@ -1552,16 +1552,16 @@ WriteCounter:
           bytes :size_t 0
           document.binary\mpack_writer_init_growable(@writer, @data, @bytes)
           document.binary\mpack_write_bin(@writer, payload, 4)
-          Standard\assert(document.binary\mpack_writer_destroy(@writer) = MpackNative.mpack_ok())
+          standard.assert(document.binary\mpack_writer_destroy(@writer) = mpack.mpack_ok())
           document.binary\mpack_tree_init_data(@tree, data, bytes)
           document.binary\mpack_tree_parse(@tree)
-          Standard\assert(document.binary\mpack_tree_error(@tree) = MpackNative.mpack_ok())
+          standard.assert(document.binary\mpack_tree_error(@tree) = mpack.mpack_ok())
           value :document.binary\mpack\mpack_node_t document.binary\mpack_tree_root(@tree)
-          Standard\assert(document.binary\mpack_node_bin_size(value) = 4)
-          Standard\assert(Standard\memcmp(document.binary\mpack_node_bin_data(value), payload, 4) = 0)
-          Standard\assert(document.binary\mpack_tree_destroy(@tree) = MpackNative.mpack_ok())
-          Standard\free(data)
-          Standard\puts("binary bytes: 4, zero preserved")
+          standard.assert(document.binary\mpack_node_bin_size(value) = 4)
+          standard.assert(standard.memcmp(document.binary\mpack_node_bin_data(value), payload, 4) = 0)
+          standard.assert(document.binary\mpack_tree_destroy(@tree) = mpack.mpack_ok())
+          standard.free(data)
+          standard.puts("binary bytes: 4, zero preserved")
           return: 0
   ```
 
@@ -1569,11 +1569,11 @@ WriteCounter:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm3&lang=ru&ref=main#line-1)
 
-- [`document.binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5186)
+- [`document.binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5185)
 
   Записывает часть byte для string, двоичного объекта или type расширения, который был открыт mpack_write_tag() или одной из function mpack_start_*().
 
-  **Форма вызова [`mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5186):**
+  **Форма вызова [`mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5185):**
 
   ```lm2
   document.binary\mpack\mpack_write_bytes(input_writer input_data input_count)
@@ -1601,7 +1601,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1319)
 
-  Источник: [mpack-writer.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1000) · [LMX adapter: document.lm2:5176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5176) · [mpack-writer.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1022) · [LMX adapter: document.lm2:5176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5176)
+  Источник: [mpack-writer.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1000) · [LMX adapter: document.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5175) · [mpack-writer.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1022) · [LMX adapter: document.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_82bdb2ab5af035be).
 
@@ -1609,11 +1609,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5103)
+- [`document.binary\mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5102)
 
   Записывает string, завершающуюся нулем. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5103):**
+  **Форма вызова [`mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5102):**
 
   ```lm2
   document.binary\mpack\mpack_write_cstr(input_writer input_cstr)
@@ -1630,7 +1630,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1325)
 
-  Источник: [mpack-writer.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-874) · [LMX adapter: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096) · [mpack-writer.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-885) · [LMX adapter: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096)
+  Источник: [mpack-writer.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-874) · [LMX adapter: document.lm2:5095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5095) · [mpack-writer.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-885) · [LMX adapter: document.lm2:5095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5095)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b07f3659922b6d07).
 
@@ -1638,11 +1638,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5111)
+- [`document.binary\mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5110)
 
   Записывает string с нулевым завершением или нулевой узел, если данный pointer cstr равен NULL. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5111):**
+  **Форма вызова [`mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5110):**
 
   ```lm2
   document.binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
@@ -1659,7 +1659,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1333)
 
-  Источник: [mpack-writer.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-887) · [LMX adapter: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096) · [mpack-writer.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-899) · [LMX adapter: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096)
+  Источник: [mpack-writer.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-887) · [LMX adapter: document.lm2:5095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5095) · [mpack-writer.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-899) · [LMX adapter: document.lm2:5095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5095)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7fa961f4f87b4eae).
 
@@ -1667,11 +1667,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5353)
+- [`document.binary\mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5352)
 
   Записывает type расширения.
 
-  **Форма вызова [`mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5353):**
+  **Форма вызова [`mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5352):**
 
   ```lm2
   document.binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
@@ -1692,7 +1692,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1311)
 
-  Источник: [mpack-writer.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-941) · [LMX adapter: document.lm2:5342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5342) · [mpack-writer.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-954) · [LMX adapter: document.lm2:5342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5342)
+  Источник: [mpack-writer.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-941) · [LMX adapter: document.lm2:5341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5341) · [mpack-writer.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-954) · [LMX adapter: document.lm2:5341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2229d4f1c281bfe2).
 
@@ -1700,11 +1700,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6773)
+- [`document.binary\mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6772)
 
   Пишет ноль.
 
-  **Форма вызова [`mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6773):**
+  **Форма вызова [`mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6772):**
 
   ```lm2
   document.binary\mpack\mpack_write_nil(input_writer)
@@ -1712,7 +1712,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-644)
 
-  Источник: [mpack-writer.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-627) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-628) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-627) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721) · [mpack-writer.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-628) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cefc3dba276d9ec8).
 
@@ -1720,11 +1720,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5172)
+- [`document.binary\mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5171)
 
   Напишите предварительно закодированный object пакета сообщений.
 
-  **Форма вызова [`mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5172):**
+  **Форма вызова [`mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5171):**
 
   ```lm2
   document.binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
@@ -1732,7 +1732,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-660)
 
-  Источник: [mpack-writer.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-630) · [LMX adapter: document.lm2:5163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5163) · [mpack-writer.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-631) · [LMX adapter: document.lm2:5163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5163)
+  Источник: [mpack-writer.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-630) · [LMX adapter: document.lm2:5162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5162) · [mpack-writer.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-631) · [LMX adapter: document.lm2:5162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5162)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_23fd96a6c4aba9f1).
 
@@ -1740,11 +1740,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5213)
+- [`document.binary\mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5212)
 
   Пишет string.
 
-  **Форма вызова [`mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5213):**
+  **Форма вызова [`mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5212):**
 
   ```lm2
   document.binary\mpack\mpack_write_str(input_writer input_str input_length)
@@ -1765,7 +1765,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1248)
 
-  Источник: [mpack-writer.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1244) · [mpack-writer.h:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-846) · [LMX adapter: document.lm2:5204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5204)
+  Источник: [mpack-writer.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1244) · [mpack-writer.h:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-846) · [LMX adapter: document.lm2:5203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1fa06c4dd09eba00).
 
@@ -1773,11 +1773,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5400)
+- [`document.binary\mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5399)
 
   Записывает заголовок object MessagePack (тег MPack).
 
-  **Форма вызова [`mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5400):**
+  **Форма вызова [`mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5399):**
 
   ```lm2
   document.binary\mpack\mpack_write_tag(input_writer input_tag)
@@ -1800,7 +1800,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-592)
 
-  Источник: [mpack-writer.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-532) · [LMX adapter: document.lm2:5393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5393) · [mpack-writer.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-548) · [LMX adapter: document.lm2:5393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5393)
+  Источник: [mpack-writer.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-532) · [LMX adapter: document.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5392) · [mpack-writer.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-548) · [LMX adapter: document.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_41db42b324b84b29).
 
@@ -1808,11 +1808,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5412)
+- [`document.binary\mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5411)
 
   Записывает timestamp.
 
-  **Форма вызова [`mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5412):**
+  **Форма вызова [`mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5411):**
 
   ```lm2
   document.binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
@@ -1825,9 +1825,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [LMX adapter: document.lm2:5405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5405)
+  **Реализация в заголовке:** [mpack-writer.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [LMX adapter: document.lm2:5404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5404)
 
-  Источник: [mpack-writer.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-657) · [LMX adapter: document.lm2:5405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5405) · [mpack-writer.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [LMX adapter: document.lm2:5405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5405)
+  Источник: [mpack-writer.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-657) · [LMX adapter: document.lm2:5404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5404) · [mpack-writer.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [LMX adapter: document.lm2:5404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5404)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c315c6bcdba2c294).
 
@@ -1835,11 +1835,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5118)
+- [`document.binary\mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5117)
 
   Записывает string с нулевым завершением, гарантируя, что она действительна. UTF-8. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5118):**
+  **Форма вызова [`mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5117):**
 
   ```lm2
   document.binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
@@ -1858,7 +1858,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1349)
 
-  Источник: [mpack-writer.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-901) · [LMX adapter: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096) · [mpack-writer.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-913) · [LMX adapter: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096)
+  Источник: [mpack-writer.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-901) · [LMX adapter: document.lm2:5095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5095) · [mpack-writer.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-913) · [LMX adapter: document.lm2:5095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5095)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4dad4c2af4a596f6).
 
@@ -1866,11 +1866,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5126)
+- [`document.binary\mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5125)
 
   Записывает string с нулевым завершением, гарантируя, что она действительна UTF-8, или записывает ноль, если данный pointer cstr равен NULL. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5126):**
+  **Форма вызова [`mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5125):**
 
   ```lm2
   document.binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
@@ -1889,7 +1889,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1359)
 
-  Источник: [mpack-writer.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-915) · [LMX adapter: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096) · [mpack-writer.h:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-928) · [LMX adapter: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096)
+  Источник: [mpack-writer.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-915) · [LMX adapter: document.lm2:5095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5095) · [mpack-writer.h:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-928) · [LMX adapter: document.lm2:5095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5095)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f3f8c85f230e598b).
 
@@ -1897,11 +1897,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6693)
+- [`document.binary\mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6692)
 
   Возвращает пользовательский context для callback записи.
 
-  **Форма вызова [`mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6693):**
+  **Форма вызова [`mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6692):**
 
   ```lm2
   document.binary\mpack\mpack_writer_context(input_writer)
@@ -1915,9 +1915,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [LMX adapter: document.lm2:6687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6687)
+  **Реализация в заголовке:** [mpack-writer.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [LMX adapter: document.lm2:6686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6686)
 
-  Источник: [mpack-writer.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-394) · [LMX adapter: document.lm2:6687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6687) · [mpack-writer.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [LMX adapter: document.lm2:6687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6687)
+  Источник: [mpack-writer.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-394) · [LMX adapter: document.lm2:6686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6686) · [mpack-writer.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [LMX adapter: document.lm2:6686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ab9d21f22d7f79c3).
 
@@ -1925,11 +1925,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6677)
+- [`document.binary\mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6676)
 
   Очищает модуль записи MPack, очищая и закрывая базовый stream, если таковой имеется. Возвращает окончательное состояние ошибки средства записи.
 
-  **Форма вызова [`mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6677):**
+  **Форма вызова [`mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6676):**
 
   ```lm2
   document.binary\mpack\mpack_writer_destroy(input_writer)
@@ -1954,7 +1954,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-531)
 
-  Источник: [mpack-writer.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-330) · [LMX adapter: document.lm2:6670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670) · [mpack-writer.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-356) · [LMX adapter: document.lm2:6670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670)
+  Источник: [mpack-writer.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-330) · [LMX adapter: document.lm2:6669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6669) · [mpack-writer.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-356) · [LMX adapter: document.lm2:6669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1feed7fdf766ac83).
 
@@ -1962,11 +1962,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5527)
+- [`document.binary\mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5526)
 
   Устанавливает пользовательский pointer для передачи в callback средства записи, такие как сброс или удаление.
 
-  **Форма вызова [`mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5527):**
+  **Форма вызова [`mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5526):**
 
   ```lm2
   document.binary\mpack\mpack_writer_set_context(input_writer input_context)
@@ -1979,9 +1979,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [LMX adapter: document.lm2:5520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5520)
+  **Реализация в заголовке:** [mpack-writer.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [LMX adapter: document.lm2:5519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5519)
 
-  Источник: [mpack-writer.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-381) · [LMX adapter: document.lm2:5520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5520) · [mpack-writer.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [LMX adapter: document.lm2:5520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5520)
+  Источник: [mpack-writer.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-381) · [LMX adapter: document.lm2:5519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5519) · [mpack-writer.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [LMX adapter: document.lm2:5519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8bf1978dceba90f3).
 
@@ -1989,9 +1989,9 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5582)
+- [`document.binary\mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5581)
 
-  **Форма вызова [`mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5582):**
+  **Форма вызова [`mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5581):**
 
   ```lm2
   document.binary\mpack\mpack_writer_track_bytes(input_writer input_count)
@@ -1999,9 +1999,9 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-60)
 
-  **Реализация в заголовке:** [mpack-writer.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-218) · [LMX adapter: document.lm2:5576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5576)
+  **Реализация в заголовке:** [mpack-writer.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-218) · [LMX adapter: document.lm2:5575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5575)
 
-  Источник: [mpack-writer.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-199) · [LMX adapter: document.lm2:5576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5576)
+  Источник: [mpack-writer.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-199) · [LMX adapter: document.lm2:5575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5575)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_93abca2121690913).
 
@@ -2009,11 +2009,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8212)
+- [`document.binary\pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8211)
 
   Закодируйте field type string или byte. Для string передайте strlen(s) в качестве размера.
 
-  **Форма вызова [`pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8212):**
+  **Форма вызова [`pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8211):**
 
   ```lm2
   document.binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
@@ -2021,7 +2021,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-725)
 
-  Источник: [pb_encode.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-165) · [LMX adapter: document.lm2:8201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8201) · [pb_encode.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-166) · [LMX adapter: document.lm2:8201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8201)
+  Источник: [pb_encode.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-165) · [LMX adapter: document.lm2:8200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8200) · [pb_encode.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-166) · [LMX adapter: document.lm2:8200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_485f0b4ddeac7324).
 
@@ -2029,11 +2029,11 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8180)
+- [`document.binary\pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8179)
 
   Закодируйте заголовок field, указав type провода вручную. Вам нужно использовать это, если вы хотите записать упакованные array из field callback.
 
-  **Форма вызова [`pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8180):**
+  **Форма вызова [`pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8179):**
 
   ```lm2
   document.binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
@@ -2041,7 +2041,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-684)
 
-  Источник: [pb_encode.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-145) · [LMX adapter: document.lm2:8168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8168) · [pb_encode.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-147) · [LMX adapter: document.lm2:8168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8168)
+  Источник: [pb_encode.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-145) · [LMX adapter: document.lm2:8167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8167) · [pb_encode.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-147) · [LMX adapter: document.lm2:8167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_a54e4a7cd9436da1).
 
@@ -2069,15 +2069,15 @@ WriteCounter:
           field :uint32_t
           value :uint64_t
           eof :native_bool
-          Standard\assert(document.binary\pb_encode_tag(@output, NanopbNative.PB_WT_VARINT(), 1))
-          Standard\assert(document.binary\pb_encode_varint(@output, 150))
-          Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
+          standard.assert(document.binary\pb_encode_tag(@output, archives_nanopb.PB_WT_VARINT(), 1))
+          standard.assert(document.binary\pb_encode_varint(@output, 150))
+          standard.assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
           input := document.binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
-          Standard\assert(document.binary\pb_decode_tag(@input, @wire, @field, @eof))
-          Standard\assert(!eof && wire = NanopbNative.PB_WT_VARINT() && field = 1)
-          Standard\assert(document.binary\pb_decode_varint(@input, @value))
-          Standard\assert(value = 150 && input\bytes_left = 0)
-          Standard\puts("field 1: 150; encoded bytes: 3")
+          standard.assert(document.binary\pb_decode_tag(@input, @wire, @field, @eof))
+          standard.assert(!eof && wire = archives_nanopb.PB_WT_VARINT() && field = 1)
+          standard.assert(document.binary\pb_decode_varint(@input, @value))
+          standard.assert(value = 150 && input\bytes_left = 0)
+          standard.puts("field 1: 150; encoded bytes: 3")
           return: 0
   ```
 
@@ -2085,11 +2085,11 @@ WriteCounter:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.lm3&lang=ru&ref=main#line-1)
 
-- [`document.binary\pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8227)
+- [`document.binary\pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8226)
 
   Кодируйте заголовок field на основе type и номера field, определенных в structure field. Вызовите это из callback перед записью содержимого field.
 
-  **Форма вызова [`pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8227):**
+  **Форма вызова [`pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8226):**
 
   ```lm2
   document.binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
@@ -2097,7 +2097,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-690)
 
-  Источник: [pb_encode.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-141) · [LMX adapter: document.lm2:8217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8217) · [pb_encode.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-143) · [LMX adapter: document.lm2:8217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8217)
+  Источник: [pb_encode.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-141) · [LMX adapter: document.lm2:8216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8216) · [pb_encode.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-143) · [LMX adapter: document.lm2:8216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8216)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_cc645e2bce8325eb).
 
@@ -2105,11 +2105,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7840)
+- [`document.binary\pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7839)
 
   Создайте output stream для записи в buffer memory. Количество записанных byte можно узнать в потокеstream.bytes_written после кодирования сообщения.
 
-  **Форма вызова [`pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7840):**
+  **Форма вызова [`pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7839):**
 
   ```lm2
   document.binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
@@ -2125,7 +2125,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-72)
 
-  Источник: [pb_encode.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-107) · [LMX adapter: document.lm2:7831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7831) · [pb_encode.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-114) · [LMX adapter: document.lm2:7831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7831)
+  Источник: [pb_encode.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-107) · [LMX adapter: document.lm2:7830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7830) · [pb_encode.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-114) · [LMX adapter: document.lm2:7830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7830)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_8176051447849d37).
 
@@ -2143,9 +2143,9 @@ WriteCounter:
 | `type` | Тип или семантический тег формата. Для Protocol Buffers field_number выбирает поле, wiretype задаёт его представление. |
 | `src_struct`, `fields`, `buffer`, `flush`, `teardown`, `error_fn`, `close_when_done` | Вложенный encoder связывают с родительским; Nanopb получает описание полей и исходный объект. Finish возвращает закодированный диапазон, callbacks обслуживают вывод и завершение. |
 
-- [`document.binary\cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2068)
+- [`document.binary\cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2067)
 
-  **Форма вызова [`cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2068):**
+  **Форма вызова [`cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2067):**
 
   ```lm2
   document.binary\cmp\cmp_write_fixmap(input_ctx input_size)
@@ -2153,7 +2153,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1301)
 
-  Источник: [cmp.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-442) · [LMX adapter: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2045)
+  Источник: [cmp.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-442) · [LMX adapter: document.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_36a44cbd4e0e9502).
 
@@ -2161,9 +2161,9 @@ WriteCounter:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L882)
+- [`document.binary\cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L881)
 
-  **Форма вызова [`cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L882):**
+  **Форма вызова [`cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L881):**
 
   ```lm2
   document.binary\cmp\cmp_write_nfix(input_ctx input_c)
@@ -2171,7 +2171,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-822)
 
-  Источник: [cmp.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-403) · [LMX adapter: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
+  Источник: [cmp.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-403) · [LMX adapter: document.lm2:873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d96adb997b6fc456).
 
@@ -2179,11 +2179,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1239)
+- [`document.binary\cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1238)
 
   Записывает object в бэкэнд
 
-  **Форма вызова [`cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1239):**
+  **Форма вызова [`cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1238):**
 
   ```lm2
   document.binary\cmp\cmp_write_object(input_ctx input_obj)
@@ -2191,7 +2191,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1577)
 
-  Источник: [cmp.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-236) · [LMX adapter: document.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1230) · [cmp.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-237) · [LMX adapter: document.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1230)
+  Источник: [cmp.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-236) · [LMX adapter: document.lm2:1229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1229) · [cmp.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-237) · [LMX adapter: document.lm2:1229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1229)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d9ddecef8467c90d).
 
@@ -2199,11 +2199,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1248)
+- [`document.binary\cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1247)
 
   Записывает object на серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack.
 
-  **Форма вызова [`cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1248):**
+  **Форма вызова [`cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1247):**
 
   ```lm2
   document.binary\cmp\cmp_write_object_v4(input_ctx input_obj)
@@ -2211,7 +2211,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1671)
 
-  Источник: [cmp.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-239) · [LMX adapter: document.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1230) · [cmp.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-244) · [LMX adapter: document.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1230)
+  Источник: [cmp.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-239) · [LMX adapter: document.lm2:1229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1229) · [cmp.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-244) · [LMX adapter: document.lm2:1229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1229)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_48b11c380099c404).
 
@@ -2219,9 +2219,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2027)
+- [`document.binary\cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2026)
 
-  **Форма вызова [`cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2027):**
+  **Форма вызова [`cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2026):**
 
   ```lm2
   document.binary\cmp\cmp_write_pfix(input_ctx input_c)
@@ -2229,7 +2229,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-814)
 
-  Источник: [cmp.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-402) · [LMX adapter: document.lm2:2019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2019)
+  Источник: [cmp.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-402) · [LMX adapter: document.lm2:2018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_eedd40dad7a83583).
 
@@ -2237,9 +2237,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L896)
+- [`document.binary\cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L895)
 
-  **Форма вызова [`cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L896):**
+  **Форма вызова [`cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L895):**
 
   ```lm2
   document.binary\cmp\cmp_write_sfix(input_ctx input_c)
@@ -2247,7 +2247,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-830)
 
-  Источник: [cmp.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-405) · [LMX adapter: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
+  Источник: [cmp.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-405) · [LMX adapter: document.lm2:873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c8ff0112bfdd724f).
 
@@ -2255,11 +2255,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2348)
+- [`document.binary\cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2347)
 
   Пишет правду на серверную часть
 
-  **Форма вызова [`cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2348):**
+  **Форма вызова [`cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2347):**
 
   ```lm2
   document.binary\cmp\cmp_write_true(input_ctx)
@@ -2267,7 +2267,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-998)
 
-  Источник: [cmp.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-167) · [LMX adapter: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2313) · [cmp.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-168) · [LMX adapter: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2313)
+  Источник: [cmp.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-167) · [LMX adapter: document.lm2:2312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2312) · [cmp.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-168) · [LMX adapter: document.lm2:2312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2312)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b8a09e70b3398efd).
 
@@ -2275,9 +2275,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2041)
+- [`document.binary\cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2040)
 
-  **Форма вызова [`cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2041):**
+  **Форма вызова [`cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2040):**
 
   ```lm2
   document.binary\cmp\cmp_write_ufix(input_ctx input_c)
@@ -2285,7 +2285,7 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-889)
 
-  Источник: [cmp.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-411) · [LMX adapter: document.lm2:2019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2019)
+  Источник: [cmp.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-411) · [LMX adapter: document.lm2:2018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_2ac5310d4e9e3df0).
 
@@ -2293,11 +2293,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6795)
+- [`document.binary\mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6794)
 
   Начинает создавать array.
 
-  **Форма вызова [`mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6795):**
+  **Форма вызова [`mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6794):**
 
   ```lm2
   document.binary\mpack\mpack_build_array(input_writer)
@@ -2320,7 +2320,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1815)
 
-  Источник: [mpack-writer.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-763) · [LMX adapter: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790) · [mpack-writer.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-781) · [LMX adapter: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790)
+  Источник: [mpack-writer.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-763) · [LMX adapter: document.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6789) · [mpack-writer.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-781) · [LMX adapter: document.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7f5fd06cbe309516).
 
@@ -2328,11 +2328,11 @@ WriteCounter:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.binary\mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6801)
+- [`document.binary\mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6800)
 
   Начинает строить карту.
 
-  **Форма вызова [`mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6801):**
+  **Форма вызова [`mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6800):**
 
   ```lm2
   document.binary\mpack\mpack_build_map(input_writer)
@@ -2363,7 +2363,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1811)
 
-  Источник: [mpack-writer.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-783) · [LMX adapter: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790) · [mpack-writer.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-821) · [LMX adapter: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790)
+  Источник: [mpack-writer.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-783) · [LMX adapter: document.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6789) · [mpack-writer.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-821) · [LMX adapter: document.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_67770a2733cdbc24).
 
@@ -2371,17 +2371,17 @@ WriteCounter:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.binary\mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6726)
+- [`document.binary\mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6725)
 
-  **Форма вызова [`mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6726):**
+  **Форма вызова [`mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6725):**
 
   ```lm2
   document.binary\mpack\mpack_builder_compound_pop(input_writer)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  **Реализация в заголовке:** [mpack-writer.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
-  Источник: [mpack-writer.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bdc3b3e486d7cbc8).
 
@@ -2389,17 +2389,17 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6731)
+- [`document.binary\mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6730)
 
-  **Форма вызова [`mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6731):**
+  **Форма вызова [`mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6730):**
 
   ```lm2
   document.binary\mpack\mpack_builder_compound_push(input_writer)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  **Реализация в заголовке:** [mpack-writer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
-  Источник: [mpack-writer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_733a67333bb950fd).
 
@@ -2407,11 +2407,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6807)
+- [`document.binary\mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6806)
 
   Завершает строящийся array.
 
-  **Форма вызова [`mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6807):**
+  **Форма вызова [`mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6806):**
 
   ```lm2
   document.binary\mpack\mpack_complete_array(input_writer)
@@ -2426,7 +2426,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1823)
 
-  Источник: [mpack-writer.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-823) · [LMX adapter: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790) · [mpack-writer.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-828) · [LMX adapter: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790)
+  Источник: [mpack-writer.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-823) · [LMX adapter: document.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6789) · [mpack-writer.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-828) · [LMX adapter: document.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2f54a3195e816cc1).
 
@@ -2434,11 +2434,11 @@ WriteCounter:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document.binary\mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6813)
+- [`document.binary\mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6812)
 
   Завершает построение карты.
 
-  **Форма вызова [`mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6813):**
+  **Форма вызова [`mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6812):**
 
   ```lm2
   document.binary\mpack\mpack_complete_map(input_writer)
@@ -2453,7 +2453,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1819)
 
-  Источник: [mpack-writer.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-830) · [LMX adapter: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790) · [mpack-writer.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-835) · [LMX adapter: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790)
+  Источник: [mpack-writer.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-830) · [LMX adapter: document.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6789) · [mpack-writer.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-835) · [LMX adapter: document.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6789)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2e869dc675c38adb).
 
@@ -2461,11 +2461,11 @@ WriteCounter:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document.binary\mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5424)
+- [`document.binary\mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5423)
 
   Завершает запись данного составного type.
 
-  **Форма вызова [`mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5424):**
+  **Форма вызова [`mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5423):**
 
   ```lm2
   document.binary\mpack\mpack_finish_type(input_writer input_type)
@@ -2480,9 +2480,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [LMX adapter: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+  **Реализация в заголовке:** [mpack-writer.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [LMX adapter: document.lm2:5416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5416)
 
-  Источник: [mpack-writer.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1073) · [LMX adapter: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417) · [mpack-writer.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [LMX adapter: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+  Источник: [mpack-writer.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1073) · [LMX adapter: document.lm2:5416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5416) · [mpack-writer.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [LMX adapter: document.lm2:5416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5416)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_614d576dd6da1bd1).
 
@@ -2490,17 +2490,17 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3561)
+- [`document.binary\mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3560)
 
-  **Форма вызова [`mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3561):**
+  **Форма вызова [`mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3560):**
 
   ```lm2
   document.binary\mpack\mpack_store_i16(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [LMX adapter: document.lm2:3555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3555)
+  **Реализация в заголовке:** [mpack-common.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [LMX adapter: document.lm2:3554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3554)
 
-  Источник: [mpack-common.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [LMX adapter: document.lm2:3555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3555)
+  Источник: [mpack-common.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [LMX adapter: document.lm2:3554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3554)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_75dca7baaf3576b1).
 
@@ -2508,17 +2508,17 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3572)
+- [`document.binary\mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3571)
 
-  **Форма вызова [`mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3572):**
+  **Форма вызова [`mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3571):**
 
   ```lm2
   document.binary\mpack\mpack_store_i32(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [LMX adapter: document.lm2:3566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3566)
+  **Реализация в заголовке:** [mpack-common.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [LMX adapter: document.lm2:3565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3565)
 
-  Источник: [mpack-common.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [LMX adapter: document.lm2:3566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3566)
+  Источник: [mpack-common.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [LMX adapter: document.lm2:3565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3565)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e721a25d72d990e1).
 
@@ -2526,17 +2526,17 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3583)
+- [`document.binary\mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3582)
 
-  **Форма вызова [`mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3583):**
+  **Форма вызова [`mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3582):**
 
   ```lm2
   document.binary\mpack\mpack_store_i64(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [LMX adapter: document.lm2:3577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3577)
+  **Реализация в заголовке:** [mpack-common.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [LMX adapter: document.lm2:3576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3576)
 
-  Источник: [mpack-common.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [LMX adapter: document.lm2:3577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3577)
+  Источник: [mpack-common.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [LMX adapter: document.lm2:3576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f13c67308d97362f).
 
@@ -2544,17 +2544,17 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3594)
+- [`document.binary\mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3593)
 
-  **Форма вызова [`mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3594):**
+  **Форма вызова [`mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3593):**
 
   ```lm2
   document.binary\mpack\mpack_store_i8(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [LMX adapter: document.lm2:3588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3588)
+  **Реализация в заголовке:** [mpack-common.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [LMX adapter: document.lm2:3587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3587)
 
-  Источник: [mpack-common.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [LMX adapter: document.lm2:3588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3588)
+  Источник: [mpack-common.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [LMX adapter: document.lm2:3587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3587)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2596d32edeebfe11).
 
@@ -2562,11 +2562,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5326)
+- [`document.binary\mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5325)
 
   Универсальные средства записи C++ для примитивных значений
 
-  **Форма вызова [`mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5326):**
+  **Форма вызова [`mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5325):**
 
   ```lm2
   document.binary\mpack\mpack_write(input_writer input_value)
@@ -2575,23 +2575,23 @@ WriteCounter:
   <details>
   <summary>Реализация в заголовке — варианты исходников (13)</summary>
 
-  - [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1189) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1193) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1197) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1201) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1205) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1209) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1213) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1217) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1221) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1225) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1229) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
-  - [mpack-writer.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1233) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1189) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1193) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1197) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1201) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1205) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1209) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1213) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1217) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1221) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1225) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1229) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
+  - [mpack-writer.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1233) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
 
   </details>
 
-  Источник: [mpack-writer.h:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1176) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318) · [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [LMX adapter: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  Источник: [mpack-writer.h:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1176) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317) · [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [LMX adapter: document.lm2:5317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f0839668df1a57fa).
 
@@ -2599,11 +2599,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6767)
+- [`document.binary\mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6766)
 
   Записывает boolean значение со значением false.
 
-  **Форма вызова [`mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6767):**
+  **Форма вызова [`mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6766):**
 
   ```lm2
   document.binary\mpack\mpack_write_false(input_writer)
@@ -2611,7 +2611,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-656)
 
-  Источник: [mpack-writer.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-624) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-625) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-624) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721) · [mpack-writer.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-625) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f67947729fefdee6).
 
@@ -2619,11 +2619,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5257)
+- [`document.binary\mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5256)
 
   Записывает 16-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5257):**
+  **Форма вызова [`mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5256):**
 
   ```lm2
   document.binary\mpack\mpack_write_i16(input_writer input_value)
@@ -2631,7 +2631,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-986)
 
-  Источник: [mpack-writer.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-562) · [LMX adapter: document.lm2:5250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5250) · [mpack-writer.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-563) · [LMX adapter: document.lm2:5250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5250)
+  Источник: [mpack-writer.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-562) · [LMX adapter: document.lm2:5249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5249) · [mpack-writer.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-563) · [LMX adapter: document.lm2:5249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5249)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e47410e655b94d05).
 
@@ -2639,11 +2639,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5269)
+- [`document.binary\mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5268)
 
   Записывает 32-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5269):**
+  **Форма вызова [`mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5268):**
 
   ```lm2
   document.binary\mpack\mpack_write_i32(input_writer input_value)
@@ -2651,7 +2651,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1008)
 
-  Источник: [mpack-writer.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-565) · [LMX adapter: document.lm2:5262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5262) · [mpack-writer.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-566) · [LMX adapter: document.lm2:5262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5262)
+  Источник: [mpack-writer.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-565) · [LMX adapter: document.lm2:5261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5261) · [mpack-writer.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-566) · [LMX adapter: document.lm2:5261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5261)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c1eafd5678fd8bab).
 
@@ -2659,11 +2659,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5292)
+- [`document.binary\mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5291)
 
   Записывает 64-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5292):**
+  **Форма вызова [`mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5291):**
 
   ```lm2
   document.binary\mpack\mpack_write_i64(input_writer input_value)
@@ -2671,7 +2671,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1034)
 
-  Источник: [mpack-writer.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-568) · [LMX adapter: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285) · [mpack-writer.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-569) · [LMX adapter: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285)
+  Источник: [mpack-writer.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-568) · [LMX adapter: document.lm2:5284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5284) · [mpack-writer.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-569) · [LMX adapter: document.lm2:5284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a9a9b202f7e51c5b).
 
@@ -2679,11 +2679,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5337)
+- [`document.binary\mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5336)
 
   Записывает 8-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5337):**
+  **Форма вызова [`mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5336):**
 
   ```lm2
   document.binary\mpack\mpack_write_i8(input_writer input_value)
@@ -2691,7 +2691,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-972)
 
-  Источник: [mpack-writer.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-559) · [LMX adapter: document.lm2:5330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5330) · [mpack-writer.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-560) · [LMX adapter: document.lm2:5330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5330)
+  Источник: [mpack-writer.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-559) · [LMX adapter: document.lm2:5329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5329) · [mpack-writer.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-560) · [LMX adapter: document.lm2:5329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5329)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0fce32f512f6b486).
 
@@ -2699,11 +2699,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5158)
+- [`document.binary\mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5157)
 
   Универсальная запись C++ для пар ключ-значение
 
-  **Форма вызова [`mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5158):**
+  **Форма вызова [`mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5157):**
 
   ```lm2
   document.binary\mpack\mpack_write_kv(input_writer input_key input_value)
@@ -2712,23 +2712,23 @@ WriteCounter:
   <details>
   <summary>Реализация в заголовке — варианты исходников (13)</summary>
 
-  - [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1244) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1249) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1254) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1259) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1264) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1269) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1274) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1279) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1284) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1289) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1294) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
-  - [mpack-writer.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1299) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1244) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1249) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1254) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1259) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1264) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1269) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1274) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1279) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1284) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1289) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1294) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
+  - [mpack-writer.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1299) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
 
   </details>
 
-  Источник: [mpack-writer.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1237) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149) · [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [LMX adapter: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  Источник: [mpack-writer.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1237) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148) · [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [LMX adapter: document.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b53f1222a57a609b).
 
@@ -2736,11 +2736,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5313)
+- [`document.binary\mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5312)
 
   Записывает timestamp.
 
-  **Форма вызова [`mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5313):**
+  **Форма вызова [`mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5312):**
 
   ```lm2
   document.binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
@@ -2755,7 +2755,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1096)
 
-  Источник: [mpack-writer.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-634) · [LMX adapter: document.lm2:5304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5304) · [mpack-writer.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-643) · [LMX adapter: document.lm2:5304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5304)
+  Источник: [mpack-writer.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-634) · [LMX adapter: document.lm2:5303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5303) · [mpack-writer.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-643) · [LMX adapter: document.lm2:5303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7b216b4948881c38).
 
@@ -2763,11 +2763,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5281)
+- [`document.binary\mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5280)
 
   Записывает метку времени с заданным количеством секунд (и нулевыми наносекундами).
 
-  **Форма вызова [`mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5281):**
+  **Форма вызова [`mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5280):**
 
   ```lm2
   document.binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
@@ -2780,9 +2780,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [LMX adapter: document.lm2:5274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5274)
+  **Реализация в заголовке:** [mpack-writer.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [LMX adapter: document.lm2:5273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5273)
 
-  Источник: [mpack-writer.h:645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-645) · [LMX adapter: document.lm2:5274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5274) · [mpack-writer.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [LMX adapter: document.lm2:5274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5274)
+  Источник: [mpack-writer.h:645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-645) · [LMX adapter: document.lm2:5273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5273) · [mpack-writer.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [LMX adapter: document.lm2:5273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9365c7522e4c4420).
 
@@ -2790,11 +2790,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6779)
+- [`document.binary\mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6778)
 
   Записывает boolean значение со значением true.
 
-  **Форма вызова [`mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6779):**
+  **Форма вызова [`mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6778):**
 
   ```lm2
   document.binary\mpack\mpack_write_true(input_writer)
@@ -2802,7 +2802,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-652)
 
-  Источник: [mpack-writer.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-621) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-622) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-621) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721) · [mpack-writer.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-622) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_02f008906efffc20).
 
@@ -2810,11 +2810,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5221)
+- [`document.binary\mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5220)
 
   Записывает string, проверяя ее корректность UTF-8..
 
-  **Форма вызова [`mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5221):**
+  **Форма вызова [`mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5220):**
 
   ```lm2
   document.binary\mpack\mpack_write_utf8(input_writer input_str input_length)
@@ -2833,7 +2833,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1340)
 
-  Источник: [mpack-writer.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-861) · [LMX adapter: document.lm2:5204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5204) · [mpack-writer.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-872) · [LMX adapter: document.lm2:5204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5204)
+  Источник: [mpack-writer.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-861) · [LMX adapter: document.lm2:5203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5203) · [mpack-writer.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-872) · [LMX adapter: document.lm2:5203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6ae4f0263848e039).
 
@@ -2841,19 +2841,19 @@ WriteCounter:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6704)
+- [`document.binary\mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6703)
 
   Возвращает объем оставшегося места в buffer. Это значение может быть сброшено после записи, если byte сбрасываются в базовый stream.
 
-  **Форма вызова [`mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6704):**
+  **Форма вызова [`mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6703):**
 
   ```lm2
   document.binary\mpack\mpack_writer_buffer_left(input_writer)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
+  **Реализация в заголовке:** [mpack-writer.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [LMX adapter: document.lm2:6696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6696)
 
-  Источник: [mpack-writer.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-488) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697) · [mpack-writer.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
+  Источник: [mpack-writer.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-488) · [LMX adapter: document.lm2:6696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6696) · [mpack-writer.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [LMX adapter: document.lm2:6696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6696)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2b8976a67a745d6f).
 
@@ -2861,11 +2861,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6711)
+- [`document.binary\mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6710)
 
   Возвращает (текущий) размер buffer. Это может измениться после записи, если callback сброса изменит buffer.
 
-  **Форма вызова [`mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6711):**
+  **Форма вызова [`mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6710):**
 
   ```lm2
   document.binary\mpack\mpack_writer_buffer_size(input_writer)
@@ -2883,9 +2883,9 @@ WriteCounter:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-  **Реализация в заголовке:** [mpack-writer.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
+  **Реализация в заголовке:** [mpack-writer.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [LMX adapter: document.lm2:6696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6696)
 
-  Источник: [mpack-writer.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-496) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697) · [mpack-writer.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
+  Источник: [mpack-writer.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-496) · [LMX adapter: document.lm2:6696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6696) · [mpack-writer.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [LMX adapter: document.lm2:6696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6696)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c65c200fe1e86757).
 
@@ -2893,19 +2893,19 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6718)
+- [`document.binary\mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6717)
 
   Возвращает количество byte, хранящихся в данный момент в buffer. Это может быть меньше общего количества записанных byte, если byte были сброшены в базовый stream.
 
-  **Форма вызова [`mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6718):**
+  **Форма вызова [`mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6717):**
 
   ```lm2
   document.binary\mpack\mpack_writer_buffer_used(input_writer)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
+  **Реализация в заголовке:** [mpack-writer.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [LMX adapter: document.lm2:6696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6696)
 
-  Источник: [mpack-writer.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-479) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697) · [mpack-writer.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
+  Источник: [mpack-writer.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-479) · [LMX adapter: document.lm2:6696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6696) · [mpack-writer.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [LMX adapter: document.lm2:6696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6696)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4bdcb9ebc7c45162).
 
@@ -2913,11 +2913,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6683)
+- [`document.binary\mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6682)
 
   Запрашивает состояние ошибки средства записи MPack.
 
-  **Форма вызова [`mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6683):**
+  **Форма вызова [`mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6682):**
 
   ```lm2
   document.binary\mpack\mpack_writer_error(input_writer)
@@ -2930,9 +2930,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [LMX adapter: document.lm2:6670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670)
+  **Реализация в заголовке:** [mpack-writer.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [LMX adapter: document.lm2:6669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6669)
 
-  Источник: [mpack-writer.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-522) · [LMX adapter: document.lm2:6670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670) · [mpack-writer.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [LMX adapter: document.lm2:6670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670)
+  Источник: [mpack-writer.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-522) · [LMX adapter: document.lm2:6669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6669) · [mpack-writer.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [LMX adapter: document.lm2:6669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_031ac310a99cd714).
 
@@ -2940,11 +2940,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5380)
+- [`document.binary\mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5379)
 
   Помещает средство записи в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
-  **Форма вызова [`mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5380):**
+  **Форма вызова [`mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5379):**
 
   ```lm2
   document.binary\mpack\mpack_writer_flag_error(input_writer input_error)
@@ -2964,7 +2964,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-363)
 
-  Источник: [mpack-writer.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-504) · [LMX adapter: document.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5373) · [mpack-writer.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-520) · [LMX adapter: document.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5373)
+  Источник: [mpack-writer.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-504) · [LMX adapter: document.lm2:5372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5372) · [mpack-writer.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-520) · [LMX adapter: document.lm2:5372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4faaa64440a4d631).
 
@@ -2972,11 +2972,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6785)
+- [`document.binary\mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6784)
 
   Сбрасывает любые буферизованные данные в базовый stream.
 
-  **Форма вызова [`mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6785):**
+  **Форма вызова [`mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6784):**
 
   ```lm2
   document.binary\mpack\mpack_writer_flush_message(input_writer)
@@ -2997,7 +2997,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-382)
 
-  Источник: [mpack-writer.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-459) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-477) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
+  Источник: [mpack-writer.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-459) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721) · [mpack-writer.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-477) · [LMX adapter: document.lm2:6721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4028be0111232b5d).
 
@@ -3005,11 +3005,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5557)
+- [`document.binary\mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5556)
 
   Инициализирует модуль записи MPack с заданным buffer. Средство записи не принимает на себя владение buffer.
 
-  **Форма вызова [`mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5557):**
+  **Форма вызова [`mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5556):**
 
   ```lm2
   document.binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
@@ -3024,7 +3024,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-124)
 
-  Источник: [mpack-writer.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-231) · [LMX adapter: document.lm2:5548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5548) · [mpack-writer.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-244) · [LMX adapter: document.lm2:5548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5548)
+  Источник: [mpack-writer.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-231) · [LMX adapter: document.lm2:5547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5547) · [mpack-writer.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-244) · [LMX adapter: document.lm2:5547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5547)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_07873768560b69d6).
 
@@ -3032,11 +3032,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5388)
+- [`document.binary\mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5387)
 
   Инициализирует модуль записи MPack непосредственно в состояние ошибки. Используйте это, если вы пишете оболочку для mpack_writer_init(), которая может привести к сбою при настройке.
 
-  **Форма вызова [`mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5388):**
+  **Форма вызова [`mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5387):**
 
   ```lm2
   document.binary\mpack\mpack_writer_init_error(input_writer input_error)
@@ -3044,7 +3044,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-139)
 
-  Источник: [mpack-writer.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-267) · [LMX adapter: document.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5373) · [mpack-writer.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-271) · [LMX adapter: document.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5373)
+  Источник: [mpack-writer.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-267) · [LMX adapter: document.lm2:5372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5372) · [mpack-writer.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-271) · [LMX adapter: document.lm2:5372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_673b615344c00b20).
 
@@ -3052,11 +3052,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5137)
+- [`document.binary\mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5136)
 
   Устарело.
 
-  **Форма вызова [`mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5137):**
+  **Форма вызова [`mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5136):**
 
   ```lm2
   document.binary\mpack\mpack_writer_init_file(input_writer input_filename)
@@ -3069,9 +3069,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [LMX adapter: document.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130)
+  **Реализация в заголовке:** [mpack-writer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [LMX adapter: document.lm2:5129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5129)
 
-  Источник: [mpack-writer.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-282) · [LMX adapter: document.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130) · [mpack-writer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [LMX adapter: document.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130)
+  Источник: [mpack-writer.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-282) · [LMX adapter: document.lm2:5129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5129) · [mpack-writer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [LMX adapter: document.lm2:5129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5129)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cbff09b5417446b4).
 
@@ -3079,11 +3079,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5144)
+- [`document.binary\mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5143)
 
   Инициализирует модуль записи MPack, который записывает в файл.
 
-  **Форма вызова [`mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5144):**
+  **Форма вызова [`mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5143):**
 
   ```lm2
   document.binary\mpack\mpack_writer_init_filename(input_writer input_filename)
@@ -3098,7 +3098,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-350)
 
-  Источник: [mpack-writer.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-274) · [LMX adapter: document.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130) · [mpack-writer.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-280) · [LMX adapter: document.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130)
+  Источник: [mpack-writer.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-274) · [LMX adapter: document.lm2:5129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5129) · [mpack-writer.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-280) · [LMX adapter: document.lm2:5129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5129)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_13c0e4297473490b).
 
@@ -3106,11 +3106,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5571)
+- [`document.binary\mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5570)
 
   Инициализирует модуль записи MPack, используя расширяемый buffer.
 
-  **Форма вызова [`mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5571):**
+  **Форма вызова [`mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5570):**
 
   ```lm2
   document.binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
@@ -3129,7 +3129,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-276)
 
-  Источник: [mpack-writer.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-247) · [LMX adapter: document.lm2:5562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5562) · [mpack-writer.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-264) · [LMX adapter: document.lm2:5562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5562)
+  Источник: [mpack-writer.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-247) · [LMX adapter: document.lm2:5561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5561) · [mpack-writer.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-264) · [LMX adapter: document.lm2:5561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5561)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_076a676cd78471eb).
 
@@ -3137,11 +3137,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5543)
+- [`document.binary\mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5542)
 
   Инициализирует модуль записи MPack, который записывает в libc FILE. Это можно использовать для записи в стандартный вывод или стандартный поток ошибок или в файл, открытый отдельно.
 
-  **Форма вызова [`mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5543):**
+  **Форма вызова [`mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5542):**
 
   ```lm2
   document.binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
@@ -3158,7 +3158,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-329)
 
-  Источник: [mpack-writer.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-291) · [LMX adapter: document.lm2:5532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5532) · [mpack-writer.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-306) · [LMX adapter: document.lm2:5532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5532)
+  Источник: [mpack-writer.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-291) · [LMX adapter: document.lm2:5531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5531) · [mpack-writer.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-306) · [LMX adapter: document.lm2:5531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5531)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6c37617af322963d).
 
@@ -3166,11 +3166,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5479)
+- [`document.binary\mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5478)
 
   Устанавливает function ошибки, которая будет вызываться, когда на записывающем устройстве отмечена ошибка.
 
-  **Форма вызова [`mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5479):**
+  **Форма вызова [`mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5478):**
 
   ```lm2
   document.binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
@@ -3187,9 +3187,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [LMX adapter: document.lm2:5472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5472)
+  **Реализация в заголовке:** [mpack-writer.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [LMX adapter: document.lm2:5471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5471)
 
-  Источник: [mpack-writer.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-420) · [LMX adapter: document.lm2:5472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5472) · [mpack-writer.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [LMX adapter: document.lm2:5472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5472)
+  Источник: [mpack-writer.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-420) · [LMX adapter: document.lm2:5471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5471) · [mpack-writer.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [LMX adapter: document.lm2:5471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fbe555075402e1db).
 
@@ -3197,11 +3197,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5491)
+- [`document.binary\mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5490)
 
   Устанавливает function сброса для записи данных, когда buffer заполнен.
 
-  **Форма вызова [`mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5491):**
+  **Форма вызова [`mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5490):**
 
   ```lm2
   document.binary\mpack\mpack_writer_set_flush(input_writer input_flush)
@@ -3220,7 +3220,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-147)
 
-  Источник: [mpack-writer.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-404) · [LMX adapter: document.lm2:5484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5484) · [mpack-writer.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-418) · [LMX adapter: document.lm2:5484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5484)
+  Источник: [mpack-writer.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-404) · [LMX adapter: document.lm2:5483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5483) · [mpack-writer.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-418) · [LMX adapter: document.lm2:5483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5483)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_97db13325372ab5e).
 
@@ -3228,11 +3228,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5503)
+- [`document.binary\mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5502)
 
   Устанавливает function удаления, которая будет вызываться при уничтожении средства записи.
 
-  **Форма вызова [`mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5503):**
+  **Форма вызова [`mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5502):**
 
   ```lm2
   document.binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
@@ -3245,9 +3245,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [LMX adapter: document.lm2:5496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5496)
+  **Реализация в заголовке:** [mpack-writer.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [LMX adapter: document.lm2:5495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5495)
 
-  Источник: [mpack-writer.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-437) · [LMX adapter: document.lm2:5496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5496) · [mpack-writer.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [LMX adapter: document.lm2:5496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5496)
+  Источник: [mpack-writer.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-437) · [LMX adapter: document.lm2:5495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5495) · [mpack-writer.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [LMX adapter: document.lm2:5495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5495)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_165b885842a63868).
 
@@ -3255,11 +3255,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5467)
+- [`document.binary\mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5466)
 
   Устанавливает версию спецификации MessagePack, которая будет создана.
 
-  **Форма вызова [`mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5467):**
+  **Форма вызова [`mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5466):**
 
   ```lm2
   document.binary\mpack\mpack_writer_set_version(input_writer input_version)
@@ -3274,9 +3274,9 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [LMX adapter: document.lm2:5460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5460)
+  **Реализация в заголовке:** [mpack-writer.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [LMX adapter: document.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5459)
 
-  Источник: [mpack-writer.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-368) · [LMX adapter: document.lm2:5460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5460) · [mpack-writer.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [LMX adapter: document.lm2:5460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5460)
+  Источник: [mpack-writer.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-368) · [LMX adapter: document.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5459) · [mpack-writer.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [LMX adapter: document.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e4fb99da4091d31b).
 
@@ -3284,9 +3284,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5430)
+- [`document.binary\mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5429)
 
-  **Форма вызова [`mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5430):**
+  **Форма вызова [`mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5429):**
 
   ```lm2
   document.binary\mpack\mpack_writer_track_pop(input_writer input_type)
@@ -3294,9 +3294,9 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-50)
 
-  **Реализация в заголовке:** [mpack-writer.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-210) · [LMX adapter: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+  **Реализация в заголовке:** [mpack-writer.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-210) · [LMX adapter: document.lm2:5416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5416)
 
-  Источник: [mpack-writer.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-197) · [LMX adapter: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+  Источник: [mpack-writer.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-197) · [LMX adapter: document.lm2:5416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5416)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_317809427e13ad07).
 
@@ -3304,9 +3304,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5436)
+- [`document.binary\mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5435)
 
-  **Форма вызова [`mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5436):**
+  **Форма вызова [`mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5435):**
 
   ```lm2
   document.binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
@@ -3314,9 +3314,9 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-55)
 
-  **Реализация в заголовке:** [mpack-writer.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-214) · [LMX adapter: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+  **Реализация в заголовке:** [mpack-writer.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-214) · [LMX adapter: document.lm2:5416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5416)
 
-  Источник: [mpack-writer.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-198) · [LMX adapter: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+  Источник: [mpack-writer.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-198) · [LMX adapter: document.lm2:5416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5416)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f66dcbc1716a3c2c).
 
@@ -3324,9 +3324,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5455)
+- [`document.binary\mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5454)
 
-  **Форма вызова [`mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5455):**
+  **Форма вызова [`mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5454):**
 
   ```lm2
   document.binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
@@ -3334,9 +3334,9 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-40)
 
-  **Реализация в заголовке:** [mpack-writer.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-201) · [LMX adapter: document.lm2:5447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5447)
+  **Реализация в заголовке:** [mpack-writer.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-201) · [LMX adapter: document.lm2:5446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5446)
 
-  Источник: [mpack-writer.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-195) · [LMX adapter: document.lm2:5447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5447)
+  Источник: [mpack-writer.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-195) · [LMX adapter: document.lm2:5446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8b2b1b22443529e5).
 
@@ -3344,9 +3344,9 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5442)
+- [`document.binary\mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5441)
 
-  **Форма вызова [`mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5442):**
+  **Форма вызова [`mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5441):**
 
   ```lm2
   document.binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
@@ -3354,9 +3354,9 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-45)
 
-  **Реализация в заголовке:** [mpack-writer.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-206) · [LMX adapter: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+  **Реализация в заголовке:** [mpack-writer.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-206) · [LMX adapter: document.lm2:5416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5416)
 
-  Источник: [mpack-writer.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-196) · [LMX adapter: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
+  Источник: [mpack-writer.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-196) · [LMX adapter: document.lm2:5416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5416)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9b4691253f72c131).
 
@@ -3364,11 +3364,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8247)
+- [`document.binary\pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8246)
 
   Закодируйте сообщение buffer одного протокола из structure C в stream. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает src_struct, должна соответствовать описанию в field. Предполагается, что все обязательные field в structure заполнены.
 
-  **Форма вызова [`pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8247):**
+  **Форма вызова [`pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8246):**
 
   ```lm2
   document.binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
@@ -3394,7 +3394,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-521)
 
-  Источник: [pb_encode.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-517) · [pb_encode.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-63) · [LMX adapter: document.lm2:8232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232)
+  Источник: [pb_encode.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-517) · [pb_encode.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-63) · [LMX adapter: document.lm2:8231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_33f10b4ea11fed0d).
 
@@ -3402,11 +3402,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8280)
+- [`document.binary\pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8279)
 
   Расширенная версия pb_encode с несколькими опциями управления процессом кодирования:
 
-  **Форма вызова [`pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8280):**
+  **Форма вызова [`pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8279):**
 
   ```lm2
   document.binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
@@ -3425,7 +3425,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-545)
 
-  Источник: [pb_encode.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-79) · [LMX adapter: document.lm2:8265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8265) · [pb_encode.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-93) · [LMX adapter: document.lm2:8265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8265)
+  Источник: [pb_encode.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-79) · [LMX adapter: document.lm2:8264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8264) · [pb_encode.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-93) · [LMX adapter: document.lm2:8264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_fd5681b3d8d2645f).
 
@@ -3433,11 +3433,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8127)
+- [`document.binary\pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8126)
 
   Закодируйте значение fixed32, sfixed32 или float. Вам нужно передать pointer на C-переменную размером 4 bytes.
 
-  **Форма вызова [`pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8127):**
+  **Форма вызова [`pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8126):**
 
   ```lm2
   document.binary\nanopb\pb_encode_fixed32(input_stream input_value)
@@ -3445,7 +3445,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-646)
 
-  Источник: [pb_encode.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-168) · [LMX adapter: document.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118) · [pb_encode.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-170) · [LMX adapter: document.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118)
+  Источник: [pb_encode.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-168) · [LMX adapter: document.lm2:8117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8117) · [pb_encode.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-170) · [LMX adapter: document.lm2:8117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_21725e27a32d82e2).
 
@@ -3453,11 +3453,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8135)
+- [`document.binary\pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8134)
 
   Закодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на C-переменную размером 8 bytes.
 
-  **Форма вызова [`pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8135):**
+  **Форма вызова [`pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8134):**
 
   ```lm2
   document.binary\nanopb\pb_encode_fixed64(input_stream input_value)
@@ -3465,7 +3465,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-663)
 
-  Источник: [pb_encode.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-173) · [LMX adapter: document.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118) · [pb_encode.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-175) · [LMX adapter: document.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118)
+  Источник: [pb_encode.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-173) · [LMX adapter: document.lm2:8117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8117) · [pb_encode.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-175) · [LMX adapter: document.lm2:8117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_88816a066ece8c87).
 
@@ -3473,11 +3473,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8260)
+- [`document.binary\pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8259)
 
   Закодируйте field подсообщения. Вам нужно передать array pb_field_t и pointer на структуру, как и в случае с pb_encode(). При этом подсообщение кодируется дважды: сначала для расчета размера сообщения, а затем для его фактической записи.
 
-  **Форма вызова [`pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8260):**
+  **Форма вызова [`pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8259):**
 
   ```lm2
   document.binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
@@ -3485,7 +3485,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-733)
 
-  Источник: [pb_encode.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-184) · [LMX adapter: document.lm2:8232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232) · [pb_encode.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-189) · [LMX adapter: document.lm2:8232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232)
+  Источник: [pb_encode.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-184) · [LMX adapter: document.lm2:8231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8231) · [pb_encode.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-189) · [LMX adapter: document.lm2:8231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_59ee3ef668f7aa1b).
 
@@ -3493,11 +3493,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8311)
+- [`document.binary\pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8310)
 
   Закодируйте сообщение, чтобы получить размер закодированных данных, но не сохраняйте данные.
 
-  **Форма вызова [`pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8311):**
+  **Форма вызова [`pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8310):**
 
   ```lm2
   document.binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
@@ -3505,7 +3505,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-566)
 
-  Источник: [pb_encode.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-99) · [LMX adapter: document.lm2:8299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8299) · [pb_encode.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-101) · [LMX adapter: document.lm2:8299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8299)
+  Источник: [pb_encode.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-99) · [LMX adapter: document.lm2:8298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8298) · [pb_encode.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-101) · [LMX adapter: document.lm2:8298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8298)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_2c2de848b28f8979).
 
@@ -3513,11 +3513,11 @@ WriteCounter:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document.binary\pb_write`](../../docs/core_catalog/bindings/document.lm2#L8197)
+- [`document.binary\pb_write`](../../docs/core_catalog/bindings/document.lm2#L8196)
 
   function для записи в stream pb_ostream_t. Вы можете использовать это, если вам нужно добавить к сообщению некоторые пользовательские заголовки.
 
-  **Форма вызова [`pb_write`](../../docs/core_catalog/bindings/document.lm2#L8197):**
+  **Форма вызова [`pb_write`](../../docs/core_catalog/bindings/document.lm2#L8196):**
 
   ```lm2
   document.binary\nanopb\pb_write(input_stream input_buf input_count)
@@ -3525,7 +3525,7 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-93)
 
-  Источник: [pb_encode.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-131) · [LMX adapter: document.lm2:8185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8185) · [pb_encode.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-134) · [LMX adapter: document.lm2:8185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8185)
+  Источник: [pb_encode.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-131) · [LMX adapter: document.lm2:8184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8184) · [pb_encode.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-134) · [LMX adapter: document.lm2:8184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8184)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_7cbc287123f968c0).
 

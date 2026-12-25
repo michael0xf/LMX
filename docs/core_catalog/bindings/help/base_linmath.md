@@ -57,15 +57,15 @@ static inline void mat4x4_add ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_add`](../math.lm2#L33277):**
+**Call shape [`mat4x4_add`](../math.lm2#L33276):**
 
 ```lm2
 math.linear\linmath\mat4x4_add(input_M input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+**Implementation in header:** [linmath.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
-Source: [linmath.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+Source: [linmath.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-140) · [LMX adapter: math.lm2:33269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -89,15 +89,15 @@ static inline void mat4x4_arcball ( mat4x4 R , mat4x4 const M , vec2 const _a , 
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_arcball`](../math.lm2#L33320):**
+**Call shape [`mat4x4_arcball`](../math.lm2#L33319):**
 
 ```lm2
 math.linear\linmath\mat4x4_arcball(input_R input_M input__a input__b input_s)
 ```
 
-**Implementation in header:** [linmath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33309)
+**Implementation in header:** [linmath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33308)
 
-Source: [linmath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33309)
+Source: [linmath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-576) · [LMX adapter: math.lm2:33308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33308)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -119,15 +119,15 @@ static inline void mat4x4_col ( vec4 r , mat4x4 const M , int i )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_col`](../math.lm2#L33581):**
+**Call shape [`mat4x4_col`](../math.lm2#L33580):**
 
 ```lm2
 math.linear\linmath\mat4x4_col(input_r input_M input_i)
 ```
 
-**Implementation in header:** [linmath.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33573)
+**Implementation in header:** [linmath.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:33572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33572)
 
-Source: [linmath.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33573)
+Source: [linmath.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-125) · [LMX adapter: math.lm2:33572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33572)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -148,15 +148,15 @@ static inline void mat4x4_dup ( mat4x4 M , mat4x4 const N )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_dup`](../math.lm2#L33169):**
+**Call shape [`mat4x4_dup`](../math.lm2#L33168):**
 
 ```lm2
 math.linear\linmath\mat4x4_dup(input_M input_N)
 ```
 
-**Implementation in header:** [linmath.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33163)
+**Implementation in header:** [linmath.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33162)
 
-Source: [linmath.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33163)
+Source: [linmath.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-113) · [LMX adapter: math.lm2:33162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33162)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -177,15 +177,15 @@ static inline void mat4x4_from_quat ( mat4x4 M , quat const q )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_from_quat`](../math.lm2#L33331):**
+**Call shape [`mat4x4_from_quat`](../math.lm2#L33330):**
 
 ```lm2
 math.linear\linmath\mat4x4_from_quat(input_M input_q)
 ```
 
-**Implementation in header:** [linmath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-502) · [LMX adapter: math.lm2:33325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33325)
+**Implementation in header:** [linmath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-502) · [LMX adapter: math.lm2:33324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33324)
 
-Source: [linmath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-502) · [LMX adapter: math.lm2:33325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33325)
+Source: [linmath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-502) · [LMX adapter: math.lm2:33324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33324)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -207,15 +207,15 @@ static inline void mat4x4_from_vec3_mul_outer ( mat4x4 M , vec3 const a , vec3 c
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_from_vec3_mul_outer`](../math.lm2#L33343):**
+**Call shape [`mat4x4_from_vec3_mul_outer`](../math.lm2#L33342):**
 
 ```lm2
 math.linear\linmath\mat4x4_from_vec3_mul_outer(input_M input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33336)
+**Implementation in header:** [linmath.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33335)
 
-Source: [linmath.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33336)
+Source: [linmath.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-202) · [LMX adapter: math.lm2:33335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33335)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -241,15 +241,15 @@ static inline void mat4x4_frustum ( mat4x4 M , float l , float r , float b , flo
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_frustum`](../math.lm2#L33147):**
+**Call shape [`mat4x4_frustum`](../math.lm2#L33146):**
 
 ```lm2
 math.linear\linmath\mat4x4_frustum(input_M input_l input_r input_b input_t input_n input_f)
 ```
 
-**Implementation in header:** [linmath.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33136)
+**Implementation in header:** [linmath.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33135)
 
-Source: [linmath.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33136)
+Source: [linmath.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-342) · [LMX adapter: math.lm2:33135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33135)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -269,15 +269,15 @@ static inline void mat4x4_identity ( mat4x4 M )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_identity`](../math.lm2#L33091):**
+**Call shape [`mat4x4_identity`](../math.lm2#L33090):**
 
 ```lm2
 math.linear\linmath\mat4x4_identity(input_M)
 ```
 
-**Implementation in header:** [linmath.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33087)
+**Implementation in header:** [linmath.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33086)
 
-Source: [linmath.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33087)
+Source: [linmath.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-106) · [LMX adapter: math.lm2:33086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33086)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -298,15 +298,15 @@ static inline void mat4x4_invert ( mat4x4 T , mat4x4 const M )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_invert`](../math.lm2#L33195):**
+**Call shape [`mat4x4_invert`](../math.lm2#L33194):**
 
 ```lm2
 math.linear\linmath\mat4x4_invert(input_T input_M)
 ```
 
-**Implementation in header:** [linmath.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-278) · [LMX adapter: math.lm2:33189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33189)
+**Implementation in header:** [linmath.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-278) · [LMX adapter: math.lm2:33188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33188)
 
-Source: [linmath.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-278) · [LMX adapter: math.lm2:33189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33189)
+Source: [linmath.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-278) · [LMX adapter: math.lm2:33188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33188)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -331,15 +331,15 @@ LinmathTransformRoundtrip:
         math.linear\mat4x4_mul_vec4(world transform local)
         math.linear\mat4x4_invert(inverse transform)
         math.linear\mat4x4_mul_vec4(restored inverse world)
-        Standard\assert(world[0] = 11.0)
-        Standard\assert(world[1] = 0.0)
-        Standard\assert(world[2] = 8.0)
-        Standard\assert(world[3] = 1.0)
+        standard.assert(world[0] = 11.0)
+        standard.assert(world[1] = 0.0)
+        standard.assert(world[2] = 8.0)
+        standard.assert(world[3] = 1.0)
         i :int 0
         while: i < 4
-            Standard\assert(math.fabs(restored[i] - local[i]) < 1e-6)
+            standard.assert(math.fabs(restored[i] - local[i]) < 1e-6)
             i := i + 1
-        Standard\puts("world = (11, 0, 8); local point restored")
+        standard.puts("world = (11, 0, 8); local point restored")
         return: 0
 ```
 
@@ -366,15 +366,15 @@ static inline void mat4x4_look_at ( mat4x4 m , vec3 const eye , vec3 const cente
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_look_at`](../math.lm2#L33356):**
+**Call shape [`mat4x4_look_at`](../math.lm2#L33355):**
 
 ```lm2
 math.linear\linmath\mat4x4_look_at(input_m input_eye input_center input_up)
 ```
 
-**Implementation in header:** [linmath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:33348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33348)
+**Implementation in header:** [linmath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:33347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33347)
 
-Source: [linmath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:33348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33348)
+Source: [linmath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-400) · [LMX adapter: math.lm2:33347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33347)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -396,15 +396,15 @@ static inline void mat4x4_mul ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_mul`](../math.lm2#L33284):**
+**Call shape [`mat4x4_mul`](../math.lm2#L33283):**
 
 ```lm2
 math.linear\linmath\mat4x4_mul(input_M input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+**Implementation in header:** [linmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
-Source: [linmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+Source: [linmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-165) · [LMX adapter: math.lm2:33269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -426,15 +426,15 @@ static inline void mat4x4_mul_vec4 ( vec4 r , mat4x4 const M , vec4 const v )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_mul_vec4`](../math.lm2#L33601):**
+**Call shape [`mat4x4_mul_vec4`](../math.lm2#L33600):**
 
 ```lm2
 math.linear\linmath\mat4x4_mul_vec4(input_r input_M input_v)
 ```
 
-**Implementation in header:** [linmath.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:33593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33593)
+**Implementation in header:** [linmath.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:33592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33592)
 
-Source: [linmath.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:33593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33593)
+Source: [linmath.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-176) · [LMX adapter: math.lm2:33592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33592)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -460,15 +460,15 @@ static inline void mat4x4_ortho ( mat4x4 M , float l , float r , float b , float
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_ortho`](../math.lm2#L33158):**
+**Call shape [`mat4x4_ortho`](../math.lm2#L33157):**
 
 ```lm2
 math.linear\linmath\mat4x4_ortho(input_M input_l input_r input_b input_t input_n input_f)
 ```
 
-**Implementation in header:** [linmath.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33136)
+**Implementation in header:** [linmath.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33135)
 
-Source: [linmath.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33136)
+Source: [linmath.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-358) · [LMX adapter: math.lm2:33135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33135)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -489,15 +489,15 @@ static inline void mat4x4_orthonormalize ( mat4x4 R , mat4x4 const M )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_orthonormalize`](../math.lm2#L33185):**
+**Call shape [`mat4x4_orthonormalize`](../math.lm2#L33184):**
 
 ```lm2
 math.linear\linmath\mat4x4_orthonormalize(input_R input_M)
 ```
 
-**Implementation in header:** [linmath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33179)
+**Implementation in header:** [linmath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33178)
 
-Source: [linmath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33179)
+Source: [linmath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-319) · [LMX adapter: math.lm2:33178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33178)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -521,15 +521,15 @@ static inline void mat4x4_perspective ( mat4x4 m , float y_fov , float aspect , 
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_perspective`](../math.lm2#L33131):**
+**Call shape [`mat4x4_perspective`](../math.lm2#L33130):**
 
 ```lm2
 math.linear\linmath\mat4x4_perspective(input_m input_y_fov input_aspect input_n input_f)
 ```
 
-**Implementation in header:** [linmath.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33121)
+**Implementation in header:** [linmath.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33120)
 
-Source: [linmath.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33121)
+Source: [linmath.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-374) · [LMX adapter: math.lm2:33120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33120)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -554,15 +554,15 @@ static inline void mat4x4_rotate ( mat4x4 R , mat4x4 const M , float x , float y
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_rotate`](../math.lm2#L33265):**
+**Call shape [`mat4x4_rotate`](../math.lm2#L33264):**
 
 ```lm2
 math.linear\linmath\mat4x4_rotate(input_R input_M input_x input_y input_z input_angle)
 ```
 
-**Implementation in header:** [linmath.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33254)
+**Implementation in header:** [linmath.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33253)
 
-Source: [linmath.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33254)
+Source: [linmath.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-208) · [LMX adapter: math.lm2:33253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33253)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -584,15 +584,15 @@ static inline void mat4x4_rotate_X ( mat4x4 Q , mat4x4 const M , float angle )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_rotate_X`](../math.lm2#L33220):**
+**Call shape [`mat4x4_rotate_X`](../math.lm2#L33219):**
 
 ```lm2
 math.linear\linmath\mat4x4_rotate_X(input_Q input_M input_angle)
 ```
 
-**Implementation in header:** [linmath.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+**Implementation in header:** [linmath.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
-Source: [linmath.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+Source: [linmath.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-242) · [LMX adapter: math.lm2:33211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -614,15 +614,15 @@ static inline void mat4x4_rotate_Y ( mat4x4 Q , mat4x4 const M , float angle )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_rotate_Y`](../math.lm2#L33227):**
+**Call shape [`mat4x4_rotate_Y`](../math.lm2#L33226):**
 
 ```lm2
 math.linear\linmath\mat4x4_rotate_Y(input_Q input_M input_angle)
 ```
 
-**Implementation in header:** [linmath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+**Implementation in header:** [linmath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
-Source: [linmath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+Source: [linmath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-254) · [LMX adapter: math.lm2:33211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -644,15 +644,15 @@ static inline void mat4x4_rotate_Z ( mat4x4 Q , mat4x4 const M , float angle )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_rotate_Z`](../math.lm2#L33234):**
+**Call shape [`mat4x4_rotate_Z`](../math.lm2#L33233):**
 
 ```lm2
 math.linear\linmath\mat4x4_rotate_Z(input_Q input_M input_angle)
 ```
 
-**Implementation in header:** [linmath.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+**Implementation in header:** [linmath.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
-Source: [linmath.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33212)
+Source: [linmath.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-266) · [LMX adapter: math.lm2:33211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33211)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -674,15 +674,15 @@ static inline void mat4x4_row ( vec4 r , mat4x4 const M , int i )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_row`](../math.lm2#L33588):**
+**Call shape [`mat4x4_row`](../math.lm2#L33587):**
 
 ```lm2
 math.linear\linmath\mat4x4_row(input_r input_M input_i)
 ```
 
-**Implementation in header:** [linmath.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33573)
+**Implementation in header:** [linmath.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:33572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33572)
 
-Source: [linmath.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:33573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33573)
+Source: [linmath.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-119) · [LMX adapter: math.lm2:33572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33572)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -704,15 +704,15 @@ static inline void mat4x4_scale ( mat4x4 M , mat4x4 const a , float k )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_scale`](../math.lm2#L33208):**
+**Call shape [`mat4x4_scale`](../math.lm2#L33207):**
 
 ```lm2
 math.linear\linmath\mat4x4_scale(input_M input_a input_k)
 ```
 
-**Implementation in header:** [linmath.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33200)
+**Implementation in header:** [linmath.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33199)
 
-Source: [linmath.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33200)
+Source: [linmath.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-152) · [LMX adapter: math.lm2:33199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33199)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -736,15 +736,15 @@ static inline void mat4x4_scale_aniso ( mat4x4 M , mat4x4 const a , float x , fl
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_scale_aniso`](../math.lm2#L33249):**
+**Call shape [`mat4x4_scale_aniso`](../math.lm2#L33248):**
 
 ```lm2
 math.linear\linmath\mat4x4_scale_aniso(input_M input_a input_x input_y input_z)
 ```
 
-**Implementation in header:** [linmath.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33239)
+**Implementation in header:** [linmath.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33238)
 
-Source: [linmath.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33239)
+Source: [linmath.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-158) · [LMX adapter: math.lm2:33238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33238)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -766,15 +766,15 @@ static inline void mat4x4_sub ( mat4x4 M , mat4x4 const a , mat4x4 const b )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_sub`](../math.lm2#L33291):**
+**Call shape [`mat4x4_sub`](../math.lm2#L33290):**
 
 ```lm2
 math.linear\linmath\mat4x4_sub(input_M input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+**Implementation in header:** [linmath.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
-Source: [linmath.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33270)
+Source: [linmath.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-146) · [LMX adapter: math.lm2:33269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33269)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -797,15 +797,15 @@ static inline void mat4x4_translate ( mat4x4 T , float x , float y , float z )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_translate`](../math.lm2#L33116):**
+**Call shape [`mat4x4_translate`](../math.lm2#L33115):**
 
 ```lm2
 math.linear\linmath\mat4x4_translate(input_T input_x input_y input_z)
 ```
 
-**Implementation in header:** [linmath.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33108)
+**Implementation in header:** [linmath.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33107)
 
-Source: [linmath.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33108)
+Source: [linmath.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-185) · [LMX adapter: math.lm2:33107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33107)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -828,15 +828,15 @@ static inline void mat4x4_translate_in_place ( mat4x4 M , float x , float y , fl
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_translate_in_place`](../math.lm2#L33104):**
+**Call shape [`mat4x4_translate_in_place`](../math.lm2#L33103):**
 
 ```lm2
 math.linear\linmath\mat4x4_translate_in_place(input_M input_x input_y input_z)
 ```
 
-**Implementation in header:** [linmath.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33096)
+**Implementation in header:** [linmath.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33095)
 
-Source: [linmath.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33096)
+Source: [linmath.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-192) · [LMX adapter: math.lm2:33095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33095)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -857,15 +857,15 @@ static inline void mat4x4_transpose ( mat4x4 M , mat4x4 const N )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4_transpose`](../math.lm2#L33175):**
+**Call shape [`mat4x4_transpose`](../math.lm2#L33174):**
 
 ```lm2
 math.linear\linmath\mat4x4_transpose(input_M input_N)
 ```
 
-**Implementation in header:** [linmath.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-131) · [LMX adapter: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33163)
+**Implementation in header:** [linmath.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-131) · [LMX adapter: math.lm2:33162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33162)
 
-Source: [linmath.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-131) · [LMX adapter: math.lm2:33163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33163)
+Source: [linmath.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-131) · [LMX adapter: math.lm2:33162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33162)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -887,15 +887,15 @@ static inline void mat4x4o_mul_quat ( mat4x4 R , mat4x4 const M , quat const q )
 
 **Native result:** `void`.
 
-**Call shape [`mat4x4o_mul_quat`](../math.lm2#L33304):**
+**Call shape [`mat4x4o_mul_quat`](../math.lm2#L33303):**
 
 ```lm2
 math.linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
 ```
 
-**Implementation in header:** [linmath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-532) · [LMX adapter: math.lm2:33296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33296)
+**Implementation in header:** [linmath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-532) · [LMX adapter: math.lm2:33295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33295)
 
-Source: [linmath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-532) · [LMX adapter: math.lm2:33296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33296)
+Source: [linmath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-532) · [LMX adapter: math.lm2:33295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33295)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -916,15 +916,15 @@ static inline void quat_conj ( quat r , quat const q )
 
 **Native result:** `void`.
 
-**Call shape [`quat_conj`](../math.lm2#L33391):**
+**Call shape [`quat_conj`](../math.lm2#L33390):**
 
 ```lm2
 math.linear\linmath\quat_conj(input_r input_q)
 ```
 
-**Implementation in header:** [linmath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-467) · [LMX adapter: math.lm2:33385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33385)
+**Implementation in header:** [linmath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-467) · [LMX adapter: math.lm2:33384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33384)
 
-Source: [linmath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-467) · [LMX adapter: math.lm2:33385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33385)
+Source: [linmath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-467) · [LMX adapter: math.lm2:33384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33384)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -945,15 +945,15 @@ static inline void quat_from_mat4x4 ( quat q , mat4x4 const M )
 
 **Native result:** `void`.
 
-**Call shape [`quat_from_mat4x4`](../math.lm2#L33380):**
+**Call shape [`quat_from_mat4x4`](../math.lm2#L33379):**
 
 ```lm2
 math.linear\linmath\quat_from_mat4x4(input_q input_M)
 ```
 
-**Implementation in header:** [linmath.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-546) · [LMX adapter: math.lm2:33374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33374)
+**Implementation in header:** [linmath.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-546) · [LMX adapter: math.lm2:33373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33373)
 
-Source: [linmath.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-546) · [LMX adapter: math.lm2:33374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33374)
+Source: [linmath.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-546) · [LMX adapter: math.lm2:33373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33373)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -973,15 +973,15 @@ static inline void quat_identity ( quat q )
 
 **Native result:** `void`.
 
-**Call shape [`quat_identity`](../math.lm2#L33695):**
+**Call shape [`quat_identity`](../math.lm2#L33694):**
 
 ```lm2
 math.linear\linmath\quat_identity(input_q)
 ```
 
-**Implementation in header:** [linmath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-449) · [LMX adapter: math.lm2:33691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33691)
+**Implementation in header:** [linmath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-449) · [LMX adapter: math.lm2:33690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33690)
 
-Source: [linmath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-449) · [LMX adapter: math.lm2:33691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33691)
+Source: [linmath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-449) · [LMX adapter: math.lm2:33690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33690)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1003,15 +1003,15 @@ static inline void quat_mul ( quat r , quat const p , quat const q )
 
 **Native result:** `void`.
 
-**Call shape [`quat_mul`](../math.lm2#L33403):**
+**Call shape [`quat_mul`](../math.lm2#L33402):**
 
 ```lm2
 math.linear\linmath\quat_mul(input_r input_p input_q)
 ```
 
-**Implementation in header:** [linmath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-454) · [LMX adapter: math.lm2:33396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33396)
+**Implementation in header:** [linmath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-454) · [LMX adapter: math.lm2:33395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33395)
 
-Source: [linmath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-454) · [LMX adapter: math.lm2:33396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33396)
+Source: [linmath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-454) · [LMX adapter: math.lm2:33395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33395)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1033,15 +1033,15 @@ static inline void quat_mul_vec3 ( vec3 r , quat const q , vec3 const v )
 
 **Native result:** `void`.
 
-**Call shape [`quat_mul_vec3`](../math.lm2#L33483):**
+**Call shape [`quat_mul_vec3`](../math.lm2#L33482):**
 
 ```lm2
 math.linear\linmath\quat_mul_vec3(input_r input_q input_v)
 ```
 
-**Implementation in header:** [linmath.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-482) · [LMX adapter: math.lm2:33475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33475)
+**Implementation in header:** [linmath.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-482) · [LMX adapter: math.lm2:33474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33474)
 
-Source: [linmath.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-482) · [LMX adapter: math.lm2:33475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33475)
+Source: [linmath.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-482) · [LMX adapter: math.lm2:33474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33474)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1063,15 +1063,15 @@ static inline void quat_rotate ( quat r , float angle , vec3 const axis )
 
 **Native result:** `void`.
 
-**Call shape [`quat_rotate`](../math.lm2#L33369):**
+**Call shape [`quat_rotate`](../math.lm2#L33368):**
 
 ```lm2
 math.linear\linmath\quat_rotate(input_r input_angle input_axis)
 ```
 
-**Implementation in header:** [linmath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-474) · [LMX adapter: math.lm2:33361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33361)
+**Implementation in header:** [linmath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-474) · [LMX adapter: math.lm2:33360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33360)
 
-Source: [linmath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-474) · [LMX adapter: math.lm2:33361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33361)
+Source: [linmath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-474) · [LMX adapter: math.lm2:33360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33360)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1094,10 +1094,10 @@ LinmathQuaternionTurn:
         rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
         math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
         math.linear\quat_mul_vec3(turned rotation direction)
-        Standard\assert(math.fabs(turned[0]) < 1e-6)
-        Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
-        Standard\assert(math.fabs(turned[2]) < 1e-6)
-        Standard\puts("turned direction = (0, 1, 0)")
+        standard.assert(math.fabs(turned[0]) < 1e-6)
+        standard.assert(math.fabs(turned[1] - 1.0) < 1e-6)
+        standard.assert(math.fabs(turned[2]) < 1e-6)
+        standard.puts("turned direction = (0, 1, 0)")
         return: 0
 ```
 
@@ -1123,15 +1123,15 @@ static inline void vec2_add ( vec2 r , vec2 const a , vec2 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec2_add`](../math.lm2#L33449):**
+**Call shape [`vec2_add`](../math.lm2#L33448):**
 
 ```lm2
 math.linear\linmath\vec2_add(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
+**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441)
 
-Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
+Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1152,15 +1152,15 @@ static inline void vec2_dup ( vec2 r , vec2 const src )
 
 **Native result:** `void`.
 
-**Call shape [`vec2_dup`](../math.lm2#L33414):**
+**Call shape [`vec2_dup`](../math.lm2#L33413):**
 
 ```lm2
 math.linear\linmath\vec2_dup(input_r input_src)
 ```
 
-**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33408) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33408)
+**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33407) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33407)
 
-Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33408)
+Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33407)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1182,15 +1182,15 @@ static inline float vec2_len ( vec2 const v )
 
 **Native result:** `float`.
 
-**Call shape [`vec2_len`](../math.lm2#L33715):**
+**Call shape [`vec2_len`](../math.lm2#L33714):**
 
 ```lm2
 math.linear\linmath\vec2_len(input_v)
 ```
 
-**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33710) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33710)
+**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33709) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33709)
 
-Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33710)
+Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33709)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1212,15 +1212,15 @@ static inline void vec2_max ( vec2 r , vec2 const a , vec2 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec2_max`](../math.lm2#L33456):**
+**Call shape [`vec2_max`](../math.lm2#L33455):**
 
 ```lm2
 math.linear\linmath\vec2_max(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
+**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441)
 
-Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
+Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1242,15 +1242,15 @@ static inline void vec2_min ( vec2 r , vec2 const a , vec2 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec2_min`](../math.lm2#L33463):**
+**Call shape [`vec2_min`](../math.lm2#L33462):**
 
 ```lm2
 math.linear\linmath\vec2_min(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
+**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441)
 
-Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
+Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1273,7 +1273,7 @@ static inline float vec2_mul_inner ( vec2 const a , vec2 const b )
 
 **Native result:** `float`.
 
-**Call shape [`vec2_mul_inner`](../math.lm2#L33706):**
+**Call shape [`vec2_mul_inner`](../math.lm2#L33705):**
 
 ```lm2
 math.linear\linmath\vec2_mul_inner(input_a input_b)
@@ -1291,9 +1291,9 @@ westward :int (along < 0.0)
 
 The projection is −3. The object moved three units west.
 
-**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33700) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33700)
+**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33699) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33699)
 
-Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33700)
+Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33699)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1314,15 +1314,15 @@ static inline void vec2_norm ( vec2 r , vec2 const v )
 
 **Native result:** `void`.
 
-**Call shape [`vec2_norm`](../math.lm2#L33424):**
+**Call shape [`vec2_norm`](../math.lm2#L33423):**
 
 ```lm2
 math.linear\linmath\vec2_norm(input_r input_v)
 ```
 
-**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33418) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33418)
+**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33417) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33417)
 
-Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33418)
+Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33417)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1344,15 +1344,15 @@ static inline void vec2_scale ( vec2 r , vec2 const v , float const s )
 
 **Native result:** `void`.
 
-**Call shape [`vec2_scale`](../math.lm2#L33437):**
+**Call shape [`vec2_scale`](../math.lm2#L33436):**
 
 ```lm2
 math.linear\linmath\vec2_scale(input_r input_v input_s)
 ```
 
-**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33429) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33429)
+**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33428) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33428)
 
-Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33429)
+Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33428)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1374,15 +1374,15 @@ static inline void vec2_sub ( vec2 r , vec2 const a , vec2 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec2_sub`](../math.lm2#L33470):**
+**Call shape [`vec2_sub`](../math.lm2#L33469):**
 
 ```lm2
 math.linear\linmath\vec2_sub(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
+**Implementation in header:** [linmath.h:70 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441)
 
-Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33442)
+Source: [linmath.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70) · [LMX adapter: math.lm2:33441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33441)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1404,15 +1404,15 @@ static inline void vec3_add ( vec3 r , vec3 const a , vec3 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec3_add`](../math.lm2#L33529):**
+**Call shape [`vec3_add`](../math.lm2#L33528):**
 
 ```lm2
 math.linear\linmath\vec3_add(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
+**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521)
 
-Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
+Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1433,15 +1433,15 @@ static inline void vec3_dup ( vec3 r , vec3 const src )
 
 **Native result:** `void`.
 
-**Call shape [`vec3_dup`](../math.lm2#L33494):**
+**Call shape [`vec3_dup`](../math.lm2#L33493):**
 
 ```lm2
 math.linear\linmath\vec3_dup(input_r input_src)
 ```
 
-**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33488) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33488)
+**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33487) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33487)
 
-Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33488)
+Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33487)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1463,7 +1463,7 @@ static inline float vec3_len ( vec3 const v )
 
 **Native result:** `float`.
 
-**Call shape [`vec3_len`](../math.lm2#L33735):**
+**Call shape [`vec3_len`](../math.lm2#L33734):**
 
 ```lm2
 math.linear\linmath\vec3_len(input_v)
@@ -1480,9 +1480,9 @@ float: metres := math.linear\linmath\vec3_len(shift), speed := metres / 2.0
 
 The displacement is seven metres. Straight-line motion gives an average speed of 3.5 m/s.
 
-**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33730) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33730)
+**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33729) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33729)
 
-Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33730)
+Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33729)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1504,15 +1504,15 @@ static inline void vec3_max ( vec3 r , vec3 const a , vec3 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec3_max`](../math.lm2#L33536):**
+**Call shape [`vec3_max`](../math.lm2#L33535):**
 
 ```lm2
 math.linear\linmath\vec3_max(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
+**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521)
 
-Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
+Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1534,15 +1534,15 @@ static inline void vec3_min ( vec3 r , vec3 const a , vec3 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec3_min`](../math.lm2#L33543):**
+**Call shape [`vec3_min`](../math.lm2#L33542):**
 
 ```lm2
 math.linear\linmath\vec3_min(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
+**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521)
 
-Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
+Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1564,15 +1564,15 @@ static inline void vec3_mul_cross ( vec3 r , vec3 const a , vec3 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec3_mul_cross`](../math.lm2#L33550):**
+**Call shape [`vec3_mul_cross`](../math.lm2#L33549):**
 
 ```lm2
 math.linear\linmath\vec3_mul_cross(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-74) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
+**Implementation in header:** [linmath.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-74) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521)
 
-Source: [linmath.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-74) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
+Source: [linmath.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-74) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1600,13 +1600,13 @@ LinmathTriangleNormal:
         math.linear\linmath\vec3_sub(ac c a)
         math.linear\vec3_mul_cross(cross ab ac)
         area :float (0.5 * math.linear\vec3_len(cross))
-        Standard\assert(area > 0.0)
+        standard.assert(area > 0.0)
         math.linear\linmath\vec3_norm(normal cross)
-        Standard\assert(area = 6.0)
-        Standard\assert(normal[0] = 0.0)
-        Standard\assert(normal[1] = 0.0)
-        Standard\assert(normal[2] = 1.0)
-        Standard\puts("area = 6; normal = (0, 0, 1)")
+        standard.assert(area = 6.0)
+        standard.assert(normal[0] = 0.0)
+        standard.assert(normal[1] = 0.0)
+        standard.assert(normal[2] = 1.0)
+        standard.puts("area = 6; normal = (0, 0, 1)")
         return: 0
 ```
 
@@ -1633,15 +1633,15 @@ static inline float vec3_mul_inner ( vec3 const a , vec3 const b )
 
 **Native result:** `float`.
 
-**Call shape [`vec3_mul_inner`](../math.lm2#L33726):**
+**Call shape [`vec3_mul_inner`](../math.lm2#L33725):**
 
 ```lm2
 math.linear\linmath\vec3_mul_inner(input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33720) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33720)
+**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33719) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33719)
 
-Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33720)
+Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33719)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1662,15 +1662,15 @@ static inline void vec3_norm ( vec3 r , vec3 const v )
 
 **Native result:** `void`.
 
-**Call shape [`vec3_norm`](../math.lm2#L33504):**
+**Call shape [`vec3_norm`](../math.lm2#L33503):**
 
 ```lm2
 math.linear\linmath\vec3_norm(input_r input_v)
 ```
 
-**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33498) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33498)
+**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33497) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33497)
 
-Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33498)
+Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33497)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1694,14 +1694,14 @@ LinmathUnitDirection:
             step := [0.0, 0.0, 0.0]
         math.linear\linmath\vec3_sub(difference target start)
         distance :float math.linear\vec3_len(difference)
-        Standard\assert(distance > 0.0)
+        standard.assert(distance > 0.0)
         math.linear\linmath\vec3_norm(direction difference)
         math.linear\linmath\vec3_scale(step direction 2.0)
-        Standard\assert(math.fabs(distance - 5.0) < 1e-6)
-        Standard\assert(math.fabs(math.linear\vec3_len(direction) - 1.0) < 1e-6)
-        Standard\assert(math.fabs(step[0] - 1.2) < 1e-6)
-        Standard\assert(math.fabs(step[1] - 1.6) < 1e-6)
-        Standard\puts("distance = 5; step = (1.2, 1.6, 0)")
+        standard.assert(math.fabs(distance - 5.0) < 1e-6)
+        standard.assert(math.fabs(math.linear\vec3_len(direction) - 1.0) < 1e-6)
+        standard.assert(math.fabs(step[0] - 1.2) < 1e-6)
+        standard.assert(math.fabs(step[1] - 1.6) < 1e-6)
+        standard.puts("distance = 5; step = (1.2, 1.6, 0)")
         return: 0
 ```
 
@@ -1727,15 +1727,15 @@ static inline void vec3_reflect ( vec3 r , vec3 const v , vec3 const n )
 
 **Native result:** `void`.
 
-**Call shape [`vec3_reflect`](../math.lm2#L33568):**
+**Call shape [`vec3_reflect`](../math.lm2#L33567):**
 
 ```lm2
 math.linear\linmath\vec3_reflect(input_r input_v input_n)
 ```
 
-**Implementation in header:** [linmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-81) · [LMX adapter: math.lm2:33561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33561)
+**Implementation in header:** [linmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-81) · [LMX adapter: math.lm2:33560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33560)
 
-Source: [linmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-81) · [LMX adapter: math.lm2:33561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33561)
+Source: [linmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-81) · [LMX adapter: math.lm2:33560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33560)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1756,11 +1756,11 @@ LinmathReflection:
             normal := [0.0, 1.0, 0.0]
             reflected := [0.0, 0.0, 0.0]
         math.linear\linmath\vec3_reflect(reflected incoming normal)
-        Standard\assert(reflected[0] = 3.0)
-        Standard\assert(reflected[1] = 4.0)
-        Standard\assert(reflected[2] = 0.0)
-        Standard\assert(math.linear\vec3_len(reflected) = math.linear\vec3_len(incoming))
-        Standard\puts("reflected velocity = (3, 4, 0); speed = 5")
+        standard.assert(reflected[0] = 3.0)
+        standard.assert(reflected[1] = 4.0)
+        standard.assert(reflected[2] = 0.0)
+        standard.assert(math.linear\vec3_len(reflected) = math.linear\vec3_len(incoming))
+        standard.puts("reflected velocity = (3, 4, 0); speed = 5")
         return: 0
 ```
 
@@ -1786,15 +1786,15 @@ static inline void vec3_scale ( vec3 r , vec3 const v , float const s )
 
 **Native result:** `void`.
 
-**Call shape [`vec3_scale`](../math.lm2#L33517):**
+**Call shape [`vec3_scale`](../math.lm2#L33516):**
 
 ```lm2
 math.linear\linmath\vec3_scale(input_r input_v input_s)
 ```
 
-**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33509) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33509)
+**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33508) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33508)
 
-Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33509)
+Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33508)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1816,15 +1816,15 @@ static inline void vec3_sub ( vec3 r , vec3 const a , vec3 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec3_sub`](../math.lm2#L33557):**
+**Call shape [`vec3_sub`](../math.lm2#L33556):**
 
 ```lm2
 math.linear\linmath\vec3_sub(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
+**Implementation in header:** [linmath.h:71 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521)
 
-Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33522)
+Source: [linmath.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-71) · [LMX adapter: math.lm2:33521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33521)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1846,15 +1846,15 @@ static inline void vec4_add ( vec4 r , vec4 const a , vec4 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec4_add`](../math.lm2#L33647):**
+**Call shape [`vec4_add`](../math.lm2#L33646):**
 
 ```lm2
 math.linear\linmath\vec4_add(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
+**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639)
 
-Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
+Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1875,15 +1875,15 @@ static inline void vec4_dup ( vec4 r , vec4 const src )
 
 **Native result:** `void`.
 
-**Call shape [`vec4_dup`](../math.lm2#L33612):**
+**Call shape [`vec4_dup`](../math.lm2#L33611):**
 
 ```lm2
 math.linear\linmath\vec4_dup(input_r input_src)
 ```
 
-**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33606) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33606)
+**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33605) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33605)
 
-Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33606)
+Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33605)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1905,7 +1905,7 @@ static inline float vec4_len ( vec4 const v )
 
 **Native result:** `float`.
 
-**Call shape [`vec4_len`](../math.lm2#L33755):**
+**Call shape [`vec4_len`](../math.lm2#L33754):**
 
 ```lm2
 math.linear\linmath\vec4_len(input_v)
@@ -1922,9 +1922,9 @@ float: observed := math.linear\linmath\vec4_len(v), difference := observed - ref
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
-**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33750) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33750)
+**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33749) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33749)
 
-Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33750)
+Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33749)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1946,15 +1946,15 @@ static inline void vec4_max ( vec4 r , vec4 const a , vec4 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec4_max`](../math.lm2#L33654):**
+**Call shape [`vec4_max`](../math.lm2#L33653):**
 
 ```lm2
 math.linear\linmath\vec4_max(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
+**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639)
 
-Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
+Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -1976,15 +1976,15 @@ static inline void vec4_min ( vec4 r , vec4 const a , vec4 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec4_min`](../math.lm2#L33661):**
+**Call shape [`vec4_min`](../math.lm2#L33660):**
 
 ```lm2
 math.linear\linmath\vec4_min(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
+**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639)
 
-Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
+Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -2006,15 +2006,15 @@ static inline void vec4_mul_cross ( vec4 r , vec4 const a , vec4 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec4_mul_cross`](../math.lm2#L33668):**
+**Call shape [`vec4_mul_cross`](../math.lm2#L33667):**
 
 ```lm2
 math.linear\linmath\vec4_mul_cross(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-89) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
+**Implementation in header:** [linmath.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-89) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639)
 
-Source: [linmath.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-89) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
+Source: [linmath.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-89) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -2037,15 +2037,15 @@ static inline float vec4_mul_inner ( vec4 const a , vec4 const b )
 
 **Native result:** `float`.
 
-**Call shape [`vec4_mul_inner`](../math.lm2#L33746):**
+**Call shape [`vec4_mul_inner`](../math.lm2#L33745):**
 
 ```lm2
 math.linear\linmath\vec4_mul_inner(input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33740) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33740)
+**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33739) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33739)
 
-Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33740)
+Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33739)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -2066,15 +2066,15 @@ static inline void vec4_norm ( vec4 r , vec4 const v )
 
 **Native result:** `void`.
 
-**Call shape [`vec4_norm`](../math.lm2#L33622):**
+**Call shape [`vec4_norm`](../math.lm2#L33621):**
 
 ```lm2
 math.linear\linmath\vec4_norm(input_r input_v)
 ```
 
-**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33616) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33616)
+**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33615) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33615)
 
-Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33616)
+Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33615)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -2096,15 +2096,15 @@ static inline void vec4_reflect ( vec4 r , vec4 const v , vec4 const n )
 
 **Native result:** `void`.
 
-**Call shape [`vec4_reflect`](../math.lm2#L33686):**
+**Call shape [`vec4_reflect`](../math.lm2#L33685):**
 
 ```lm2
 math.linear\linmath\vec4_reflect(input_r input_v input_n)
 ```
 
-**Implementation in header:** [linmath.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-97) · [LMX adapter: math.lm2:33679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33679)
+**Implementation in header:** [linmath.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-97) · [LMX adapter: math.lm2:33678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33678)
 
-Source: [linmath.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-97) · [LMX adapter: math.lm2:33679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33679)
+Source: [linmath.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-97) · [LMX adapter: math.lm2:33678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33678)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -2126,15 +2126,15 @@ static inline void vec4_scale ( vec4 r , vec4 const v , float const s )
 
 **Native result:** `void`.
 
-**Call shape [`vec4_scale`](../math.lm2#L33635):**
+**Call shape [`vec4_scale`](../math.lm2#L33634):**
 
 ```lm2
 math.linear\linmath\vec4_scale(input_r input_v input_s)
 ```
 
-**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33627) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33627)
+**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33626) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33626)
 
-Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33627)
+Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33626)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
@@ -2156,14 +2156,14 @@ static inline void vec4_sub ( vec4 r , vec4 const a , vec4 const b )
 
 **Native result:** `void`.
 
-**Call shape [`vec4_sub`](../math.lm2#L33675):**
+**Call shape [`vec4_sub`](../math.lm2#L33674):**
 
 ```lm2
 math.linear\linmath\vec4_sub(input_r input_a input_b)
 ```
 
-**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
+**Implementation in header:** [linmath.h:72 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639) · [macro body: linmath.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639)
 
-Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33640)
+Source: [linmath.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-72) · [LMX adapter: math.lm2:33639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33639)
 
 [Explore: How vectors, matrices and scene files describe objects in space](../../../../html/read.html?doc=html/reading/vectors-transforms.en.md&lang=en)

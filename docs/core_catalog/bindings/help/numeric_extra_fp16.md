@@ -54,7 +54,7 @@ static inline uint16_t fp16_alt_from_fp32_value ( float f )
 
 **Native result:** `uint16_t`.
 
-**Call shape [`fp16_alt_from_fp32_value`](../number.lm2#L12922):**
+**Call shape [`fp16_alt_from_fp32_value`](../number.lm2#L12921):**
 
 ```lm2
 number.float\fp16\fp16_alt_from_fp32_value(input_f)
@@ -68,9 +68,9 @@ floating-point operations and bitcasts between integer and floating-point variab
 
 </details>
 
-**Implementation in header:** [fp16.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-494) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12915)
+**Implementation in header:** [fp16.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-494) · [LMX adapter: number.lm2:12914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12914)
 
-Source: [fp16.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-487) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12915) · [fp16.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-494) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12915)
+Source: [fp16.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-487) · [LMX adapter: number.lm2:12914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12914) · [fp16.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-494) · [LMX adapter: number.lm2:12914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12914)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -94,7 +94,7 @@ static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`fp16_alt_to_fp32_bits`](../number.lm2#L12988):**
+**Call shape [`fp16_alt_to_fp32_bits`](../number.lm2#L12987):**
 
 ```lm2
 number.float\fp16\fp16_alt_to_fp32_bits(input_h)
@@ -107,9 +107,9 @@ note: The implementation doesn't use any floating-point operations.
 
 </details>
 
-**Implementation in header:** [fp16.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-319) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12981)
+**Implementation in header:** [fp16.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-319) · [LMX adapter: number.lm2:12980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12980)
 
-Source: [fp16.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-313) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12981) · [fp16.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-319) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12981)
+Source: [fp16.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-313) · [LMX adapter: number.lm2:12980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12980) · [fp16.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-319) · [LMX adapter: number.lm2:12980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12980)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -133,7 +133,7 @@ static inline float fp16_alt_to_fp32_value ( uint16_t h )
 
 **Native result:** `float`.
 
-**Call shape [`fp16_alt_to_fp32_value`](../number.lm2#L12970):**
+**Call shape [`fp16_alt_to_fp32_value`](../number.lm2#L12969):**
 
 ```lm2
 number.float\fp16\fp16_alt_to_fp32_value(input_h)
@@ -147,9 +147,9 @@ floating-point operations and bitcasts between integer and floating-point variab
 
 </details>
 
-**Implementation in header:** [fp16.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-392) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12963)
+**Implementation in header:** [fp16.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-392) · [LMX adapter: number.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12962)
 
-Source: [fp16.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-385) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12963) · [fp16.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-392) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12963)
+Source: [fp16.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-385) · [LMX adapter: number.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12962) · [fp16.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-392) · [LMX adapter: number.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12962)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -173,7 +173,7 @@ static inline uint16_t fp16_ieee_from_fp32_value ( float f )
 
 **Native result:** `uint16_t`.
 
-**Call shape [`fp16_ieee_from_fp32_value`](../number.lm2#L12929):**
+**Call shape [`fp16_ieee_from_fp32_value`](../number.lm2#L12928):**
 
 ```lm2
 number.float\fp16\fp16_ieee_from_fp32_value(input_f)
@@ -187,9 +187,9 @@ floating-point operations and bitcasts between integer and floating-point variab
 
 </details>
 
-**Implementation in header:** [fp16.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-256) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12915)
+**Implementation in header:** [fp16.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-256) · [LMX adapter: number.lm2:12914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12914)
 
-Source: [fp16.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-249) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12915) · [fp16.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-256) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12915)
+Source: [fp16.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-249) · [LMX adapter: number.lm2:12914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12914) · [fp16.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-256) · [LMX adapter: number.lm2:12914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12914)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -207,9 +207,9 @@ HalfPrecisionStorage:
     run:
         stored :uint16_t number.float\fp16_ieee_from_fp32_value(1.5)
         restored :float number.float\fp16_ieee_to_fp32_value(stored)
-        Standard\assert(stored = 0x3E00)
-        Standard\assert(restored = 1.5)
-        Standard\puts("binary16 = 0x3E00; restored = 1.5")
+        standard.assert(stored = 0x3E00)
+        standard.assert(restored = 1.5)
+        standard.puts("binary16 = 0x3E00; restored = 1.5")
         return: 0
 ```
 
@@ -237,7 +237,7 @@ static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`fp16_ieee_to_fp32_bits`](../number.lm2#L12995):**
+**Call shape [`fp16_ieee_to_fp32_bits`](../number.lm2#L12994):**
 
 ```lm2
 number.float\fp16\fp16_ieee_to_fp32_bits(input_h)
@@ -250,9 +250,9 @@ note: The implementation doesn't use any floating-point operations.
 
 </details>
 
-**Implementation in header:** [fp16.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-33) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12981)
+**Implementation in header:** [fp16.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-33) · [LMX adapter: number.lm2:12980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12980)
 
-Source: [fp16.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-27) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12981) · [fp16.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-33) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12981)
+Source: [fp16.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-27) · [LMX adapter: number.lm2:12980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12980) · [fp16.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-33) · [LMX adapter: number.lm2:12980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12980)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -276,7 +276,7 @@ static inline float fp16_ieee_to_fp32_value ( uint16_t h )
 
 **Native result:** `float`.
 
-**Call shape [`fp16_ieee_to_fp32_value`](../number.lm2#L12977):**
+**Call shape [`fp16_ieee_to_fp32_value`](../number.lm2#L12976):**
 
 ```lm2
 number.float\fp16\fp16_ieee_to_fp32_value(input_h)
@@ -302,9 +302,9 @@ floating-point operations and bitcasts between integer and floating-point variab
 
 </details>
 
-**Implementation in header:** [fp16.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-115) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12963)
+**Implementation in header:** [fp16.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-115) · [LMX adapter: number.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12962)
 
-Source: [fp16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-108) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12963) · [fp16.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-115) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12963)
+Source: [fp16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-108) · [LMX adapter: number.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12962) · [fp16.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-115) · [LMX adapter: number.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12962)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -326,7 +326,7 @@ uint16_t lmx_fp16_alt_from_float ( float value )
 
 **Native result:** `uint16_t`.
 
-**Call shape [`lmx_fp16_alt_from_float`](../number.lm2#L12938):**
+**Call shape [`lmx_fp16_alt_from_float`](../number.lm2#L12937):**
 
 ```lm2
 number.float\fp16\lmx_fp16_alt_from_float(input_value)
@@ -334,7 +334,7 @@ number.float\fp16\lmx_fp16_alt_from_float(input_value)
 
 **C implementation:** [lmx_fp16.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-6)
 
-Source: [lmx_fp16.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Finclude%2Flmx_fp16.h&lang=en#line-8) · [LMX adapter: number.lm2:12933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12933)
+Source: [lmx_fp16.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Finclude%2Flmx_fp16.h&lang=en#line-8) · [LMX adapter: number.lm2:12932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12932)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -356,7 +356,7 @@ float lmx_fp16_alt_to_float ( uint16_t encoded )
 
 **Native result:** `float`.
 
-**Call shape [`lmx_fp16_alt_to_float`](../number.lm2#L12953):**
+**Call shape [`lmx_fp16_alt_to_float`](../number.lm2#L12952):**
 
 ```lm2
 number.float\fp16\lmx_fp16_alt_to_float(input_encoded)
@@ -364,7 +364,7 @@ number.float\fp16\lmx_fp16_alt_to_float(input_encoded)
 
 **C implementation:** [lmx_fp16.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-5)
 
-Source: [lmx_fp16.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Finclude%2Flmx_fp16.h&lang=en#line-7) · [LMX adapter: number.lm2:12948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12948)
+Source: [lmx_fp16.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Finclude%2Flmx_fp16.h&lang=en#line-7) · [LMX adapter: number.lm2:12947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12947)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -386,7 +386,7 @@ uint16_t lmx_fp16_ieee_from_float ( float value )
 
 **Native result:** `uint16_t`.
 
-**Call shape [`lmx_fp16_ieee_from_float`](../number.lm2#L12943):**
+**Call shape [`lmx_fp16_ieee_from_float`](../number.lm2#L12942):**
 
 ```lm2
 number.float\fp16\lmx_fp16_ieee_from_float(input_value)
@@ -394,7 +394,7 @@ number.float\fp16\lmx_fp16_ieee_from_float(input_value)
 
 **C implementation:** [lmx_fp16.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-4)
 
-Source: [lmx_fp16.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Finclude%2Flmx_fp16.h&lang=en#line-6) · [LMX adapter: number.lm2:12933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12933)
+Source: [lmx_fp16.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Finclude%2Flmx_fp16.h&lang=en#line-6) · [LMX adapter: number.lm2:12932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12932)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -418,7 +418,7 @@ float lmx_fp16_ieee_to_float ( uint16_t encoded )
 
 **Native result:** `float`.
 
-**Call shape [`lmx_fp16_ieee_to_float`](../number.lm2#L12959):**
+**Call shape [`lmx_fp16_ieee_to_float`](../number.lm2#L12958):**
 
 ```lm2
 number.float\fp16\lmx_fp16_ieee_to_float(input_encoded)
@@ -426,6 +426,6 @@ number.float\fp16\lmx_fp16_ieee_to_float(input_encoded)
 
 **C implementation:** [lmx_fp16.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-3)
 
-Source: [lmx_fp16.h:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Finclude%2Flmx_fp16.h&lang=en#line-4) · [LMX adapter: number.lm2:12948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12948) · [lmx_fp16.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Finclude%2Flmx_fp16.h&lang=en#line-5) · [LMX adapter: number.lm2:12948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12948)
+Source: [lmx_fp16.h:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Finclude%2Flmx_fp16.h&lang=en#line-4) · [LMX adapter: number.lm2:12947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12947) · [lmx_fp16.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Finclude%2Flmx_fp16.h&lang=en#line-5) · [LMX adapter: number.lm2:12947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12947)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)

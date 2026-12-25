@@ -53,7 +53,7 @@ FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
 
 **Результат:** Ускорение Земли в g.
 
-**Форма вызова [`FusionAhrsGetEarthAcceleration`](../sensor.lm2#L202):**
+**Форма вызова [`FusionAhrsGetEarthAcceleration`](../sensor.lm2#L201):**
 
 ```lm2
 sensor.fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
@@ -61,7 +61,7 @@ sensor.fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
 
 **Реализация C:** [FusionAhrs.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-511)
 
-Источник: [FusionAhrs.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-506) · [FusionAhrs.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-127) · [LMX adapter: sensor.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
+Источник: [FusionAhrs.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-506) · [FusionAhrs.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-127) · [LMX adapter: sensor.lm2:194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-194)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -85,7 +85,7 @@ FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
 
 **Результат:** flag.
 
-**Форма вызова [`FusionAhrsGetFlags`](../sensor.lm2#L169):**
+**Форма вызова [`FusionAhrsGetFlags`](../sensor.lm2#L168):**
 
 ```lm2
 sensor.fusion\FusionAhrsGetFlags(input_ahrs)
@@ -108,7 +108,7 @@ ReadFusionAhrsGetFlags:
 
 **Реализация C:** [FusionAhrs.c:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-558)
 
-Источник: [FusionAhrs.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-553) · [FusionAhrs.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-131) · [LMX adapter: sensor.lm2:162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-162)
+Источник: [FusionAhrs.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-553) · [FusionAhrs.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-131) · [LMX adapter: sensor.lm2:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-161)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -132,7 +132,7 @@ FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
 
 **Результат:** Направление силы тяжести как единичный вектор.
 
-**Форма вызова [`FusionAhrsGetGravity`](../sensor.lm2#L209):**
+**Форма вызова [`FusionAhrsGetGravity`](../sensor.lm2#L208):**
 
 ```lm2
 sensor.fusion\FusionAhrsGetGravity(input_ahrs)
@@ -140,7 +140,7 @@ sensor.fusion\FusionAhrsGetGravity(input_ahrs)
 
 **Реализация C:** [FusionAhrs.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-493)
 
-Источник: [FusionAhrs.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-488) · [FusionAhrs.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-123) · [LMX adapter: sensor.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
+Источник: [FusionAhrs.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-488) · [FusionAhrs.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-123) · [LMX adapter: sensor.lm2:194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-194)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -164,7 +164,7 @@ FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const 
 
 **Результат:** Внутренние состояния.
 
-**Форма вызова [`FusionAhrsGetInternalStates`](../sensor.lm2#L180):**
+**Форма вызова [`FusionAhrsGetInternalStates`](../sensor.lm2#L179):**
 
 ```lm2
 sensor.fusion\FusionAhrsGetInternalStates(input_ahrs)
@@ -172,7 +172,7 @@ sensor.fusion\FusionAhrsGetInternalStates(input_ahrs)
 
 **Реализация C:** [FusionAhrs.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-541)
 
-Источник: [FusionAhrs.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-536) · [FusionAhrs.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-129) · [LMX adapter: sensor.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-173)
+Источник: [FusionAhrs.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-536) · [FusionAhrs.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-129) · [LMX adapter: sensor.lm2:172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-172)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -196,7 +196,7 @@ FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
 
 **Результат:** Линейное ускорение в g.
 
-**Форма вызова [`FusionAhrsGetLinearAcceleration`](../sensor.lm2#L216):**
+**Форма вызова [`FusionAhrsGetLinearAcceleration`](../sensor.lm2#L215):**
 
 ```lm2
 sensor.fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
@@ -204,7 +204,7 @@ sensor.fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
 
 **Реализация C:** [FusionAhrs.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-502)
 
-Источник: [FusionAhrs.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-497) · [FusionAhrs.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-125) · [LMX adapter: sensor.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
+Источник: [FusionAhrs.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-497) · [FusionAhrs.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-125) · [LMX adapter: sensor.lm2:194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-194)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -228,7 +228,7 @@ FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
 
 **Результат:** Кватернион.
 
-**Форма вызова [`FusionAhrsGetQuaternion`](../sensor.lm2#L191):**
+**Форма вызова [`FusionAhrsGetQuaternion`](../sensor.lm2#L190):**
 
 ```lm2
 sensor.fusion\FusionAhrsGetQuaternion(input_ahrs)
@@ -236,7 +236,7 @@ sensor.fusion\FusionAhrsGetQuaternion(input_ahrs)
 
 **Реализация C:** [FusionAhrs.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-475)
 
-Источник: [FusionAhrs.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-470) · [FusionAhrs.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-119) · [LMX adapter: sensor.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-184)
+Источник: [FusionAhrs.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-470) · [FusionAhrs.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-119) · [LMX adapter: sensor.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-183)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -258,7 +258,7 @@ void FusionAhrsInitialise ( FusionAhrs * const ahrs )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsInitialise`](../sensor.lm2#L134):**
+**Форма вызова [`FusionAhrsInitialise`](../sensor.lm2#L133):**
 
 ```lm2
 sensor.fusion\FusionAhrsInitialise(input_ahrs)
@@ -266,7 +266,7 @@ sensor.fusion\FusionAhrsInitialise(input_ahrs)
 
 **Реализация C:** [FusionAhrs.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-69)
 
-Источник: [FusionAhrs.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-65) · [FusionAhrs.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-103) · [LMX adapter: sensor.lm2:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
+Источник: [FusionAhrs.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-65) · [FusionAhrs.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-103) · [LMX adapter: sensor.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-128)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -288,7 +288,7 @@ void FusionAhrsRestart ( FusionAhrs * const ahrs )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsRestart`](../sensor.lm2#L140):**
+**Форма вызова [`FusionAhrsRestart`](../sensor.lm2#L139):**
 
 ```lm2
 sensor.fusion\FusionAhrsRestart(input_ahrs)
@@ -296,7 +296,7 @@ sensor.fusion\FusionAhrsRestart(input_ahrs)
 
 **Реализация C:** [FusionAhrs.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-117)
 
-Источник: [FusionAhrs.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-113) · [FusionAhrs.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-109) · [LMX adapter: sensor.lm2:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
+Источник: [FusionAhrs.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-113) · [FusionAhrs.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-109) · [LMX adapter: sensor.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-128)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -319,7 +319,7 @@ void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsSetHeading`](../sensor.lm2#L571):**
+**Форма вызова [`FusionAhrsSetHeading`](../sensor.lm2#L570):**
 
 ```lm2
 sensor.fusion\FusionAhrsSetHeading(input_ahrs input_heading)
@@ -327,7 +327,7 @@ sensor.fusion\FusionAhrsSetHeading(input_ahrs input_heading)
 
 **Реализация C:** [FusionAhrs.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-573)
 
-Источник: [FusionAhrs.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-568) · [FusionAhrs.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-133) · [LMX adapter: sensor.lm2:564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-564)
+Источник: [FusionAhrs.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-568) · [FusionAhrs.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-133) · [LMX adapter: sensor.lm2:563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-563)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -350,7 +350,7 @@ void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsSetQuaternion`](../sensor.lm2#L517):**
+**Форма вызова [`FusionAhrsSetQuaternion`](../sensor.lm2#L516):**
 
 ```lm2
 sensor.fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
@@ -358,7 +358,7 @@ sensor.fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
 
 **Реализация C:** [FusionAhrs.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-484)
 
-Источник: [FusionAhrs.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-479) · [FusionAhrs.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-121) · [LMX adapter: sensor.lm2:510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-510)
+Источник: [FusionAhrs.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-479) · [FusionAhrs.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-121) · [LMX adapter: sensor.lm2:509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-509)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -381,7 +381,7 @@ void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePer
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsSetSamplePeriod`](../sensor.lm2#L583):**
+**Форма вызова [`FusionAhrsSetSamplePeriod`](../sensor.lm2#L582):**
 
 ```lm2
 sensor.fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
@@ -389,7 +389,7 @@ sensor.fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
 
 **Реализация C:** [FusionAhrs.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-109)
 
-Источник: [FusionAhrs.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-102) · [FusionAhrs.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-107) · [LMX adapter: sensor.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-575)
+Источник: [FusionAhrs.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-102) · [FusionAhrs.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-107) · [LMX adapter: sensor.lm2:574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-574)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -412,7 +412,7 @@ void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsSetSettings`](../sensor.lm2#L505):**
+**Форма вызова [`FusionAhrsSetSettings`](../sensor.lm2#L504):**
 
 ```lm2
 sensor.fusion\FusionAhrsSetSettings(input_ahrs input_settings)
@@ -420,7 +420,7 @@ sensor.fusion\FusionAhrsSetSettings(input_ahrs input_settings)
 
 **Реализация C:** [FusionAhrs.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-79)
 
-Источник: [FusionAhrs.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-74) · [FusionAhrs.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-105) · [LMX adapter: sensor.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-498)
+Источник: [FusionAhrs.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-74) · [FusionAhrs.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-105) · [LMX adapter: sensor.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-497)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -442,7 +442,7 @@ void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsSkipStartup`](../sensor.lm2#L147):**
+**Форма вызова [`FusionAhrsSkipStartup`](../sensor.lm2#L146):**
 
 ```lm2
 sensor.fusion\FusionAhrsSkipStartup(input_ahrs)
@@ -450,7 +450,7 @@ sensor.fusion\FusionAhrsSkipStartup(input_ahrs)
 
 **Реализация C:** [FusionAhrs.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-142)
 
-Источник: [FusionAhrs.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-137) · [FusionAhrs.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-111) · [LMX adapter: sensor.lm2:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
+Источник: [FusionAhrs.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-137) · [FusionAhrs.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-111) · [LMX adapter: sensor.lm2:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-128)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -475,7 +475,7 @@ void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsUpdate`](../sensor.lm2#L544):**
+**Форма вызова [`FusionAhrsUpdate`](../sensor.lm2#L543):**
 
 ```lm2
 sensor.fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
@@ -483,7 +483,7 @@ sensor.fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer in
 
 **Реализация C:** [FusionAhrs.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-155)
 
-Источник: [FusionAhrs.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-147) · [FusionAhrs.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-113) · [LMX adapter: sensor.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-535)
+Источник: [FusionAhrs.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-147) · [FusionAhrs.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-113) · [LMX adapter: sensor.lm2:534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-534)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -508,7 +508,7 @@ void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVec
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsUpdateExternalHeading`](../sensor.lm2#L559):**
+**Форма вызова [`FusionAhrsUpdateExternalHeading`](../sensor.lm2#L558):**
 
 ```lm2
 sensor.fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
@@ -516,7 +516,7 @@ sensor.fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_a
 
 **Реализация C:** [FusionAhrs.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-450)
 
-Источник: [FusionAhrs.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-442) · [FusionAhrs.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-117) · [LMX adapter: sensor.lm2:549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-549)
+Источник: [FusionAhrs.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-442) · [FusionAhrs.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-117) · [LMX adapter: sensor.lm2:548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-548)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -540,7 +540,7 @@ void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVect
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionAhrsUpdateNoMagnetometer`](../sensor.lm2#L530):**
+**Форма вызова [`FusionAhrsUpdateNoMagnetometer`](../sensor.lm2#L529):**
 
 ```lm2
 sensor.fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
@@ -548,7 +548,7 @@ sensor.fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_ac
 
 **Реализация C:** [FusionAhrs.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-433)
 
-Источник: [FusionAhrs.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-427) · [FusionAhrs.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-115) · [LMX adapter: sensor.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-522)
+Источник: [FusionAhrs.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-427) · [FusionAhrs.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-115) · [LMX adapter: sensor.lm2:521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-521)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -572,15 +572,15 @@ static FUSION_INLINE float FusionArcSin ( const float value )
 
 **Результат:** Арксинус значения.
 
-**Форма вызова [`FusionArcSin`](../sensor.lm2#L481):**
+**Форма вызова [`FusionArcSin`](../sensor.lm2#L480):**
 
 ```lm2
 sensor.fusion\FusionArcSin(input_value)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-145) · [LMX adapter: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474)
+**Реализация в заголовке:** [FusionMath.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-145) · [LMX adapter: sensor.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-473)
 
-Источник: [FusionMath.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-139) · [LMX adapter: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474) · [FusionMath.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-145) · [LMX adapter: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474)
+Источник: [FusionMath.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-139) · [LMX adapter: sensor.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-473) · [FusionMath.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-145) · [LMX adapter: sensor.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-473)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -604,7 +604,7 @@ FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
 
 **Результат:** offset гироскопа в градусах в секунду.
 
-**Форма вызова [`FusionBiasGetOffset`](../sensor.lm2#L228):**
+**Форма вызова [`FusionBiasGetOffset`](../sensor.lm2#L227):**
 
 ```lm2
 sensor.fusion\FusionBiasGetOffset(input_bias)
@@ -612,7 +612,7 @@ sensor.fusion\FusionBiasGetOffset(input_bias)
 
 **Реализация C:** [FusionBias.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-90)
 
-Источник: [FusionBias.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-85) · [FusionBias.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-53) · [LMX adapter: sensor.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-221)
+Источник: [FusionBias.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-85) · [FusionBias.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-53) · [LMX adapter: sensor.lm2:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-220)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -634,7 +634,7 @@ void FusionBiasInitialise ( FusionBias * const bias )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionBiasInitialise`](../sensor.lm2#L157):**
+**Форма вызова [`FusionBiasInitialise`](../sensor.lm2#L156):**
 
 ```lm2
 sensor.fusion\FusionBiasInitialise(input_bias)
@@ -642,7 +642,7 @@ sensor.fusion\FusionBiasInitialise(input_bias)
 
 **Реализация C:** [FusionBias.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-37)
 
-Источник: [FusionBias.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-33) · [FusionBias.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-47) · [LMX adapter: sensor.lm2:152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-152)
+Источник: [FusionBias.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-33) · [FusionBias.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-47) · [LMX adapter: sensor.lm2:151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-151)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -665,7 +665,7 @@ void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionBiasSetOffset`](../sensor.lm2#L622):**
+**Форма вызова [`FusionBiasSetOffset`](../sensor.lm2#L621):**
 
 ```lm2
 sensor.fusion\FusionBiasSetOffset(input_bias input_offset)
@@ -673,7 +673,7 @@ sensor.fusion\FusionBiasSetOffset(input_bias input_offset)
 
 **Реализация C:** [FusionBias.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-99)
 
-Источник: [FusionBias.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-94) · [FusionBias.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-55) · [LMX adapter: sensor.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-615)
+Источник: [FusionBias.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-94) · [FusionBias.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-55) · [LMX adapter: sensor.lm2:614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-614)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -696,7 +696,7 @@ void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`FusionBiasSetSettings`](../sensor.lm2#L610):**
+**Форма вызова [`FusionBiasSetSettings`](../sensor.lm2#L609):**
 
 ```lm2
 sensor.fusion\FusionBiasSetSettings(input_bias input_settings)
@@ -704,7 +704,7 @@ sensor.fusion\FusionBiasSetSettings(input_bias input_settings)
 
 **Реализация C:** [FusionBias.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-48)
 
-Источник: [FusionBias.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-43) · [FusionBias.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-49) · [LMX adapter: sensor.lm2:603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-603)
+Источник: [FusionBias.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-43) · [FusionBias.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-49) · [LMX adapter: sensor.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-602)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -729,7 +729,7 @@ FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope
 
 **Результат:** Гироскоп с поправкой на offset в градусах в секунду.
 
-**Форма вызова [`FusionBiasUpdate`](../sensor.lm2#L598):**
+**Форма вызова [`FusionBiasUpdate`](../sensor.lm2#L597):**
 
 ```lm2
 sensor.fusion\FusionBiasUpdate(input_bias input_gyroscope)
@@ -737,7 +737,7 @@ sensor.fusion\FusionBiasUpdate(input_bias input_gyroscope)
 
 **Реализация C:** [FusionBias.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-62)
 
-Источник: [FusionBias.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-54) · [FusionBias.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-51) · [LMX adapter: sensor.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-588)
+Источник: [FusionBias.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-54) · [FusionBias.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-51) · [LMX adapter: sensor.lm2:587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-587)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -763,7 +763,7 @@ float FusionCompass ( const FusionVector accelerometer , const FusionVector magn
 
 **Результат:** Магнитный курс в градусах.
 
-**Форма вызова [`FusionCompass`](../sensor.lm2#L740):**
+**Форма вызова [`FusionCompass`](../sensor.lm2#L739):**
 
 ```lm2
 sensor.fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
@@ -771,7 +771,7 @@ sensor.fusion\FusionCompass(input_accelerometer input_magnetometer input_convent
 
 **Реализация C:** [FusionCompass.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionCompass.c&lang=ru#line-23)
 
-Источник: [FusionCompass.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionCompass.c&lang=ru#line-16) · [FusionCompass.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionCompass.h&lang=ru#line-19) · [LMX adapter: sensor.lm2:730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-730)
+Источник: [FusionCompass.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionCompass.c&lang=ru#line-16) · [FusionCompass.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionCompass.h&lang=ru#line-19) · [LMX adapter: sensor.lm2:729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-729)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -795,7 +795,7 @@ const char * FusionConventionToString ( const FusionConvention convention )
 
 **Результат:** Строковое представление соглашения о земных осях.
 
-**Форма вызова [`FusionConventionToString`](../sensor.lm2#L240):**
+**Форма вызова [`FusionConventionToString`](../sensor.lm2#L239):**
 
 ```lm2
 sensor.fusion\FusionConventionToString(input_convention)
@@ -815,7 +815,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [FusionConvention.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionConvention.c&lang=ru#line-20)
 
-Источник: [FusionConvention.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionConvention.c&lang=ru#line-15) · [FusionConvention.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionConvention.h&lang=ru#line-26) · [LMX adapter: sensor.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-233)
+Источник: [FusionConvention.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionConvention.c&lang=ru#line-15) · [FusionConvention.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionConvention.h&lang=ru#line-26) · [LMX adapter: sensor.lm2:232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-232)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -847,15 +847,15 @@ sensor.fusion\FusionDegreesToRadians(180.0)
 
 Ожидаемый результат — `3.141592653589793`.
 
-**Форма вызова [`FusionDegreesToRadians`](../sensor.lm2#L459):**
+**Форма вызова [`FusionDegreesToRadians`](../sensor.lm2#L458):**
 
 ```lm2
 sensor.fusion\FusionDegreesToRadians(input_degrees)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123) · [LMX adapter: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452)
+**Реализация в заголовке:** [FusionMath.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123) · [LMX adapter: sensor.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-451)
 
-Источник: [FusionMath.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-118) · [LMX adapter: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452) · [FusionMath.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123) · [LMX adapter: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452)
+Источник: [FusionMath.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-118) · [LMX adapter: sensor.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-451) · [FusionMath.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123) · [LMX adapter: sensor.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-451)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -879,15 +879,15 @@ static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
 
 **Результат:** Обратная величина квадратному корню из x.
 
-**Форма вызова [`FusionFastInverseSqrt`](../sensor.lm2#L493):**
+**Форма вызова [`FusionFastInverseSqrt`](../sensor.lm2#L492):**
 
 ```lm2
 sensor.fusion\FusionFastInverseSqrt(input_x)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-166) · [LMX adapter: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485)
+**Реализация в заголовке:** [FusionMath.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-166) · [LMX adapter: sensor.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-484)
 
-Источник: [FusionMath.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-160) · [LMX adapter: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485) · [FusionMath.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-166) · [LMX adapter: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485)
+Источник: [FusionMath.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-160) · [LMX adapter: sensor.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-484) · [FusionMath.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-166) · [LMX adapter: sensor.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-484)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -912,15 +912,15 @@ static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , 
 
 **Результат:** Умножение матрицы и вектора.
 
-**Форма вызова [`FusionMatrixMultiply`](../sensor.lm2#L636):**
+**Форма вызова [`FusionMatrixMultiply`](../sensor.lm2#L635):**
 
 ```lm2
 sensor.fusion\FusionMatrixMultiply(input_m input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-512) · [LMX adapter: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627)
+**Реализация в заголовке:** [FusionMath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-512) · [LMX adapter: sensor.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-626)
 
-Источник: [FusionMath.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-506) · [LMX adapter: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627) · [FusionMath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-512) · [LMX adapter: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627)
+Источник: [FusionMath.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-506) · [LMX adapter: sensor.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-626) · [FusionMath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-512) · [LMX adapter: sensor.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-626)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -945,15 +945,15 @@ static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , con
 
 **Результат:** Масштабированная матрица.
 
-**Форма вызова [`FusionMatrixScale`](../sensor.lm2#L650):**
+**Форма вызова [`FusionMatrixScale`](../sensor.lm2#L649):**
 
 ```lm2
 sensor.fusion\FusionMatrixScale(input_m input_s)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-489) · [LMX adapter: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641)
+**Реализация в заголовке:** [FusionMath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-489) · [LMX adapter: sensor.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-640)
 
-Источник: [FusionMath.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-483) · [LMX adapter: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641) · [FusionMath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-489) · [LMX adapter: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641)
+Источник: [FusionMath.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-483) · [LMX adapter: sensor.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-640) · [FusionMath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-489) · [LMX adapter: sensor.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-640)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -980,15 +980,15 @@ static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncal
 
 **Результат:** Калиброванный гироскоп или акселерометр.
 
-**Форма вызова [`FusionModelInertial`](../sensor.lm2#L711):**
+**Форма вызова [`FusionModelInertial`](../sensor.lm2#L710):**
 
 ```lm2
 sensor.fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
 ```
 
-**Реализация в заголовке:** [FusionModel.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-27) · [LMX adapter: sensor.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-699)
+**Реализация в заголовке:** [FusionModel.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-27) · [LMX adapter: sensor.lm2:698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-698)
 
-Источник: [FusionModel.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-19) · [LMX adapter: sensor.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-699) · [FusionModel.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-27) · [LMX adapter: sensor.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-699)
+Источник: [FusionModel.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-19) · [LMX adapter: sensor.lm2:698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-698) · [FusionModel.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-27) · [LMX adapter: sensor.lm2:698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-698)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1014,15 +1014,15 @@ static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncal
 
 **Результат:** Калиброванный магнитометр.
 
-**Форма вызова [`FusionModelMagnetic`](../sensor.lm2#L694):**
+**Форма вызова [`FusionModelMagnetic`](../sensor.lm2#L693):**
 
 ```lm2
 sensor.fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
 ```
 
-**Реализация в заголовке:** [FusionModel.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-38) · [LMX adapter: sensor.lm2:683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-683)
+**Реализация в заголовке:** [FusionModel.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-38) · [LMX adapter: sensor.lm2:682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-682)
 
-Источник: [FusionModel.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-31) · [LMX adapter: sensor.lm2:683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-683) · [FusionModel.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-38) · [LMX adapter: sensor.lm2:683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-683)
+Источник: [FusionModel.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-31) · [LMX adapter: sensor.lm2:682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-682) · [FusionModel.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-38) · [LMX adapter: sensor.lm2:682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-682)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1047,15 +1047,15 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaterni
 
 **Результат:** Сумма двух кватернионов.
 
-**Форма вызова [`FusionQuaternionAdd`](../sensor.lm2#L253):**
+**Форма вызова [`FusionQuaternionAdd`](../sensor.lm2#L252):**
 
 ```lm2
 sensor.fusion\FusionQuaternionAdd(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-347) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+**Реализация в заголовке:** [FusionMath.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-347) · [LMX adapter: sensor.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-244)
 
-Источник: [FusionMath.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-341) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245) · [FusionMath.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-347) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+Источник: [FusionMath.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-341) · [LMX adapter: sensor.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-244) · [FusionMath.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-347) · [LMX adapter: sensor.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-244)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1080,15 +1080,15 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQua
 
 **Результат:** Произведение Адамара (поэлементное).
 
-**Форма вызова [`FusionQuaternionHadamard`](../sensor.lm2#L261):**
+**Форма вызова [`FusionQuaternionHadamard`](../sensor.lm2#L260):**
 
 ```lm2
 sensor.fusion\FusionQuaternionHadamard(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-392) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+**Реализация в заголовке:** [FusionMath.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-392) · [LMX adapter: sensor.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-244)
 
-Источник: [FusionMath.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-386) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245) · [FusionMath.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-392) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+Источник: [FusionMath.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-386) · [LMX adapter: sensor.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-244) · [FusionMath.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-392) · [LMX adapter: sensor.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-244)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1112,15 +1112,15 @@ static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
 
 **Результат:** Кватернионная норма.
 
-**Форма вызова [`FusionQuaternionNorm`](../sensor.lm2#L313):**
+**Форма вызова [`FusionQuaternionNorm`](../sensor.lm2#L312):**
 
 ```lm2
 sensor.fusion\FusionQuaternionNorm(input_q)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-463) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+**Реализация в заголовке:** [FusionMath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-463) · [LMX adapter: sensor.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-305)
 
-Источник: [FusionMath.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-458) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306) · [FusionMath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-463) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+Источник: [FusionMath.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-458) · [LMX adapter: sensor.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-305) · [FusionMath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-463) · [LMX adapter: sensor.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-305)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1144,15 +1144,15 @@ static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion 
 
 **Результат:** Норма кватерниона в квадрате.
 
-**Форма вызова [`FusionQuaternionNormSquared`](../sensor.lm2#L320):**
+**Форма вызова [`FusionQuaternionNormSquared`](../sensor.lm2#L319):**
 
 ```lm2
 sensor.fusion\FusionQuaternionNormSquared(input_q)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-454) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+**Реализация в заголовке:** [FusionMath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-454) · [LMX adapter: sensor.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-305)
 
-Источник: [FusionMath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-449) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306) · [FusionMath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-454) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+Источник: [FusionMath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-449) · [LMX adapter: sensor.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-305) · [FusionMath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-454) · [LMX adapter: sensor.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-305)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1176,15 +1176,15 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQu
 
 **Результат:** Нормализованный кватернион.
 
-**Форма вызова [`FusionQuaternionNormalise`](../sensor.lm2#L302):**
+**Форма вызова [`FusionQuaternionNormalise`](../sensor.lm2#L301):**
 
 ```lm2
 sensor.fusion\FusionQuaternionNormalise(input_q)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-472) · [LMX adapter: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295)
+**Реализация в заголовке:** [FusionMath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-472) · [LMX adapter: sensor.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-294)
 
-Источник: [FusionMath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-467) · [LMX adapter: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295) · [FusionMath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-472) · [LMX adapter: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295)
+Источник: [FusionMath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-467) · [LMX adapter: sensor.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-294) · [FusionMath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-472) · [LMX adapter: sensor.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-294)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1209,15 +1209,15 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuat
 
 **Результат:** Кватернионное произведение.
 
-**Форма вызова [`FusionQuaternionProduct`](../sensor.lm2#L269):**
+**Форма вызова [`FusionQuaternionProduct`](../sensor.lm2#L268):**
 
 ```lm2
 sensor.fusion\FusionQuaternionProduct(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-410) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+**Реализация в заголовке:** [FusionMath.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-410) · [LMX adapter: sensor.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-244)
 
-Источник: [FusionMath.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-404) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245) · [FusionMath.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-410) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+Источник: [FusionMath.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-404) · [LMX adapter: sensor.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-244) · [FusionMath.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-410) · [LMX adapter: sensor.lm2:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-244)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1242,15 +1242,15 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuater
 
 **Результат:** Масштабированный кватернион.
 
-**Форма вызова [`FusionQuaternionScale`](../sensor.lm2#L678):**
+**Форма вызова [`FusionQuaternionScale`](../sensor.lm2#L677):**
 
 ```lm2
 sensor.fusion\FusionQuaternionScale(input_q input_s)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-365) · [LMX adapter: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669)
+**Реализация в заголовке:** [FusionMath.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-365) · [LMX adapter: sensor.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-668)
 
-Источник: [FusionMath.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-359) · [LMX adapter: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669) · [FusionMath.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-365) · [LMX adapter: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669)
+Источник: [FusionMath.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-359) · [LMX adapter: sensor.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-668) · [FusionMath.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-365) · [LMX adapter: sensor.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-668)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1274,15 +1274,15 @@ static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
 
 **Результат:** Сумма элементов.
 
-**Форма вызова [`FusionQuaternionSum`](../sensor.lm2#L327):**
+**Форма вызова [`FusionQuaternionSum`](../sensor.lm2#L326):**
 
 ```lm2
 sensor.fusion\FusionQuaternionSum(input_q)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-382) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+**Реализация в заголовке:** [FusionMath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-382) · [LMX adapter: sensor.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-305)
 
-Источник: [FusionMath.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-377) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306) · [FusionMath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-382) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+Источник: [FusionMath.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-377) · [LMX adapter: sensor.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-305) · [FusionMath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-382) · [LMX adapter: sensor.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-305)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1306,7 +1306,7 @@ static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternio
 
 **Результат:** Углы Эйлера.
 
-**Форма вызова [`FusionQuaternionToEuler`](../sensor.lm2#L280):**
+**Форма вызова [`FusionQuaternionToEuler`](../sensor.lm2#L279):**
 
 ```lm2
 sensor.fusion\FusionQuaternionToEuler(input_q)
@@ -1320,9 +1320,9 @@ sensor.fusion\FusionQuaternionToEuler(input_q)
 
 </details>
 
-**Реализация в заголовке:** [FusionMath.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571) · [LMX adapter: sensor.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273)
+**Реализация в заголовке:** [FusionMath.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571) · [LMX adapter: sensor.lm2:272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-272)
 
-Источник: [FusionMath.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-562) · [LMX adapter: sensor.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273) · [FusionMath.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571) · [LMX adapter: sensor.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273)
+Источник: [FusionMath.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-562) · [LMX adapter: sensor.lm2:272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-272) · [FusionMath.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571) · [LMX adapter: sensor.lm2:272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-272)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1345,10 +1345,10 @@ QuaternionHeading:
         q\element\y := 0
         q\element\z := 0.7071067811865475
         angles :sensor.fusion\FusionEuler sensor.FusionQuaternionToEuler(q)
-        Standard\assert(math.fabsf(angles\angle\roll) < 0.001)
-        Standard\assert(math.fabsf(angles\angle\pitch) < 0.001)
-        Standard\assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
-        Standard\puts("roll = 0 deg; pitch = 0 deg; yaw = 90 deg")
+        standard.assert(math.fabsf(angles\angle\roll) < 0.001)
+        standard.assert(math.fabsf(angles\angle\pitch) < 0.001)
+        standard.assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
+        standard.puts("roll = 0 deg; pitch = 0 deg; yaw = 90 deg")
         return: 0
 ```
 
@@ -1376,7 +1376,7 @@ static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuatern
 
 **Результат:** Матрица вращения.
 
-**Форма вызова [`FusionQuaternionToMatrix`](../sensor.lm2#L291):**
+**Форма вызова [`FusionQuaternionToMatrix`](../sensor.lm2#L290):**
 
 ```lm2
 sensor.fusion\FusionQuaternionToMatrix(input_q)
@@ -1390,9 +1390,9 @@ sensor.fusion\FusionQuaternionToMatrix(input_q)
 
 </details>
 
-**Реализация в заголовке:** [FusionMath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539) · [LMX adapter: sensor.lm2:284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284)
+**Реализация в заголовке:** [FusionMath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539) · [LMX adapter: sensor.lm2:283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-283)
 
-Источник: [FusionMath.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-530) · [LMX adapter: sensor.lm2:284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284) · [FusionMath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539) · [LMX adapter: sensor.lm2:284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284)
+Источник: [FusionMath.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-530) · [LMX adapter: sensor.lm2:283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-283) · [FusionMath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539) · [LMX adapter: sensor.lm2:283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-283)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1417,15 +1417,15 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const Fusi
 
 **Результат:** Кватернионно-векторное произведение.
 
-**Форма вызова [`FusionQuaternionVectorProduct`](../sensor.lm2#L664):**
+**Форма вызова [`FusionQuaternionVectorProduct`](../sensor.lm2#L663):**
 
 ```lm2
 sensor.fusion\FusionQuaternionVectorProduct(input_q input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-433) · [LMX adapter: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655)
+**Реализация в заголовке:** [FusionMath.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-433) · [LMX adapter: sensor.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-654)
 
-Источник: [FusionMath.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-426) · [LMX adapter: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655) · [FusionMath.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-433) · [LMX adapter: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655)
+Источник: [FusionMath.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-426) · [LMX adapter: sensor.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-654) · [FusionMath.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-433) · [LMX adapter: sensor.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-654)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1449,15 +1449,15 @@ static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
 
 **Результат:** Степени.
 
-**Форма вызова [`FusionRadiansToDegrees`](../sensor.lm2#L470):**
+**Форма вызова [`FusionRadiansToDegrees`](../sensor.lm2#L469):**
 
 ```lm2
 sensor.fusion\FusionRadiansToDegrees(input_radians)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-132) · [LMX adapter: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463)
+**Реализация в заголовке:** [FusionMath.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-132) · [LMX adapter: sensor.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-462)
 
-Источник: [FusionMath.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-127) · [LMX adapter: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463) · [FusionMath.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-132) · [LMX adapter: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463)
+Источник: [FusionMath.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-127) · [LMX adapter: sensor.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-462) · [FusionMath.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-132) · [LMX adapter: sensor.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-462)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1482,15 +1482,15 @@ static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , cons
 
 **Результат:** Датчик переназначен на корпус кузова.
 
-**Форма вызова [`FusionRemap`](../sensor.lm2#L725):**
+**Форма вызова [`FusionRemap`](../sensor.lm2#L724):**
 
 ```lm2
 sensor.fusion\FusionRemap(input_sensor input_alignment)
 ```
 
-**Реализация в заголовке:** [FusionRemap.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-66) · [LMX adapter: sensor.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-716)
+**Реализация в заголовке:** [FusionRemap.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-66) · [LMX adapter: sensor.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-715)
 
-Источник: [FusionRemap.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-60) · [LMX adapter: sensor.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-716) · [FusionRemap.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-66) · [LMX adapter: sensor.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-716)
+Источник: [FusionRemap.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-60) · [LMX adapter: sensor.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-715) · [FusionRemap.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-66) · [LMX adapter: sensor.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-715)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1514,7 +1514,7 @@ const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment
 
 **Результат:** Строковое представление alignment.
 
-**Форма вызова [`FusionRemapAlignmentToString`](../sensor.lm2#L339):**
+**Форма вызова [`FusionRemapAlignmentToString`](../sensor.lm2#L338):**
 
 ```lm2
 sensor.fusion\FusionRemapAlignmentToString(input_alignment)
@@ -1522,7 +1522,7 @@ sensor.fusion\FusionRemapAlignmentToString(input_alignment)
 
 **Реализация C:** [FusionRemap.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.c&lang=ru#line-20)
 
-Источник: [FusionRemap.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.c&lang=ru#line-15) · [FusionRemap.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-55) · [LMX adapter: sensor.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-332)
+Источник: [FusionRemap.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.c&lang=ru#line-15) · [FusionRemap.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-55) · [LMX adapter: sensor.lm2:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-331)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1547,15 +1547,15 @@ static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const
 
 **Результат:** Сумма двух векторов.
 
-**Форма вызова [`FusionVectorAdd`](../sensor.lm2#L352):**
+**Форма вызова [`FusionVectorAdd`](../sensor.lm2#L351):**
 
 ```lm2
 sensor.fusion\FusionVectorAdd(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-209) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+**Реализация в заголовке:** [FusionMath.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-209) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343)
 
-Источник: [FusionMath.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-203) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-209) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+Источник: [FusionMath.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-203) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343) · [FusionMath.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-209) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1580,15 +1580,15 @@ static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , con
 
 **Результат:** Перекрестное произведение.
 
-**Форма вызова [`FusionVectorCross`](../sensor.lm2#L360):**
+**Форма вызова [`FusionVectorCross`](../sensor.lm2#L359):**
 
 ```lm2
 sensor.fusion\FusionVectorCross(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-286) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+**Реализация в заголовке:** [FusionMath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-286) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343)
 
-Источник: [FusionMath.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-280) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-286) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+Источник: [FusionMath.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-280) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343) · [FusionMath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-286) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1613,15 +1613,15 @@ static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const Fusion
 
 **Результат:** Точечное произведение.
 
-**Форма вызова [`FusionVectorDot`](../sensor.lm2#L388):**
+**Форма вызова [`FusionVectorDot`](../sensor.lm2#L387):**
 
 ```lm2
 sensor.fusion\FusionVectorDot(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-303) · [LMX adapter: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380)
+**Реализация в заголовке:** [FusionMath.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-303) · [LMX adapter: sensor.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-379)
 
-Источник: [FusionMath.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-297) · [LMX adapter: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380) · [FusionMath.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-303) · [LMX adapter: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380)
+Источник: [FusionMath.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-297) · [LMX adapter: sensor.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-379) · [FusionMath.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-303) · [LMX adapter: sensor.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-379)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1646,15 +1646,15 @@ static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const Fusio
 
 **Результат:** Верно, если векторы равны.
 
-**Форма вызова [`FusionVectorEqual`](../sensor.lm2#L400):**
+**Форма вызова [`FusionVectorEqual`](../sensor.lm2#L399):**
 
 ```lm2
 sensor.fusion\FusionVectorEqual(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-197) · [LMX adapter: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392)
+**Реализация в заголовке:** [FusionMath.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-197) · [LMX adapter: sensor.lm2:391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-391)
 
-Источник: [FusionMath.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-191) · [LMX adapter: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392) · [FusionMath.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-197) · [LMX adapter: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392)
+Источник: [FusionMath.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-191) · [LMX adapter: sensor.lm2:391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-391) · [FusionMath.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-197) · [LMX adapter: sensor.lm2:391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-391)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1679,15 +1679,15 @@ static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , 
 
 **Результат:** Произведение Адамара (поэлементное).
 
-**Форма вызова [`FusionVectorHadamard`](../sensor.lm2#L368):**
+**Форма вызова [`FusionVectorHadamard`](../sensor.lm2#L367):**
 
 ```lm2
 sensor.fusion\FusionVectorHadamard(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-269) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+**Реализация в заголовке:** [FusionMath.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-269) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343)
 
-Источник: [FusionMath.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-263) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-269) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+Источник: [FusionMath.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-263) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343) · [FusionMath.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-269) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1711,7 +1711,7 @@ static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
 
 **Результат:** Истинно, если вектор равен нулю.
 
-**Форма вызова [`FusionVectorIsZero`](../sensor.lm2#L447):**
+**Форма вызова [`FusionVectorIsZero`](../sensor.lm2#L446):**
 
 ```lm2
 sensor.fusion\FusionVectorIsZero(input_v)
@@ -1731,9 +1731,9 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [FusionMath.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-187) · [LMX adapter: sensor.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440)
+**Реализация в заголовке:** [FusionMath.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-187) · [LMX adapter: sensor.lm2:439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-439)
 
-Источник: [FusionMath.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-182) · [LMX adapter: sensor.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440) · [FusionMath.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-187) · [LMX adapter: sensor.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440)
+Источник: [FusionMath.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-182) · [LMX adapter: sensor.lm2:439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-439) · [FusionMath.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-187) · [LMX adapter: sensor.lm2:439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-439)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1757,15 +1757,15 @@ static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
 
 **Результат:** Величина вектора.
 
-**Форма вызова [`FusionVectorNorm`](../sensor.lm2#L422):**
+**Форма вызова [`FusionVectorNorm`](../sensor.lm2#L421):**
 
 ```lm2
 sensor.fusion\FusionVectorNorm(input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-321) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+**Реализация в заголовке:** [FusionMath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-321) · [LMX adapter: sensor.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-414)
 
-Источник: [FusionMath.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-316) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415) · [FusionMath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-321) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+Источник: [FusionMath.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-316) · [LMX adapter: sensor.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-414) · [FusionMath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-321) · [LMX adapter: sensor.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-414)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1789,15 +1789,15 @@ static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
 
 **Результат:** Величина вектора в квадрате.
 
-**Форма вызова [`FusionVectorNormSquared`](../sensor.lm2#L429):**
+**Форма вызова [`FusionVectorNormSquared`](../sensor.lm2#L428):**
 
 ```lm2
 sensor.fusion\FusionVectorNormSquared(input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-312) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+**Реализация в заголовке:** [FusionMath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-312) · [LMX adapter: sensor.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-414)
 
-Источник: [FusionMath.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-307) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415) · [FusionMath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-312) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+Источник: [FusionMath.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-307) · [LMX adapter: sensor.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-414) · [FusionMath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-312) · [LMX adapter: sensor.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-414)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1821,15 +1821,15 @@ static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
 
 **Результат:** Нормализованный вектор.
 
-**Форма вызова [`FusionVectorNormalise`](../sensor.lm2#L411):**
+**Форма вызова [`FusionVectorNormalise`](../sensor.lm2#L410):**
 
 ```lm2
 sensor.fusion\FusionVectorNormalise(input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-330) · [LMX adapter: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404)
+**Реализация в заголовке:** [FusionMath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-330) · [LMX adapter: sensor.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-403)
 
-Источник: [FusionMath.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-325) · [LMX adapter: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404) · [FusionMath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-330) · [LMX adapter: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404)
+Источник: [FusionMath.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-325) · [LMX adapter: sensor.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-403) · [FusionMath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-330) · [LMX adapter: sensor.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-403)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1854,15 +1854,15 @@ static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , con
 
 **Результат:** Масштабированный вектор.
 
-**Форма вызова [`FusionVectorScale`](../sensor.lm2#L754):**
+**Форма вызова [`FusionVectorScale`](../sensor.lm2#L753):**
 
 ```lm2
 sensor.fusion\FusionVectorScale(input_v input_s)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-243) · [LMX adapter: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745)
+**Реализация в заголовке:** [FusionMath.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-243) · [LMX adapter: sensor.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-744)
 
-Источник: [FusionMath.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-237) · [LMX adapter: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745) · [FusionMath.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-243) · [LMX adapter: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745)
+Источник: [FusionMath.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-237) · [LMX adapter: sensor.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-744) · [FusionMath.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-243) · [LMX adapter: sensor.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-744)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1887,15 +1887,15 @@ static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , 
 
 **Результат:** Вычитание двух векторов.
 
-**Форма вызова [`FusionVectorSubtract`](../sensor.lm2#L376):**
+**Форма вызова [`FusionVectorSubtract`](../sensor.lm2#L375):**
 
 ```lm2
 sensor.fusion\FusionVectorSubtract(input_a input_b)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-226) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+**Реализация в заголовке:** [FusionMath.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-226) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343)
 
-Источник: [FusionMath.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-220) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-226) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+Источник: [FusionMath.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-220) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343) · [FusionMath.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-226) · [LMX adapter: sensor.lm2:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-343)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
@@ -1919,14 +1919,14 @@ static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
 
 **Результат:** Сумма элементов.
 
-**Форма вызова [`FusionVectorSum`](../sensor.lm2#L436):**
+**Форма вызова [`FusionVectorSum`](../sensor.lm2#L435):**
 
 ```lm2
 sensor.fusion\FusionVectorSum(input_v)
 ```
 
-**Реализация в заголовке:** [FusionMath.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-259) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+**Реализация в заголовке:** [FusionMath.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-259) · [LMX adapter: sensor.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-414)
 
-Источник: [FusionMath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-254) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415) · [FusionMath.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-259) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+Источник: [FusionMath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-254) · [LMX adapter: sensor.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-414) · [FusionMath.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-259) · [LMX adapter: sensor.lm2:414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-414)
 
 [По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)

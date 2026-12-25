@@ -50,7 +50,7 @@ XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )
 
 **Native result:** `void`.
 
-**Call shape [`XML_DefaultCurrent`](../document.lm2#L66566):**
+**Call shape [`XML_DefaultCurrent`](../document.lm2#L66565):**
 
 ```lm2
 document.markup\expat\XML_DefaultCurrent(input_parser)
@@ -58,7 +58,7 @@ document.markup\expat\XML_DefaultCurrent(input_parser)
 
 **C implementation:** [xmlparse.c:3119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3119)
 
-Source: [expat.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-685) · [LMX adapter: document.lm2:66562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66562)
+Source: [expat.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-685) · [LMX adapter: document.lm2:66561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66561)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -100,7 +100,7 @@ return 0;
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_ErrorString`](../document.lm2#L66586):**
+**Call shape [`XML_ErrorString`](../document.lm2#L66585):**
 
 ```lm2
 document.markup\expat\XML_ErrorString(input_code)
@@ -108,7 +108,7 @@ document.markup\expat\XML_ErrorString(input_code)
 
 **C implementation:** [xmlparse.c:3134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3134)
 
-Source: [expat.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1035) · [LMX adapter: document.lm2:66581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66581) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-110)
+Source: [expat.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1035) · [LMX adapter: document.lm2:66580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66580) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-110)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -128,7 +128,7 @@ XMLPARSEAPI ( const XML_LChar * ) XML_ExpatVersion ( void )
 
 **Native result:** `const XML_LChar *`.
 
-**Call shape [`XML_ExpatVersion`](../document.lm2#L67340):**
+**Call shape [`XML_ExpatVersion`](../document.lm2#L67339):**
 
 ```lm2
 document.markup\expat\XML_ExpatVersion()
@@ -136,7 +136,7 @@ document.markup\expat\XML_ExpatVersion()
 
 **C implementation:** [xmlparse.c:3242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3242)
 
-Source: [expat.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1039) · [LMX adapter: document.lm2:67335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67335)
+Source: [expat.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1039) · [LMX adapter: document.lm2:67334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67334)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -156,7 +156,7 @@ XMLPARSEAPI ( XML_Expat_Version ) XML_ExpatVersionInfo ( void )
 
 **Native result:** `XML_Expat_Version`.
 
-**Call shape [`XML_ExpatVersionInfo`](../document.lm2#L67324):**
+**Call shape [`XML_ExpatVersionInfo`](../document.lm2#L67323):**
 
 ```lm2
 document.markup\expat\XML_ExpatVersionInfo()
@@ -164,7 +164,7 @@ document.markup\expat\XML_ExpatVersionInfo()
 
 **C implementation:** [xmlparse.c:3261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3261)
 
-Source: [expat.h:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1051) · [LMX adapter: document.lm2:67319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67319)
+Source: [expat.h:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1051) · [LMX adapter: document.lm2:67318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67318)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -188,7 +188,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ExternalEntityParserCreate ( XML_Parser parser , 
 
 **Native result:** `XML_Parser`.
 
-**Call shape [`XML_ExternalEntityParserCreate`](../document.lm2#L67225):**
+**Call shape [`XML_ExternalEntityParserCreate`](../document.lm2#L67224):**
 
 ```lm2
 document.markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
@@ -196,7 +196,7 @@ document.markup\expat\XML_ExternalEntityParserCreate(input_parser input_context 
 
 **C implementation:** [xmlparse.c:1719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1719)
 
-Source: [expat.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-887) · [LMX adapter: document.lm2:67215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67215)
+Source: [expat.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-887) · [LMX adapter: document.lm2:67214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67214)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -237,7 +237,7 @@ main(void) {
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_FreeContentModel`](../document.lm2#L67163):**
+**Call shape [`XML_FreeContentModel`](../document.lm2#L67162):**
 
 ```lm2
 document.markup\expat\XML_FreeContentModel(input_parser input_model)
@@ -245,7 +245,7 @@ document.markup\expat\XML_FreeContentModel(input_parser input_model)
 
 **C implementation:** [xmlparse.c:3078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3078)
 
-Source: [expat.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1014) · [LMX adapter: document.lm2:67157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67157) · [element_declarations.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=en#line-183)
+Source: [expat.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1014) · [LMX adapter: document.lm2:67156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67156) · [element_declarations.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=en#line-183)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -267,7 +267,7 @@ XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )
 
 **Native result:** `const XML_Char *`.
 
-**Call shape [`XML_GetBase`](../document.lm2#L66539):**
+**Call shape [`XML_GetBase`](../document.lm2#L66538):**
 
 ```lm2
 document.markup\expat\XML_GetBase(input_parser)
@@ -275,7 +275,7 @@ document.markup\expat\XML_GetBase(input_parser)
 
 **C implementation:** [xmlparse.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2040)
 
-Source: [expat.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-761) · [LMX adapter: document.lm2:66534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66534)
+Source: [expat.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-761) · [LMX adapter: document.lm2:66533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66533)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -318,7 +318,7 @@ do {
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_GetBuffer`](../document.lm2#L67108):**
+**Call shape [`XML_GetBuffer`](../document.lm2#L67107):**
 
 ```lm2
 document.markup\expat\XML_GetBuffer(input_parser input_len)
@@ -326,7 +326,7 @@ document.markup\expat\XML_GetBuffer(input_parser input_len)
 
 **C implementation:** [xmlparse.c:2725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2725)
 
-Source: [expat.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-793) · [LMX adapter: document.lm2:67101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67101) · [elements.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-90)
+Source: [expat.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-793) · [LMX adapter: document.lm2:67100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67100) · [elements.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-90)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -349,7 +349,7 @@ XMLPARSEAPI ( void * ) XML_GetBuffer64 ( XML_Parser parser , size_t len )
 
 **Native result:** `void *`.
 
-**Call shape [`XML_GetBuffer64`](../document.lm2#L67251):**
+**Call shape [`XML_GetBuffer64`](../document.lm2#L67250):**
 
 ```lm2
 document.markup\expat\XML_GetBuffer64(input_parser input_len)
@@ -357,7 +357,7 @@ document.markup\expat\XML_GetBuffer64(input_parser input_len)
 
 **C implementation:** [xmlparse.c:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2738)
 
-Source: [expat.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-797) · [LMX adapter: document.lm2:67244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67244)
+Source: [expat.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-797) · [LMX adapter: document.lm2:67243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67243)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -405,7 +405,7 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentByteCount64 ( XML_Parser parser )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`XML_GetCurrentByteCount64`](../document.lm2#L66548):**
+**Call shape [`XML_GetCurrentByteCount64`](../document.lm2#L66547):**
 
 ```lm2
 document.markup\expat\XML_GetCurrentByteCount64(input_parser)
@@ -425,7 +425,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [xmlparse.c:2960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2960)
 
-Source: [expat.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-989) · [LMX adapter: document.lm2:66543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66543)
+Source: [expat.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-989) · [LMX adapter: document.lm2:66542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66542)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -473,7 +473,7 @@ XMLPARSEAPI ( int64_t ) XML_GetCurrentByteIndex64 ( XML_Parser parser )
 
 **Native result:** `int64_t`.
 
-**Call shape [`XML_GetCurrentByteIndex64`](../document.lm2#L66530):**
+**Call shape [`XML_GetCurrentByteIndex64`](../document.lm2#L66529):**
 
 ```lm2
 document.markup\expat\XML_GetCurrentByteIndex64(input_parser)
@@ -481,7 +481,7 @@ document.markup\expat\XML_GetCurrentByteIndex64(input_parser)
 
 **C implementation:** [xmlparse.c:2938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2938)
 
-Source: [expat.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-980) · [LMX adapter: document.lm2:66525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66525)
+Source: [expat.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-980) · [LMX adapter: document.lm2:66524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66524)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -529,7 +529,7 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentColumnNumber64 ( XML_Parser parser )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`XML_GetCurrentColumnNumber64`](../document.lm2#L66553):**
+**Call shape [`XML_GetCurrentColumnNumber64`](../document.lm2#L66552):**
 
 ```lm2
 document.markup\expat\XML_GetCurrentColumnNumber64(input_parser)
@@ -537,7 +537,7 @@ document.markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 
 **C implementation:** [xmlparse.c:3055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3055)
 
-Source: [expat.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-977) · [LMX adapter: document.lm2:66543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66543)
+Source: [expat.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-977) · [LMX adapter: document.lm2:66542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66542)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -605,7 +605,7 @@ XML_ParserFree(parser);
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_GetCurrentLineNumber64`](../document.lm2#L66558):**
+**Call shape [`XML_GetCurrentLineNumber64`](../document.lm2#L66557):**
 
 ```lm2
 document.markup\expat\XML_GetCurrentLineNumber64(input_parser)
@@ -613,7 +613,7 @@ document.markup\expat\XML_GetCurrentLineNumber64(input_parser)
 
 **C implementation:** [xmlparse.c:3032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3032)
 
-Source: [expat.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-974) · [LMX adapter: document.lm2:66543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66543) · [elements.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-109)
+Source: [expat.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-974) · [LMX adapter: document.lm2:66542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66542) · [elements.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-109)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -655,7 +655,7 @@ return 0;
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_GetErrorCode`](../document.lm2#L66498):**
+**Call shape [`XML_GetErrorCode`](../document.lm2#L66497):**
 
 ```lm2
 document.markup\expat\XML_GetErrorCode(input_parser)
@@ -663,7 +663,7 @@ document.markup\expat\XML_GetErrorCode(input_parser)
 
 **C implementation:** [xmlparse.c:2931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2931)
 
-Source: [expat.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-950) · [LMX adapter: document.lm2:66493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66493) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-110)
+Source: [expat.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-950) · [LMX adapter: document.lm2:66492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66492) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-110)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -683,7 +683,7 @@ XMLPARSEAPI ( const XML_Feature * ) XML_GetFeatureList ( void )
 
 **Native result:** `const XML_Feature *`.
 
-**Call shape [`XML_GetFeatureList`](../document.lm2#L67332):**
+**Call shape [`XML_GetFeatureList`](../document.lm2#L67331):**
 
 ```lm2
 document.markup\expat\XML_GetFeatureList()
@@ -691,7 +691,7 @@ document.markup\expat\XML_GetFeatureList()
 
 **C implementation:** [xmlparse.c:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3272)
 
-Source: [expat.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1088) · [LMX adapter: document.lm2:67327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67327)
+Source: [expat.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1088) · [LMX adapter: document.lm2:67326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67326)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -713,7 +713,7 @@ XMLPARSEAPI ( int ) XML_GetIdAttributeIndex ( XML_Parser parser )
 
 **Native result:** `int`.
 
-**Call shape [`XML_GetIdAttributeIndex`](../document.lm2#L66516):**
+**Call shape [`XML_GetIdAttributeIndex`](../document.lm2#L66515):**
 
 ```lm2
 document.markup\expat\XML_GetIdAttributeIndex(input_parser)
@@ -721,7 +721,7 @@ document.markup\expat\XML_GetIdAttributeIndex(input_parser)
 
 **C implementation:** [xmlparse.c:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2054)
 
-Source: [expat.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-779) · [LMX adapter: document.lm2:66511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66511)
+Source: [expat.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-779) · [LMX adapter: document.lm2:66510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66510)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -773,7 +773,7 @@ XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t
 
 **Native result:** `const char *`.
 
-**Call shape [`XML_GetInputContext64`](../document.lm2#L67239):**
+**Call shape [`XML_GetInputContext64`](../document.lm2#L67238):**
 
 ```lm2
 document.markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
@@ -781,7 +781,7 @@ document.markup\expat\XML_GetInputContext64(input_parser input_offset input_size
 
 **C implementation:** [xmlparse.c:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2979)
 
-Source: [expat.h:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1005) · [LMX adapter: document.lm2:67230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67230)
+Source: [expat.h:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1005) · [LMX adapter: document.lm2:67229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67229)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -802,7 +802,7 @@ XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatu
 
 **Native result:** `void`.
 
-**Call shape [`XML_GetParsingStatus`](../document.lm2#L67174):**
+**Call shape [`XML_GetParsingStatus`](../document.lm2#L67173):**
 
 ```lm2
 document.markup\expat\XML_GetParsingStatus(input_parser input_status)
@@ -810,7 +810,7 @@ document.markup\expat\XML_GetParsingStatus(input_parser input_status)
 
 **C implementation:** [xmlparse.c:2923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2923)
 
-Source: [expat.h:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-868) · [LMX adapter: document.lm2:67168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67168)
+Source: [expat.h:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-868) · [LMX adapter: document.lm2:67167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67167)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -834,7 +834,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyBool ( XML_Parser parser , en
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_GetPropertyBool`](../document.lm2#L67025):**
+**Call shape [`XML_GetPropertyBool`](../document.lm2#L67024):**
 
 ```lm2
 document.markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
@@ -842,7 +842,7 @@ document.markup\expat\XML_GetPropertyBool(input_parser input_property input_valu
 
 **C implementation:** [xmlparse.c:3529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3529)
 
-Source: [expat.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1107) · [LMX adapter: document.lm2:67016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67016)
+Source: [expat.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1107) · [LMX adapter: document.lm2:67015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67015)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -866,7 +866,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyDouble ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_GetPropertyDouble`](../document.lm2#L67039):**
+**Call shape [`XML_GetPropertyDouble`](../document.lm2#L67038):**
 
 ```lm2
 document.markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
@@ -874,7 +874,7 @@ document.markup\expat\XML_GetPropertyDouble(input_parser input_property input_va
 
 **C implementation:** [xmlparse.c:3556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3556)
 
-Source: [expat.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1110) · [LMX adapter: document.lm2:67030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67030)
+Source: [expat.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1110) · [LMX adapter: document.lm2:67029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67029)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -898,7 +898,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyUInt64 ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_GetPropertyUInt64`](../document.lm2#L67053):**
+**Call shape [`XML_GetPropertyUInt64`](../document.lm2#L67052):**
 
 ```lm2
 document.markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
@@ -906,7 +906,7 @@ document.markup\expat\XML_GetPropertyUInt64(input_parser input_property input_va
 
 **C implementation:** [xmlparse.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3585)
 
-Source: [expat.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1113) · [LMX adapter: document.lm2:67044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67044)
+Source: [expat.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1113) · [LMX adapter: document.lm2:67043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67043)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -928,7 +928,7 @@ XMLPARSEAPI ( int ) XML_GetSpecifiedAttributeCount ( XML_Parser parser )
 
 **Native result:** `int`.
 
-**Call shape [`XML_GetSpecifiedAttributeCount`](../document.lm2#L66521):**
+**Call shape [`XML_GetSpecifiedAttributeCount`](../document.lm2#L66520):**
 
 ```lm2
 document.markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
@@ -949,7 +949,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [xmlparse.c:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2047)
 
-Source: [expat.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-770) · [LMX adapter: document.lm2:66511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66511)
+Source: [expat.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-770) · [LMX adapter: document.lm2:66510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66510)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -970,7 +970,7 @@ XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`XML_MemFree`](../document.lm2#L67142):**
+**Call shape [`XML_MemFree`](../document.lm2#L67141):**
 
 ```lm2
 document.markup\expat\XML_MemFree(input_parser input_ptr)
@@ -978,7 +978,7 @@ document.markup\expat\XML_MemFree(input_parser input_ptr)
 
 **C implementation:** [xmlparse.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3108)
 
-Source: [expat.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1027) · [LMX adapter: document.lm2:67136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67136)
+Source: [expat.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1027) · [LMX adapter: document.lm2:67135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67135)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1054,7 +1054,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse ( XML_Parser parser , const char * s ,
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_Parse`](../document.lm2#L66942):**
+**Call shape [`XML_Parse`](../document.lm2#L66941):**
 
 ```lm2
 document.markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
@@ -1062,7 +1062,7 @@ document.markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 
 **C implementation:** [xmlparse.c:2346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2346)
 
-Source: [expat.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-786) · [LMX adapter: document.lm2:66932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66932)
+Source: [expat.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-786) · [LMX adapter: document.lm2:66931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66931)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1080,17 +1080,17 @@ ExpatEvents:
     return: int
     run:
         parser :document.markup\expat\XML_Parser document.markup\XML_ParserCreate(0)
-        ExpatNative.Events: events
-        Standard\memset(@events, 0, sizeof(events))
-        Standard\assert(parser != 0)
+        xlsxio_expat.Events: events
+        standard.memset(@events, 0, sizeof(events))
+        standard.assert(parser != 0)
         document.markup\XML_SetUserData(parser, @events)
-        document.markup\XML_SetElementHandler(parser, ExpatNative.startCallback(), ExpatNative.endCallback())
-        document.markup\XML_SetCharacterDataHandler(parser, ExpatNative.textCallback())
-        Standard\assert(document.markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative.XML_FALSE()) = ExpatNative.XML_STATUS_OK())
-        Standard\assert(document.markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative.XML_TRUE()) = ExpatNative.XML_STATUS_OK())
-        Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@(events\text[0]), "42") = 0)
+        document.markup\XML_SetElementHandler(parser, xlsxio_expat.startCallback(), xlsxio_expat.endCallback())
+        document.markup\XML_SetCharacterDataHandler(parser, xlsxio_expat.textCallback())
+        standard.assert(document.markup\XML_Parse(parser, "<root><value>4", 14, xlsxio_expat.XML_FALSE()) = xlsxio_expat.XML_STATUS_OK())
+        standard.assert(document.markup\XML_Parse(parser, "2</value></root>", 16, xlsxio_expat.XML_TRUE()) = xlsxio_expat.XML_STATUS_OK())
+        standard.assert(events\starts = 2 && events\depth = 0 && standard.strcmp(@(events\text[0]), "42") = 0)
         document.markup\XML_ParserFree(parser)
-        Standard\puts("Expat: 2 elements, text 42")
+        standard.puts("Expat: 2 elements, text 42")
         return: 0
 ```
 
@@ -1119,7 +1119,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse64 ( XML_Parser parser , const char * s
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_Parse64`](../document.lm2#L66958):**
+**Call shape [`XML_Parse64`](../document.lm2#L66957):**
 
 ```lm2
 document.markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
@@ -1127,7 +1127,7 @@ document.markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
 
 **C implementation:** [xmlparse.c:2357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2357)
 
-Source: [expat.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-790) · [LMX adapter: document.lm2:66947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66947)
+Source: [expat.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-790) · [LMX adapter: document.lm2:66946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66946)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1151,7 +1151,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer ( XML_Parser parser , int len , 
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_ParseBuffer`](../document.lm2#L67121):**
+**Call shape [`XML_ParseBuffer`](../document.lm2#L67120):**
 
 ```lm2
 document.markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
@@ -1159,7 +1159,7 @@ document.markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
 
 **C implementation:** [xmlparse.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2606)
 
-Source: [expat.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-800) · [LMX adapter: document.lm2:67113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67113)
+Source: [expat.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-800) · [LMX adapter: document.lm2:67112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67112)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1203,7 +1203,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer64 ( XML_Parser parser , size_t l
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_ParseBuffer64`](../document.lm2#L67265):**
+**Call shape [`XML_ParseBuffer64`](../document.lm2#L67264):**
 
 ```lm2
 document.markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
@@ -1211,7 +1211,7 @@ document.markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
 
 **C implementation:** [xmlparse.c:2619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2619)
 
-Source: [expat.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-804) · [LMX adapter: document.lm2:67256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67256) · [elements.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-107)
+Source: [expat.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-804) · [LMX adapter: document.lm2:67255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67255) · [elements.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-107)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1253,7 +1253,7 @@ main(void) {
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_ParserCreate`](../document.lm2#L67351):**
+**Call shape [`XML_ParserCreate`](../document.lm2#L67350):**
 
 ```lm2
 document.markup\expat\XML_ParserCreate(input_encoding)
@@ -1261,7 +1261,7 @@ document.markup\expat\XML_ParserCreate(input_encoding)
 
 **C implementation:** [xmlparse.c:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1083)
 
-Source: [expat.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-262) · [LMX adapter: document.lm2:67345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67345) · [elements.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-77)
+Source: [expat.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-262) · [LMX adapter: document.lm2:67344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67344) · [elements.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-77)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1284,7 +1284,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreateNS ( const XML_Char * encoding , XML_
 
 **Native result:** `XML_Parser`.
 
-**Call shape [`XML_ParserCreateNS`](../document.lm2#L67299):**
+**Call shape [`XML_ParserCreateNS`](../document.lm2#L67298):**
 
 ```lm2
 document.markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
@@ -1292,7 +1292,7 @@ document.markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator
 
 **C implementation:** [xmlparse.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1088)
 
-Source: [expat.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-287) · [LMX adapter: document.lm2:67290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67290)
+Source: [expat.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-287) · [LMX adapter: document.lm2:67289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67289)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1316,7 +1316,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreate_MM ( const XML_Char * encoding , con
 
 **Native result:** `XML_Parser`.
 
-**Call shape [`XML_ParserCreate_MM`](../document.lm2#L67315):**
+**Call shape [`XML_ParserCreate_MM`](../document.lm2#L67314):**
 
 ```lm2
 document.markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
@@ -1324,7 +1324,7 @@ document.markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_na
 
 **C implementation:** [xmlparse.c:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1313)
 
-Source: [expat.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-299) · [LMX adapter: document.lm2:67304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67304)
+Source: [expat.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-299) · [LMX adapter: document.lm2:67303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67303)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1364,7 +1364,7 @@ do {
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_ParserFree`](../document.lm2#L66571):**
+**Call shape [`XML_ParserFree`](../document.lm2#L66570):**
 
 ```lm2
 document.markup\expat\XML_ParserFree(input_parser)
@@ -1372,7 +1372,7 @@ document.markup\expat\XML_ParserFree(input_parser)
 
 **C implementation:** [xmlparse.c:1904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1904)
 
-Source: [expat.h:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1031) · [LMX adapter: document.lm2:66562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66562) · [elements.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-93)
+Source: [expat.h:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1031) · [LMX adapter: document.lm2:66561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66561) · [elements.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-93)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1395,7 +1395,7 @@ XMLPARSEAPI ( XML_Bool ) XML_ParserReset ( XML_Parser parser , const XML_Char * 
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_ParserReset`](../document.lm2#L67198):**
+**Call shape [`XML_ParserReset`](../document.lm2#L67197):**
 
 ```lm2
 document.markup\expat\XML_ParserReset(input_parser input_encoding)
@@ -1403,7 +1403,7 @@ document.markup\expat\XML_ParserReset(input_parser input_encoding)
 
 **C implementation:** [xmlparse.c:1626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1626)
 
-Source: [expat.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-313) · [LMX adapter: document.lm2:67190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67190)
+Source: [expat.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-313) · [LMX adapter: document.lm2:67189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67189)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1425,7 +1425,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ResumeParser ( XML_Parser parser )
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_ResumeParser`](../document.lm2#L66507):**
+**Call shape [`XML_ResumeParser`](../document.lm2#L66506):**
 
 ```lm2
 document.markup\expat\XML_ResumeParser(input_parser)
@@ -1433,7 +1433,7 @@ document.markup\expat\XML_ResumeParser(input_parser)
 
 **C implementation:** [xmlparse.c:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2881)
 
-Source: [expat.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-853) · [LMX adapter: document.lm2:66502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66502)
+Source: [expat.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-853) · [LMX adapter: document.lm2:66501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66501)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1456,7 +1456,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerActivationThreshold ( XML_Parser par
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L67278):**
+**Call shape [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L67277):**
 
 ```lm2
 document.markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
@@ -1464,7 +1464,7 @@ document.markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_
 
 **C implementation:** [xmlparse.c:3417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3417)
 
-Source: [expat.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1145) · [LMX adapter: document.lm2:67270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67270)
+Source: [expat.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1145) · [LMX adapter: document.lm2:67269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67269)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1487,7 +1487,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerMaximumAmplification ( XML_Parser pa
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L67080):**
+**Call shape [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L67079):**
 
 ```lm2
 document.markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -1495,7 +1495,7 @@ document.markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input
 
 **C implementation:** [xmlparse.c:3393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3393)
 
-Source: [expat.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1140) · [LMX adapter: document.lm2:67072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67072)
+Source: [expat.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1140) · [LMX adapter: document.lm2:67071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67071)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1516,7 +1516,7 @@ XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_Attlist
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetAttlistDeclHandler`](../document.lm2#L66597):**
+**Call shape [`XML_SetAttlistDeclHandler`](../document.lm2#L66596):**
 
 ```lm2
 document.markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
@@ -1524,7 +1524,7 @@ document.markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 
 **C implementation:** [xmlparse.c:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2247)
 
-Source: [expat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-234) · [LMX adapter: document.lm2:66591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66591)
+Source: [expat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-234) · [LMX adapter: document.lm2:66590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66590)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1547,7 +1547,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetBase ( XML_Parser parser , const XML_Char
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_SetBase`](../document.lm2#L67186):**
+**Call shape [`XML_SetBase`](../document.lm2#L67185):**
 
 ```lm2
 document.markup\expat\XML_SetBase(input_parser input_base)
@@ -1555,7 +1555,7 @@ document.markup\expat\XML_SetBase(input_parser input_base)
 
 **C implementation:** [xmlparse.c:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2026)
 
-Source: [expat.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-758) · [LMX adapter: document.lm2:67179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67179)
+Source: [expat.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-758) · [LMX adapter: document.lm2:67178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67178)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1578,7 +1578,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionActivationThreshold
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L67285):**
+**Call shape [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L67284):**
 
 ```lm2
 document.markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
@@ -1586,7 +1586,7 @@ document.markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(in
 
 **C implementation:** [xmlparse.c:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3365)
 
-Source: [expat.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1135) · [LMX adapter: document.lm2:67270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67270)
+Source: [expat.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1135) · [LMX adapter: document.lm2:67269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67269)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1609,7 +1609,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionMaximumAmplificatio
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L67086):**
+**Call shape [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L67085):**
 
 ```lm2
 document.markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -1617,7 +1617,7 @@ document.markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(i
 
 **C implementation:** [xmlparse.c:3341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3341)
 
-Source: [expat.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1129) · [LMX adapter: document.lm2:67072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67072)
+Source: [expat.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1129) · [LMX adapter: document.lm2:67071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67071)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1639,7 +1639,7 @@ XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartC
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetCdataSectionHandler`](../document.lm2#L66818):**
+**Call shape [`XML_SetCdataSectionHandler`](../document.lm2#L66817):**
 
 ```lm2
 document.markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
@@ -1647,7 +1647,7 @@ document.markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_
 
 **C implementation:** [xmlparse.c:2102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2102)
 
-Source: [expat.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-599) · [LMX adapter: document.lm2:66810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66810)
+Source: [expat.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-599) · [LMX adapter: document.lm2:66809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66809)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1668,7 +1668,7 @@ XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_Chara
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetCharacterDataHandler`](../document.lm2#L66644):**
+**Call shape [`XML_SetCharacterDataHandler`](../document.lm2#L66643):**
 
 ```lm2
 document.markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
@@ -1676,7 +1676,7 @@ document.markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
 
 **C implementation:** [xmlparse.c:2082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2082)
 
-Source: [expat.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-589) · [LMX adapter: document.lm2:66638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66638)
+Source: [expat.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-589) · [LMX adapter: document.lm2:66637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66637)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1697,7 +1697,7 @@ XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHand
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetCommentHandler`](../document.lm2#L66655):**
+**Call shape [`XML_SetCommentHandler`](../document.lm2#L66654):**
 
 ```lm2
 document.markup\expat\XML_SetCommentHandler(input_parser input_handler)
@@ -1705,7 +1705,7 @@ document.markup\expat\XML_SetCommentHandler(input_parser input_handler)
 
 **C implementation:** [xmlparse.c:2096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2096)
 
-Source: [expat.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-596) · [LMX adapter: document.lm2:66649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66649)
+Source: [expat.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-596) · [LMX adapter: document.lm2:66648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66648)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1726,7 +1726,7 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHand
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetDefaultHandler`](../document.lm2#L66666):**
+**Call shape [`XML_SetDefaultHandler`](../document.lm2#L66665):**
 
 ```lm2
 document.markup\expat\XML_SetDefaultHandler(input_parser input_handler)
@@ -1734,7 +1734,7 @@ document.markup\expat\XML_SetDefaultHandler(input_parser input_handler)
 
 **C implementation:** [xmlparse.c:2126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2126)
 
-Source: [expat.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-616) · [LMX adapter: document.lm2:66660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66660)
+Source: [expat.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-616) · [LMX adapter: document.lm2:66659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66659)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1755,7 +1755,7 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_Defau
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetDefaultHandlerExpand`](../document.lm2#L66672):**
+**Call shape [`XML_SetDefaultHandlerExpand`](../document.lm2#L66671):**
 
 ```lm2
 document.markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
@@ -1763,7 +1763,7 @@ document.markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
 
 **C implementation:** [xmlparse.c:2134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2134)
 
-Source: [expat.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-623) · [LMX adapter: document.lm2:66660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66660)
+Source: [expat.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-623) · [LMX adapter: document.lm2:66659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66659)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1785,7 +1785,7 @@ XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDo
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetDoctypeDeclHandler`](../document.lm2#L66842):**
+**Call shape [`XML_SetDoctypeDeclHandler`](../document.lm2#L66841):**
 
 ```lm2
 document.markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
@@ -1793,7 +1793,7 @@ document.markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_e
 
 **C implementation:** [xmlparse.c:2142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2142)
 
-Source: [expat.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-626) · [LMX adapter: document.lm2:66834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66834)
+Source: [expat.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-626) · [LMX adapter: document.lm2:66833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66833)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1834,7 +1834,7 @@ do {
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_SetElementDeclHandler`](../document.lm2#L66683):**
+**Call shape [`XML_SetElementDeclHandler`](../document.lm2#L66682):**
 
 ```lm2
 document.markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
@@ -1842,7 +1842,7 @@ document.markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
 
 **C implementation:** [xmlparse.c:2241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2241)
 
-Source: [expat.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-219) · [LMX adapter: document.lm2:66677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66677) · [element_declarations.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=en#line-200)
+Source: [expat.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-219) · [LMX adapter: document.lm2:66676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66676) · [element_declarations.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=en#line-200)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1884,7 +1884,7 @@ do {
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_SetElementHandler`](../document.lm2#L66866):**
+**Call shape [`XML_SetElementHandler`](../document.lm2#L66865):**
 
 ```lm2
 document.markup\expat\XML_SetElementHandler(input_parser input_start input_end)
@@ -1892,7 +1892,7 @@ document.markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 
 **C implementation:** [xmlparse.c:2061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2061)
 
-Source: [expat.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-579) · [LMX adapter: document.lm2:66858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66858) · [elements.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-87)
+Source: [expat.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-579) · [LMX adapter: document.lm2:66857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66857) · [elements.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-87)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1915,7 +1915,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetEncoding ( XML_Parser parser , const XML_
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_SetEncoding`](../document.lm2#L67210):**
+**Call shape [`XML_SetEncoding`](../document.lm2#L67209):**
 
 ```lm2
 document.markup\expat\XML_SetEncoding(input_parser input_encoding)
@@ -1923,7 +1923,7 @@ document.markup\expat\XML_SetEncoding(input_parser input_encoding)
 
 **C implementation:** [xmlparse.c:1693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1693)
 
-Source: [expat.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-718) · [LMX adapter: document.lm2:67202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67202)
+Source: [expat.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-718) · [LMX adapter: document.lm2:67201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67201)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1944,7 +1944,7 @@ XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_End
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetEndCdataSectionHandler`](../document.lm2#L66694):**
+**Call shape [`XML_SetEndCdataSectionHandler`](../document.lm2#L66693):**
 
 ```lm2
 document.markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
@@ -1952,7 +1952,7 @@ document.markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
 
 **C implementation:** [xmlparse.c:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2119)
 
-Source: [expat.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-608) · [LMX adapter: document.lm2:66688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66688)
+Source: [expat.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-608) · [LMX adapter: document.lm2:66687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66687)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -1973,7 +1973,7 @@ XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndD
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L66705):**
+**Call shape [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L66704):**
 
 ```lm2
 document.markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
@@ -1981,7 +1981,7 @@ document.markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
 
 **C implementation:** [xmlparse.c:2158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2158)
 
-Source: [expat.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-634) · [LMX adapter: document.lm2:66699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66699)
+Source: [expat.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-634) · [LMX adapter: document.lm2:66698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66698)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2002,7 +2002,7 @@ XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndEleme
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetEndElementHandler`](../document.lm2#L66716):**
+**Call shape [`XML_SetEndElementHandler`](../document.lm2#L66715):**
 
 ```lm2
 document.markup\expat\XML_SetEndElementHandler(input_parser input_handler)
@@ -2010,7 +2010,7 @@ document.markup\expat\XML_SetEndElementHandler(input_parser input_handler)
 
 **C implementation:** [xmlparse.c:2076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2076)
 
-Source: [expat.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-586) · [LMX adapter: document.lm2:66710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66710)
+Source: [expat.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-586) · [LMX adapter: document.lm2:66709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66709)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2031,7 +2031,7 @@ XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_En
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L66727):**
+**Call shape [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L66726):**
 
 ```lm2
 document.markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
@@ -2039,7 +2039,7 @@ document.markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
 
 **C implementation:** [xmlparse.c:2194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2194)
 
-Source: [expat.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-653) · [LMX adapter: document.lm2:66721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66721)
+Source: [expat.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-653) · [LMX adapter: document.lm2:66720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66720)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2060,7 +2060,7 @@ XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDe
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetEntityDeclHandler`](../document.lm2#L66738):**
+**Call shape [`XML_SetEntityDeclHandler`](../document.lm2#L66737):**
 
 ```lm2
 document.markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
@@ -2068,7 +2068,7 @@ document.markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
 
 **C implementation:** [xmlparse.c:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2253)
 
-Source: [expat.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-396) · [LMX adapter: document.lm2:66732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66732)
+Source: [expat.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-396) · [LMX adapter: document.lm2:66731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66731)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2089,7 +2089,7 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_E
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetExternalEntityRefHandler`](../document.lm2#L66749):**
+**Call shape [`XML_SetExternalEntityRefHandler`](../document.lm2#L66748):**
 
 ```lm2
 document.markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
@@ -2097,7 +2097,7 @@ document.markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler
 
 **C implementation:** [xmlparse.c:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2208)
 
-Source: [expat.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-661) · [LMX adapter: document.lm2:66743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66743)
+Source: [expat.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-661) · [LMX adapter: document.lm2:66742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66742)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2118,7 +2118,7 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , vo
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L67132):**
+**Call shape [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L67131):**
 
 ```lm2
 document.markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
@@ -2126,7 +2126,7 @@ document.markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 
 **C implementation:** [xmlparse.c:2215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2215)
 
-Source: [expat.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-669) · [LMX adapter: document.lm2:67126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67126)
+Source: [expat.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-669) · [LMX adapter: document.lm2:67125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67125)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2176,7 +2176,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetHashSalt16Bytes ( XML_Parser parser , const uint
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetHashSalt16Bytes`](../document.lm2#L66970):**
+**Call shape [`XML_SetHashSalt16Bytes`](../document.lm2#L66969):**
 
 ```lm2
 document.markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
@@ -2200,7 +2200,7 @@ Calling `run` yields a `XML_Bool` value that another method of the same input ty
 
 **C implementation:** [xmlparse.c:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2316)
 
-Source: [expat.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-944) · [LMX adapter: document.lm2:66963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66963)
+Source: [expat.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-944) · [LMX adapter: document.lm2:66962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66962)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2222,7 +2222,7 @@ XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_Start
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetNamespaceDeclHandler`](../document.lm2#L66890):**
+**Call shape [`XML_SetNamespaceDeclHandler`](../document.lm2#L66889):**
 
 ```lm2
 document.markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
@@ -2230,7 +2230,7 @@ document.markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input
 
 **C implementation:** [xmlparse.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2177)
 
-Source: [expat.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-644) · [LMX adapter: document.lm2:66882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66882)
+Source: [expat.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-644) · [LMX adapter: document.lm2:66881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66881)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2251,7 +2251,7 @@ XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotSt
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetNotStandaloneHandler`](../document.lm2#L66761):**
+**Call shape [`XML_SetNotStandaloneHandler`](../document.lm2#L66760):**
 
 ```lm2
 document.markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
@@ -2259,7 +2259,7 @@ document.markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
 
 **C implementation:** [xmlparse.c:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2201)
 
-Source: [expat.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-657) · [LMX adapter: document.lm2:66754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66754)
+Source: [expat.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-657) · [LMX adapter: document.lm2:66753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66753)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2280,7 +2280,7 @@ XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_Notati
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetNotationDeclHandler`](../document.lm2#L66772):**
+**Call shape [`XML_SetNotationDeclHandler`](../document.lm2#L66771):**
 
 ```lm2
 document.markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
@@ -2288,7 +2288,7 @@ document.markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
 
 **C implementation:** [xmlparse.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2171)
 
-Source: [expat.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-641) · [LMX adapter: document.lm2:66766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66766)
+Source: [expat.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-641) · [LMX adapter: document.lm2:66765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66765)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2311,7 +2311,7 @@ XMLPARSEAPI ( int ) XML_SetParamEntityParsing ( XML_Parser parser , enum XML_Par
 
 **Native result:** `int`.
 
-**Call shape [`XML_SetParamEntityParsing`](../document.lm2#L66983):**
+**Call shape [`XML_SetParamEntityParsing`](../document.lm2#L66982):**
 
 ```lm2
 document.markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
@@ -2319,7 +2319,7 @@ document.markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
 
 **C implementation:** [xmlparse.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2265)
 
-Source: [expat.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-921) · [LMX adapter: document.lm2:66975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66975)
+Source: [expat.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-921) · [LMX adapter: document.lm2:66974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66974)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2340,7 +2340,7 @@ XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , X
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetProcessingInstructionHandler`](../document.lm2#L66783):**
+**Call shape [`XML_SetProcessingInstructionHandler`](../document.lm2#L66782):**
 
 ```lm2
 document.markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
@@ -2348,7 +2348,7 @@ document.markup\expat\XML_SetProcessingInstructionHandler(input_parser input_han
 
 **C implementation:** [xmlparse.c:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2089)
 
-Source: [expat.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-593) · [LMX adapter: document.lm2:66777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66777)
+Source: [expat.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-593) · [LMX adapter: document.lm2:66776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66776)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2372,7 +2372,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyBool ( XML_Parser parser , en
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_SetPropertyBool`](../document.lm2#L66997):**
+**Call shape [`XML_SetPropertyBool`](../document.lm2#L66996):**
 
 ```lm2
 document.markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
@@ -2380,7 +2380,7 @@ document.markup\expat\XML_SetPropertyBool(input_parser input_property input_valu
 
 **C implementation:** [xmlparse.c:3447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3447)
 
-Source: [expat.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1116) · [LMX adapter: document.lm2:66988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66988)
+Source: [expat.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1116) · [LMX adapter: document.lm2:66987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66987)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2404,7 +2404,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyDouble ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_SetPropertyDouble`](../document.lm2#L67011):**
+**Call shape [`XML_SetPropertyDouble`](../document.lm2#L67010):**
 
 ```lm2
 document.markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
@@ -2412,7 +2412,7 @@ document.markup\expat\XML_SetPropertyDouble(input_parser input_property input_va
 
 **C implementation:** [xmlparse.c:3470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3470)
 
-Source: [expat.h:1119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1119) · [LMX adapter: document.lm2:67002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67002)
+Source: [expat.h:1119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1119) · [LMX adapter: document.lm2:67001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67001)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2436,7 +2436,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyUInt64 ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_SetPropertyUInt64`](../document.lm2#L67067):**
+**Call shape [`XML_SetPropertyUInt64`](../document.lm2#L67066):**
 
 ```lm2
 document.markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
@@ -2444,7 +2444,7 @@ document.markup\expat\XML_SetPropertyUInt64(input_parser input_property input_va
 
 **C implementation:** [xmlparse.c:3499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3499)
 
-Source: [expat.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1122) · [LMX adapter: document.lm2:67058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67058)
+Source: [expat.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1122) · [LMX adapter: document.lm2:67057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67057)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2467,7 +2467,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetReparseDeferralEnabled ( XML_Parser parser , XML
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetReparseDeferralEnabled`](../document.lm2#L66610):**
+**Call shape [`XML_SetReparseDeferralEnabled`](../document.lm2#L66609):**
 
 ```lm2
 document.markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
@@ -2475,7 +2475,7 @@ document.markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
 
 **C implementation:** [xmlparse.c:3440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3440)
 
-Source: [expat.h:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1151) · [LMX adapter: document.lm2:66602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66602)
+Source: [expat.h:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-1151) · [LMX adapter: document.lm2:66601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66601)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2496,7 +2496,7 @@ XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetReturnNSTriplet`](../document.lm2#L67097):**
+**Call shape [`XML_SetReturnNSTriplet`](../document.lm2#L67096):**
 
 ```lm2
 document.markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
@@ -2504,7 +2504,7 @@ document.markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
 
 **C implementation:** [xmlparse.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2006)
 
-Source: [expat.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-702) · [LMX adapter: document.lm2:67091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67091)
+Source: [expat.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-702) · [LMX adapter: document.lm2:67090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67090)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2525,7 +2525,7 @@ XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_Skipp
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetSkippedEntityHandler`](../document.lm2#L66794):**
+**Call shape [`XML_SetSkippedEntityHandler`](../document.lm2#L66793):**
 
 ```lm2
 document.markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
@@ -2533,7 +2533,7 @@ document.markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
 
 **C implementation:** [xmlparse.c:2225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2225)
 
-Source: [expat.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-672) · [LMX adapter: document.lm2:66788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66788)
+Source: [expat.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-672) · [LMX adapter: document.lm2:66787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66787)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2554,7 +2554,7 @@ XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_S
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetStartCdataSectionHandler`](../document.lm2#L66805):**
+**Call shape [`XML_SetStartCdataSectionHandler`](../document.lm2#L66804):**
 
 ```lm2
 document.markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
@@ -2562,7 +2562,7 @@ document.markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
 
 **C implementation:** [xmlparse.c:2112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2112)
 
-Source: [expat.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-604) · [LMX adapter: document.lm2:66799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66799)
+Source: [expat.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-604) · [LMX adapter: document.lm2:66798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66798)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2583,7 +2583,7 @@ XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_St
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L66829):**
+**Call shape [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L66828):**
 
 ```lm2
 document.markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
@@ -2591,7 +2591,7 @@ document.markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
 
 **C implementation:** [xmlparse.c:2151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2151)
 
-Source: [expat.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-630) · [LMX adapter: document.lm2:66823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66823)
+Source: [expat.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-630) · [LMX adapter: document.lm2:66822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66822)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2612,7 +2612,7 @@ XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartE
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetStartElementHandler`](../document.lm2#L66853):**
+**Call shape [`XML_SetStartElementHandler`](../document.lm2#L66852):**
 
 ```lm2
 document.markup\expat\XML_SetStartElementHandler(input_parser input_handler)
@@ -2620,7 +2620,7 @@ document.markup\expat\XML_SetStartElementHandler(input_parser input_handler)
 
 **C implementation:** [xmlparse.c:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2070)
 
-Source: [expat.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-583) · [LMX adapter: document.lm2:66847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66847)
+Source: [expat.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-583) · [LMX adapter: document.lm2:66846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66846)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2641,7 +2641,7 @@ XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L66877):**
+**Call shape [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L66876):**
 
 ```lm2
 document.markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
@@ -2649,7 +2649,7 @@ document.markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
 
 **C implementation:** [xmlparse.c:2187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2187)
 
-Source: [expat.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-649) · [LMX adapter: document.lm2:66871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66871)
+Source: [expat.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-649) · [LMX adapter: document.lm2:66870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66870)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2671,7 +2671,7 @@ XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_Unk
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetUnknownEncodingHandler`](../document.lm2#L66904):**
+**Call shape [`XML_SetUnknownEncodingHandler`](../document.lm2#L66903):**
 
 ```lm2
 document.markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
@@ -2679,7 +2679,7 @@ document.markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler i
 
 **C implementation:** [xmlparse.c:2232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2232)
 
-Source: [expat.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-676) · [LMX adapter: document.lm2:66895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66895)
+Source: [expat.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-676) · [LMX adapter: document.lm2:66894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66894)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2700,7 +2700,7 @@ XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L66915):**
+**Call shape [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L66914):**
 
 ```lm2
 document.markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
@@ -2708,7 +2708,7 @@ document.markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handle
 
 **C implementation:** [xmlparse.c:2164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2164)
 
-Source: [expat.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-637) · [LMX adapter: document.lm2:66909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66909)
+Source: [expat.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-637) · [LMX adapter: document.lm2:66908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66908)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2749,7 +2749,7 @@ do {
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_SetUserData`](../document.lm2#L67152):**
+**Call shape [`XML_SetUserData`](../document.lm2#L67151):**
 
 ```lm2
 document.markup\expat\XML_SetUserData(input_parser input_userData)
@@ -2757,7 +2757,7 @@ document.markup\expat\XML_SetUserData(input_parser input_userData)
 
 **C implementation:** [xmlparse.c:2016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2016)
 
-Source: [expat.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-706) · [LMX adapter: document.lm2:67146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67146) · [elements.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-86)
+Source: [expat.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-706) · [LMX adapter: document.lm2:67145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67145) · [elements.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=en#line-86)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2778,7 +2778,7 @@ XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHand
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetXmlDeclHandler`](../document.lm2#L66927):**
+**Call shape [`XML_SetXmlDeclHandler`](../document.lm2#L66926):**
 
 ```lm2
 document.markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
@@ -2786,7 +2786,7 @@ document.markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
 
 **C implementation:** [xmlparse.c:2259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2259)
 
-Source: [expat.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-250) · [LMX adapter: document.lm2:66920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66920)
+Source: [expat.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-250) · [LMX adapter: document.lm2:66919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66919)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2829,7 +2829,7 @@ main(void) {
 
 Supply XML on standard input. Example license — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Call shape [`XML_StopParser`](../document.lm2#L66621):**
+**Call shape [`XML_StopParser`](../document.lm2#L66620):**
 
 ```lm2
 document.markup\expat\XML_StopParser(input_parser input_resumable)
@@ -2837,7 +2837,7 @@ document.markup\expat\XML_StopParser(input_parser input_resumable)
 
 **C implementation:** [xmlparse.c:2845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-2845)
 
-Source: [expat.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-838) · [LMX adapter: document.lm2:66614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66614) · [element_declarations.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=en#line-185)
+Source: [expat.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-838) · [LMX adapter: document.lm2:66613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66613) · [element_declarations.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=en#line-185)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2860,7 +2860,7 @@ XMLPARSEAPI ( enum XML_Error ) XML_UseForeignDTD ( XML_Parser parser , XML_Bool 
 
 **Native result:** `enum XML_Error`.
 
-**Call shape [`XML_UseForeignDTD`](../document.lm2#L66633):**
+**Call shape [`XML_UseForeignDTD`](../document.lm2#L66632):**
 
 ```lm2
 document.markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
@@ -2868,7 +2868,7 @@ document.markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
 
 **C implementation:** [xmlparse.c:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1990)
 
-Source: [expat.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-747) · [LMX adapter: document.lm2:66625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66625)
+Source: [expat.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-747) · [LMX adapter: document.lm2:66624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66624)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
@@ -2888,7 +2888,7 @@ XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )
 
 **Native result:** `void`.
 
-**Call shape [`XML_UseParserAsHandlerArg`](../document.lm2#L66576):**
+**Call shape [`XML_UseParserAsHandlerArg`](../document.lm2#L66575):**
 
 ```lm2
 document.markup\expat\XML_UseParserAsHandlerArg(input_parser)
@@ -2896,6 +2896,6 @@ document.markup\expat\XML_UseParserAsHandlerArg(input_parser)
 
 **C implementation:** [xmlparse.c:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-1984)
 
-Source: [expat.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-725) · [LMX adapter: document.lm2:66562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66562)
+Source: [expat.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=en#line-725) · [LMX adapter: document.lm2:66561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66561)
 
 [Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)

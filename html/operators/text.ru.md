@@ -10,15 +10,15 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_stb.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9251) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L1339) | Строки, память и переносимые операции стандартной библиотеки. |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L3050) | Память, строки, контейнеры, файлы и системные службы. |
-| Ryū | [Справка](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L7915) | Кратчайшая запись числа с плавающей точкой, восстанавливающая исходное значение, а также фиксированный и экспоненциальный форматы. |
-| tiny-regex-c | [Справка](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9329) | Сопоставление компактного подмножества регулярных выражений с возвратом позиции и длины совпадения. |
-| LibWapcaplet | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L3702) | Интернирование строк байтов в общей таблице со счётчиками ссылок: одинаковые строки используют одну запись. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L17) | Строки в пулах памяти, экранирование, разбиение и форматирование. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8064) | Переносимые строковые функции, форматирование и преобразование UTF-8. |
-| utf8.h | [Справка](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L11471) | Операции строк UTF-8 учитывают кодовую точку и число байтов её кодирования как отдельные величины. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_stb.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9250) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L1338) | Строки, память и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L3049) | Память, строки, контейнеры, файлы и системные службы. |
+| Ryū | [Справка](../../docs/core_catalog/bindings/core_helpers_ryu.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L7914) | Кратчайшая запись числа с плавающей точкой, восстанавливающая исходное значение, а также фиксированный и экспоненциальный форматы. |
+| tiny-regex-c | [Справка](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9328) | Сопоставление компактного подмножества регулярных выражений с возвратом позиции и длины совпадения. |
+| LibWapcaplet | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libwapcaplet.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L3701) | Интернирование строк байтов в общей таблице со счётчиками ссылок: одинаковые строки используют одну запись. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L16) | Строки в пулах памяти, экранирование, разбиение и форматирование. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L8063) | Переносимые строковые функции, форматирование и преобразование UTF-8. |
+| utf8.h | [Справка](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L11470) | Операции строк UTF-8 учитывают кодовую точку и число байтов её кодирования как отдельные величины. |
 
 ## Связанные группы
 
@@ -82,11 +82,11 @@
 | `n`, `maxlen`, `slen`, `capacity`, `num_bytes`, `size` | Длина данных либо ёмкость назначения. Для байтовых строк единица — байт; bounded-методы читают/пишут не больше указанной границы. |
 | `a`, `p`, `guid`, `pszGUID`, `cbGUID`, `pchGUID`, `size`, `capacity` | Аллокатор/пул, место строкового результата или GUID с буфером заданной ёмкости. Callback получает пользовательское pw при обходе интернированных строк. |
 
-- [`text.GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8354)
+- [`text.GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8353)
 
   Получите строковое представление ASCII для данного SDL_GUID.
 
-  **Форма вызова [`SDL_GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8354):**
+  **Форма вызова [`SDL_GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L8353):**
 
   ```lm2
   text.sdl\GUIDToString(input_guid input_pszGUID input_cbGUID)
@@ -107,7 +107,7 @@
 
   **Реализация C:** [SDL_guid.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_guid.c&lang=ru#line-24)
 
-  Источник: [SDL_guid.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_guid.c&lang=ru#line-23) · [SDL_guid.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_guid.h&lang=ru#line-67) · [LMX adapter: text.lm2:8345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8345)
+  Источник: [SDL_guid.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_guid.c&lang=ru#line-23) · [SDL_guid.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_guid.h&lang=ru#line-67) · [LMX adapter: text.lm2:8344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_64fb8c7491bb3890).
 
@@ -115,13 +115,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8711)
+- [`text.GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8710)
 
   Сообщите предпочтительный языковой стандарт пользователя.
 
   **Результат:** завершенный array pointer локали NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8711):**
+  **Форма вызова [`SDL_GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L8710):**
 
   ```lm2
   text.sdl\GetPreferredLocales(input_count)
@@ -151,7 +151,7 @@
 
   **Реализация C:** [SDL_locale.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Flocale%2FSDL_locale.c&lang=ru#line-101)
 
-  Источник: [SDL_locale.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_locale.h&lang=ru#line-66) · [LMX adapter: text.lm2:8703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8703) · [SDL_locale.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_locale.h&lang=ru#line-109) · [LMX adapter: text.lm2:8703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8703)
+  Источник: [SDL_locale.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_locale.h&lang=ru#line-66) · [LMX adapter: text.lm2:8702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8702) · [SDL_locale.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_locale.h&lang=ru#line-109) · [LMX adapter: text.lm2:8702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6ce9f47b67ae0fb2).
 
@@ -159,13 +159,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8155)
+- [`text.StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8154)
 
   Преобразуйте string GUID в structure SDL_GUID.
 
   **Результат:** structure SDL_GUID.
 
-  **Форма вызова [`SDL_StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8155):**
+  **Форма вызова [`SDL_StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L8154):**
 
   ```lm2
   text.sdl\StringToGUID(input_pchGUID)
@@ -188,7 +188,7 @@
 
   **Реализация C:** [SDL_guid.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_guid.c&lang=ru#line-69)
 
-  Источник: [SDL_guid.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_guid.c&lang=ru#line-68) · [SDL_guid.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_guid.h&lang=ru#line-82) · [LMX adapter: text.lm2:8148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8148)
+  Источник: [SDL_guid.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_guid.c&lang=ru#line-68) · [SDL_guid.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_guid.h&lang=ru#line-82) · [LMX adapter: text.lm2:8147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a9f475d96619e219).
 
@@ -196,13 +196,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.sdl\strlen`](../../docs/core_catalog/bindings/text.lm2#L8237)
+- [`text.sdl\strlen`](../../docs/core_catalog/bindings/text.lm2#L8236)
 
   Это работает точно так же, как strlen(), но не требует доступа к среде выполнения C.
 
   **Результат:** длина (в byte, исключая нулевой терминатор) `src`.
 
-  **Форма вызова [`SDL_strlen`](../../docs/core_catalog/bindings/text.lm2#L8237):**
+  **Форма вызова [`SDL_strlen`](../../docs/core_catalog/bindings/text.lm2#L8236):**
 
   ```lm2
   text.sdl\strlen(input_str)
@@ -243,7 +243,7 @@
 
   **Реализация C:** [SDL_string.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-724)
 
-  Источник: [SDL_stdinc.h:3019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3019) · [LMX adapter: text.lm2:8230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8230) · [SDL_stdinc.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3037) · [LMX adapter: text.lm2:8230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8230)
+  Источник: [SDL_stdinc.h:3019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3019) · [LMX adapter: text.lm2:8229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8229) · [SDL_stdinc.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3037) · [LMX adapter: text.lm2:8229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8229)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5e6e3e983070e685).
 
@@ -251,13 +251,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strlwr`](../../docs/core_catalog/bindings/text.lm2#L8684)
+- [`text.strlwr`](../../docs/core_catalog/bindings/text.lm2#L8683)
 
   Преобразовать string в нижний регистр.
 
   **Результат:** в эту function передан pointer `str`.
 
-  **Форма вызова [`SDL_strlwr`](../../docs/core_catalog/bindings/text.lm2#L8684):**
+  **Форма вызова [`SDL_strlwr`](../../docs/core_catalog/bindings/text.lm2#L8683):**
 
   ```lm2
   text.sdl\strlwr(input_str)
@@ -280,7 +280,7 @@
 
   **Реализация C:** [SDL_string.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1057)
 
-  Источник: [SDL_stdinc.h:3233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3233) · [LMX adapter: text.lm2:8677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8677) · [SDL_stdinc.h:3252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3252) · [LMX adapter: text.lm2:8677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8677)
+  Источник: [SDL_stdinc.h:3233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3233) · [LMX adapter: text.lm2:8676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8676) · [SDL_stdinc.h:3252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3252) · [LMX adapter: text.lm2:8676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ef971e09b8ea2b8).
 
@@ -288,13 +288,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.sdl\strnlen`](../../docs/core_catalog/bindings/text.lm2#L8543)
+- [`text.sdl\strnlen`](../../docs/core_catalog/bindings/text.lm2#L8542)
 
   Это работает точно так же, как strnlen(), но не требует доступа к среде выполнения C.
 
   **Результат:** длина (в byte, исключая нулевой терминатор) `src`, но не более `maxlen`.
 
-  **Форма вызова [`SDL_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8543):**
+  **Форма вызова [`SDL_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8542):**
 
   ```lm2
   text.sdl\strnlen(input_str input_maxlen)
@@ -319,7 +319,7 @@
 
   **Реализация C:** [SDL_string.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-737)
 
-  Источник: [SDL_stdinc.h:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3039) · [LMX adapter: text.lm2:8534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8534) · [SDL_stdinc.h:3061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3061) · [LMX adapter: text.lm2:8534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8534)
+  Источник: [SDL_stdinc.h:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3039) · [LMX adapter: text.lm2:8533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8533) · [SDL_stdinc.h:3061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3061) · [LMX adapter: text.lm2:8533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9ba9a6cc0aff561f).
 
@@ -327,13 +327,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strnstr`](../../docs/core_catalog/bindings/text.lm2#L8369)
+- [`text.strnstr`](../../docs/core_catalog/bindings/text.lm2#L8368)
 
   Найдите в string длиной до n byte первый instance определенной подстроки.
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strnstr`](../../docs/core_catalog/bindings/text.lm2#L8369):**
+  **Форма вызова [`SDL_strnstr`](../../docs/core_catalog/bindings/text.lm2#L8368):**
 
   ```lm2
   text.sdl\strnstr(input_haystack input_needle input_maxlen)
@@ -354,7 +354,7 @@
 
   **Реализация C:** [SDL_string.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1105)
 
-  Источник: [SDL_stdinc.h:3313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3313) · [LMX adapter: text.lm2:8359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8359) · [SDL_stdinc.h:3334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3334) · [LMX adapter: text.lm2:8359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8359)
+  Источник: [SDL_stdinc.h:3313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3313) · [LMX adapter: text.lm2:8358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8358) · [SDL_stdinc.h:3334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3334) · [LMX adapter: text.lm2:8358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8358)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87cd76834fe8600b).
 
@@ -362,13 +362,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8193)
+- [`text.strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8192)
 
   Ищет в string первое вхождение любого символа, содержащегося в наборе разрывов, и возвращает pointer из string на этот символ.
 
   **Результат:** pointer на местоположение в строке первого появления символа, присутствующего в наборе разрывов, или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8193):**
+  **Форма вызова [`SDL_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L8192):**
 
   ```lm2
   text.sdl\strpbrk(input_str input_breakset)
@@ -385,7 +385,7 @@
 
   **Реализация C:** [SDL_string.c:2479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-2479)
 
-  Источник: [SDL_stdinc.h:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3954) · [LMX adapter: text.lm2:8181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8181) · [SDL_stdinc.h:3970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3970) · [LMX adapter: text.lm2:8181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8181)
+  Источник: [SDL_stdinc.h:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3954) · [LMX adapter: text.lm2:8180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8180) · [SDL_stdinc.h:3970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3970) · [LMX adapter: text.lm2:8180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8af9146a5dc659b5).
 
@@ -393,13 +393,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.sdl\strrev`](../../docs/core_catalog/bindings/text.lm2#L8691)
+- [`text.sdl\strrev`](../../docs/core_catalog/bindings/text.lm2#L8690)
 
   Перевернуть содержимое string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_strrev`](../../docs/core_catalog/bindings/text.lm2#L8691):**
+  **Форма вызова [`SDL_strrev`](../../docs/core_catalog/bindings/text.lm2#L8690):**
 
   ```lm2
   text.sdl\strrev(input_str)
@@ -420,7 +420,7 @@
 
   **Реализация C:** [SDL_string.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1029)
 
-  Источник: [SDL_stdinc.h:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3191) · [LMX adapter: text.lm2:8677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8677) · [SDL_stdinc.h:3210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3210) · [LMX adapter: text.lm2:8677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8677)
+  Источник: [SDL_stdinc.h:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3191) · [LMX adapter: text.lm2:8676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8676) · [SDL_stdinc.h:3210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3210) · [LMX adapter: text.lm2:8676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_02806256cc84c5fc).
 
@@ -428,13 +428,13 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strupr`](../../docs/core_catalog/bindings/text.lm2#L8698)
+- [`text.strupr`](../../docs/core_catalog/bindings/text.lm2#L8697)
 
   Преобразовать string в верхний регистр.
 
   **Результат:** в эту function передан pointer `str`.
 
-  **Форма вызова [`SDL_strupr`](../../docs/core_catalog/bindings/text.lm2#L8698):**
+  **Форма вызова [`SDL_strupr`](../../docs/core_catalog/bindings/text.lm2#L8697):**
 
   ```lm2
   text.sdl\strupr(input_str)
@@ -457,7 +457,7 @@
 
   **Реализация C:** [SDL_string.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1047)
 
-  Источник: [SDL_stdinc.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3212) · [LMX adapter: text.lm2:8677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8677) · [SDL_stdinc.h:3231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3231) · [LMX adapter: text.lm2:8677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8677)
+  Источник: [SDL_stdinc.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3212) · [LMX adapter: text.lm2:8676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8676) · [SDL_stdinc.h:3231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3231) · [LMX adapter: text.lm2:8676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bbb5fa5fe0f3a90b).
 
@@ -465,11 +465,11 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1202)
+- [`text.cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1201)
 
   Разберите string C `str` на unsigned битовое число 32 и верните его в формате `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова [`apr_cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1202):**
+  **Форма вызова [`apr_cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L1201):**
 
   ```lm2
   text.apr\cstr_atoui(input_n input_str)
@@ -486,7 +486,7 @@
 
   **Реализация C:** [apr_cstr.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-345)
 
-  Источник: [apr_cstr.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-264) · [LMX adapter: text.lm2:1193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1193) · [apr_cstr.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-274) · [LMX adapter: text.lm2:1193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1193)
+  Источник: [apr_cstr.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-264) · [LMX adapter: text.lm2:1192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1192) · [apr_cstr.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-274) · [LMX adapter: text.lm2:1192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_11cb29a87809e0b1).
 
@@ -494,11 +494,11 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L883)
+- [`text.cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L882)
 
   Разберите string C `str` на unsigned битовое число 64 и верните его в формате `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова [`apr_cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L883):**
+  **Форма вызова [`apr_cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L882):**
 
   ```lm2
   text.apr\cstr_atoui64(input_n input_str)
@@ -515,7 +515,7 @@
 
   **Реализация C:** [apr_cstr.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-340)
 
-  Источник: [apr_cstr.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-252) · [LMX adapter: text.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-874) · [apr_cstr.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-262) · [LMX adapter: text.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-874)
+  Источник: [apr_cstr.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-252) · [LMX adapter: text.lm2:873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-873) · [apr_cstr.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-262) · [LMX adapter: text.lm2:873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ccf274db4b6e1781).
 
@@ -523,11 +523,11 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L181)
+- [`text.cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L180)
 
   Возвращает количество разрывов строк в `msg`, допуская любой вид завершения новой строки (CR, LF, CRLF,  или LFCR), даже несовместимый.
 
-  **Форма вызова [`apr_cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L181):**
+  **Форма вызова [`apr_cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L180):**
 
   ```lm2
   text.apr\cstr_count_newlines(input_msg)
@@ -542,7 +542,7 @@
 
   **Реализация C:** [apr_cstr.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-150)
 
-  Источник: [apr_cstr.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-127) · [LMX adapter: text.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-174) · [apr_cstr.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-133) · [LMX adapter: text.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-174)
+  Источник: [apr_cstr.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-127) · [LMX adapter: text.lm2:173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-173) · [apr_cstr.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-133) · [LMX adapter: text.lm2:173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ce193ffa5ddc0802).
 
@@ -550,11 +550,11 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L228)
+- [`text.cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L227)
 
   Пропустите общий префикс `prefix` из string C `str` и верните pointer на следующий символ после префикса. Верните `NULL`, если `str` не начинается с `prefix.`.
 
-  **Форма вызова [`apr_cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L228):**
+  **Форма вызова [`apr_cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L227):**
 
   ```lm2
   text.apr\cstr_skip_prefix(input_str input_prefix)
@@ -569,7 +569,7 @@
 
   **Реализация C:** [apr_cstr.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-390)
 
-  Источник: [apr_cstr.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-276) · [LMX adapter: text.lm2:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-220) · [apr_cstr.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-283) · [LMX adapter: text.lm2:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-220)
+  Источник: [apr_cstr.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-276) · [LMX adapter: text.lm2:219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-219) · [apr_cstr.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-283) · [LMX adapter: text.lm2:219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-219)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_75435625dd422052).
 
@@ -577,13 +577,13 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L192)
+- [`text.filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L191)
 
   вернуть последний элемент пути
 
   **Результат:** последний элемент пути
 
-  **Форма вызова [`apr_filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L192):**
+  **Форма вызова [`apr_filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L191):**
 
   ```lm2
   text.apr\filepath_name_get(input_pathname)
@@ -602,7 +602,7 @@
 
   **Реализация C:** [apr_cpystrn.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-198)
 
-  Источник: [apr_lib.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-71) · [LMX adapter: text.lm2:185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-185) · [apr_lib.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-84) · [LMX adapter: text.lm2:185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-185)
+  Источник: [apr_lib.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-71) · [LMX adapter: text.lm2:184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-184) · [apr_lib.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-84) · [LMX adapter: text.lm2:184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-184)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f37ebe768a936a24).
 
@@ -610,13 +610,13 @@
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`text.off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L574)
+- [`text.off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L573)
 
   создать строковое представление apr_off_t, выделенное из пула
 
   **Результат:** Строковое представление числа
 
-  **Форма вызова [`apr_off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L574):**
+  **Форма вызова [`apr_off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L573):**
 
   ```lm2
   text.apr\off_t_toa(input_p input_n)
@@ -624,7 +624,7 @@
 
   **Реализация C:** [apr_strings.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-408)
 
-  Источник: [apr_strings.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-311) · [LMX adapter: text.lm2:565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-565) · [apr_strings.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-317) · [LMX adapter: text.lm2:565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-565)
+  Источник: [apr_strings.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-311) · [LMX adapter: text.lm2:564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-564) · [apr_strings.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-317) · [LMX adapter: text.lm2:564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2ef87a3e55c4c66f).
 
@@ -632,13 +632,13 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.strfsize`](../../docs/core_catalog/bindings/text.lm2#L244)
+- [`text.strfsize`](../../docs/core_catalog/bindings/text.lm2#L243)
 
   Отформатируйте двоичный размер (величины 2^10, а не 10^3) из apr_off_t, как byte, K, M, T и т. д., в четырехсимвольную сжатую удобочитаемую string. Обо всех отрицательных размерах сообщается '-', apr_strfsize форматирует только положительные значения.
 
   **Результат:** Буф передан в apr_strfsize().
 
-  **Форма вызова [`apr_strfsize`](../../docs/core_catalog/bindings/text.lm2#L244):**
+  **Форма вызова [`apr_strfsize`](../../docs/core_catalog/bindings/text.lm2#L243):**
 
   ```lm2
   text.apr\strfsize(input_size input_buf)
@@ -646,7 +646,7 @@
 
   **Реализация C:** [apr_strings.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-432)
 
-  Источник: [apr_strings.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-364) · [LMX adapter: text.lm2:233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-233) · [apr_strings.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-372) · [LMX adapter: text.lm2:233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-233)
+  Источник: [apr_strings.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-364) · [LMX adapter: text.lm2:232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-232) · [apr_strings.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-372) · [LMX adapter: text.lm2:232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-232)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_179fb7f14ebef23d).
 
@@ -654,17 +654,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3090)
+- [`text.str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3089)
 
-  **Форма вызова [`gb_str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3090):**
+  **Форма вызова [`gb_str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L3089):**
 
   ```lm2
   text.gb\str_has_prefix(input_str input_prefix)
   ```
 
-  **Реализация в заголовке:** [gb.h:6239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6239) · [LMX adapter: text.lm2:3084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3084)
+  **Реализация в заголовке:** [gb.h:6239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6239) · [LMX adapter: text.lm2:3083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3083)
 
-  Источник: [gb.h:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1378) · [LMX adapter: text.lm2:3084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3084)
+  Источник: [gb.h:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1378) · [LMX adapter: text.lm2:3083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_57ec3afb230fcc1a).
 
@@ -672,17 +672,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3100)
+- [`text.str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3099)
 
-  **Форма вызова [`gb_str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3100):**
+  **Форма вызова [`gb_str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3099):**
 
   ```lm2
   text.gb\str_has_suffix(input_str input_suffix)
   ```
 
-  **Реализация в заголовке:** [gb.h:6248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6248) · [LMX adapter: text.lm2:3094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3094)
+  **Реализация в заголовке:** [gb.h:6248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6248) · [LMX adapter: text.lm2:3093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3093)
 
-  Источник: [gb.h:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1379) · [LMX adapter: text.lm2:3094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3094)
+  Источник: [gb.h:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1379) · [LMX adapter: text.lm2:3093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3093)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8dba916a44c03beb).
 
@@ -690,17 +690,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3204)
+- [`text.str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3203)
 
-  **Форма вызова [`gb_str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3204):**
+  **Форма вызова [`gb_str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3203):**
 
   ```lm2
   text.gb\str_to_f32(input_str input_end_ptr)
   ```
 
-  **Реализация в заголовке:** [gb.h:6445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6445) · [LMX adapter: text.lm2:3197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3197)
+  **Реализация в заголовке:** [gb.h:6445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6445) · [LMX adapter: text.lm2:3196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3196)
 
-  Источник: [gb.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1390) · [LMX adapter: text.lm2:3197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3197)
+  Источник: [gb.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1390) · [LMX adapter: text.lm2:3196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e0a79d9ca70bd0e9).
 
@@ -708,17 +708,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3215)
+- [`text.str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3214)
 
-  **Форма вызова [`gb_str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3215):**
+  **Форма вызова [`gb_str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3214):**
 
   ```lm2
   text.gb\str_to_f64(input_str input_end_ptr)
   ```
 
-  **Реализация в заголовке:** [gb.h:6451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6451) · [LMX adapter: text.lm2:3208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3208)
+  **Реализация в заголовке:** [gb.h:6451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6451) · [LMX adapter: text.lm2:3207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3207)
 
-  Источник: [gb.h:1391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1391) · [LMX adapter: text.lm2:3208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3208)
+  Источник: [gb.h:1391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1391) · [LMX adapter: text.lm2:3207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3207)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_18c392bb3b23d5f9).
 
@@ -726,17 +726,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3229)
+- [`text.str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3228)
 
-  **Форма вызова [`gb_str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3229):**
+  **Форма вызова [`gb_str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3228):**
 
   ```lm2
   text.gb\str_to_i64(input_str input_end_ptr input_base)
   ```
 
-  **Реализация в заголовке:** [gb.h:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6379) · [LMX adapter: text.lm2:3220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3220)
+  **Реализация в заголовке:** [gb.h:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6379) · [LMX adapter: text.lm2:3219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3219)
 
-  Источник: [gb.h:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1389) · [LMX adapter: text.lm2:3220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3220)
+  Источник: [gb.h:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1389) · [LMX adapter: text.lm2:3219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3219)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_09c2eeffd17a9b50).
 
@@ -744,19 +744,19 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3243)
+- [`text.str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3242)
 
   Сделать лучше
 
-  **Форма вызова [`gb_str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3243):**
+  **Форма вызова [`gb_str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3242):**
 
   ```lm2
   text.gb\str_to_u64(input_str input_end_ptr input_base)
   ```
 
-  **Реализация в заголовке:** [gb.h:6362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6362) · [LMX adapter: text.lm2:3233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3233)
+  **Реализация в заголовке:** [gb.h:6362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6362) · [LMX adapter: text.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3232)
 
-  Источник: [gb.h:6361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6361) · [LMX adapter: text.lm2:3233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3233) · [gb.h:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1388) · [LMX adapter: text.lm2:3233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3233)
+  Источник: [gb.h:6361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6361) · [LMX adapter: text.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3232) · [gb.h:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1388) · [LMX adapter: text.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3232)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_33bbfba2dc5ca20f).
 
@@ -764,17 +764,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3162)
+- [`text.string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3161)
 
-  **Форма вызова [`gb_string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3162):**
+  **Форма вызова [`gb_string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3161):**
 
   ```lm2
   text.gb\string_capacity(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6581) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3147)
+  **Реализация в заголовке:** [gb.h:6581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6581) · [LMX adapter: text.lm2:3146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3146)
 
-  Источник: [gb.h:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1530) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3147)
+  Источник: [gb.h:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1530) · [LMX adapter: text.lm2:3146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b8862383050ce3d6).
 
@@ -782,17 +782,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_clear`](../../docs/core_catalog/bindings/text.lm2#L3127)
+- [`text.string_clear`](../../docs/core_catalog/bindings/text.lm2#L3126)
 
-  **Форма вызова [`gb_string_clear`](../../docs/core_catalog/bindings/text.lm2#L3127):**
+  **Форма вызова [`gb_string_clear`](../../docs/core_catalog/bindings/text.lm2#L3126):**
 
   ```lm2
   text.gb\string_clear(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6592) · [LMX adapter: text.lm2:3123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3123)
+  **Реализация в заголовке:** [gb.h:6592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6592) · [LMX adapter: text.lm2:3122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3122)
 
-  Источник: [gb.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1532) · [LMX adapter: text.lm2:3123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3123)
+  Источник: [gb.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1532) · [LMX adapter: text.lm2:3122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3122)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e81e03c7f682a3b1).
 
@@ -800,17 +800,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_free`](../../docs/core_catalog/bindings/text.lm2#L3132)
+- [`text.string_free`](../../docs/core_catalog/bindings/text.lm2#L3131)
 
-  **Форма вызова [`gb_string_free`](../../docs/core_catalog/bindings/text.lm2#L3132):**
+  **Форма вызова [`gb_string_free`](../../docs/core_catalog/bindings/text.lm2#L3131):**
 
   ```lm2
   text.gb\string_free(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6570) · [LMX adapter: text.lm2:3123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3123)
+  **Реализация в заголовке:** [gb.h:6570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6570) · [LMX adapter: text.lm2:3122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3122)
 
-  Источник: [gb.h:1527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1527) · [LMX adapter: text.lm2:3123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3123)
+  Источник: [gb.h:1527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1527) · [LMX adapter: text.lm2:3122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3122)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c8e3e369da87deb5).
 
@@ -818,17 +818,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_length`](../../docs/core_catalog/bindings/text.lm2#L3167)
+- [`text.string_length`](../../docs/core_catalog/bindings/text.lm2#L3166)
 
-  **Форма вызова [`gb_string_length`](../../docs/core_catalog/bindings/text.lm2#L3167):**
+  **Форма вызова [`gb_string_length`](../../docs/core_catalog/bindings/text.lm2#L3166):**
 
   ```lm2
   text.gb\string_length(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6580) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3147)
+  **Реализация в заголовке:** [gb.h:6580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6580) · [LMX adapter: text.lm2:3146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3146)
 
-  Источник: [gb.h:1529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1529) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3147)
+  Источник: [gb.h:1529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1529) · [LMX adapter: text.lm2:3146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cf1b3d794194c742).
 
@@ -836,17 +836,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_make`](../../docs/core_catalog/bindings/text.lm2#L3284)
+- [`text.string_make`](../../docs/core_catalog/bindings/text.lm2#L3283)
 
-  **Форма вызова [`gb_string_make`](../../docs/core_catalog/bindings/text.lm2#L3284):**
+  **Форма вызова [`gb_string_make`](../../docs/core_catalog/bindings/text.lm2#L3283):**
 
   ```lm2
   text.gb\string_make(input_a input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6542) · [LMX adapter: text.lm2:3277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3277)
+  **Реализация в заголовке:** [gb.h:6542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6542) · [LMX adapter: text.lm2:3276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3276)
 
-  Источник: [gb.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1525) · [LMX adapter: text.lm2:3277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3277)
+  Источник: [gb.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1525) · [LMX adapter: text.lm2:3276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3276)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_49cac947d39ce7ab).
 
@@ -868,12 +868,12 @@
       return: int
       run:
           caption :text.gb\gbString text.gb\string_make(os.memory\gb\heap_allocator() "Moon")
-          Standard\assert(caption != 0)
+          standard.assert(caption != 0)
           caption := text.gb\string_appendc(caption " base")
-          Standard\assert(caption != 0 && text.gb\string_length(caption) = 9)
-          Standard\assert(Standard\strcmp(caption "Moon base") = 0)
+          standard.assert(caption != 0 && text.gb\string_length(caption) = 9)
+          standard.assert(standard.strcmp(caption "Moon base") = 0)
           text.gb\string_free(caption)
-          Standard\puts("gb string = Moon base; length = 9")
+          standard.puts("gb string = Moon base; length = 9")
           return: 0
   ```
 
@@ -881,17 +881,17 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_gb_string_growth.lm3&lang=ru&ref=main#line-1)
 
-- [`text.string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3298)
+- [`text.string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3297)
 
-  **Форма вызова [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3298):**
+  **Форма вызова [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3297):**
 
   ```lm2
   text.gb\string_make_length(input_a input_str input_num_bytes)
   ```
 
-  **Реализация в заголовке:** [gb.h:6547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6547) · [LMX adapter: text.lm2:3289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3289)
+  **Реализация в заголовке:** [gb.h:6547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6547) · [LMX adapter: text.lm2:3288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3288)
 
-  Источник: [gb.h:1526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1526) · [LMX adapter: text.lm2:3289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3289)
+  Источник: [gb.h:1526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1526) · [LMX adapter: text.lm2:3288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3288)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d98125c1d20d1e5a).
 
@@ -899,17 +899,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3322)
+- [`text.string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3321)
 
-  **Форма вызова [`gb_string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3322):**
+  **Форма вызова [`gb_string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3321):**
 
   ```lm2
   text.gb\string_make_reserve(input_a input_capacity)
   ```
 
-  **Реализация в заголовке:** [gb.h:6521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6521) · [LMX adapter: text.lm2:3315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3315)
+  **Реализация в заголовке:** [gb.h:6521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6521) · [LMX adapter: text.lm2:3314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3314)
 
-  Источник: [gb.h:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1524) · [LMX adapter: text.lm2:3315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3315)
+  Источник: [gb.h:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1524) · [LMX adapter: text.lm2:3314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a43dbb961e55faa3).
 
@@ -917,17 +917,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_set`](../../docs/core_catalog/bindings/text.lm2#L3346)
+- [`text.string_set`](../../docs/core_catalog/bindings/text.lm2#L3345)
 
-  **Форма вызова [`gb_string_set`](../../docs/core_catalog/bindings/text.lm2#L3346):**
+  **Форма вызова [`gb_string_set`](../../docs/core_catalog/bindings/text.lm2#L3345):**
 
   ```lm2
   text.gb\string_set(input_str input_cstr)
   ```
 
-  **Реализация в заголовке:** [gb.h:6637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6637) · [LMX adapter: text.lm2:3339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3339)
+  **Реализация в заголовке:** [gb.h:6637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6637) · [LMX adapter: text.lm2:3338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3338)
 
-  Источник: [gb.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1538) · [LMX adapter: text.lm2:3339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3339)
+  Источник: [gb.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1538) · [LMX adapter: text.lm2:3338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3338)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d7619a4dec9efe60).
 
@@ -935,17 +935,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strlen`](../../docs/core_catalog/bindings/text.lm2#L3109)
+- [`text.strlen`](../../docs/core_catalog/bindings/text.lm2#L3108)
 
-  **Форма вызова [`gb_strlen`](../../docs/core_catalog/bindings/text.lm2#L3109):**
+  **Форма вызова [`gb_strlen`](../../docs/core_catalog/bindings/text.lm2#L3108):**
 
   ```lm2
   text.gb\strlen(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6085) · [LMX adapter: text.lm2:3104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3104)
+  **Реализация в заголовке:** [gb.h:6085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6085) · [LMX adapter: text.lm2:3103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3103)
 
-  Источник: [gb.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1366) · [LMX adapter: text.lm2:3104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3104)
+  Источник: [gb.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1366) · [LMX adapter: text.lm2:3103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a6600473b2590246).
 
@@ -953,17 +953,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strnlen`](../../docs/core_catalog/bindings/text.lm2#L3192)
+- [`text.strnlen`](../../docs/core_catalog/bindings/text.lm2#L3191)
 
-  **Форма вызова [`gb_strnlen`](../../docs/core_catalog/bindings/text.lm2#L3192):**
+  **Форма вызова [`gb_strnlen`](../../docs/core_catalog/bindings/text.lm2#L3191):**
 
   ```lm2
   text.gb\strnlen(input_str input_max_len)
   ```
 
-  **Реализация в заголовке:** [gb.h:6107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6107) · [LMX adapter: text.lm2:3185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3185)
+  **Реализация в заголовке:** [gb.h:6107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6107) · [LMX adapter: text.lm2:3184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3184)
 
-  Источник: [gb.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1367) · [LMX adapter: text.lm2:3185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3185)
+  Источник: [gb.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1367) · [LMX adapter: text.lm2:3184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3184)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ffb6610e92d49c9f).
 
@@ -971,17 +971,17 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strrev`](../../docs/core_catalog/bindings/text.lm2#L3517)
+- [`text.strrev`](../../docs/core_catalog/bindings/text.lm2#L3516)
 
-  **Форма вызова [`gb_strrev`](../../docs/core_catalog/bindings/text.lm2#L3517):**
+  **Форма вызова [`gb_strrev`](../../docs/core_catalog/bindings/text.lm2#L3516):**
 
   ```lm2
   text.gb\strrev(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6202) · [LMX adapter: text.lm2:3512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3512)
+  **Реализация в заголовке:** [gb.h:6202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6202) · [LMX adapter: text.lm2:3511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3511)
 
-  Источник: [gb.h:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1373) · [LMX adapter: text.lm2:3512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3512)
+  Источник: [gb.h:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1373) · [LMX adapter: text.lm2:3511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ff9f806096e28d68).
 
@@ -989,9 +989,9 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1355)
+- [`text.lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1354)
 
-  **Форма вызова [`lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1355):**
+  **Форма вызова [`lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1354):**
 
   ```lm2
   text.ea_libc\lmx_ea_strcoll(input_a input_b)
@@ -999,7 +999,7 @@
 
   **Реализация C:** [strcoll.c:3 (strcoll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcoll.c&lang=ru#line-3)
 
-  Источник: [lmx_ea_libc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-45) · [LMX adapter: text.lm2:1343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1343)
+  Источник: [lmx_ea_libc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-45) · [LMX adapter: text.lm2:1342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b424c41a817776bd).
 
@@ -1007,9 +1007,9 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1413)
+- [`text.lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1412)
 
-  **Форма вызова [`lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1413):**
+  **Форма вызова [`lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1412):**
 
   ```lm2
   text.ea_libc\lmx_ea_strlen(input_s)
@@ -1017,7 +1017,7 @@
 
   **Реализация C:** [strlen.c:77 (strlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrlen.c&lang=ru#line-77)
 
-  Источник: [lmx_ea_libc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-41) · [LMX adapter: text.lm2:1408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1408)
+  Источник: [lmx_ea_libc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-41) · [LMX adapter: text.lm2:1407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_0dafa6ac0fc5efb1).
 
@@ -1025,9 +1025,9 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1586)
+- [`text.lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1585)
 
-  **Форма вызова [`lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1586):**
+  **Форма вызова [`lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1585):**
 
   ```lm2
   text.ea_libc\lmx_ea_strnlen(input_s input_max_n)
@@ -1035,7 +1035,7 @@
 
   **Реализация C:** [strnlen.c:21 (strnlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnlen.c&lang=ru#line-21)
 
-  Источник: [lmx_ea_libc.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-42) · [LMX adapter: text.lm2:1579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1579)
+  Источник: [lmx_ea_libc.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-42) · [LMX adapter: text.lm2:1578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b65c4b69b25773d0).
 
@@ -1043,9 +1043,9 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1523)
+- [`text.lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1522)
 
-  **Форма вызова [`lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1523):**
+  **Форма вызова [`lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1522):**
 
   ```lm2
   text.ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
@@ -1053,7 +1053,7 @@
 
   **Реализация C:** [strnstr.c:48 (strnstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnstr.c&lang=ru#line-48)
 
-  Источник: [lmx_ea_libc.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-50) · [LMX adapter: text.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1515)
+  Источник: [lmx_ea_libc.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-50) · [LMX adapter: text.lm2:1514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1514)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b87fbb57672d5fc6).
 
@@ -1061,9 +1061,9 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1365)
+- [`text.lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1364)
 
-  **Форма вызова [`lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1365):**
+  **Форма вызова [`lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1364):**
 
   ```lm2
   text.ea_libc\lmx_ea_strpbrk(input_s input_accept)
@@ -1071,7 +1071,7 @@
 
   **Реализация C:** [strpbrk.c:3 (strpbrk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrpbrk.c&lang=ru#line-3)
 
-  Источник: [lmx_ea_libc.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-53) · [LMX adapter: text.lm2:1359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1359)
+  Источник: [lmx_ea_libc.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-53) · [LMX adapter: text.lm2:1358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1358)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_a052a2f5cfd18d9c).
 
@@ -1079,13 +1079,13 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3717)
+- [`text.lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3716)
 
   Интернировать string.
 
   **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова [`lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3717):**
+  **Форма вызова [`lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3716):**
 
   ```lm2
   text.libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
@@ -1105,7 +1105,7 @@
 
   **Реализация C:** [libwapcaplet.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-143)
 
-  Источник: [libwapcaplet.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-67) · [LMX adapter: text.lm2:3706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3706) · [libwapcaplet.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-90) · [LMX adapter: text.lm2:3706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3706)
+  Источник: [libwapcaplet.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-67) · [LMX adapter: text.lm2:3705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3705) · [libwapcaplet.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-90) · [LMX adapter: text.lm2:3705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3705)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_6ed903f5d6d05d4f).
 
@@ -1128,15 +1128,15 @@
       run:
           @text.libwapcaplet\lwc_string: first again upper
           equal :native_bool false
-          Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative.lwc_error_ok())
-          Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative.lwc_error_ok())
-          Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative.lwc_error_ok())
-          Standard\assert(first = again)
-          Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative.lwc_error_ok() && equal)
-          WapcapletNative.unref(first)
-          WapcapletNative.unref(again)
-          WapcapletNative.unref(upper)
-          Standard\puts("shared name: color; case-insensitive match")
+          standard.assert(text.lwc_intern_string("color", 5, @first) = netsurf_extra_libwapcaplet.lwc_error_ok())
+          standard.assert(text.lwc_intern_string("color", 5, @again) = netsurf_extra_libwapcaplet.lwc_error_ok())
+          standard.assert(text.lwc_intern_string("COLOR", 5, @upper) = netsurf_extra_libwapcaplet.lwc_error_ok())
+          standard.assert(first = again)
+          standard.assert(text.lwc_string_caseless_isequal(first, upper, @equal) = netsurf_extra_libwapcaplet.lwc_error_ok() && equal)
+          netsurf_extra_libwapcaplet.unref(first)
+          netsurf_extra_libwapcaplet.unref(again)
+          netsurf_extra_libwapcaplet.unref(upper)
+          standard.puts("shared name: color; case-insensitive match")
           return: 0
   ```
 
@@ -1144,11 +1144,11 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_wapcaplet_intern.lm3&lang=ru&ref=main#line-1)
 
-- [`text.lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3729)
+- [`text.lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3728)
 
   Переберите context и верните каждую string в нем.
 
-  **Форма вызова [`lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3729):**
+  **Форма вызова [`lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3728):**
 
   ```lm2
   text.libwapcaplet\lwc_iterate_strings(input_cb input_pw)
@@ -1165,7 +1165,7 @@
 
   **Реализация C:** [libwapcaplet.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-270)
 
-  Источник: [libwapcaplet.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-267) · [libwapcaplet.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-323) · [LMX adapter: text.lm2:3722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3722)
+  Источник: [libwapcaplet.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-267) · [libwapcaplet.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-323) · [LMX adapter: text.lm2:3721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_e1a5f51567a009c5).
 
@@ -1173,11 +1173,11 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3810)
+- [`text.lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3809)
 
   Уничтожьте необработанный lwc_string.
 
-  **Форма вызова [`lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3810):**
+  **Форма вызова [`lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3809):**
 
   ```lm2
   text.libwapcaplet\lwc_string_destroy(input_str)
@@ -1192,7 +1192,7 @@
 
   **Реализация C:** [libwapcaplet.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-187)
 
-  Источник: [libwapcaplet.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-170) · [LMX adapter: text.lm2:3805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3805) · [libwapcaplet.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-177) · [LMX adapter: text.lm2:3805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3805)
+  Источник: [libwapcaplet.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-170) · [LMX adapter: text.lm2:3804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3804) · [libwapcaplet.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-177) · [LMX adapter: text.lm2:3804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3804)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_5c3711198e4ab1eb).
 
@@ -1200,7 +1200,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3801)
+- [`text.lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3800)
 
   Увеличьте reference count на lwc_string.
 
@@ -1212,7 +1212,7 @@
     myobject->str = lwc_string_ref(myparent->str);
   ```
 
-  **Форма вызова [`lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3801):**
+  **Форма вызова [`lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3800):**
 
   ```lm2
   text.libwapcaplet\lwc_string_ref(input_str)
@@ -1227,9 +1227,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [libwapcaplet.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-140) · [LMX adapter: text.lm2:3794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3794)
+  **Реализация в заголовке:** [libwapcaplet.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-140) · [LMX adapter: text.lm2:3793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3793)
 
-  Источник: [libwapcaplet.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-119) · [LMX adapter: text.lm2:3794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3794) · [libwapcaplet.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-140) · [LMX adapter: text.lm2:3794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3794)
+  Источник: [libwapcaplet.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-119) · [LMX adapter: text.lm2:3793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3793) · [libwapcaplet.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-140) · [LMX adapter: text.lm2:3793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3793)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_2f48884dda930af0).
 
@@ -1270,13 +1270,13 @@ SharedName:
 | `str`, `src`, `haystack`, `needle` | Исходная строка или диапазон поиска. Haystack — просматриваемый текст, needle/pattern — искомая подстрока или шаблон. |
 | `ch`, `x`, `dest`, `src`, `add_len`, `hash`, `ret` | Проверяемый символ или исходная/целевая строка при изменении регистра; hash/ret получает результат соответствующего строкового запроса. |
 
-- [`text.isalnum`](../../docs/core_catalog/bindings/text.lm2#L8249)
+- [`text.isalnum`](../../docs/core_catalog/bindings/text.lm2#L8248)
 
   Запрос, является ли символ буквенным (буквой) или цифрой.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isalnum`](../../docs/core_catalog/bindings/text.lm2#L8249):**
+  **Форма вызова [`SDL_isalnum`](../../docs/core_catalog/bindings/text.lm2#L8248):**
 
   ```lm2
   text.sdl\isalnum(input_x)
@@ -1310,7 +1310,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-512)
 
-  Источник: [SDL_stdinc.h:2198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2198) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2211) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2198) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2211) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a9bfb391305fb3ac).
 
@@ -1318,13 +1318,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.isalpha`](../../docs/core_catalog/bindings/text.lm2#L8256)
+- [`text.isalpha`](../../docs/core_catalog/bindings/text.lm2#L8255)
 
   Запрос, является ли символ буквенным (буквой).
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isalpha`](../../docs/core_catalog/bindings/text.lm2#L8256):**
+  **Форма вызова [`SDL_isalpha`](../../docs/core_catalog/bindings/text.lm2#L8255):**
 
   ```lm2
   text.sdl\isalpha(input_x)
@@ -1358,7 +1358,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-511)
 
-  Источник: [SDL_stdinc.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2183) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2196) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2183) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2196) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e645c52567fb6a75).
 
@@ -1366,13 +1366,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.isblank`](../../docs/core_catalog/bindings/text.lm2#L8263)
+- [`text.isblank`](../../docs/core_catalog/bindings/text.lm2#L8262)
 
   Сообщите, если символ пуст (пробел или табуляция).
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isblank`](../../docs/core_catalog/bindings/text.lm2#L8263):**
+  **Форма вызова [`SDL_isblank`](../../docs/core_catalog/bindings/text.lm2#L8262):**
 
   ```lm2
   text.sdl\isblank(input_x)
@@ -1391,7 +1391,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-524)
 
-  Источник: [SDL_stdinc.h:2213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2213) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2226) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2213) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2226) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aefc4708b2ead90a).
 
@@ -1399,13 +1399,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8270)
+- [`text.iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8269)
 
   Сообщите, является ли персонаж управляющим персонажем.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8270):**
+  **Форма вызова [`SDL_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L8269):**
 
   ```lm2
   text.sdl\iscntrl(input_x)
@@ -1424,7 +1424,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-521)
 
-  Источник: [SDL_stdinc.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2228) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2241) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2228) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2241) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d3839f39892d142).
 
@@ -1432,13 +1432,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.isdigit`](../../docs/core_catalog/bindings/text.lm2#L8277)
+- [`text.isdigit`](../../docs/core_catalog/bindings/text.lm2#L8276)
 
   Сообщите, является ли символ числовой цифрой.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isdigit`](../../docs/core_catalog/bindings/text.lm2#L8277):**
+  **Форма вызова [`SDL_isdigit`](../../docs/core_catalog/bindings/text.lm2#L8276):**
 
   ```lm2
   text.sdl\isdigit(input_x)
@@ -1472,7 +1472,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-513)
 
-  Источник: [SDL_stdinc.h:2243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2243) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2256) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2243) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2256) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_49ec1769a1b6a84b).
 
@@ -1480,13 +1480,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.isgraph`](../../docs/core_catalog/bindings/text.lm2#L8284)
+- [`text.isgraph`](../../docs/core_catalog/bindings/text.lm2#L8283)
 
   Сообщает, является ли символ любым "printable", кроме пробела.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isgraph`](../../docs/core_catalog/bindings/text.lm2#L8284):**
+  **Форма вызова [`SDL_isgraph`](../../docs/core_catalog/bindings/text.lm2#L8283):**
 
   ```lm2
   text.sdl\isgraph(input_x)
@@ -1509,7 +1509,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-520)
 
-  Источник: [SDL_stdinc.h:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2362) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2381) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2362) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2381) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f69944795af7c45c).
 
@@ -1517,13 +1517,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.islower`](../../docs/core_catalog/bindings/text.lm2#L8291)
+- [`text.islower`](../../docs/core_catalog/bindings/text.lm2#L8290)
 
   Сообщить, если символ в нижнем регистре.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_islower`](../../docs/core_catalog/bindings/text.lm2#L8291):**
+  **Форма вызова [`SDL_islower`](../../docs/core_catalog/bindings/text.lm2#L8290):**
 
   ```lm2
   text.sdl\islower(input_x)
@@ -1542,7 +1542,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-518)
 
-  Источник: [SDL_stdinc.h:2328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2328) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2341) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2328) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2341) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dce6d7d93f491222).
 
@@ -1550,13 +1550,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.isprint`](../../docs/core_catalog/bindings/text.lm2#L8298)
+- [`text.isprint`](../../docs/core_catalog/bindings/text.lm2#L8297)
 
   Сообщите, если персонаж "printable".
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isprint`](../../docs/core_catalog/bindings/text.lm2#L8298):**
+  **Форма вызова [`SDL_isprint`](../../docs/core_catalog/bindings/text.lm2#L8297):**
 
   ```lm2
   text.sdl\isprint(input_x)
@@ -1577,7 +1577,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-519)
 
-  Источник: [SDL_stdinc.h:2343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2343) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2360) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2343) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2360) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0fb2598ea2d618c2).
 
@@ -1585,13 +1585,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.ispunct`](../../docs/core_catalog/bindings/text.lm2#L8305)
+- [`text.ispunct`](../../docs/core_catalog/bindings/text.lm2#L8304)
 
   Сообщить, является ли символ знаком препинания.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_ispunct`](../../docs/core_catalog/bindings/text.lm2#L8305):**
+  **Форма вызова [`SDL_ispunct`](../../docs/core_catalog/bindings/text.lm2#L8304):**
 
   ```lm2
   text.sdl\ispunct(input_x)
@@ -1613,7 +1613,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-515)
 
-  Источник: [SDL_stdinc.h:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2273) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2289) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2273) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2289) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_949dbb37f55efcb8).
 
@@ -1621,13 +1621,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.isspace`](../../docs/core_catalog/bindings/text.lm2#L8312)
+- [`text.isspace`](../../docs/core_catalog/bindings/text.lm2#L8311)
 
   Сообщить, является ли символ пробелом.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isspace`](../../docs/core_catalog/bindings/text.lm2#L8312):**
+  **Форма вызова [`SDL_isspace`](../../docs/core_catalog/bindings/text.lm2#L8311):**
 
   ```lm2
   text.sdl\isspace(input_x)
@@ -1668,7 +1668,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-516)
 
-  Источник: [SDL_stdinc.h:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2291) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2311) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2291) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2311) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_139e67dc32d16993).
 
@@ -1676,13 +1676,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.isupper`](../../docs/core_catalog/bindings/text.lm2#L8319)
+- [`text.isupper`](../../docs/core_catalog/bindings/text.lm2#L8318)
 
   Сообщите, если символ находится в верхнем регистре.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isupper`](../../docs/core_catalog/bindings/text.lm2#L8319):**
+  **Форма вызова [`SDL_isupper`](../../docs/core_catalog/bindings/text.lm2#L8318):**
 
   ```lm2
   text.sdl\isupper(input_x)
@@ -1701,7 +1701,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-517)
 
-  Источник: [SDL_stdinc.h:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2313) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2326) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2313) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2326) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b75543ca3c56666).
 
@@ -1709,13 +1709,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8326)
+- [`text.isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8325)
 
   Сообщает, является ли символ шестнадцатеричной цифрой.
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова [`SDL_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8326):**
+  **Форма вызова [`SDL_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L8325):**
 
   ```lm2
   text.sdl\isxdigit(input_x)
@@ -1749,7 +1749,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-514)
 
-  Источник: [SDL_stdinc.h:2258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2258) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2271) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2258) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2271) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0462f057799f0c6).
 
@@ -1757,13 +1757,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8136)
+- [`text.strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8135)
 
   Найдите в string UTF-8  первый instance определенной подстроки без учета регистра.
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8136):**
+  **Форма вызова [`SDL_strcasestr`](../../docs/core_catalog/bindings/text.lm2#L8135):**
 
   ```lm2
   text.sdl\strcasestr(input_haystack input_needle)
@@ -1786,7 +1786,7 @@ SharedName:
 
   **Реализация C:** [SDL_string.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1134)
 
-  Источник: [SDL_stdinc.h:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3336) · [LMX adapter: text.lm2:8128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8128) · [SDL_stdinc.h:3362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3362) · [LMX adapter: text.lm2:8128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8128)
+  Источник: [SDL_stdinc.h:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3336) · [LMX adapter: text.lm2:8127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8127) · [SDL_stdinc.h:3362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3362) · [LMX adapter: text.lm2:8127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e3d2b4d83ffb1f3c).
 
@@ -1794,13 +1794,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.tolower`](../../docs/core_catalog/bindings/text.lm2#L8333)
+- [`text.tolower`](../../docs/core_catalog/bindings/text.lm2#L8332)
 
   Преобразуйте строчные английские буквы ASCII в строчные.
 
   **Результат:** версия x в нижнем регистре или x, если преобразование недоступно.
 
-  **Форма вызова [`SDL_tolower`](../../docs/core_catalog/bindings/text.lm2#L8333):**
+  **Форма вызова [`SDL_tolower`](../../docs/core_catalog/bindings/text.lm2#L8332):**
 
   ```lm2
   text.sdl\tolower(input_x)
@@ -1836,7 +1836,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-523)
 
-  Источник: [SDL_stdinc.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2401) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2417) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2401) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2417) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fac8fd49f6cb5dbe).
 
@@ -1844,13 +1844,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.toupper`](../../docs/core_catalog/bindings/text.lm2#L8340)
+- [`text.toupper`](../../docs/core_catalog/bindings/text.lm2#L8339)
 
   Преобразуйте строчные английские буквы ASCII в прописные.
 
   **Результат:** версия x с заглавной буквы или x, если преобразование недоступно.
 
-  **Форма вызова [`SDL_toupper`](../../docs/core_catalog/bindings/text.lm2#L8340):**
+  **Форма вызова [`SDL_toupper`](../../docs/core_catalog/bindings/text.lm2#L8339):**
 
   ```lm2
   text.sdl\toupper(input_x)
@@ -1886,7 +1886,7 @@ SharedName:
 
   **Реализация C:** [SDL_stdlib.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-522)
 
-  Источник: [SDL_stdinc.h:2383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2383) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242) · [SDL_stdinc.h:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2399) · [LMX adapter: text.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8242)
+  Источник: [SDL_stdinc.h:2383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2383) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241) · [SDL_stdinc.h:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2399) · [LMX adapter: text.lm2:8241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_46fb09b6926885c5).
 
@@ -1894,13 +1894,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L934)
+- [`text.collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L933)
 
   Удалить все пробелы из string
 
   **Результат:** pointer на нулевой ограничитель целевой string.
 
-  **Форма вызова [`apr_collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L934):**
+  **Форма вызова [`apr_collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L933):**
 
   ```lm2
   text.apr\collapse_spaces(input_dest input_src)
@@ -1908,7 +1908,7 @@ SharedName:
 
   **Реализация C:** [apr_cpystrn.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-220)
 
-  Источник: [apr_strings.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-210) · [LMX adapter: text.lm2:925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-925) · [apr_strings.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-217) · [LMX adapter: text.lm2:925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-925)
+  Источник: [apr_strings.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-210) · [LMX adapter: text.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-924) · [apr_strings.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-217) · [LMX adapter: text.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-924)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ac42ff0a28855383).
 
@@ -1916,19 +1916,19 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3526)
+- [`text.str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3525)
 
   Только ASCII
 
-  **Форма вызова [`gb_str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3526):**
+  **Форма вызова [`gb_str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3525):**
 
   ```lm2
   text.gb\str_to_lower(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6068) · [LMX adapter: text.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3521)
+  **Реализация в заголовке:** [gb.h:6068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6068) · [LMX adapter: text.lm2:3520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3520)
 
-  Источник: [gb.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1362) · [LMX adapter: text.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3521) · [gb.h:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1363) · [LMX adapter: text.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3521)
+  Источник: [gb.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1362) · [LMX adapter: text.lm2:3520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3520) · [gb.h:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1363) · [LMX adapter: text.lm2:3520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ae75548ca9d4ef6b).
 
@@ -1936,17 +1936,17 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3531)
+- [`text.str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3530)
 
-  **Форма вызова [`gb_str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3531):**
+  **Форма вызова [`gb_str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3530):**
 
   ```lm2
   text.gb\str_to_upper(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6076) · [LMX adapter: text.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3521)
+  **Реализация в заголовке:** [gb.h:6076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6076) · [LMX adapter: text.lm2:3520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3520)
 
-  Источник: [gb.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1364) · [LMX adapter: text.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3521)
+  Источник: [gb.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1364) · [LMX adapter: text.lm2:3520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2aa812a11733b99e).
 
@@ -1954,17 +1954,17 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3157)
+- [`text.string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3156)
 
-  **Форма вызова [`gb_string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3157):**
+  **Форма вызова [`gb_string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3156):**
 
   ```lm2
   text.gb\string_available_space(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6583) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3147)
+  **Реализация в заголовке:** [gb.h:6583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6583) · [LMX adapter: text.lm2:3146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3146)
 
-  Источник: [gb.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1531) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3147)
+  Источник: [gb.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1531) · [LMX adapter: text.lm2:3146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_78e6105312da72fc).
 
@@ -1972,17 +1972,17 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3406)
+- [`text.string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3405)
 
-  **Форма вызова [`gb_string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3406):**
+  **Форма вызова [`gb_string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3405):**
 
   ```lm2
   text.gb\string_make_space_for(input_str input_add_len)
   ```
 
-  **Реализация в заголовке:** [gb.h:6655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6655) · [LMX adapter: text.lm2:3399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3399)
+  **Реализация в заголовке:** [gb.h:6655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6655) · [LMX adapter: text.lm2:3398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3398)
 
-  Источник: [gb.h:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1539) · [LMX adapter: text.lm2:3399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3399)
+  Источник: [gb.h:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1539) · [LMX adapter: text.lm2:3398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_13fffaa52c3e8748).
 
@@ -1990,9 +1990,9 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1423)
+- [`text.lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1422)
 
-  **Форма вызова [`lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1423):**
+  **Форма вызова [`lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1422):**
 
   ```lm2
   text.ea_libc\lmx_ea_isalnum(input_ch)
@@ -2000,7 +2000,7 @@ SharedName:
 
   **Реализация C:** [isalnum.c:5 (isalnum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalnum.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-18) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-18) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_e5bc4b24504078cb).
 
@@ -2008,9 +2008,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1428)
+- [`text.lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1427)
 
-  **Форма вызова [`lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1428):**
+  **Форма вызова [`lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1427):**
 
   ```lm2
   text.ea_libc\lmx_ea_isalpha(input_ch)
@@ -2018,7 +2018,7 @@ SharedName:
 
   **Реализация C:** [isalpha.c:5 (isalpha)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalpha.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-19) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-19) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_3b4535afa504ce1c).
 
@@ -2026,9 +2026,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1433)
+- [`text.lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1432)
 
-  **Форма вызова [`lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1433):**
+  **Форма вызова [`lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1432):**
 
   ```lm2
   text.ea_libc\lmx_ea_isascii(input_ch)
@@ -2036,7 +2036,7 @@ SharedName:
 
   **Реализация C:** [isascii.c:5 (isascii)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisascii.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-20) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-20) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_cd2e82028847f303).
 
@@ -2044,9 +2044,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1438)
+- [`text.lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1437)
 
-  **Форма вызова [`lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1438):**
+  **Форма вызова [`lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1437):**
 
   ```lm2
   text.ea_libc\lmx_ea_isblank(input_ch)
@@ -2054,7 +2054,7 @@ SharedName:
 
   **Реализация C:** [isblank.c:5 (isblank)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisblank.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-21) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-21) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_387a25d37a5c0768).
 
@@ -2062,9 +2062,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1443)
+- [`text.lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1442)
 
-  **Форма вызова [`lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1443):**
+  **Форма вызова [`lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1442):**
 
   ```lm2
   text.ea_libc\lmx_ea_iscntrl(input_ch)
@@ -2072,7 +2072,7 @@ SharedName:
 
   **Реализация C:** [iscntrl.c:5 (iscntrl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fiscntrl.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-22) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-22) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_68c5efc446c2355c).
 
@@ -2080,9 +2080,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1448)
+- [`text.lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1447)
 
-  **Форма вызова [`lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1448):**
+  **Форма вызова [`lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1447):**
 
   ```lm2
   text.ea_libc\lmx_ea_isdigit(input_ch)
@@ -2090,7 +2090,7 @@ SharedName:
 
   **Реализация C:** [isdigit.c:5 (isdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisdigit.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-23) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-23) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_9a2aed75c5c48fc4).
 
@@ -2098,9 +2098,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1453)
+- [`text.lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1452)
 
-  **Форма вызова [`lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1453):**
+  **Форма вызова [`lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1452):**
 
   ```lm2
   text.ea_libc\lmx_ea_isgraph(input_ch)
@@ -2108,7 +2108,7 @@ SharedName:
 
   **Реализация C:** [isgraph.c:5 (isgraph)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisgraph.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-24) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-24) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_88d2a49b6601dc3d).
 
@@ -2116,9 +2116,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1458)
+- [`text.lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1457)
 
-  **Форма вызова [`lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1458):**
+  **Форма вызова [`lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1457):**
 
   ```lm2
   text.ea_libc\lmx_ea_islower(input_ch)
@@ -2126,7 +2126,7 @@ SharedName:
 
   **Реализация C:** [islower.c:5 (islower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fislower.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-25) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-25) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_dae5ed49158f2718).
 
@@ -2134,9 +2134,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1463)
+- [`text.lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1462)
 
-  **Форма вызова [`lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1463):**
+  **Форма вызова [`lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1462):**
 
   ```lm2
   text.ea_libc\lmx_ea_isprint(input_ch)
@@ -2144,7 +2144,7 @@ SharedName:
 
   **Реализация C:** [isprint.c:5 (isprint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisprint.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-26) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-26) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_444249b92f83877b).
 
@@ -2152,9 +2152,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1468)
+- [`text.lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1467)
 
-  **Форма вызова [`lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1468):**
+  **Форма вызова [`lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1467):**
 
   ```lm2
   text.ea_libc\lmx_ea_ispunct(input_ch)
@@ -2162,7 +2162,7 @@ SharedName:
 
   **Реализация C:** [ispunct.c:5 (ispunct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fispunct.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-27) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-27) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_4837bc69ae28d6db).
 
@@ -2170,9 +2170,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1473)
+- [`text.lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1472)
 
-  **Форма вызова [`lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1473):**
+  **Форма вызова [`lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1472):**
 
   ```lm2
   text.ea_libc\lmx_ea_isspace(input_ch)
@@ -2180,7 +2180,7 @@ SharedName:
 
   **Реализация C:** [isspace.c:5 (isspace)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisspace.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-28) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-28) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_70b7e7aaec43040c).
 
@@ -2188,9 +2188,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1478)
+- [`text.lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1477)
 
-  **Форма вызова [`lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1478):**
+  **Форма вызова [`lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1477):**
 
   ```lm2
   text.ea_libc\lmx_ea_isupper(input_ch)
@@ -2198,7 +2198,7 @@ SharedName:
 
   **Реализация C:** [isupper.c:5 (isupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisupper.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-29) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-29) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_c06fee2119988cf1).
 
@@ -2206,9 +2206,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1483)
+- [`text.lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1482)
 
-  **Форма вызова [`lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1483):**
+  **Форма вызова [`lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1482):**
 
   ```lm2
   text.ea_libc\lmx_ea_isxdigit(input_ch)
@@ -2216,7 +2216,7 @@ SharedName:
 
   **Реализация C:** [isxdigit.c:5 (isxdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisxdigit.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-30) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-30) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_a0ad1e46f99deb5a).
 
@@ -2224,9 +2224,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1488)
+- [`text.lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1487)
 
-  **Форма вызова [`lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1488):**
+  **Форма вызова [`lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1487):**
 
   ```lm2
   text.ea_libc\lmx_ea_toascii(input_ch)
@@ -2234,7 +2234,7 @@ SharedName:
 
   **Реализация C:** [toascii.c:5 (toascii)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoascii.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-31) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-31) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_83bf3228014ee731).
 
@@ -2242,9 +2242,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1493)
+- [`text.lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1492)
 
-  **Форма вызова [`lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1493):**
+  **Форма вызова [`lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1492):**
 
   ```lm2
   text.ea_libc\lmx_ea_tolower(input_ch)
@@ -2252,7 +2252,7 @@ SharedName:
 
   **Реализация C:** [tolower.c:5 (tolower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftolower.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-32) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-32) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_5ade8e04ec5676be).
 
@@ -2260,9 +2260,9 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1498)
+- [`text.lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1497)
 
-  **Форма вызова [`lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1498):**
+  **Форма вызова [`lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1497):**
 
   ```lm2
   text.ea_libc\lmx_ea_toupper(input_ch)
@@ -2270,7 +2270,7 @@ SharedName:
 
   **Реализация C:** [toupper.c:5 (toupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoupper.c&lang=ru#line-5)
 
-  Источник: [lmx_ea_libc.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-33) · [LMX adapter: text.lm2:1418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1418)
+  Источник: [lmx_ea_libc.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-33) · [LMX adapter: text.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_d2556c868cc855f7).
 
@@ -2278,21 +2278,21 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3743)
+- [`text.lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3742)
 
   Получите хэш-значение для безрегистрового содержимого string.
 
   **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова [`lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3743):**
+  **Форма вызова [`lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3742):**
 
   ```lm2
   text.libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
   ```
 
-  **Реализация в заголовке:** [libwapcaplet.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-308) · [LMX adapter: text.lm2:3734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3734)
+  **Реализация в заголовке:** [libwapcaplet.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-308) · [LMX adapter: text.lm2:3733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3733)
 
-  Источник: [libwapcaplet.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-300) · [LMX adapter: text.lm2:3734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3734) · [libwapcaplet.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-308) · [LMX adapter: text.lm2:3734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3734)
+  Источник: [libwapcaplet.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-300) · [LMX adapter: text.lm2:3733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3733) · [libwapcaplet.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-308) · [LMX adapter: text.lm2:3733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3733)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_7995c4ac604c4f7b).
 
@@ -2300,13 +2300,13 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3772)
+- [`text.lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3771)
 
   Получите строчную букву lwc_string от заданного lwc_string.
 
   **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова [`lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3772):**
+  **Форма вызова [`lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3771):**
 
   ```lm2
   text.libwapcaplet\lwc_string_tolower(input_str input_ret)
@@ -2314,7 +2314,7 @@ SharedName:
 
   **Реализация C:** [libwapcaplet.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-168)
 
-  Источник: [libwapcaplet.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-109) · [LMX adapter: text.lm2:3763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3763) · [libwapcaplet.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-117) · [LMX adapter: text.lm2:3763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3763)
+  Источник: [libwapcaplet.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-109) · [LMX adapter: text.lm2:3762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3762) · [libwapcaplet.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-117) · [LMX adapter: text.lm2:3762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3762)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_f0ca87d2c53bdd5c).
 
@@ -2333,13 +2333,13 @@ SharedName:
 | `n`, `maxlen`, `len` | Длина данных либо ёмкость назначения. Для байтовых строк единица — байт; bounded-методы читают/пишут не больше указанной границы. |
 | `str1`, `str2`, `c`, `a`, `b`, `s1`, `s2`, `matchlength` | Сравниваемые строки, искомый символ или множество разрешённых/запрещённых символов. Flags выбирает режим сопоставления, matchlength получает длину найденного участка. |
 
-- [`text.strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8168)
+- [`text.strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8167)
 
   Сравните две string UTF-8  с нулевым завершением, без учета регистра.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8168):**
+  **Форма вызова [`SDL_strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L8167):**
 
   ```lm2
   text.sdl\strcasecmp(input_str1 input_str2)
@@ -2362,7 +2362,7 @@ SharedName:
 
   **Реализация C:** [SDL_string.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1381)
 
-  Источник: [SDL_stdinc.h:3886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3886) · [LMX adapter: text.lm2:8159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8159) · [SDL_stdinc.h:3912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3912) · [LMX adapter: text.lm2:8159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8159)
+  Источник: [SDL_stdinc.h:3886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3886) · [LMX adapter: text.lm2:8158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8158) · [SDL_stdinc.h:3912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3912) · [LMX adapter: text.lm2:8158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4c5412a4a933e780).
 
@@ -2370,13 +2370,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strchr`](../../docs/core_catalog/bindings/text.lm2#L8408)
+- [`text.strchr`](../../docs/core_catalog/bindings/text.lm2#L8407)
 
   Найдите в string первый instance определенного byte.
 
   **Результат:** pointer на первый instance `c` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strchr`](../../docs/core_catalog/bindings/text.lm2#L8408):**
+  **Форма вызова [`SDL_strchr`](../../docs/core_catalog/bindings/text.lm2#L8407):**
 
   ```lm2
   text.sdl\strchr(input_str input_c)
@@ -2397,7 +2397,7 @@ SharedName:
 
   **Реализация C:** [SDL_string.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1067)
 
-  Источник: [SDL_stdinc.h:3254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3254) · [LMX adapter: text.lm2:8399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8399) · [SDL_stdinc.h:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3272) · [LMX adapter: text.lm2:8399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8399)
+  Источник: [SDL_stdinc.h:3254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3254) · [LMX adapter: text.lm2:8398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8398) · [SDL_stdinc.h:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3272) · [LMX adapter: text.lm2:8398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae8d062bc7667be0).
 
@@ -2405,13 +2405,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.sdl\strcmp`](../../docs/core_catalog/bindings/text.lm2#L8177)
+- [`text.sdl\strcmp`](../../docs/core_catalog/bindings/text.lm2#L8176)
 
   Сравните две string UTF-8  с нулевым завершением.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_strcmp`](../../docs/core_catalog/bindings/text.lm2#L8177):**
+  **Форма вызова [`SDL_strcmp`](../../docs/core_catalog/bindings/text.lm2#L8176):**
 
   ```lm2
   text.sdl\strcmp(input_str1 input_str2)
@@ -2430,7 +2430,7 @@ SharedName:
 
   **Реализация C:** [SDL_string.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1342)
 
-  Источник: [SDL_stdinc.h:3836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3836) · [LMX adapter: text.lm2:8159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8159) · [SDL_stdinc.h:3854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3854) · [LMX adapter: text.lm2:8159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8159)
+  Источник: [SDL_stdinc.h:3836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3836) · [LMX adapter: text.lm2:8158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8158) · [SDL_stdinc.h:3854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3854) · [LMX adapter: text.lm2:8158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bbd3656442acc778).
 
@@ -2438,13 +2438,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8384)
+- [`text.strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8383)
 
   Сравните две string UTF-8  без учета регистра, вплоть до количества byte.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8384):**
+  **Форма вызова [`SDL_strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L8383):**
 
   ```lm2
   text.sdl\strncasecmp(input_str1 input_str2 input_maxlen)
@@ -2472,7 +2472,7 @@ SharedName:
 
   **Реализация C:** [SDL_string.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1386)
 
-  Источник: [SDL_stdinc.h:3915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3915) · [LMX adapter: text.lm2:8373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8373) · [SDL_stdinc.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3952) · [LMX adapter: text.lm2:8373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8373)
+  Источник: [SDL_stdinc.h:3915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3915) · [LMX adapter: text.lm2:8372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8372) · [SDL_stdinc.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3952) · [LMX adapter: text.lm2:8372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_562063819a1d6e7e).
 
@@ -2480,13 +2480,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.sdl\strncmp`](../../docs/core_catalog/bindings/text.lm2#L8394)
+- [`text.sdl\strncmp`](../../docs/core_catalog/bindings/text.lm2#L8393)
 
   Сравните две string UTF-8  длиной до нескольких byte.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_strncmp`](../../docs/core_catalog/bindings/text.lm2#L8394):**
+  **Форма вызова [`SDL_strncmp`](../../docs/core_catalog/bindings/text.lm2#L8393):**
 
   ```lm2
   text.sdl\strncmp(input_str1 input_str2 input_maxlen)
@@ -2509,7 +2509,7 @@ SharedName:
 
   **Реализация C:** [SDL_string.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1361)
 
-  Источник: [SDL_stdinc.h:3856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3856) · [LMX adapter: text.lm2:8373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8373) · [SDL_stdinc.h:3884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3884) · [LMX adapter: text.lm2:8373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8373)
+  Источник: [SDL_stdinc.h:3856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3856) · [LMX adapter: text.lm2:8372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8372) · [SDL_stdinc.h:3884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3884) · [LMX adapter: text.lm2:8372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e444bc77700641b0).
 
@@ -2517,13 +2517,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strrchr`](../../docs/core_catalog/bindings/text.lm2#L8416)
+- [`text.strrchr`](../../docs/core_catalog/bindings/text.lm2#L8415)
 
   Найдите в string последний instance определенного byte.
 
   **Результат:** pointer на последний instance `c` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strrchr`](../../docs/core_catalog/bindings/text.lm2#L8416):**
+  **Форма вызова [`SDL_strrchr`](../../docs/core_catalog/bindings/text.lm2#L8415):**
 
   ```lm2
   text.sdl\strrchr(input_str input_c)
@@ -2544,7 +2544,7 @@ SharedName:
 
   **Реализация C:** [SDL_string.c:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1087)
 
-  Источник: [SDL_stdinc.h:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3274) · [LMX adapter: text.lm2:8399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8399) · [SDL_stdinc.h:3291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3291) · [LMX adapter: text.lm2:8399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8399)
+  Источник: [SDL_stdinc.h:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3274) · [LMX adapter: text.lm2:8398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8398) · [SDL_stdinc.h:3291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3291) · [LMX adapter: text.lm2:8398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_37898827164a8027).
 
@@ -2552,13 +2552,13 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strstr`](../../docs/core_catalog/bindings/text.lm2#L8144)
+- [`text.strstr`](../../docs/core_catalog/bindings/text.lm2#L8143)
 
   Найдите в string первый instance определенной подстроки.
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_strstr`](../../docs/core_catalog/bindings/text.lm2#L8144):**
+  **Форма вызова [`SDL_strstr`](../../docs/core_catalog/bindings/text.lm2#L8143):**
 
   ```lm2
   text.sdl\strstr(input_haystack input_needle)
@@ -2579,7 +2579,7 @@ SharedName:
 
   **Реализация C:** [SDL_string.c:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1125)
 
-  Источник: [SDL_stdinc.h:3293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3293) · [LMX adapter: text.lm2:8128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8128) · [SDL_stdinc.h:3311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3311) · [LMX adapter: text.lm2:8128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8128)
+  Источник: [SDL_stdinc.h:3293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3293) · [LMX adapter: text.lm2:8127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8127) · [SDL_stdinc.h:3311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3311) · [LMX adapter: text.lm2:8127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_abe86cc98825c506).
 
@@ -2587,11 +2587,11 @@ SharedName:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L216)
+- [`text.cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L215)
 
   Выполните сравнение двух string `atr1` и `atr2` без учета регистра, рассматривая значения верхнего и нижнего регистра буквенных символов стандарта 26 C/POSIX как эквивалентные. Расширенные латинские символы за пределами этого набора рассматриваются как уникальные октеты, независимо от текущей локали.
 
-  **Форма вызова [`apr_cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L216):**
+  **Форма вызова [`apr_cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L215):**
 
   ```lm2
   text.apr\cstr_casecmp(input_str1 input_str2)
@@ -2608,7 +2608,7 @@ SharedName:
 
   **Реализация C:** [apr_cstr.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-283)
 
-  Источник: [apr_cstr.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-149) · [LMX adapter: text.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-207) · [apr_cstr.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-161) · [LMX adapter: text.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-207)
+  Источник: [apr_cstr.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-149) · [LMX adapter: text.lm2:206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-206) · [apr_cstr.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-161) · [LMX adapter: text.lm2:206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_44941b95dfee448e).
 
@@ -2616,11 +2616,11 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L277)
+- [`text.cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L276)
 
   Выполните сравнение двух string `atr1` и `atr2` без учета регистра, рассматривая значения верхнего и нижнего регистра буквенных символов стандарта 26 C/POSIX как эквивалентные. Расширенные латинские символы за пределами этого набора рассматриваются как уникальные октеты, независимо от текущей локали.
 
-  **Форма вызова [`apr_cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L277):**
+  **Форма вызова [`apr_cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L276):**
 
   ```lm2
   text.apr\cstr_casecmpn(input_str1 input_str2 input_n)
@@ -2637,7 +2637,7 @@ SharedName:
 
   **Реализация C:** [apr_cstr.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-300)
 
-  Источник: [apr_cstr.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-163) · [LMX adapter: text.lm2:266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-266) · [apr_cstr.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-175) · [LMX adapter: text.lm2:266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-266)
+  Источник: [apr_cstr.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-163) · [LMX adapter: text.lm2:265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-265) · [apr_cstr.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-175) · [LMX adapter: text.lm2:265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-265)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_25c75f872f774a49).
 
@@ -2645,11 +2645,11 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L341)
+- [`text.cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L340)
 
   Возвращает `TRUE`, если `str` соответствует любому из элементов `list`, списка из нуля или более шаблонов glob.
 
-  **Форма вызова [`apr_cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L341):**
+  **Форма вызова [`apr_cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L340):**
 
   ```lm2
   text.apr\cstr_match_glob_list(input_str input_list)
@@ -2664,7 +2664,7 @@ SharedName:
 
   **Реализация C:** [apr_cstr.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-78)
 
-  Источник: [apr_cstr.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-99) · [LMX adapter: text.lm2:332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-332) · [apr_cstr.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-104) · [LMX adapter: text.lm2:332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-332)
+  Источник: [apr_cstr.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-99) · [LMX adapter: text.lm2:331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-331) · [apr_cstr.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-104) · [LMX adapter: text.lm2:331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-331)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_62136220c38a4d21).
 
@@ -2672,11 +2672,11 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L349)
+- [`text.cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L348)
 
   Возвращает `TRUE` тогда и только тогда, когда `str` точно соответствует любому из элементов `list.`.
 
-  **Форма вызова [`apr_cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L349):**
+  **Форма вызова [`apr_cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L348):**
 
   ```lm2
   text.apr\cstr_match_list(input_str input_list)
@@ -2691,7 +2691,7 @@ SharedName:
 
   **Реализация C:** [apr_cstr.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-94)
 
-  Источник: [apr_cstr.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-107) · [LMX adapter: text.lm2:332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-332) · [apr_cstr.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-111) · [LMX adapter: text.lm2:332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-332)
+  Источник: [apr_cstr.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-107) · [LMX adapter: text.lm2:331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-331) · [apr_cstr.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-111) · [LMX adapter: text.lm2:331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-331)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a7de0f68b5cca661).
 
@@ -2699,11 +2699,11 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.fnmatch`](../../docs/core_catalog/bindings/text.lm2#L294)
+- [`text.fnmatch`](../../docs/core_catalog/bindings/text.lm2#L293)
 
   Попробуйте сопоставить string с заданным шаблоном, верните APR_SUCCESS, если соответствует, иначе верните APR_FNM_NOMATCH. Обратите внимание, что не существует такого понятия, как незаконный шаблон.
 
-  **Форма вызова [`apr_fnmatch`](../../docs/core_catalog/bindings/text.lm2#L294):**
+  **Форма вызова [`apr_fnmatch`](../../docs/core_catalog/bindings/text.lm2#L293):**
 
   ```lm2
   text.apr\fnmatch(input_pattern input_strings input_flags)
@@ -2737,7 +2737,7 @@ SharedName:
 
   **Реализация C:** [apr_fnmatch.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_fnmatch.c&lang=ru#line-194)
 
-  Источник: [apr_fnmatch.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-65) · [LMX adapter: text.lm2:282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-282) · [apr_fnmatch.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-120) · [LMX adapter: text.lm2:282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-282)
+  Источник: [apr_fnmatch.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-65) · [LMX adapter: text.lm2:281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-281) · [apr_fnmatch.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-120) · [LMX adapter: text.lm2:281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c503ed2843a35086).
 
@@ -2745,13 +2745,13 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L203)
+- [`text.fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L202)
 
   Определите, является ли данный шаблон регулярным выражением.
 
   **Результат:** ненулевое значение, если в шаблоне есть какие-либо символы-шарики
 
-  **Форма вызова [`apr_fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L203):**
+  **Форма вызова [`apr_fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L202):**
 
   ```lm2
   text.apr\fnmatch_test(input_pattern)
@@ -2770,7 +2770,7 @@ SharedName:
 
   **Реализация C:** [apr_fnmatch.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_fnmatch.c&lang=ru#line-405)
 
-  Источник: [apr_fnmatch.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-123) · [LMX adapter: text.lm2:196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-196) · [apr_fnmatch.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-128) · [LMX adapter: text.lm2:196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-196)
+  Источник: [apr_fnmatch.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-123) · [LMX adapter: text.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-195) · [apr_fnmatch.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-128) · [LMX adapter: text.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_02268407ea42fabc).
 
@@ -2778,13 +2778,13 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.match_glob`](../../docs/core_catalog/bindings/text.lm2#L368)
+- [`text.match_glob`](../../docs/core_catalog/bindings/text.lm2#L367)
 
   Найдите в каталоге все файлы, соответствующие указанному шаблону. Возвращенный array может быть пустым, даже если был возвращен APR_SUCCESS.
 
   **Результат:** APR_SUCCESS, если ошибок обработки не произошло, в противном случае error code APR.
 
-  **Форма вызова [`apr_match_glob`](../../docs/core_catalog/bindings/text.lm2#L368):**
+  **Форма вызова [`apr_match_glob`](../../docs/core_catalog/bindings/text.lm2#L367):**
 
   ```lm2
   text.apr\match_glob(input_dir_pattern input_result input_p)
@@ -2792,7 +2792,7 @@ SharedName:
 
   **Реализация C:** [apr_fnmatch.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_fnmatch.c&lang=ru#line-438)
 
-  Источник: [apr_fnmatch.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-130) · [LMX adapter: text.lm2:354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-354) · [apr_fnmatch.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-143) · [LMX adapter: text.lm2:354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-354)
+  Источник: [apr_fnmatch.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-130) · [LMX adapter: text.lm2:353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-353) · [apr_fnmatch.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=ru#line-143) · [LMX adapter: text.lm2:353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-353)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1b1e1cff6f6941f6).
 
@@ -2800,13 +2800,13 @@ SharedName:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L150)
+- [`text.strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L149)
 
   Выполните сравнение двух string в естественном порядке, игнорируя регистр string.
 
   **Результат:** Либо <0, 0, или >0.  Если первая string меньше второй, возвращается <0, если они эквивалентны, возвращается 0, а если первая string больше второй, возвращается >0.
 
-  **Форма вызова [`apr_strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L150):**
+  **Форма вызова [`apr_strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L149):**
 
   ```lm2
   text.apr\strnatcasecmp(input_a input_b)
@@ -2814,7 +2814,7 @@ SharedName:
 
   **Реализация C:** [apr_strnatcmp.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strnatcmp.c&lang=ru#line-146)
 
-  Источник: [apr_strings.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-78) · [LMX adapter: text.lm2:141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-141) · [apr_strings.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-87) · [LMX adapter: text.lm2:141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-141)
+  Источник: [apr_strings.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-78) · [LMX adapter: text.lm2:140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-140) · [apr_strings.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-87) · [LMX adapter: text.lm2:140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_632ed7047bb42203).
 
@@ -2822,13 +2822,13 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L159)
+- [`text.strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L158)
 
   Выполните естественное сравнение двух string.
 
   **Результат:** Либо <0, 0, или >0.  Если первая string меньше второй, возвращается <0, если они эквивалентны, возвращается 0, а если первая string больше второй, возвращается >0.
 
-  **Форма вызова [`apr_strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L159):**
+  **Форма вызова [`apr_strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L158):**
 
   ```lm2
   text.apr\strnatcmp(input_a input_b)
@@ -2836,7 +2836,7 @@ SharedName:
 
   **Реализация C:** [apr_strnatcmp.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strnatcmp.c&lang=ru#line-139)
 
-  Источник: [apr_strings.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-68) · [LMX adapter: text.lm2:141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-141) · [apr_strings.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-76) · [LMX adapter: text.lm2:141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-141)
+  Источник: [apr_strings.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-68) · [LMX adapter: text.lm2:140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-140) · [apr_strings.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-76) · [LMX adapter: text.lm2:140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f4e856cdebc56894).
 
@@ -2844,17 +2844,17 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strcmp`](../../docs/core_catalog/bindings/text.lm2#L3080)
+- [`text.strcmp`](../../docs/core_catalog/bindings/text.lm2#L3079)
 
-  **Форма вызова [`gb_strcmp`](../../docs/core_catalog/bindings/text.lm2#L3080):**
+  **Форма вызова [`gb_strcmp`](../../docs/core_catalog/bindings/text.lm2#L3079):**
 
   ```lm2
   text.gb\strcmp(input_s1 input_s2)
   ```
 
-  **Реализация в заголовке:** [gb.h:6149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6149) · [LMX adapter: text.lm2:3074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3074)
+  **Реализация в заголовке:** [gb.h:6149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6149) · [LMX adapter: text.lm2:3073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3073)
 
-  Источник: [gb.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1368) · [LMX adapter: text.lm2:3074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3074)
+  Источник: [gb.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1368) · [LMX adapter: text.lm2:3073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3073)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1d5586ee8f9f0df3).
 
@@ -2862,17 +2862,17 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3143)
+- [`text.string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3142)
 
-  **Форма вызова [`gb_string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3143):**
+  **Форма вызова [`gb_string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3142):**
 
   ```lm2
   text.gb\string_are_equal(input_lhs input_rhs)
   ```
 
-  **Реализация в заголовке:** [gb.h:6691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6691) · [LMX adapter: text.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3137)
+  **Реализация в заголовке:** [gb.h:6691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6691) · [LMX adapter: text.lm2:3136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3136)
 
-  Источник: [gb.h:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1541) · [LMX adapter: text.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3137)
+  Источник: [gb.h:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1541) · [LMX adapter: text.lm2:3136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8697b21451608327).
 
@@ -2880,17 +2880,17 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strncmp`](../../docs/core_catalog/bindings/text.lm2#L3180)
+- [`text.strncmp`](../../docs/core_catalog/bindings/text.lm2#L3179)
 
-  **Форма вызова [`gb_strncmp`](../../docs/core_catalog/bindings/text.lm2#L3180):**
+  **Форма вызова [`gb_strncmp`](../../docs/core_catalog/bindings/text.lm2#L3179):**
 
   ```lm2
   text.gb\strncmp(input_s1 input_s2 input_len)
   ```
 
-  **Реализация в заголовке:** [gb.h:6217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6217) · [LMX adapter: text.lm2:3172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3172)
+  **Реализация в заголовке:** [gb.h:6217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6217) · [LMX adapter: text.lm2:3171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3171)
 
-  Источник: [gb.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1369) · [LMX adapter: text.lm2:3172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3172)
+  Источник: [gb.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1369) · [LMX adapter: text.lm2:3171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3171)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_608a47ff2673f4f5).
 
@@ -2898,9 +2898,9 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1535)
+- [`text.lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1534)
 
-  **Форма вызова [`lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1535):**
+  **Форма вызова [`lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1534):**
 
   ```lm2
   text.ea_libc\lmx_ea_strchr(input_s input_c)
@@ -2908,7 +2908,7 @@ SharedName:
 
   **Реализация C:** [strchr.c:7 (strchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchr.c&lang=ru#line-7)
 
-  Источник: [lmx_ea_libc.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-46) · [LMX adapter: text.lm2:1528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1528)
+  Источник: [lmx_ea_libc.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-46) · [LMX adapter: text.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_3a6fd19398f31ffe).
 
@@ -2916,9 +2916,9 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1541)
+- [`text.lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1540)
 
-  **Форма вызова [`lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1541):**
+  **Форма вызова [`lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1540):**
 
   ```lm2
   text.ea_libc\lmx_ea_strchrnul(input_s input_c)
@@ -2926,7 +2926,7 @@ SharedName:
 
   **Реализация C:** [strchrnul.c:13 (__strchrnul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchrnul.c&lang=ru#line-13)
 
-  Источник: [lmx_ea_libc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-47) · [LMX adapter: text.lm2:1528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1528)
+  Источник: [lmx_ea_libc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-47) · [LMX adapter: text.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_0d5d07337858b7a6).
 
@@ -2934,9 +2934,9 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1349)
+- [`text.lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1348)
 
-  **Форма вызова [`lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1349):**
+  **Форма вызова [`lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1348):**
 
   ```lm2
   text.ea_libc\lmx_ea_strcmp(input_a input_b)
@@ -2944,7 +2944,7 @@ SharedName:
 
   **Реализация C:** [strcmp.c:12 (strcmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcmp.c&lang=ru#line-12)
 
-  Источник: [lmx_ea_libc.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-43) · [LMX adapter: text.lm2:1343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1343)
+  Источник: [lmx_ea_libc.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-43) · [LMX adapter: text.lm2:1342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_f16b3223a7de23a8).
 
@@ -2952,9 +2952,9 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1395)
+- [`text.lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1394)
 
-  **Форма вызова [`lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1395):**
+  **Форма вызова [`lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1394):**
 
   ```lm2
   text.ea_libc\lmx_ea_strcspn(input_s input_reject)
@@ -2962,7 +2962,7 @@ SharedName:
 
   **Реализация C:** [strcspn.c:8 (strcspn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcspn.c&lang=ru#line-8)
 
-  Источник: [lmx_ea_libc.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-52) · [LMX adapter: text.lm2:1389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1389)
+  Источник: [lmx_ea_libc.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-52) · [LMX adapter: text.lm2:1388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1388)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_4b4594aaf822e48b).
 
@@ -2985,11 +2985,11 @@ SharedName:
       run:
           buffer :[]char "prefix:value"
           prefix :size_t text.ea_libc\lmx_ea_strcspn(@buffer[0] ":")
-          Standard\assert(prefix = 6)
+          standard.assert(prefix = 6)
           remaining :size_t (text.ea_libc\lmx_ea_strlen(@buffer[0]) - prefix)
-          Standard\assert(os.memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
-          Standard\assert(text.ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && Standard\strcmp(@buffer[0] "value") = 0)
-          Standard\puts("overlapping move: prefix:value -> value")
+          standard.assert(os.memory\ea_libc\lmx_ea_memmove(@buffer[0] @buffer[prefix + 1] remaining) = @buffer[0])
+          standard.assert(text.ea_libc\lmx_ea_strlen(@buffer[0]) = 5 && standard.strcmp(@buffer[0] "value") = 0)
+          standard.puts("overlapping move: prefix:value -> value")
           return: 0
   ```
 
@@ -2997,9 +2997,9 @@ SharedName:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ea_overlap_move.lm3&lang=ru&ref=main#line-1)
 
-- [`text.lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1511)
+- [`text.lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1510)
 
-  **Форма вызова [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1511):**
+  **Форма вызова [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1510):**
 
   ```lm2
   text.ea_libc\lmx_ea_strncmp(input_a input_b input_n)
@@ -3020,7 +3020,7 @@ SharedName:
 
   **Реализация C:** [strncmp.c:12 (strncmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrncmp.c&lang=ru#line-12)
 
-  Источник: [lmx_ea_libc.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-44) · [LMX adapter: text.lm2:1503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1503)
+  Источник: [lmx_ea_libc.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-44) · [LMX adapter: text.lm2:1502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1502)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_893acb003324ce93).
 
@@ -3028,9 +3028,9 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1547)
+- [`text.lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1546)
 
-  **Форма вызова [`lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1547):**
+  **Форма вызова [`lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1546):**
 
   ```lm2
   text.ea_libc\lmx_ea_strrchr(input_s input_c)
@@ -3038,7 +3038,7 @@ SharedName:
 
   **Реализация C:** [strrchr.c:7 (strrchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrrchr.c&lang=ru#line-7)
 
-  Источник: [lmx_ea_libc.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-48) · [LMX adapter: text.lm2:1528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1528)
+  Источник: [lmx_ea_libc.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-48) · [LMX adapter: text.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_fe23867f572ba5f5).
 
@@ -3046,9 +3046,9 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1375)
+- [`text.lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1374)
 
-  **Форма вызова [`lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1375):**
+  **Форма вызова [`lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1374):**
 
   ```lm2
   text.ea_libc\lmx_ea_strspn(input_s input_accept)
@@ -3056,7 +3056,7 @@ SharedName:
 
   **Реализация C:** [strspn.c:7 (strspn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrspn.c&lang=ru#line-7)
 
-  Источник: [lmx_ea_libc.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-51) · [LMX adapter: text.lm2:1369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1369)
+  Источник: [lmx_ea_libc.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-51) · [LMX adapter: text.lm2:1368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1368)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_4727878fa1459595).
 
@@ -3064,9 +3064,9 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1385)
+- [`text.lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1384)
 
-  **Форма вызова [`lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1385):**
+  **Форма вызова [`lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1384):**
 
   ```lm2
   text.ea_libc\lmx_ea_strstr(input_s input_needle)
@@ -3074,7 +3074,7 @@ SharedName:
 
   **Реализация C:** [strstr.c:38 (strstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrstr.c&lang=ru#line-38)
 
-  Источник: [lmx_ea_libc.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-49) · [LMX adapter: text.lm2:1379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1379)
+  Источник: [lmx_ea_libc.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-49) · [LMX adapter: text.lm2:1378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1378)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_aed8f20708db2b49).
 
@@ -3082,21 +3082,21 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3758)
+- [`text.lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3757)
 
   Проверьте, равны ли две интернированные string без учета регистра.
 
   **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова [`lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3758):**
+  **Форма вызова [`lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3757):**
 
   ```lm2
   text.libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
   ```
 
-  **Реализация в заголовке:** [libwapcaplet.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-243) · [LMX adapter: text.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3748)
+  **Реализация в заголовке:** [libwapcaplet.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-243) · [LMX adapter: text.lm2:3747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3747)
 
-  Источник: [libwapcaplet.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-233) · [LMX adapter: text.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3748) · [libwapcaplet.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-243) · [LMX adapter: text.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3748)
+  Источник: [libwapcaplet.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-233) · [LMX adapter: text.lm2:3747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3747) · [libwapcaplet.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-243) · [LMX adapter: text.lm2:3747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_f546403665630b2b).
 
@@ -3104,11 +3104,11 @@ SharedName:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.re_compile`](../../docs/core_catalog/bindings/text.lm2#L9339)
+- [`text.re_compile`](../../docs/core_catalog/bindings/text.lm2#L9338)
 
   Скомпилируйте шаблон string регулярного выражения в array regex_t.
 
-  **Форма вызова [`re_compile`](../../docs/core_catalog/bindings/text.lm2#L9339):**
+  **Форма вызова [`re_compile`](../../docs/core_catalog/bindings/text.lm2#L9338):**
 
   ```lm2
   text.tiny_regex_c\re_compile(input_pattern)
@@ -3128,7 +3128,7 @@ SharedName:
 
   **Реализация C:** [re.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-109)
 
-  Источник: [re.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-49) · [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9333) · [re.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-50) · [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9333)
+  Источник: [re.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-49) · [LMX adapter: text.lm2:9332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9332) · [re.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-50) · [LMX adapter: text.lm2:9332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9332)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.ru.md#method-capi_857e86208a906625).
 
@@ -3136,11 +3136,11 @@ SharedName:
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`text.re_match`](../../docs/core_catalog/bindings/text.lm2#L9353)
+- [`text.re_match`](../../docs/core_catalog/bindings/text.lm2#L9352)
 
   Найдите совпадения с шаблоном txt внутри текста (сначала скомпилируется автоматически).
 
-  **Форма вызова [`re_match`](../../docs/core_catalog/bindings/text.lm2#L9353):**
+  **Форма вызова [`re_match`](../../docs/core_catalog/bindings/text.lm2#L9352):**
 
   ```lm2
   text.tiny_regex_c\re_match(input_pattern input_text input_matchlength)
@@ -3169,7 +3169,7 @@ SharedName:
 
   **Реализация C:** [re.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-73)
 
-  Источник: [re.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-72) · [re.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-57) · [LMX adapter: text.lm2:9344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9344)
+  Источник: [re.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-72) · [re.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-57) · [LMX adapter: text.lm2:9343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.ru.md#method-capi_25f09bf8f4ed9160).
 
@@ -3196,10 +3196,10 @@ SharedName:
           int:
               length := 0
               offset := text.re_match(@pricePattern[0], input, @length)
-          Standard\assert(offset = 7 && length = 5)
-          Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
-          Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
-          Standard\puts("price: 12.50")
+          standard.assert(offset = 7 && length = 5)
+          standard.assert(standard.memcmp(@inputBytes[offset], "12.50", length) = 0)
+          standard.assert(standard.memcmp(@inputBytes[offset] "12.50" length) = 0)
+          standard.puts("price: 12.50")
           return: 0
   ```
 
@@ -3207,11 +3207,11 @@ SharedName:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm3&lang=ru&ref=main#line-1)
 
-- [`text.re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9368)
+- [`text.re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9367)
 
   Найдите совпадения скомпилированного шаблона внутри текста.
 
-  **Форма вызова [`re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9368):**
+  **Форма вызова [`re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9367):**
 
   ```lm2
   text.tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
@@ -3234,7 +3234,7 @@ SharedName:
 
   **Реализация C:** [re.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-78)
 
-  Источник: [re.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-53) · [LMX adapter: text.lm2:9358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9358) · [re.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-54) · [LMX adapter: text.lm2:9358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9358)
+  Источник: [re.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-53) · [LMX adapter: text.lm2:9357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9357) · [re.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-54) · [LMX adapter: text.lm2:9357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9357)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.ru.md#method-capi_c96d28a23380a292).
 
@@ -3262,12 +3262,12 @@ SharedName:
               extendedCode := "AB-123x\0"
           pattern :text.tiny_regex_c\re_t text.re_compile(@codePattern[0])
           length :int 0
-          Standard\assert(pattern != 0)
-          Standard\assert(text.re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
-          Standard\assert(text.re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
-          Standard\assert(text.re_matchp(pattern, @lowercaseCode[0], @length) = -1)
-          Standard\assert(text.re_matchp(pattern, @extendedCode[0], @length) = -1)
-          Standard\puts("codes: 2 accepted, 2 rejected")
+          standard.assert(pattern != 0)
+          standard.assert(text.re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+          standard.assert(text.re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+          standard.assert(text.re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+          standard.assert(text.re_matchp(pattern, @extendedCode[0], @length) = -1)
+          standard.puts("codes: 2 accepted, 2 rejected")
           return: 0
   ```
 
@@ -3310,13 +3310,13 @@ FindRun:
 | `n`, `maxlen`, `len`, `num_bytes`, `dst_size`, `dest_len` | Длина данных либо ёмкость назначения. Для байтовых строк единица — байт; bounded-методы читают/пишут не больше указанной границы. |
 | `dest`, `dst`, `src`, `other`, `src_a`, `src_a_len`, `src_b`, `src_b_len` | Назначение и источники копирования/соединения с длинами. Vec/nvec задаёт набор частей; sep_chars и chop_whitespace управляют разделением и обрезкой. |
 
-- [`text.strdup`](../../docs/core_catalog/bindings/text.lm2#L8226)
+- [`text.strdup`](../../docs/core_catalog/bindings/text.lm2#L8225)
 
   Выделить копию string.
 
   **Результат:** pointer на вновь выделенную string.
 
-  **Форма вызова [`SDL_strdup`](../../docs/core_catalog/bindings/text.lm2#L8226):**
+  **Форма вызова [`SDL_strdup`](../../docs/core_catalog/bindings/text.lm2#L8225):**
 
   ```lm2
   text.sdl\strdup(input_str)
@@ -3337,7 +3337,7 @@ FindRun:
 
   **Реализация C:** [SDL_string.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1008)
 
-  Источник: [SDL_stdinc.h:3148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3148) · [LMX adapter: text.lm2:8219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8219) · [SDL_stdinc.h:3164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3164) · [LMX adapter: text.lm2:8219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8219)
+  Источник: [SDL_stdinc.h:3148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3148) · [LMX adapter: text.lm2:8218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8218) · [SDL_stdinc.h:3164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3164) · [LMX adapter: text.lm2:8218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8218)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_61e0d5479bf73690).
 
@@ -3416,13 +3416,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strndup`](../../docs/core_catalog/bindings/text.lm2#L8530)
+- [`text.strndup`](../../docs/core_catalog/bindings/text.lm2#L8529)
 
   Выделите копию string длиной до n символов.
 
   **Результат:** pointer на вновь выделенную string.
 
-  **Форма вызова [`SDL_strndup`](../../docs/core_catalog/bindings/text.lm2#L8530):**
+  **Форма вызова [`SDL_strndup`](../../docs/core_catalog/bindings/text.lm2#L8529):**
 
   ```lm2
   text.sdl\strndup(input_str input_maxlen)
@@ -3445,7 +3445,7 @@ FindRun:
 
   **Реализация C:** [SDL_string.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1018)
 
-  Источник: [SDL_stdinc.h:3166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3166) · [LMX adapter: text.lm2:8521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8521) · [SDL_stdinc.h:3189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3189) · [LMX adapter: text.lm2:8521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8521)
+  Источник: [SDL_stdinc.h:3166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3166) · [LMX adapter: text.lm2:8520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8520) · [SDL_stdinc.h:3189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3189) · [LMX adapter: text.lm2:8520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bb4b97f2346d72da).
 
@@ -3453,13 +3453,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.cpystrn`](../../docs/core_catalog/bindings/text.lm2#L952)
+- [`text.cpystrn`](../../docs/core_catalog/bindings/text.lm2#L951)
 
   Скопируйте до dst_size символов из src в dst; не копирует терминатор NUL в src, но всегда завершает dst с помощью NUL, несмотря ни на что.
 
   **Результат:** pointer на признак конца NUL string назначения, dst
 
-  **Форма вызова [`apr_cpystrn`](../../docs/core_catalog/bindings/text.lm2#L952):**
+  **Форма вызова [`apr_cpystrn`](../../docs/core_catalog/bindings/text.lm2#L951):**
 
   ```lm2
   text.apr\cpystrn(input_dst input_src input_dst_size)
@@ -3477,7 +3477,7 @@ FindRun:
 
   **Реализация C:** [apr_cpystrn.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-46)
 
-  Источник: [apr_strings.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-185) · [LMX adapter: text.lm2:939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-939) · [apr_strings.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-207) · [LMX adapter: text.lm2:939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-939)
+  Источник: [apr_strings.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-185) · [LMX adapter: text.lm2:938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-938) · [apr_strings.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-207) · [LMX adapter: text.lm2:938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-938)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_19c1783d5f276695).
 
@@ -3485,11 +3485,11 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L456)
+- [`text.cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L455)
 
   Аналогично apr_cstr_split(), но добавляется к существующему `array` вместо создания нового. Выделите скопированные подстроки в `pool` (т. е. вызывающая сторона решает, передавать ли `array`->pool как `pool` или нет).
 
-  **Форма вызова [`apr_cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L456):**
+  **Форма вызова [`apr_cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L455):**
 
   ```lm2
   text.apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
@@ -3504,7 +3504,7 @@ FindRun:
 
   **Реализация C:** [apr_cstr.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-30)
 
-  Источник: [apr_cstr.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-86) · [LMX adapter: text.lm2:443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-443) · [apr_cstr.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-92) · [LMX adapter: text.lm2:443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-443)
+  Источник: [apr_cstr.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-86) · [LMX adapter: text.lm2:442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-442) · [apr_cstr.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-92) · [LMX adapter: text.lm2:442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-442)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fb196e7cfc44af2c).
 
@@ -3512,13 +3512,13 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.pmemdup`](../../docs/core_catalog/bindings/text.lm2#L786)
+- [`text.pmemdup`](../../docs/core_catalog/bindings/text.lm2#L785)
 
   Дублировать блок memory.
 
   **Результат:** Новый блок memory или NULL, если m == NULL.
 
-  **Форма вызова [`apr_pmemdup`](../../docs/core_catalog/bindings/text.lm2#L786):**
+  **Форма вызова [`apr_pmemdup`](../../docs/core_catalog/bindings/text.lm2#L785):**
 
   ```lm2
   text.apr\pmemdup(input_p input_m input_n)
@@ -3526,7 +3526,7 @@ FindRun:
 
   **Реализация C:** [apr_strings.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-112)
 
-  Источник: [apr_strings.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-127) · [LMX adapter: text.lm2:775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-775) · [apr_strings.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-135) · [LMX adapter: text.lm2:775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-775)
+  Источник: [apr_strings.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-127) · [LMX adapter: text.lm2:774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-774) · [apr_strings.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-135) · [LMX adapter: text.lm2:774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f54519932b76938a).
 
@@ -3552,13 +3552,13 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L869)
+- [`text.pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L868)
 
   Объединить несколько string, указанных в векторе в стиле writev.
 
   **Результат:** Новая string
 
-  **Форма вызова [`apr_pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L869):**
+  **Форма вызова [`apr_pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L868):**
 
   ```lm2
   text.apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
@@ -3566,7 +3566,7 @@ FindRun:
 
   **Реализация C:** [apr_strings.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-177)
 
-  Источник: [apr_strings.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-153) · [LMX adapter: text.lm2:856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-856) · [apr_strings.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-161) · [LMX adapter: text.lm2:856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-856)
+  Источник: [apr_strings.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-153) · [LMX adapter: text.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-855) · [apr_strings.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-161) · [LMX adapter: text.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-855)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5d4ac8c23534e143).
 
@@ -3574,13 +3574,13 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.pstrdup`](../../docs/core_catalog/bindings/text.lm2#L633)
+- [`text.pstrdup`](../../docs/core_catalog/bindings/text.lm2#L632)
 
   дублировать string в memory, выделенную из пула
 
   **Результат:** Новая string или NULL, если s == NULL.
 
-  **Форма вызова [`apr_pstrdup`](../../docs/core_catalog/bindings/text.lm2#L633):**
+  **Форма вызова [`apr_pstrdup`](../../docs/core_catalog/bindings/text.lm2#L632):**
 
   ```lm2
   text.apr\pstrdup(input_p input_s)
@@ -3588,7 +3588,7 @@ FindRun:
 
   **Реализация C:** [apr_strings.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-69)
 
-  Источник: [apr_strings.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-89) · [LMX adapter: text.lm2:624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-624) · [apr_strings.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-95) · [LMX adapter: text.lm2:624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-624)
+  Источник: [apr_strings.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-89) · [LMX adapter: text.lm2:623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-623) · [apr_strings.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-95) · [LMX adapter: text.lm2:623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_10bbc57a0873c1a0).
 
@@ -3596,13 +3596,13 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L651)
+- [`text.pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L650)
 
   Создайте string с нулевым завершением, скопировав последовательность символов и добавив нулевой byte. Это более быстрая альтернатива apr_pstrndup(), которую можно использовать, когда вы знаете, что дублируемая string действительно содержит 'n' или более символов. Если string может содержать меньше символов, используйте apr_pstrndup().
 
   **Результат:** Новая string или NULL, если s == NULL.
 
-  **Форма вызова [`apr_pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L651):**
+  **Форма вызова [`apr_pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L650):**
 
   ```lm2
   text.apr\pstrmemdup(input_p input_s input_n)
@@ -3610,7 +3610,7 @@ FindRun:
 
   **Реализация C:** [apr_strings.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-99)
 
-  Источник: [apr_strings.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-97) · [LMX adapter: text.lm2:638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-638) · [apr_strings.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-109) · [LMX adapter: text.lm2:638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-638)
+  Источник: [apr_strings.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-97) · [LMX adapter: text.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-637) · [apr_strings.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-109) · [LMX adapter: text.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_70c18b1ef91f5938).
 
@@ -3618,13 +3618,13 @@ FindRun:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`text.pstrndup`](../../docs/core_catalog/bindings/text.lm2#L662)
+- [`text.pstrndup`](../../docs/core_catalog/bindings/text.lm2#L661)
 
   Дублировать не более n символов string в memory, выделенную из пула; новая string будет завершаться NUL. Объем memory, выделенной из пула, равен длине возвращаемой string, включая терминатор NUL.
 
   **Результат:** Новая string или NULL, если s == NULL.
 
-  **Форма вызова [`apr_pstrndup`](../../docs/core_catalog/bindings/text.lm2#L662):**
+  **Форма вызова [`apr_pstrndup`](../../docs/core_catalog/bindings/text.lm2#L661):**
 
   ```lm2
   text.apr\pstrndup(input_p input_s input_n)
@@ -3632,7 +3632,7 @@ FindRun:
 
   **Реализация C:** [apr_strings.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-82)
 
-  Источник: [apr_strings.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-115) · [LMX adapter: text.lm2:638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-638) · [apr_strings.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-125) · [LMX adapter: text.lm2:638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-638)
+  Источник: [apr_strings.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-115) · [LMX adapter: text.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-637) · [apr_strings.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-125) · [LMX adapter: text.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3fc2951dc009fa86).
 
@@ -3640,17 +3640,17 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.str_concat`](../../docs/core_catalog/bindings/text.lm2#L3477)
+- [`text.str_concat`](../../docs/core_catalog/bindings/text.lm2#L3476)
 
-  **Форма вызова [`gb_str_concat`](../../docs/core_catalog/bindings/text.lm2#L3477):**
+  **Форма вызова [`gb_str_concat`](../../docs/core_catalog/bindings/text.lm2#L3476):**
 
   ```lm2
   text.gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
   ```
 
-  **Реализация в заголовке:** [gb.h:6284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6284) · [LMX adapter: text.lm2:3463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3463)
+  **Реализация в заголовке:** [gb.h:6284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6284) · [LMX adapter: text.lm2:3462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3462)
 
-  Источник: [gb.h:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1384) · [LMX adapter: text.lm2:3463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3463)
+  Источник: [gb.h:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1384) · [LMX adapter: text.lm2:3462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3462)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_767bad30d6031f5e).
 
@@ -3658,17 +3658,17 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strcpy`](../../docs/core_catalog/bindings/text.lm2#L3418)
+- [`text.strcpy`](../../docs/core_catalog/bindings/text.lm2#L3417)
 
-  **Форма вызова [`gb_strcpy`](../../docs/core_catalog/bindings/text.lm2#L3418):**
+  **Форма вызова [`gb_strcpy`](../../docs/core_catalog/bindings/text.lm2#L3417):**
 
   ```lm2
   text.gb\strcpy(input_dest input_source)
   ```
 
-  **Реализация в заголовке:** [gb.h:6156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6156) · [LMX adapter: text.lm2:3411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3411)
+  **Реализация в заголовке:** [gb.h:6156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6156) · [LMX adapter: text.lm2:3410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3410)
 
-  Источник: [gb.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1370) · [LMX adapter: text.lm2:3411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3411)
+  Источник: [gb.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1370) · [LMX adapter: text.lm2:3410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3410)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a552847d2b016ece).
 
@@ -3676,9 +3676,9 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3152)
+- [`text.string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3151)
 
-  **Форма вызова [`gb_string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3152):**
+  **Форма вызова [`gb_string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3151):**
 
   ```lm2
   text.gb\string_allocation_size(input_str)
@@ -3699,9 +3699,9 @@ FindRun:
 
   При вызове `run` получим значение типа `isize`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [gb.h:6685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6685) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3147)
+  **Реализация в заголовке:** [gb.h:6685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6685) · [LMX adapter: text.lm2:3146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3146)
 
-  Источник: [gb.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1540) · [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3147)
+  Источник: [gb.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1540) · [LMX adapter: text.lm2:3146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7ee94d32bf1689aa).
 
@@ -3709,17 +3709,17 @@ FindRun:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`text.string_append`](../../docs/core_catalog/bindings/text.lm2#L3394)
+- [`text.string_append`](../../docs/core_catalog/bindings/text.lm2#L3393)
 
-  **Форма вызова [`gb_string_append`](../../docs/core_catalog/bindings/text.lm2#L3394):**
+  **Форма вызова [`gb_string_append`](../../docs/core_catalog/bindings/text.lm2#L3393):**
 
   ```lm2
   text.gb\string_append(input_str input_other)
   ```
 
-  **Реализация в заголовке:** [gb.h:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6594) · [LMX adapter: text.lm2:3387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3387)
+  **Реализация в заголовке:** [gb.h:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6594) · [LMX adapter: text.lm2:3386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3386)
 
-  Источник: [gb.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1533) · [LMX adapter: text.lm2:3387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3387)
+  Источник: [gb.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1533) · [LMX adapter: text.lm2:3386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3386)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7e4aad9d53d1a70b).
 
@@ -3741,17 +3741,17 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3382)
+- [`text.string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3381)
 
-  **Форма вызова [`gb_string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3382):**
+  **Форма вызова [`gb_string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3381):**
 
   ```lm2
   text.gb\string_append_length(input_str input_other input_num_bytes)
   ```
 
-  **Реализация в заголовке:** [gb.h:6596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6596) · [LMX adapter: text.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3373)
+  **Реализация в заголовке:** [gb.h:6596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6596) · [LMX adapter: text.lm2:3372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3372)
 
-  Источник: [gb.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1534) · [LMX adapter: text.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3373)
+  Источник: [gb.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1534) · [LMX adapter: text.lm2:3372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_606c6d997b2cd81f).
 
@@ -3759,17 +3759,17 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3368)
+- [`text.string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3367)
 
-  **Форма вызова [`gb_string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3368):**
+  **Форма вызова [`gb_string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3367):**
 
   ```lm2
   text.gb\string_appendc(input_str input_other)
   ```
 
-  **Реализация в заголовке:** [gb.h:6612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6612) · [LMX adapter: text.lm2:3361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3361)
+  **Реализация в заголовке:** [gb.h:6612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6612) · [LMX adapter: text.lm2:3360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3360)
 
-  Источник: [gb.h:1535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1535) · [LMX adapter: text.lm2:3361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3361)
+  Источник: [gb.h:1535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1535) · [LMX adapter: text.lm2:3360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3360)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1a8916caeac40b05).
 
@@ -3777,17 +3777,17 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3310)
+- [`text.string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3309)
 
-  **Форма вызова [`gb_string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3310):**
+  **Форма вызова [`gb_string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3309):**
 
   ```lm2
   text.gb\string_duplicate(input_a input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6578) · [LMX adapter: text.lm2:3303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3303)
+  **Реализация в заголовке:** [gb.h:6578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6578) · [LMX adapter: text.lm2:3302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3302)
 
-  Источник: [gb.h:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1528) · [LMX adapter: text.lm2:3303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3303)
+  Источник: [gb.h:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1528) · [LMX adapter: text.lm2:3302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3302)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f0ec5dc28dff3e1d).
 
@@ -3795,17 +3795,17 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_trim`](../../docs/core_catalog/bindings/text.lm2#L3357)
+- [`text.string_trim`](../../docs/core_catalog/bindings/text.lm2#L3356)
 
-  **Форма вызова [`gb_string_trim`](../../docs/core_catalog/bindings/text.lm2#L3357):**
+  **Форма вызова [`gb_string_trim`](../../docs/core_catalog/bindings/text.lm2#L3356):**
 
   ```lm2
   text.gb\string_trim(input_str input_cut_set)
   ```
 
-  **Реализация в заголовке:** [gb.h:6709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6709) · [LMX adapter: text.lm2:3350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3350)
+  **Реализация в заголовке:** [gb.h:6709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6709) · [LMX adapter: text.lm2:3349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3349)
 
-  Источник: [gb.h:1542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1542) · [LMX adapter: text.lm2:3350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3350)
+  Источник: [gb.h:1542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1542) · [LMX adapter: text.lm2:3349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3349)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_12c22550d462ce20).
 
@@ -3813,17 +3813,17 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3119)
+- [`text.string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3118)
 
-  **Форма вызова [`gb_string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3119):**
+  **Форма вызова [`gb_string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L3118):**
 
   ```lm2
   text.gb\string_trim_space(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6734) · [LMX adapter: text.lm2:3114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3114)
+  **Реализация в заголовке:** [gb.h:6734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6734) · [LMX adapter: text.lm2:3113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3113)
 
-  Источник: [gb.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1543) · [LMX adapter: text.lm2:3114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3114)
+  Источник: [gb.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1543) · [LMX adapter: text.lm2:3113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_40565e9e92a13e7c).
 
@@ -3831,17 +3831,17 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3458)
+- [`text.strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3457)
 
-  **Форма вызова [`gb_strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3458):**
+  **Форма вызова [`gb_strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3457):**
 
   ```lm2
   text.gb\strlcpy(input_dest input_source input_len)
   ```
 
-  **Реализация в заголовке:** [gb.h:6182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6182) · [LMX adapter: text.lm2:3449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3449)
+  **Реализация в заголовке:** [gb.h:6182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6182) · [LMX adapter: text.lm2:3448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3448)
 
-  Источник: [gb.h:1372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1372) · [LMX adapter: text.lm2:3449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3449)
+  Источник: [gb.h:1372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1372) · [LMX adapter: text.lm2:3448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0d1429514e532727).
 
@@ -3849,17 +3849,17 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strncpy`](../../docs/core_catalog/bindings/text.lm2#L3445)
+- [`text.strncpy`](../../docs/core_catalog/bindings/text.lm2#L3444)
 
-  **Форма вызова [`gb_strncpy`](../../docs/core_catalog/bindings/text.lm2#L3445):**
+  **Форма вызова [`gb_strncpy`](../../docs/core_catalog/bindings/text.lm2#L3444):**
 
   ```lm2
   text.gb\strncpy(input_dest input_source input_len)
   ```
 
-  **Реализация в заголовке:** [gb.h:6166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6166) · [LMX adapter: text.lm2:3436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3436)
+  **Реализация в заголовке:** [gb.h:6166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6166) · [LMX adapter: text.lm2:3435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3435)
 
-  Источник: [gb.h:1371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1371) · [LMX adapter: text.lm2:3436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3436)
+  Источник: [gb.h:1371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1371) · [LMX adapter: text.lm2:3435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3435)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_6a7064eff66fc27a).
 
@@ -3867,9 +3867,9 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1404)
+- [`text.lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1403)
 
-  **Форма вызова [`lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1404):**
+  **Форма вызова [`lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1403):**
 
   ```lm2
   text.ea_libc\lmx_ea_strdup(input_s)
@@ -3877,7 +3877,7 @@ FindRun:
 
   **Реализация C:** [strdup.c:42 (strdup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrdup.c&lang=ru#line-42)
 
-  Источник: [lmx_ea_libc.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-56) · [LMX adapter: text.lm2:1399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1399)
+  Источник: [lmx_ea_libc.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-56) · [LMX adapter: text.lm2:1398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_4c096699a7ad0c90).
 
@@ -3885,9 +3885,9 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1597)
+- [`text.lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1596)
 
-  **Форма вызова [`lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1597):**
+  **Форма вызова [`lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1596):**
 
   ```lm2
   text.ea_libc\lmx_ea_strndup(input_s input_n)
@@ -3895,7 +3895,7 @@ FindRun:
 
   **Реализация C:** [strndup.c:41 (strndup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrndup.c&lang=ru#line-41)
 
-  Источник: [lmx_ea_libc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-57) · [LMX adapter: text.lm2:1590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1590)
+  Источник: [lmx_ea_libc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-57) · [LMX adapter: text.lm2:1589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_af70e9b7496fadeb).
 
@@ -3903,13 +3903,13 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3789)
+- [`text.lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3788)
 
   Интернировать подстроку.
 
   **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова [`lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3789):**
+  **Форма вызова [`lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3788):**
 
   ```lm2
   text.libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
@@ -3924,7 +3924,7 @@ FindRun:
 
   **Реализация C:** [libwapcaplet.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-152)
 
-  Источник: [libwapcaplet.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-93) · [LMX adapter: text.lm2:3777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3777) · [libwapcaplet.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-105) · [LMX adapter: text.lm2:3777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3777)
+  Источник: [libwapcaplet.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-93) · [LMX adapter: text.lm2:3776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3776) · [libwapcaplet.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-105) · [LMX adapter: text.lm2:3776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3776)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_6572edc5705ca087).
 
@@ -3943,11 +3943,11 @@ FindRun:
 | `len`, `slen`, `srclen`, `bufsize` | Длина данных либо ёмкость назначения. Для байтовых строк единица — байт; bounded-методы читают/пишут не больше указанной границы. |
 | `escaped`, `colon`, `dest`, `quote`, `reserved`, `forbid`, `plus`, `partial` | Результат экранирования/разбора, символы и флаги выбранного формата. Sep задаёт разделитель, token_context/cont сохраняет позицию между вызовами разбиения. |
 
-- [`text.cstr_split`](../../docs/core_catalog/bindings/text.lm2#L310)
+- [`text.cstr_split`](../../docs/core_catalog/bindings/text.lm2#L309)
 
   Разделите `input` на подстроки, интерпретируя любой char из `sep` как разделитель token.
 
-  **Форма вызова [`apr_cstr_split`](../../docs/core_catalog/bindings/text.lm2#L310):**
+  **Форма вызова [`apr_cstr_split`](../../docs/core_catalog/bindings/text.lm2#L309):**
 
   ```lm2
   text.apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
@@ -3968,7 +3968,7 @@ FindRun:
 
   **Реализация C:** [apr_cstr.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-67)
 
-  Источник: [apr_cstr.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-65) · [LMX adapter: text.lm2:299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-299) · [apr_cstr.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-81) · [LMX adapter: text.lm2:299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-299)
+  Источник: [apr_cstr.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-65) · [LMX adapter: text.lm2:298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-298) · [apr_cstr.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-81) · [LMX adapter: text.lm2:298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-298)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_da04f6f860128155).
 
@@ -3976,11 +3976,11 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L383)
+- [`text.cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L382)
 
   Получите следующий token из `*str`, интерпретируя любой char из `sep` как разделитель token. Разделители в начале `str` будут пропущены. Возвращает pointer на начало первого token в `*str` или NULL, если token не осталось. Изменяет `str` таким образом, что следующий вызов вернет следующий token.
 
-  **Форма вызова [`apr_cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L383):**
+  **Форма вызова [`apr_cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L382):**
 
   ```lm2
   text.apr\cstr_tokenize(input_sep input_str)
@@ -3997,7 +3997,7 @@ FindRun:
 
   **Реализация C:** [apr_cstr.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-110)
 
-  Источник: [apr_cstr.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-114) · [LMX adapter: text.lm2:373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-373) · [apr_cstr.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-125) · [LMX adapter: text.lm2:373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-373)
+  Источник: [apr_cstr.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-114) · [LMX adapter: text.lm2:372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-372) · [apr_cstr.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-125) · [LMX adapter: text.lm2:372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a61220feb4e1dbd6).
 
@@ -4005,13 +4005,13 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1020)
+- [`text.escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1019)
 
   Экранирование управляющих символов в строке, как это выполняется командой оболочки 'echo'. Символы заменяются следующим образом: \`alert` (колокольчик), \`backspace`, \\f перевод с новой строки, \\n новая строка, \\r возврат каретки, \\t горизонтальная табуляция, \\v вертикальная табуляция, \\ обратная косая черта.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1020):**
+  **Форма вызова [`apr_escape_echo`](../../docs/core_catalog/bindings/text.lm2#L1019):**
 
   ```lm2
   text.apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
@@ -4028,7 +4028,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-831)
 
-  Источник: [apr_escape.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-303) · [LMX adapter: text.lm2:1003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1003) · [apr_escape.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-322) · [LMX adapter: text.lm2:1003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1003)
+  Источник: [apr_escape.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-303) · [LMX adapter: text.lm2:1002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1002) · [apr_escape.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-322) · [LMX adapter: text.lm2:1002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c75ccc117ee11c48).
 
@@ -4036,13 +4036,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1040)
+- [`text.escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1039)
 
   Примените кодировку объекта к string. Символы заменяются следующим образом: '<' становится '\<', '>'  становится '\>', '&'  становится '\&', кавычка double становится '\"", а одинарная кавычка становится '\''.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1040):**
+  **Форма вызова [`apr_escape_entity`](../../docs/core_catalog/bindings/text.lm2#L1039):**
 
   ```lm2
   text.apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
@@ -4057,7 +4057,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-526)
 
-  Источник: [apr_escape.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-237) · [LMX adapter: text.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1024) · [apr_escape.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-253) · [LMX adapter: text.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1024)
+  Источник: [apr_escape.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-237) · [LMX adapter: text.lm2:1023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1023) · [apr_escape.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-253) · [LMX adapter: text.lm2:1023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f75cd60bbac14859).
 
@@ -4065,13 +4065,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1136)
+- [`text.escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1135)
 
   Преобразование двоичных данных в шестнадцатеричную кодировку.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если string была NULL.
 
-  **Форма вызова [`apr_escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1136):**
+  **Форма вызова [`apr_escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1135):**
 
   ```lm2
   text.apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
@@ -4079,7 +4079,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-980)
 
-  Источник: [apr_escape.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-345) · [LMX adapter: text.lm2:1121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1121) · [apr_escape.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-354) · [LMX adapter: text.lm2:1121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1121)
+  Источник: [apr_escape.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-345) · [LMX adapter: text.lm2:1120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1120) · [apr_escape.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-354) · [LMX adapter: text.lm2:1120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9feb97c3afad6cd3).
 
@@ -4087,13 +4087,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1156)
+- [`text.escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1155)
 
   Примените экранирование LDAP к двоичным данным. Символы из RFC4514 и RFC4515 экранируются своими шестнадцатеричными эквивалентами.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если string была NULL.
 
-  **Форма вызова [`apr_escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1156):**
+  **Форма вызова [`apr_escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1155):**
 
   ```lm2
   text.apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
@@ -4101,7 +4101,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-1144)
 
-  Источник: [apr_escape.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-397) · [LMX adapter: text.lm2:1141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1141) · [apr_escape.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-408) · [LMX adapter: text.lm2:1141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1141)
+  Источник: [apr_escape.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-397) · [LMX adapter: text.lm2:1140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1140) · [apr_escape.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-408) · [LMX adapter: text.lm2:1140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ce0dbe7f794cfc9d).
 
@@ -4109,13 +4109,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.escape_path`](../../docs/core_catalog/bindings/text.lm2#L999)
+- [`text.escape_path`](../../docs/core_catalog/bindings/text.lm2#L998)
 
   Преобразует путь OS в URL зависимым от OS способом, как определено в RFC1808. Во всех случаях, если ':' встречается перед первым '/' в URL, перед URL должен быть префикс "./" (или ':' должен быть экранирован). В случае Unix это означает оставить '/' в покое, а в остальном делать то, что делает escape_path_segment(). По соображениям эффективности мы не используем escape_path_segment(), который предоставлен для справки. Опять же, RFC 1808  — это место, где этот материал определен.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_escape_path`](../../docs/core_catalog/bindings/text.lm2#L999):**
+  **Форма вызова [`apr_escape_path`](../../docs/core_catalog/bindings/text.lm2#L998):**
 
   ```lm2
   text.apr\escape_path(input_escaped input_path input_slen input_partial input_len)
@@ -4130,7 +4130,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-369)
 
-  Источник: [apr_escape.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-168) · [LMX adapter: text.lm2:981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-981) · [apr_escape.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-187) · [LMX adapter: text.lm2:981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-981)
+  Источник: [apr_escape.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-168) · [LMX adapter: text.lm2:980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-980) · [apr_escape.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-187) · [LMX adapter: text.lm2:980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-980)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1776000e12102593).
 
@@ -4138,13 +4138,13 @@ FindRun:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`text.escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1058)
+- [`text.escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1057)
 
   Выход из сегмента пути, как определено в RFC1808.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1058):**
+  **Форма вызова [`apr_escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L1057):**
 
   ```lm2
   text.apr\escape_path_segment(input_escaped input_str input_slen input_len)
@@ -4152,7 +4152,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-301)
 
-  Источник: [apr_escape.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-144) · [LMX adapter: text.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1045) · [apr_escape.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-154) · [LMX adapter: text.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1045)
+  Источник: [apr_escape.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-144) · [LMX adapter: text.lm2:1044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1044) · [apr_escape.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-154) · [LMX adapter: text.lm2:1044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_72e952d197f1cf64).
 
@@ -4160,13 +4160,13 @@ FindRun:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`text.escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1068)
+- [`text.escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1067)
 
   Выполните экранирование оболочки для предоставленной string.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1068):**
+  **Форма вызова [`apr_escape_shell`](../../docs/core_catalog/bindings/text.lm2#L1067):**
 
   ```lm2
   text.apr\escape_shell(input_escaped input_str input_slen input_len)
@@ -4181,7 +4181,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-41)
 
-  Источник: [apr_escape.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-73) · [LMX adapter: text.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1045) · [apr_escape.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-85) · [LMX adapter: text.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1045)
+  Источник: [apr_escape.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-73) · [LMX adapter: text.lm2:1044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1044) · [apr_escape.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-85) · [LMX adapter: text.lm2:1044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0460221c9d7632a6).
 
@@ -4189,13 +4189,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1078)
+- [`text.escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1077)
 
   Урленкодируйте string, как определено в http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1..
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или если движение было NULL.
 
-  **Форма вызова [`apr_escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1078):**
+  **Форма вызова [`apr_escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L1077):**
 
   ```lm2
   text.apr\escape_urlencoded(input_escaped input_str input_slen input_len)
@@ -4203,7 +4203,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-452)
 
-  Источник: [apr_escape.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-211) · [LMX adapter: text.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1045) · [apr_escape.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-222) · [LMX adapter: text.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1045)
+  Источник: [apr_escape.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-211) · [LMX adapter: text.lm2:1044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1044) · [apr_escape.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-222) · [LMX adapter: text.lm2:1044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bab85f5ed6b14f12).
 
@@ -4211,7 +4211,7 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.getopt`](../../docs/core_catalog/bindings/text.lm2#L477)
+- [`text.getopt`](../../docs/core_catalog/bindings/text.lm2#L476)
 
   Разберите параметры, инициализированные apr_getopt_init().
 
@@ -4219,7 +4219,7 @@ FindRun:
 
   APR_EOF -- Больше нет опций для анализа APR_BADCH -- Обнаружен неверный символ опции APR_BADARG -- За flag опции не следует argument APR_SUCCESS -- Найдена следующая опция.
 
-  **Форма вызова [`apr_getopt`](../../docs/core_catalog/bindings/text.lm2#L477):**
+  **Форма вызова [`apr_getopt`](../../docs/core_catalog/bindings/text.lm2#L476):**
 
   ```lm2
   text.apr\getopt(input_os input_opts input_option_ch input_option_arg)
@@ -4227,7 +4227,7 @@ FindRun:
 
   **Реализация C:** [getopt.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fgetopt.c&lang=ru#line-71)
 
-  Источник: [apr_getopt.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-106) · [LMX adapter: text.lm2:461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-461) · [apr_getopt.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-122) · [LMX adapter: text.lm2:461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-461)
+  Источник: [apr_getopt.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-106) · [LMX adapter: text.lm2:460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-460) · [apr_getopt.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-122) · [LMX adapter: text.lm2:460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-460)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cb3298ea05feb940).
 
@@ -4235,11 +4235,11 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1188)
+- [`text.getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1187)
 
   Инициализируйте argument для анализа с помощью apr_getopt(). argument 3 и 4 чаще всего представляют собой argc и argv из main(argc, argv). Параметр (*os)->errfn инициализируется значением fprintf(stderr..., но может быть переопределен.
 
-  **Форма вызова [`apr_getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1188):**
+  **Форма вызова [`apr_getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1187):**
 
   ```lm2
   text.apr\getopt_init(input_os input_cont input_argc input_argv)
@@ -4247,7 +4247,7 @@ FindRun:
 
   **Реализация C:** [getopt.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fgetopt.c&lang=ru#line-40)
 
-  Источник: [apr_getopt.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-94) · [LMX adapter: text.lm2:1175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1175) · [apr_getopt.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-103) · [LMX adapter: text.lm2:1175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1175)
+  Источник: [apr_getopt.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-94) · [LMX adapter: text.lm2:1174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1174) · [apr_getopt.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-103) · [LMX adapter: text.lm2:1174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2d9d7b53a30c3592).
 
@@ -4255,7 +4255,7 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.getopt_long`](../../docs/core_catalog/bindings/text.lm2#L504)
+- [`text.getopt_long`](../../docs/core_catalog/bindings/text.lm2#L503)
 
   Анализируйте параметры, инициализированные функцией apr_getopt_init(), принимая длинные параметры, начинающиеся с "--", в дополнение к односимвольным параметрам, начинающимся с "-".
 
@@ -4265,7 +4265,7 @@ FindRun:
 
   Когда возвращается APR_SUCCESS, os->ind возвращает index первого argument, не являющегося опцией.  В случае ошибки сообщение будет выведено на стандартный вывод, если для параметра os->err установлено значение 0.  Если для os->interleave установлено ненулевое значение, параметры могут идти после argument, а os->argv будет переставлен так, чтобы в конце оставались argument, не являющиеся параметрами (исходный argv не затрагивается).
 
-  **Форма вызова [`apr_getopt_long`](../../docs/core_catalog/bindings/text.lm2#L504):**
+  **Форма вызова [`apr_getopt_long`](../../docs/core_catalog/bindings/text.lm2#L503):**
 
   ```lm2
   text.apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
@@ -4273,7 +4273,7 @@ FindRun:
 
   **Реализация C:** [getopt.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fgetopt.c&lang=ru#line-200)
 
-  Источник: [apr_getopt.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-125) · [LMX adapter: text.lm2:482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-482) · [apr_getopt.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-150) · [LMX adapter: text.lm2:482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-482)
+  Источник: [apr_getopt.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-125) · [LMX adapter: text.lm2:481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-481) · [apr_getopt.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=ru#line-150) · [LMX adapter: text.lm2:481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-481)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0c1366c721fc4af2).
 
@@ -4281,11 +4281,11 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.password_get`](../../docs/core_catalog/bindings/text.lm2#L327)
+- [`text.password_get`](../../docs/core_catalog/bindings/text.lm2#L326)
 
   Отобразите приглашение и прочитайте пароль со стандартного ввода. Если введенный пароль необходимо обрезать, чтобы он поместился в предоставленный buffer, будет возвращен APR_ENAMETOOLONG. Обратите внимание, что параметр bufsize передается по ссылке без причины; его значение никогда не будет изменено function apr_password_get().
 
-  **Форма вызова [`apr_password_get`](../../docs/core_catalog/bindings/text.lm2#L327):**
+  **Форма вызова [`apr_password_get`](../../docs/core_catalog/bindings/text.lm2#L326):**
 
   ```lm2
   text.apr\password_get(input_prompt input_pwbuf input_bufsize)
@@ -4293,7 +4293,7 @@ FindRun:
 
   **Реализация C:** [apr_getpass.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpasswd%2Fapr_getpass.c&lang=ru#line-232)
 
-  Источник: [apr_lib.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-178) · [LMX adapter: text.lm2:315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-315) · [apr_lib.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-189) · [LMX adapter: text.lm2:315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-315)
+  Источник: [apr_lib.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-178) · [LMX adapter: text.lm2:314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-314) · [apr_lib.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-189) · [LMX adapter: text.lm2:314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_08b2fd8c4cf62db8).
 
@@ -4301,13 +4301,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L717)
+- [`text.pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L716)
 
   Экранируйте управляющие символы в строке, как это выполняется командой оболочки 'echo', и возвращайте результаты из пула. Символы заменяются следующим образом: \`alert` (колокольчик), \`backspace`, \\f перевод с новой строки, \\n новая строка, \\r возврат каретки, \\t горизонтальная табуляция, \\v вертикальная табуляция, \\ обратная косая черта.
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова [`apr_pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L717):**
+  **Форма вызова [`apr_pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L716):**
 
   ```lm2
   text.apr\pescape_echo(input_p input_str input_quote)
@@ -4324,7 +4324,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-961)
 
-  Источник: [apr_escape.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-325) · [LMX adapter: text.lm2:703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-703) · [apr_escape.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-342) · [LMX adapter: text.lm2:703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-703)
+  Источник: [apr_escape.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-325) · [LMX adapter: text.lm2:702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-702) · [apr_escape.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-342) · [LMX adapter: text.lm2:702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_439c88530ec57253).
 
@@ -4332,13 +4332,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L735)
+- [`text.pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L734)
 
   Примените кодировку объекта к string, возвращая результат из пула. Символы заменяются следующим образом: '<' становится '\<', '>'  становится '\>', '&'  становится '\&', кавычка double становится '\"", а одинарная кавычка становится '\''.
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова [`apr_pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L735):**
+  **Форма вызова [`apr_pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L734):**
 
   ```lm2
   text.apr\pescape_entity(input_p input_str input_toasc)
@@ -4346,7 +4346,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-638)
 
-  Источник: [apr_escape.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-256) · [LMX adapter: text.lm2:721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-721) · [apr_escape.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-267) · [LMX adapter: text.lm2:721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-721)
+  Источник: [apr_escape.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-256) · [LMX adapter: text.lm2:720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-720) · [apr_escape.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-267) · [LMX adapter: text.lm2:720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-720)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ef04623a076492de).
 
@@ -4354,13 +4354,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L804)
+- [`text.pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L803)
 
   Преобразуйте двоичные данные в шестнадцатеричную кодировку и возвращайте результаты из пула.
 
   **Результат:** buffer с нулевым заполнением, выделенный из пула в случае успеха, или NULL, если src был NULL.
 
-  **Форма вызова [`apr_pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L804):**
+  **Форма вызова [`apr_pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L803):**
 
   ```lm2
   text.apr\pescape_hex(input_p input_src input_slen input_colon)
@@ -4368,7 +4368,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-1013)
 
-  Источник: [apr_escape.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-357) · [LMX adapter: text.lm2:791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-791) · [apr_escape.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-367) · [LMX adapter: text.lm2:791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-791)
+  Источник: [apr_escape.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-357) · [LMX adapter: text.lm2:790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-790) · [apr_escape.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-367) · [LMX adapter: text.lm2:790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8026b71bc847ee57).
 
@@ -4376,13 +4376,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L823)
+- [`text.pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L822)
 
   Примените экранирование LDAP к двоичным данным и верните результаты из пула. Символы из RFC4514 и RFC4515 экранируются их шестнадцатеричными эквивалентами.
 
   **Результат:** buffer с нулевым заполнением, выделенный из пула в случае успеха, или NULL, если src был NULL.
 
-  **Форма вызова [`apr_pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L823):**
+  **Форма вызова [`apr_pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L822):**
 
   ```lm2
   text.apr\pescape_ldap(input_p input_src input_slen input_flags)
@@ -4390,7 +4390,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-1195)
 
-  Источник: [apr_escape.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-411) · [LMX adapter: text.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-809) · [apr_escape.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-423) · [LMX adapter: text.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-809)
+  Источник: [apr_escape.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-411) · [LMX adapter: text.lm2:808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-808) · [apr_escape.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-423) · [LMX adapter: text.lm2:808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_98649d336583e089).
 
@@ -4398,13 +4398,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.pescape_path`](../../docs/core_catalog/bindings/text.lm2#L699)
+- [`text.pescape_path`](../../docs/core_catalog/bindings/text.lm2#L698)
 
   Преобразует путь OS в URL зависимым от OS способом, как определено в RFC1808, возвращая результат из пула.
 
   **Результат:** string, выделенная из пула в случае успеха, исходная string, если символы не закодированы или если string была NULL.
 
-  **Форма вызова [`apr_pescape_path`](../../docs/core_catalog/bindings/text.lm2#L699):**
+  **Форма вызова [`apr_pescape_path`](../../docs/core_catalog/bindings/text.lm2#L698):**
 
   ```lm2
   text.apr\pescape_path(input_p input_str input_partial)
@@ -4421,7 +4421,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-433)
 
-  Источник: [apr_escape.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-190) · [LMX adapter: text.lm2:687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-687) · [apr_escape.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-208) · [LMX adapter: text.lm2:687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-687)
+  Источник: [apr_escape.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-190) · [LMX adapter: text.lm2:686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-686) · [apr_escape.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-208) · [LMX adapter: text.lm2:686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_67f6e595732efb9f).
 
@@ -4429,13 +4429,13 @@ FindRun:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`text.pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L589)
+- [`text.pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L588)
 
   Выход из сегмента пути, как определено в RFC1808, с возвратом результата из пула.
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова [`apr_pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L589):**
+  **Форма вызова [`apr_pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L588):**
 
   ```lm2
   text.apr\pescape_path_segment(input_p input_str)
@@ -4443,7 +4443,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-350)
 
-  Источник: [apr_escape.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-157) · [LMX adapter: text.lm2:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-579) · [apr_escape.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-165) · [LMX adapter: text.lm2:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-579)
+  Источник: [apr_escape.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-157) · [LMX adapter: text.lm2:578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-578) · [apr_escape.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-165) · [LMX adapter: text.lm2:578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5ec4c2fc29c4905b).
 
@@ -4451,13 +4451,13 @@ FindRun:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`text.pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L598)
+- [`text.pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L597)
 
   Выполните экранирование оболочки для предоставленной string, вернув результат из пула.
 
   **Результат:** закодированная string, выделенная из пула, или исходная string, если не было экранирования или string была NULL.
 
-  **Форма вызова [`apr_pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L598):**
+  **Форма вызова [`apr_pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L597):**
 
   ```lm2
   text.apr\pescape_shell(input_p input_str)
@@ -4474,7 +4474,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-100)
 
-  Источник: [apr_escape.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-88) · [LMX adapter: text.lm2:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-579) · [apr_escape.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-100) · [LMX adapter: text.lm2:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-579)
+  Источник: [apr_escape.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-88) · [LMX adapter: text.lm2:578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-578) · [apr_escape.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-100) · [LMX adapter: text.lm2:578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e3f5be933867d5a9).
 
@@ -4482,13 +4482,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L608)
+- [`text.pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L607)
 
   Urlencode — string, как определено в http://www.w3.org/TR/html401/interact/forms.html#h-17.13.4.1,, возвращающая результат из пула.
 
   **Результат:** string, выделенная из пула в случае успеха, исходная string, если символы не закодированы или если string была NULL.
 
-  **Форма вызова [`apr_pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L608):**
+  **Форма вызова [`apr_pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L607):**
 
   ```lm2
   text.apr\pescape_urlencoded(input_p input_str)
@@ -4508,7 +4508,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-508)
 
-  Источник: [apr_escape.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-225) · [LMX adapter: text.lm2:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-579) · [apr_escape.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-234) · [LMX adapter: text.lm2:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-579)
+  Источник: [apr_escape.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-225) · [LMX adapter: text.lm2:578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-578) · [apr_escape.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-234) · [LMX adapter: text.lm2:578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2f4f6874bb5ca484).
 
@@ -4516,13 +4516,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L620)
+- [`text.punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L619)
 
   Декодирует объекты HTML или ссылки на числовые символы в string. Если string, подлежащая экранированию, синтаксически некорректна, то будут внесены следующие исправления: неизвестные объекты останутся некодированными; ссылки на неиспользуемые цифровые символы будут удалены. В частности � не будет декодирован, а будет удален.
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова [`apr_punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L620):**
+  **Форма вызова [`apr_punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L619):**
 
   ```lm2
   text.apr\punescape_entity(input_p input_str)
@@ -4530,7 +4530,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-813)
 
-  Источник: [apr_escape.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-288) · [LMX adapter: text.lm2:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-579) · [apr_escape.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-300) · [LMX adapter: text.lm2:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-579)
+  Источник: [apr_escape.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-288) · [LMX adapter: text.lm2:578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-578) · [apr_escape.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-300) · [LMX adapter: text.lm2:578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dfd8f651bff7f9bf).
 
@@ -4538,13 +4538,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L754)
+- [`text.punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L753)
 
   Преобразуйте шестнадцатеричную кодировку в двоичные данные и верните результаты из пула. Если между парами шестнадцатеричных цифр появляется символ двоеточия, он будет проигнорирован.
 
   **Результат:** buffer, выделенный из пула в случае успеха, или NULL, если src был NULL, или присутствовал неверный символ.
 
-  **Форма вызова [`apr_punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L754):**
+  **Форма вызова [`apr_punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L753):**
 
   ```lm2
   text.apr\punescape_hex(input_p input_str input_colon input_len)
@@ -4552,7 +4552,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-1124)
 
-  Источник: [apr_escape.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-383) · [LMX adapter: text.lm2:740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-740) · [apr_escape.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-394) · [LMX adapter: text.lm2:740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-740)
+  Источник: [apr_escape.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-383) · [LMX adapter: text.lm2:739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-739) · [apr_escape.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-394) · [LMX adapter: text.lm2:739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-739)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4b6935b0cc14a460).
 
@@ -4560,13 +4560,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.punescape_url`](../../docs/core_catalog/bindings/text.lm2#L682)
+- [`text.punescape_url`](../../docs/core_catalog/bindings/text.lm2#L681)
 
   Отменяет экранирование URL, оставляя зарезервированные символы нетронутыми и возвращая результат из пула.
 
   **Результат:** string, выделенная из пула в случае успеха, исходная string, если никакие символы не декодированы, или NULL, если найдена неверная escape-последовательность или если найден символ в запрещенном списке, или если исходная string была NULL.
 
-  **Форма вызова [`apr_punescape_url`](../../docs/core_catalog/bindings/text.lm2#L682):**
+  **Форма вызова [`apr_punescape_url`](../../docs/core_catalog/bindings/text.lm2#L681):**
 
   ```lm2
   text.apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
@@ -4574,7 +4574,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-252)
 
-  Источник: [apr_escape.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-124) · [LMX adapter: text.lm2:667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-667) · [apr_escape.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-140) · [LMX adapter: text.lm2:667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-667)
+  Источник: [apr_escape.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-124) · [LMX adapter: text.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-666) · [apr_escape.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-140) · [LMX adapter: text.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-666)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8911c3512dc69be3).
 
@@ -4582,11 +4582,11 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L418)
+- [`text.tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L417)
 
   Преобразуйте argument программы из одной string в array string, заканчивающийся pointer NULL.
 
-  **Форма вызова [`apr_tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L418):**
+  **Форма вызова [`apr_tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L417):**
 
   ```lm2
   text.apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
@@ -4594,7 +4594,7 @@ FindRun:
 
   **Реализация C:** [apr_cpystrn.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-87)
 
-  Источник: [apr_strings.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-219) · [LMX adapter: text.lm2:408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-408) · [apr_strings.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-226) · [LMX adapter: text.lm2:408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-408)
+  Источник: [apr_strings.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-219) · [LMX adapter: text.lm2:407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-407) · [apr_strings.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-226) · [LMX adapter: text.lm2:407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3ee8a3f6ef50feaa).
 
@@ -4602,13 +4602,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1098)
+- [`text.unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1097)
 
   Декодирует объекты HTML или ссылки на числовые символы в string. Если string, подлежащая экранированию, синтаксически некорректна, то будут внесены следующие исправления: неизвестные объекты останутся некодированными; ссылки на неиспользуемые цифровые символы будут удалены. В частности � не будет декодирован, а будет удален.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова [`apr_unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1098):**
+  **Форма вызова [`apr_unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L1097):**
 
   ```lm2
   text.apr\unescape_entity(input_unescaped input_str input_slen input_len)
@@ -4616,7 +4616,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-660)
 
-  Источник: [apr_escape.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-270) · [LMX adapter: text.lm2:1082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1082) · [apr_escape.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-285) · [LMX adapter: text.lm2:1082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1082)
+  Источник: [apr_escape.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-270) · [LMX adapter: text.lm2:1081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1081) · [apr_escape.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-285) · [LMX adapter: text.lm2:1081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a15ab67580cd2856).
 
@@ -4624,13 +4624,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L438)
+- [`text.unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L437)
 
   Преобразование шестнадцатеричной string в двоичные данные.
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если string была NULL, или APR_BADCH, если присутствует нешестнадцатеричный символ.
 
-  **Форма вызова [`apr_unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L438):**
+  **Форма вызова [`apr_unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L437):**
 
   ```lm2
   text.apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
@@ -4638,7 +4638,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-1032)
 
-  Источник: [apr_escape.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-370) · [LMX adapter: text.lm2:423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-423) · [apr_escape.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-380) · [LMX adapter: text.lm2:423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-423)
+  Источник: [apr_escape.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-370) · [LMX adapter: text.lm2:422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-422) · [apr_escape.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-380) · [LMX adapter: text.lm2:422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-422)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_322dab08ab10f540).
 
@@ -4646,13 +4646,13 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.unescape_url`](../../docs/core_catalog/bindings/text.lm2#L976)
+- [`text.unescape_url`](../../docs/core_catalog/bindings/text.lm2#L975)
 
   Удаляет экранирование URL, оставляя зарезервированные символы нетронутыми.
 
   **Результат:** APR_SUCCESS в случае успеха, APR_NOTFOUND, если символы не декодированы или string имеет вид NULL, APR_EINVAL , если найдена неверная escape-последовательность, APR_BADCH, если найден символ в запрещенном списке.
 
-  **Форма вызова [`apr_unescape_url`](../../docs/core_catalog/bindings/text.lm2#L976):**
+  **Форма вызова [`apr_unescape_url`](../../docs/core_catalog/bindings/text.lm2#L975):**
 
   ```lm2
   text.apr\unescape_url(input_escaped input_url input_slen input_forbid input_reserved input_plus input_len)
@@ -4660,7 +4660,7 @@ FindRun:
 
   **Реализация C:** [apr_escape.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-139)
 
-  Источник: [apr_escape.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-103) · [LMX adapter: text.lm2:957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-957) · [apr_escape.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-120) · [LMX adapter: text.lm2:957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-957)
+  Источник: [apr_escape.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-103) · [LMX adapter: text.lm2:956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-956) · [apr_escape.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=ru#line-120) · [LMX adapter: text.lm2:956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-956)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9a334432cc364e84).
 
@@ -4681,13 +4681,13 @@ FindRun:
 | `n` | Длина данных либо ёмкость назначения. Для байтовых строк единица — байт; bounded-методы читают/пишут не больше указанной границы. |
 | `base`, `endp`, `end`, `minval`, `maxval`, `delimiters`, `delim`, `saveptr` | Основание числа, место конца разбора и допустимые границы. Delim/saveptr/state обслуживают отдельные операции последовательного разбиения текста. |
 
-- [`text.atof`](../../docs/core_catalog/bindings/text.lm2#L8204)
+- [`text.atof`](../../docs/core_catalog/bindings/text.lm2#L8203)
 
   Разберите `double` из string.
 
   **Результат:** разобранный `double`.
 
-  **Форма вызова [`SDL_atof`](../../docs/core_catalog/bindings/text.lm2#L8204):**
+  **Форма вызова [`SDL_atof`](../../docs/core_catalog/bindings/text.lm2#L8203):**
 
   ```lm2
   text.sdl\atof(input_str)
@@ -4724,7 +4724,7 @@ FindRun:
 
   **Реализация C:** [SDL_string.c:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1263)
 
-  Источник: [SDL_stdinc.h:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3648) · [LMX adapter: text.lm2:8197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8197) · [SDL_stdinc.h:3668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3668) · [LMX adapter: text.lm2:8197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8197)
+  Источник: [SDL_stdinc.h:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3648) · [LMX adapter: text.lm2:8196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8196) · [SDL_stdinc.h:3668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3668) · [LMX adapter: text.lm2:8196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0777016e825c90a8).
 
@@ -4732,13 +4732,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.atoi`](../../docs/core_catalog/bindings/text.lm2#L8215)
+- [`text.atoi`](../../docs/core_catalog/bindings/text.lm2#L8214)
 
   Разберите `int` из string.
 
   **Результат:** разобранный `int`.
 
-  **Форма вызова [`SDL_atoi`](../../docs/core_catalog/bindings/text.lm2#L8215):**
+  **Форма вызова [`SDL_atoi`](../../docs/core_catalog/bindings/text.lm2#L8214):**
 
   ```lm2
   text.sdl\atoi(input_str)
@@ -4765,7 +4765,7 @@ FindRun:
 
   **Реализация C:** [SDL_string.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1254)
 
-  Источник: [SDL_stdinc.h:3625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3625) · [LMX adapter: text.lm2:8208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8208) · [SDL_stdinc.h:3646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3646) · [LMX adapter: text.lm2:8208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8208)
+  Источник: [SDL_stdinc.h:3625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3625) · [LMX adapter: text.lm2:8207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8207) · [SDL_stdinc.h:3646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3646) · [LMX adapter: text.lm2:8207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8207)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7407eab5e5593636).
 
@@ -4804,13 +4804,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strtod`](../../docs/core_catalog/bindings/text.lm2#L8447)
+- [`text.strtod`](../../docs/core_catalog/bindings/text.lm2#L8446)
 
   Разберите `double` из string.
 
   **Результат:** проанализированный `double` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_strtod`](../../docs/core_catalog/bindings/text.lm2#L8447):**
+  **Форма вызова [`SDL_strtod`](../../docs/core_catalog/bindings/text.lm2#L8446):**
 
   ```lm2
   text.sdl\strtod(input_str input_endp)
@@ -4840,7 +4840,7 @@ FindRun:
 
   **Реализация C:** [SDL_string.c:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1328)
 
-  Источник: [SDL_stdinc.h:3807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3807) · [LMX adapter: text.lm2:8437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8437) · [SDL_stdinc.h:3834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3834) · [LMX adapter: text.lm2:8437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8437)
+  Источник: [SDL_stdinc.h:3807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3807) · [LMX adapter: text.lm2:8436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8436) · [SDL_stdinc.h:3834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3834) · [LMX adapter: text.lm2:8436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8436)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_afbb07ff70dd9296).
 
@@ -4848,13 +4848,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8607)
+- [`text.strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8606)
 
   Это работает точно так же, как strtok_r(), но не требует доступа к среде выполнения C.
 
   **Результат:** pointer на следующий token или NULL, если token не осталось.
 
-  **Форма вызова [`SDL_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8607):**
+  **Форма вызова [`SDL_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L8606):**
 
   ```lm2
   text.sdl\strtok_r(input_str input_delim input_saveptr)
@@ -4879,7 +4879,7 @@ FindRun:
 
   **Реализация C:** [SDL_strtokr.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_strtokr.c&lang=ru#line-24)
 
-  Источник: [SDL_stdinc.h:3364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3364) · [LMX adapter: text.lm2:8596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8596) · [SDL_stdinc.h:3391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3391) · [LMX adapter: text.lm2:8596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8596)
+  Источник: [SDL_stdinc.h:3364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3364) · [LMX adapter: text.lm2:8595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8595) · [SDL_stdinc.h:3391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3391) · [LMX adapter: text.lm2:8595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dbc7a0273498042f).
 
@@ -4887,13 +4887,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strtol`](../../docs/core_catalog/bindings/text.lm2#L8465)
+- [`text.strtol`](../../docs/core_catalog/bindings/text.lm2#L8464)
 
   Разберите `long` из string.
 
   **Результат:** проанализированный `long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_strtol`](../../docs/core_catalog/bindings/text.lm2#L8465):**
+  **Форма вызова [`SDL_strtol`](../../docs/core_catalog/bindings/text.lm2#L8464):**
 
   ```lm2
   text.sdl\strtol(input_str input_endp input_base)
@@ -4923,7 +4923,7 @@ FindRun:
 
   **Реализация C:** [SDL_string.c:1272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1272)
 
-  Источник: [SDL_stdinc.h:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3670) · [LMX adapter: text.lm2:8452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8452) · [SDL_stdinc.h:3702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3702) · [LMX adapter: text.lm2:8452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8452)
+  Источник: [SDL_stdinc.h:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3670) · [LMX adapter: text.lm2:8451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8451) · [SDL_stdinc.h:3702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3702) · [LMX adapter: text.lm2:8451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8451)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8a73dd07805b93c9).
 
@@ -4931,13 +4931,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strtoll`](../../docs/core_catalog/bindings/text.lm2#L8482)
+- [`text.strtoll`](../../docs/core_catalog/bindings/text.lm2#L8481)
 
   Разберите `long long` из string.
 
   **Результат:** проанализированный `long long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_strtoll`](../../docs/core_catalog/bindings/text.lm2#L8482):**
+  **Форма вызова [`SDL_strtoll`](../../docs/core_catalog/bindings/text.lm2#L8481):**
 
   ```lm2
   text.sdl\strtoll(input_str input_endp input_base)
@@ -4966,7 +4966,7 @@ FindRun:
 
   **Реализация C:** [SDL_string.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1300)
 
-  Источник: [SDL_stdinc.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3739) · [LMX adapter: text.lm2:8469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8469) · [SDL_stdinc.h:3770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3770) · [LMX adapter: text.lm2:8469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8469)
+  Источник: [SDL_stdinc.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3739) · [LMX adapter: text.lm2:8468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8468) · [SDL_stdinc.h:3770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3770) · [LMX adapter: text.lm2:8468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8468)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c20edce08038cb6b).
 
@@ -4974,13 +4974,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strtoul`](../../docs/core_catalog/bindings/text.lm2#L8499)
+- [`text.strtoul`](../../docs/core_catalog/bindings/text.lm2#L8498)
 
   Разберите `unsigned long` из string.
 
   **Результат:** проанализированный `unsigned long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_strtoul`](../../docs/core_catalog/bindings/text.lm2#L8499):**
+  **Форма вызова [`SDL_strtoul`](../../docs/core_catalog/bindings/text.lm2#L8498):**
 
   ```lm2
   text.sdl\strtoul(input_str input_endp input_base)
@@ -5009,7 +5009,7 @@ FindRun:
 
   **Реализация C:** [SDL_string.c:1286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1286)
 
-  Источник: [SDL_stdinc.h:3704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3704) · [LMX adapter: text.lm2:8486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8486) · [SDL_stdinc.h:3735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3735) · [LMX adapter: text.lm2:8486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8486)
+  Источник: [SDL_stdinc.h:3704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3704) · [LMX adapter: text.lm2:8485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8485) · [SDL_stdinc.h:3735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3735) · [LMX adapter: text.lm2:8485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_302ef9ea76893ffa).
 
@@ -5017,13 +5017,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.strtoull`](../../docs/core_catalog/bindings/text.lm2#L8516)
+- [`text.strtoull`](../../docs/core_catalog/bindings/text.lm2#L8515)
 
   Разберите `unsigned long long` из string.
 
   **Результат:** проанализированный `unsigned long long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_strtoull`](../../docs/core_catalog/bindings/text.lm2#L8516):**
+  **Форма вызова [`SDL_strtoull`](../../docs/core_catalog/bindings/text.lm2#L8515):**
 
   ```lm2
   text.sdl\strtoull(input_str input_endp input_base)
@@ -5052,7 +5052,7 @@ FindRun:
 
   **Реализация C:** [SDL_string.c:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1314)
 
-  Источник: [SDL_stdinc.h:3772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3772) · [LMX adapter: text.lm2:8503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8503) · [SDL_stdinc.h:3804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3804) · [LMX adapter: text.lm2:8503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8503)
+  Источник: [SDL_stdinc.h:3772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3772) · [LMX adapter: text.lm2:8502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8502) · [SDL_stdinc.h:3804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3804) · [LMX adapter: text.lm2:8502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8502)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bfa45d3c0e5a30c).
 
@@ -5060,13 +5060,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8432)
+- [`text.vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8431)
 
   Это работает точно так же, как vsscanf(), но не требует доступа к среде выполнения C.
 
   **Результат:** количество элементов, соответствующих string format.
 
-  **Форма вызова [`SDL_vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8432):**
+  **Форма вызова [`SDL_vsscanf`](../../docs/core_catalog/bindings/text.lm2#L8431):**
 
   ```lm2
   text.sdl\vsscanf(input_text input_fmt input_ap)
@@ -5087,7 +5087,7 @@ FindRun:
 
   **Реализация C — варианты исходников:** [SDL_string.c:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1404) · [SDL_string.c:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1443)
 
-  Источник: [SDL_string.c:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1442) · [SDL_stdinc.h:4109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4109) · [LMX adapter: text.lm2:8421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8421)
+  Источник: [SDL_string.c:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1442) · [SDL_stdinc.h:4109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4109) · [LMX adapter: text.lm2:8420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8420)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7b793038ed1152f).
 
@@ -5095,13 +5095,13 @@ FindRun:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.atoi64`](../../docs/core_catalog/bindings/text.lm2#L170)
+- [`text.atoi64`](../../docs/core_catalog/bindings/text.lm2#L169)
 
   проанализировать числовую string по основанию 10 в числовое значение 64-bit. Эквивалент apr_strtoi64(buf, (char**)NULL, 10).
 
   **Результат:** Числовое значение string.  При переполнении errno устанавливается в ERANGE.  В случае успеха errno устанавливается на 0.
 
-  **Форма вызова [`apr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L170):**
+  **Форма вызова [`apr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L169):**
 
   ```lm2
   text.apr\atoi64(input_buf)
@@ -5109,7 +5109,7 @@ FindRun:
 
   **Реализация C:** [apr_strings.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-355)
 
-  Источник: [apr_strings.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-355) · [LMX adapter: text.lm2:163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-163) · [apr_strings.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-362) · [LMX adapter: text.lm2:163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-163)
+  Источник: [apr_strings.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-355) · [LMX adapter: text.lm2:162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-162) · [apr_strings.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-362) · [LMX adapter: text.lm2:162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-162)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1816d53010ddb39e).
 
@@ -5117,11 +5117,11 @@ FindRun:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1170)
+- [`text.cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1169)
 
   Разберите string C `str` в битовое число 32 и верните его в `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова [`apr_cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1170):**
+  **Форма вызова [`apr_cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1169):**
 
   ```lm2
   text.apr\cstr_atoi(input_n input_str)
@@ -5138,7 +5138,7 @@ FindRun:
 
   **Реализация C:** [apr_cstr.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-379)
 
-  Источник: [apr_cstr.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-214) · [LMX adapter: text.lm2:1161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1161) · [apr_cstr.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-223) · [LMX adapter: text.lm2:1161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1161)
+  Источник: [apr_cstr.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-214) · [LMX adapter: text.lm2:1160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1160) · [apr_cstr.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-223) · [LMX adapter: text.lm2:1160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_34cd3dcb19149a75).
 
@@ -5146,11 +5146,11 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L518)
+- [`text.cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L517)
 
   Разберите string C `str` в битовое число 64 и верните его в `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова [`apr_cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L518):**
+  **Форма вызова [`apr_cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L517):**
 
   ```lm2
   text.apr\cstr_atoi64(input_n input_str)
@@ -5167,7 +5167,7 @@ FindRun:
 
   **Реализация C:** [apr_cstr.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-374)
 
-  Источник: [apr_cstr.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-203) · [LMX adapter: text.lm2:509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-509) · [apr_cstr.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-212) · [LMX adapter: text.lm2:509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-509)
+  Источник: [apr_cstr.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-203) · [LMX adapter: text.lm2:508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-508) · [apr_cstr.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-212) · [LMX adapter: text.lm2:508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-508)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cfe5c5a79504024b).
 
@@ -5175,11 +5175,11 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L538)
+- [`text.cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L537)
 
   Разберите string C `str` в битовое число 64 и верните его в формате `*n.`. Предположим, что число представлено в базе `base.`. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения), или если преобразованное число меньше, чем `minval`, или больше, чем `maxval.`
 
-  **Форма вызова [`apr_cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L538):**
+  **Форма вызова [`apr_cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L537):**
 
   ```lm2
   text.apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
@@ -5200,7 +5200,7 @@ FindRun:
 
   **Реализация C:** [apr_cstr.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-354)
 
-  Источник: [apr_cstr.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-179) · [LMX adapter: text.lm2:523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-523) · [apr_cstr.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-198) · [LMX adapter: text.lm2:523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-523)
+  Источник: [apr_cstr.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-179) · [LMX adapter: text.lm2:522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-522) · [apr_cstr.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-198) · [LMX adapter: text.lm2:522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_67a569395887c8c2).
 
@@ -5208,11 +5208,11 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L903)
+- [`text.cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L902)
 
   Разберите string C `str` в unsigned битовое число 64 и верните его в формате `*n.`. Предположим, что число представлено в базе `base.`. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения), или если преобразованное число меньше, чем `minval`, или больше, чем `maxval.`
 
-  **Форма вызова [`apr_cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L903):**
+  **Форма вызова [`apr_cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L902):**
 
   ```lm2
   text.apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
@@ -5235,7 +5235,7 @@ FindRun:
 
   **Реализация C:** [apr_cstr.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-318)
 
-  Источник: [apr_cstr.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-225) · [LMX adapter: text.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-888) · [apr_cstr.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-247) · [LMX adapter: text.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-888)
+  Источник: [apr_cstr.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-225) · [LMX adapter: text.lm2:887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-887) · [apr_cstr.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=ru#line-247) · [LMX adapter: text.lm2:887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-887)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_edd19154dbe31d33).
 
@@ -5243,11 +5243,11 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strtoff`](../../docs/core_catalog/bindings/text.lm2#L560)
+- [`text.strtoff`](../../docs/core_catalog/bindings/text.lm2#L559)
 
   Преобразуйте числовую string в числовое значение apr_off_t. *безопасность type концевых разрывов; где *buf — константа, *end необходимо объявить как const в APR 2.0
 
-  **Форма вызова [`apr_strtoff`](../../docs/core_catalog/bindings/text.lm2#L560):**
+  **Форма вызова [`apr_strtoff`](../../docs/core_catalog/bindings/text.lm2#L559):**
 
   ```lm2
   text.apr\strtoff(input_offset input_buf input_end input_base)
@@ -5255,7 +5255,7 @@ FindRun:
 
   **Реализация C:** [apr_strings.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-236)
 
-  Источник: [apr_strings.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-319) · [LMX adapter: text.lm2:543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-543) · [apr_strings.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-335) · [LMX adapter: text.lm2:543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-543)
+  Источник: [apr_strings.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-319) · [LMX adapter: text.lm2:542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-542) · [apr_strings.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-335) · [LMX adapter: text.lm2:542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3dd159736f622e34).
 
@@ -5263,13 +5263,13 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strtoi64`](../../docs/core_catalog/bindings/text.lm2#L403)
+- [`text.strtoi64`](../../docs/core_catalog/bindings/text.lm2#L402)
 
   проанализировать числовую string в числовое значение 64-bit
 
   **Результат:** Числовое значение string.  При переполнении errno устанавливается в ERANGE.  В случае успеха errno устанавливается на 0.
 
-  **Форма вызова [`apr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L403):**
+  **Форма вызова [`apr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L402):**
 
   ```lm2
   text.apr\strtoi64(input_buf input_end input_base)
@@ -5277,7 +5277,7 @@ FindRun:
 
   **Реализация C:** [apr_strings.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-244)
 
-  Источник: [apr_strings.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-338) · [LMX adapter: text.lm2:388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-388) · [apr_strings.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-353) · [LMX adapter: text.lm2:388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-388)
+  Источник: [apr_strings.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-338) · [LMX adapter: text.lm2:387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-387) · [apr_strings.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-353) · [LMX adapter: text.lm2:387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_512a8872340ea112).
 
@@ -5285,13 +5285,13 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.strtok`](../../docs/core_catalog/bindings/text.lm2#L1116)
+- [`text.strtok`](../../docs/core_catalog/bindings/text.lm2#L1115)
 
   Разделите string на отдельные token с нулевым завершением. token в string разделяются одним или несколькими символами из argument sep.
 
   **Результат:** Следующий token из string
 
-  **Форма вызова [`apr_strtok`](../../docs/core_catalog/bindings/text.lm2#L1116):**
+  **Форма вызова [`apr_strtok`](../../docs/core_catalog/bindings/text.lm2#L1115):**
 
   ```lm2
   text.apr\strtok(input_str input_sep input_last)
@@ -5306,7 +5306,7 @@ FindRun:
 
   **Реализация C:** [apr_strtok.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strtok.c&lang=ru#line-27)
 
-  Источник: [apr_strings.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-230) · [LMX adapter: text.lm2:1103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1103) · [apr_strings.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-247) · [LMX adapter: text.lm2:1103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1103)
+  Источник: [apr_strings.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-230) · [LMX adapter: text.lm2:1102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1102) · [apr_strings.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-247) · [LMX adapter: text.lm2:1102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d47d5b4be968b85e).
 
@@ -5314,17 +5314,17 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3431)
+- [`text.gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3430)
 
-  **Форма вызова [`gb_strtok`](../../docs/core_catalog/bindings/text.lm2#L3431):**
+  **Форма вызова [`gb_strtok`](../../docs/core_catalog/bindings/text.lm2#L3430):**
 
   ```lm2
   text.gb\strtok(input_output input_src input_delimit)
   ```
 
-  **Реализация в заголовке:** [gb.h:6230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6230) · [LMX adapter: text.lm2:3423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3423)
+  **Реализация в заголовке:** [gb.h:6230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6230) · [LMX adapter: text.lm2:3422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3422)
 
-  Источник: [gb.h:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1376) · [LMX adapter: text.lm2:3423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3423)
+  Источник: [gb.h:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1376) · [LMX adapter: text.lm2:3422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3422)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_03c141618fd14d3b).
 
@@ -5332,9 +5332,9 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1609)
+- [`text.lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1608)
 
-  **Форма вызова [`lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1609):**
+  **Форма вызова [`lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1608):**
 
   ```lm2
   text.ea_libc\lmx_ea_strtok(input_s input_delimiters)
@@ -5342,7 +5342,7 @@ FindRun:
 
   **Реализация C:** [strtok.c:103 (strtok)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=ru#line-103)
 
-  Источник: [lmx_ea_libc.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-54) · [LMX adapter: text.lm2:1602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1602)
+  Источник: [lmx_ea_libc.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-54) · [LMX adapter: text.lm2:1601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1601)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_c386dfe19cc64895).
 
@@ -5350,9 +5350,9 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1623)
+- [`text.lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1622)
 
-  **Форма вызова [`lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1623):**
+  **Форма вызова [`lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1622):**
 
   ```lm2
   text.ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
@@ -5360,7 +5360,7 @@ FindRun:
 
   **Реализация C:** [strtok.c:43 (__strtok_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=ru#line-43)
 
-  Источник: [lmx_ea_libc.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-55) · [LMX adapter: text.lm2:1614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1614)
+  Источник: [lmx_ea_libc.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-55) · [LMX adapter: text.lm2:1613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_c9c6d0a2e021197d).
 
@@ -5368,9 +5368,9 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1561)
+- [`text.lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1560)
 
-  **Форма вызова [`lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1561):**
+  **Форма вызова [`lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1560):**
 
   ```lm2
   text.ea_libc\lmx_ea_strtoll(input_s input_end input_base)
@@ -5378,7 +5378,7 @@ FindRun:
 
   **Реализация C:** [strtoll.c:43 (strtoll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoll.c&lang=ru#line-43)
 
-  Источник: [lmx_ea_libc.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-72) · [LMX adapter: text.lm2:1552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1552)
+  Источник: [lmx_ea_libc.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-72) · [LMX adapter: text.lm2:1551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_200a47fe616baea8).
 
@@ -5386,9 +5386,9 @@ FindRun:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1574)
+- [`text.lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1573)
 
-  **Форма вызова [`lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1574):**
+  **Форма вызова [`lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1573):**
 
   ```lm2
   text.ea_libc\lmx_ea_strtoull(input_s input_end input_base)
@@ -5396,7 +5396,7 @@ FindRun:
 
   **Реализация C:** [strtoull.c:44 (strtoull)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoull.c&lang=ru#line-44)
 
-  Источник: [lmx_ea_libc.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-73) · [LMX adapter: text.lm2:1565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1565)
+  Источник: [lmx_ea_libc.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-73) · [LMX adapter: text.lm2:1564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_6d1f6cefc50d5e7f).
 
@@ -5410,9 +5410,9 @@ FindRun:
 | --- | --- |
 | `result`, `d`, `f`, `precision` | Преобразуемое floating-point число и буфер результата Ryū. Precision задаёт число десятичных разрядов у fixed/exp-вариантов; кратчайшие варианты выбирают запись автоматически. |
 
-- [`text.d2exp`](../../docs/core_catalog/bindings/text.lm2#L7969)
+- [`text.d2exp`](../../docs/core_catalog/bindings/text.lm2#L7968)
 
-  **Форма вызова [`d2exp`](../../docs/core_catalog/bindings/text.lm2#L7969):**
+  **Форма вызова [`d2exp`](../../docs/core_catalog/bindings/text.lm2#L7968):**
 
   ```lm2
   text.ryu\d2exp(input_d input_precision)
@@ -5420,7 +5420,7 @@ FindRun:
 
   **Реализация C:** [d2fixed.c:814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-814)
 
-  Источник: [ryu.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-40) · [LMX adapter: text.lm2:7962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7962)
+  Источник: [ryu.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-40) · [LMX adapter: text.lm2:7961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7961)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_11025e2f6345f24a).
 
@@ -5428,9 +5428,9 @@ FindRun:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`text.d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8010)
+- [`text.d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8009)
 
-  **Форма вызова [`d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8010):**
+  **Форма вызова [`d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L8009):**
 
   ```lm2
   text.ryu\d2exp_buffered(input_d input_precision input_result)
@@ -5438,7 +5438,7 @@ FindRun:
 
   **Реализация C:** [d2fixed.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-809)
 
-  Источник: [ryu.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-39) · [LMX adapter: text.lm2:8002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8002)
+  Источник: [ryu.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-39) · [LMX adapter: text.lm2:8001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8001)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_77ce8f061c5aaffe).
 
@@ -5446,9 +5446,9 @@ FindRun:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`text.d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7990)
+- [`text.d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7989)
 
-  **Форма вызова [`d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7990):**
+  **Форма вызова [`d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7989):**
 
   ```lm2
   text.ryu\d2exp_buffered_n(input_d input_precision input_result)
@@ -5456,7 +5456,7 @@ FindRun:
 
   **Реализация C:** [d2fixed.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-566)
 
-  Источник: [ryu.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-38) · [LMX adapter: text.lm2:7980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7980)
+  Источник: [ryu.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-38) · [LMX adapter: text.lm2:7979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_cdbcbe22a8a84fae).
 
@@ -5464,9 +5464,9 @@ FindRun:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`text.d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7975)
+- [`text.d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7974)
 
-  **Форма вызова [`d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7975):**
+  **Форма вызова [`d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7974):**
 
   ```lm2
   text.ryu\d2fixed(input_d input_precision)
@@ -5474,7 +5474,7 @@ FindRun:
 
   **Реализация C:** [d2fixed.c:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-557)
 
-  Источник: [ryu.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-36) · [LMX adapter: text.lm2:7962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7962)
+  Источник: [ryu.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-36) · [LMX adapter: text.lm2:7961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7961)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_b5fb26a82ffe72f5).
 
@@ -5482,9 +5482,9 @@ FindRun:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`text.d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8017)
+- [`text.d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8016)
 
-  **Форма вызова [`d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8017):**
+  **Форма вызова [`d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L8016):**
 
   ```lm2
   text.ryu\d2fixed_buffered(input_d input_precision input_result)
@@ -5492,7 +5492,7 @@ FindRun:
 
   **Реализация C:** [d2fixed.c:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-552)
 
-  Источник: [ryu.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-35) · [LMX adapter: text.lm2:8002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8002)
+  Источник: [ryu.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-35) · [LMX adapter: text.lm2:8001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8001)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_72fc51554d93895d).
 
@@ -5500,9 +5500,9 @@ FindRun:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`text.d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7998)
+- [`text.d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7997)
 
-  **Форма вызова [`d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7998):**
+  **Форма вызова [`d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7997):**
 
   ```lm2
   text.ryu\d2fixed_buffered_n(input_d input_precision input_result)
@@ -5510,7 +5510,7 @@ FindRun:
 
   **Реализация C:** [d2fixed.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-358)
 
-  Источник: [ryu.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-34) · [LMX adapter: text.lm2:7980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7980)
+  Источник: [ryu.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-34) · [LMX adapter: text.lm2:7979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_186a896bcd88ac05).
 
@@ -5534,13 +5534,13 @@ FindRun:
           int:
               priceLength := text.d2fixed_buffered_n(12.5, 2, @price[0])
               smallLength := text.d2s_buffered_n(0.000000125, @small[0])
-          Standard\assert(priceLength > 0 && priceLength < 32)
-          Standard\assert(smallLength > 0 && smallLength < 32)
+          standard.assert(priceLength > 0 && priceLength < 32)
+          standard.assert(smallLength > 0 && smallLength < 32)
           price[priceLength] := 0
           small[smallLength] := 0
-          Standard\assert(Standard\strcmp(@price[0], "12.50") = 0)
-          Standard\assert(Standard\strcmp(@small[0], "1.25E-7") = 0)
-          Standard\puts("price 12.50; small 1.25E-7")
+          standard.assert(standard.strcmp(@price[0], "12.50") = 0)
+          standard.assert(standard.strcmp(@small[0], "1.25E-7") = 0)
+          standard.puts("price 12.50; small 1.25E-7")
           return: 0
   ```
 
@@ -5548,9 +5548,9 @@ FindRun:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ryu_decimal.lm3&lang=ru&ref=main#line-1)
 
-- [`text.d2s`](../../docs/core_catalog/bindings/text.lm2#L7924)
+- [`text.d2s`](../../docs/core_catalog/bindings/text.lm2#L7923)
 
-  **Форма вызова [`d2s`](../../docs/core_catalog/bindings/text.lm2#L7924):**
+  **Форма вызова [`d2s`](../../docs/core_catalog/bindings/text.lm2#L7923):**
 
   ```lm2
   text.ryu\d2s(input_f)
@@ -5570,7 +5570,7 @@ FindRun:
 
   **Реализация C:** [d2s.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=ru#line-505)
 
-  Источник: [ryu.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-28) · [LMX adapter: text.lm2:7919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7919)
+  Источник: [ryu.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-28) · [LMX adapter: text.lm2:7918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7918)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_fd0a3185c5797f11).
 
@@ -5578,9 +5578,9 @@ FindRun:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`text.d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7957)
+- [`text.d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7956)
 
-  **Форма вызова [`d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7957):**
+  **Форма вызова [`d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7956):**
 
   ```lm2
   text.ryu\d2s_buffered(input_f input_result)
@@ -5588,7 +5588,7 @@ FindRun:
 
   **Реализация C:** [d2s.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=ru#line-498)
 
-  Источник: [ryu.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-27) · [LMX adapter: text.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7951)
+  Источник: [ryu.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-27) · [LMX adapter: text.lm2:7950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7950)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_ff5cc0f5708b61df).
 
@@ -5596,9 +5596,9 @@ FindRun:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`text.d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7947)
+- [`text.d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7946)
 
-  **Форма вызова [`d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7947):**
+  **Форма вызова [`d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7946):**
 
   ```lm2
   text.ryu\d2s_buffered_n(input_f input_result)
@@ -5606,7 +5606,7 @@ FindRun:
 
   **Реализация C:** [d2s.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=ru#line-454)
 
-  Источник: [ryu.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-26) · [LMX adapter: text.lm2:7939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7939)
+  Источник: [ryu.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-26) · [LMX adapter: text.lm2:7938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7938)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_03546f11cfae0158).
 
@@ -5614,9 +5614,9 @@ FindRun:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`text.f2s`](../../docs/core_catalog/bindings/text.lm2#L7934)
+- [`text.f2s`](../../docs/core_catalog/bindings/text.lm2#L7933)
 
-  **Форма вызова [`f2s`](../../docs/core_catalog/bindings/text.lm2#L7934):**
+  **Форма вызова [`f2s`](../../docs/core_catalog/bindings/text.lm2#L7933):**
 
   ```lm2
   text.ryu\f2s(input_f)
@@ -5624,7 +5624,7 @@ FindRun:
 
   **Реализация C:** [f2s.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=ru#line-341)
 
-  Источник: [ryu.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-32) · [LMX adapter: text.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7929)
+  Источник: [ryu.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-32) · [LMX adapter: text.lm2:7928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_21c07d03e1e746aa).
 
@@ -5632,9 +5632,9 @@ FindRun:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`text.f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8040)
+- [`text.f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8039)
 
-  **Форма вызова [`f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8040):**
+  **Форма вызова [`f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L8039):**
 
   ```lm2
   text.ryu\f2s_buffered(input_f input_result)
@@ -5642,7 +5642,7 @@ FindRun:
 
   **Реализация C:** [f2s.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=ru#line-334)
 
-  Источник: [ryu.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-31) · [LMX adapter: text.lm2:8034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8034)
+  Источник: [ryu.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-31) · [LMX adapter: text.lm2:8033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8033)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_8caf7ed9e43a3908).
 
@@ -5650,9 +5650,9 @@ FindRun:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`text.f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8030)
+- [`text.f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8029)
 
-  **Форма вызова [`f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8030):**
+  **Форма вызова [`f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L8029):**
 
   ```lm2
   text.ryu\f2s_buffered_n(input_f input_result)
@@ -5660,7 +5660,7 @@ FindRun:
 
   **Реализация C:** [f2s.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=ru#line-308)
 
-  Источник: [ryu.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-30) · [LMX adapter: text.lm2:8022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8022)
+  Источник: [ryu.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-30) · [LMX adapter: text.lm2:8021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_ryu.ru.md#method-capi_f03718d55ca214de).
 
@@ -5735,13 +5735,13 @@ ScientificText:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.sdl\itoa`](../../docs/core_catalog/bindings/text.lm2#L8559)
+- [`text.sdl\itoa`](../../docs/core_catalog/bindings/text.lm2#L8558)
 
   Преобразовать integer в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_itoa`](../../docs/core_catalog/bindings/text.lm2#L8559):**
+  **Форма вызова [`SDL_itoa`](../../docs/core_catalog/bindings/text.lm2#L8558):**
 
   ```lm2
   text.sdl\itoa(input_value input_str input_radix)
@@ -5766,7 +5766,7 @@ ScientificText:
 
   **Реализация C:** [SDL_string.c:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1161)
 
-  Источник: [SDL_stdinc.h:3454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3454) · [LMX adapter: text.lm2:8548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8548) · [SDL_stdinc.h:3480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3480) · [LMX adapter: text.lm2:8548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8548)
+  Источник: [SDL_stdinc.h:3454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3454) · [LMX adapter: text.lm2:8547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8547) · [SDL_stdinc.h:3480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3480) · [LMX adapter: text.lm2:8547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8547)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4f0bee43c199ca5f).
 
@@ -5774,13 +5774,13 @@ ScientificText:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.lltoa`](../../docs/core_catalog/bindings/text.lm2#L8591)
+- [`text.lltoa`](../../docs/core_catalog/bindings/text.lm2#L8590)
 
   Преобразуйте длинное integer в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_lltoa`](../../docs/core_catalog/bindings/text.lm2#L8591):**
+  **Форма вызова [`SDL_lltoa`](../../docs/core_catalog/bindings/text.lm2#L8590):**
 
   ```lm2
   text.sdl\lltoa(input_value input_str input_radix)
@@ -5805,7 +5805,7 @@ ScientificText:
 
   **Реализация C:** [SDL_string.c:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1212)
 
-  Источник: [SDL_stdinc.h:3568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3568) · [LMX adapter: text.lm2:8580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8580) · [SDL_stdinc.h:3594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3594) · [LMX adapter: text.lm2:8580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8580)
+  Источник: [SDL_stdinc.h:3568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3568) · [LMX adapter: text.lm2:8579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8579) · [SDL_stdinc.h:3594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3594) · [LMX adapter: text.lm2:8579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8579)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94acb0d997a0e048).
 
@@ -5813,13 +5813,13 @@ ScientificText:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.sdl\ltoa`](../../docs/core_catalog/bindings/text.lm2#L8575)
+- [`text.sdl\ltoa`](../../docs/core_catalog/bindings/text.lm2#L8574)
 
   Преобразуйте длинное integer в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_ltoa`](../../docs/core_catalog/bindings/text.lm2#L8575):**
+  **Форма вызова [`SDL_ltoa`](../../docs/core_catalog/bindings/text.lm2#L8574):**
 
   ```lm2
   text.sdl\ltoa(input_value input_str input_radix)
@@ -5844,7 +5844,7 @@ ScientificText:
 
   **Реализация C:** [SDL_string.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1170)
 
-  Источник: [SDL_stdinc.h:3510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3510) · [LMX adapter: text.lm2:8564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8564) · [SDL_stdinc.h:3536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3536) · [LMX adapter: text.lm2:8564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8564)
+  Источник: [SDL_stdinc.h:3510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3510) · [LMX adapter: text.lm2:8563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8563) · [SDL_stdinc.h:3536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3536) · [LMX adapter: text.lm2:8563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87ab87e440bb8324).
 
@@ -5926,13 +5926,13 @@ ScientificText:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.uitoa`](../../docs/core_catalog/bindings/text.lm2#L8640)
+- [`text.uitoa`](../../docs/core_catalog/bindings/text.lm2#L8639)
 
   Преобразуйте integer без знака в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_uitoa`](../../docs/core_catalog/bindings/text.lm2#L8640):**
+  **Форма вызова [`SDL_uitoa`](../../docs/core_catalog/bindings/text.lm2#L8639):**
 
   ```lm2
   text.sdl\uitoa(input_value input_str input_radix)
@@ -5957,7 +5957,7 @@ ScientificText:
 
   **Реализация C:** [SDL_string.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1156)
 
-  Источник: [SDL_stdinc.h:3482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3482) · [LMX adapter: text.lm2:8629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8629) · [SDL_stdinc.h:3508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3508) · [LMX adapter: text.lm2:8629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8629)
+  Источник: [SDL_stdinc.h:3482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3482) · [LMX adapter: text.lm2:8628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8628) · [SDL_stdinc.h:3508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3508) · [LMX adapter: text.lm2:8628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8628)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a733801d82d10395).
 
@@ -5965,13 +5965,13 @@ ScientificText:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8672)
+- [`text.ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8671)
 
   Преобразуйте unsigned длинное integer в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8672):**
+  **Форма вызова [`SDL_ulltoa`](../../docs/core_catalog/bindings/text.lm2#L8671):**
 
   ```lm2
   text.sdl\ulltoa(input_value input_str input_radix)
@@ -5996,7 +5996,7 @@ ScientificText:
 
   **Реализация C:** [SDL_string.c:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1230)
 
-  Источник: [SDL_stdinc.h:3596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3596) · [LMX adapter: text.lm2:8661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8661) · [SDL_stdinc.h:3622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3622) · [LMX adapter: text.lm2:8661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8661)
+  Источник: [SDL_stdinc.h:3596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3596) · [LMX adapter: text.lm2:8660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8660) · [SDL_stdinc.h:3622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3622) · [LMX adapter: text.lm2:8660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_932f2d84567e4f19).
 
@@ -6004,13 +6004,13 @@ ScientificText:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.ultoa`](../../docs/core_catalog/bindings/text.lm2#L8656)
+- [`text.ultoa`](../../docs/core_catalog/bindings/text.lm2#L8655)
 
   Преобразуйте unsigned длинное integer в string.
 
   **Результат:** `str`.
 
-  **Форма вызова [`SDL_ultoa`](../../docs/core_catalog/bindings/text.lm2#L8656):**
+  **Форма вызова [`SDL_ultoa`](../../docs/core_catalog/bindings/text.lm2#L8655):**
 
   ```lm2
   text.sdl\ultoa(input_value input_str input_radix)
@@ -6035,7 +6035,7 @@ ScientificText:
 
   **Реализация C:** [SDL_string.c:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1188)
 
-  Источник: [SDL_stdinc.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3538) · [LMX adapter: text.lm2:8645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8645) · [SDL_stdinc.h:3564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3564) · [LMX adapter: text.lm2:8645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8645)
+  Источник: [SDL_stdinc.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3538) · [LMX adapter: text.lm2:8644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8644) · [SDL_stdinc.h:3564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-3564) · [LMX adapter: text.lm2:8644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7b6256644deb7a31).
 
@@ -6043,13 +6043,13 @@ ScientificText:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8624)
+- [`text.vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8623)
 
   Это работает точно так же, как vasprintf(), но не требует доступа к среде выполнения C.
 
   **Результат:** количество byte во вновь выделенной string, не считая нулевого терминатора char или отрицательного значения в случае ошибки.
 
-  **Форма вызова [`SDL_vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8624):**
+  **Форма вызова [`SDL_vasprintf`](../../docs/core_catalog/bindings/text.lm2#L8623):**
 
   ```lm2
   text.sdl\vasprintf(input_strp input_fmt input_ap)
@@ -6068,7 +6068,7 @@ ScientificText:
 
   **Реализация C:** [SDL_string.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-2434)
 
-  Источник: [SDL_stdinc.h:4265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4265) · [LMX adapter: text.lm2:8612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8612) · [SDL_stdinc.h:4282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4282) · [LMX adapter: text.lm2:8612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8612)
+  Источник: [SDL_stdinc.h:4265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4265) · [LMX adapter: text.lm2:8611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8611) · [SDL_stdinc.h:4282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-4282) · [LMX adapter: text.lm2:8611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8611)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d283a1daa3984a0).
 
@@ -6136,13 +6136,13 @@ ScientificText:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`text.itoa`](../../docs/core_catalog/bindings/text.lm2#L837)
+- [`text.itoa`](../../docs/core_catalog/bindings/text.lm2#L836)
 
   создать строковое представление int, выделенное из пула
 
   **Результат:** Строковое представление числа
 
-  **Форма вызова [`apr_itoa`](../../docs/core_catalog/bindings/text.lm2#L837):**
+  **Форма вызова [`apr_itoa`](../../docs/core_catalog/bindings/text.lm2#L836):**
 
   ```lm2
   text.apr\itoa(input_p input_n)
@@ -6162,7 +6162,7 @@ ScientificText:
 
   **Реализация C:** [apr_strings.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-360)
 
-  Источник: [apr_strings.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-295) · [LMX adapter: text.lm2:828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-828) · [apr_strings.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-301) · [LMX adapter: text.lm2:828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-828)
+  Источник: [apr_strings.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-295) · [LMX adapter: text.lm2:827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-827) · [apr_strings.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-301) · [LMX adapter: text.lm2:827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-827)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_169b2b30c2c15c0e).
 
@@ -6170,13 +6170,13 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.ltoa`](../../docs/core_catalog/bindings/text.lm2#L851)
+- [`text.ltoa`](../../docs/core_catalog/bindings/text.lm2#L850)
 
   создать строковое представление длинного объекта, выделенного из пула
 
   **Результат:** Строковое представление числа
 
-  **Форма вызова [`apr_ltoa`](../../docs/core_catalog/bindings/text.lm2#L851):**
+  **Форма вызова [`apr_ltoa`](../../docs/core_catalog/bindings/text.lm2#L850):**
 
   ```lm2
   text.apr\ltoa(input_p input_n)
@@ -6184,7 +6184,7 @@ ScientificText:
 
   **Реализация C:** [apr_strings.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-384)
 
-  Источник: [apr_strings.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-303) · [LMX adapter: text.lm2:842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-842) · [apr_strings.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-309) · [LMX adapter: text.lm2:842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-842)
+  Источник: [apr_strings.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-303) · [LMX adapter: text.lm2:841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-841) · [apr_strings.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-309) · [LMX adapter: text.lm2:841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ba5a73ada0e04b16).
 
@@ -6210,13 +6210,13 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L770)
+- [`text.pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L769)
 
   Процедура печати в стиле printf. Данные выводятся в string, выделенную из пула.
 
   **Результат:** Новая string
 
-  **Форма вызова [`apr_pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L770):**
+  **Форма вызова [`apr_pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L769):**
 
   ```lm2
   text.apr\pvsprintf(input_p input_fmt input_ap)
@@ -6224,7 +6224,7 @@ ScientificText:
 
   **Реализация C — варианты исходников:** [apr_pools.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1332) · [apr_pools.c:2192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2192)
 
-  Источник: [apr_strings.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-164) · [LMX adapter: text.lm2:759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-759) · [apr_strings.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-172) · [LMX adapter: text.lm2:759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-759)
+  Источник: [apr_strings.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-164) · [LMX adapter: text.lm2:758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-758) · [apr_strings.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-172) · [LMX adapter: text.lm2:758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-758)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b2950deafd0f3167).
 
@@ -6248,11 +6248,11 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.vformatter`](../../docs/core_catalog/bindings/text.lm2#L261)
+- [`text.vformatter`](../../docs/core_catalog/bindings/text.lm2#L260)
 
   apr_vformatter() — это стандартная процедура форматирования в стиле printf с некоторыми расширениями.
 
-  **Форма вызова [`apr_vformatter`](../../docs/core_catalog/bindings/text.lm2#L261):**
+  **Форма вызова [`apr_vformatter`](../../docs/core_catalog/bindings/text.lm2#L260):**
 
   ```lm2
   text.apr\vformatter(input_flush_func input_c input_fmt input_ap)
@@ -6298,7 +6298,7 @@ ScientificText:
 
   **Реализация C:** [apr_snprintf.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_snprintf.c&lang=ru#line-682)
 
-  Источник: [apr_lib.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-102) · [LMX adapter: text.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-249) · [apr_lib.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-174) · [LMX adapter: text.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-249)
+  Источник: [apr_lib.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-102) · [LMX adapter: text.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-248) · [apr_lib.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=ru#line-174) · [LMX adapter: text.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-248)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c4088f2b6183da14).
 
@@ -6306,11 +6306,11 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L920)
+- [`text.vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L919)
 
   Процедура vsnprintf, основанная на apr_vformatter. Это означает, что он понимает те же расширения.
 
-  **Форма вызова [`apr_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L920):**
+  **Форма вызова [`apr_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L919):**
 
   ```lm2
   text.apr\vsnprintf(input_buf input_len input_format input_ap)
@@ -6318,7 +6318,7 @@ ScientificText:
 
   **Реализация C:** [apr_snprintf.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_snprintf.c&lang=ru#line-1387)
 
-  Источник: [apr_strings.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-283) · [LMX adapter: text.lm2:908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-908) · [apr_strings.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-291) · [LMX adapter: text.lm2:908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-908)
+  Источник: [apr_strings.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-283) · [LMX adapter: text.lm2:907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-907) · [apr_strings.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=ru#line-291) · [LMX adapter: text.lm2:907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-907)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_85f9c69ce458b4d0).
 
@@ -6340,17 +6340,17 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3272)
+- [`text.bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3271)
 
-  **Форма вызова [`gb_bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3272):**
+  **Форма вызова [`gb_bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3271):**
 
   ```lm2
   text.gb\bprintf_va(input_fmt input_va)
   ```
 
-  **Реализация в заголовке:** [gb.h:8252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8252) · [LMX adapter: text.lm2:3265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3265)
+  **Реализация в заголовке:** [gb.h:8252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8252) · [LMX adapter: text.lm2:3264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3264)
 
-  Источник: [gb.h:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2094) · [LMX adapter: text.lm2:3265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3265)
+  Источник: [gb.h:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2094) · [LMX adapter: text.lm2:3264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_184b8d38dc4d0146).
 
@@ -6372,17 +6372,17 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3507)
+- [`text.fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3506)
 
-  **Форма вызова [`gb_fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3507):**
+  **Форма вызова [`gb_fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3506):**
 
   ```lm2
   text.gb\fprintf_va(input_f input_fmt input_va)
   ```
 
-  **Реализация в заголовке:** [gb.h:8244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8244) · [LMX adapter: text.lm2:3498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3498)
+  **Реализация в заголовке:** [gb.h:8244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8244) · [LMX adapter: text.lm2:3497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3497)
 
-  Источник: [gb.h:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2091) · [LMX adapter: text.lm2:3498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3498)
+  Источник: [gb.h:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2091) · [LMX adapter: text.lm2:3497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a8e819d5b3dbe4a5).
 
@@ -6427,17 +6427,17 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3255)
+- [`text.printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3254)
 
-  **Форма вызова [`gb_printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3255):**
+  **Форма вызова [`gb_printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3254):**
 
   ```lm2
   text.gb\printf_err_va(input_fmt input_va)
   ```
 
-  **Реализация в заголовке:** [gb.h:8240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8240) · [LMX adapter: text.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3248)
+  **Реализация в заголовке:** [gb.h:8240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8240) · [LMX adapter: text.lm2:3247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3247)
 
-  Источник: [gb.h:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2089) · [LMX adapter: text.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3248)
+  Источник: [gb.h:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2089) · [LMX adapter: text.lm2:3247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3247)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e7b0847eb18b859d).
 
@@ -6445,17 +6445,17 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.printf_va`](../../docs/core_catalog/bindings/text.lm2#L3261)
+- [`text.printf_va`](../../docs/core_catalog/bindings/text.lm2#L3260)
 
-  **Форма вызова [`gb_printf_va`](../../docs/core_catalog/bindings/text.lm2#L3261):**
+  **Форма вызова [`gb_printf_va`](../../docs/core_catalog/bindings/text.lm2#L3260):**
 
   ```lm2
   text.gb\printf_va(input_fmt input_va)
   ```
 
-  **Реализация в заголовке:** [gb.h:8236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8236) · [LMX adapter: text.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3248)
+  **Реализация в заголовке:** [gb.h:8236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8236) · [LMX adapter: text.lm2:3247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3247)
 
-  Источник: [gb.h:2087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2087) · [LMX adapter: text.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3248)
+  Источник: [gb.h:2087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2087) · [LMX adapter: text.lm2:3247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3247)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_fead2e0709cc710a).
 
@@ -6477,17 +6477,17 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3493)
+- [`text.snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3492)
 
-  **Форма вызова [`gb_snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3493):**
+  **Форма вызова [`gb_snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3492):**
 
   ```lm2
   text.gb\snprintf_va(input_str input_n input_fmt input_va)
   ```
 
-  **Реализация в заголовке:** [gb.h:8461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8461) · [LMX adapter: text.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3482)
+  **Реализация в заголовке:** [gb.h:8461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8461) · [LMX adapter: text.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3481)
 
-  Источник: [gb.h:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2096) · [LMX adapter: text.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3482)
+  Источник: [gb.h:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2096) · [LMX adapter: text.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3481)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_dcc9df44a241286a).
 
@@ -6495,17 +6495,17 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9270)
+- [`text.stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9269)
 
-  **Форма вызова [`stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9270):**
+  **Форма вызова [`stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L9269):**
 
   ```lm2
   text.stb\stbsp_set_separators(input_comma input_period)
   ```
 
-  **Реализация в заголовке:** [stb_sprintf.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-274) · [LMX adapter: text.lm2:9265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265)
+  **Реализация в заголовке:** [stb_sprintf.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-274) · [LMX adapter: text.lm2:9264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9264)
 
-  Источник: [stb_sprintf.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-214) · [LMX adapter: text.lm2:9265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265) · [stb_sprintf.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-274) · [LMX adapter: text.lm2:9265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265)
+  Источник: [stb_sprintf.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-214) · [LMX adapter: text.lm2:9264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9264) · [stb_sprintf.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-274) · [LMX adapter: text.lm2:9264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c2548970fa8dcf88).
 
@@ -6541,17 +6541,17 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9318)
+- [`text.stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9317)
 
-  **Форма вызова [`stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9318):**
+  **Форма вызова [`stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L9317):**
 
   ```lm2
   text.stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
   ```
 
-  **Реализация в заголовке:** [stb_sprintf.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1430) · [LMX adapter: text.lm2:9307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307)
+  **Реализация в заголовке:** [stb_sprintf.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1430) · [LMX adapter: text.lm2:9306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9306)
 
-  Источник: [stb_sprintf.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-209) · [LMX adapter: text.lm2:9307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307) · [stb_sprintf.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1430) · [LMX adapter: text.lm2:9307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307)
+  Источник: [stb_sprintf.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-209) · [LMX adapter: text.lm2:9306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9306) · [stb_sprintf.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1430) · [LMX adapter: text.lm2:9306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9306)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4f546e3a07ae66df).
 
@@ -6559,17 +6559,17 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9302)
+- [`text.stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9301)
 
-  **Форма вызова [`stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9302):**
+  **Форма вызова [`stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L9301):**
 
   ```lm2
   text.stb\stbsp_vsprintf(input_buf input_fmt input_va)
   ```
 
-  **Реализация в заголовке:** [stb_sprintf.h:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1472) · [LMX adapter: text.lm2:9293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293)
+  **Реализация в заголовке:** [stb_sprintf.h:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1472) · [LMX adapter: text.lm2:9292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9292)
 
-  Источник: [stb_sprintf.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-208) · [LMX adapter: text.lm2:9293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293) · [stb_sprintf.h:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1472) · [LMX adapter: text.lm2:9293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293)
+  Источник: [stb_sprintf.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-208) · [LMX adapter: text.lm2:9292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9292) · [stb_sprintf.h:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1472) · [LMX adapter: text.lm2:9292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_559c22560b0d2966).
 
@@ -6577,17 +6577,17 @@ ScientificText:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`text.stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9288)
+- [`text.stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9287)
 
-  **Форма вызова [`stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9288):**
+  **Форма вызова [`stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L9287):**
 
   ```lm2
   text.stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
   ```
 
-  **Реализация в заголовке:** [stb_sprintf.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-349) · [LMX adapter: text.lm2:9275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275)
+  **Реализация в заголовке:** [stb_sprintf.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-349) · [LMX adapter: text.lm2:9274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9274)
 
-  Источник: [stb_sprintf.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-213) · [LMX adapter: text.lm2:9275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275) · [stb_sprintf.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-349) · [LMX adapter: text.lm2:9275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275)
+  Источник: [stb_sprintf.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-213) · [LMX adapter: text.lm2:9274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9274) · [stb_sprintf.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-349) · [LMX adapter: text.lm2:9274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9274)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c77a61bc6bff860e).
 
@@ -6605,17 +6605,17 @@ UTF-8 представляет кодовую точку одним или не�
 | `str`, `src`, `haystack`, `needle` | Исходная строка или диапазон поиска. Haystack — просматриваемый текст, needle/pattern — искомая подстрока или шаблон. |
 | `str`, `src`, `n`, `chr`, `src1`, `src2`, `dst`, `cp` | UTF-8, кодовая точка или строка назначения. Out_codepoint принимает декодированный символ, replacement задаёт символ/строку замены. |
 
-- [`text.string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3334)
+- [`text.string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3333)
 
-  **Форма вызова [`gb_string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3334):**
+  **Форма вызова [`gb_string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3333):**
 
   ```lm2
   text.gb\string_append_rune(input_str input_r)
   ```
 
-  **Реализация в заголовке:** [gb.h:6616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6616) · [LMX adapter: text.lm2:3327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3327)
+  **Реализация в заголовке:** [gb.h:6616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6616) · [LMX adapter: text.lm2:3326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3326)
 
-  Источник: [gb.h:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1536) · [LMX adapter: text.lm2:3327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3327)
+  Источник: [gb.h:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1536) · [LMX adapter: text.lm2:3326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0b53356c53fb5f1f).
 
@@ -6623,19 +6623,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L11737)
+- [`text.utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L11736)
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра.
 
-  **Форма вызова [`utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L11737):**
+  **Форма вызова [`utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L11736):**
 
   ```lm2
   text.utf8\utf8casecmp(input_src1 input_src2)
   ```
 
-  **Реализация в заголовке:** [utf8.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-322) · [LMX adapter: text.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11730)
+  **Реализация в заголовке:** [utf8.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-322) · [LMX adapter: text.lm2:11729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11729)
 
-  Источник: [utf8.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-133) · [LMX adapter: text.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11730) · [utf8.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-136) · [LMX adapter: text.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11730)
+  Источник: [utf8.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-133) · [LMX adapter: text.lm2:11729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11729) · [utf8.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-136) · [LMX adapter: text.lm2:11729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11729)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_e6711380456bad58).
 
@@ -6643,19 +6643,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L11719)
+- [`text.utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L11718)
 
   Положение иглы string utf8 в стоге сена string utf8, без учета регистра.
 
-  **Форма вызова [`utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L11719):**
+  **Форма вызова [`utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L11718):**
 
   ```lm2
   text.utf8\utf8casestr(input_haystack input_needle)
   ```
 
-  **Реализация в заголовке:** [utf8.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-997) · [LMX adapter: text.lm2:11712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11712)
+  **Реализация в заголовке:** [utf8.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-997) · [LMX adapter: text.lm2:11711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11711)
 
-  Источник: [utf8.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-238) · [LMX adapter: text.lm2:11712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11712) · [utf8.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-241) · [LMX adapter: text.lm2:11712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11712)
+  Источник: [utf8.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-238) · [LMX adapter: text.lm2:11711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11711) · [utf8.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-241) · [LMX adapter: text.lm2:11711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11711)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_232a6c001a15f2c5).
 
@@ -6663,19 +6663,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11672)
+- [`text.utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11671)
 
   Добавьте string utf8 src к string utf8 dst.
 
-  **Форма вызова [`utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11672):**
+  **Форма вызова [`utf8cat`](../../docs/core_catalog/bindings/text.lm2#L11671):**
 
   ```lm2
   text.utf8\utf8cat(input_dst input_src)
   ```
 
-  **Реализация в заголовке:** [utf8.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-352) · [LMX adapter: text.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11663)
+  **Реализация в заголовке:** [utf8.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-352) · [LMX adapter: text.lm2:11662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11662)
 
-  Источник: [utf8.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-138) · [LMX adapter: text.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11663) · [utf8.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-140) · [LMX adapter: text.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11663)
+  Источник: [utf8.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-138) · [LMX adapter: text.lm2:11662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11662) · [utf8.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-140) · [LMX adapter: text.lm2:11662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_2906612735113e7f).
 
@@ -6683,19 +6683,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11658)
+- [`text.utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11657)
 
   Запишите кодовую точку в данную string и верните адрес в следующее место после записанной кодовой точки. Передайте количество byte, оставшихся в buffer, в n. Если для кодовой точки недостаточно места, эта function возвращает значение null.
 
-  **Форма вызова [`utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11658):**
+  **Форма вызова [`utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11657):**
 
   ```lm2
   text.utf8\utf8catcodepoint(input_str input_chr input_n)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1265) · [LMX adapter: text.lm2:11646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11646)
+  **Реализация в заголовке:** [utf8.h:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1265) · [LMX adapter: text.lm2:11645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11645)
 
-  Источник: [utf8.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-270) · [LMX adapter: text.lm2:11646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11646) · [utf8.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-275) · [LMX adapter: text.lm2:11646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11646)
+  Источник: [utf8.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-270) · [LMX adapter: text.lm2:11645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11645) · [utf8.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-275) · [LMX adapter: text.lm2:11645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_4a78281581f3d204).
 
@@ -6703,19 +6703,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11609)
+- [`text.utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11608)
 
   Найдите первое совпадение кодовой точки utf8 chr в string utf8 src.
 
-  **Форма вызова [`utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11609):**
+  **Форма вызова [`utf8chr`](../../docs/core_catalog/bindings/text.lm2#L11608):**
 
   ```lm2
   text.utf8\utf8chr(input_src input_chr)
   ```
 
-  **Реализация в заголовке:** [utf8.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-371) · [LMX adapter: text.lm2:11601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11601)
+  **Реализация в заголовке:** [utf8.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-371) · [LMX adapter: text.lm2:11600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11600)
 
-  Источник: [utf8.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-142) · [LMX adapter: text.lm2:11601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11601) · [utf8.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-144) · [LMX adapter: text.lm2:11601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11601)
+  Источник: [utf8.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-142) · [LMX adapter: text.lm2:11600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11600) · [utf8.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-144) · [LMX adapter: text.lm2:11600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_886733e3c7c58baf).
 
@@ -6723,19 +6723,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L11744)
+- [`text.utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L11743)
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно.
 
-  **Форма вызова [`utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L11744):**
+  **Форма вызова [`utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L11743):**
 
   ```lm2
   text.utf8\utf8cmp(input_src1 input_src2)
   ```
 
-  **Реализация в заголовке:** [utf8.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-412) · [LMX adapter: text.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11730)
+  **Реализация в заголовке:** [utf8.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-412) · [LMX adapter: text.lm2:11729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11729)
 
-  Источник: [utf8.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-146) · [LMX adapter: text.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11730) · [utf8.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-148) · [LMX adapter: text.lm2:11730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11730)
+  Источник: [utf8.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-146) · [LMX adapter: text.lm2:11729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11729) · [utf8.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-148) · [LMX adapter: text.lm2:11729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11729)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_35d7f1dc07c470be).
 
@@ -6743,19 +6743,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11485)
+- [`text.utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11484)
 
   Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес следующего кодового знака utf8 после текущего в str.
 
-  **Форма вызова [`utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11485):**
+  **Форма вызова [`utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L11484):**
 
   ```lm2
   text.utf8\utf8codepoint(input_str input_out_codepoint)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1212) · [LMX adapter: text.lm2:11475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11475)
+  **Реализация в заголовке:** [utf8.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1212) · [LMX adapter: text.lm2:11474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11474)
 
-  Источник: [utf8.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-257) · [LMX adapter: text.lm2:11475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11475) · [utf8.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-260) · [LMX adapter: text.lm2:11475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11475)
+  Источник: [utf8.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-257) · [LMX adapter: text.lm2:11474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11474) · [utf8.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-260) · [LMX adapter: text.lm2:11474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11474)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_39a4a737ac469144).
 
@@ -6778,14 +6778,14 @@ UTF-8 представляет кодовую точку одним или не�
           cursorBytes :[]char "AΩ🙂\0"
           cursor :@text.utf8\utf8_int8_t @cursorBytes[0]
           codepoint :text.utf8\utf8_int32_t 0
-          Standard\assert(text.utf8valid(cursor) = 0)
+          standard.assert(text.utf8valid(cursor) = 0)
           cursor := text.utf8codepoint(cursor, @codepoint)
-          Standard\assert(codepoint = 0x41)
+          standard.assert(codepoint = 0x41)
           cursor := text.utf8codepoint(cursor, @codepoint)
-          Standard\assert(codepoint = 0x3A9)
+          standard.assert(codepoint = 0x3A9)
           cursor := text.utf8codepoint(cursor, @codepoint)
-          Standard\assert(codepoint = 0x1F642 && cursor[0] = 0)
-          Standard\puts("U+0041 U+03A9 U+1F642")
+          standard.assert(codepoint = 0x1F642 && cursor[0] = 0)
+          standard.puts("U+0041 U+03A9 U+1F642")
           return: 0
   ```
 
@@ -6793,19 +6793,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm3&lang=ru&ref=main#line-1)
 
-- [`text.utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L11811)
+- [`text.utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L11810)
 
   Вычисляет размер следующего кода utf8 в str.
 
-  **Форма вызова [`utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L11811):**
+  **Форма вызова [`utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L11810):**
 
   ```lm2
   text.utf8\utf8codepointcalcsize(input_str)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1237) · [LMX adapter: text.lm2:11805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11805)
+  **Реализация в заголовке:** [utf8.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1237) · [LMX adapter: text.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11804)
 
-  Источник: [utf8.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-263) · [LMX adapter: text.lm2:11805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11805) · [utf8.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-265) · [LMX adapter: text.lm2:11805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11805)
+  Источник: [utf8.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-263) · [LMX adapter: text.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11804) · [utf8.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-265) · [LMX adapter: text.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11804)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_ccb68f0c180bb2ef).
 
@@ -6813,19 +6813,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L11860)
+- [`text.utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L11859)
 
   Возвращает размер заданной кодовой точки в byte.
 
-  **Форма вызова [`utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L11860):**
+  **Форма вызова [`utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L11859):**
 
   ```lm2
   text.utf8\utf8codepointsize(input_chr)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1253) · [LMX adapter: text.lm2:11854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11854)
+  **Реализация в заголовке:** [utf8.h:1253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1253) · [LMX adapter: text.lm2:11853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11853)
 
-  Источник: [utf8.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-267) · [LMX adapter: text.lm2:11854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11854) · [utf8.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-268) · [LMX adapter: text.lm2:11854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11854)
+  Источник: [utf8.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-267) · [LMX adapter: text.lm2:11853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11853) · [utf8.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-268) · [LMX adapter: text.lm2:11853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11853)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_53f1a42c1a9d876a).
 
@@ -6845,19 +6845,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11679)
+- [`text.utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11678)
 
   Скопируйте string utf8 src в memory, выделенную в dst.
 
-  **Форма вызова [`utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11679):**
+  **Форма вызова [`utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L11678):**
 
   ```lm2
   text.utf8\utf8cpy(input_dst input_src)
   ```
 
-  **Реализация в заголовке:** [utf8.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-432) · [LMX adapter: text.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11663)
+  **Реализация в заголовке:** [utf8.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-432) · [LMX adapter: text.lm2:11662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11662)
 
-  Источник: [utf8.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-151) · [LMX adapter: text.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11663) · [utf8.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-153) · [LMX adapter: text.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11663)
+  Источник: [utf8.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-151) · [LMX adapter: text.lm2:11662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11662) · [utf8.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-153) · [LMX adapter: text.lm2:11662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_fac68830b9d34f04).
 
@@ -6865,19 +6865,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L11768)
+- [`text.utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L11767)
 
   Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8, а не из отклоненной string utf8.
 
-  **Форма вызова [`utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L11768):**
+  **Форма вызова [`utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L11767):**
 
   ```lm2
   text.utf8\utf8cspn(input_src input_reject)
   ```
 
-  **Реализация в заголовке:** [utf8.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-448) · [LMX adapter: text.lm2:11760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11760)
+  **Реализация в заголовке:** [utf8.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-448) · [LMX adapter: text.lm2:11759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11759)
 
-  Источник: [utf8.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-155) · [LMX adapter: text.lm2:11760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11760) · [utf8.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-158) · [LMX adapter: text.lm2:11760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11760)
+  Источник: [utf8.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-155) · [LMX adapter: text.lm2:11759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11759) · [utf8.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-158) · [LMX adapter: text.lm2:11759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11759)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_635fb3bca4c57100).
 
@@ -6885,19 +6885,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8dup`](../../docs/core_catalog/bindings/text.lm2#L11779)
+- [`text.utf8dup`](../../docs/core_catalog/bindings/text.lm2#L11778)
 
   Дублируйте string utf8 src, получив ее размер, выделив новый buffer, скопировав данные, и вернув его. Или 0, если malloc не удалось.
 
-  **Форма вызова [`utf8dup`](../../docs/core_catalog/bindings/text.lm2#L11779):**
+  **Форма вызова [`utf8dup`](../../docs/core_catalog/bindings/text.lm2#L11778):**
 
   ```lm2
   text.utf8\utf8dup(input_src)
   ```
 
-  **Реализация в заголовке:** [utf8.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-499) · [LMX adapter: text.lm2:11772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11772)
+  **Реализация в заголовке:** [utf8.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-499) · [LMX adapter: text.lm2:11771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11771)
 
-  Источник: [utf8.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-160) · [LMX adapter: text.lm2:11772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11772) · [utf8.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-162) · [LMX adapter: text.lm2:11772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11772)
+  Источник: [utf8.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-160) · [LMX adapter: text.lm2:11771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11771) · [utf8.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-162) · [LMX adapter: text.lm2:11771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11771)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_02dc4a6cd8914159).
 
@@ -6905,19 +6905,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11626)
+- [`text.utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11625)
 
   Дублируйте string utf8 src, получив ее размер, вызвав alloc_func_ptr для копирования данных в новый buffer и вернув его. Или 0, если alloc_func_ptr вернул ноль.
 
-  **Форма вызова [`utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11626):**
+  **Форма вызова [`utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L11625):**
 
   ```lm2
   text.utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
   ```
 
-  **Реализация в заголовке:** [utf8.h:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-503) · [LMX adapter: text.lm2:11614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11614)
+  **Реализация в заголовке:** [utf8.h:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-503) · [LMX adapter: text.lm2:11613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11613)
 
-  Источник: [utf8.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-301) · [LMX adapter: text.lm2:11614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11614) · [utf8.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-304) · [LMX adapter: text.lm2:11614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11614)
+  Источник: [utf8.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-301) · [LMX adapter: text.lm2:11613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11613) · [utf8.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-304) · [LMX adapter: text.lm2:11613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_bf9266591a899e9c).
 
@@ -6937,19 +6937,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8islower`](../../docs/core_catalog/bindings/text.lm2#L11844)
+- [`text.utf8islower`](../../docs/core_catalog/bindings/text.lm2#L11843)
 
   Возвращает 1, если заданный символ в нижнем регистре, или 0, если это не так.
 
-  **Форма вызова [`utf8islower`](../../docs/core_catalog/bindings/text.lm2#L11844):**
+  **Форма вызова [`utf8islower`](../../docs/core_catalog/bindings/text.lm2#L11843):**
 
   ```lm2
   text.utf8\utf8islower(input_chr)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1309) · [LMX adapter: text.lm2:11838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11838)
+  **Реализация в заголовке:** [utf8.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1309) · [LMX adapter: text.lm2:11837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11837)
 
-  Источник: [utf8.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-277) · [LMX adapter: text.lm2:11838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11838) · [utf8.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-278) · [LMX adapter: text.lm2:11838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11838)
+  Источник: [utf8.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-277) · [LMX adapter: text.lm2:11837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11837) · [utf8.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-278) · [LMX adapter: text.lm2:11837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11837)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_6cdf68dd97272057).
 
@@ -6957,19 +6957,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L11850)
+- [`text.utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L11849)
 
   Возвращает 1, если заданный символ в верхнем регистре, или 0, если это не так.
 
-  **Форма вызова [`utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L11850):**
+  **Форма вызова [`utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L11849):**
 
   ```lm2
   text.utf8\utf8isupper(input_chr)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1313) · [LMX adapter: text.lm2:11838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11838)
+  **Реализация в заголовке:** [utf8.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1313) · [LMX adapter: text.lm2:11837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11837)
 
-  Источник: [utf8.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-280) · [LMX adapter: text.lm2:11838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11838) · [utf8.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-281) · [LMX adapter: text.lm2:11838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11838)
+  Источник: [utf8.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-280) · [LMX adapter: text.lm2:11837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11837) · [utf8.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-281) · [LMX adapter: text.lm2:11837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11837)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_b5e22c2dc6c171c2).
 
@@ -6977,11 +6977,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8len`](../../docs/core_catalog/bindings/text.lm2#L11821)
+- [`text.utf8len`](../../docs/core_catalog/bindings/text.lm2#L11820)
 
   Количество кодовых точек utf8 в string utf8 str, исключая нулевой завершающий byte.
 
-  **Форма вызова [`utf8len`](../../docs/core_catalog/bindings/text.lm2#L11821):**
+  **Форма вызова [`utf8len`](../../docs/core_catalog/bindings/text.lm2#L11820):**
 
   ```lm2
   text.utf8\utf8len(input_str)
@@ -7000,9 +7000,9 @@ UTF-8 представляет кодовую точку одним или не�
 
   Результат равен 2 code points. Перемещение caret, текстового курсора, обычно должно учитывать один grapheme, а не останавливаться между буквой и accent.
 
-  **Реализация в заголовке:** [utf8.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-542) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
+  **Реализация в заголовке:** [utf8.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-542) · [LMX adapter: text.lm2:11814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11814)
 
-  Источник: [utf8.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-164) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815) · [utf8.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-166) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
+  Источник: [utf8.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-164) · [LMX adapter: text.lm2:11814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11814) · [utf8.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-166) · [LMX adapter: text.lm2:11814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_4fda53d8fdb7c33c).
 
@@ -7024,13 +7024,13 @@ UTF-8 представляет кодовую точку одним или не�
       run:
           inputBytes :[]char "Привет, LMX!\0"
           const: input :@text.utf8\utf8_int8_t @inputBytes[0]
-          Standard\assert(text.utf8valid(input) = 0)
+          standard.assert(text.utf8valid(input) = 0)
           size_t:
               characters := text.utf8len(input)
               bytes := text.utf8size_lazy(input)
-          Standard\assert(characters = 12 && bytes = 18)
-          Standard\assert(characters = 12 && bytes = 18)
-          Standard\puts("code points: 12, bytes: 18")
+          standard.assert(characters = 12 && bytes = 18)
+          standard.assert(characters = 12 && bytes = 18)
+          standard.puts("code points: 12, bytes: 18")
           return: 0
   ```
 
@@ -7038,19 +7038,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm3&lang=ru&ref=main#line-1)
 
-- [`text.utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L11888)
+- [`text.utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L11887)
 
   Преобразуйте данную string во все кодовые точки нижнего регистра.
 
-  **Форма вызова [`utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L11888):**
+  **Форма вызова [`utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L11887):**
 
   ```lm2
   text.utf8\utf8lwr(input_str)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1317) · [LMX adapter: text.lm2:11881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11881)
+  **Реализация в заголовке:** [utf8.h:1317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1317) · [LMX adapter: text.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11880)
 
-  Источник: [utf8.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-283) · [LMX adapter: text.lm2:11881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11881) · [utf8.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-284) · [LMX adapter: text.lm2:11881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11881)
+  Источник: [utf8.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-283) · [LMX adapter: text.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11880) · [utf8.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-284) · [LMX adapter: text.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11880)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_0e0831e3724ca341).
 
@@ -7074,12 +7074,12 @@ UTF-8 представляет кодовую точку одним или не�
               upperWord := "ПРИВЕТ\0"
               lowerWord := "привет\0"
           lower :@text.utf8\utf8_int8_t text.utf8dup(@upperWord[0])
-          Standard\assert(lower != 0)
-          Standard\assert(text.utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+          standard.assert(lower != 0)
+          standard.assert(text.utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
           text.utf8lwr(lower)
-          Standard\assert(text.utf8cmp(lower, @lowerWord[0]) = 0)
-          Standard\puts(lower)
-          Standard\free(lower)
+          standard.assert(text.utf8cmp(lower, @lowerWord[0]) = 0)
+          standard.puts(lower)
+          standard.free(lower)
           return: 0
   ```
 
@@ -7087,19 +7087,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm3&lang=ru&ref=main#line-1)
 
-- [`text.utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11870)
+- [`text.utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11869)
 
   Если возможно, используйте строчные буквы кода.
 
-  **Форма вызова [`utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11870):**
+  **Форма вызова [`utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11869):**
 
   ```lm2
   text.utf8\utf8lwrcodepoint(input_cp)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1351) · [LMX adapter: text.lm2:11864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11864)
+  **Реализация в заголовке:** [utf8.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1351) · [LMX adapter: text.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11863)
 
-  Источник: [utf8.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-289) · [LMX adapter: text.lm2:11864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11864) · [utf8.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-290) · [LMX adapter: text.lm2:11864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11864)
+  Источник: [utf8.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-289) · [LMX adapter: text.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11863) · [utf8.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-290) · [LMX adapter: text.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11863)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_e81d3fcc84c908a8).
 
@@ -7107,19 +7107,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11641)
+- [`text.utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11640)
 
   Учитывая string с нулевым завершением, делает string допустимой, заменяя недопустимые кодовые точки заменой 1-byte. В случае успеха возвращает 0.
 
-  **Форма вызова [`utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11641):**
+  **Форма вызова [`utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L11640):**
 
   ```lm2
   text.utf8\utf8makevalid(input_str input_replacement)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1146) · [LMX adapter: text.lm2:11631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11631)
+  **Реализация в заголовке:** [utf8.h:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1146) · [LMX adapter: text.lm2:11630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11630)
 
-  Источник: [utf8.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-252) · [LMX adapter: text.lm2:11631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11631) · [utf8.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-254) · [LMX adapter: text.lm2:11631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11631)
+  Источник: [utf8.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-252) · [LMX adapter: text.lm2:11630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11630) · [utf8.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-254) · [LMX adapter: text.lm2:11630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11630)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_972e0758a5a5fff8).
 
@@ -7127,19 +7127,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11522)
+- [`text.utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11521)
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра. Проверка не более n byte каждой string utf8.
 
-  **Форма вызова [`utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11522):**
+  **Форма вызова [`utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11521):**
 
   ```lm2
   text.utf8\utf8ncasecmp(input_src1 input_src2 input_n)
   ```
 
-  **Реализация в заголовке:** [utf8.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-576) · [LMX adapter: text.lm2:11512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11512)
+  **Реализация в заголовке:** [utf8.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-576) · [LMX adapter: text.lm2:11511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11511)
 
-  Источник: [utf8.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-172) · [LMX adapter: text.lm2:11512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11512) · [utf8.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-176) · [LMX adapter: text.lm2:11512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11512)
+  Источник: [utf8.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-172) · [LMX adapter: text.lm2:11511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11511) · [utf8.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-176) · [LMX adapter: text.lm2:11511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_d41ec3b26ed672ad).
 
@@ -7147,19 +7147,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11696)
+- [`text.utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11695)
 
   Добавьте string utf8 src к string utf8 dst, записав не более n+1 byte. Может создать недопустимую string utf8, если n находится на середине кодовой точки utf8.
 
-  **Форма вызова [`utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11696):**
+  **Форма вызова [`utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L11695):**
 
   ```lm2
   text.utf8\utf8ncat(input_dst input_src input_n)
   ```
 
-  **Реализация в заголовке:** [utf8.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-650) · [LMX adapter: text.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11684)
+  **Реализация в заголовке:** [utf8.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-650) · [LMX adapter: text.lm2:11683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11683)
 
-  Источник: [utf8.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-178) · [LMX adapter: text.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11684) · [utf8.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-182) · [LMX adapter: text.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11684)
+  Источник: [utf8.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-178) · [LMX adapter: text.lm2:11683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11683) · [utf8.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-182) · [LMX adapter: text.lm2:11683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11683)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_9ffd9125ac9cdca7).
 
@@ -7167,19 +7167,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11531)
+- [`text.utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11530)
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно. Проверка не более n byte каждой string utf8.
 
-  **Форма вызова [`utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11531):**
+  **Форма вызова [`utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L11530):**
 
   ```lm2
   text.utf8\utf8ncmp(input_src1 input_src2 input_n)
   ```
 
-  **Реализация в заголовке:** [utf8.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-671) · [LMX adapter: text.lm2:11512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11512)
+  **Реализация в заголовке:** [utf8.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-671) · [LMX adapter: text.lm2:11511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11511)
 
-  Источник: [utf8.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-185) · [LMX adapter: text.lm2:11512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11512) · [utf8.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-189) · [LMX adapter: text.lm2:11512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11512)
+  Источник: [utf8.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-185) · [LMX adapter: text.lm2:11511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11511) · [utf8.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-189) · [LMX adapter: text.lm2:11511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_cde14fea8273125d).
 
@@ -7187,19 +7187,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11707)
+- [`text.utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11706)
 
   Скопируйте string utf8 src в memory, выделенную в dst. Копирует не более n byte. Если n попадает в кодовую точку utf8 или если в dst недостаточно места для нулевого терминатора, последняя string будет обрезана, чтобы сохранить валидность utf8.
 
-  **Форма вызова [`utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11707):**
+  **Форма вызова [`utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L11706):**
 
   ```lm2
   text.utf8\utf8ncpy(input_dst input_src input_n)
   ```
 
-  **Реализация в заголовке:** [utf8.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-688) · [LMX adapter: text.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11684)
+  **Реализация в заголовке:** [utf8.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-688) · [LMX adapter: text.lm2:11683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11683)
 
-  Источник: [utf8.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-191) · [LMX adapter: text.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11684) · [utf8.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-198) · [LMX adapter: text.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11684)
+  Источник: [utf8.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-191) · [LMX adapter: text.lm2:11683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11683) · [utf8.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-198) · [LMX adapter: text.lm2:11683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11683)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_aec90389b03506c1).
 
@@ -7207,11 +7207,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11545)
+- [`text.utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11544)
 
   Аналогично utf8dup, за исключением того, что копируется не более n byte src. Если src длиннее n, копируются только n byte и добавляется нулевой byte.
 
-  **Форма вызова [`utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11545):**
+  **Форма вызова [`utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L11544):**
 
   ```lm2
   text.utf8\utf8ndup(input_src input_n)
@@ -7224,9 +7224,9 @@ UTF-8 представляет кодовую точку одним или не�
 
   </details>
 
-  **Реализация в заголовке:** [utf8.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-725) · [LMX adapter: text.lm2:11536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11536)
+  **Реализация в заголовке:** [utf8.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-725) · [LMX adapter: text.lm2:11535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11535)
 
-  Источник: [utf8.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-201) · [LMX adapter: text.lm2:11536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11536) · [utf8.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-205) · [LMX adapter: text.lm2:11536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11536)
+  Источник: [utf8.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-201) · [LMX adapter: text.lm2:11535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11535) · [utf8.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-205) · [LMX adapter: text.lm2:11535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11535)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_6b3da43c17b9d43c).
 
@@ -7234,11 +7234,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11596)
+- [`text.utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11595)
 
   Аналогично utf8dup, за исключением того, что копируется не более n byte src. Если src длиннее n, копируются только n byte и добавляется нулевой byte.
 
-  **Форма вызова [`utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11596):**
+  **Форма вызова [`utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L11595):**
 
   ```lm2
   text.utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
@@ -7251,9 +7251,9 @@ UTF-8 представляет кодовую точку одним или не�
 
   </details>
 
-  **Реализация в заголовке:** [utf8.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-729) · [LMX adapter: text.lm2:11582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11582)
+  **Реализация в заголовке:** [utf8.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-729) · [LMX adapter: text.lm2:11581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11581)
 
-  Источник: [utf8.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-309) · [LMX adapter: text.lm2:11582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11582) · [utf8.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-313) · [LMX adapter: text.lm2:11582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11582)
+  Источник: [utf8.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-309) · [LMX adapter: text.lm2:11581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11581) · [utf8.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-313) · [LMX adapter: text.lm2:11581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11581)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_f049d65b26e393db).
 
@@ -7261,19 +7261,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11569)
+- [`text.utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11568)
 
   Аналогично utf8len, за исключением того, что просматривается не более n byte src.
 
-  **Форма вызова [`utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11569):**
+  **Форма вызова [`utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L11568):**
 
   ```lm2
   text.utf8\utf8nlen(input_str input_n)
   ```
 
-  **Реализация в заголовке:** [utf8.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-546) · [LMX adapter: text.lm2:11561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11561)
+  **Реализация в заголовке:** [utf8.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-546) · [LMX adapter: text.lm2:11560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11560)
 
-  Источник: [utf8.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-168) · [LMX adapter: text.lm2:11561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11561) · [utf8.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-169) · [LMX adapter: text.lm2:11561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11561)
+  Источник: [utf8.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-168) · [LMX adapter: text.lm2:11560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11560) · [utf8.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-169) · [LMX adapter: text.lm2:11560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11560)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_c987edc43b55b993).
 
@@ -7281,19 +7281,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11577)
+- [`text.utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11576)
 
   Аналогично utf8size, за исключением того, что просматривается не более n byte src и исключается нулевой завершающий byte.
 
-  **Форма вызова [`utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11577):**
+  **Форма вызова [`utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L11576):**
 
   ```lm2
   text.utf8\utf8nsize_lazy(input_str input_n)
   ```
 
-  **Реализация в заголовке:** [utf8.h:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-900) · [LMX adapter: text.lm2:11561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11561)
+  **Реализация в заголовке:** [utf8.h:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-900) · [LMX adapter: text.lm2:11560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11560)
 
-  Источник: [utf8.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-224) · [LMX adapter: text.lm2:11561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11561) · [utf8.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-227) · [LMX adapter: text.lm2:11561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11561)
+  Источник: [utf8.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-224) · [LMX adapter: text.lm2:11560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11560) · [utf8.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-227) · [LMX adapter: text.lm2:11560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11560)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_b5f9fa92914e7c0e).
 
@@ -7301,19 +7301,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11557)
+- [`text.utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11556)
 
   Аналогично utf8valid, за исключением того, что просматривается не более n byte src.
 
-  **Форма вызова [`utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11557):**
+  **Форма вызова [`utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L11556):**
 
   ```lm2
   text.utf8\utf8nvalid(input_str input_n)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1047) · [LMX adapter: text.lm2:11549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11549)
+  **Реализация в заголовке:** [utf8.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1047) · [LMX adapter: text.lm2:11548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11548)
 
-  Источник: [utf8.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-248) · [LMX adapter: text.lm2:11549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11549) · [utf8.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-250) · [LMX adapter: text.lm2:11549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11549)
+  Источник: [utf8.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-248) · [LMX adapter: text.lm2:11548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11548) · [utf8.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-250) · [LMX adapter: text.lm2:11548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11548)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_1b75e8745ea98eec).
 
@@ -7321,19 +7321,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L11791)
+- [`text.utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L11790)
 
   Находит в utf8 string str первое вхождение любого byte из utf8 string accept, либо возвращает 0, если совпадений нет.
 
-  **Форма вызова [`utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L11791):**
+  **Форма вызова [`utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L11790):**
 
   ```lm2
   text.utf8\utf8pbrk(input_str input_accept)
   ```
 
-  **Реализация в заголовке:** [utf8.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-844) · [LMX adapter: text.lm2:11783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11783)
+  **Реализация в заголовке:** [utf8.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-844) · [LMX adapter: text.lm2:11782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11782)
 
-  Источник: [utf8.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-207) · [LMX adapter: text.lm2:11783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11783) · [utf8.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-210) · [LMX adapter: text.lm2:11783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11783)
+  Источник: [utf8.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-207) · [LMX adapter: text.lm2:11782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11782) · [utf8.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-210) · [LMX adapter: text.lm2:11782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11782)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_6d5a7259e943a550).
 
@@ -7341,19 +7341,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11507)
+- [`text.utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11506)
 
   Найдите последнее совпадение кодовой точки utf8 chr в string utf8 src.
 
-  **Форма вызова [`utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11507):**
+  **Форма вызова [`utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L11506):**
 
   ```lm2
   text.utf8\utf8rchr(input_src input_chr)
   ```
 
-  **Реализация в заголовке:** [utf8.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-772) · [LMX adapter: text.lm2:11499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11499)
+  **Реализация в заголовке:** [utf8.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-772) · [LMX adapter: text.lm2:11498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11498)
 
-  Источник: [utf8.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-212) · [LMX adapter: text.lm2:11499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11499) · [utf8.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-214) · [LMX adapter: text.lm2:11499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11499)
+  Источник: [utf8.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-212) · [LMX adapter: text.lm2:11498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11498) · [utf8.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-214) · [LMX adapter: text.lm2:11498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11498)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_8fd7400b89d99c6b).
 
@@ -7361,19 +7361,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11494)
+- [`text.utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11493)
 
   Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес предыдущего кодового знака utf8 перед текущим в str.
 
-  **Форма вызова [`utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11494):**
+  **Форма вызова [`utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11493):**
 
   ```lm2
   text.utf8\utf8rcodepoint(input_str input_out_codepoint)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1678) · [LMX adapter: text.lm2:11475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11475)
+  **Реализация в заголовке:** [utf8.h:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1678) · [LMX adapter: text.lm2:11474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11474)
 
-  Источник: [utf8.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-295) · [LMX adapter: text.lm2:11475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11475) · [utf8.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-298) · [LMX adapter: text.lm2:11475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11475)
+  Источник: [utf8.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-295) · [LMX adapter: text.lm2:11474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11474) · [utf8.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-298) · [LMX adapter: text.lm2:11474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11474)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_7f0cca0d23648775).
 
@@ -7381,11 +7381,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8size`](../../docs/core_catalog/bindings/text.lm2#L11827)
+- [`text.utf8size`](../../docs/core_catalog/bindings/text.lm2#L11826)
 
   Количество byte в string utf8 str, включая нулевой завершающий byte.
 
-  **Форма вызова [`utf8size`](../../docs/core_catalog/bindings/text.lm2#L11827):**
+  **Форма вызова [`utf8size`](../../docs/core_catalog/bindings/text.lm2#L11826):**
 
   ```lm2
   text.utf8\utf8size(input_str)
@@ -7404,9 +7404,9 @@ UTF-8 представляет кодовую точку одним или не�
 
   Получается 4 bytes: три bytes текста и один NUL. Это третье число, отличное и от двух code points, и от одного grapheme.
 
-  **Реализация в заголовке:** [utf8.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-892) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
+  **Реализация в заголовке:** [utf8.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-892) · [LMX adapter: text.lm2:11814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11814)
 
-  Источник: [utf8.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-216) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815) · [utf8.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-218) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
+  Источник: [utf8.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-216) · [LMX adapter: text.lm2:11814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11814) · [utf8.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-218) · [LMX adapter: text.lm2:11814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_c88f69cfeff3c4d1).
 
@@ -7414,19 +7414,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L11833)
+- [`text.utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L11832)
 
   Аналогично utf8size, за исключением того, что нулевой завершающий byte исключается.
 
-  **Форма вызова [`utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L11833):**
+  **Форма вызова [`utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L11832):**
 
   ```lm2
   text.utf8\utf8size_lazy(input_str)
   ```
 
-  **Реализация в заголовке:** [utf8.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-896) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
+  **Реализация в заголовке:** [utf8.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-896) · [LMX adapter: text.lm2:11814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11814)
 
-  Источник: [utf8.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-220) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815) · [utf8.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-222) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11815)
+  Источник: [utf8.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-220) · [LMX adapter: text.lm2:11814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11814) · [utf8.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-222) · [LMX adapter: text.lm2:11814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_1cdde520273e7e30).
 
@@ -7434,19 +7434,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8spn`](../../docs/core_catalog/bindings/text.lm2#L11756)
+- [`text.utf8spn`](../../docs/core_catalog/bindings/text.lm2#L11755)
 
   Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8 из string utf8 Accept.
 
-  **Форма вызова [`utf8spn`](../../docs/core_catalog/bindings/text.lm2#L11756):**
+  **Форма вызова [`utf8spn`](../../docs/core_catalog/bindings/text.lm2#L11755):**
 
   ```lm2
   text.utf8\utf8spn(input_src input_accept)
   ```
 
-  **Реализация в заголовке:** [utf8.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-908) · [LMX adapter: text.lm2:11748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11748)
+  **Реализация в заголовке:** [utf8.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-908) · [LMX adapter: text.lm2:11747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11747)
 
-  Источник: [utf8.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-229) · [LMX adapter: text.lm2:11748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11748) · [utf8.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-232) · [LMX adapter: text.lm2:11748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11748)
+  Источник: [utf8.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-229) · [LMX adapter: text.lm2:11747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11747) · [utf8.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-232) · [LMX adapter: text.lm2:11747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_2ac0db37a43cd112).
 
@@ -7454,19 +7454,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8str`](../../docs/core_catalog/bindings/text.lm2#L11726)
+- [`text.utf8str`](../../docs/core_catalog/bindings/text.lm2#L11725)
 
   Положение иглы string utf8 в стоге сена string utf8.
 
-  **Форма вызова [`utf8str`](../../docs/core_catalog/bindings/text.lm2#L11726):**
+  **Форма вызова [`utf8str`](../../docs/core_catalog/bindings/text.lm2#L11725):**
 
   ```lm2
   text.utf8\utf8str(input_haystack input_needle)
   ```
 
-  **Реализация в заголовке:** [utf8.h:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-962) · [LMX adapter: text.lm2:11712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11712)
+  **Реализация в заголовке:** [utf8.h:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-962) · [LMX adapter: text.lm2:11711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11711)
 
-  Источник: [utf8.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-234) · [LMX adapter: text.lm2:11712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11712) · [utf8.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-236) · [LMX adapter: text.lm2:11712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11712)
+  Источник: [utf8.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-234) · [LMX adapter: text.lm2:11711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11711) · [utf8.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-236) · [LMX adapter: text.lm2:11711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11711)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_f4cc4fb5c2d48869).
 
@@ -7474,19 +7474,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8upr`](../../docs/core_catalog/bindings/text.lm2#L11895)
+- [`text.utf8upr`](../../docs/core_catalog/bindings/text.lm2#L11894)
 
   Преобразуйте данную string во все кодовые точки в верхнем регистре.
 
-  **Форма вызова [`utf8upr`](../../docs/core_catalog/bindings/text.lm2#L11895):**
+  **Форма вызова [`utf8upr`](../../docs/core_catalog/bindings/text.lm2#L11894):**
 
   ```lm2
   text.utf8\utf8upr(input_str)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1334) · [LMX adapter: text.lm2:11881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11881)
+  **Реализация в заголовке:** [utf8.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1334) · [LMX adapter: text.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11880)
 
-  Источник: [utf8.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-286) · [LMX adapter: text.lm2:11881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11881) · [utf8.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-287) · [LMX adapter: text.lm2:11881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11881)
+  Источник: [utf8.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-286) · [LMX adapter: text.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11880) · [utf8.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-287) · [LMX adapter: text.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11880)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_7e21b60a12aeec03).
 
@@ -7494,19 +7494,19 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11876)
+- [`text.utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11875)
 
   Если возможно, используйте верхний регистр кода.
 
-  **Форма вызова [`utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11876):**
+  **Форма вызова [`utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L11875):**
 
   ```lm2
   text.utf8\utf8uprcodepoint(input_cp)
   ```
 
-  **Реализация в заголовке:** [utf8.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1514) · [LMX adapter: text.lm2:11864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11864)
+  **Реализация в заголовке:** [utf8.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1514) · [LMX adapter: text.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11863)
 
-  Источник: [utf8.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-292) · [LMX adapter: text.lm2:11864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11864) · [utf8.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-293) · [LMX adapter: text.lm2:11864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11864)
+  Источник: [utf8.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-292) · [LMX adapter: text.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11863) · [utf8.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-293) · [LMX adapter: text.lm2:11863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11863)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_6a51423fc7c61027).
 
@@ -7514,11 +7514,11 @@ UTF-8 представляет кодовую точку одним или не�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text.utf8valid`](../../docs/core_catalog/bindings/text.lm2#L11801)
+- [`text.utf8valid`](../../docs/core_catalog/bindings/text.lm2#L11800)
 
   Возвращайте 0 в случае успеха или позицию недопустимого кода utf8 в случае неудачи.
 
-  **Форма вызова [`utf8valid`](../../docs/core_catalog/bindings/text.lm2#L11801):**
+  **Форма вызова [`utf8valid`](../../docs/core_catalog/bindings/text.lm2#L11800):**
 
   ```lm2
   text.utf8\utf8valid(input_str)
@@ -7537,9 +7537,9 @@ UTF-8 представляет кодовую точку одним или не�
 
   Для этой корректной UTF-8 строки результат null. При ошибке library возвращает pointer на проблемное место; это не то же самое, что число символов.
 
-  **Реализация в заголовке:** [utf8.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1043) · [LMX adapter: text.lm2:11795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11795)
+  **Реализация в заголовке:** [utf8.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1043) · [LMX adapter: text.lm2:11794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11794)
 
-  Источник: [utf8.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-243) · [LMX adapter: text.lm2:11795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11795) · [utf8.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-246) · [LMX adapter: text.lm2:11795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11795)
+  Источник: [utf8.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-243) · [LMX adapter: text.lm2:11794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11794) · [utf8.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-246) · [LMX adapter: text.lm2:11794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11794)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_utf8.ru.md#method-capi_35a450c3f204b811).
 

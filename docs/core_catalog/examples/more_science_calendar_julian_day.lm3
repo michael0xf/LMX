@@ -6,9 +6,9 @@ CalendarJulianDay:
     run:
         double: base day fraction
         int: year month date
-        Standard\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
-        Standard\assert(base + day = 2451544.5)
-        Standard\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
-        Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
-        Standard\puts("2000-01-01 00:00 = JD 2451544.5; calendar round trip passed")
+        standard.assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
+        standard.assert(base + day = 2451544.5)
+        standard.assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
+        standard.assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
+        standard.puts("2000-01-01 00:00 = JD 2451544.5; calendar round trip passed")
         return: 0

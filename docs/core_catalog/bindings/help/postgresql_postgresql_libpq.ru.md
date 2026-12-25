@@ -55,7 +55,7 @@ extern int PQbackendPID ( const PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQbackendPID`](../db.lm2#L23688):**
+**Форма вызова [`PQbackendPID`](../db.lm2#L23687):**
 
 ```lm2
 db.sql\postgresql_libpq\PQbackendPID(input_conn)
@@ -63,7 +63,7 @@ db.sql\postgresql_libpq\PQbackendPID(input_conn)
 
 **Реализация C:** [fe-connect.c:7680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7680)
 
-Источник: [libpq-fe.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-416) · [LMX adapter: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
+Источник: [libpq-fe.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-416) · [LMX adapter: db.lm2:23682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23682)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -85,7 +85,7 @@ extern int PQbinaryTuples ( const PGresult * res )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQbinaryTuples`](../db.lm2#L23818):**
+**Форма вызова [`PQbinaryTuples`](../db.lm2#L23817):**
 
 ```lm2
 db.sql\postgresql_libpq\PQbinaryTuples(input_res)
@@ -93,7 +93,7 @@ db.sql\postgresql_libpq\PQbinaryTuples(input_res)
 
 **Реализация C:** [fe-exec.c:3528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3528)
 
-Источник: [libpq-fe.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-591) · [LMX adapter: db.lm2:23813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23813)
+Источник: [libpq-fe.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-591) · [LMX adapter: db.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23812)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -119,7 +119,7 @@ extern int PQcancel ( PGcancel * cancel , char * errbuf , int errbufsize )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQcancel`](../db.lm2#L22054):**
+**Форма вызова [`PQcancel`](../db.lm2#L22053):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
@@ -145,7 +145,7 @@ malloc/free часто не являются реентерабельными, �
 
 **Реализация C:** [fe-cancel.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-548)
 
-Источник: [fe-cancel.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-527) · [libpq-fe.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-392) · [LMX adapter: db.lm2:22044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22044) · [libpq-fe.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-393) · [LMX adapter: db.lm2:22044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22044)
+Источник: [fe-cancel.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-527) · [libpq-fe.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-392) · [LMX adapter: db.lm2:22043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22043) · [libpq-fe.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-393) · [LMX adapter: db.lm2:22043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22043)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -169,7 +169,7 @@ extern int PQcancelBlocking ( PGcancelConn * cancelConn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQcancelBlocking`](../db.lm2#L23357):**
+**Форма вызова [`PQcancelBlocking`](../db.lm2#L23356):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
@@ -187,7 +187,7 @@ PQcancelBlocking
 
 **Реализация C:** [fe-cancel.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-190)
 
-Источник: [fe-cancel.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-183) · [libpq-fe.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-374) · [LMX adapter: db.lm2:23351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23351) · [libpq-fe.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-375) · [LMX adapter: db.lm2:23351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23351)
+Источник: [fe-cancel.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-183) · [libpq-fe.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-374) · [LMX adapter: db.lm2:23350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23350) · [libpq-fe.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-375) · [LMX adapter: db.lm2:23350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23350)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -211,7 +211,7 @@ extern PGcancelConn * PQcancelCreate ( PGconn * conn )
 
 **Нативный результат:** `PGcancelConn *`.
 
-**Форма вызова [`PQcancelCreate`](../db.lm2#L23532):**
+**Форма вызова [`PQcancelCreate`](../db.lm2#L23531):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcancelCreate(input_conn)
@@ -230,7 +230,7 @@ PQcancelCreate
 
 **Реализация C:** [fe-cancel.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-68)
 
-Источник: [fe-cancel.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-58) · [libpq-fe.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-368) · [LMX adapter: db.lm2:23526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23526) · [libpq-fe.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-369) · [LMX adapter: db.lm2:23526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23526)
+Источник: [fe-cancel.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-58) · [libpq-fe.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-368) · [LMX adapter: db.lm2:23525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23525) · [libpq-fe.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-369) · [LMX adapter: db.lm2:23525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23525)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -254,7 +254,7 @@ extern char * PQcancelErrorMessage ( const PGcancelConn * cancelConn )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQcancelErrorMessage`](../db.lm2#L23651):**
+**Форма вызова [`PQcancelErrorMessage`](../db.lm2#L23650):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
@@ -269,7 +269,7 @@ db.sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
 
 **Реализация C:** [fe-cancel.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-325)
 
-Источник: [fe-cancel.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-318) · [libpq-fe.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-381) · [LMX adapter: db.lm2:23645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23645)
+Источник: [fe-cancel.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-318) · [libpq-fe.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-381) · [LMX adapter: db.lm2:23644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23644)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -291,7 +291,7 @@ extern void PQcancelFinish ( PGcancelConn * cancelConn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQcancelFinish`](../db.lm2#L23372):**
+**Форма вызова [`PQcancelFinish`](../db.lm2#L23371):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
@@ -306,7 +306,7 @@ db.sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
 
 **Реализация C:** [fe-cancel.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-353)
 
-Источник: [fe-cancel.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-347) · [libpq-fe.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-383) · [LMX adapter: db.lm2:23367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23367)
+Источник: [fe-cancel.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-347) · [libpq-fe.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-383) · [LMX adapter: db.lm2:23366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23366)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -330,7 +330,7 @@ extern PostgresPollingStatusType PQcancelPoll ( PGcancelConn * cancelConn )
 
 **Нативный результат:** `PostgresPollingStatusType`.
 
-**Форма вызова [`PQcancelPoll`](../db.lm2#L23347):**
+**Форма вызова [`PQcancelPoll`](../db.lm2#L23346):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
@@ -347,7 +347,7 @@ PQcancelPoll
 
 **Реализация C:** [fe-cancel.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-226)
 
-Источник: [fe-cancel.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-220) · [libpq-fe.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-377) · [LMX adapter: db.lm2:23341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23341) · [libpq-fe.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-378) · [LMX adapter: db.lm2:23341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23341)
+Источник: [fe-cancel.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-220) · [libpq-fe.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-377) · [LMX adapter: db.lm2:23340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23340) · [libpq-fe.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-378) · [LMX adapter: db.lm2:23340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23340)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -369,7 +369,7 @@ extern void PQcancelReset ( PGcancelConn * cancelConn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQcancelReset`](../db.lm2#L23378):**
+**Форма вызова [`PQcancelReset`](../db.lm2#L23377):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcancelReset(input_cancelConn)
@@ -384,7 +384,7 @@ db.sql\postgresql_libpq\PQcancelReset(input_cancelConn)
 
 **Реализация C:** [fe-cancel.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-337)
 
-Источник: [fe-cancel.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-330) · [libpq-fe.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-382) · [LMX adapter: db.lm2:23367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23367)
+Источник: [fe-cancel.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-330) · [libpq-fe.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-382) · [LMX adapter: db.lm2:23366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23366)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -408,7 +408,7 @@ extern int PQcancelSocket ( const PGcancelConn * cancelConn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQcancelSocket`](../db.lm2#L23641):**
+**Форма вызова [`PQcancelSocket`](../db.lm2#L23640):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
@@ -423,7 +423,7 @@ db.sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
 
 **Реализация C:** [fe-cancel.c:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-313)
 
-Источник: [fe-cancel.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-307) · [libpq-fe.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-380) · [LMX adapter: db.lm2:23635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23635)
+Источник: [fe-cancel.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-307) · [libpq-fe.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-380) · [LMX adapter: db.lm2:23634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23634)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -447,7 +447,7 @@ extern int PQcancelStart ( PGcancelConn * cancelConn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQcancelStart`](../db.lm2#L23363):**
+**Форма вызова [`PQcancelStart`](../db.lm2#L23362):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcancelStart(input_cancelConn)
@@ -464,7 +464,7 @@ PQcancelStart
 
 **Реализация C:** [fe-cancel.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-204)
 
-Источник: [fe-cancel.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-197) · [libpq-fe.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-371) · [LMX adapter: db.lm2:23351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23351) · [libpq-fe.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-372) · [LMX adapter: db.lm2:23351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23351)
+Источник: [fe-cancel.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-197) · [libpq-fe.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-371) · [LMX adapter: db.lm2:23350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23350) · [libpq-fe.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-372) · [LMX adapter: db.lm2:23350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23350)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -488,7 +488,7 @@ extern ConnStatusType PQcancelStatus ( const PGcancelConn * cancelConn )
 
 **Нативный результат:** `ConnStatusType`.
 
-**Форма вызова [`PQcancelStatus`](../db.lm2#L23631):**
+**Форма вызова [`PQcancelStatus`](../db.lm2#L23630):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
@@ -503,7 +503,7 @@ db.sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
 
 **Реализация C:** [fe-cancel.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-302)
 
-Источник: [fe-cancel.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-296) · [libpq-fe.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-379) · [LMX adapter: db.lm2:23625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23625)
+Источник: [fe-cancel.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-296) · [libpq-fe.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-379) · [LMX adapter: db.lm2:23624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23624)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -529,7 +529,7 @@ extern PGresult * PQchangePassword ( PGconn * conn , const char * user , const c
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQchangePassword`](../db.lm2#L22414):**
+**Форма вызова [`PQchangePassword`](../db.lm2#L22413):**
 
 ```lm2
 db.sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
@@ -550,7 +550,7 @@ PQresultStatus() следует вызывать для проверки return 
 
 **Реализация C:** [fe-auth.c:1533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1533)
 
-Источник: [fe-auth.c:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1507) · [libpq-fe.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-812) · [LMX adapter: db.lm2:22405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22405)
+Источник: [fe-auth.c:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1507) · [libpq-fe.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-812) · [LMX adapter: db.lm2:22404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22404)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -592,7 +592,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQclear`](../db.lm2#L23610):**
+**Форма вызова [`PQclear`](../db.lm2#L23609):**
 
 ```lm2
 db.sql\postgresql_libpq\PQclear(input_res)
@@ -607,7 +607,7 @@ PQclear — освобождает memory, связанную с PGresult.
 
 **Реализация C:** [fe-exec.c:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-727)
 
-Источник: [fe-exec.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-722) · [libpq-fe.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-622) · [LMX adapter: db.lm2:23605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23605) · [libpq-fe.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-623) · [LMX adapter: db.lm2:23605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23605) · [testlibpq.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-56)
+Источник: [fe-exec.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-722) · [libpq-fe.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-622) · [LMX adapter: db.lm2:23604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23604) · [libpq-fe.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-623) · [LMX adapter: db.lm2:23604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23604) · [testlibpq.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-56)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -629,7 +629,7 @@ extern int PQclientEncoding ( const PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQclientEncoding`](../db.lm2#L23693):**
+**Форма вызова [`PQclientEncoding`](../db.lm2#L23692):**
 
 ```lm2
 db.sql\postgresql_libpq\PQclientEncoding(input_conn)
@@ -637,7 +637,7 @@ db.sql\postgresql_libpq\PQclientEncoding(input_conn)
 
 **Реализация C:** [fe-connect.c:7734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7734)
 
-Источник: [libpq-fe.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-421) · [LMX adapter: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
+Источник: [libpq-fe.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-421) · [LMX adapter: db.lm2:23682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23682)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -662,7 +662,7 @@ extern PGresult * PQclosePortal ( PGconn * conn , const char * portal )
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQclosePortal`](../db.lm2#L22289):**
+**Форма вызова [`PQclosePortal`](../db.lm2#L22288):**
 
 ```lm2
 db.sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
@@ -677,7 +677,7 @@ db.sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
 
 **Реализация C:** [fe-exec.c:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2556)
 
-Источник: [fe-exec.c:2547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2547) · [libpq-fe.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-618) · [LMX adapter: db.lm2:22281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22281)
+Источник: [fe-exec.c:2547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2547) · [libpq-fe.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-618) · [LMX adapter: db.lm2:22280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22280)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -702,7 +702,7 @@ extern PGresult * PQclosePrepared ( PGconn * conn , const char * stmt )
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQclosePrepared`](../db.lm2#L22355):**
+**Форма вызова [`PQclosePrepared`](../db.lm2#L22354):**
 
 ```lm2
 db.sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
@@ -720,7 +720,7 @@ PQclosePrepared Закрыть ранее подготовленный опер�
 
 **Реализация C:** [fe-exec.c:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2538)
 
-Источник: [fe-exec.c:2526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2526) · [libpq-fe.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-616) · [LMX adapter: db.lm2:22347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22347) · [libpq-fe.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-617) · [LMX adapter: db.lm2:22347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22347)
+Источник: [fe-exec.c:2526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2526) · [libpq-fe.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-616) · [LMX adapter: db.lm2:22346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22346) · [libpq-fe.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-617) · [LMX adapter: db.lm2:22346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22346)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -742,7 +742,7 @@ extern char * PQcmdStatus ( PGresult * res )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQcmdStatus`](../db.lm2#L23594):**
+**Форма вызова [`PQcmdStatus`](../db.lm2#L23593):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcmdStatus(input_res)
@@ -750,7 +750,7 @@ db.sql\postgresql_libpq\PQcmdStatus(input_res)
 
 **Реализация C:** [fe-exec.c:3783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3783)
 
-Источник: [libpq-fe.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-600) · [LMX adapter: db.lm2:23589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23589)
+Источник: [libpq-fe.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-600) · [LMX adapter: db.lm2:23588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23588)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -774,7 +774,7 @@ extern char * PQcmdTuples ( PGresult * res )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQcmdTuples`](../db.lm2#L23601):**
+**Форма вызова [`PQcmdTuples`](../db.lm2#L23600):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcmdTuples(input_res)
@@ -789,7 +789,7 @@ XXX: вероятно, это должно вернуть int.
 
 **Реализация C:** [fe-exec.c:3853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3853)
 
-Источник: [fe-exec.c:3844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3844) · [libpq-fe.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-603) · [LMX adapter: db.lm2:23589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23589)
+Источник: [fe-exec.c:3844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3844) · [libpq-fe.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-603) · [LMX adapter: db.lm2:23588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23588)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -811,7 +811,7 @@ extern PQconninfoOption * PQconndefaults ( void )
 
 **Нативный результат:** `PQconninfoOption *`.
 
-**Форма вызова [`PQconndefaults`](../db.lm2#L23305):**
+**Форма вызова [`PQconndefaults`](../db.lm2#L23304):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconndefaults()
@@ -833,7 +833,7 @@ PQconndefaults
 
 **Реализация C:** [fe-connect.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2193)
 
-Источник: [fe-connect.c:2176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2176) · [libpq-fe.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-345) · [LMX adapter: db.lm2:23299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23299) · [libpq-fe.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-346) · [LMX adapter: db.lm2:23299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23299)
+Источник: [fe-connect.c:2176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2176) · [libpq-fe.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-345) · [LMX adapter: db.lm2:23298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23298) · [libpq-fe.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-346) · [LMX adapter: db.lm2:23298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23298)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -857,7 +857,7 @@ extern PostgresPollingStatusType PQconnectPoll ( PGconn * conn )
 
 **Нативный результат:** `PostgresPollingStatusType`.
 
-**Форма вызова [`PQconnectPoll`](../db.lm2#L23389):**
+**Форма вызова [`PQconnectPoll`](../db.lm2#L23388):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconnectPoll(input_conn)
@@ -885,7 +885,7 @@ o Если ваш сервер хочет использовать аутент�
 
 **Реализация C:** [fe-connect.c:2908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2908)
 
-Источник: [fe-connect.c:2880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2880) · [libpq-fe.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-328) · [LMX adapter: db.lm2:23383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23383)
+Источник: [fe-connect.c:2880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2880) · [libpq-fe.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-328) · [LMX adapter: db.lm2:23382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23382)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -909,7 +909,7 @@ extern PGconn * PQconnectStart ( const char * conninfo )
 
 **Нативный результат:** `PGconn *`.
 
-**Форма вызова [`PQconnectStart`](../db.lm2#L21807):**
+**Форма вызова [`PQconnectStart`](../db.lm2#L21806):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconnectStart(input_conninfo)
@@ -932,7 +932,7 @@ PQconnectStart
 
 **Реализация C:** [fe-connect.c:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-948)
 
-Источник: [fe-connect.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-928) · [libpq-fe.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-324) · [LMX adapter: db.lm2:21800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21800) · [libpq-fe.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-325) · [LMX adapter: db.lm2:21800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21800)
+Источник: [fe-connect.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-928) · [libpq-fe.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-324) · [LMX adapter: db.lm2:21799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21799) · [libpq-fe.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-325) · [LMX adapter: db.lm2:21799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21799)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -958,7 +958,7 @@ extern PGconn * PQconnectStartParams ( const char * const * keywords , const cha
 
 **Нативный результат:** `PGconn *`.
 
-**Форма вызова [`PQconnectStartParams`](../db.lm2#L21930):**
+**Форма вызова [`PQconnectStartParams`](../db.lm2#L21929):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_expand_dbname)
@@ -979,7 +979,7 @@ db.sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_e
 
 **Реализация C:** [fe-connect.c:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-867)
 
-Источник: [fe-connect.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-847) · [libpq-fe.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-326) · [LMX adapter: db.lm2:21921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21921)
+Источник: [fe-connect.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-847) · [libpq-fe.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-326) · [LMX adapter: db.lm2:21920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21920)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1023,7 +1023,7 @@ if (PQstatus(conn) != CONNECTION_OK)
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQconnectdb`](../db.lm2#L21814):**
+**Форма вызова [`PQconnectdb`](../db.lm2#L21813):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconnectdb(input_conninfo)
@@ -1051,7 +1051,7 @@ string conninfo представляет собой список разделе�
 
 **Реализация C:** [fe-connect.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-820)
 
-Источник: [fe-connect.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-796) · [libpq-fe.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-330) · [LMX adapter: db.lm2:21800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21800) · [libpq-fe.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-331) · [LMX adapter: db.lm2:21800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21800) · [testlibpq.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-41)
+Источник: [fe-connect.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-796) · [libpq-fe.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-330) · [LMX adapter: db.lm2:21799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21799) · [libpq-fe.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-331) · [LMX adapter: db.lm2:21799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21799) · [testlibpq.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-41)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1077,7 +1077,7 @@ extern PGconn * PQconnectdbParams ( const char * const * keywords , const char *
 
 **Нативный результат:** `PGconn *`.
 
-**Форма вызова [`PQconnectdbParams`](../db.lm2#L21938):**
+**Форма вызова [`PQconnectdbParams`](../db.lm2#L21937):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expand_dbname)
@@ -1105,7 +1105,7 @@ const char *values[] = {"value1", "value2", NULL}
 
 **Реализация C:** [fe-connect.c:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-765)
 
-Источник: [fe-connect.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-742) · [libpq-fe.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-332) · [LMX adapter: db.lm2:21921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21921)
+Источник: [fe-connect.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-742) · [libpq-fe.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-332) · [LMX adapter: db.lm2:21920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21920)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1127,7 +1127,7 @@ extern int PQconnectionNeedsPassword ( const PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQconnectionNeedsPassword`](../db.lm2#L23698):**
+**Форма вызова [`PQconnectionNeedsPassword`](../db.lm2#L23697):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
@@ -1135,7 +1135,7 @@ db.sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
 
 **Реализация C:** [fe-connect.c:7697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7697)
 
-Источник: [libpq-fe.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-418) · [LMX adapter: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
+Источник: [libpq-fe.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-418) · [LMX adapter: db.lm2:23682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23682)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1157,7 +1157,7 @@ extern int PQconnectionUsedGSSAPI ( const PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQconnectionUsedGSSAPI`](../db.lm2#L23703):**
+**Форма вызова [`PQconnectionUsedGSSAPI`](../db.lm2#L23702):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
@@ -1165,7 +1165,7 @@ db.sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
 
 **Реализация C:** [fe-connect.c:7723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7723)
 
-Источник: [libpq-fe.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-420) · [LMX adapter: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
+Источник: [libpq-fe.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-420) · [LMX adapter: db.lm2:23682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23682)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1187,7 +1187,7 @@ extern int PQconnectionUsedPassword ( const PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQconnectionUsedPassword`](../db.lm2#L23708):**
+**Форма вызова [`PQconnectionUsedPassword`](../db.lm2#L23707):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
@@ -1195,7 +1195,7 @@ db.sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
 
 **Реализация C:** [fe-connect.c:7712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7712)
 
-Источник: [libpq-fe.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-419) · [LMX adapter: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
+Источник: [libpq-fe.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-419) · [LMX adapter: db.lm2:23682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23682)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1219,7 +1219,7 @@ extern PQconninfoOption * PQconninfo ( PGconn * conn )
 
 **Нативный результат:** `PQconninfoOption *`.
 
-**Форма вызова [`PQconninfo`](../db.lm2#L23563):**
+**Форма вызова [`PQconninfo`](../db.lm2#L23562):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconninfo(input_conn)
@@ -1234,7 +1234,7 @@ db.sql\postgresql_libpq\PQconninfo(input_conn)
 
 **Реализация C:** [fe-connect.c:7421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7421)
 
-Источник: [fe-connect.c:7417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7417) · [libpq-fe.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-351) · [LMX adapter: db.lm2:23557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23557) · [libpq-fe.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-352) · [LMX adapter: db.lm2:23557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23557)
+Источник: [fe-connect.c:7417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7417) · [libpq-fe.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-351) · [LMX adapter: db.lm2:23556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23556) · [libpq-fe.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-352) · [LMX adapter: db.lm2:23556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23556)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1256,7 +1256,7 @@ extern void PQconninfoFree ( PQconninfoOption * connOptions )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQconninfoFree`](../db.lm2#L23620):**
+**Форма вызова [`PQconninfoFree`](../db.lm2#L23619):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconninfoFree(input_connOptions)
@@ -1264,7 +1264,7 @@ db.sql\postgresql_libpq\PQconninfoFree(input_connOptions)
 
 **Реализация C:** [fe-connect.c:7465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7465)
 
-Источник: [libpq-fe.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-354) · [LMX adapter: db.lm2:23615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23615) · [libpq-fe.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-355) · [LMX adapter: db.lm2:23615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23615)
+Источник: [libpq-fe.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-354) · [LMX adapter: db.lm2:23614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23614) · [libpq-fe.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-355) · [LMX adapter: db.lm2:23614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23614)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1289,7 +1289,7 @@ extern PQconninfoOption * PQconninfoParse ( const char * conninfo , char * * err
 
 **Нативный результат:** `PQconninfoOption *`.
 
-**Форма вызова [`PQconninfoParse`](../db.lm2#L21979):**
+**Форма вызова [`PQconninfoParse`](../db.lm2#L21978):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
@@ -1311,7 +1311,7 @@ PQconninfoParse
 
 **Реализация C:** [fe-connect.c:6181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-6181)
 
-Источник: [fe-connect.c:6165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-6165) · [libpq-fe.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-348) · [LMX adapter: db.lm2:21970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21970) · [libpq-fe.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-349) · [LMX adapter: db.lm2:21970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21970)
+Источник: [fe-connect.c:6165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-6165) · [libpq-fe.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-348) · [LMX adapter: db.lm2:21969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21969) · [libpq-fe.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-349) · [LMX adapter: db.lm2:21969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21969)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1333,20 +1333,20 @@ LibpqConninfo:
         int:
             databaseFound := 0
             userFound := 0
-        Standard\assert(options != 0 && error = 0)
+        standard.assert(options != 0 && error = 0)
         option :@db.sql\postgresql_libpq\PQconninfoOption options
         while: option\keyword != 0
-            if: Standard\strcmp(option\keyword, "dbname") = 0
-                databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
-            if: Standard\strcmp(option\keyword, "user") = 0
-                userFound := option\val != 0 && Standard\strcmp(option\val, "reader") = 0
-            option := LibpqNative.nextOption(option)
-        Standard\assert(databaseFound && userFound)
+            if: standard.strcmp(option\keyword, "dbname") = 0
+                databaseFound := option\val != 0 && standard.strcmp(option\val, "example") = 0
+            if: standard.strcmp(option\keyword, "user") = 0
+                userFound := option\val != 0 && standard.strcmp(option\val, "reader") = 0
+            option := postgresql_postgresql_libpq.nextOption(option)
+        standard.assert(databaseFound && userFound)
         db.sql\PQconninfoFree(options)
         options := db.sql\PQconninfoParse("unknown_example_option=1", @error)
-        Standard\assert(options = 0 && error != 0)
+        standard.assert(options = 0 && error != 0)
         db.sql\PQfreemem(error)
-        Standard\puts("PostgreSQL settings: database example, user reader; invalid option rejected")
+        standard.puts("PostgreSQL settings: database example, user reader; invalid option rejected")
         return: 0
 ```
 
@@ -1394,7 +1394,7 @@ while ((notify = PQnotifies(conn)) != NULL)
 
 Отправьте четыре уведомления `NOTIFY TBL2` из второго клиента PostgreSQL. Соседний SQL-файл показывает вариант с правилом. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQconsumeInput`](../db.lm2#L23414):**
+**Форма вызова [`PQconsumeInput`](../db.lm2#L23413):**
 
 ```lm2
 db.sql\postgresql_libpq\PQconsumeInput(input_conn)
@@ -1402,7 +1402,7 @@ db.sql\postgresql_libpq\PQconsumeInput(input_conn)
 
 **Реализация C:** [fe-exec.c:2001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2001)
 
-Источник: [fe-exec.c:1995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1995) · [libpq-fe.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-534) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [testlibpq2.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-132)
+Источник: [fe-exec.c:1995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1995) · [libpq-fe.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-534) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407) · [testlibpq2.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-132)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1427,7 +1427,7 @@ extern PGresult * PQcopyResult ( const PGresult * src , int flags )
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQcopyResult`](../db.lm2#L23179):**
+**Форма вызова [`PQcopyResult`](../db.lm2#L23178):**
 
 ```lm2
 db.sql\postgresql_libpq\PQcopyResult(input_src input_flags)
@@ -1455,7 +1455,7 @@ PG_COPYRES_NOTICEHOOKS — скопируйте перехватчики уве�
 
 **Реализация C:** [fe-exec.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-319)
 
-Источник: [fe-exec.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-294) · [libpq-fe.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-637) · [LMX adapter: db.lm2:23170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23170)
+Источник: [fe-exec.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-294) · [libpq-fe.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-637) · [LMX adapter: db.lm2:23169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23169)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1479,7 +1479,7 @@ extern char * PQdb ( const PGconn * conn )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQdb`](../db.lm2#L23747):**
+**Форма вызова [`PQdb`](../db.lm2#L23746):**
 
 ```lm2
 db.sql\postgresql_libpq\PQdb(input_conn)
@@ -1494,7 +1494,7 @@ db.sql\postgresql_libpq\PQdb(input_conn)
 
 **Реализация C:** [fe-connect.c:7478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7478)
 
-Источник: [fe-connect.c:7476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7476) · [libpq-fe.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-398) · [LMX adapter: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741) · [libpq-fe.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-399) · [LMX adapter: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
+Источник: [fe-connect.c:7476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7476) · [libpq-fe.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-398) · [LMX adapter: db.lm2:23740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23740) · [libpq-fe.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-399) · [LMX adapter: db.lm2:23740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23740)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1518,7 +1518,7 @@ extern int PQdefaultAuthDataHook ( PGauthData type , PGconn * conn , void * data
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQdefaultAuthDataHook`](../db.lm2#L21903):**
+**Форма вызова [`PQdefaultAuthDataHook`](../db.lm2#L21902):**
 
 ```lm2
 db.sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
@@ -1526,7 +1526,7 @@ db.sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
 
 **Реализация C:** [fe-auth.c:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1603)
 
-Источник: [libpq-fe.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-817) · [LMX adapter: db.lm2:21894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21894)
+Источник: [libpq-fe.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-817) · [LMX adapter: db.lm2:21893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21893)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1552,7 +1552,7 @@ extern int PQdefaultSSLKeyPassHook_OpenSSL ( char * buf , int size , PGconn * co
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQdefaultSSLKeyPassHook_OpenSSL`](../db.lm2#L23019):**
+**Форма вызова [`PQdefaultSSLKeyPassHook_OpenSSL`](../db.lm2#L23018):**
 
 ```lm2
 db.sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
@@ -1560,7 +1560,7 @@ db.sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size inp
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1936) · [fe-secure.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-497)
 
-Источник: [fe-secure-openssl.c:1930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1930) · [libpq-fe.h:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-831) · [LMX adapter: db.lm2:23008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23008)
+Источник: [fe-secure-openssl.c:1930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1930) · [libpq-fe.h:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-831) · [LMX adapter: db.lm2:23007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23007)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1585,7 +1585,7 @@ extern PGresult * PQdescribePortal ( PGconn * conn , const char * portal )
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQdescribePortal`](../db.lm2#L22296):**
+**Форма вызова [`PQdescribePortal`](../db.lm2#L22295):**
 
 ```lm2
 db.sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
@@ -1601,7 +1601,7 @@ DECLARE CURSOR .
 
 **Реализация C:** [fe-exec.c:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2491)
 
-Источник: [fe-exec.c:2481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2481) · [libpq-fe.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-612) · [LMX adapter: db.lm2:22281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22281)
+Источник: [fe-exec.c:2481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2481) · [libpq-fe.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-612) · [LMX adapter: db.lm2:22280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22280)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1626,7 +1626,7 @@ extern PGresult * PQdescribePrepared ( PGconn * conn , const char * stmt )
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQdescribePrepared`](../db.lm2#L22362):**
+**Форма вызова [`PQdescribePrepared`](../db.lm2#L22361):**
 
 ```lm2
 db.sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
@@ -1645,7 +1645,7 @@ PQdescribePrepared Получить информацию о ранее подг�
 
 **Реализация C:** [fe-exec.c:2472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2472)
 
-Источник: [fe-exec.c:2458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2458) · [libpq-fe.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-610) · [LMX adapter: db.lm2:22347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22347) · [libpq-fe.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-611) · [LMX adapter: db.lm2:22347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22347)
+Источник: [fe-exec.c:2458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2458) · [libpq-fe.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-610) · [LMX adapter: db.lm2:22346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22346) · [libpq-fe.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-611) · [LMX adapter: db.lm2:22346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22346)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1672,7 +1672,7 @@ extern void PQdisplayTuples ( const PGresult * res , FILE * fp , int fillAlign ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQdisplayTuples`](../db.lm2#L23233):**
+**Форма вызова [`PQdisplayTuples`](../db.lm2#L23232):**
 
 ```lm2
 db.sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
@@ -1680,7 +1680,7 @@ db.sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input
 
 **Реализация C:** [fe-print.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-605)
 
-Источник: [libpq-fe.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-668) · [LMX adapter: db.lm2:23219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23219) · [libpq-fe.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-671) · [LMX adapter: db.lm2:23219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23219) · [fe-print.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-608) · [fe-print.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-607) · [fe-print.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-606) · [fe-print.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-609)
+Источник: [libpq-fe.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-668) · [LMX adapter: db.lm2:23218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23218) · [libpq-fe.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-671) · [LMX adapter: db.lm2:23218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23218) · [fe-print.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-608) · [fe-print.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-607) · [fe-print.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-606) · [fe-print.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-609)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1705,7 +1705,7 @@ extern int PQdsplen ( const char * s , int encoding )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQdsplen`](../db.lm2#L21951):**
+**Форма вызова [`PQdsplen`](../db.lm2#L21950):**
 
 ```lm2
 db.sql\postgresql_libpq\PQdsplen(input_s input_encoding)
@@ -1720,7 +1720,7 @@ db.sql\postgresql_libpq\PQdsplen(input_s input_encoding)
 
 **Реализация C:** [fe-misc.c:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1420)
 
-Источник: [fe-misc.c:1415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1415) · [libpq-fe.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-724) · [LMX adapter: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943) · [libpq-fe.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-725) · [LMX adapter: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943)
+Источник: [fe-misc.c:1415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1415) · [libpq-fe.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-724) · [LMX adapter: db.lm2:21942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21942) · [libpq-fe.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-725) · [LMX adapter: db.lm2:21942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21942)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1745,7 +1745,7 @@ extern char * PQencryptPassword ( const char * passwd , const char * user )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQencryptPassword`](../db.lm2#L21835):**
+**Форма вызова [`PQencryptPassword`](../db.lm2#L21834):**
 
 ```lm2
 db.sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
@@ -1760,7 +1760,7 @@ db.sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
 
 **Реализация C:** [fe-auth.c:1365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1365)
 
-Источник: [fe-auth.c:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1356) · [libpq-fe.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-810) · [LMX adapter: db.lm2:21828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21828)
+Источник: [fe-auth.c:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1356) · [libpq-fe.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-810) · [LMX adapter: db.lm2:21827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21827)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1787,7 +1787,7 @@ extern char * PQencryptPasswordConn ( PGconn * conn , const char * passwd , cons
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQencryptPasswordConn`](../db.lm2#L22429):**
+**Форма вызова [`PQencryptPasswordConn`](../db.lm2#L22428):**
 
 ```lm2
 db.sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
@@ -1807,7 +1807,7 @@ return value представляет собой string malloc.  Клиент м
 
 **Реализация C:** [fe-auth.c:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1408)
 
-Источник: [fe-auth.c:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1383) · [libpq-fe.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-811) · [LMX adapter: db.lm2:22419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22419)
+Источник: [fe-auth.c:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1383) · [libpq-fe.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-811) · [LMX adapter: db.lm2:22418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22418)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1831,7 +1831,7 @@ extern int PQendcopy ( PGconn * conn )
 
 **Результат:** 0 в случае успеха 1 в случае неудачи
 
-**Форма вызова [`PQendcopy`](../db.lm2#L23422):**
+**Форма вызова [`PQendcopy`](../db.lm2#L23421):**
 
 ```lm2
 db.sql\postgresql_libpq\PQendcopy(input_conn)
@@ -1846,7 +1846,7 @@ db.sql\postgresql_libpq\PQendcopy(input_conn)
 
 **Реализация C:** [fe-exec.c:2966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2966)
 
-Источник: [fe-exec.c:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2953) · [libpq-fe.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-556) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-exec.c:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2953) · [libpq-fe.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-556) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1870,7 +1870,7 @@ extern int PQenterPipelineMode ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQenterPipelineMode`](../db.lm2#L23428):**
+**Форма вызова [`PQenterPipelineMode`](../db.lm2#L23427):**
 
 ```lm2
 db.sql\postgresql_libpq\PQenterPipelineMode(input_conn)
@@ -1895,7 +1895,7 @@ PQenterPipelineMode Переводит неактивное соединение
 
 **Реализация C:** [fe-exec.c:3073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3073)
 
-Источник: [fe-exec.c:3053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3053) · [libpq-fe.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-536) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-537) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-exec.c:3053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3053) · [libpq-fe.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-536) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407) · [libpq-fe.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-537) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1917,7 +1917,7 @@ extern int PQenv2encoding ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQenv2encoding`](../db.lm2#L23275):**
+**Форма вызова [`PQenv2encoding`](../db.lm2#L23274):**
 
 ```lm2
 db.sql\postgresql_libpq\PQenv2encoding()
@@ -1932,7 +1932,7 @@ db.sql\postgresql_libpq\PQenv2encoding()
 
 **Реализация C:** [fe-misc.c:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1429)
 
-Источник: [fe-misc.c:1425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1425) · [libpq-fe.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-727) · [LMX adapter: db.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23269) · [libpq-fe.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-728) · [LMX adapter: db.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23269)
+Источник: [fe-misc.c:1425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1425) · [libpq-fe.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-727) · [LMX adapter: db.lm2:23268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23268) · [libpq-fe.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-728) · [LMX adapter: db.lm2:23268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23268)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -1974,7 +1974,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQerrorMessage`](../db.lm2#L23752):**
+**Форма вызова [`PQerrorMessage`](../db.lm2#L23751):**
 
 ```lm2
 db.sql\postgresql_libpq\PQerrorMessage(input_conn)
@@ -1982,7 +1982,7 @@ db.sql\postgresql_libpq\PQerrorMessage(input_conn)
 
 **Реализация C:** [fe-connect.c:7644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7644)
 
-Источник: [libpq-fe.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-414) · [LMX adapter: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741) · [testlibpq.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-46)
+Источник: [libpq-fe.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-414) · [LMX adapter: db.lm2:23740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23740) · [testlibpq.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-46)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2006,7 +2006,7 @@ extern unsigned char * PQescapeBytea ( const unsigned char * from , size_t from_
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`PQescapeBytea`](../db.lm2#L22008):**
+**Форма вызова [`PQescapeBytea`](../db.lm2#L22007):**
 
 ```lm2
 db.sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_length)
@@ -2014,7 +2014,7 @@ db.sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_leng
 
 **Реализация C:** [fe-exec.c:4606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4606)
 
-Источник: [libpq-fe.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-657) · [LMX adapter: db.lm2:21999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21999)
+Источник: [libpq-fe.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-657) · [LMX adapter: db.lm2:21998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21998)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2039,7 +2039,7 @@ extern unsigned char * PQescapeByteaConn ( PGconn * conn , const unsigned char *
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`PQescapeByteaConn`](../db.lm2#L22629):**
+**Форма вызова [`PQescapeByteaConn`](../db.lm2#L22628):**
 
 ```lm2
 db.sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_length input_to_length)
@@ -2047,7 +2047,7 @@ db.sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_lengt
 
 **Реализация C:** [fe-exec.c:4590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4590)
 
-Источник: [libpq-fe.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-649) · [LMX adapter: db.lm2:22618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22618)
+Источник: [libpq-fe.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-649) · [LMX adapter: db.lm2:22617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22617)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2071,7 +2071,7 @@ extern char * PQescapeIdentifier ( PGconn * conn , const char * str , size_t len
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQescapeIdentifier`](../db.lm2#L22606):**
+**Форма вызова [`PQescapeIdentifier`](../db.lm2#L22605):**
 
 ```lm2
 db.sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
@@ -2079,7 +2079,7 @@ db.sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
 
 **Реализация C:** [fe-exec.c:4419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4419)
 
-Источник: [libpq-fe.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-648) · [LMX adapter: db.lm2:22597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22597)
+Источник: [libpq-fe.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-648) · [LMX adapter: db.lm2:22596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22596)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2103,7 +2103,7 @@ extern char * PQescapeLiteral ( PGconn * conn , const char * str , size_t len )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQescapeLiteral`](../db.lm2#L22613):**
+**Форма вызова [`PQescapeLiteral`](../db.lm2#L22612):**
 
 ```lm2
 db.sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
@@ -2111,7 +2111,7 @@ db.sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
 
 **Реализация C:** [fe-exec.c:4413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4413)
 
-Источник: [libpq-fe.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-647) · [LMX adapter: db.lm2:22597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22597)
+Источник: [libpq-fe.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-647) · [LMX adapter: db.lm2:22596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22596)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2137,7 +2137,7 @@ extern size_t PQescapeString ( char * to , const char * from , size_t length )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`PQescapeString`](../db.lm2#L23003):**
+**Форма вызова [`PQescapeString`](../db.lm2#L23002):**
 
 ```lm2
 db.sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
@@ -2145,7 +2145,7 @@ db.sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
 
 **Реализация C:** [fe-exec.c:4230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4230)
 
-Источник: [libpq-fe.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-655) · [LMX adapter: db.lm2:22993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22993) · [libpq-fe.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-656) · [LMX adapter: db.lm2:22993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22993)
+Источник: [libpq-fe.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-655) · [LMX adapter: db.lm2:22992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22992) · [libpq-fe.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-656) · [LMX adapter: db.lm2:22992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22992)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2173,7 +2173,7 @@ extern size_t PQescapeStringConn ( PGconn * conn , char * to , const char * from
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`PQescapeStringConn`](../db.lm2#L22872):**
+**Форма вызова [`PQescapeStringConn`](../db.lm2#L22871):**
 
 ```lm2
 db.sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_length input_error)
@@ -2181,7 +2181,7 @@ db.sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_
 
 **Реализация C:** [fe-exec.c:4208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4208)
 
-Источник: [libpq-fe.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-643) · [LMX adapter: db.lm2:22858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22858) · [libpq-fe.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-644) · [LMX adapter: db.lm2:22858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22858)
+Источник: [libpq-fe.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-643) · [LMX adapter: db.lm2:22857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22857) · [libpq-fe.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-644) · [LMX adapter: db.lm2:22857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22857)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2226,7 +2226,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQexec`](../db.lm2#L22322):**
+**Форма вызова [`PQexec`](../db.lm2#L22321):**
 
 ```lm2
 db.sql\postgresql_libpq\PQexec(input_conn input_query)
@@ -2245,7 +2245,7 @@ PQexec отправляет запрос на серверную часть и �
 
 **Реализация C:** [fe-exec.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2279)
 
-Источник: [fe-exec.c:2267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2267) · [libpq-fe.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-485) · [LMX adapter: db.lm2:22314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22314) · [libpq-fe.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-486) · [LMX adapter: db.lm2:22314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22314) · [testlibpq.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-51)
+Источник: [fe-exec.c:2267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2267) · [libpq-fe.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-485) · [LMX adapter: db.lm2:22313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22313) · [libpq-fe.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-486) · [LMX adapter: db.lm2:22313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22313) · [testlibpq.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-51)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2296,7 +2296,7 @@ res = PQexecParams(conn,
 
 Сначала выполните `testlibpq3.sql` в отдельной базе PostgreSQL для примеров. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQexecParams`](../db.lm2#L22592):**
+**Форма вызова [`PQexecParams`](../db.lm2#L22591):**
 
 ```lm2
 db.sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -2304,7 +2304,7 @@ db.sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams inpu
 
 **Реализация C:** [fe-exec.c:2293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2293)
 
-Источник: [fe-exec.c:2288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2288) · [libpq-fe.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-487) · [LMX adapter: db.lm2:22570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22570) · [testlibpq3.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq3.c&lang=ru#line-169)
+Источник: [fe-exec.c:2288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2288) · [libpq-fe.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-487) · [LMX adapter: db.lm2:22569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22569) · [testlibpq3.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq3.c&lang=ru#line-169)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2334,7 +2334,7 @@ extern PGresult * PQexecPrepared ( PGconn * conn , const char * stmtName , int n
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQexecPrepared`](../db.lm2#L22539):**
+**Форма вызова [`PQexecPrepared`](../db.lm2#L22538):**
 
 ```lm2
 db.sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -2342,7 +2342,7 @@ db.sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams i
 
 **Реализация C:** [fe-exec.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2340)
 
-Источник: [fe-exec.c:2334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2334) · [libpq-fe.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-498) · [LMX adapter: db.lm2:22519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22519)
+Источник: [fe-exec.c:2334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2334) · [libpq-fe.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-498) · [LMX adapter: db.lm2:22518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22518)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2366,7 +2366,7 @@ extern int PQexitPipelineMode ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQexitPipelineMode`](../db.lm2#L23434):**
+**Форма вызова [`PQexitPipelineMode`](../db.lm2#L23433):**
 
 ```lm2
 db.sql\postgresql_libpq\PQexitPipelineMode(input_conn)
@@ -2383,7 +2383,7 @@ db.sql\postgresql_libpq\PQexitPipelineMode(input_conn)
 
 **Реализация C:** [fe-exec.c:3104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3104)
 
-Источник: [fe-exec.c:3093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3093) · [libpq-fe.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-538) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-exec.c:3093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3093) · [libpq-fe.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-538) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2406,7 +2406,7 @@ extern int PQfformat ( const PGresult * res , int field_num )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQfformat`](../db.lm2#L23113):**
+**Форма вызова [`PQfformat`](../db.lm2#L23112):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfformat(input_res input_field_num)
@@ -2414,7 +2414,7 @@ db.sql\postgresql_libpq\PQfformat(input_res input_field_num)
 
 **Реализация C:** [fe-exec.c:3739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3739)
 
-Источник: [libpq-fe.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-596) · [LMX adapter: db.lm2:23106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23106)
+Источник: [libpq-fe.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-596) · [LMX adapter: db.lm2:23105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23105)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2456,7 +2456,7 @@ main(int argc, char **argv)
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQfinish`](../db.lm2#L23572):**
+**Форма вызова [`PQfinish`](../db.lm2#L23571):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfinish(input_conn)
@@ -2471,7 +2471,7 @@ PQfinish: правильно закройте соединение с серве
 
 **Реализация C:** [fe-connect.c:5307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5307)
 
-Источник: [fe-connect.c:5302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5302) · [libpq-fe.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-342) · [LMX adapter: db.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23567) · [libpq-fe.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-343) · [LMX adapter: db.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23567) · [testlibpq.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-16)
+Источник: [fe-connect.c:5302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5302) · [libpq-fe.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-342) · [LMX adapter: db.lm2:23566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23566) · [libpq-fe.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-343) · [LMX adapter: db.lm2:23566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23566) · [testlibpq.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-16)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2496,7 +2496,7 @@ extern int PQfireResultCreateEvents ( PGconn * conn , PGresult * res )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQfireResultCreateEvents`](../db.lm2#L22853):**
+**Форма вызова [`PQfireResultCreateEvents`](../db.lm2#L22852):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
@@ -2513,7 +2513,7 @@ argument conn может быть NULL, если процедуры обрабо
 
 **Реализация C:** [libpq-events.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-185)
 
-Источник: [libpq-events.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-179) · [libpq-events.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-87) · [LMX adapter: db.lm2:22845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22845) · [libpq-events.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-88) · [LMX adapter: db.lm2:22845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22845)
+Источник: [libpq-events.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-179) · [libpq-events.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-87) · [LMX adapter: db.lm2:22844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22844) · [libpq-events.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-88) · [LMX adapter: db.lm2:22844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22844)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2537,7 +2537,7 @@ extern int PQflush ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQflush`](../db.lm2#L23440):**
+**Форма вызова [`PQflush`](../db.lm2#L23439):**
 
 ```lm2
 db.sql\postgresql_libpq\PQflush(input_conn)
@@ -2552,7 +2552,7 @@ db.sql\postgresql_libpq\PQflush(input_conn)
 
 **Реализация C:** [fe-exec.c:4031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4031)
 
-Источник: [fe-exec.c:4029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4029) · [libpq-fe.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-566) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-567) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-exec.c:4029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4029) · [libpq-fe.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-566) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407) · [libpq-fe.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-567) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2575,7 +2575,7 @@ extern int PQfmod ( const PGresult * res , int field_num )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQfmod`](../db.lm2#L23119):**
+**Форма вызова [`PQfmod`](../db.lm2#L23118):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfmod(input_res input_field_num)
@@ -2583,7 +2583,7 @@ db.sql\postgresql_libpq\PQfmod(input_res input_field_num)
 
 **Реализация C:** [fe-exec.c:3772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3772)
 
-Источник: [libpq-fe.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-599) · [LMX adapter: db.lm2:23106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23106)
+Источник: [libpq-fe.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-599) · [LMX adapter: db.lm2:23105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23105)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2613,7 +2613,7 @@ extern PGresult * PQfn ( PGconn * conn , int fnid , int * result_buf , int * res
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQfn`](../db.lm2#L22813):**
+**Форма вызова [`PQfn`](../db.lm2#L22812):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
@@ -2636,7 +2636,7 @@ NULL при сбое связи.  conn->errorMessage будет установл
 
 **Реализация C:** [fe-exec.c:2997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2997)
 
-Источник: [fe-exec.c:2975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2975) · [libpq-fe.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-569) · [LMX adapter: db.lm2:22795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22795) · [libpq-fe.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-573) · [LMX adapter: db.lm2:22795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22795) · [fe-exec.c:2984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2984) · [fe-exec.c:2978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2978) · [fe-exec.c:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2979) · [fe-exec.c:2986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2986) · [fe-exec.c:2980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2980) · [fe-exec.c:2982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2982) · [fe-exec.c:2981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2981)
+Источник: [fe-exec.c:2975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2975) · [libpq-fe.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-569) · [LMX adapter: db.lm2:22794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22794) · [libpq-fe.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-573) · [LMX adapter: db.lm2:22794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22794) · [fe-exec.c:2984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2984) · [fe-exec.c:2978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2978) · [fe-exec.c:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2979) · [fe-exec.c:2986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2986) · [fe-exec.c:2980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2980) · [fe-exec.c:2982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2982) · [fe-exec.c:2981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2981)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2681,7 +2681,7 @@ for (i = 0; i < PQntuples(res); i++)
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQfname`](../db.lm2#L23143):**
+**Форма вызова [`PQfname`](../db.lm2#L23142):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfname(input_res input_field_num)
@@ -2689,7 +2689,7 @@ db.sql\postgresql_libpq\PQfname(input_res input_field_num)
 
 **Реализация C:** [fe-exec.c:3598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3598)
 
-Источник: [fe-exec.c:3594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3594) · [libpq-fe.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-592) · [LMX adapter: db.lm2:23135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23135) · [testlibpq.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-106)
+Источник: [fe-exec.c:3594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3594) · [libpq-fe.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-592) · [LMX adapter: db.lm2:23134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23134) · [testlibpq.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-106)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2734,7 +2734,7 @@ for (i = 0; i < PQntuples(res); i++)
 
 Сначала выполните `testlibpq3.sql` в отдельной базе PostgreSQL для примеров. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQfnumber`](../db.lm2#L23084):**
+**Форма вызова [`PQfnumber`](../db.lm2#L23083):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfnumber(input_res input_field_name)
@@ -2752,7 +2752,7 @@ db.sql\postgresql_libpq\PQfnumber(input_res input_field_name)
 
 **Реализация C:** [fe-exec.c:3620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3620)
 
-Источник: [fe-exec.c:3608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3608) · [libpq-fe.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-593) · [LMX adapter: db.lm2:23076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23076) · [testlibpq3.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq3.c&lang=ru#line-69)
+Источник: [fe-exec.c:3608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3608) · [libpq-fe.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-593) · [LMX adapter: db.lm2:23075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23075) · [testlibpq3.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq3.c&lang=ru#line-69)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2774,7 +2774,7 @@ extern void PQfreeCancel ( PGcancel * cancel )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQfreeCancel`](../db.lm2#L23336):**
+**Форма вызова [`PQfreeCancel`](../db.lm2#L23335):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfreeCancel(input_cancel)
@@ -2789,7 +2789,7 @@ PQfreeCancel: освободить structure отмены
 
 **Реализация C:** [fe-cancel.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-502)
 
-Источник: [fe-cancel.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-500) · [libpq-fe.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-389) · [LMX adapter: db.lm2:23331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23331) · [libpq-fe.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-390) · [LMX adapter: db.lm2:23331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23331)
+Источник: [fe-cancel.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-500) · [libpq-fe.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-389) · [LMX adapter: db.lm2:23330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23330) · [libpq-fe.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-390) · [LMX adapter: db.lm2:23330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23330)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2831,7 +2831,7 @@ fprintf(stderr, "Done.\n");
 
 Отправьте четыре уведомления `NOTIFY TBL2` из второго клиента PostgreSQL. Соседний SQL-файл показывает вариант с правилом. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQfreemem`](../db.lm2#L23326):**
+**Форма вызова [`PQfreemem`](../db.lm2#L23325):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfreemem(input_ptr)
@@ -2848,7 +2848,7 @@ PQfreemem — безопасно освобождает выделенную mem
 
 **Реализация C:** [fe-exec.c:4063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4063)
 
-Источник: [fe-exec.c:4056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4056) · [libpq-fe.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-625) · [LMX adapter: db.lm2:23321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23321) · [libpq-fe.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-626) · [LMX adapter: db.lm2:23321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23321) · [testlibpq2.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-138)
+Источник: [fe-exec.c:4056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4056) · [libpq-fe.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-625) · [LMX adapter: db.lm2:23320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23320) · [libpq-fe.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-626) · [LMX adapter: db.lm2:23320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23320) · [testlibpq2.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-138)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2871,7 +2871,7 @@ extern int PQfsize ( const PGresult * res , int field_num )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQfsize`](../db.lm2#L23125):**
+**Форма вызова [`PQfsize`](../db.lm2#L23124):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfsize(input_res input_field_num)
@@ -2879,7 +2879,7 @@ db.sql\postgresql_libpq\PQfsize(input_res input_field_num)
 
 **Реализация C:** [fe-exec.c:3761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3761)
 
-Источник: [libpq-fe.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-598) · [LMX adapter: db.lm2:23106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23106)
+Источник: [libpq-fe.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-598) · [LMX adapter: db.lm2:23105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23105)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2902,7 +2902,7 @@ extern Oid PQftable ( const PGresult * res , int field_num )
 
 **Нативный результат:** `Oid`.
 
-**Форма вызова [`PQftable`](../db.lm2#L23096):**
+**Форма вызова [`PQftable`](../db.lm2#L23095):**
 
 ```lm2
 db.sql\postgresql_libpq\PQftable(input_res input_field_num)
@@ -2910,7 +2910,7 @@ db.sql\postgresql_libpq\PQftable(input_res input_field_num)
 
 **Реализация C:** [fe-exec.c:3717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3717)
 
-Источник: [libpq-fe.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-594) · [LMX adapter: db.lm2:23089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23089)
+Источник: [libpq-fe.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-594) · [LMX adapter: db.lm2:23088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23088)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2933,7 +2933,7 @@ extern int PQftablecol ( const PGresult * res , int field_num )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQftablecol`](../db.lm2#L23131):**
+**Форма вызова [`PQftablecol`](../db.lm2#L23130):**
 
 ```lm2
 db.sql\postgresql_libpq\PQftablecol(input_res input_field_num)
@@ -2941,7 +2941,7 @@ db.sql\postgresql_libpq\PQftablecol(input_res input_field_num)
 
 **Реализация C:** [fe-exec.c:3728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3728)
 
-Источник: [libpq-fe.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-595) · [LMX adapter: db.lm2:23106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23106)
+Источник: [libpq-fe.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-595) · [LMX adapter: db.lm2:23105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23105)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2964,7 +2964,7 @@ extern Oid PQftype ( const PGresult * res , int field_num )
 
 **Нативный результат:** `Oid`.
 
-**Форма вызова [`PQftype`](../db.lm2#L23102):**
+**Форма вызова [`PQftype`](../db.lm2#L23101):**
 
 ```lm2
 db.sql\postgresql_libpq\PQftype(input_res input_field_num)
@@ -2972,7 +2972,7 @@ db.sql\postgresql_libpq\PQftype(input_res input_field_num)
 
 **Реализация C:** [fe-exec.c:3750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3750)
 
-Источник: [libpq-fe.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-597) · [LMX adapter: db.lm2:23089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23089)
+Источник: [libpq-fe.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-597) · [LMX adapter: db.lm2:23088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23088)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -2994,7 +2994,7 @@ extern int PQfullProtocolVersion ( const PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQfullProtocolVersion`](../db.lm2#L23713):**
+**Форма вызова [`PQfullProtocolVersion`](../db.lm2#L23712):**
 
 ```lm2
 db.sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
@@ -3015,7 +3015,7 @@ int:
 
 **Реализация C:** [fe-connect.c:7624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7624)
 
-Источник: [libpq-fe.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-412) · [LMX adapter: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
+Источник: [libpq-fe.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-412) · [LMX adapter: db.lm2:23682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23682)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3035,7 +3035,7 @@ extern PQauthDataHook_type PQgetAuthDataHook ( void )
 
 **Нативный результат:** `PQauthDataHook_type`.
 
-**Форма вызова [`PQgetAuthDataHook`](../db.lm2#L23257):**
+**Форма вызова [`PQgetAuthDataHook`](../db.lm2#L23256):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetAuthDataHook()
@@ -3043,7 +3043,7 @@ db.sql\postgresql_libpq\PQgetAuthDataHook()
 
 **Реализация C:** [fe-auth.c:1591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1591)
 
-Источник: [libpq-fe.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-816) · [LMX adapter: db.lm2:23252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23252)
+Источник: [libpq-fe.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-816) · [LMX adapter: db.lm2:23251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23251)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3067,7 +3067,7 @@ extern PGcancel * PQgetCancel ( PGconn * conn )
 
 **Нативный результат:** `PGcancel *`.
 
-**Форма вызова [`PQgetCancel`](../db.lm2#L23522):**
+**Форма вызова [`PQgetCancel`](../db.lm2#L23521):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetCancel(input_conn)
@@ -3084,7 +3084,7 @@ PQgetCancel: получить structure PGcancel, соответствующую
 
 **Реализация C:** [fe-cancel.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-368)
 
-Источник: [fe-cancel.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-358) · [libpq-fe.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-386) · [LMX adapter: db.lm2:23516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23516) · [libpq-fe.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-387) · [LMX adapter: db.lm2:23516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23516)
+Источник: [fe-cancel.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-358) · [libpq-fe.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-386) · [LMX adapter: db.lm2:23515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23515) · [libpq-fe.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-387) · [LMX adapter: db.lm2:23515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23515)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3110,7 +3110,7 @@ extern int PQgetCopyData ( PGconn * conn , char * * buffer , int async )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQgetCopyData`](../db.lm2#L22924):**
+**Форма вызова [`PQgetCopyData`](../db.lm2#L22923):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
@@ -3126,7 +3126,7 @@ db.sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
 
 **Реализация C:** [fe-exec.c:2833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2833)
 
-Источник: [fe-exec.c:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2822) · [libpq-fe.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-549) · [LMX adapter: db.lm2:22914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22914)
+Источник: [fe-exec.c:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2822) · [libpq-fe.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-549) · [LMX adapter: db.lm2:22913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22913)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3148,7 +3148,7 @@ extern pg_usec_time_t PQgetCurrentTimeUSec ( void )
 
 **Нативный результат:** `pg_usec_time_t`.
 
-**Форма вызова [`PQgetCurrentTimeUSec`](../db.lm2#L23296):**
+**Форма вызова [`PQgetCurrentTimeUSec`](../db.lm2#L23295):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetCurrentTimeUSec()
@@ -3165,7 +3165,7 @@ PQgetCurrentTimeUSec: получить текущее время с точнос
 
 **Реализация C:** [fe-misc.c:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1379)
 
-Источник: [fe-misc.c:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1372) · [libpq-fe.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-715) · [LMX adapter: db.lm2:23290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23290) · [libpq-fe.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-716) · [LMX adapter: db.lm2:23290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23290)
+Источник: [fe-misc.c:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1372) · [libpq-fe.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-715) · [LMX adapter: db.lm2:23289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23289) · [libpq-fe.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-716) · [LMX adapter: db.lm2:23289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23289)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3189,7 +3189,7 @@ extern PGresult * PQgetResult ( PGconn * conn )
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQgetResult`](../db.lm2#L23553):**
+**Форма вызова [`PQgetResult`](../db.lm2#L23552):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetResult(input_conn)
@@ -3204,7 +3204,7 @@ db.sql\postgresql_libpq\PQgetResult(input_conn)
 
 **Реализация C:** [fe-exec.c:2079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2079)
 
-Источник: [fe-exec.c:2067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2067) · [libpq-fe.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-530) · [LMX adapter: db.lm2:23546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23546)
+Источник: [fe-exec.c:2067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2067) · [libpq-fe.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-530) · [LMX adapter: db.lm2:23545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23545)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3226,7 +3226,7 @@ extern PQsslKeyPassHook_OpenSSL_type PQgetSSLKeyPassHook_OpenSSL ( void )
 
 **Нативный результат:** `PQsslKeyPassHook_OpenSSL_type`.
 
-**Форма вызова [`PQgetSSLKeyPassHook_OpenSSL`](../db.lm2#L23266):**
+**Форма вызова [`PQgetSSLKeyPassHook_OpenSSL`](../db.lm2#L23265):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
@@ -3234,7 +3234,7 @@ db.sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1954) · [fe-secure.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-485)
 
-Источник: [fe-secure.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-478) · [libpq-fe.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-829) · [LMX adapter: db.lm2:23260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23260)
+Источник: [fe-secure.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-478) · [libpq-fe.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-829) · [LMX adapter: db.lm2:23259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23259)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3258,7 +3258,7 @@ extern void * PQgetgssctx ( PGconn * conn )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`PQgetgssctx`](../db.lm2#L23505):**
+**Форма вызова [`PQgetgssctx`](../db.lm2#L23504):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetgssctx(input_conn)
@@ -3266,7 +3266,7 @@ db.sql\postgresql_libpq\PQgetgssctx(input_conn)
 
 **Реализация C — варианты исходников:** [fe-secure-gssapi.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-gssapi.c&lang=ru#line-766) · [fe-secure.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-507)
 
-Источник: [libpq-fe.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-443) · [LMX adapter: db.lm2:23499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23499) · [libpq-fe.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-444) · [LMX adapter: db.lm2:23499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23499)
+Источник: [libpq-fe.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-443) · [LMX adapter: db.lm2:23498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23498) · [libpq-fe.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-444) · [LMX adapter: db.lm2:23498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23498)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3292,7 +3292,7 @@ extern int PQgetisnull ( const PGresult * res , int tup_num , int field_num )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQgetisnull`](../db.lm2#L23193):**
+**Форма вызова [`PQgetisnull`](../db.lm2#L23192):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
@@ -3300,7 +3300,7 @@ db.sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
 
 **Реализация C:** [fe-exec.c:3932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3932)
 
-Источник: [fe-exec.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3928) · [libpq-fe.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-606) · [LMX adapter: db.lm2:23184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23184)
+Источник: [fe-exec.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3928) · [libpq-fe.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-606) · [LMX adapter: db.lm2:23183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23183)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3346,7 +3346,7 @@ printf(" b = (%d bytes) ", blen);
 
 Сначала выполните `testlibpq3.sql` в отдельной базе PostgreSQL для примеров. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQgetlength`](../db.lm2#L23201):**
+**Форма вызова [`PQgetlength`](../db.lm2#L23200):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
@@ -3354,7 +3354,7 @@ db.sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
 
 **Реализация C:** [fe-exec.c:3918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3918)
 
-Источник: [fe-exec.c:3914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3914) · [libpq-fe.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-605) · [LMX adapter: db.lm2:23184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23184) · [testlibpq3.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq3.c&lang=ru#line-100)
+Источник: [fe-exec.c:3914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3914) · [libpq-fe.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-605) · [LMX adapter: db.lm2:23183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23183) · [testlibpq3.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq3.c&lang=ru#line-100)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3380,7 +3380,7 @@ extern int PQgetline ( PGconn * conn , char * buffer , int length )
 
 **Результат:** EOF, если ошибка (например, заданы недопустимые argument) 0, если достигнут EOL (т. е. был прочитан \n) (это необходимо для обратной совместимости — эта процедура всегда возвращает EOF или 0, предполагая, что строка заканчивается внутри `length` byte.) 1 в других случаях (т. е. buffer был заполнен до достижения \n)
 
-**Форма вызова [`PQgetline`](../db.lm2#L22909):**
+**Форма вызова [`PQgetline`](../db.lm2#L22908):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
@@ -3404,7 +3404,7 @@ PQgetline считывает символы до `length`-1  (например, 
 
 **Реализация C:** [fe-exec.c:2871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2871)
 
-Источник: [fe-exec.c:2847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2847) · [libpq-fe.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-551) · [LMX adapter: db.lm2:22896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22896) · [libpq-fe.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-552) · [LMX adapter: db.lm2:22896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22896)
+Источник: [fe-exec.c:2847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2847) · [libpq-fe.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-551) · [LMX adapter: db.lm2:22895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22895) · [libpq-fe.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-552) · [LMX adapter: db.lm2:22895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22895)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3435,7 +3435,7 @@ extern int PQgetlineAsync ( PGconn * conn , char * buffer , int bufsize )
 
 Возвращенные данные *не* завершаются нулем.
 
-**Форма вызова [`PQgetlineAsync`](../db.lm2#L22892):**
+**Форма вызова [`PQgetlineAsync`](../db.lm2#L22891):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
@@ -3454,7 +3454,7 @@ db.sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
 
 **Реализация C:** [fe-exec.c:2918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2918)
 
-Источник: [fe-exec.c:2886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2886) · [libpq-fe.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-554) · [LMX adapter: db.lm2:22877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22877)
+Источник: [fe-exec.c:2886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2886) · [libpq-fe.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-554) · [LMX adapter: db.lm2:22876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22876)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3478,7 +3478,7 @@ extern void * PQgetssl ( PGconn * conn )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`PQgetssl`](../db.lm2#L23512):**
+**Форма вызова [`PQgetssl`](../db.lm2#L23511):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetssl(input_conn)
@@ -3486,7 +3486,7 @@ db.sql\postgresql_libpq\PQgetssl(input_conn)
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1658) · [fe-secure.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-452)
 
-Источник: [libpq-fe.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-430) · [LMX adapter: db.lm2:23499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23499) · [libpq-fe.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-432) · [LMX adapter: db.lm2:23499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23499)
+Источник: [libpq-fe.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-430) · [LMX adapter: db.lm2:23498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23498) · [libpq-fe.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-432) · [LMX adapter: db.lm2:23498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23498)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3532,7 +3532,7 @@ res = PQexec(conn, "CLOSE myportal");
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQgetvalue`](../db.lm2#L23214):**
+**Форма вызова [`PQgetvalue`](../db.lm2#L23213):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
@@ -3540,7 +3540,7 @@ db.sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
 
 **Реализация C:** [fe-exec.c:3907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3907)
 
-Источник: [fe-exec.c:3902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3902) · [libpq-fe.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-604) · [LMX adapter: db.lm2:23205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23205) · [testlibpq.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-113)
+Источник: [fe-exec.c:3902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3902) · [libpq-fe.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-604) · [LMX adapter: db.lm2:23204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23204) · [testlibpq.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-113)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3564,7 +3564,7 @@ extern int PQgssEncInUse ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQgssEncInUse`](../db.lm2#L23446):**
+**Форма вызова [`PQgssEncInUse`](../db.lm2#L23445):**
 
 ```lm2
 db.sql\postgresql_libpq\PQgssEncInUse(input_conn)
@@ -3579,7 +3579,7 @@ db.sql\postgresql_libpq\PQgssEncInUse(input_conn)
 
 **Реализация C — варианты исходников:** [fe-secure-gssapi.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-gssapi.c&lang=ru#line-778) · [fe-secure.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-513)
 
-Источник: [fe-secure-gssapi.c:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-gssapi.c&lang=ru#line-774) · [libpq-fe.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-440) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-441) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-secure-gssapi.c:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-gssapi.c&lang=ru#line-774) · [libpq-fe.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-440) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407) · [libpq-fe.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-441) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3601,7 +3601,7 @@ extern char * PQhost ( const PGconn * conn )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQhost`](../db.lm2#L23757):**
+**Форма вызова [`PQhost`](../db.lm2#L23756):**
 
 ```lm2
 db.sql\postgresql_libpq\PQhost(input_conn)
@@ -3609,7 +3609,7 @@ db.sql\postgresql_libpq\PQhost(input_conn)
 
 **Реализация C:** [fe-connect.c:7511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7511)
 
-Источник: [libpq-fe.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-402) · [LMX adapter: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
+Источник: [libpq-fe.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-402) · [LMX adapter: db.lm2:23740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23740)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3631,7 +3631,7 @@ extern char * PQhostaddr ( const PGconn * conn )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQhostaddr`](../db.lm2#L23762):**
+**Форма вызова [`PQhostaddr`](../db.lm2#L23761):**
 
 ```lm2
 db.sql\postgresql_libpq\PQhostaddr(input_conn)
@@ -3639,7 +3639,7 @@ db.sql\postgresql_libpq\PQhostaddr(input_conn)
 
 **Реализация C:** [fe-connect.c:7534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7534)
 
-Источник: [libpq-fe.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-403) · [LMX adapter: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
+Источник: [libpq-fe.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-403) · [LMX adapter: db.lm2:23740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23740)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3662,7 +3662,7 @@ extern void PQinitOpenSSL ( int do_ssl , int do_crypto )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQinitOpenSSL`](../db.lm2#L21871):**
+**Форма вызова [`PQinitOpenSSL`](../db.lm2#L21870):**
 
 ```lm2
 db.sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
@@ -3677,7 +3677,7 @@ db.sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
 
 **Реализация C:** [fe-secure.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-129)
 
-Источник: [fe-secure.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-122) · [libpq-fe.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-437) · [LMX adapter: db.lm2:21865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21865) · [libpq-fe.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-438) · [LMX adapter: db.lm2:21865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21865)
+Источник: [fe-secure.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-122) · [libpq-fe.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-437) · [LMX adapter: db.lm2:21864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21864) · [libpq-fe.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-438) · [LMX adapter: db.lm2:21864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21864)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3699,7 +3699,7 @@ extern void PQinitSSL ( int do_init )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQinitSSL`](../db.lm2#L21861):**
+**Форма вызова [`PQinitSSL`](../db.lm2#L21860):**
 
 ```lm2
 db.sql\postgresql_libpq\PQinitSSL(input_do_init)
@@ -3727,7 +3727,7 @@ if: settingsChanged
 
 **Реализация C:** [fe-secure.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-117)
 
-Источник: [fe-secure.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-110) · [libpq-fe.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-434) · [LMX adapter: db.lm2:21856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21856) · [libpq-fe.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-435) · [LMX adapter: db.lm2:21856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21856)
+Источник: [fe-secure.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-110) · [libpq-fe.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-434) · [LMX adapter: db.lm2:21855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21855) · [libpq-fe.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-435) · [LMX adapter: db.lm2:21855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21855)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3752,7 +3752,7 @@ extern void * PQinstanceData ( const PGconn * conn , PGEventProc proc )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`PQinstanceData`](../db.lm2#L23032):**
+**Форма вызова [`PQinstanceData`](../db.lm2#L23031):**
 
 ```lm2
 db.sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
@@ -3767,7 +3767,7 @@ db.sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
 
 **Реализация C:** [libpq-events.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-121)
 
-Источник: [libpq-events.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-117) · [libpq-events.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-78) · [LMX adapter: db.lm2:23024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23024) · [libpq-events.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-79) · [LMX adapter: db.lm2:23024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23024)
+Источник: [libpq-events.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-117) · [libpq-events.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-78) · [LMX adapter: db.lm2:23023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23023) · [libpq-events.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-79) · [LMX adapter: db.lm2:23023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23023)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3791,7 +3791,7 @@ extern int PQisBusy ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQisBusy`](../db.lm2#L23452):**
+**Форма вызова [`PQisBusy`](../db.lm2#L23451):**
 
 ```lm2
 db.sql\postgresql_libpq\PQisBusy(input_conn)
@@ -3806,7 +3806,7 @@ PQisBusy Возвращает true, если PQgetResult блокирует ож
 
 **Реализация C:** [fe-exec.c:2048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2048)
 
-Источник: [fe-exec.c:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2042) · [libpq-fe.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-532) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-533) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-exec.c:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2042) · [libpq-fe.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-532) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407) · [libpq-fe.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-533) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3830,7 +3830,7 @@ extern int PQisnonblocking ( const PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQisnonblocking`](../db.lm2#L23719):**
+**Форма вызова [`PQisnonblocking`](../db.lm2#L23718):**
 
 ```lm2
 db.sql\postgresql_libpq\PQisnonblocking(input_conn)
@@ -3838,7 +3838,7 @@ db.sql\postgresql_libpq\PQisnonblocking(input_conn)
 
 **Реализация C:** [fe-exec.c:4014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4014)
 
-Источник: [fe-exec.c:4009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4009) · [libpq-fe.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-560) · [LMX adapter: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
+Источник: [fe-exec.c:4009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4009) · [libpq-fe.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-560) · [LMX adapter: db.lm2:23682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23682)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3860,7 +3860,7 @@ extern int PQisthreadsafe ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQisthreadsafe`](../db.lm2#L23281):**
+**Форма вызова [`PQisthreadsafe`](../db.lm2#L23280):**
 
 ```lm2
 db.sql\postgresql_libpq\PQisthreadsafe()
@@ -3868,7 +3868,7 @@ db.sql\postgresql_libpq\PQisthreadsafe()
 
 **Реализация C:** [fe-exec.c:4023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4023)
 
-Источник: [fe-exec.c:4021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4021) · [libpq-fe.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-561) · [LMX adapter: db.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23269)
+Источник: [fe-exec.c:4021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4021) · [libpq-fe.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-561) · [LMX adapter: db.lm2:23268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23268)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3890,7 +3890,7 @@ extern int PQlibVersion ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQlibVersion`](../db.lm2#L23287):**
+**Форма вызова [`PQlibVersion`](../db.lm2#L23286):**
 
 ```lm2
 db.sql\postgresql_libpq\PQlibVersion()
@@ -3905,7 +3905,7 @@ PQlibVersion: вернуть номер версии libpq.
 
 **Реализация C:** [fe-misc.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-65)
 
-Источник: [fe-misc.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-61) · [libpq-fe.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-708) · [LMX adapter: db.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23269) · [libpq-fe.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-709) · [LMX adapter: db.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23269)
+Источник: [fe-misc.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-61) · [libpq-fe.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-708) · [LMX adapter: db.lm2:23268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23268) · [libpq-fe.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-709) · [LMX adapter: db.lm2:23268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23268)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3930,7 +3930,7 @@ extern PGresult * PQmakeEmptyPGresult ( PGconn * conn , ExecStatusType status )
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQmakeEmptyPGresult`](../db.lm2#L22067):**
+**Форма вызова [`PQmakeEmptyPGresult`](../db.lm2#L22066):**
 
 ```lm2
 db.sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
@@ -3948,7 +3948,7 @@ PQmakeEmptyPGresult возвращает вновь выделенный ини�
 
 **Реализация C:** [fe-exec.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-160)
 
-Источник: [fe-exec.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-149) · [libpq-fe.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-635) · [LMX adapter: db.lm2:22059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22059) · [libpq-fe.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-636) · [LMX adapter: db.lm2:22059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22059)
+Источник: [fe-exec.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-149) · [libpq-fe.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-635) · [LMX adapter: db.lm2:22058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22058) · [libpq-fe.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-636) · [LMX adapter: db.lm2:22058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22058)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -3973,7 +3973,7 @@ extern int PQmblen ( const char * s , int encoding )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQmblen`](../db.lm2#L21958):**
+**Форма вызова [`PQmblen`](../db.lm2#L21957):**
 
 ```lm2
 db.sql\postgresql_libpq\PQmblen(input_s input_encoding)
@@ -3988,7 +3988,7 @@ db.sql\postgresql_libpq\PQmblen(input_s input_encoding)
 
 **Реализация C:** [fe-misc.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1399)
 
-Источник: [fe-misc.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1393) · [libpq-fe.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-718) · [LMX adapter: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943) · [libpq-fe.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-719) · [LMX adapter: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943)
+Источник: [fe-misc.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1393) · [libpq-fe.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-718) · [LMX adapter: db.lm2:21942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21942) · [libpq-fe.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-719) · [LMX adapter: db.lm2:21942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21942)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4013,7 +4013,7 @@ extern int PQmblenBounded ( const char * s , int encoding )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQmblenBounded`](../db.lm2#L21965):**
+**Форма вызова [`PQmblenBounded`](../db.lm2#L21964):**
 
 ```lm2
 db.sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
@@ -4028,7 +4028,7 @@ db.sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
 
 **Реализация C:** [fe-misc.c:1410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1410)
 
-Источник: [fe-misc.c:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1404) · [libpq-fe.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-721) · [LMX adapter: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943) · [libpq-fe.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-722) · [LMX adapter: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943)
+Источник: [fe-misc.c:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1404) · [libpq-fe.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-721) · [LMX adapter: db.lm2:21942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21942) · [libpq-fe.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-722) · [LMX adapter: db.lm2:21942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21942)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4070,7 +4070,7 @@ for (i = 0; i < PQntuples(res); i++)
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQnfields`](../db.lm2#L23823):**
+**Форма вызова [`PQnfields`](../db.lm2#L23822):**
 
 ```lm2
 db.sql\postgresql_libpq\PQnfields(input_res)
@@ -4078,7 +4078,7 @@ db.sql\postgresql_libpq\PQnfields(input_res)
 
 **Реализация C:** [fe-exec.c:3520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3520)
 
-Источник: [libpq-fe.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-590) · [LMX adapter: db.lm2:23813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23813) · [testlibpq.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-104)
+Источник: [libpq-fe.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-590) · [LMX adapter: db.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23812) · [testlibpq.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-104)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4122,7 +4122,7 @@ while ((notify = PQnotifies(conn)) != NULL)
 
 Отправьте четыре уведомления `NOTIFY TBL2` из второго клиента PostgreSQL. Соседний SQL-файл показывает вариант с правилом. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQnotifies`](../db.lm2#L23542):**
+**Форма вызова [`PQnotifies`](../db.lm2#L23541):**
 
 ```lm2
 db.sql\postgresql_libpq\PQnotifies(input_conn)
@@ -4155,7 +4155,7 @@ PQnotifies возвращает structure PGnotify* последнего аси�
 
 **Реализация C:** [fe-exec.c:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2684)
 
-Источник: [fe-exec.c:2670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2670) · [libpq-fe.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-543) · [LMX adapter: db.lm2:23536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23536) · [libpq-fe.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-544) · [LMX adapter: db.lm2:23536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23536) · [testlibpq2.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-133)
+Источник: [fe-exec.c:2670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2670) · [libpq-fe.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-543) · [LMX adapter: db.lm2:23535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23535) · [libpq-fe.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-544) · [LMX adapter: db.lm2:23535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23535) · [testlibpq2.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-133)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4179,7 +4179,7 @@ extern int PQnparams ( const PGresult * res )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQnparams`](../db.lm2#L23829):**
+**Форма вызова [`PQnparams`](../db.lm2#L23828):**
 
 ```lm2
 db.sql\postgresql_libpq\PQnparams(input_res)
@@ -4187,7 +4187,7 @@ db.sql\postgresql_libpq\PQnparams(input_res)
 
 **Реализация C:** [fe-exec.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3946)
 
-Источник: [fe-exec.c:3942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3942) · [libpq-fe.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-607) · [LMX adapter: db.lm2:23813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23813)
+Источник: [fe-exec.c:3942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3942) · [libpq-fe.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-607) · [LMX adapter: db.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23812)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4229,7 +4229,7 @@ PQclear(res);
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQntuples`](../db.lm2#L23834):**
+**Форма вызова [`PQntuples`](../db.lm2#L23833):**
 
 ```lm2
 db.sql\postgresql_libpq\PQntuples(input_res)
@@ -4237,7 +4237,7 @@ db.sql\postgresql_libpq\PQntuples(input_res)
 
 **Реализация C:** [fe-exec.c:3512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3512)
 
-Источник: [libpq-fe.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-589) · [LMX adapter: db.lm2:23813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23813) · [testlibpq.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-110)
+Источник: [libpq-fe.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-589) · [LMX adapter: db.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23812) · [testlibpq.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-110)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4261,7 +4261,7 @@ extern char * PQoidStatus ( const PGresult * res )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQoidStatus`](../db.lm2#L23844):**
+**Форма вызова [`PQoidStatus`](../db.lm2#L23843):**
 
 ```lm2
 db.sql\postgresql_libpq\PQoidStatus(input_res)
@@ -4276,7 +4276,7 @@ PQoidStatus — если последней командой был INSERT, ве
 
 **Реализация C:** [fe-exec.c:3796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3796)
 
-Источник: [fe-exec.c:3790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3790) · [libpq-fe.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-601) · [LMX adapter: db.lm2:23838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23838)
+Источник: [fe-exec.c:3790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3790) · [libpq-fe.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-601) · [LMX adapter: db.lm2:23837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23837)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4300,7 +4300,7 @@ extern Oid PQoidValue ( const PGresult * res )
 
 **Нативный результат:** `Oid`.
 
-**Форма вызова [`PQoidValue`](../db.lm2#L23809):**
+**Форма вызова [`PQoidValue`](../db.lm2#L23808):**
 
 ```lm2
 db.sql\postgresql_libpq\PQoidValue(input_res)
@@ -4315,7 +4315,7 @@ PQoidValue — возможно, предпочтительная форма п�
 
 **Реализация C:** [fe-exec.c:3824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3824)
 
-Источник: [fe-exec.c:3818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3818) · [libpq-fe.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-602) · [LMX adapter: db.lm2:23803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23803)
+Источник: [fe-exec.c:3818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3818) · [libpq-fe.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-602) · [LMX adapter: db.lm2:23802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23802)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4337,7 +4337,7 @@ extern char * PQoptions ( const PGconn * conn )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQoptions`](../db.lm2#L23767):**
+**Форма вызова [`PQoptions`](../db.lm2#L23766):**
 
 ```lm2
 db.sql\postgresql_libpq\PQoptions(input_conn)
@@ -4345,7 +4345,7 @@ db.sql\postgresql_libpq\PQoptions(input_conn)
 
 **Реализация C:** [fe-connect.c:7573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7573)
 
-Источник: [libpq-fe.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-406) · [LMX adapter: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
+Источник: [libpq-fe.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-406) · [LMX adapter: db.lm2:23740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23740)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4368,7 +4368,7 @@ extern const char * PQparameterStatus ( const PGconn * conn , const char * param
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`PQparameterStatus`](../db.lm2#L23044):**
+**Форма вызова [`PQparameterStatus`](../db.lm2#L23043):**
 
 ```lm2
 db.sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
@@ -4376,7 +4376,7 @@ db.sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
 
 **Реализация C:** [fe-connect.c:7599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7599)
 
-Источник: [libpq-fe.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-409) · [LMX adapter: db.lm2:23037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23037)
+Источник: [libpq-fe.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-409) · [LMX adapter: db.lm2:23036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23036)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4401,7 +4401,7 @@ extern Oid PQparamtype ( const PGresult * res , int param_num )
 
 **Нативный результат:** `Oid`.
 
-**Форма вызова [`PQparamtype`](../db.lm2#L23166):**
+**Форма вызова [`PQparamtype`](../db.lm2#L23165):**
 
 ```lm2
 db.sql\postgresql_libpq\PQparamtype(input_res input_param_num)
@@ -4409,7 +4409,7 @@ db.sql\postgresql_libpq\PQparamtype(input_res input_param_num)
 
 **Реализация C:** [fe-exec.c:3957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3957)
 
-Источник: [fe-exec.c:3953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3953) · [libpq-fe.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-608) · [LMX adapter: db.lm2:23158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23158)
+Источник: [fe-exec.c:3953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3953) · [libpq-fe.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-608) · [LMX adapter: db.lm2:23157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23157)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4431,7 +4431,7 @@ extern char * PQpass ( const PGconn * conn )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQpass`](../db.lm2#L23772):**
+**Форма вызова [`PQpass`](../db.lm2#L23771):**
 
 ```lm2
 db.sql\postgresql_libpq\PQpass(input_conn)
@@ -4439,7 +4439,7 @@ db.sql\postgresql_libpq\PQpass(input_conn)
 
 **Реализация C:** [fe-connect.c:7494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7494)
 
-Источник: [libpq-fe.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-401) · [LMX adapter: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
+Источник: [libpq-fe.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-401) · [LMX adapter: db.lm2:23740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23740)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4463,7 +4463,7 @@ extern PGPing PQping ( const char * conninfo )
 
 **Нативный результат:** `PGPing`.
 
-**Форма вызова [`PQping`](../db.lm2#L21796):**
+**Форма вызова [`PQping`](../db.lm2#L21795):**
 
 ```lm2
 db.sql\postgresql_libpq\PQping(input_conninfo)
@@ -4478,7 +4478,7 @@ db.sql\postgresql_libpq\PQping(input_conninfo)
 
 **Реализация C:** [fe-connect.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-836)
 
-Источник: [fe-connect.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-830) · [libpq-fe.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-562) · [LMX adapter: db.lm2:21789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21789)
+Источник: [fe-connect.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-830) · [libpq-fe.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-562) · [LMX adapter: db.lm2:21788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21788)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4504,7 +4504,7 @@ extern PGPing PQpingParams ( const char * const * keywords , const char * const 
 
 **Нативный результат:** `PGPing`.
 
-**Форма вызова [`PQpingParams`](../db.lm2#L21917):**
+**Форма вызова [`PQpingParams`](../db.lm2#L21916):**
 
 ```lm2
 db.sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_dbname)
@@ -4519,7 +4519,7 @@ db.sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_db
 
 **Реализация C:** [fe-connect.c:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-783)
 
-Источник: [fe-connect.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-777) · [libpq-fe.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-563) · [LMX adapter: db.lm2:21908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21908)
+Источник: [fe-connect.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-777) · [libpq-fe.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-563) · [LMX adapter: db.lm2:21907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21907)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4541,7 +4541,7 @@ extern PGpipelineStatus PQpipelineStatus ( const PGconn * conn )
 
 **Нативный результат:** `PGpipelineStatus`.
 
-**Форма вызова [`PQpipelineStatus`](../db.lm2#L23679):**
+**Форма вызова [`PQpipelineStatus`](../db.lm2#L23678):**
 
 ```lm2
 db.sql\postgresql_libpq\PQpipelineStatus(input_conn)
@@ -4549,7 +4549,7 @@ db.sql\postgresql_libpq\PQpipelineStatus(input_conn)
 
 **Реализация C:** [fe-connect.c:7688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7688)
 
-Источник: [libpq-fe.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-417) · [LMX adapter: db.lm2:23674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23674)
+Источник: [libpq-fe.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-417) · [LMX adapter: db.lm2:23673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23673)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4573,7 +4573,7 @@ extern int PQpipelineSync ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQpipelineSync`](../db.lm2#L23458):**
+**Форма вызова [`PQpipelineSync`](../db.lm2#L23457):**
 
 ```lm2
 db.sql\postgresql_libpq\PQpipelineSync(input_conn)
@@ -4581,7 +4581,7 @@ db.sql\postgresql_libpq\PQpipelineSync(input_conn)
 
 **Реализация C:** [fe-exec.c:3303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3303)
 
-Источник: [fe-exec.c:3298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3298) · [libpq-fe.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-539) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-exec.c:3298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3298) · [libpq-fe.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-539) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4603,7 +4603,7 @@ extern char * PQport ( const PGconn * conn )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQport`](../db.lm2#L23777):**
+**Форма вызова [`PQport`](../db.lm2#L23776):**
 
 ```lm2
 db.sql\postgresql_libpq\PQport(input_conn)
@@ -4611,7 +4611,7 @@ db.sql\postgresql_libpq\PQport(input_conn)
 
 **Реализация C:** [fe-connect.c:7547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7547)
 
-Источник: [libpq-fe.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-404) · [LMX adapter: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
+Источник: [libpq-fe.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-404) · [LMX adapter: db.lm2:23740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23740)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4639,7 +4639,7 @@ extern PGresult * PQprepare ( PGconn * conn , const char * stmtName , const char
 
 **Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQprepare`](../db.lm2#L22467):**
+**Форма вызова [`PQprepare`](../db.lm2#L22466):**
 
 ```lm2
 db.sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -4656,7 +4656,7 @@ db.sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nP
 
 **Реализация C:** [fe-exec.c:2323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2323)
 
-Источник: [fe-exec.c:2311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2311) · [libpq-fe.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-495) · [LMX adapter: db.lm2:22453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22453)
+Источник: [fe-exec.c:2311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2311) · [libpq-fe.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-495) · [LMX adapter: db.lm2:22452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22452)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4680,7 +4680,7 @@ extern void PQprint ( FILE * fout , const PGresult * res , const PQprintOpt * po
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQprint`](../db.lm2#L22039):**
+**Форма вызова [`PQprint`](../db.lm2#L22038):**
 
 ```lm2
 db.sql\postgresql_libpq\PQprint(input_fout input_res input_po)
@@ -4701,7 +4701,7 @@ PQprintOpt — это typedef (structure), содержащая различны
 
 **Реализация C:** [fe-print.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-69)
 
-Источник: [fe-print.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-55) · [libpq-fe.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-662) · [LMX adapter: db.lm2:22029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22029) · [libpq-fe.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-664) · [LMX adapter: db.lm2:22029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22029)
+Источник: [fe-print.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-55) · [libpq-fe.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-662) · [LMX adapter: db.lm2:22028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22028) · [libpq-fe.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-664) · [LMX adapter: db.lm2:22028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22028)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4725,7 +4725,7 @@ extern void PQprintTuples ( const PGresult * res , FILE * fout , int PrintAttNam
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQprintTuples`](../db.lm2#L23248):**
+**Форма вызова [`PQprintTuples`](../db.lm2#L23247):**
 
 ```lm2
 db.sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
@@ -4733,7 +4733,7 @@ db.sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames i
 
 **Реализация C:** [fe-print.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-702)
 
-Источник: [libpq-fe.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-678) · [LMX adapter: db.lm2:23238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23238) · [fe-print.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-704) · [fe-print.c:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-705) · [fe-print.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-706) · [fe-print.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-703)
+Источник: [libpq-fe.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-678) · [LMX adapter: db.lm2:23237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23237) · [fe-print.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-704) · [fe-print.c:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-705) · [fe-print.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-706) · [fe-print.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-703)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4755,7 +4755,7 @@ extern int PQprotocolVersion ( const PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQprotocolVersion`](../db.lm2#L23724):**
+**Форма вызова [`PQprotocolVersion`](../db.lm2#L23723):**
 
 ```lm2
 db.sql\postgresql_libpq\PQprotocolVersion(input_conn)
@@ -4763,7 +4763,7 @@ db.sql\postgresql_libpq\PQprotocolVersion(input_conn)
 
 **Реализация C:** [fe-connect.c:7614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7614)
 
-Источник: [libpq-fe.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-411) · [LMX adapter: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
+Источник: [libpq-fe.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-411) · [LMX adapter: db.lm2:23682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23682)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4789,7 +4789,7 @@ extern int PQputCopyData ( PGconn * conn , const char * buffer , int nbytes )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQputCopyData`](../db.lm2#L22482):**
+**Форма вызова [`PQputCopyData`](../db.lm2#L22481):**
 
 ```lm2
 db.sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
@@ -4806,7 +4806,7 @@ PQputCopyData — отправка некоторых данных на серв
 
 **Реализация C:** [fe-exec.c:2712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2712)
 
-Источник: [fe-exec.c:2705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2705) · [libpq-fe.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-546) · [LMX adapter: db.lm2:22472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22472) · [libpq-fe.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-547) · [LMX adapter: db.lm2:22472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22472)
+Источник: [fe-exec.c:2705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2705) · [libpq-fe.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-546) · [LMX adapter: db.lm2:22471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22471) · [libpq-fe.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-547) · [LMX adapter: db.lm2:22471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22471)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4831,7 +4831,7 @@ extern int PQputCopyEnd ( PGconn * conn , const char * errormsg )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQputCopyEnd`](../db.lm2#L22244):**
+**Форма вызова [`PQputCopyEnd`](../db.lm2#L22243):**
 
 ```lm2
 db.sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
@@ -4848,7 +4848,7 @@ db.sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
 
 **Реализация C:** [fe-exec.c:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2766)
 
-Источник: [fe-exec.c:2758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2758) · [libpq-fe.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-548) · [LMX adapter: db.lm2:22236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22236)
+Источник: [fe-exec.c:2758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2758) · [libpq-fe.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-548) · [LMX adapter: db.lm2:22235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22235)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4873,7 +4873,7 @@ extern int PQputline ( PGconn * conn , const char * string )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQputline`](../db.lm2#L22374):**
+**Форма вызова [`PQputline`](../db.lm2#L22373):**
 
 ```lm2
 db.sql\postgresql_libpq\PQputline(input_conn input_string)
@@ -4888,7 +4888,7 @@ db.sql\postgresql_libpq\PQputline(input_conn input_string)
 
 **Реализация C:** [fe-exec.c:2935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2935)
 
-Источник: [fe-exec.c:2926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2926) · [libpq-fe.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-553) · [LMX adapter: db.lm2:22366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22366)
+Источник: [fe-exec.c:2926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2926) · [libpq-fe.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-553) · [LMX adapter: db.lm2:22365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22365)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4914,7 +4914,7 @@ extern int PQputnbytes ( PGconn * conn , const char * buffer , int nbytes )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQputnbytes`](../db.lm2#L22490):**
+**Форма вызова [`PQputnbytes`](../db.lm2#L22489):**
 
 ```lm2
 db.sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
@@ -4922,7 +4922,7 @@ db.sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
 
 **Реализация C:** [fe-exec.c:2945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2945)
 
-Источник: [fe-exec.c:2940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2940) · [libpq-fe.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-555) · [LMX adapter: db.lm2:22472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22472)
+Источник: [fe-exec.c:2940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2940) · [libpq-fe.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-555) · [LMX adapter: db.lm2:22471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22471)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4949,7 +4949,7 @@ extern int PQregisterEventProc ( PGconn * conn , PGEventProc proc , const char *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQregisterEventProc`](../db.lm2#L22152):**
+**Форма вызова [`PQregisterEventProc`](../db.lm2#L22151):**
 
 ```lm2
 db.sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
@@ -4973,7 +4973,7 @@ argument passThrough представляет собой pointer на прило
 
 **Реализация C:** [libpq-events.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-40)
 
-Источник: [libpq-events.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-21) · [libpq-events.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-71) · [LMX adapter: db.lm2:22140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22140) · [libpq-events.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-72) · [LMX adapter: db.lm2:22140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22140)
+Источник: [libpq-events.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-21) · [libpq-events.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-71) · [LMX adapter: db.lm2:22139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22139) · [libpq-events.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-72) · [LMX adapter: db.lm2:22139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22139)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -4995,7 +4995,7 @@ extern pgthreadlock_t PQregisterThreadLock ( pgthreadlock_t newhandler )
 
 **Нативный результат:** `pgthreadlock_t`.
 
-**Форма вызова [`PQregisterThreadLock`](../db.lm2#L23316):**
+**Форма вызова [`PQregisterThreadLock`](../db.lm2#L23315):**
 
 ```lm2
 db.sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
@@ -5003,7 +5003,7 @@ db.sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
 
 **Реализация C:** [fe-connect.c:8302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-8302)
 
-Источник: [libpq-fe.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-470) · [LMX adapter: db.lm2:23310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23310)
+Источник: [libpq-fe.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-470) · [LMX adapter: db.lm2:23309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23309)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5027,7 +5027,7 @@ extern int PQrequestCancel ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQrequestCancel`](../db.lm2#L23464):**
+**Форма вызова [`PQrequestCancel`](../db.lm2#L23463):**
 
 ```lm2
 db.sql\postgresql_libpq\PQrequestCancel(input_conn)
@@ -5048,7 +5048,7 @@ PQrequestCancel: старая, не thread-safe function для запроса �
 
 **Реализация C:** [fe-cancel.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-752)
 
-Источник: [fe-cancel.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-739) · [libpq-fe.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-395) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-396) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-cancel.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-739) · [libpq-fe.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-395) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407) · [libpq-fe.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-396) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5070,7 +5070,7 @@ extern char * PQresStatus ( ExecStatusType status )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQresStatus`](../db.lm2#L21764):**
+**Форма вызова [`PQresStatus`](../db.lm2#L21763):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresStatus(input_status)
@@ -5078,7 +5078,7 @@ db.sql\postgresql_libpq\PQresStatus(input_status)
 
 **Реализация C:** [fe-exec.c:3450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3450)
 
-Источник: [libpq-fe.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-583) · [LMX adapter: db.lm2:21759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21759)
+Источник: [libpq-fe.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-583) · [LMX adapter: db.lm2:21758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21758)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5100,7 +5100,7 @@ extern void PQreset ( PGconn * conn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQreset`](../db.lm2#L23578):**
+**Форма вызова [`PQreset`](../db.lm2#L23577):**
 
 ```lm2
 db.sql\postgresql_libpq\PQreset(input_conn)
@@ -5115,7 +5115,7 @@ PQreset: сбрасывает соединение с серверной час�
 
 **Реализация C:** [fe-connect.c:5321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5321)
 
-Источник: [fe-connect.c:5316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5316) · [libpq-fe.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-365) · [LMX adapter: db.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23567) · [libpq-fe.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-366) · [LMX adapter: db.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23567)
+Источник: [fe-connect.c:5316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5316) · [libpq-fe.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-365) · [LMX adapter: db.lm2:23566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23566) · [libpq-fe.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-366) · [LMX adapter: db.lm2:23566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23566)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5139,7 +5139,7 @@ extern PostgresPollingStatusType PQresetPoll ( PGconn * conn )
 
 **Нативный результат:** `PostgresPollingStatusType`.
 
-**Форма вызова [`PQresetPoll`](../db.lm2#L23395):**
+**Форма вызова [`PQresetPoll`](../db.lm2#L23394):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresetPoll(input_conn)
@@ -5147,7 +5147,7 @@ db.sql\postgresql_libpq\PQresetPoll(input_conn)
 
 **Реализация C:** [fe-connect.c:5373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5373)
 
-Источник: [fe-connect.c:5367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5367) · [libpq-fe.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-363) · [LMX adapter: db.lm2:23383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23383)
+Источник: [fe-connect.c:5367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5367) · [libpq-fe.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-363) · [LMX adapter: db.lm2:23382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23382)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5171,7 +5171,7 @@ extern int PQresetStart ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQresetStart`](../db.lm2#L23470):**
+**Форма вызова [`PQresetStart`](../db.lm2#L23469):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresetStart(input_conn)
@@ -5187,7 +5187,7 @@ PQresetStart:
 
 **Реализация C:** [fe-connect.c:5354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5354)
 
-Источник: [fe-connect.c:5347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5347) · [libpq-fe.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-361) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-362) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-connect.c:5347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5347) · [libpq-fe.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-361) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407) · [libpq-fe.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-362) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5212,7 +5212,7 @@ extern void * PQresultAlloc ( PGresult * res , size_t nBytes )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`PQresultAlloc`](../db.lm2#L22988):**
+**Форма вызова [`PQresultAlloc`](../db.lm2#L22987):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
@@ -5227,7 +5227,7 @@ db.sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
 
 **Реализация C:** [fe-exec.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-544)
 
-Источник: [fe-exec.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-537) · [libpq-fe.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-639) · [LMX adapter: db.lm2:22980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22980)
+Источник: [fe-exec.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-537) · [libpq-fe.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-639) · [LMX adapter: db.lm2:22979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22979)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5250,7 +5250,7 @@ extern char * PQresultErrorField ( const PGresult * res , int fieldcode )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQresultErrorField`](../db.lm2#L23154):**
+**Форма вызова [`PQresultErrorField`](../db.lm2#L23153):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
@@ -5258,7 +5258,7 @@ db.sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
 
 **Реализация C:** [fe-exec.c:3497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3497)
 
-Источник: [libpq-fe.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-588) · [LMX adapter: db.lm2:23147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23147)
+Источник: [libpq-fe.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-588) · [LMX adapter: db.lm2:23146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23146)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5280,7 +5280,7 @@ extern char * PQresultErrorMessage ( const PGresult * res )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQresultErrorMessage`](../db.lm2#L23849):**
+**Форма вызова [`PQresultErrorMessage`](../db.lm2#L23848):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresultErrorMessage(input_res)
@@ -5288,7 +5288,7 @@ db.sql\postgresql_libpq\PQresultErrorMessage(input_res)
 
 **Реализация C:** [fe-exec.c:3458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3458)
 
-Источник: [libpq-fe.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-584) · [LMX adapter: db.lm2:23838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23838)
+Источник: [libpq-fe.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-584) · [LMX adapter: db.lm2:23837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23837)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5313,7 +5313,7 @@ extern void * PQresultInstanceData ( const PGresult * result , PGEventProc proc 
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`PQresultInstanceData`](../db.lm2#L23057):**
+**Форма вызова [`PQresultInstanceData`](../db.lm2#L23056):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
@@ -5328,7 +5328,7 @@ db.sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
 
 **Реализация C:** [libpq-events.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-165)
 
-Источник: [libpq-events.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-161) · [libpq-events.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-84) · [LMX adapter: db.lm2:23049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23049) · [libpq-events.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-85) · [LMX adapter: db.lm2:23049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23049)
+Источник: [libpq-events.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-161) · [libpq-events.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-84) · [LMX adapter: db.lm2:23048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23048) · [libpq-events.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-85) · [LMX adapter: db.lm2:23048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23048)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5352,7 +5352,7 @@ extern size_t PQresultMemorySize ( const PGresult * res )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`PQresultMemorySize`](../db.lm2#L23859):**
+**Форма вызова [`PQresultMemorySize`](../db.lm2#L23858):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresultMemorySize(input_res)
@@ -5372,7 +5372,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [fe-exec.c:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-669)
 
-Источник: [fe-exec.c:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-664) · [libpq-fe.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-640) · [LMX adapter: db.lm2:23853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23853)
+Источник: [fe-exec.c:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-664) · [libpq-fe.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-640) · [LMX adapter: db.lm2:23852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23852)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5398,7 +5398,7 @@ extern int PQresultSetInstanceData ( PGresult * result , PGEventProc proc , void
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQresultSetInstanceData`](../db.lm2#L22939):**
+**Форма вызова [`PQresultSetInstanceData`](../db.lm2#L22938):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
@@ -5414,7 +5414,7 @@ db.sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_da
 
 **Реализация C:** [libpq-events.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-142)
 
-Источник: [libpq-events.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-137) · [libpq-events.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-81) · [LMX adapter: db.lm2:22929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22929) · [libpq-events.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-82) · [LMX adapter: db.lm2:22929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22929)
+Источник: [libpq-events.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-137) · [libpq-events.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-81) · [LMX adapter: db.lm2:22928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22928) · [libpq-events.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-82) · [LMX adapter: db.lm2:22928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22928)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5458,7 +5458,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQresultStatus`](../db.lm2#L23799):**
+**Форма вызова [`PQresultStatus`](../db.lm2#L23798):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresultStatus(input_res)
@@ -5473,7 +5473,7 @@ db.sql\postgresql_libpq\PQresultStatus(input_res)
 
 **Реализация C:** [fe-exec.c:3442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3442)
 
-Источник: [fe-exec.c:3439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3439) · [libpq-fe.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-581) · [LMX adapter: db.lm2:23793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23793) · [libpq-fe.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-582) · [LMX adapter: db.lm2:23793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23793) · [testlibpq.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-53)
+Источник: [fe-exec.c:3439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3439) · [libpq-fe.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-581) · [LMX adapter: db.lm2:23792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23792) · [libpq-fe.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-582) · [LMX adapter: db.lm2:23792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23792) · [testlibpq.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-53)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5497,7 +5497,7 @@ extern char * PQresultVerboseErrorMessage ( const PGresult * res , PGVerbosity v
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQresultVerboseErrorMessage`](../db.lm2#L23071):**
+**Форма вызова [`PQresultVerboseErrorMessage`](../db.lm2#L23070):**
 
 ```lm2
 db.sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity input_show_context)
@@ -5505,7 +5505,7 @@ db.sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity in
 
 **Реализация C:** [fe-exec.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3466)
 
-Источник: [libpq-fe.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-585) · [LMX adapter: db.lm2:23062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23062)
+Источник: [libpq-fe.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-585) · [LMX adapter: db.lm2:23061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23061)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5530,7 +5530,7 @@ extern int PQsendClosePortal ( PGconn * conn , const char * portal )
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова [`PQsendClosePortal`](../db.lm2#L22269):**
+**Форма вызова [`PQsendClosePortal`](../db.lm2#L22268):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
@@ -5551,7 +5551,7 @@ int:
 
 **Реализация C:** [fe-exec.c:2586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2586)
 
-Источник: [fe-exec.c:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2578) · [libpq-fe.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-620) · [LMX adapter: db.lm2:22260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22260)
+Источник: [fe-exec.c:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2578) · [libpq-fe.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-620) · [LMX adapter: db.lm2:22259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22259)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5576,7 +5576,7 @@ extern int PQsendClosePrepared ( PGconn * conn , const char * stmt )
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова [`PQsendClosePrepared`](../db.lm2#L22335):**
+**Форма вызова [`PQsendClosePrepared`](../db.lm2#L22334):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
@@ -5584,7 +5584,7 @@ db.sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
 
 **Реализация C:** [fe-exec.c:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2573)
 
-Источник: [fe-exec.c:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2565) · [libpq-fe.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-619) · [LMX adapter: db.lm2:22326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22326)
+Источник: [fe-exec.c:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2565) · [libpq-fe.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-619) · [LMX adapter: db.lm2:22325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22325)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5609,7 +5609,7 @@ extern int PQsendDescribePortal ( PGconn * conn , const char * portal )
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова [`PQsendDescribePortal`](../db.lm2#L22277):**
+**Форма вызова [`PQsendDescribePortal`](../db.lm2#L22276):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
@@ -5630,7 +5630,7 @@ int:
 
 **Реализация C:** [fe-exec.c:2521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2521)
 
-Источник: [fe-exec.c:2513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2513) · [libpq-fe.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-614) · [LMX adapter: db.lm2:22260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22260)
+Источник: [fe-exec.c:2513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2513) · [libpq-fe.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-614) · [LMX adapter: db.lm2:22259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22259)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5655,7 +5655,7 @@ extern int PQsendDescribePrepared ( PGconn * conn , const char * stmt )
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова [`PQsendDescribePrepared`](../db.lm2#L22343):**
+**Форма вызова [`PQsendDescribePrepared`](../db.lm2#L22342):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
@@ -5663,7 +5663,7 @@ db.sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
 
 **Реализация C:** [fe-exec.c:2508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2508)
 
-Источник: [fe-exec.c:2500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2500) · [libpq-fe.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-613) · [LMX adapter: db.lm2:22326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22326)
+Источник: [fe-exec.c:2500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2500) · [libpq-fe.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-613) · [LMX adapter: db.lm2:22325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22325)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5687,7 +5687,7 @@ extern int PQsendFlushRequest ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsendFlushRequest`](../db.lm2#L23477):**
+**Форма вызова [`PQsendFlushRequest`](../db.lm2#L23476):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsendFlushRequest(input_conn)
@@ -5695,7 +5695,7 @@ db.sql\postgresql_libpq\PQsendFlushRequest(input_conn)
 
 **Реализация C:** [fe-exec.c:3402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3402)
 
-Источник: [fe-exec.c:3396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3396) · [libpq-fe.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-540) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-exec.c:3396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3396) · [libpq-fe.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-540) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5719,7 +5719,7 @@ extern int PQsendPipelineSync ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsendPipelineSync`](../db.lm2#L23483):**
+**Форма вызова [`PQsendPipelineSync`](../db.lm2#L23482):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsendPipelineSync(input_conn)
@@ -5727,7 +5727,7 @@ db.sql\postgresql_libpq\PQsendPipelineSync(input_conn)
 
 **Реализация C:** [fe-exec.c:3313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3313)
 
-Источник: [fe-exec.c:3308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3308) · [libpq-fe.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-541) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-exec.c:3308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3308) · [libpq-fe.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-541) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5755,7 +5755,7 @@ extern int PQsendPrepare ( PGconn * conn , const char * stmtName , const char * 
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова [`PQsendPrepare`](../db.lm2#L22449):**
+**Форма вызова [`PQsendPrepare`](../db.lm2#L22448):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -5763,7 +5763,7 @@ db.sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query inpu
 
 **Реализация C:** [fe-exec.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1553)
 
-Источник: [fe-exec.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1545) · [libpq-fe.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-518) · [LMX adapter: db.lm2:22434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22434)
+Источник: [fe-exec.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1545) · [libpq-fe.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-518) · [LMX adapter: db.lm2:22433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22433)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5790,7 +5790,7 @@ extern int PQsendQuery ( PGconn * conn , const char * query )
 
 PQsendQueryContinue — это неэкспортируемая версия, которая ведет себя идентично, за исключением того, что она не сбрасывает conn->errorMessage.
 
-**Форма вызова [`PQsendQuery`](../db.lm2#L22310):**
+**Форма вызова [`PQsendQuery`](../db.lm2#L22309):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsendQuery(input_conn input_query)
@@ -5818,7 +5818,7 @@ PQsendQuery Отправьте запрос, но не ждите его зав�
 
 **Реализация C:** [fe-exec.c:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1433)
 
-Источник: [fe-exec.c:1422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1422) · [libpq-fe.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-506) · [LMX adapter: db.lm2:22300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22300) · [libpq-fe.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-509) · [LMX adapter: db.lm2:22300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22300)
+Источник: [fe-exec.c:1422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1422) · [libpq-fe.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-506) · [LMX adapter: db.lm2:22299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22299) · [libpq-fe.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-509) · [LMX adapter: db.lm2:22299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22299)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5849,7 +5849,7 @@ extern int PQsendQueryParams ( PGconn * conn , const char * command , int nParam
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsendQueryParams`](../db.lm2#L22566):**
+**Форма вызова [`PQsendQueryParams`](../db.lm2#L22565):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -5857,7 +5857,7 @@ db.sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams
 
 **Реализация C:** [fe-exec.c:1509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1509)
 
-Источник: [fe-exec.c:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1504) · [libpq-fe.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-510) · [LMX adapter: db.lm2:22544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22544)
+Источник: [fe-exec.c:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1504) · [libpq-fe.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-510) · [LMX adapter: db.lm2:22543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22543)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5887,7 +5887,7 @@ extern int PQsendQueryPrepared ( PGconn * conn , const char * stmtName , int nPa
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsendQueryPrepared`](../db.lm2#L22515):**
+**Форма вызова [`PQsendQueryPrepared`](../db.lm2#L22514):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -5895,7 +5895,7 @@ db.sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nPar
 
 **Реализация C:** [fe-exec.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1650)
 
-Источник: [fe-exec.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1644) · [libpq-fe.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-521) · [LMX adapter: db.lm2:22495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22495)
+Источник: [fe-exec.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1644) · [libpq-fe.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-521) · [LMX adapter: db.lm2:22494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22494)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5917,7 +5917,7 @@ extern int PQserverVersion ( const PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQserverVersion`](../db.lm2#L23729):**
+**Форма вызова [`PQserverVersion`](../db.lm2#L23728):**
 
 ```lm2
 db.sql\postgresql_libpq\PQserverVersion(input_conn)
@@ -5925,7 +5925,7 @@ db.sql\postgresql_libpq\PQserverVersion(input_conn)
 
 **Реализация C:** [fe-connect.c:7634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7634)
 
-Источник: [libpq-fe.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-413) · [LMX adapter: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
+Источник: [libpq-fe.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-413) · [LMX adapter: db.lm2:23682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23682)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5945,7 +5945,7 @@ extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQsetAuthDataHook`](../db.lm2#L21774):**
+**Форма вызова [`PQsetAuthDataHook`](../db.lm2#L21773):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
@@ -5953,7 +5953,7 @@ db.sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
 
 **Реализация C:** [fe-auth.c:1597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1597)
 
-Источник: [libpq-fe.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-815) · [LMX adapter: db.lm2:21769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21769)
+Источник: [libpq-fe.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-815) · [LMX adapter: db.lm2:21768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21768)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -5978,7 +5978,7 @@ extern int PQsetChunkedRowsMode ( PGconn * conn , int chunkSize )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsetChunkedRowsMode`](../db.lm2#L22654):**
+**Форма вызова [`PQsetChunkedRowsMode`](../db.lm2#L22653):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
@@ -5986,7 +5986,7 @@ db.sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
 
 **Реализация C:** [fe-exec.c:1982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1982)
 
-Источник: [fe-exec.c:1978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1978) · [libpq-fe.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-529) · [LMX adapter: db.lm2:22646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22646)
+Источник: [fe-exec.c:1978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1978) · [libpq-fe.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-529) · [LMX adapter: db.lm2:22645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22645)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6009,7 +6009,7 @@ extern int PQsetClientEncoding ( PGconn * conn , const char * encoding )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsetClientEncoding`](../db.lm2#L22232):**
+**Форма вызова [`PQsetClientEncoding`](../db.lm2#L22231):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
@@ -6017,7 +6017,7 @@ db.sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
 
 **Реализация C:** [fe-connect.c:7742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7742)
 
-Источник: [libpq-fe.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-422) · [LMX adapter: db.lm2:22225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22225)
+Источник: [libpq-fe.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-422) · [LMX adapter: db.lm2:22224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22224)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6042,7 +6042,7 @@ extern PGContextVisibility PQsetErrorContextVisibility ( PGconn * conn , PGConte
 
 **Нативный результат:** `PGContextVisibility`.
 
-**Форма вызова [`PQsetErrorContextVisibility`](../db.lm2#L22135):**
+**Форма вызова [`PQsetErrorContextVisibility`](../db.lm2#L22134):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
@@ -6050,7 +6050,7 @@ db.sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_contex
 
 **Реализация C:** [fe-connect.c:7796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7796)
 
-Источник: [libpq-fe.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-449) · [LMX adapter: db.lm2:22127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22127) · [libpq-fe.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-450) · [LMX adapter: db.lm2:22127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22127)
+Источник: [libpq-fe.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-449) · [LMX adapter: db.lm2:22126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22126) · [libpq-fe.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-450) · [LMX adapter: db.lm2:22126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22126)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6075,7 +6075,7 @@ extern PGVerbosity PQsetErrorVerbosity ( PGconn * conn , PGVerbosity verbosity )
 
 **Нативный результат:** `PGVerbosity`.
 
-**Форма вызова [`PQsetErrorVerbosity`](../db.lm2#L22180):**
+**Форма вызова [`PQsetErrorVerbosity`](../db.lm2#L22179):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
@@ -6083,7 +6083,7 @@ db.sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
 
 **Реализация C:** [fe-connect.c:7784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7784)
 
-Источник: [libpq-fe.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-446) · [LMX adapter: db.lm2:22172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22172) · [libpq-fe.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-447) · [LMX adapter: db.lm2:22172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22172)
+Источник: [libpq-fe.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-446) · [LMX adapter: db.lm2:22171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22171) · [libpq-fe.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-447) · [LMX adapter: db.lm2:22171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22171)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6109,7 +6109,7 @@ extern int PQsetInstanceData ( PGconn * conn , PGEventProc proc , void * data )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsetInstanceData`](../db.lm2#L22167):**
+**Форма вызова [`PQsetInstanceData`](../db.lm2#L22166):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
@@ -6125,7 +6125,7 @@ db.sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
 
 **Реализация C:** [libpq-events.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-98)
 
-Источник: [libpq-events.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-93) · [libpq-events.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-75) · [LMX adapter: db.lm2:22157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22157) · [libpq-events.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-76) · [LMX adapter: db.lm2:22157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22157)
+Источник: [libpq-events.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-93) · [libpq-events.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-75) · [LMX adapter: db.lm2:22156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22156) · [libpq-events.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-76) · [LMX adapter: db.lm2:22156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22156)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6149,7 +6149,7 @@ extern PQnoticeProcessor PQsetNoticeProcessor ( PGconn * conn , PQnoticeProcesso
 
 **Нативный результат:** `PQnoticeProcessor`.
 
-**Форма вызова [`PQsetNoticeProcessor`](../db.lm2#L22194):**
+**Форма вызова [`PQsetNoticeProcessor`](../db.lm2#L22193):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
@@ -6157,7 +6157,7 @@ db.sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
 
 **Реализация C:** [fe-connect.c:7825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7825)
 
-Источник: [libpq-fe.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-457) · [LMX adapter: db.lm2:22185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22185)
+Источник: [libpq-fe.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-457) · [LMX adapter: db.lm2:22184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22184)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6183,7 +6183,7 @@ extern PQnoticeReceiver PQsetNoticeReceiver ( PGconn * conn , PQnoticeReceiver p
 
 **Нативный результат:** `PQnoticeReceiver`.
 
-**Форма вызова [`PQsetNoticeReceiver`](../db.lm2#L22209):**
+**Форма вызова [`PQsetNoticeReceiver`](../db.lm2#L22208):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
@@ -6191,7 +6191,7 @@ db.sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
 
 **Реализация C:** [fe-connect.c:7808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7808)
 
-Источник: [libpq-fe.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-453) · [LMX adapter: db.lm2:22199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22199) · [libpq-fe.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-454) · [LMX adapter: db.lm2:22199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22199)
+Источник: [libpq-fe.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-453) · [LMX adapter: db.lm2:22198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22198) · [libpq-fe.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-454) · [LMX adapter: db.lm2:22198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22198)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6217,7 +6217,7 @@ extern int PQsetResultAttrs ( PGresult * res , int numAttributes , PGresAttDesc 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsetResultAttrs`](../db.lm2#L22975):**
+**Форма вызова [`PQsetResultAttrs`](../db.lm2#L22974):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
@@ -6232,7 +6232,7 @@ db.sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_att
 
 **Реализация C:** [fe-exec.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-250)
 
-Источник: [fe-exec.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-240) · [libpq-fe.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-638) · [LMX adapter: db.lm2:22964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22964)
+Источник: [fe-exec.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-240) · [libpq-fe.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-638) · [LMX adapter: db.lm2:22963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22963)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6252,7 +6252,7 @@ extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQsetSSLKeyPassHook_OpenSSL`](../db.lm2#L21784):**
+**Форма вызова [`PQsetSSLKeyPassHook_OpenSSL`](../db.lm2#L21783):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
@@ -6260,7 +6260,7 @@ db.sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1960) · [fe-secure.c:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-491)
 
-Источник: [libpq-fe.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-830) · [LMX adapter: db.lm2:21779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21779)
+Источник: [libpq-fe.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-830) · [LMX adapter: db.lm2:21778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21778)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6284,7 +6284,7 @@ extern int PQsetSingleRowMode ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsetSingleRowMode`](../db.lm2#L23489):**
+**Форма вызова [`PQsetSingleRowMode`](../db.lm2#L23488):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
@@ -6292,7 +6292,7 @@ db.sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
 
 **Реализация C:** [fe-exec.c:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1965)
 
-Источник: [fe-exec.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1961) · [libpq-fe.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-528) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [fe-exec.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1961) · [libpq-fe.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-528) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6315,7 +6315,7 @@ extern void PQsetTraceFlags ( PGconn * conn , int flags )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQsetTraceFlags`](../db.lm2#L22697):**
+**Форма вызова [`PQsetTraceFlags`](../db.lm2#L22696):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
@@ -6330,7 +6330,7 @@ db.sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
 
 **Реализация C:** [fe-trace.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-64)
 
-Источник: [fe-trace.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-62) · [libpq-fe.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-479) · [LMX adapter: db.lm2:22689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22689) · [libpq-fe.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-481) · [LMX adapter: db.lm2:22689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22689)
+Источник: [fe-trace.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-62) · [libpq-fe.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-479) · [LMX adapter: db.lm2:22688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22688) · [libpq-fe.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-481) · [LMX adapter: db.lm2:22688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22688)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6360,7 +6360,7 @@ extern PGconn * PQsetdbLogin ( const char * pghost , const char * pgport , const
 
 **Нативный результат:** `PGconn *`.
 
-**Форма вызова [`PQsetdbLogin`](../db.lm2#L21851):**
+**Форма вызова [`PQsetdbLogin`](../db.lm2#L21850):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
@@ -6380,7 +6380,7 @@ db.sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions i
 
 **Реализация C:** [fe-connect.c:2231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2231)
 
-Источник: [fe-connect.c:2218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2218) · [libpq-fe.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-334) · [LMX adapter: db.lm2:21839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21839)
+Источник: [fe-connect.c:2218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2218) · [libpq-fe.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-334) · [LMX adapter: db.lm2:21838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21838)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6405,7 +6405,7 @@ extern int PQsetnonblocking ( PGconn * conn , int arg )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsetnonblocking`](../db.lm2#L22642):**
+**Форма вызова [`PQsetnonblocking`](../db.lm2#L22641):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
@@ -6422,7 +6422,7 @@ PQsetnonblocking:
 
 **Реализация C:** [fe-exec.c:3975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3975)
 
-Источник: [fe-exec.c:3968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3968) · [libpq-fe.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-558) · [LMX adapter: db.lm2:22634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22634) · [libpq-fe.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-559) · [LMX adapter: db.lm2:22634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22634)
+Источник: [fe-exec.c:3968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3968) · [libpq-fe.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-558) · [LMX adapter: db.lm2:22633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22633) · [libpq-fe.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-559) · [LMX adapter: db.lm2:22633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22633)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6450,7 +6450,7 @@ extern int PQsetvalue ( PGresult * res , int tup_num , int field_num , char * va
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsetvalue`](../db.lm2#L22959):**
+**Форма вызова [`PQsetvalue`](../db.lm2#L22958):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input_value input_len)
@@ -6458,7 +6458,7 @@ db.sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input
 
 **Реализация C:** [fe-exec.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-453)
 
-Источник: [fe-exec.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-445) · [libpq-fe.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-641) · [LMX adapter: db.lm2:22944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22944)
+Источник: [fe-exec.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-445) · [libpq-fe.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-641) · [LMX adapter: db.lm2:22943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22943)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6502,7 +6502,7 @@ FD_SET(sock, &input_mask);
 
 Отправьте четыре уведомления `NOTIFY TBL2` из второго клиента PostgreSQL. Соседний SQL-файл показывает вариант с правилом. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQsocket`](../db.lm2#L23737):**
+**Форма вызова [`PQsocket`](../db.lm2#L23736):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsocket(input_conn)
@@ -6510,7 +6510,7 @@ db.sql\postgresql_libpq\PQsocket(input_conn)
 
 **Реализация C:** [fe-connect.c:7670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7670)
 
-Источник: [fe-connect.c:7660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7660) · [libpq-fe.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-415) · [LMX adapter: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683) · [testlibpq2.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-117)
+Источник: [fe-connect.c:7660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7660) · [libpq-fe.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-415) · [LMX adapter: db.lm2:23682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23682) · [testlibpq2.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-117)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6537,7 +6537,7 @@ extern int PQsocketPoll ( int sock , int forRead , int forWrite , pg_usec_time_t
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsocketPoll`](../db.lm2#L22024):**
+**Форма вызова [`PQsocketPoll`](../db.lm2#L22023):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
@@ -6556,7 +6556,7 @@ timeout бесконечен, если end_time равен -1.  timeout прои
 
 **Реализация C:** [fe-misc.c:1285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1285)
 
-Источник: [fe-misc.c:1273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1273) · [libpq-fe.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-711) · [LMX adapter: db.lm2:22013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22013) · [libpq-fe.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-712) · [LMX adapter: db.lm2:22013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22013)
+Источник: [fe-misc.c:1273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1273) · [libpq-fe.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-711) · [LMX adapter: db.lm2:22012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22012) · [libpq-fe.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-712) · [LMX adapter: db.lm2:22012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22012)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6579,7 +6579,7 @@ extern const char * PQsslAttribute ( PGconn * conn , const char * attribute_name
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`PQsslAttribute`](../db.lm2#L22221):**
+**Форма вызова [`PQsslAttribute`](../db.lm2#L22220):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
@@ -6587,7 +6587,7 @@ db.sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1703) · [fe-secure.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-464)
 
-Источник: [libpq-fe.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-427) · [LMX adapter: db.lm2:22214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22214)
+Источник: [libpq-fe.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-427) · [LMX adapter: db.lm2:22213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22213)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6609,7 +6609,7 @@ extern const char * const * PQsslAttributeNames ( PGconn * conn )
 
 **Нативный результат:** `const char * const *`.
 
-**Форма вызова [`PQsslAttributeNames`](../db.lm2#L23404):**
+**Форма вызова [`PQsslAttributeNames`](../db.lm2#L23403):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsslAttributeNames(input_conn)
@@ -6617,7 +6617,7 @@ db.sql\postgresql_libpq\PQsslAttributeNames(input_conn)
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1676) · [fe-secure.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-470)
 
-Источник: [libpq-fe.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-428) · [LMX adapter: db.lm2:23399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23399)
+Источник: [libpq-fe.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-428) · [LMX adapter: db.lm2:23398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23398)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6641,7 +6641,7 @@ extern int PQsslInUse ( PGconn * conn )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`PQsslInUse`](../db.lm2#L23495):**
+**Форма вызова [`PQsslInUse`](../db.lm2#L23494):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsslInUse(input_conn)
@@ -6649,7 +6649,7 @@ db.sql\postgresql_libpq\PQsslInUse(input_conn)
 
 **Реализация C:** [fe-secure.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-103)
 
-Источник: [libpq-fe.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-424) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-425) · [LMX adapter: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
+Источник: [libpq-fe.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-424) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407) · [libpq-fe.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-425) · [LMX adapter: db.lm2:23407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23407)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6672,7 +6672,7 @@ extern void * PQsslStruct ( PGconn * conn , const char * struct_name )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`PQsslStruct`](../db.lm2#L22385):**
+**Форма вызова [`PQsslStruct`](../db.lm2#L22384):**
 
 ```lm2
 db.sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
@@ -6680,7 +6680,7 @@ db.sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
 
 **Реализация C — варианты исходников:** [fe-secure-openssl.c:1666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1666) · [fe-secure.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-458)
 
-Источник: [libpq-fe.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-426) · [LMX adapter: db.lm2:22378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22378)
+Источник: [libpq-fe.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-426) · [LMX adapter: db.lm2:22377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22377)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6722,7 +6722,7 @@ res = PQexec(conn,
 
 Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-**Форма вызова [`PQstatus`](../db.lm2#L23661):**
+**Форма вызова [`PQstatus`](../db.lm2#L23660):**
 
 ```lm2
 db.sql\postgresql_libpq\PQstatus(input_conn)
@@ -6730,7 +6730,7 @@ db.sql\postgresql_libpq\PQstatus(input_conn)
 
 **Реализация C:** [fe-connect.c:7581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7581)
 
-Источник: [libpq-fe.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-407) · [LMX adapter: db.lm2:23656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23656) · [testlibpq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-44)
+Источник: [libpq-fe.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-407) · [LMX adapter: db.lm2:23655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23655) · [testlibpq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-44)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6753,7 +6753,7 @@ extern void PQtrace ( PGconn * conn , FILE * debug_port )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQtrace`](../db.lm2#L22840):**
+**Форма вызова [`PQtrace`](../db.lm2#L22839):**
 
 ```lm2
 db.sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
@@ -6768,7 +6768,7 @@ db.sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
 
 **Реализация C:** [fe-trace.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-35)
 
-Источник: [fe-trace.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-33) · [libpq-fe.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-472) · [LMX adapter: db.lm2:22833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22833) · [libpq-fe.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-473) · [LMX adapter: db.lm2:22833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22833)
+Источник: [fe-trace.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-33) · [libpq-fe.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-472) · [LMX adapter: db.lm2:22832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22832) · [libpq-fe.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-473) · [LMX adapter: db.lm2:22832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22832)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6790,7 +6790,7 @@ extern PGTransactionStatusType PQtransactionStatus ( const PGconn * conn )
 
 **Нативный результат:** `PGTransactionStatusType`.
 
-**Форма вызова [`PQtransactionStatus`](../db.lm2#L23670):**
+**Форма вызова [`PQtransactionStatus`](../db.lm2#L23669):**
 
 ```lm2
 db.sql\postgresql_libpq\PQtransactionStatus(input_conn)
@@ -6798,7 +6798,7 @@ db.sql\postgresql_libpq\PQtransactionStatus(input_conn)
 
 **Реализация C:** [fe-connect.c:7589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7589)
 
-Источник: [libpq-fe.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-408) · [LMX adapter: db.lm2:23665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23665)
+Источник: [libpq-fe.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-408) · [LMX adapter: db.lm2:23664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23664)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6822,7 +6822,7 @@ extern char * PQtty ( const PGconn * conn )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQtty`](../db.lm2#L23783):**
+**Форма вызова [`PQtty`](../db.lm2#L23782):**
 
 ```lm2
 db.sql\postgresql_libpq\PQtty(input_conn)
@@ -6830,7 +6830,7 @@ db.sql\postgresql_libpq\PQtty(input_conn)
 
 **Реализация C:** [fe-connect.c:7565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7565)
 
-Источник: [fe-connect.c:7560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7560) · [libpq-fe.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-405) · [LMX adapter: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
+Источник: [fe-connect.c:7560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7560) · [libpq-fe.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-405) · [LMX adapter: db.lm2:23740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23740)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6855,7 +6855,7 @@ extern unsigned char * PQunescapeBytea ( const unsigned char * strtext , size_t 
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`PQunescapeBytea`](../db.lm2#L21994):**
+**Форма вызова [`PQunescapeBytea`](../db.lm2#L21993):**
 
 ```lm2
 db.sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
@@ -6871,7 +6871,7 @@ db.sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
 
 **Реализация C:** [fe-exec.c:4631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4631)
 
-Источник: [fe-exec.c:4618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4618) · [libpq-fe.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-652) · [LMX adapter: db.lm2:21984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21984)
+Источник: [fe-exec.c:4618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4618) · [libpq-fe.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-652) · [LMX adapter: db.lm2:21983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21983)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6893,7 +6893,7 @@ extern void PQuntrace ( PGconn * conn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`PQuntrace`](../db.lm2#L23584):**
+**Форма вызова [`PQuntrace`](../db.lm2#L23583):**
 
 ```lm2
 db.sql\postgresql_libpq\PQuntrace(input_conn)
@@ -6901,7 +6901,7 @@ db.sql\postgresql_libpq\PQuntrace(input_conn)
 
 **Реализация C:** [fe-trace.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-49)
 
-Источник: [fe-trace.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-47) · [libpq-fe.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-474) · [LMX adapter: db.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23567)
+Источник: [fe-trace.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-47) · [libpq-fe.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-474) · [LMX adapter: db.lm2:23566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23566)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6923,7 +6923,7 @@ extern char * PQuser ( const PGconn * conn )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`PQuser`](../db.lm2#L23788):**
+**Форма вызова [`PQuser`](../db.lm2#L23787):**
 
 ```lm2
 db.sql\postgresql_libpq\PQuser(input_conn)
@@ -6931,7 +6931,7 @@ db.sql\postgresql_libpq\PQuser(input_conn)
 
 **Реализация C:** [fe-connect.c:7486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7486)
 
-Источник: [libpq-fe.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-400) · [LMX adapter: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
+Источник: [libpq-fe.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-400) · [LMX adapter: db.lm2:23740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23740)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6956,7 +6956,7 @@ extern int lo_close ( PGconn * conn , int fd )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lo_close`](../db.lm2#L22666):**
+**Форма вызова [`lo_close`](../db.lm2#L22665):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_close(input_conn input_fd)
@@ -6971,7 +6971,7 @@ db.sql\postgresql_libpq\lo_close(input_conn input_fd)
 
 **Реализация C:** [fe-lobj.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-96)
 
-Источник: [fe-lobj.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-88) · [libpq-fe.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-690) · [LMX adapter: db.lm2:22658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22658)
+Источник: [fe-lobj.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-88) · [libpq-fe.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-690) · [LMX adapter: db.lm2:22657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22657)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -6996,7 +6996,7 @@ extern Oid lo_creat ( PGconn * conn , int mode )
 
 **Нативный результат:** `Oid`.
 
-**Форма вызова [`lo_creat`](../db.lm2#L22709):**
+**Форма вызова [`lo_creat`](../db.lm2#L22708):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_creat(input_conn input_mode)
@@ -7011,7 +7011,7 @@ db.sql\postgresql_libpq\lo_creat(input_conn input_mode)
 
 **Реализация C:** [fe-lobj.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-438)
 
-Источник: [fe-lobj.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-429) · [libpq-fe.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-695) · [LMX adapter: db.lm2:22701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22701)
+Источник: [fe-lobj.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-429) · [libpq-fe.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-695) · [LMX adapter: db.lm2:22700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22700)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7036,7 +7036,7 @@ extern Oid lo_create ( PGconn * conn , Oid lobjId )
 
 **Нативный результат:** `Oid`.
 
-**Форма вызова [`lo_create`](../db.lm2#L22080):**
+**Форма вызова [`lo_create`](../db.lm2#L22079):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_create(input_conn input_lobjId)
@@ -7051,7 +7051,7 @@ db.sql\postgresql_libpq\lo_create(input_conn input_lobjId)
 
 **Реализация C:** [fe-lobj.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-474)
 
-Источник: [fe-lobj.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-465) · [libpq-fe.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-696) · [LMX adapter: db.lm2:22072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22072)
+Источник: [fe-lobj.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-465) · [libpq-fe.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-696) · [LMX adapter: db.lm2:22071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22071)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7077,7 +7077,7 @@ extern int lo_export ( PGconn * conn , Oid lobjId , const char * filename )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lo_export`](../db.lm2#L22107):**
+**Форма вызова [`lo_export`](../db.lm2#L22106):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
@@ -7085,7 +7085,7 @@ db.sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
 
 **Реализация C:** [fe-lobj.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-748)
 
-Источник: [fe-lobj.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-742) · [libpq-fe.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-704) · [LMX adapter: db.lm2:22097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22097)
+Источник: [fe-lobj.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-742) · [libpq-fe.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-704) · [LMX adapter: db.lm2:22096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22096)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7110,7 +7110,7 @@ extern Oid lo_import ( PGconn * conn , const char * filename )
 
 **Нативный результат:** `Oid`.
 
-**Форма вызова [`lo_import`](../db.lm2#L22256):**
+**Форма вызова [`lo_import`](../db.lm2#L22255):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_import(input_conn input_filename)
@@ -7125,7 +7125,7 @@ db.sql\postgresql_libpq\lo_import(input_conn input_filename)
 
 **Реализация C:** [fe-lobj.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-626)
 
-Источник: [fe-lobj.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-617) · [libpq-fe.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-702) · [LMX adapter: db.lm2:22248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22248)
+Источник: [fe-lobj.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-617) · [libpq-fe.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-702) · [LMX adapter: db.lm2:22247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22247)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7151,7 +7151,7 @@ extern Oid lo_import_with_oid ( PGconn * conn , const char * filename , Oid lobj
 
 **Нативный результат:** `Oid`.
 
-**Форма вызова [`lo_import_with_oid`](../db.lm2#L22400):**
+**Форма вызова [`lo_import_with_oid`](../db.lm2#L22399):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjId)
@@ -7166,7 +7166,7 @@ db.sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjI
 
 **Реализация C:** [fe-lobj.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-641)
 
-Источник: [fe-lobj.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-631) · [libpq-fe.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-703) · [LMX adapter: db.lm2:22390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22390)
+Источник: [fe-lobj.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-631) · [libpq-fe.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-703) · [LMX adapter: db.lm2:22389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22389)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7193,7 +7193,7 @@ extern int lo_lseek ( PGconn * conn , int fd , int offset , int whence )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lo_lseek`](../db.lm2#L22773):**
+**Форма вызова [`lo_lseek`](../db.lm2#L22772):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
@@ -7201,7 +7201,7 @@ db.sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
 
 **Реализация C:** [fe-lobj.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-344)
 
-Источник: [fe-lobj.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-339) · [libpq-fe.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-693) · [LMX adapter: db.lm2:22763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22763)
+Источник: [fe-lobj.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-339) · [libpq-fe.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-693) · [LMX adapter: db.lm2:22762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22762)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7228,7 +7228,7 @@ extern int64_t lo_lseek64 ( PGconn * conn , int fd , int64_t offset , int whence
 
 **Нативный результат:** `int64_t`.
 
-**Форма вызова [`lo_lseek64`](../db.lm2#L22758):**
+**Форма вызова [`lo_lseek64`](../db.lm2#L22757):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence)
@@ -7236,7 +7236,7 @@ db.sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence
 
 **Реализация C:** [fe-lobj.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-385)
 
-Источник: [fe-lobj.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-380) · [libpq-fe.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-694) · [LMX adapter: db.lm2:22746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22746)
+Источник: [fe-lobj.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-380) · [libpq-fe.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-694) · [LMX adapter: db.lm2:22745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22745)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7262,7 +7262,7 @@ extern int lo_open ( PGconn * conn , Oid lobjId , int mode )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lo_open`](../db.lm2#L22122):**
+**Форма вызова [`lo_open`](../db.lm2#L22121):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
@@ -7279,7 +7279,7 @@ lo_open открывает существующий большой object.
 
 **Реализация C:** [fe-lobj.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-57)
 
-Источник: [fe-lobj.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-49) · [libpq-fe.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-688) · [LMX adapter: db.lm2:22112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22112) · [libpq-fe.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-689) · [LMX adapter: db.lm2:22112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22112)
+Источник: [fe-lobj.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-49) · [libpq-fe.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-688) · [LMX adapter: db.lm2:22111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22111) · [libpq-fe.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-689) · [LMX adapter: db.lm2:22111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22111)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7306,7 +7306,7 @@ extern int lo_read ( PGconn * conn , int fd , char * buf , size_t len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lo_read`](../db.lm2#L22790):**
+**Форма вызова [`lo_read`](../db.lm2#L22789):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
@@ -7322,7 +7322,7 @@ CALLER должен был выделить достаточно места дл
 
 **Реализация C:** [fe-lobj.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-245)
 
-Источник: [fe-lobj.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-236) · [libpq-fe.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-691) · [LMX adapter: db.lm2:22778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22778)
+Источник: [fe-lobj.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-236) · [libpq-fe.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-691) · [LMX adapter: db.lm2:22777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22777)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7347,7 +7347,7 @@ extern int lo_tell ( PGconn * conn , int fd )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lo_tell`](../db.lm2#L22673):**
+**Форма вызова [`lo_tell`](../db.lm2#L22672):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_tell(input_conn input_fd)
@@ -7366,7 +7366,7 @@ int: observed := db.sql\postgresql_libpq\lo_tell(conn fd), matches := observed =
 
 **Реализация C:** [fe-lobj.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-515)
 
-Источник: [fe-lobj.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-510) · [libpq-fe.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-697) · [LMX adapter: db.lm2:22658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22658)
+Источник: [fe-lobj.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-510) · [libpq-fe.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-697) · [LMX adapter: db.lm2:22657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22657)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7391,7 +7391,7 @@ extern int64_t lo_tell64 ( PGconn * conn , int fd )
 
 **Нативный результат:** `int64_t`.
 
-**Форма вызова [`lo_tell64`](../db.lm2#L22685):**
+**Форма вызова [`lo_tell64`](../db.lm2#L22684):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_tell64(input_conn input_fd)
@@ -7399,7 +7399,7 @@ db.sql\postgresql_libpq\lo_tell64(input_conn input_fd)
 
 **Реализация C:** [fe-lobj.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-548)
 
-Источник: [fe-lobj.c:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-543) · [libpq-fe.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-698) · [LMX adapter: db.lm2:22677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22677)
+Источник: [fe-lobj.c:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-543) · [libpq-fe.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-698) · [LMX adapter: db.lm2:22676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22676)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7425,7 +7425,7 @@ extern int lo_truncate ( PGconn * conn , int fd , size_t len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lo_truncate`](../db.lm2#L22828):**
+**Форма вызова [`lo_truncate`](../db.lm2#L22827):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
@@ -7440,7 +7440,7 @@ db.sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
 
 **Реализация C:** [fe-lobj.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-131)
 
-Источник: [fe-lobj.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-123) · [libpq-fe.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-699) · [LMX adapter: db.lm2:22818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22818)
+Источник: [fe-lobj.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-123) · [libpq-fe.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-699) · [LMX adapter: db.lm2:22817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22817)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7466,7 +7466,7 @@ extern int lo_truncate64 ( PGconn * conn , int fd , int64_t len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lo_truncate64`](../db.lm2#L22741):**
+**Форма вызова [`lo_truncate64`](../db.lm2#L22740):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
@@ -7481,7 +7481,7 @@ db.sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
 
 **Реализация C:** [fe-lobj.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-195)
 
-Источник: [fe-lobj.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-187) · [libpq-fe.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-700) · [LMX adapter: db.lm2:22731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22731)
+Источник: [fe-lobj.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-187) · [libpq-fe.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-700) · [LMX adapter: db.lm2:22730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22730)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7506,7 +7506,7 @@ extern int lo_unlink ( PGconn * conn , Oid lobjId )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lo_unlink`](../db.lm2#L22092):**
+**Форма вызова [`lo_unlink`](../db.lm2#L22091):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
@@ -7514,7 +7514,7 @@ db.sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
 
 **Реализация C:** [fe-lobj.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-589)
 
-Источник: [fe-lobj.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-583) · [libpq-fe.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-701) · [LMX adapter: db.lm2:22084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22084)
+Источник: [fe-lobj.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-583) · [libpq-fe.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-701) · [LMX adapter: db.lm2:22083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22083)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7541,7 +7541,7 @@ extern int lo_write ( PGconn * conn , int fd , const char * buf , size_t len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lo_write`](../db.lm2#L22726):**
+**Форма вызова [`lo_write`](../db.lm2#L22725):**
 
 ```lm2
 db.sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
@@ -7556,7 +7556,7 @@ db.sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
 
 **Реализация C:** [fe-lobj.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-295)
 
-Источник: [fe-lobj.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-288) · [libpq-fe.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-692) · [LMX adapter: db.lm2:22714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22714)
+Источник: [fe-lobj.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-288) · [libpq-fe.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-692) · [LMX adapter: db.lm2:22713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22713)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7580,7 +7580,7 @@ extern int pg_char_to_encoding ( const char * name )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`pg_char_to_encoding`](../db.lm2#L21824):**
+**Форма вызова [`pg_char_to_encoding`](../db.lm2#L21823):**
 
 ```lm2
 db.sql\postgresql_libpq\pg_char_to_encoding(input_name)
@@ -7597,7 +7597,7 @@ db.sql\postgresql_libpq\pg_char_to_encoding(input_name)
 
 **Реализация C:** [encnames.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-552)
 
-Источник: [encnames.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-546) · [libpq-fe.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-819) · [LMX adapter: db.lm2:21818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21818) · [libpq-fe.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-821) · [LMX adapter: db.lm2:21818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21818)
+Источник: [encnames.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-546) · [libpq-fe.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-819) · [LMX adapter: db.lm2:21817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21817) · [libpq-fe.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-821) · [LMX adapter: db.lm2:21817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21817)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7619,7 +7619,7 @@ extern const char * pg_encoding_to_char ( int encoding )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`pg_encoding_to_char`](../db.lm2#L21889):**
+**Форма вызова [`pg_encoding_to_char`](../db.lm2#L21888):**
 
 ```lm2
 db.sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
@@ -7627,7 +7627,7 @@ db.sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
 
 **Реализация C:** [encnames.c:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-590)
 
-Источник: [libpq-fe.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-822) · [LMX adapter: db.lm2:21884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21884)
+Источник: [libpq-fe.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-822) · [LMX adapter: db.lm2:21883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21883)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
@@ -7649,7 +7649,7 @@ extern int pg_valid_server_encoding_id ( int encoding )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`pg_valid_server_encoding_id`](../db.lm2#L21880):**
+**Форма вызова [`pg_valid_server_encoding_id`](../db.lm2#L21879):**
 
 ```lm2
 db.sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
@@ -7657,6 +7657,6 @@ db.sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
 
 **Реализация C:** [encnames.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-516)
 
-Источник: [libpq-fe.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-823) · [LMX adapter: db.lm2:21875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21875)
+Источник: [libpq-fe.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-823) · [LMX adapter: db.lm2:21874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21874)
 
 [По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)

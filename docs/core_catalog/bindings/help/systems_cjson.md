@@ -60,7 +60,7 @@ CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const c
 
 **Native result:** `void`.
 
-**Call shape [`cJSONUtils_AddPatchToArray`](../document.lm2#L63443):**
+**Call shape [`cJSONUtils_AddPatchToArray`](../document.lm2#L63442):**
 
 ```lm2
 document.json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
@@ -68,7 +68,7 @@ document.json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input
 
 **C implementation:** [cJSON_Utils.c:1136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1136)
 
-Source: [cJSON_Utils.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-41) · [LMX adapter: document.lm2:63433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63433) · [cJSON_Utils.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-42) · [LMX adapter: document.lm2:63433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63433)
+Source: [cJSON_Utils.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-41) · [LMX adapter: document.lm2:63432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63432) · [cJSON_Utils.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-42) · [LMX adapter: document.lm2:63432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63432)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -93,7 +93,7 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSO
 
 **Native result:** `int`.
 
-**Call shape [`cJSONUtils_ApplyPatches`](../document.lm2#L63326):**
+**Call shape [`cJSONUtils_ApplyPatches`](../document.lm2#L63325):**
 
 ```lm2
 document.json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
@@ -101,7 +101,7 @@ document.json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
 
 **C implementation:** [cJSON_Utils.c:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1038)
 
-Source: [cJSON_Utils.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-43) · [LMX adapter: document.lm2:63319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63319) · [cJSON_Utils.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-44) · [LMX adapter: document.lm2:63319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63319)
+Source: [cJSON_Utils.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-43) · [LMX adapter: document.lm2:63318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63318) · [cJSON_Utils.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-44) · [LMX adapter: document.lm2:63318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63318)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -124,7 +124,7 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object
 
 **Native result:** `int`.
 
-**Call shape [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L63332):**
+**Call shape [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L63331):**
 
 ```lm2
 document.json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
@@ -132,7 +132,7 @@ document.json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patc
 
 **C implementation:** [cJSON_Utils.c:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1067)
 
-Source: [cJSON_Utils.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-45) · [LMX adapter: document.lm2:63319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63319)
+Source: [cJSON_Utils.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-45) · [LMX adapter: document.lm2:63318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63318)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -156,13 +156,13 @@ JsonPatch:
         @document.json\cjson\cJSON:
             root := document.json\Parse(@taskJson[0])
             patch := document.json\Parse(@changesJson[0])
-        Standard\assert(root != 0 && patch != 0)
-        Standard\assert(document.json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
-        Standard\assert(document.json\GetNumberValue(document.json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
-        Standard\assert(document.json\GetArraySize(document.json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
+        standard.assert(root != 0 && patch != 0)
+        standard.assert(document.json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
+        standard.assert(document.json\GetNumberValue(document.json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
+        standard.assert(document.json\GetArraySize(document.json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
         encoded :@char document.json\PrintUnformatted(root)
-        Standard\assert(encoded != 0)
-        Standard\puts(encoded)
+        standard.assert(encoded != 0)
+        standard.puts(encoded)
         document.json\free(encoded)
         document.json\Delete(patch)
         document.json\Delete(root)
@@ -194,7 +194,7 @@ CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const
 
 **Native result:** `char *`.
 
-**Call shape [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L63255):**
+**Call shape [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L63254):**
 
 ```lm2
 document.json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
@@ -202,7 +202,7 @@ document.json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target
 
 **C implementation:** [cJSON_Utils.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-198)
 
-Source: [cJSON_Utils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-77) · [LMX adapter: document.lm2:63248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63248) · [cJSON_Utils.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-78) · [LMX adapter: document.lm2:63248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63248)
+Source: [cJSON_Utils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-77) · [LMX adapter: document.lm2:63247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63247) · [cJSON_Utils.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-78) · [LMX adapter: document.lm2:63247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63247)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -227,7 +227,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJ
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GenerateMergePatch`](../document.lm2#L63136):**
+**Call shape [`cJSONUtils_GenerateMergePatch`](../document.lm2#L63135):**
 
 ```lm2
 document.json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
@@ -235,7 +235,7 @@ document.json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
 
 **C implementation:** [cJSON_Utils.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1473)
 
-Source: [cJSON_Utils.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-73) · [LMX adapter: document.lm2:63129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63129) · [cJSON_Utils.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-74) · [LMX adapter: document.lm2:63129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63129)
+Source: [cJSON_Utils.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-73) · [LMX adapter: document.lm2:63128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63128) · [cJSON_Utils.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-74) · [LMX adapter: document.lm2:63128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63128)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -258,7 +258,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * co
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L63142):**
+**Call shape [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L63141):**
 
 ```lm2
 document.json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
@@ -266,7 +266,7 @@ document.json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_
 
 **C implementation:** [cJSON_Utils.c:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1478)
 
-Source: [cJSON_Utils.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-75) · [LMX adapter: document.lm2:63129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63129)
+Source: [cJSON_Utils.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-75) · [LMX adapter: document.lm2:63128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63128)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -291,7 +291,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GeneratePatches`](../document.lm2#L63149):**
+**Call shape [`cJSONUtils_GeneratePatches`](../document.lm2#L63148):**
 
 ```lm2
 document.json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
@@ -311,7 +311,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [cJSON_Utils.c:1281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1281)
 
-Source: [cJSON_Utils.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-38) · [LMX adapter: document.lm2:63129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63129) · [cJSON_Utils.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-39) · [LMX adapter: document.lm2:63129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63129)
+Source: [cJSON_Utils.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-38) · [LMX adapter: document.lm2:63128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63128) · [cJSON_Utils.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-39) · [LMX adapter: document.lm2:63128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63128)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -334,7 +334,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L63155):**
+**Call shape [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L63154):**
 
 ```lm2
 document.json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
@@ -342,7 +342,7 @@ document.json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 
 **C implementation:** [cJSON_Utils.c:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1296)
 
-Source: [cJSON_Utils.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-40) · [LMX adapter: document.lm2:63129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63129)
+Source: [cJSON_Utils.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-40) · [LMX adapter: document.lm2:63128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63128)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -367,7 +367,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GetPointer`](../document.lm2#L63345):**
+**Call shape [`cJSONUtils_GetPointer`](../document.lm2#L63344):**
 
 ```lm2
 document.json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
@@ -375,7 +375,7 @@ document.json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
 
 **C implementation:** [cJSON_Utils.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-348)
 
-Source: [cJSON_Utils.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-33) · [LMX adapter: document.lm2:63337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63337) · [cJSON_Utils.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-34) · [LMX adapter: document.lm2:63337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63337)
+Source: [cJSON_Utils.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-33) · [LMX adapter: document.lm2:63336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63336) · [cJSON_Utils.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-34) · [LMX adapter: document.lm2:63336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63336)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -398,7 +398,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const obje
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L63351):**
+**Call shape [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L63350):**
 
 ```lm2
 document.json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
@@ -406,7 +406,7 @@ document.json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointe
 
 **C implementation:** [cJSON_Utils.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-353)
 
-Source: [cJSON_Utils.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-35) · [LMX adapter: document.lm2:63337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63337)
+Source: [cJSON_Utils.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-35) · [LMX adapter: document.lm2:63336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63336)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -431,7 +431,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * 
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_MergePatch`](../document.lm2#L63615):**
+**Call shape [`cJSONUtils_MergePatch`](../document.lm2#L63614):**
 
 ```lm2
 document.json\cjson\cJSONUtils_MergePatch(input_target input_patch)
@@ -439,7 +439,7 @@ document.json\cjson\cJSONUtils_MergePatch(input_target input_patch)
 
 **C implementation:** [cJSON_Utils.c:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1381)
 
-Source: [cJSON_Utils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-69) · [LMX adapter: document.lm2:63607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63607) · [cJSON_Utils.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-70) · [LMX adapter: document.lm2:63607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63607)
+Source: [cJSON_Utils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-69) · [LMX adapter: document.lm2:63606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63606) · [cJSON_Utils.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-70) · [LMX adapter: document.lm2:63606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63606)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -462,7 +462,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , c
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L63621):**
+**Call shape [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L63620):**
 
 ```lm2
 document.json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
@@ -470,7 +470,7 @@ document.json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 
 **C implementation:** [cJSON_Utils.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1386)
 
-Source: [cJSON_Utils.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-71) · [LMX adapter: document.lm2:63607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63607)
+Source: [cJSON_Utils.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-71) · [LMX adapter: document.lm2:63606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63606)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -492,7 +492,7 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
 
 **Native result:** `void`.
 
-**Call shape [`cJSONUtils_SortObject`](../document.lm2#L63164):**
+**Call shape [`cJSONUtils_SortObject`](../document.lm2#L63163):**
 
 ```lm2
 document.json\cjson\cJSONUtils_SortObject(input_object)
@@ -500,7 +500,7 @@ document.json\cjson\cJSONUtils_SortObject(input_object)
 
 **C implementation:** [cJSON_Utils.c:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1311)
 
-Source: [cJSON_Utils.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-80) · [LMX adapter: document.lm2:63159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63159) · [cJSON_Utils.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-81) · [LMX adapter: document.lm2:63159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63159)
+Source: [cJSON_Utils.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-80) · [LMX adapter: document.lm2:63158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63158) · [cJSON_Utils.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-81) · [LMX adapter: document.lm2:63158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63158)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -520,7 +520,7 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object 
 
 **Native result:** `void`.
 
-**Call shape [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L63169):**
+**Call shape [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L63168):**
 
 ```lm2
 document.json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
@@ -528,7 +528,7 @@ document.json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
 
 **C implementation:** [cJSON_Utils.c:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1316)
 
-Source: [cJSON_Utils.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-82) · [LMX adapter: document.lm2:63159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63159)
+Source: [cJSON_Utils.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=en#line-82) · [LMX adapter: document.lm2:63158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63158)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -551,7 +551,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const c
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddArrayToObject`](../document.lm2#L63363):**
+**Call shape [`cJSON_AddArrayToObject`](../document.lm2#L63362):**
 
 ```lm2
 document.json\cjson\AddArrayToObject(input_object input_name)
@@ -559,7 +559,7 @@ document.json\cjson\AddArrayToObject(input_object input_name)
 
 **C implementation:** [cJSON.c:2231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2231)
 
-Source: [cJSON.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-278) · [LMX adapter: document.lm2:63356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63356)
+Source: [cJSON.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-278) · [LMX adapter: document.lm2:63355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63355)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -583,7 +583,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddBoolToObject`](../document.lm2#L63403):**
+**Call shape [`cJSON_AddBoolToObject`](../document.lm2#L63402):**
 
 ```lm2
 document.json\cjson\AddBoolToObject(input_object input_name input_boolean)
@@ -591,7 +591,7 @@ document.json\cjson\AddBoolToObject(input_object input_name input_boolean)
 
 **C implementation:** [cJSON.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2171)
 
-Source: [cJSON.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-273) · [LMX adapter: document.lm2:63394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63394)
+Source: [cJSON.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-273) · [LMX adapter: document.lm2:63393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63393)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -634,7 +634,7 @@ if (print_preallocated(root) != 0) {
 
 Example license — MIT.
 
-**Call shape [`cJSON_AddFalseToObject`](../document.lm2#L63369):**
+**Call shape [`cJSON_AddFalseToObject`](../document.lm2#L63368):**
 
 ```lm2
 document.json\cjson\AddFalseToObject(input_object input_name)
@@ -642,7 +642,7 @@ document.json\cjson\AddFalseToObject(input_object input_name)
 
 **C implementation:** [cJSON.c:2159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2159)
 
-Source: [cJSON.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-272) · [LMX adapter: document.lm2:63356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63356) · [test.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-174)
+Source: [cJSON.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-272) · [LMX adapter: document.lm2:63355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63355) · [test.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-174)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -667,7 +667,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSO
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_AddItemReferenceToArray`](../document.lm2#L63915):**
+**Call shape [`cJSON_AddItemReferenceToArray`](../document.lm2#L63914):**
 
 ```lm2
 document.json\cjson\AddItemReferenceToArray(input_array input_item)
@@ -675,7 +675,7 @@ document.json\cjson\AddItemReferenceToArray(input_array input_item)
 
 **C implementation:** [cJSON.c:2115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2115)
 
-Source: [cJSON.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-234) · [LMX adapter: document.lm2:63907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63907) · [cJSON.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-235) · [LMX adapter: document.lm2:63907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63907)
+Source: [cJSON.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-234) · [LMX adapter: document.lm2:63906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63906) · [cJSON.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-235) · [LMX adapter: document.lm2:63906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63906)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -699,7 +699,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , co
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_AddItemReferenceToObject`](../document.lm2#L63681):**
+**Call shape [`cJSON_AddItemReferenceToObject`](../document.lm2#L63680):**
 
 ```lm2
 document.json\cjson\AddItemReferenceToObject(input_object input_string input_item)
@@ -707,7 +707,7 @@ document.json\cjson\AddItemReferenceToObject(input_object input_string input_ite
 
 **C implementation:** [cJSON.c:2125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2125)
 
-Source: [cJSON.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-236) · [LMX adapter: document.lm2:63672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63672)
+Source: [cJSON.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-236) · [LMX adapter: document.lm2:63671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63671)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -752,7 +752,7 @@ if (print_preallocated(root) != 0) {
 
 Example license — MIT.
 
-**Call shape [`cJSON_AddItemToArray`](../document.lm2#L63922):**
+**Call shape [`cJSON_AddItemToArray`](../document.lm2#L63921):**
 
 ```lm2
 document.json\cjson\AddItemToArray(input_array input_item)
@@ -760,7 +760,7 @@ document.json\cjson\AddItemToArray(input_array input_item)
 
 **C implementation:** [cJSON.c:2046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2046)
 
-Source: [cJSON.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-227) · [LMX adapter: document.lm2:63907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63907) · [cJSON.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-228) · [LMX adapter: document.lm2:63907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63907) · [test.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-197)
+Source: [cJSON.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-227) · [LMX adapter: document.lm2:63906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63906) · [cJSON.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-228) · [LMX adapter: document.lm2:63906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63906) · [test.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-197)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -804,7 +804,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Example license — MIT.
 
-**Call shape [`cJSON_AddItemToObject`](../document.lm2#L63688):**
+**Call shape [`cJSON_AddItemToObject`](../document.lm2#L63687):**
 
 ```lm2
 document.json\cjson\AddItemToObject(input_object input_string input_item)
@@ -812,7 +812,7 @@ document.json\cjson\AddItemToObject(input_object input_string input_item)
 
 **C implementation:** [cJSON.c:2104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2104)
 
-Source: [cJSON.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-229) · [LMX adapter: document.lm2:63672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63672) · [test.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-169)
+Source: [cJSON.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-229) · [LMX adapter: document.lm2:63671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63671) · [test.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-169)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -838,7 +838,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const cha
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_AddItemToObjectCS`](../document.lm2#L63698):**
+**Call shape [`cJSON_AddItemToObjectCS`](../document.lm2#L63697):**
 
 ```lm2
 document.json\cjson\AddItemToObjectCS(input_object input_string input_item)
@@ -846,7 +846,7 @@ document.json\cjson\AddItemToObjectCS(input_object input_string input_item)
 
 **C implementation:** [cJSON.c:2110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2110)
 
-Source: [cJSON.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-230) · [LMX adapter: document.lm2:63672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63672) · [cJSON.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-233) · [LMX adapter: document.lm2:63672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63672)
+Source: [cJSON.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-230) · [LMX adapter: document.lm2:63671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63671) · [cJSON.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-233) · [LMX adapter: document.lm2:63671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63671)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -871,7 +871,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddNullToObject`](../document.lm2#L63377):**
+**Call shape [`cJSON_AddNullToObject`](../document.lm2#L63376):**
 
 ```lm2
 document.json\cjson\AddNullToObject(input_object input_name)
@@ -879,7 +879,7 @@ document.json\cjson\AddNullToObject(input_object input_name)
 
 **C implementation:** [cJSON.c:2135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2135)
 
-Source: [cJSON.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-268) · [LMX adapter: document.lm2:63356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63356) · [cJSON.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-270) · [LMX adapter: document.lm2:63356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63356)
+Source: [cJSON.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-268) · [LMX adapter: document.lm2:63355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63355) · [cJSON.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-270) · [LMX adapter: document.lm2:63355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63355)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -923,7 +923,7 @@ if (print_preallocated(root) != 0) {
 
 Example license — MIT.
 
-**Call shape [`cJSON_AddNumberToObject`](../document.lm2#L63457):**
+**Call shape [`cJSON_AddNumberToObject`](../document.lm2#L63456):**
 
 ```lm2
 document.json\cjson\AddNumberToObject(input_object input_name input_number)
@@ -943,7 +943,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [cJSON.c:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2183)
 
-Source: [cJSON.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-274) · [LMX adapter: document.lm2:63448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63448) · [test.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-172)
+Source: [cJSON.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-274) · [LMX adapter: document.lm2:63447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63447) · [test.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-172)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -966,7 +966,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const 
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddObjectToObject`](../document.lm2#L63383):**
+**Call shape [`cJSON_AddObjectToObject`](../document.lm2#L63382):**
 
 ```lm2
 document.json\cjson\AddObjectToObject(input_object input_name)
@@ -974,7 +974,7 @@ document.json\cjson\AddObjectToObject(input_object input_name)
 
 **C implementation:** [cJSON.c:2219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2219)
 
-Source: [cJSON.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-277) · [LMX adapter: document.lm2:63356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63356)
+Source: [cJSON.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-277) · [LMX adapter: document.lm2:63355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63355)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -998,7 +998,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const cha
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddRawToObject`](../document.lm2#L63416):**
+**Call shape [`cJSON_AddRawToObject`](../document.lm2#L63415):**
 
 ```lm2
 document.json\cjson\AddRawToObject(input_object input_name input_raw)
@@ -1006,7 +1006,7 @@ document.json\cjson\AddRawToObject(input_object input_name input_raw)
 
 **C implementation:** [cJSON.c:2207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2207)
 
-Source: [cJSON.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-276) · [LMX adapter: document.lm2:63408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63408)
+Source: [cJSON.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-276) · [LMX adapter: document.lm2:63407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63407)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1050,7 +1050,7 @@ if (print_preallocated(root) != 0) {
 
 Example license — MIT.
 
-**Call shape [`cJSON_AddStringToObject`](../document.lm2#L63428):**
+**Call shape [`cJSON_AddStringToObject`](../document.lm2#L63427):**
 
 ```lm2
 document.json\cjson\AddStringToObject(input_object input_name input_string)
@@ -1058,7 +1058,7 @@ document.json\cjson\AddStringToObject(input_object input_name input_string)
 
 **C implementation:** [cJSON.c:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2195)
 
-Source: [cJSON.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-275) · [LMX adapter: document.lm2:63420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63420) · [test.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-171)
+Source: [cJSON.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-275) · [LMX adapter: document.lm2:63419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63419) · [test.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-171)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1081,7 +1081,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const ch
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_AddTrueToObject`](../document.lm2#L63389):**
+**Call shape [`cJSON_AddTrueToObject`](../document.lm2#L63388):**
 
 ```lm2
 document.json\cjson\AddTrueToObject(input_object input_name)
@@ -1089,7 +1089,7 @@ document.json\cjson\AddTrueToObject(input_object input_name)
 
 **C implementation:** [cJSON.c:2147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2147)
 
-Source: [cJSON.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-271) · [LMX adapter: document.lm2:63356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63356)
+Source: [cJSON.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-271) · [LMX adapter: document.lm2:63355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63355)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1115,7 +1115,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON 
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_Compare`](../document.lm2#L63472):**
+**Call shape [`cJSON_Compare`](../document.lm2#L63471):**
 
 ```lm2
 document.json\cjson\Compare(input_a input_b input_case_sensitive)
@@ -1123,7 +1123,7 @@ document.json\cjson\Compare(input_a input_b input_case_sensitive)
 
 **C implementation:** [cJSON.c:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3057)
 
-Source: [cJSON.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-259) · [LMX adapter: document.lm2:63462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63462) · [cJSON.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-261) · [LMX adapter: document.lm2:63462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63462)
+Source: [cJSON.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-259) · [LMX adapter: document.lm2:63461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63461) · [cJSON.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-261) · [LMX adapter: document.lm2:63461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63461)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1163,7 +1163,7 @@ for (i = 0; i < 3; i++)
 
 Example license — MIT.
 
-**Call shape [`cJSON_CreateArray`](../document.lm2#L63872):**
+**Call shape [`cJSON_CreateArray`](../document.lm2#L63871):**
 
 ```lm2
 document.json\cjson\CreateArray()
@@ -1171,7 +1171,7 @@ document.json\cjson\CreateArray()
 
 **C implementation:** [cJSON.c:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2583)
 
-Source: [cJSON.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-209) · [LMX adapter: document.lm2:63867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63867) · [test.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-194)
+Source: [cJSON.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-209) · [LMX adapter: document.lm2:63866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63866) · [test.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-194)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1193,7 +1193,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateArrayReference`](../document.lm2#L63973):**
+**Call shape [`cJSON_CreateArrayReference`](../document.lm2#L63972):**
 
 ```lm2
 document.json\cjson\CreateArrayReference(input_child)
@@ -1201,7 +1201,7 @@ document.json\cjson\CreateArrayReference(input_child)
 
 **C implementation:** [cJSON.c:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2556)
 
-Source: [cJSON.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-218) · [LMX adapter: document.lm2:63968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63968)
+Source: [cJSON.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-218) · [LMX adapter: document.lm2:63967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63967)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1223,7 +1223,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateBool`](../document.lm2#L63124):**
+**Call shape [`cJSON_CreateBool`](../document.lm2#L63123):**
 
 ```lm2
 document.json\cjson\CreateBool(input_boolean)
@@ -1231,7 +1231,7 @@ document.json\cjson\CreateBool(input_boolean)
 
 **C implementation:** [cJSON.c:2479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2479)
 
-Source: [cJSON.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-204) · [LMX adapter: document.lm2:63119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63119)
+Source: [cJSON.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-204) · [LMX adapter: document.lm2:63118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63118)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1254,7 +1254,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int 
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateDoubleArray`](../document.lm2#L63563):**
+**Call shape [`cJSON_CreateDoubleArray`](../document.lm2#L63562):**
 
 ```lm2
 document.json\cjson\CreateDoubleArray(input_numbers input_count)
@@ -1262,7 +1262,7 @@ document.json\cjson\CreateDoubleArray(input_numbers input_count)
 
 **C implementation:** [cJSON.c:2686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2686)
 
-Source: [cJSON.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-224) · [LMX adapter: document.lm2:63556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63556)
+Source: [cJSON.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-224) · [LMX adapter: document.lm2:63555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63555)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1282,7 +1282,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFalse ( void )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateFalse`](../document.lm2#L63877):**
+**Call shape [`cJSON_CreateFalse`](../document.lm2#L63876):**
 
 ```lm2
 document.json\cjson\CreateFalse()
@@ -1290,7 +1290,7 @@ document.json\cjson\CreateFalse()
 
 **C implementation:** [cJSON.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2468)
 
-Source: [cJSON.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-203) · [LMX adapter: document.lm2:63867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63867)
+Source: [cJSON.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-203) · [LMX adapter: document.lm2:63866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63866)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1313,7 +1313,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int co
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateFloatArray`](../document.lm2#L63575):**
+**Call shape [`cJSON_CreateFloatArray`](../document.lm2#L63574):**
 
 ```lm2
 document.json\cjson\CreateFloatArray(input_numbers input_count)
@@ -1321,7 +1321,7 @@ document.json\cjson\CreateFloatArray(input_numbers input_count)
 
 **C implementation:** [cJSON.c:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2646)
 
-Source: [cJSON.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-223) · [LMX adapter: document.lm2:63568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63568)
+Source: [cJSON.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-223) · [LMX adapter: document.lm2:63567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63567)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1366,7 +1366,7 @@ if (print_preallocated(root) != 0) {
 
 Example license — MIT.
 
-**Call shape [`cJSON_CreateIntArray`](../document.lm2#L63589):**
+**Call shape [`cJSON_CreateIntArray`](../document.lm2#L63588):**
 
 ```lm2
 document.json\cjson\CreateIntArray(input_numbers input_count)
@@ -1374,7 +1374,7 @@ document.json\cjson\CreateIntArray(input_numbers input_count)
 
 **C implementation:** [cJSON.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2606)
 
-Source: [cJSON.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-220) · [LMX adapter: document.lm2:63580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63580) · [cJSON.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-222) · [LMX adapter: document.lm2:63580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63580) · [test.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-197)
+Source: [cJSON.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-220) · [LMX adapter: document.lm2:63579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63579) · [cJSON.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-222) · [LMX adapter: document.lm2:63579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63579) · [test.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-197)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1396,7 +1396,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateNull ( void )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateNull`](../document.lm2#L63883):**
+**Call shape [`cJSON_CreateNull`](../document.lm2#L63882):**
 
 ```lm2
 document.json\cjson\CreateNull()
@@ -1404,7 +1404,7 @@ document.json\cjson\CreateNull()
 
 **C implementation:** [cJSON.c:2446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2446)
 
-Source: [cJSON.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-200) · [LMX adapter: document.lm2:63867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63867) · [cJSON.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-201) · [LMX adapter: document.lm2:63867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63867)
+Source: [cJSON.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-200) · [LMX adapter: document.lm2:63866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63866) · [cJSON.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-201) · [LMX adapter: document.lm2:63866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63866)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1426,7 +1426,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateNumber ( double num )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateNumber`](../document.lm2#L63301):**
+**Call shape [`cJSON_CreateNumber`](../document.lm2#L63300):**
 
 ```lm2
 document.json\cjson\CreateNumber(input_num)
@@ -1434,7 +1434,7 @@ document.json\cjson\CreateNumber(input_num)
 
 **C implementation:** [cJSON.c:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2490)
 
-Source: [cJSON.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-205) · [LMX adapter: document.lm2:63296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63296)
+Source: [cJSON.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-205) · [LMX adapter: document.lm2:63295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63295)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1474,7 +1474,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Example license — MIT.
 
-**Call shape [`cJSON_CreateObject`](../document.lm2#L63888):**
+**Call shape [`cJSON_CreateObject`](../document.lm2#L63887):**
 
 ```lm2
 document.json\cjson\CreateObject()
@@ -1482,7 +1482,7 @@ document.json\cjson\CreateObject()
 
 **C implementation:** [cJSON.c:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2594)
 
-Source: [cJSON.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-210) · [LMX adapter: document.lm2:63867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63867) · [test.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-168)
+Source: [cJSON.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-210) · [LMX adapter: document.lm2:63866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63866) · [test.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-168)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1506,7 +1506,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateObjectReference`](../document.lm2#L63979):**
+**Call shape [`cJSON_CreateObjectReference`](../document.lm2#L63978):**
 
 ```lm2
 document.json\cjson\CreateObjectReference(input_child)
@@ -1514,7 +1514,7 @@ document.json\cjson\CreateObjectReference(input_child)
 
 **C implementation:** [cJSON.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2545)
 
-Source: [cJSON.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-215) · [LMX adapter: document.lm2:63968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63968) · [cJSON.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-217) · [LMX adapter: document.lm2:63968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63968)
+Source: [cJSON.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-215) · [LMX adapter: document.lm2:63967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63967) · [cJSON.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-217) · [LMX adapter: document.lm2:63967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63967)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1538,7 +1538,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateRaw`](../document.lm2#L63266):**
+**Call shape [`cJSON_CreateRaw`](../document.lm2#L63265):**
 
 ```lm2
 document.json\cjson\CreateRaw(input_raw)
@@ -1546,7 +1546,7 @@ document.json\cjson\CreateRaw(input_raw)
 
 **C implementation:** [cJSON.c:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2566)
 
-Source: [cJSON.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-207) · [LMX adapter: document.lm2:63260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63260) · [cJSON.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-208) · [LMX adapter: document.lm2:63260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63260)
+Source: [cJSON.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-207) · [LMX adapter: document.lm2:63259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63259) · [cJSON.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-208) · [LMX adapter: document.lm2:63259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63259)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1588,7 +1588,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Example license — MIT.
 
-**Call shape [`cJSON_CreateString`](../document.lm2#L63275):**
+**Call shape [`cJSON_CreateString`](../document.lm2#L63274):**
 
 ```lm2
 document.json\cjson\CreateString(input_string)
@@ -1596,7 +1596,7 @@ document.json\cjson\CreateString(input_string)
 
 **C implementation:** [cJSON.c:2516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2516)
 
-Source: [cJSON.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-206) · [LMX adapter: document.lm2:63270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63270) · [test.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-169)
+Source: [cJSON.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-206) · [LMX adapter: document.lm2:63269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63269) · [test.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-169)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1639,7 +1639,7 @@ cJSON_Delete(root);
 
 Example license — MIT.
 
-**Call shape [`cJSON_CreateStringArray`](../document.lm2#L63521):**
+**Call shape [`cJSON_CreateStringArray`](../document.lm2#L63520):**
 
 ```lm2
 document.json\cjson\CreateStringArray(input_strings input_count)
@@ -1647,7 +1647,7 @@ document.json\cjson\CreateStringArray(input_strings input_count)
 
 **C implementation:** [cJSON.c:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2726)
 
-Source: [cJSON.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-225) · [LMX adapter: document.lm2:63514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63514) · [test.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-185)
+Source: [cJSON.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-225) · [LMX adapter: document.lm2:63513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63513) · [test.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-185)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1671,7 +1671,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateStringReference`](../document.lm2#L63281):**
+**Call shape [`cJSON_CreateStringReference`](../document.lm2#L63280):**
 
 ```lm2
 document.json\cjson\CreateStringReference(input_string)
@@ -1679,7 +1679,7 @@ document.json\cjson\CreateStringReference(input_string)
 
 **C implementation:** [cJSON.c:2533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2533)
 
-Source: [cJSON.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-212) · [LMX adapter: document.lm2:63270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63270) · [cJSON.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-214) · [LMX adapter: document.lm2:63270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63270)
+Source: [cJSON.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-212) · [LMX adapter: document.lm2:63269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63269) · [cJSON.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-214) · [LMX adapter: document.lm2:63269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63269)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1699,7 +1699,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateTrue ( void )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_CreateTrue`](../document.lm2#L63893):**
+**Call shape [`cJSON_CreateTrue`](../document.lm2#L63892):**
 
 ```lm2
 document.json\cjson\CreateTrue()
@@ -1707,7 +1707,7 @@ document.json\cjson\CreateTrue()
 
 **C implementation:** [cJSON.c:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2457)
 
-Source: [cJSON.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-202) · [LMX adapter: document.lm2:63867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63867)
+Source: [cJSON.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-202) · [LMX adapter: document.lm2:63866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63866)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1749,7 +1749,7 @@ root = cJSON_CreateStringArray(strings, 7);
 
 Example license — MIT.
 
-**Call shape [`cJSON_Delete`](../document.lm2#L63931):**
+**Call shape [`cJSON_Delete`](../document.lm2#L63930):**
 
 ```lm2
 document.json\cjson\Delete(input_item)
@@ -1757,7 +1757,7 @@ document.json\cjson\Delete(input_item)
 
 **C implementation:** [cJSON.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-253)
 
-Source: [cJSON.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-170) · [LMX adapter: document.lm2:63926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63926) · [cJSON.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-171) · [LMX adapter: document.lm2:63926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63926) · [test.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-179)
+Source: [cJSON.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-170) · [LMX adapter: document.lm2:63925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63925) · [cJSON.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-171) · [LMX adapter: document.lm2:63925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63925) · [test.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-179)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1778,7 +1778,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_DeleteItemFromArray`](../document.lm2#L63753):**
+**Call shape [`cJSON_DeleteItemFromArray`](../document.lm2#L63752):**
 
 ```lm2
 document.json\cjson\DeleteItemFromArray(input_array input_which)
@@ -1786,7 +1786,7 @@ document.json\cjson\DeleteItemFromArray(input_array input_which)
 
 **C implementation:** [cJSON.c:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2289)
 
-Source: [cJSON.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-241) · [LMX adapter: document.lm2:63747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63747)
+Source: [cJSON.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-241) · [LMX adapter: document.lm2:63746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63746)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1807,7 +1807,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char *
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_DeleteItemFromObject`](../document.lm2#L63649):**
+**Call shape [`cJSON_DeleteItemFromObject`](../document.lm2#L63648):**
 
 ```lm2
 document.json\cjson\DeleteItemFromObject(input_object input_string)
@@ -1815,7 +1815,7 @@ document.json\cjson\DeleteItemFromObject(input_object input_string)
 
 **C implementation:** [cJSON.c:2308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2308)
 
-Source: [cJSON.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-244) · [LMX adapter: document.lm2:63643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63643)
+Source: [cJSON.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-244) · [LMX adapter: document.lm2:63642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63642)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1836,7 +1836,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object ,
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L63655):**
+**Call shape [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L63654):**
 
 ```lm2
 document.json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
@@ -1844,7 +1844,7 @@ document.json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
 
 **C implementation:** [cJSON.c:2313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2313)
 
-Source: [cJSON.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-245) · [LMX adapter: document.lm2:63643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63643)
+Source: [cJSON.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-245) · [LMX adapter: document.lm2:63642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63642)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1867,7 +1867,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_DetachItemFromArray`](../document.lm2#L63743):**
+**Call shape [`cJSON_DetachItemFromArray`](../document.lm2#L63742):**
 
 ```lm2
 document.json\cjson\DetachItemFromArray(input_array input_which)
@@ -1875,7 +1875,7 @@ document.json\cjson\DetachItemFromArray(input_array input_which)
 
 **C implementation:** [cJSON.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2279)
 
-Source: [cJSON.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-240) · [LMX adapter: document.lm2:63736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63736)
+Source: [cJSON.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-240) · [LMX adapter: document.lm2:63735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63735)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1898,7 +1898,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const cha
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_DetachItemFromObject`](../document.lm2#L63633):**
+**Call shape [`cJSON_DetachItemFromObject`](../document.lm2#L63632):**
 
 ```lm2
 document.json\cjson\DetachItemFromObject(input_object input_string)
@@ -1906,7 +1906,7 @@ document.json\cjson\DetachItemFromObject(input_object input_string)
 
 **C implementation:** [cJSON.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2294)
 
-Source: [cJSON.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-242) · [LMX adapter: document.lm2:63626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63626)
+Source: [cJSON.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-242) · [LMX adapter: document.lm2:63625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63625)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1929,7 +1929,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * objec
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L63639):**
+**Call shape [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L63638):**
 
 ```lm2
 document.json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
@@ -1937,7 +1937,7 @@ document.json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 
 **C implementation:** [cJSON.c:2301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2301)
 
-Source: [cJSON.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-243) · [LMX adapter: document.lm2:63626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63626)
+Source: [cJSON.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-243) · [LMX adapter: document.lm2:63625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63625)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1962,7 +1962,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * c
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_DetachItemViaPointer`](../document.lm2#L63602):**
+**Call shape [`cJSON_DetachItemViaPointer`](../document.lm2#L63601):**
 
 ```lm2
 document.json\cjson\DetachItemViaPointer(input_parent input_item)
@@ -1970,7 +1970,7 @@ document.json\cjson\DetachItemViaPointer(input_parent input_item)
 
 **C implementation:** [cJSON.c:2243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2243)
 
-Source: [cJSON.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-238) · [LMX adapter: document.lm2:63594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63594) · [cJSON.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-239) · [LMX adapter: document.lm2:63594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63594)
+Source: [cJSON.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-238) · [LMX adapter: document.lm2:63593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63593) · [cJSON.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-239) · [LMX adapter: document.lm2:63593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63593)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -1995,7 +1995,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recur
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_Duplicate`](../document.lm2#L63806):**
+**Call shape [`cJSON_Duplicate`](../document.lm2#L63805):**
 
 ```lm2
 document.json\cjson\Duplicate(input_item input_recurse)
@@ -2003,7 +2003,7 @@ document.json\cjson\Duplicate(input_item input_recurse)
 
 **C implementation:** [cJSON.c:2769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2769)
 
-Source: [cJSON.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-254) · [LMX adapter: document.lm2:63798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63798) · [cJSON.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-255) · [LMX adapter: document.lm2:63798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63798)
+Source: [cJSON.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-254) · [LMX adapter: document.lm2:63797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63797) · [cJSON.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-255) · [LMX adapter: document.lm2:63797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63797)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2028,7 +2028,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_GetArrayItem`](../document.lm2#L63831):**
+**Call shape [`cJSON_GetArrayItem`](../document.lm2#L63830):**
 
 ```lm2
 document.json\cjson\GetArrayItem(input_array input_index)
@@ -2036,7 +2036,7 @@ document.json\cjson\GetArrayItem(input_array input_index)
 
 **C implementation:** [cJSON.c:1926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1926)
 
-Source: [cJSON.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-175) · [LMX adapter: document.lm2:63823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63823) · [cJSON.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-176) · [LMX adapter: document.lm2:63823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63823)
+Source: [cJSON.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-175) · [LMX adapter: document.lm2:63822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63822) · [cJSON.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-176) · [LMX adapter: document.lm2:63822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63822)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2056,19 +2056,19 @@ JsonArrayTotal:
             pricesJson := "{\"prices\":[12,18,7]}\0"
             pricesKey := "prices\0"
         root :@document.json\cjson\cJSON document.json\Parse(@pricesJson[0])
-        Standard\assert(root != 0)
+        standard.assert(root != 0)
         prices :@document.json\cjson\cJSON document.json\GetObjectItemCaseSensitive(root, @pricesKey[0])
-        Standard\assert(document.json\IsArray(prices))
+        standard.assert(document.json\IsArray(prices))
         count :int document.json\GetArraySize(prices)
         total :double 0
         i :int 0
         while: i < count
             total := total + document.json\GetNumberValue(document.json\GetArrayItem(prices, i))
             i := i + 1
-        Standard\assert(count = 3 && total = 37)
+        standard.assert(count = 3 && total = 37)
         document.json\Delete(root)
-        Standard\assert(count = 3 && total = 37)
-        Standard\puts("prices: 3, total: 37")
+        standard.assert(count = 3 && total = 37)
+        standard.puts("prices: 3, total: 37")
         return: 0
 ```
 
@@ -2096,7 +2096,7 @@ CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
 
 **Native result:** `int`.
 
-**Call shape [`cJSON_GetArraySize`](../document.lm2#L63964):**
+**Call shape [`cJSON_GetArraySize`](../document.lm2#L63963):**
 
 ```lm2
 document.json\cjson\GetArraySize(input_array)
@@ -2104,7 +2104,7 @@ document.json\cjson\GetArraySize(input_array)
 
 **C implementation:** [cJSON.c:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1884)
 
-Source: [cJSON.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-173) · [LMX adapter: document.lm2:63958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63958) · [cJSON.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-174) · [LMX adapter: document.lm2:63958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63958)
+Source: [cJSON.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-173) · [LMX adapter: document.lm2:63957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63957) · [cJSON.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-174) · [LMX adapter: document.lm2:63957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63957)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2126,7 +2126,7 @@ CJSON_PUBLIC ( const char * ) cJSON_GetErrorPtr ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`cJSON_GetErrorPtr`](../document.lm2#L63858):**
+**Call shape [`cJSON_GetErrorPtr`](../document.lm2#L63857):**
 
 ```lm2
 document.json\cjson\GetErrorPtr()
@@ -2134,7 +2134,7 @@ document.json\cjson\GetErrorPtr()
 
 **C implementation:** [cJSON.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-94)
 
-Source: [cJSON.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-181) · [LMX adapter: document.lm2:63851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63851) · [cJSON.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-182) · [LMX adapter: document.lm2:63851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63851)
+Source: [cJSON.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-181) · [LMX adapter: document.lm2:63850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63850) · [cJSON.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-182) · [LMX adapter: document.lm2:63850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63850)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2156,7 +2156,7 @@ CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )
 
 **Native result:** `double`.
 
-**Call shape [`cJSON_GetNumberValue`](../document.lm2#L63234):**
+**Call shape [`cJSON_GetNumberValue`](../document.lm2#L63233):**
 
 ```lm2
 document.json\cjson\GetNumberValue(input_item)
@@ -2175,7 +2175,7 @@ The total is 37.5. Check the node type first because other types yield NaN.
 
 **C implementation:** [cJSON.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-109)
 
-Source: [cJSON.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-186) · [LMX adapter: document.lm2:63229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63229)
+Source: [cJSON.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-186) · [LMX adapter: document.lm2:63228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63228)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2200,7 +2200,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , cons
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_GetObjectItem`](../document.lm2#L63485):**
+**Call shape [`cJSON_GetObjectItem`](../document.lm2#L63484):**
 
 ```lm2
 document.json\cjson\GetObjectItem(input_object input_string)
@@ -2208,7 +2208,7 @@ document.json\cjson\GetObjectItem(input_object input_string)
 
 **C implementation:** [cJSON.c:1968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1968)
 
-Source: [cJSON.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-177) · [LMX adapter: document.lm2:63477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63477) · [cJSON.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-178) · [LMX adapter: document.lm2:63477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63477)
+Source: [cJSON.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-177) · [LMX adapter: document.lm2:63476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63476) · [cJSON.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-178) · [LMX adapter: document.lm2:63476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63476)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2231,7 +2231,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const 
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L63491):**
+**Call shape [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L63490):**
 
 ```lm2
 document.json\cjson\GetObjectItemCaseSensitive(input_object input_string)
@@ -2239,7 +2239,7 @@ document.json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 
 **C implementation:** [cJSON.c:1973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1973)
 
-Source: [cJSON.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-179) · [LMX adapter: document.lm2:63477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63477)
+Source: [cJSON.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-179) · [LMX adapter: document.lm2:63476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63476)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2263,7 +2263,7 @@ CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
 
 **Native result:** `char *`.
 
-**Call shape [`cJSON_GetStringValue`](../document.lm2#L63244):**
+**Call shape [`cJSON_GetStringValue`](../document.lm2#L63243):**
 
 ```lm2
 document.json\cjson\GetStringValue(input_item)
@@ -2271,7 +2271,7 @@ document.json\cjson\GetStringValue(input_item)
 
 **C implementation:** [cJSON.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-99)
 
-Source: [cJSON.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-184) · [LMX adapter: document.lm2:63238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63238) · [cJSON.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-185) · [LMX adapter: document.lm2:63238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63238)
+Source: [cJSON.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-184) · [LMX adapter: document.lm2:63237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63237) · [cJSON.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-185) · [LMX adapter: document.lm2:63237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63237)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2294,7 +2294,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const c
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_HasObjectItem`](../document.lm2#L63818):**
+**Call shape [`cJSON_HasObjectItem`](../document.lm2#L63817):**
 
 ```lm2
 document.json\cjson\HasObjectItem(input_object input_string)
@@ -2302,7 +2302,7 @@ document.json\cjson\HasObjectItem(input_object input_string)
 
 **C implementation:** [cJSON.c:1978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1978)
 
-Source: [cJSON.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-180) · [LMX adapter: document.lm2:63811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63811)
+Source: [cJSON.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-180) · [LMX adapter: document.lm2:63810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63810)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2324,7 +2324,7 @@ CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_InitHooks`](../document.lm2#L63941):**
+**Call shape [`cJSON_InitHooks`](../document.lm2#L63940):**
 
 ```lm2
 document.json\cjson\InitHooks(input_hooks)
@@ -2332,7 +2332,7 @@ document.json\cjson\InitHooks(input_hooks)
 
 **C implementation:** [cJSON.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-209)
 
-Source: [cJSON.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-149) · [LMX adapter: document.lm2:63936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63936) · [cJSON.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-150) · [LMX adapter: document.lm2:63936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63936)
+Source: [cJSON.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-149) · [LMX adapter: document.lm2:63935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63935) · [cJSON.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-150) · [LMX adapter: document.lm2:63935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63935)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2358,7 +2358,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which 
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_InsertItemInArray`](../document.lm2#L63768):**
+**Call shape [`cJSON_InsertItemInArray`](../document.lm2#L63767):**
 
 ```lm2
 document.json\cjson\InsertItemInArray(input_array input_which input_newitem)
@@ -2366,7 +2366,7 @@ document.json\cjson\InsertItemInArray(input_array input_which input_newitem)
 
 **C implementation:** [cJSON.c:2319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2319)
 
-Source: [cJSON.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-247) · [LMX adapter: document.lm2:63758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63758) · [cJSON.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-248) · [LMX adapter: document.lm2:63758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63758)
+Source: [cJSON.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-247) · [LMX adapter: document.lm2:63757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63757) · [cJSON.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-248) · [LMX adapter: document.lm2:63757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63757)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2388,7 +2388,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsArray`](../document.lm2#L63179):**
+**Call shape [`cJSON_IsArray`](../document.lm2#L63178):**
 
 ```lm2
 document.json\cjson\IsArray(input_item)
@@ -2396,7 +2396,7 @@ document.json\cjson\IsArray(input_item)
 
 **C implementation:** [cJSON.c:3027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3027)
 
-Source: [cJSON.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-196) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174)
+Source: [cJSON.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-196) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -2418,7 +2418,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsBool`](../document.lm2#L63184):**
+**Call shape [`cJSON_IsBool`](../document.lm2#L63183):**
 
 ```lm2
 document.json\cjson\IsBool(input_item)
@@ -2426,7 +2426,7 @@ document.json\cjson\IsBool(input_item)
 
 **C implementation:** [cJSON.c:2988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2988)
 
-Source: [cJSON.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-192) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174)
+Source: [cJSON.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-192) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2448,7 +2448,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsFalse`](../document.lm2#L63189):**
+**Call shape [`cJSON_IsFalse`](../document.lm2#L63188):**
 
 ```lm2
 document.json\cjson\IsFalse(input_item)
@@ -2456,7 +2456,7 @@ document.json\cjson\IsFalse(input_item)
 
 **C implementation:** [cJSON.c:2967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2967)
 
-Source: [cJSON.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-190) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174)
+Source: [cJSON.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-190) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2480,7 +2480,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsInvalid`](../document.lm2#L63195):**
+**Call shape [`cJSON_IsInvalid`](../document.lm2#L63194):**
 
 ```lm2
 document.json\cjson\IsInvalid(input_item)
@@ -2488,7 +2488,7 @@ document.json\cjson\IsInvalid(input_item)
 
 **C implementation:** [cJSON.c:2957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2957)
 
-Source: [cJSON.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-188) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174) · [cJSON.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-189) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174)
+Source: [cJSON.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-188) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173) · [cJSON.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-189) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2510,7 +2510,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsNull`](../document.lm2#L63200):**
+**Call shape [`cJSON_IsNull`](../document.lm2#L63199):**
 
 ```lm2
 document.json\cjson\IsNull(input_item)
@@ -2518,7 +2518,7 @@ document.json\cjson\IsNull(input_item)
 
 **C implementation:** [cJSON.c:2997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2997)
 
-Source: [cJSON.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-193) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174)
+Source: [cJSON.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-193) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2540,7 +2540,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsNumber`](../document.lm2#L63205):**
+**Call shape [`cJSON_IsNumber`](../document.lm2#L63204):**
 
 ```lm2
 document.json\cjson\IsNumber(input_item)
@@ -2548,7 +2548,7 @@ document.json\cjson\IsNumber(input_item)
 
 **C implementation:** [cJSON.c:3007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3007)
 
-Source: [cJSON.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-194) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174)
+Source: [cJSON.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-194) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2570,7 +2570,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsObject`](../document.lm2#L63210):**
+**Call shape [`cJSON_IsObject`](../document.lm2#L63209):**
 
 ```lm2
 document.json\cjson\IsObject(input_item)
@@ -2578,7 +2578,7 @@ document.json\cjson\IsObject(input_item)
 
 **C implementation:** [cJSON.c:3037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3037)
 
-Source: [cJSON.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-197) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174)
+Source: [cJSON.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-197) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2600,7 +2600,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsRaw`](../document.lm2#L63215):**
+**Call shape [`cJSON_IsRaw`](../document.lm2#L63214):**
 
 ```lm2
 document.json\cjson\IsRaw(input_item)
@@ -2608,7 +2608,7 @@ document.json\cjson\IsRaw(input_item)
 
 **C implementation:** [cJSON.c:3047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3047)
 
-Source: [cJSON.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-198) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174)
+Source: [cJSON.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-198) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2630,7 +2630,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsString`](../document.lm2#L63220):**
+**Call shape [`cJSON_IsString`](../document.lm2#L63219):**
 
 ```lm2
 document.json\cjson\IsString(input_item)
@@ -2638,7 +2638,7 @@ document.json\cjson\IsString(input_item)
 
 **C implementation:** [cJSON.c:3017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3017)
 
-Source: [cJSON.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-195) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174)
+Source: [cJSON.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-195) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2660,7 +2660,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_IsTrue`](../document.lm2#L63225):**
+**Call shape [`cJSON_IsTrue`](../document.lm2#L63224):**
 
 ```lm2
 document.json\cjson\IsTrue(input_item)
@@ -2668,7 +2668,7 @@ document.json\cjson\IsTrue(input_item)
 
 **C implementation:** [cJSON.c:2977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2977)
 
-Source: [cJSON.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-191) · [LMX adapter: document.lm2:63174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63174)
+Source: [cJSON.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-191) · [LMX adapter: document.lm2:63173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63173)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2690,7 +2690,7 @@ CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_Minify`](../document.lm2#L63953):**
+**Call shape [`cJSON_Minify`](../document.lm2#L63952):**
 
 ```lm2
 document.json\cjson\Minify(input_json)
@@ -2698,7 +2698,7 @@ document.json\cjson\Minify(input_json)
 
 **C implementation:** [cJSON.c:2909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2909)
 
-Source: [cJSON.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-263) · [LMX adapter: document.lm2:63946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63946) · [cJSON.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-266) · [LMX adapter: document.lm2:63946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63946)
+Source: [cJSON.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-263) · [LMX adapter: document.lm2:63945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63945) · [cJSON.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-266) · [LMX adapter: document.lm2:63945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63945)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -2722,7 +2722,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_Parse`](../document.lm2#L63291):**
+**Call shape [`cJSON_Parse`](../document.lm2#L63290):**
 
 ```lm2
 document.json\cjson\Parse(input_value)
@@ -2730,7 +2730,7 @@ document.json\cjson\Parse(input_value)
 
 **C implementation:** [cJSON.c:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1222)
 
-Source: [cJSON.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-153) · [LMX adapter: document.lm2:63285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63285) · [cJSON.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-154) · [LMX adapter: document.lm2:63285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63285)
+Source: [cJSON.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-153) · [LMX adapter: document.lm2:63284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63284) · [cJSON.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-154) · [LMX adapter: document.lm2:63284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63284)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -2753,7 +2753,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buf
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_ParseWithLength`](../document.lm2#L63533):**
+**Call shape [`cJSON_ParseWithLength`](../document.lm2#L63532):**
 
 ```lm2
 document.json\cjson\ParseWithLength(input_value input_buffer_length)
@@ -2773,7 +2773,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [cJSON.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1227)
 
-Source: [cJSON.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-155) · [LMX adapter: document.lm2:63526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63526)
+Source: [cJSON.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-155) · [LMX adapter: document.lm2:63525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63525)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -2798,7 +2798,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_ParseWithLengthOpts`](../document.lm2#L63551):**
+**Call shape [`cJSON_ParseWithLengthOpts`](../document.lm2#L63550):**
 
 ```lm2
 document.json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
@@ -2806,7 +2806,7 @@ document.json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_re
 
 **C implementation:** [cJSON.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1142)
 
-Source: [cJSON.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-159) · [LMX adapter: document.lm2:63538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63538)
+Source: [cJSON.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-159) · [LMX adapter: document.lm2:63537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63537)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -2832,7 +2832,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char *
 
 **Native result:** `cJSON *`.
 
-**Call shape [`cJSON_ParseWithOpts`](../document.lm2#L63509):**
+**Call shape [`cJSON_ParseWithOpts`](../document.lm2#L63508):**
 
 ```lm2
 document.json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
@@ -2840,7 +2840,7 @@ document.json\cjson\ParseWithOpts(input_value input_return_parse_end input_requi
 
 **C implementation:** [cJSON.c:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1126)
 
-Source: [cJSON.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-157) · [LMX adapter: document.lm2:63496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63496) · [cJSON.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-158) · [LMX adapter: document.lm2:63496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63496)
+Source: [cJSON.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-157) · [LMX adapter: document.lm2:63495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63495) · [cJSON.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-158) · [LMX adapter: document.lm2:63495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63495)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -2884,7 +2884,7 @@ if (buf == NULL)
 
 Example license — MIT.
 
-**Call shape [`cJSON_Print`](../document.lm2#L63989):**
+**Call shape [`cJSON_Print`](../document.lm2#L63988):**
 
 ```lm2
 document.json\cjson\Print(input_item)
@@ -2904,7 +2904,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [cJSON.c:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1302)
 
-Source: [cJSON.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-161) · [LMX adapter: document.lm2:63983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63983) · [cJSON.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-162) · [LMX adapter: document.lm2:63983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63983) · [test.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-53)
+Source: [cJSON.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-161) · [LMX adapter: document.lm2:63982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63982) · [cJSON.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-162) · [LMX adapter: document.lm2:63982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63982) · [test.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-53)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2930,7 +2930,7 @@ CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer
 
 **Native result:** `char *`.
 
-**Call shape [`cJSON_PrintBuffered`](../document.lm2#L63847):**
+**Call shape [`cJSON_PrintBuffered`](../document.lm2#L63846):**
 
 ```lm2
 document.json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
@@ -2938,7 +2938,7 @@ document.json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 
 **C implementation:** [cJSON.c:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1312)
 
-Source: [cJSON.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-165) · [LMX adapter: document.lm2:63836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63836) · [cJSON.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-166) · [LMX adapter: document.lm2:63836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63836)
+Source: [cJSON.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-165) · [LMX adapter: document.lm2:63835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63835) · [cJSON.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-166) · [LMX adapter: document.lm2:63835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63835)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2985,7 +2985,7 @@ if (!cJSON_PrintPreallocated(root, buf, (int)len, 1)) {
 
 Example license — MIT.
 
-**Call shape [`cJSON_PrintPreallocated`](../document.lm2#L63793):**
+**Call shape [`cJSON_PrintPreallocated`](../document.lm2#L63792):**
 
 ```lm2
 document.json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
@@ -2993,7 +2993,7 @@ document.json\cjson\PrintPreallocated(input_item input_buffer input_length input
 
 **C implementation:** [cJSON.c:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1343)
 
-Source: [cJSON.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-168) · [LMX adapter: document.lm2:63780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63780) · [cJSON.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-169) · [LMX adapter: document.lm2:63780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63780) · [test.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-75)
+Source: [cJSON.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-168) · [LMX adapter: document.lm2:63779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63779) · [cJSON.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-169) · [LMX adapter: document.lm2:63779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63779) · [test.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-75)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3017,7 +3017,7 @@ CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
 
 **Native result:** `char *`.
 
-**Call shape [`cJSON_PrintUnformatted`](../document.lm2#L63995):**
+**Call shape [`cJSON_PrintUnformatted`](../document.lm2#L63994):**
 
 ```lm2
 document.json\cjson\PrintUnformatted(input_item)
@@ -3025,7 +3025,7 @@ document.json\cjson\PrintUnformatted(input_item)
 
 **C implementation:** [cJSON.c:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1307)
 
-Source: [cJSON.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-163) · [LMX adapter: document.lm2:63983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63983) · [cJSON.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-164) · [LMX adapter: document.lm2:63983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63983)
+Source: [cJSON.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-163) · [LMX adapter: document.lm2:63982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63982) · [cJSON.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-164) · [LMX adapter: document.lm2:63982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63982)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3046,15 +3046,15 @@ JsonBuildRoundtrip:
             personName := "Ada \"L.\"\0"
             tasksKey := "tasks\0"
         root :@document.json\cjson\cJSON document.json\CreateObject()
-        Standard\assert(root != 0)
-        Standard\assert(document.json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
-        Standard\assert(document.json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+        standard.assert(root != 0)
+        standard.assert(document.json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+        standard.assert(document.json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
         encoded :@char document.json\PrintUnformatted(root)
-        Standard\assert(encoded != 0)
-        Standard\assert(Standard\strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
+        standard.assert(encoded != 0)
+        standard.assert(standard.strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
         restored :@document.json\cjson\cJSON document.json\Parse(encoded)
-        Standard\assert(restored != 0 && document.json\Compare(root, restored, 1))
-        Standard\puts(encoded)
+        standard.assert(restored != 0 && document.json\Compare(root, restored, 1))
+        standard.puts(encoded)
         document.json\Delete(restored)
         document.json\free(encoded)
         document.json\Delete(root)
@@ -3085,7 +3085,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_ReplaceItemInArray`](../document.lm2#L63775):**
+**Call shape [`cJSON_ReplaceItemInArray`](../document.lm2#L63774):**
 
 ```lm2
 document.json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
@@ -3093,7 +3093,7 @@ document.json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
 
 **C implementation:** [cJSON.c:2402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2402)
 
-Source: [cJSON.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-250) · [LMX adapter: document.lm2:63758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63758)
+Source: [cJSON.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-250) · [LMX adapter: document.lm2:63757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63757)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3117,7 +3117,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const c
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_ReplaceItemInObject`](../document.lm2#L63711):**
+**Call shape [`cJSON_ReplaceItemInObject`](../document.lm2#L63710):**
 
 ```lm2
 document.json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
@@ -3125,7 +3125,7 @@ document.json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
 
 **C implementation:** [cJSON.c:2435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2435)
 
-Source: [cJSON.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-251) · [LMX adapter: document.lm2:63702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63702)
+Source: [cJSON.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-251) · [LMX adapter: document.lm2:63701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63701)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -3149,7 +3149,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * obj
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L63718):**
+**Call shape [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L63717):**
 
 ```lm2
 document.json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
@@ -3157,7 +3157,7 @@ document.json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string i
 
 **C implementation:** [cJSON.c:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2440)
 
-Source: [cJSON.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-252) · [LMX adapter: document.lm2:63702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63702)
+Source: [cJSON.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-252) · [LMX adapter: document.lm2:63701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63701)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -3181,7 +3181,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent ,
 
 **Native result:** `cJSON_bool`.
 
-**Call shape [`cJSON_ReplaceItemViaPointer`](../document.lm2#L63314):**
+**Call shape [`cJSON_ReplaceItemViaPointer`](../document.lm2#L63313):**
 
 ```lm2
 document.json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
@@ -3189,7 +3189,7 @@ document.json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacem
 
 **C implementation:** [cJSON.c:2353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2353)
 
-Source: [cJSON.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-249) · [LMX adapter: document.lm2:63306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63306)
+Source: [cJSON.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-249) · [LMX adapter: document.lm2:63305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63305)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -3214,7 +3214,7 @@ CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
 
 **Native result:** `double`.
 
-**Call shape [`cJSON_SetNumberHelper`](../document.lm2#L63731):**
+**Call shape [`cJSON_SetNumberHelper`](../document.lm2#L63730):**
 
 ```lm2
 document.json\cjson\SetNumberHelper(input_object input_number)
@@ -3222,7 +3222,7 @@ document.json\cjson\SetNumberHelper(input_object input_number)
 
 **C implementation:** [cJSON.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-411)
 
-Source: [cJSON.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-282) · [LMX adapter: document.lm2:63723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63723) · [cJSON.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-283) · [LMX adapter: document.lm2:63723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63723)
+Source: [cJSON.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-282) · [LMX adapter: document.lm2:63722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63722) · [cJSON.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-283) · [LMX adapter: document.lm2:63722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63722)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -3247,7 +3247,7 @@ CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * val
 
 **Native result:** `char *`.
 
-**Call shape [`cJSON_SetValuestring`](../document.lm2#L63667):**
+**Call shape [`cJSON_SetValuestring`](../document.lm2#L63666):**
 
 ```lm2
 document.json\cjson\SetValuestring(input_object input_valuestring)
@@ -3255,7 +3255,7 @@ document.json\cjson\SetValuestring(input_object input_valuestring)
 
 **C implementation:** [cJSON.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-430)
 
-Source: [cJSON.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-285) · [LMX adapter: document.lm2:63659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63659) · [cJSON.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-286) · [LMX adapter: document.lm2:63659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63659)
+Source: [cJSON.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-285) · [LMX adapter: document.lm2:63658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63658) · [cJSON.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-286) · [LMX adapter: document.lm2:63658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63658)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -3296,7 +3296,7 @@ int CJSON_CDECL main(void)
 
 Example license — MIT.
 
-**Call shape [`cJSON_Version`](../document.lm2#L63864):**
+**Call shape [`cJSON_Version`](../document.lm2#L63863):**
 
 ```lm2
 document.json\cjson\Version()
@@ -3316,7 +3316,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [cJSON.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-124)
 
-Source: [cJSON.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-146) · [LMX adapter: document.lm2:63851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63851) · [cJSON.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-147) · [LMX adapter: document.lm2:63851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63851) · [test.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-262)
+Source: [cJSON.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-146) · [LMX adapter: document.lm2:63850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63850) · [cJSON.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-147) · [LMX adapter: document.lm2:63850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63850) · [test.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=en#line-262)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -3336,7 +3336,7 @@ CJSON_PUBLIC ( void ) cJSON_free ( void * object )
 
 **Native result:** `void`.
 
-**Call shape [`cJSON_free`](../document.lm2#L63902):**
+**Call shape [`cJSON_free`](../document.lm2#L63901):**
 
 ```lm2
 document.json\cjson\free(input_object)
@@ -3344,7 +3344,7 @@ document.json\cjson\free(input_object)
 
 **C implementation:** [cJSON.c:3187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3187)
 
-Source: [cJSON.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-300) · [LMX adapter: document.lm2:63898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63898)
+Source: [cJSON.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-300) · [LMX adapter: document.lm2:63897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63897)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -3368,7 +3368,7 @@ CJSON_PUBLIC ( void * ) cJSON_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`cJSON_malloc`](../document.lm2#L64006):**
+**Call shape [`cJSON_malloc`](../document.lm2#L64005):**
 
 ```lm2
 document.json\cjson\malloc(input_size)
@@ -3376,6 +3376,6 @@ document.json\cjson\malloc(input_size)
 
 **C implementation:** [cJSON.c:3182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3182)
 
-Source: [cJSON.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-298) · [LMX adapter: document.lm2:64000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64000) · [cJSON.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-299) · [LMX adapter: document.lm2:64000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64000)
+Source: [cJSON.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-298) · [LMX adapter: document.lm2:63999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63999) · [cJSON.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-299) · [LMX adapter: document.lm2:63999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63999)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)

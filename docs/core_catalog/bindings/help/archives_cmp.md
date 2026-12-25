@@ -57,7 +57,7 @@ void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper ski
 
 **Native result:** `void`.
 
-**Call shape [`cmp_init`](../document.lm2#L1140):**
+**Call shape [`cmp_init`](../document.lm2#L1139):**
 
 ```lm2
 document.binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
@@ -78,7 +78,7 @@ functions will crash; there is no check.
 
 **C implementation:** [cmp.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-789)
 
-Source: [cmp.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-126) · [LMX adapter: document.lm2:1126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1126) · [cmp.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-137) · [LMX adapter: document.lm2:1126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1126)
+Source: [cmp.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-126) · [LMX adapter: document.lm2:1125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1125) · [cmp.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-137) · [LMX adapter: document.lm2:1125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1125)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -100,7 +100,7 @@ uint32_t cmp_mp_version ( void )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`cmp_mp_version`](../document.lm2#L2291):**
+**Call shape [`cmp_mp_version`](../document.lm2#L2290):**
 
 ```lm2
 document.binary\cmp\cmp_mp_version()
@@ -108,7 +108,7 @@ document.binary\cmp\cmp_mp_version()
 
 **C implementation:** [cmp.c:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-803)
 
-Source: [cmp.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-144) · [LMX adapter: document.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2285) · [cmp.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-145) · [LMX adapter: document.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2285)
+Source: [cmp.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-144) · [LMX adapter: document.lm2:2284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2284) · [cmp.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-145) · [LMX adapter: document.lm2:2284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2284)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -131,7 +131,7 @@ bool cmp_object_as_array ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_array`](../document.lm2#L2230):**
+**Call shape [`cmp_object_as_array`](../document.lm2#L2229):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_array(input_obj input_size)
@@ -139,7 +139,7 @@ document.binary\cmp\cmp_object_as_array(input_obj input_size)
 
 **C implementation:** [cmp.c:3467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3467)
 
-Source: [cmp.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-546) · [LMX adapter: document.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2223)
+Source: [cmp.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-546) · [LMX adapter: document.lm2:2222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2222)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -162,7 +162,7 @@ bool cmp_object_as_bin ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_bin`](../document.lm2#L2236):**
+**Call shape [`cmp_object_as_bin`](../document.lm2#L2235):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_bin(input_obj input_size)
@@ -170,7 +170,7 @@ document.binary\cmp\cmp_object_as_bin(input_obj input_size)
 
 **C implementation:** [cmp.c:3455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3455)
 
-Source: [cmp.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-545) · [LMX adapter: document.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2223)
+Source: [cmp.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-545) · [LMX adapter: document.lm2:2222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2222)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -193,7 +193,7 @@ bool cmp_object_as_bool ( const cmp_object_t * obj , bool * b )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_bool`](../document.lm2#L2193):**
+**Call shape [`cmp_object_as_bool`](../document.lm2#L2192):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_bool(input_obj input_b)
@@ -201,7 +201,7 @@ document.binary\cmp\cmp_object_as_bool(input_obj input_b)
 
 **C implementation:** [cmp.c:3429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3429)
 
-Source: [cmp.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-543) · [LMX adapter: document.lm2:2186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2186)
+Source: [cmp.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-543) · [LMX adapter: document.lm2:2185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2185)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -224,7 +224,7 @@ bool cmp_object_as_char ( const cmp_object_t * obj , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_char`](../document.lm2#L2167):**
+**Call shape [`cmp_object_as_char`](../document.lm2#L2166):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_char(input_obj input_c)
@@ -232,7 +232,7 @@ document.binary\cmp\cmp_object_as_char(input_obj input_c)
 
 **C implementation:** [cmp.c:3223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3223)
 
-Source: [cmp.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-531) · [LMX adapter: document.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2159)
+Source: [cmp.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-531) · [LMX adapter: document.lm2:2158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2158)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -255,7 +255,7 @@ bool cmp_object_as_double ( const cmp_object_t * obj , double * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_double`](../document.lm2#L2096):**
+**Call shape [`cmp_object_as_double`](../document.lm2#L2095):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_double(input_obj input_d)
@@ -263,7 +263,7 @@ document.binary\cmp\cmp_object_as_double(input_obj input_d)
 
 **C implementation:** [cmp.c:3419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3419)
 
-Source: [cmp.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-542) · [LMX adapter: document.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2089)
+Source: [cmp.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-542) · [LMX adapter: document.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2088)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -287,7 +287,7 @@ bool cmp_object_as_ext ( const cmp_object_t * obj , int8_t * type , uint32_t * s
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_ext`](../document.lm2#L2181):**
+**Call shape [`cmp_object_as_ext`](../document.lm2#L2180):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
@@ -295,7 +295,7 @@ document.binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
 
 **C implementation:** [cmp.c:3491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3491)
 
-Source: [cmp.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-548) · [LMX adapter: document.lm2:2172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2172)
+Source: [cmp.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-548) · [LMX adapter: document.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2171)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -318,7 +318,7 @@ bool cmp_object_as_float ( const cmp_object_t * obj , float * f )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_float`](../document.lm2#L2108):**
+**Call shape [`cmp_object_as_float`](../document.lm2#L2107):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_float(input_obj input_f)
@@ -326,7 +326,7 @@ document.binary\cmp\cmp_object_as_float(input_obj input_f)
 
 **C implementation:** [cmp.c:3410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3410)
 
-Source: [cmp.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-541) · [LMX adapter: document.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2101)
+Source: [cmp.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-541) · [LMX adapter: document.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2100)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -349,7 +349,7 @@ bool cmp_object_as_int ( const cmp_object_t * obj , int32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_int`](../document.lm2#L2134):**
+**Call shape [`cmp_object_as_int`](../document.lm2#L2133):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_int(input_obj input_i)
@@ -357,7 +357,7 @@ document.binary\cmp\cmp_object_as_int(input_obj input_i)
 
 **C implementation:** [cmp.c:3269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3269)
 
-Source: [cmp.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-533) · [LMX adapter: document.lm2:2126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2126)
+Source: [cmp.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-533) · [LMX adapter: document.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2125)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -380,7 +380,7 @@ bool cmp_object_as_long ( const cmp_object_t * obj , int64_t * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_long`](../document.lm2#L2147):**
+**Call shape [`cmp_object_as_long`](../document.lm2#L2146):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_long(input_obj input_d)
@@ -388,7 +388,7 @@ document.binary\cmp\cmp_object_as_long(input_obj input_d)
 
 **C implementation:** [cmp.c:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3301)
 
-Source: [cmp.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-534) · [LMX adapter: document.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2139)
+Source: [cmp.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-534) · [LMX adapter: document.lm2:2138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2138)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -411,7 +411,7 @@ bool cmp_object_as_map ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_map`](../document.lm2#L2242):**
+**Call shape [`cmp_object_as_map`](../document.lm2#L2241):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_map(input_obj input_size)
@@ -419,7 +419,7 @@ document.binary\cmp\cmp_object_as_map(input_obj input_size)
 
 **C implementation:** [cmp.c:3479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3479)
 
-Source: [cmp.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-547) · [LMX adapter: document.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2223)
+Source: [cmp.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-547) · [LMX adapter: document.lm2:2222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2222)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -442,7 +442,7 @@ bool cmp_object_as_short ( const cmp_object_t * obj , int16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_short`](../document.lm2#L2121):**
+**Call shape [`cmp_object_as_short`](../document.lm2#L2120):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_short(input_obj input_s)
@@ -450,7 +450,7 @@ document.binary\cmp\cmp_object_as_short(input_obj input_s)
 
 **C implementation:** [cmp.c:3243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3243)
 
-Source: [cmp.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-532) · [LMX adapter: document.lm2:2113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2113)
+Source: [cmp.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-532) · [LMX adapter: document.lm2:2112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2112)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -473,7 +473,7 @@ bool cmp_object_as_sinteger ( const cmp_object_t * obj , int64_t * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_sinteger`](../document.lm2#L2154):**
+**Call shape [`cmp_object_as_sinteger`](../document.lm2#L2153):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_sinteger(input_obj input_d)
@@ -481,7 +481,7 @@ document.binary\cmp\cmp_object_as_sinteger(input_obj input_d)
 
 **C implementation:** [cmp.c:3339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3339)
 
-Source: [cmp.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-535) · [LMX adapter: document.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2139)
+Source: [cmp.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-535) · [LMX adapter: document.lm2:2138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2138)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -504,7 +504,7 @@ bool cmp_object_as_str ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_str`](../document.lm2#L2248):**
+**Call shape [`cmp_object_as_str`](../document.lm2#L2247):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_str(input_obj input_size)
@@ -512,7 +512,7 @@ document.binary\cmp\cmp_object_as_str(input_obj input_size)
 
 **C implementation:** [cmp.c:3442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3442)
 
-Source: [cmp.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-544) · [LMX adapter: document.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2223)
+Source: [cmp.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-544) · [LMX adapter: document.lm2:2222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2222)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -535,7 +535,7 @@ bool cmp_object_as_uchar ( const cmp_object_t * obj , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_uchar`](../document.lm2#L2281):**
+**Call shape [`cmp_object_as_uchar`](../document.lm2#L2280):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_uchar(input_obj input_c)
@@ -543,7 +543,7 @@ document.binary\cmp\cmp_object_as_uchar(input_obj input_c)
 
 **C implementation:** [cmp.c:3343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3343)
 
-Source: [cmp.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-536) · [LMX adapter: document.lm2:2273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2273)
+Source: [cmp.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-536) · [LMX adapter: document.lm2:2272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2272)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -566,7 +566,7 @@ bool cmp_object_as_uint ( const cmp_object_t * obj , uint32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_uint`](../document.lm2#L2219):**
+**Call shape [`cmp_object_as_uint`](../document.lm2#L2218):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_uint(input_obj input_i)
@@ -574,7 +574,7 @@ document.binary\cmp\cmp_object_as_uint(input_obj input_i)
 
 **C implementation:** [cmp.c:3368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3368)
 
-Source: [cmp.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-538) · [LMX adapter: document.lm2:2211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2211)
+Source: [cmp.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-538) · [LMX adapter: document.lm2:2210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2210)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -597,7 +597,7 @@ bool cmp_object_as_uinteger ( const cmp_object_t * obj , uint64_t * u )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_uinteger`](../document.lm2#L2261):**
+**Call shape [`cmp_object_as_uinteger`](../document.lm2#L2260):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_uinteger(input_obj input_u)
@@ -605,7 +605,7 @@ document.binary\cmp\cmp_object_as_uinteger(input_obj input_u)
 
 **C implementation:** [cmp.c:3405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3405)
 
-Source: [cmp.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-540) · [LMX adapter: document.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2253)
+Source: [cmp.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-540) · [LMX adapter: document.lm2:2252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2252)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -628,7 +628,7 @@ bool cmp_object_as_ulong ( const cmp_object_t * obj , uint64_t * u )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_ulong`](../document.lm2#L2268):**
+**Call shape [`cmp_object_as_ulong`](../document.lm2#L2267):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_ulong(input_obj input_u)
@@ -636,7 +636,7 @@ document.binary\cmp\cmp_object_as_ulong(input_obj input_u)
 
 **C implementation:** [cmp.c:3385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3385)
 
-Source: [cmp.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-539) · [LMX adapter: document.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2253)
+Source: [cmp.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-539) · [LMX adapter: document.lm2:2252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2252)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -659,7 +659,7 @@ bool cmp_object_as_ushort ( const cmp_object_t * obj , uint16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_as_ushort`](../document.lm2#L2206):**
+**Call shape [`cmp_object_as_ushort`](../document.lm2#L2205):**
 
 ```lm2
 document.binary\cmp\cmp_object_as_ushort(input_obj input_s)
@@ -667,7 +667,7 @@ document.binary\cmp\cmp_object_as_ushort(input_obj input_s)
 
 **C implementation:** [cmp.c:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3354)
 
-Source: [cmp.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-537) · [LMX adapter: document.lm2:2198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2198)
+Source: [cmp.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-537) · [LMX adapter: document.lm2:2197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2197)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -689,7 +689,7 @@ bool cmp_object_is_array ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_array`](../document.lm2#L2358):**
+**Call shape [`cmp_object_is_array`](../document.lm2#L2357):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_array(input_obj)
@@ -697,7 +697,7 @@ document.binary\cmp\cmp_object_is_array(input_obj)
 
 **C implementation:** [cmp.c:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3185)
 
-Source: [cmp.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-527) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-527) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -719,7 +719,7 @@ bool cmp_object_is_bin ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_bin`](../document.lm2#L2363):**
+**Call shape [`cmp_object_is_bin`](../document.lm2#L2362):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_bin(input_obj)
@@ -727,7 +727,7 @@ document.binary\cmp\cmp_object_is_bin(input_obj)
 
 **C implementation:** [cmp.c:3174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3174)
 
-Source: [cmp.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-526) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-526) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -749,7 +749,7 @@ bool cmp_object_is_bool ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_bool`](../document.lm2#L2368):**
+**Call shape [`cmp_object_is_bool`](../document.lm2#L2367):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_bool(input_obj)
@@ -757,7 +757,7 @@ document.binary\cmp\cmp_object_is_bool(input_obj)
 
 **C implementation:** [cmp.c:3155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3155)
 
-Source: [cmp.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-524) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-524) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -779,7 +779,7 @@ bool cmp_object_is_char ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_char`](../document.lm2#L2373):**
+**Call shape [`cmp_object_is_char`](../document.lm2#L2372):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_char(input_obj)
@@ -787,7 +787,7 @@ document.binary\cmp\cmp_object_is_char(input_obj)
 
 **C implementation:** [cmp.c:3033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3033)
 
-Source: [cmp.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-511) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-511) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -809,7 +809,7 @@ bool cmp_object_is_double ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_double`](../document.lm2#L2378):**
+**Call shape [`cmp_object_is_double`](../document.lm2#L2377):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_double(input_obj)
@@ -817,7 +817,7 @@ document.binary\cmp\cmp_object_is_double(input_obj)
 
 **C implementation:** [cmp.c:3141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3141)
 
-Source: [cmp.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-522) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-522) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -839,7 +839,7 @@ bool cmp_object_is_ext ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_ext`](../document.lm2#L2383):**
+**Call shape [`cmp_object_is_ext`](../document.lm2#L2382):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_ext(input_obj)
@@ -847,7 +847,7 @@ document.binary\cmp\cmp_object_is_ext(input_obj)
 
 **C implementation:** [cmp.c:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3207)
 
-Source: [cmp.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-529) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-529) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -869,7 +869,7 @@ bool cmp_object_is_float ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_float`](../document.lm2#L2388):**
+**Call shape [`cmp_object_is_float`](../document.lm2#L2387):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_float(input_obj)
@@ -877,7 +877,7 @@ document.binary\cmp\cmp_object_is_float(input_obj)
 
 **C implementation:** [cmp.c:3134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3134)
 
-Source: [cmp.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-521) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-521) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -899,7 +899,7 @@ bool cmp_object_is_int ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_int`](../document.lm2#L2393):**
+**Call shape [`cmp_object_is_int`](../document.lm2#L2392):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_int(input_obj)
@@ -907,7 +907,7 @@ document.binary\cmp\cmp_object_is_int(input_obj)
 
 **C implementation:** [cmp.c:3054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3054)
 
-Source: [cmp.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-513) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-513) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -942,7 +942,7 @@ bool is_signed = cmp_object_is_long(&object); /* true */
 
 Initialize all fields used by the example before reading them.
 
-**Call shape [`cmp_object_is_long`](../document.lm2#L2404):**
+**Call shape [`cmp_object_is_long`](../document.lm2#L2403):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_long(input_obj)
@@ -964,7 +964,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [cmp.c:3066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3066)
 
-Source: [cmp.c:3066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3066) · [cmp.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-514) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.c:3066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3066) · [cmp.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-514) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -986,7 +986,7 @@ bool cmp_object_is_map ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_map`](../document.lm2#L2409):**
+**Call shape [`cmp_object_is_map`](../document.lm2#L2408):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_map(input_obj)
@@ -994,7 +994,7 @@ document.binary\cmp\cmp_object_is_map(input_obj)
 
 **C implementation:** [cmp.c:3196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3196)
 
-Source: [cmp.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-528) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-528) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -1016,7 +1016,7 @@ bool cmp_object_is_nil ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_nil`](../document.lm2#L2414):**
+**Call shape [`cmp_object_is_nil`](../document.lm2#L2413):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_nil(input_obj)
@@ -1024,7 +1024,7 @@ document.binary\cmp\cmp_object_is_nil(input_obj)
 
 **C implementation:** [cmp.c:3148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3148)
 
-Source: [cmp.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-523) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-523) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1046,7 +1046,7 @@ bool cmp_object_is_short ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_short`](../document.lm2#L2419):**
+**Call shape [`cmp_object_is_short`](../document.lm2#L2418):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_short(input_obj)
@@ -1054,7 +1054,7 @@ document.binary\cmp\cmp_object_is_short(input_obj)
 
 **C implementation:** [cmp.c:3043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3043)
 
-Source: [cmp.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-512) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-512) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1076,7 +1076,7 @@ bool cmp_object_is_sinteger ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_sinteger`](../document.lm2#L2424):**
+**Call shape [`cmp_object_is_sinteger`](../document.lm2#L2423):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_sinteger(input_obj)
@@ -1084,7 +1084,7 @@ document.binary\cmp\cmp_object_is_sinteger(input_obj)
 
 **C implementation:** [cmp.c:3079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3079)
 
-Source: [cmp.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-515) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-515) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1106,7 +1106,7 @@ bool cmp_object_is_str ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_str`](../document.lm2#L2429):**
+**Call shape [`cmp_object_is_str`](../document.lm2#L2428):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_str(input_obj)
@@ -1114,7 +1114,7 @@ document.binary\cmp\cmp_object_is_str(input_obj)
 
 **C implementation:** [cmp.c:3162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3162)
 
-Source: [cmp.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-525) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-525) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1136,7 +1136,7 @@ bool cmp_object_is_uchar ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_uchar`](../document.lm2#L2434):**
+**Call shape [`cmp_object_is_uchar`](../document.lm2#L2433):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_uchar(input_obj)
@@ -1144,7 +1144,7 @@ document.binary\cmp\cmp_object_is_uchar(input_obj)
 
 **C implementation:** [cmp.c:3083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3083)
 
-Source: [cmp.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-516) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-516) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1166,7 +1166,7 @@ bool cmp_object_is_uint ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_uint`](../document.lm2#L2439):**
+**Call shape [`cmp_object_is_uint`](../document.lm2#L2438):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_uint(input_obj)
@@ -1174,7 +1174,7 @@ document.binary\cmp\cmp_object_is_uint(input_obj)
 
 **C implementation:** [cmp.c:3105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3105)
 
-Source: [cmp.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-518) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-518) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1196,7 +1196,7 @@ bool cmp_object_is_uinteger ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_uinteger`](../document.lm2#L2444):**
+**Call shape [`cmp_object_is_uinteger`](../document.lm2#L2443):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_uinteger(input_obj)
@@ -1204,7 +1204,7 @@ document.binary\cmp\cmp_object_is_uinteger(input_obj)
 
 **C implementation:** [cmp.c:3130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3130)
 
-Source: [cmp.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-520) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-520) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1226,7 +1226,7 @@ bool cmp_object_is_ulong ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_ulong`](../document.lm2#L2449):**
+**Call shape [`cmp_object_is_ulong`](../document.lm2#L2448):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_ulong(input_obj)
@@ -1234,7 +1234,7 @@ document.binary\cmp\cmp_object_is_ulong(input_obj)
 
 **C implementation:** [cmp.c:3117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3117)
 
-Source: [cmp.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-519) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-519) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1256,7 +1256,7 @@ bool cmp_object_is_ushort ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_is_ushort`](../document.lm2#L2454):**
+**Call shape [`cmp_object_is_ushort`](../document.lm2#L2453):**
 
 ```lm2
 document.binary\cmp\cmp_object_is_ushort(input_obj)
@@ -1264,7 +1264,7 @@ document.binary\cmp\cmp_object_is_ushort(input_obj)
 
 **C implementation:** [cmp.c:3093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3093)
 
-Source: [cmp.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-517) · [LMX adapter: document.lm2:2353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2353)
+Source: [cmp.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-517) · [LMX adapter: document.lm2:2352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2352)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1289,7 +1289,7 @@ bool cmp_object_to_bin ( cmp_ctx_t * ctx , const cmp_object_t * obj , void * dat
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_to_bin`](../document.lm2#L1265):**
+**Call shape [`cmp_object_to_bin`](../document.lm2#L1264):**
 
 ```lm2
 document.binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
@@ -1297,7 +1297,7 @@ document.binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_s
 
 **C implementation:** [cmp.c:3536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3536)
 
-Source: [cmp.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-551) · [LMX adapter: document.lm2:1253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1253)
+Source: [cmp.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-551) · [LMX adapter: document.lm2:1252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1252)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1322,7 +1322,7 @@ bool cmp_object_to_str ( cmp_ctx_t * ctx , const cmp_object_t * obj , char * dat
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_object_to_str`](../document.lm2#L1282):**
+**Call shape [`cmp_object_to_str`](../document.lm2#L1281):**
 
 ```lm2
 document.binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
@@ -1330,7 +1330,7 @@ document.binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_s
 
 **C implementation:** [cmp.c:3509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3509)
 
-Source: [cmp.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-550) · [LMX adapter: document.lm2:1270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1270)
+Source: [cmp.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-550) · [LMX adapter: document.lm2:1269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1269)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -1355,7 +1355,7 @@ bool cmp_read_array ( cmp_ctx_t * ctx , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_array`](../document.lm2#L1717):**
+**Call shape [`cmp_read_array`](../document.lm2#L1716):**
 
 ```lm2
 document.binary\cmp\cmp_read_array(input_ctx input_size)
@@ -1363,7 +1363,7 @@ document.binary\cmp\cmp_read_array(input_ctx input_size)
 
 **C implementation:** [cmp.c:2416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2416)
 
-Source: [cmp.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-311) · [LMX adapter: document.lm2:1708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1708) · [cmp.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-312) · [LMX adapter: document.lm2:1708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1708)
+Source: [cmp.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-311) · [LMX adapter: document.lm2:1707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1707) · [cmp.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-312) · [LMX adapter: document.lm2:1707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1707)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -1389,7 +1389,7 @@ bool cmp_read_bin ( cmp_ctx_t * ctx , void * data , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_bin`](../document.lm2#L1157):**
+**Call shape [`cmp_read_bin`](../document.lm2#L1156):**
 
 ```lm2
 document.binary\cmp\cmp_read_bin(input_ctx input_data input_size)
@@ -1397,7 +1397,7 @@ document.binary\cmp\cmp_read_bin(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:2396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2396)
 
-Source: [cmp.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-308) · [LMX adapter: document.lm2:1145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1145) · [cmp.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-309) · [LMX adapter: document.lm2:1145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1145)
+Source: [cmp.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-308) · [LMX adapter: document.lm2:1144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1144) · [cmp.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-309) · [LMX adapter: document.lm2:1144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1144)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1422,7 +1422,7 @@ bool cmp_read_bin_size ( cmp_ctx_t * ctx , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_bin_size`](../document.lm2#L1725):**
+**Call shape [`cmp_read_bin_size`](../document.lm2#L1724):**
 
 ```lm2
 document.binary\cmp\cmp_read_bin_size(input_ctx input_size)
@@ -1430,7 +1430,7 @@ document.binary\cmp\cmp_read_bin_size(input_ctx input_size)
 
 **C implementation:** [cmp.c:2378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2378)
 
-Source: [cmp.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-305) · [LMX adapter: document.lm2:1708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1708) · [cmp.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-306) · [LMX adapter: document.lm2:1708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1708)
+Source: [cmp.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-305) · [LMX adapter: document.lm2:1707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1707) · [cmp.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-306) · [LMX adapter: document.lm2:1707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1707)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1455,7 +1455,7 @@ bool cmp_read_bool ( cmp_ctx_t * ctx , bool * b )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_bool`](../document.lm2#L1658):**
+**Call shape [`cmp_read_bool`](../document.lm2#L1657):**
 
 ```lm2
 document.binary\cmp\cmp_read_bool(input_ctx input_b)
@@ -1463,7 +1463,7 @@ document.binary\cmp\cmp_read_bool(input_ctx input_b)
 
 **C implementation:** [cmp.c:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2298)
 
-Source: [cmp.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-287) · [LMX adapter: document.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1649) · [cmp.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-288) · [LMX adapter: document.lm2:1649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1649)
+Source: [cmp.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-287) · [LMX adapter: document.lm2:1648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1648) · [cmp.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-288) · [LMX adapter: document.lm2:1648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1648)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1488,7 +1488,7 @@ bool cmp_read_bool_as_u8 ( cmp_ctx_t * ctx , uint8_t * b )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_bool_as_u8`](../document.lm2#L1793):**
+**Call shape [`cmp_read_bool_as_u8`](../document.lm2#L1792):**
 
 ```lm2
 document.binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
@@ -1496,7 +1496,7 @@ document.binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
 
 **C implementation:** [cmp.c:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2317)
 
-Source: [cmp.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-290) · [LMX adapter: document.lm2:1783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1783) · [cmp.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-294) · [LMX adapter: document.lm2:1783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1783)
+Source: [cmp.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-290) · [LMX adapter: document.lm2:1782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1782) · [cmp.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-294) · [LMX adapter: document.lm2:1782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1782)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1521,7 +1521,7 @@ bool cmp_read_char ( cmp_ctx_t * ctx , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_char`](../document.lm2#L1414):**
+**Call shape [`cmp_read_char`](../document.lm2#L1413):**
 
 ```lm2
 document.binary\cmp\cmp_read_char(input_ctx input_c)
@@ -1529,7 +1529,7 @@ document.binary\cmp\cmp_read_char(input_ctx input_c)
 
 **C implementation:** [cmp.c:1862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1862)
 
-Source: [cmp.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-246) · [LMX adapter: document.lm2:1404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1404) · [cmp.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-247) · [LMX adapter: document.lm2:1404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1404)
+Source: [cmp.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-246) · [LMX adapter: document.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1403) · [cmp.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-247) · [LMX adapter: document.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1403)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1554,7 +1554,7 @@ bool cmp_read_decimal ( cmp_ctx_t * ctx , double * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_decimal`](../document.lm2#L1296):**
+**Call shape [`cmp_read_decimal`](../document.lm2#L1295):**
 
 ```lm2
 document.binary\cmp\cmp_read_decimal(input_ctx input_d)
@@ -1562,7 +1562,7 @@ document.binary\cmp\cmp_read_decimal(input_ctx input_d)
 
 **C implementation:** [cmp.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2265)
 
-Source: [cmp.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-276) · [LMX adapter: document.lm2:1287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1287) · [cmp.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-281) · [LMX adapter: document.lm2:1287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1287)
+Source: [cmp.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-276) · [LMX adapter: document.lm2:1286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1286) · [cmp.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-281) · [LMX adapter: document.lm2:1286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1286)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1585,7 +1585,7 @@ bool cmp_read_double ( cmp_ctx_t * ctx , double * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_double`](../document.lm2#L1303):**
+**Call shape [`cmp_read_double`](../document.lm2#L1302):**
 
 ```lm2
 document.binary\cmp\cmp_read_double(input_ctx input_d)
@@ -1593,7 +1593,7 @@ document.binary\cmp\cmp_read_double(input_ctx input_d)
 
 **C implementation:** [cmp.c:2249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2249)
 
-Source: [cmp.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-484) · [LMX adapter: document.lm2:1287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1287)
+Source: [cmp.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-484) · [LMX adapter: document.lm2:1286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1286)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -1620,7 +1620,7 @@ bool cmp_read_ext ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * d
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext`](../document.lm2#L1601):**
+**Call shape [`cmp_read_ext`](../document.lm2#L1600):**
 
 ```lm2
 document.binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
@@ -1628,7 +1628,7 @@ document.binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
 
 **C implementation:** [cmp.c:2690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2690)
 
-Source: [cmp.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-320) · [LMX adapter: document.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1587) · [cmp.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-321) · [LMX adapter: document.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1587)
+Source: [cmp.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-320) · [LMX adapter: document.lm2:1586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1586) · [cmp.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-321) · [LMX adapter: document.lm2:1586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1586)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1653,7 +1653,7 @@ bool cmp_read_ext16 ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size , void *
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext16`](../document.lm2#L1558):**
+**Call shape [`cmp_read_ext16`](../document.lm2#L1557):**
 
 ```lm2
 document.binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
@@ -1661,7 +1661,7 @@ document.binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
 
 **C implementation:** [cmp.c:2627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2627)
 
-Source: [cmp.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-501) · [LMX adapter: document.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1545)
+Source: [cmp.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-501) · [LMX adapter: document.lm2:1544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1544)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1685,7 +1685,7 @@ bool cmp_read_ext16_marker ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext16_marker`](../document.lm2#L1540):**
+**Call shape [`cmp_read_ext16_marker`](../document.lm2#L1539):**
 
 ```lm2
 document.binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
@@ -1693,7 +1693,7 @@ document.binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
 
 **C implementation:** [cmp.c:2610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2610)
 
-Source: [cmp.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-500) · [LMX adapter: document.lm2:1530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1530)
+Source: [cmp.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-500) · [LMX adapter: document.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1529)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1718,7 +1718,7 @@ bool cmp_read_ext32 ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void *
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext32`](../document.lm2#L1611):**
+**Call shape [`cmp_read_ext32`](../document.lm2#L1610):**
 
 ```lm2
 document.binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
@@ -1726,7 +1726,7 @@ document.binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
 
 **C implementation:** [cmp.c:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2655)
 
-Source: [cmp.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-503) · [LMX adapter: document.lm2:1587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1587)
+Source: [cmp.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-503) · [LMX adapter: document.lm2:1586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1586)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1750,7 +1750,7 @@ bool cmp_read_ext32_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext32_marker`](../document.lm2#L1573):**
+**Call shape [`cmp_read_ext32_marker`](../document.lm2#L1572):**
 
 ```lm2
 document.binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
@@ -1758,7 +1758,7 @@ document.binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
 
 **C implementation:** [cmp.c:2638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2638)
 
-Source: [cmp.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-502) · [LMX adapter: document.lm2:1563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1563)
+Source: [cmp.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-502) · [LMX adapter: document.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1562)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1783,7 +1783,7 @@ bool cmp_read_ext8 ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size , void * d
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext8`](../document.lm2#L1644):**
+**Call shape [`cmp_read_ext8`](../document.lm2#L1643):**
 
 ```lm2
 document.binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
@@ -1791,7 +1791,7 @@ document.binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
 
 **C implementation:** [cmp.c:2599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2599)
 
-Source: [cmp.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-499) · [LMX adapter: document.lm2:1631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1631)
+Source: [cmp.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-499) · [LMX adapter: document.lm2:1630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1630)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1815,7 +1815,7 @@ bool cmp_read_ext8_marker ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext8_marker`](../document.lm2#L1626):**
+**Call shape [`cmp_read_ext8_marker`](../document.lm2#L1625):**
 
 ```lm2
 document.binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
@@ -1823,7 +1823,7 @@ document.binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
 
 **C implementation:** [cmp.c:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2582)
 
-Source: [cmp.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-498) · [LMX adapter: document.lm2:1616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1616)
+Source: [cmp.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-498) · [LMX adapter: document.lm2:1615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1615)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1849,7 +1849,7 @@ bool cmp_read_ext_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ext_marker`](../document.lm2#L1582):**
+**Call shape [`cmp_read_ext_marker`](../document.lm2#L1581):**
 
 ```lm2
 document.binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
@@ -1857,7 +1857,7 @@ document.binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
 
 **C implementation:** [cmp.c:2666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2666)
 
-Source: [cmp.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-317) · [LMX adapter: document.lm2:1563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1563) · [cmp.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-318) · [LMX adapter: document.lm2:1563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1563)
+Source: [cmp.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-317) · [LMX adapter: document.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1562) · [cmp.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-318) · [LMX adapter: document.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1562)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1881,7 +1881,7 @@ bool cmp_read_fixext1 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext1`](../document.lm2#L1493):**
+**Call shape [`cmp_read_fixext1`](../document.lm2#L1492):**
 
 ```lm2
 document.binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
@@ -1889,7 +1889,7 @@ document.binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
 
 **C implementation:** [cmp.c:2467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2467)
 
-Source: [cmp.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-488) · [LMX adapter: document.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1483)
+Source: [cmp.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-488) · [LMX adapter: document.lm2:1482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1482)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1913,7 +1913,7 @@ bool cmp_read_fixext16 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext16`](../document.lm2#L1501):**
+**Call shape [`cmp_read_fixext16`](../document.lm2#L1500):**
 
 ```lm2
 document.binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
@@ -1921,7 +1921,7 @@ document.binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
 
 **C implementation:** [cmp.c:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2571)
 
-Source: [cmp.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-496) · [LMX adapter: document.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1483)
+Source: [cmp.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-496) · [LMX adapter: document.lm2:1482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1482)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1944,7 +1944,7 @@ bool cmp_read_fixext16_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext16_marker`](../document.lm2#L1450):**
+**Call shape [`cmp_read_fixext16_marker`](../document.lm2#L1449):**
 
 ```lm2
 document.binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
@@ -1952,7 +1952,7 @@ document.binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
 
 **C implementation:** [cmp.c:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2556)
 
-Source: [cmp.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-495) · [LMX adapter: document.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1442)
+Source: [cmp.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-495) · [LMX adapter: document.lm2:1441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1441)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -1975,7 +1975,7 @@ bool cmp_read_fixext1_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext1_marker`](../document.lm2#L1457):**
+**Call shape [`cmp_read_fixext1_marker`](../document.lm2#L1456):**
 
 ```lm2
 document.binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
@@ -1983,7 +1983,7 @@ document.binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
 
 **C implementation:** [cmp.c:2452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2452)
 
-Source: [cmp.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-487) · [LMX adapter: document.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1442)
+Source: [cmp.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-487) · [LMX adapter: document.lm2:1441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1441)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2007,7 +2007,7 @@ bool cmp_read_fixext2 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext2`](../document.lm2#L1509):**
+**Call shape [`cmp_read_fixext2`](../document.lm2#L1508):**
 
 ```lm2
 document.binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
@@ -2015,7 +2015,7 @@ document.binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
 
 **C implementation:** [cmp.c:2493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2493)
 
-Source: [cmp.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-490) · [LMX adapter: document.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1483)
+Source: [cmp.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-490) · [LMX adapter: document.lm2:1482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1482)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2038,7 +2038,7 @@ bool cmp_read_fixext2_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext2_marker`](../document.lm2#L1464):**
+**Call shape [`cmp_read_fixext2_marker`](../document.lm2#L1463):**
 
 ```lm2
 document.binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
@@ -2046,7 +2046,7 @@ document.binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
 
 **C implementation:** [cmp.c:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2478)
 
-Source: [cmp.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-489) · [LMX adapter: document.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1442)
+Source: [cmp.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-489) · [LMX adapter: document.lm2:1441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1441)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2070,7 +2070,7 @@ bool cmp_read_fixext4 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext4`](../document.lm2#L1517):**
+**Call shape [`cmp_read_fixext4`](../document.lm2#L1516):**
 
 ```lm2
 document.binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
@@ -2078,7 +2078,7 @@ document.binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
 
 **C implementation:** [cmp.c:2519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2519)
 
-Source: [cmp.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-492) · [LMX adapter: document.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1483)
+Source: [cmp.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-492) · [LMX adapter: document.lm2:1482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1482)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2101,7 +2101,7 @@ bool cmp_read_fixext4_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext4_marker`](../document.lm2#L1471):**
+**Call shape [`cmp_read_fixext4_marker`](../document.lm2#L1470):**
 
 ```lm2
 document.binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
@@ -2109,7 +2109,7 @@ document.binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
 
 **C implementation:** [cmp.c:2504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2504)
 
-Source: [cmp.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-491) · [LMX adapter: document.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1442)
+Source: [cmp.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-491) · [LMX adapter: document.lm2:1441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1441)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2133,7 +2133,7 @@ bool cmp_read_fixext8 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext8`](../document.lm2#L1525):**
+**Call shape [`cmp_read_fixext8`](../document.lm2#L1524):**
 
 ```lm2
 document.binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
@@ -2141,7 +2141,7 @@ document.binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
 
 **C implementation:** [cmp.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2545)
 
-Source: [cmp.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-494) · [LMX adapter: document.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1483)
+Source: [cmp.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-494) · [LMX adapter: document.lm2:1482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1482)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2164,7 +2164,7 @@ bool cmp_read_fixext8_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_fixext8_marker`](../document.lm2#L1478):**
+**Call shape [`cmp_read_fixext8_marker`](../document.lm2#L1477):**
 
 ```lm2
 document.binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
@@ -2172,7 +2172,7 @@ document.binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
 
 **C implementation:** [cmp.c:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2530)
 
-Source: [cmp.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-493) · [LMX adapter: document.lm2:1442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1442)
+Source: [cmp.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-493) · [LMX adapter: document.lm2:1441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1441)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2195,7 +2195,7 @@ bool cmp_read_float ( cmp_ctx_t * ctx , float * f )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_float`](../document.lm2#L1316):**
+**Call shape [`cmp_read_float`](../document.lm2#L1315):**
 
 ```lm2
 document.binary\cmp\cmp_read_float(input_ctx input_f)
@@ -2203,7 +2203,7 @@ document.binary\cmp\cmp_read_float(input_ctx input_f)
 
 **C implementation:** [cmp.c:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2233)
 
-Source: [cmp.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-483) · [LMX adapter: document.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1308)
+Source: [cmp.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-483) · [LMX adapter: document.lm2:1307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1307)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -2228,7 +2228,7 @@ bool cmp_read_int ( cmp_ctx_t * ctx , int32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_int`](../document.lm2#L1354):**
+**Call shape [`cmp_read_int`](../document.lm2#L1353):**
 
 ```lm2
 document.binary\cmp\cmp_read_int(input_ctx input_i)
@@ -2236,7 +2236,7 @@ document.binary\cmp\cmp_read_int(input_ctx input_i)
 
 **C implementation:** [cmp.c:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1920)
 
-Source: [cmp.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-252) · [LMX adapter: document.lm2:1344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1344) · [cmp.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-253) · [LMX adapter: document.lm2:1344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1344)
+Source: [cmp.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-252) · [LMX adapter: document.lm2:1343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1343) · [cmp.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-253) · [LMX adapter: document.lm2:1343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1343)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2261,7 +2261,7 @@ bool cmp_read_integer ( cmp_ctx_t * ctx , int64_t * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_integer`](../document.lm2#L1377):**
+**Call shape [`cmp_read_integer`](../document.lm2#L1376):**
 
 ```lm2
 document.binary\cmp\cmp_read_integer(input_ctx input_d)
@@ -2269,7 +2269,7 @@ document.binary\cmp\cmp_read_integer(input_ctx input_d)
 
 **C implementation:** [cmp.c:2002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2002)
 
-Source: [cmp.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-258) · [LMX adapter: document.lm2:1367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1367) · [cmp.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-259) · [LMX adapter: document.lm2:1367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1367)
+Source: [cmp.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-258) · [LMX adapter: document.lm2:1366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1366) · [cmp.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-259) · [LMX adapter: document.lm2:1366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1366)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2294,7 +2294,7 @@ bool cmp_read_long ( cmp_ctx_t * ctx , int64_t * d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_long`](../document.lm2#L1386):**
+**Call shape [`cmp_read_long`](../document.lm2#L1385):**
 
 ```lm2
 document.binary\cmp\cmp_read_long(input_ctx input_d)
@@ -2302,7 +2302,7 @@ document.binary\cmp\cmp_read_long(input_ctx input_d)
 
 **C implementation:** [cmp.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1958)
 
-Source: [cmp.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-255) · [LMX adapter: document.lm2:1367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1367) · [cmp.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-256) · [LMX adapter: document.lm2:1367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1367)
+Source: [cmp.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-255) · [LMX adapter: document.lm2:1366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1366) · [cmp.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-256) · [LMX adapter: document.lm2:1366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1366)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2327,7 +2327,7 @@ bool cmp_read_map ( cmp_ctx_t * ctx , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_map`](../document.lm2#L1733):**
+**Call shape [`cmp_read_map`](../document.lm2#L1732):**
 
 ```lm2
 document.binary\cmp\cmp_read_map(input_ctx input_size)
@@ -2335,7 +2335,7 @@ document.binary\cmp\cmp_read_map(input_ctx input_size)
 
 **C implementation:** [cmp.c:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2434)
 
-Source: [cmp.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-314) · [LMX adapter: document.lm2:1708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1708) · [cmp.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-315) · [LMX adapter: document.lm2:1708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1708)
+Source: [cmp.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-314) · [LMX adapter: document.lm2:1707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1707) · [cmp.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-315) · [LMX adapter: document.lm2:1707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1707)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -2358,7 +2358,7 @@ bool cmp_read_nfix ( cmp_ctx_t * ctx , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_nfix`](../document.lm2#L1422):**
+**Call shape [`cmp_read_nfix`](../document.lm2#L1421):**
 
 ```lm2
 document.binary\cmp\cmp_read_nfix(input_ctx input_c)
@@ -2366,7 +2366,7 @@ document.binary\cmp\cmp_read_nfix(input_ctx input_c)
 
 **C implementation:** [cmp.c:1770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1770)
 
-Source: [cmp.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-468) · [LMX adapter: document.lm2:1404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1404)
+Source: [cmp.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-468) · [LMX adapter: document.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1403)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2390,7 +2390,7 @@ bool cmp_read_nil ( cmp_ctx_t * ctx )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_nil`](../document.lm2#L2320):**
+**Call shape [`cmp_read_nil`](../document.lm2#L2319):**
 
 ```lm2
 document.binary\cmp\cmp_read_nil(input_ctx)
@@ -2398,7 +2398,7 @@ document.binary\cmp\cmp_read_nil(input_ctx)
 
 **C implementation:** [cmp.c:2285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2285)
 
-Source: [cmp.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-284) · [LMX adapter: document.lm2:2313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313) · [cmp.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-285) · [LMX adapter: document.lm2:2313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313)
+Source: [cmp.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-284) · [LMX adapter: document.lm2:2312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312) · [cmp.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-285) · [LMX adapter: document.lm2:2312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2423,7 +2423,7 @@ bool cmp_read_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_object`](../document.lm2#L1188):**
+**Call shape [`cmp_read_object`](../document.lm2#L1187):**
 
 ```lm2
 document.binary\cmp\cmp_read_object(input_ctx input_obj)
@@ -2431,7 +2431,7 @@ document.binary\cmp\cmp_read_object(input_ctx input_obj)
 
 **C implementation:** [cmp.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2701)
 
-Source: [cmp.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-323) · [LMX adapter: document.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1179) · [cmp.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-324) · [LMX adapter: document.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1179)
+Source: [cmp.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-323) · [LMX adapter: document.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1178) · [cmp.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-324) · [LMX adapter: document.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1178)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2454,7 +2454,7 @@ bool cmp_read_pfix ( cmp_ctx_t * ctx , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_pfix`](../document.lm2#L1806):**
+**Call shape [`cmp_read_pfix`](../document.lm2#L1805):**
 
 ```lm2
 document.binary\cmp\cmp_read_pfix(input_ctx input_c)
@@ -2462,7 +2462,7 @@ document.binary\cmp\cmp_read_pfix(input_ctx input_c)
 
 **C implementation:** [cmp.c:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1755)
 
-Source: [cmp.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-467) · [LMX adapter: document.lm2:1797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1797)
+Source: [cmp.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-467) · [LMX adapter: document.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1796)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2485,7 +2485,7 @@ bool cmp_read_s16 ( cmp_ctx_t * ctx , int16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_s16`](../document.lm2#L1330):**
+**Call shape [`cmp_read_s16`](../document.lm2#L1329):**
 
 ```lm2
 document.binary\cmp\cmp_read_s16(input_ctx input_s)
@@ -2493,7 +2493,7 @@ document.binary\cmp\cmp_read_s16(input_ctx input_s)
 
 **C implementation:** [cmp.c:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1817)
 
-Source: [cmp.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-472) · [LMX adapter: document.lm2:1321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1321)
+Source: [cmp.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-472) · [LMX adapter: document.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1320)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2516,7 +2516,7 @@ bool cmp_read_s32 ( cmp_ctx_t * ctx , int32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_s32`](../document.lm2#L1362):**
+**Call shape [`cmp_read_s32`](../document.lm2#L1361):**
 
 ```lm2
 document.binary\cmp\cmp_read_s32(input_ctx input_i)
@@ -2524,7 +2524,7 @@ document.binary\cmp\cmp_read_s32(input_ctx input_i)
 
 **C implementation:** [cmp.c:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1832)
 
-Source: [cmp.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-473) · [LMX adapter: document.lm2:1344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1344)
+Source: [cmp.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-473) · [LMX adapter: document.lm2:1343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1343)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2547,7 +2547,7 @@ bool cmp_read_s64 ( cmp_ctx_t * ctx , int64_t * l )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_s64`](../document.lm2#L1399):**
+**Call shape [`cmp_read_s64`](../document.lm2#L1398):**
 
 ```lm2
 document.binary\cmp\cmp_read_s64(input_ctx input_l)
@@ -2555,7 +2555,7 @@ document.binary\cmp\cmp_read_s64(input_ctx input_l)
 
 **C implementation:** [cmp.c:1847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1847)
 
-Source: [cmp.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-474) · [LMX adapter: document.lm2:1390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1390)
+Source: [cmp.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-474) · [LMX adapter: document.lm2:1389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1389)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2578,7 +2578,7 @@ bool cmp_read_s8 ( cmp_ctx_t * ctx , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_s8`](../document.lm2#L1430):**
+**Call shape [`cmp_read_s8`](../document.lm2#L1429):**
 
 ```lm2
 document.binary\cmp\cmp_read_s8(input_ctx input_c)
@@ -2586,7 +2586,7 @@ document.binary\cmp\cmp_read_s8(input_ctx input_c)
 
 **C implementation:** [cmp.c:1802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1802)
 
-Source: [cmp.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-471) · [LMX adapter: document.lm2:1404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1404)
+Source: [cmp.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-471) · [LMX adapter: document.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1403)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2609,7 +2609,7 @@ bool cmp_read_sfix ( cmp_ctx_t * ctx , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_sfix`](../document.lm2#L1438):**
+**Call shape [`cmp_read_sfix`](../document.lm2#L1437):**
 
 ```lm2
 document.binary\cmp\cmp_read_sfix(input_ctx input_c)
@@ -2617,7 +2617,7 @@ document.binary\cmp\cmp_read_sfix(input_ctx input_c)
 
 **C implementation:** [cmp.c:1785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1785)
 
-Source: [cmp.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-470) · [LMX adapter: document.lm2:1404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1404)
+Source: [cmp.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-470) · [LMX adapter: document.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1403)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2642,7 +2642,7 @@ bool cmp_read_short ( cmp_ctx_t * ctx , int16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_short`](../document.lm2#L1339):**
+**Call shape [`cmp_read_short`](../document.lm2#L1338):**
 
 ```lm2
 document.binary\cmp\cmp_read_short(input_ctx input_s)
@@ -2650,7 +2650,7 @@ document.binary\cmp\cmp_read_short(input_ctx input_s)
 
 **C implementation:** [cmp.c:1888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1888)
 
-Source: [cmp.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-249) · [LMX adapter: document.lm2:1321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1321) · [cmp.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-250) · [LMX adapter: document.lm2:1321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1321)
+Source: [cmp.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-249) · [LMX adapter: document.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1320) · [cmp.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-250) · [LMX adapter: document.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1320)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2676,7 +2676,7 @@ bool cmp_read_str ( cmp_ctx_t * ctx , char * data , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_str`](../document.lm2#L1174):**
+**Call shape [`cmp_read_str`](../document.lm2#L1173):**
 
 ```lm2
 document.binary\cmp\cmp_read_str(input_ctx input_data input_size)
@@ -2684,7 +2684,7 @@ document.binary\cmp\cmp_read_str(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:2355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2355)
 
-Source: [cmp.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-299) · [LMX adapter: document.lm2:1162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1162) · [cmp.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-303) · [LMX adapter: document.lm2:1162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1162)
+Source: [cmp.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-299) · [LMX adapter: document.lm2:1161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1161) · [cmp.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-303) · [LMX adapter: document.lm2:1161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1161)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -2709,7 +2709,7 @@ bool cmp_read_str_size ( cmp_ctx_t * ctx , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_str_size`](../document.lm2#L1741):**
+**Call shape [`cmp_read_str_size`](../document.lm2#L1740):**
 
 ```lm2
 document.binary\cmp\cmp_read_str_size(input_ctx input_size)
@@ -2717,7 +2717,7 @@ document.binary\cmp\cmp_read_str_size(input_ctx input_size)
 
 **C implementation:** [cmp.c:2336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2336)
 
-Source: [cmp.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-296) · [LMX adapter: document.lm2:1708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1708) · [cmp.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-297) · [LMX adapter: document.lm2:1708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1708)
+Source: [cmp.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-296) · [LMX adapter: document.lm2:1707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1707) · [cmp.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-297) · [LMX adapter: document.lm2:1707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1707)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -2740,7 +2740,7 @@ bool cmp_read_u16 ( cmp_ctx_t * ctx , uint16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_u16`](../document.lm2#L1672):**
+**Call shape [`cmp_read_u16`](../document.lm2#L1671):**
 
 ```lm2
 document.binary\cmp\cmp_read_u16(input_ctx input_s)
@@ -2748,7 +2748,7 @@ document.binary\cmp\cmp_read_u16(input_ctx input_s)
 
 **C implementation:** [cmp.c:2025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2025)
 
-Source: [cmp.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-478) · [LMX adapter: document.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1663)
+Source: [cmp.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-478) · [LMX adapter: document.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1662)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2771,7 +2771,7 @@ bool cmp_read_u32 ( cmp_ctx_t * ctx , uint32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_u32`](../document.lm2#L1695):**
+**Call shape [`cmp_read_u32`](../document.lm2#L1694):**
 
 ```lm2
 document.binary\cmp\cmp_read_u32(input_ctx input_i)
@@ -2779,7 +2779,7 @@ document.binary\cmp\cmp_read_u32(input_ctx input_i)
 
 **C implementation:** [cmp.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2040)
 
-Source: [cmp.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-479) · [LMX adapter: document.lm2:1686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1686)
+Source: [cmp.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-479) · [LMX adapter: document.lm2:1685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1685)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2802,7 +2802,7 @@ bool cmp_read_u64 ( cmp_ctx_t * ctx , uint64_t * l )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_u64`](../document.lm2#L1755):**
+**Call shape [`cmp_read_u64`](../document.lm2#L1754):**
 
 ```lm2
 document.binary\cmp\cmp_read_u64(input_ctx input_l)
@@ -2810,7 +2810,7 @@ document.binary\cmp\cmp_read_u64(input_ctx input_l)
 
 **C implementation:** [cmp.c:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2055)
 
-Source: [cmp.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-480) · [LMX adapter: document.lm2:1746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1746)
+Source: [cmp.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-480) · [LMX adapter: document.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1745)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2833,7 +2833,7 @@ bool cmp_read_u8 ( cmp_ctx_t * ctx , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_u8`](../document.lm2#L1814):**
+**Call shape [`cmp_read_u8`](../document.lm2#L1813):**
 
 ```lm2
 document.binary\cmp\cmp_read_u8(input_ctx input_c)
@@ -2841,7 +2841,7 @@ document.binary\cmp\cmp_read_u8(input_ctx input_c)
 
 **C implementation:** [cmp.c:2010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2010)
 
-Source: [cmp.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-477) · [LMX adapter: document.lm2:1797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1797)
+Source: [cmp.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-477) · [LMX adapter: document.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1796)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2866,7 +2866,7 @@ bool cmp_read_uchar ( cmp_ctx_t * ctx , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_uchar`](../document.lm2#L1823):**
+**Call shape [`cmp_read_uchar`](../document.lm2#L1822):**
 
 ```lm2
 document.binary\cmp\cmp_read_uchar(input_ctx input_c)
@@ -2874,7 +2874,7 @@ document.binary\cmp\cmp_read_uchar(input_ctx input_c)
 
 **C implementation:** [cmp.c:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2070)
 
-Source: [cmp.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-261) · [LMX adapter: document.lm2:1797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1797) · [cmp.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-262) · [LMX adapter: document.lm2:1797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1797)
+Source: [cmp.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-261) · [LMX adapter: document.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1796) · [cmp.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-262) · [LMX adapter: document.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1796)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2897,7 +2897,7 @@ bool cmp_read_ufix ( cmp_ctx_t * ctx , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ufix`](../document.lm2#L1831):**
+**Call shape [`cmp_read_ufix`](../document.lm2#L1830):**
 
 ```lm2
 document.binary\cmp\cmp_read_ufix(input_ctx input_c)
@@ -2905,7 +2905,7 @@ document.binary\cmp\cmp_read_ufix(input_ctx input_c)
 
 **C implementation:** [cmp.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2006)
 
-Source: [cmp.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-476) · [LMX adapter: document.lm2:1797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1797)
+Source: [cmp.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-476) · [LMX adapter: document.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1796)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2930,7 +2930,7 @@ bool cmp_read_uint ( cmp_ctx_t * ctx , uint32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_uint`](../document.lm2#L1704):**
+**Call shape [`cmp_read_uint`](../document.lm2#L1703):**
 
 ```lm2
 document.binary\cmp\cmp_read_uint(input_ctx input_i)
@@ -2938,7 +2938,7 @@ document.binary\cmp\cmp_read_uint(input_ctx input_i)
 
 **C implementation:** [cmp.c:2131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2131)
 
-Source: [cmp.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-267) · [LMX adapter: document.lm2:1686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1686) · [cmp.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-268) · [LMX adapter: document.lm2:1686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1686)
+Source: [cmp.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-267) · [LMX adapter: document.lm2:1685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1685) · [cmp.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-268) · [LMX adapter: document.lm2:1685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1685)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2963,7 +2963,7 @@ bool cmp_read_uinteger ( cmp_ctx_t * ctx , uint64_t * u )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_uinteger`](../document.lm2#L1769):**
+**Call shape [`cmp_read_uinteger`](../document.lm2#L1768):**
 
 ```lm2
 document.binary\cmp\cmp_read_uinteger(input_ctx input_u)
@@ -2971,7 +2971,7 @@ document.binary\cmp\cmp_read_uinteger(input_ctx input_u)
 
 **C implementation:** [cmp.c:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2228)
 
-Source: [cmp.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-273) · [LMX adapter: document.lm2:1759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1759) · [cmp.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-274) · [LMX adapter: document.lm2:1759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1759)
+Source: [cmp.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-273) · [LMX adapter: document.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1758) · [cmp.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-274) · [LMX adapter: document.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1758)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -2996,7 +2996,7 @@ bool cmp_read_ulong ( cmp_ctx_t * ctx , uint64_t * u )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ulong`](../document.lm2#L1778):**
+**Call shape [`cmp_read_ulong`](../document.lm2#L1777):**
 
 ```lm2
 document.binary\cmp\cmp_read_ulong(input_ctx input_u)
@@ -3004,7 +3004,7 @@ document.binary\cmp\cmp_read_ulong(input_ctx input_u)
 
 **C implementation:** [cmp.c:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2175)
 
-Source: [cmp.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-270) · [LMX adapter: document.lm2:1759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1759) · [cmp.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-271) · [LMX adapter: document.lm2:1759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1759)
+Source: [cmp.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-270) · [LMX adapter: document.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1758) · [cmp.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-271) · [LMX adapter: document.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1758)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3029,7 +3029,7 @@ bool cmp_read_ushort ( cmp_ctx_t * ctx , uint16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_read_ushort`](../document.lm2#L1681):**
+**Call shape [`cmp_read_ushort`](../document.lm2#L1680):**
 
 ```lm2
 document.binary\cmp\cmp_read_ushort(input_ctx input_s)
@@ -3037,7 +3037,7 @@ document.binary\cmp\cmp_read_ushort(input_ctx input_s)
 
 **C implementation:** [cmp.c:2096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2096)
 
-Source: [cmp.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-264) · [LMX adapter: document.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1663) · [cmp.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-265) · [LMX adapter: document.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1663)
+Source: [cmp.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-264) · [LMX adapter: document.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1662) · [cmp.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-265) · [LMX adapter: document.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1662)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3062,7 +3062,7 @@ bool cmp_skip_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_skip_object`](../document.lm2#L1198):**
+**Call shape [`cmp_skip_object`](../document.lm2#L1197):**
 
 ```lm2
 document.binary\cmp\cmp_skip_object(input_ctx input_obj)
@@ -3070,7 +3070,7 @@ document.binary\cmp\cmp_skip_object(input_ctx input_obj)
 
 **C implementation:** [cmp.c:2715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2715)
 
-Source: [cmp.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-326) · [LMX adapter: document.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1179) · [cmp.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-336) · [LMX adapter: document.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1179)
+Source: [cmp.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-326) · [LMX adapter: document.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1178) · [cmp.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-336) · [LMX adapter: document.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1178)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3095,7 +3095,7 @@ bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_skip_object_flat`](../document.lm2#L1209):**
+**Call shape [`cmp_skip_object_flat`](../document.lm2#L1208):**
 
 ```lm2
 document.binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
@@ -3112,7 +3112,7 @@ the data source, you should use `cmp_skip_object`.
 
 **C implementation:** [cmp.c:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2773)
 
-Source: [cmp.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-338) · [LMX adapter: document.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1179) · [cmp.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-353) · [LMX adapter: document.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1179)
+Source: [cmp.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-338) · [LMX adapter: document.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1178) · [cmp.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-353) · [LMX adapter: document.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1178)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3138,7 +3138,7 @@ bool cmp_skip_object_limit ( cmp_ctx_t * ctx , cmp_object_t * obj , uint32_t lim
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_skip_object_limit`](../document.lm2#L1225):**
+**Call shape [`cmp_skip_object_limit`](../document.lm2#L1224):**
 
 ```lm2
 document.binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
@@ -3169,7 +3169,7 @@ contains 4 arrays that each contain 1 string, you would still call
 
 **C implementation:** [cmp.c:2941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2941)
 
-Source: [cmp.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-365) · [LMX adapter: document.lm2:1214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1214) · [cmp.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-386) · [LMX adapter: document.lm2:1214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1214)
+Source: [cmp.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-365) · [LMX adapter: document.lm2:1213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1213) · [cmp.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-386) · [LMX adapter: document.lm2:1213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1213)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3193,7 +3193,7 @@ bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_skip_object_no_limit`](../document.lm2#L2327):**
+**Call shape [`cmp_skip_object_no_limit`](../document.lm2#L2326):**
 
 ```lm2
 document.binary\cmp\cmp_skip_object_no_limit(input_ctx)
@@ -3210,7 +3210,7 @@ the data source, you should use `cmp_skip_object`.
 
 **C implementation:** [cmp.c:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2864)
 
-Source: [cmp.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-355) · [LMX adapter: document.lm2:2313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313) · [cmp.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-363) · [LMX adapter: document.lm2:2313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313)
+Source: [cmp.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-355) · [LMX adapter: document.lm2:2312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312) · [cmp.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-363) · [LMX adapter: document.lm2:2312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3234,7 +3234,7 @@ const char * cmp_strerror ( cmp_ctx_t * ctx )
 
 **Native result:** `const char *`.
 
-**Call shape [`cmp_strerror`](../document.lm2#L2309):**
+**Call shape [`cmp_strerror`](../document.lm2#L2308):**
 
 ```lm2
 document.binary\cmp\cmp_strerror(input_ctx)
@@ -3242,7 +3242,7 @@ document.binary\cmp\cmp_strerror(input_ctx)
 
 **C implementation:** [cmp.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-807)
 
-Source: [cmp.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-147) · [LMX adapter: document.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2302) · [cmp.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-148) · [LMX adapter: document.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2302)
+Source: [cmp.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-147) · [LMX adapter: document.lm2:2301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2301) · [cmp.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-148) · [LMX adapter: document.lm2:2301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2301)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -3264,7 +3264,7 @@ uint32_t cmp_version ( void )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`cmp_version`](../document.lm2#L2297):**
+**Call shape [`cmp_version`](../document.lm2#L2296):**
 
 ```lm2
 document.binary\cmp\cmp_version()
@@ -3272,7 +3272,7 @@ document.binary\cmp\cmp_version()
 
 **C implementation:** [cmp.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-799)
 
-Source: [cmp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-141) · [LMX adapter: document.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2285) · [cmp.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-142) · [LMX adapter: document.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2285)
+Source: [cmp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-141) · [LMX adapter: document.lm2:2284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2284) · [cmp.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-142) · [LMX adapter: document.lm2:2284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2284)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3297,7 +3297,7 @@ bool cmp_write_array ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_array`](../document.lm2#L1905):**
+**Call shape [`cmp_write_array`](../document.lm2#L1904):**
 
 ```lm2
 document.binary\cmp\cmp_write_array(input_ctx input_size)
@@ -3305,7 +3305,7 @@ document.binary\cmp\cmp_write_array(input_ctx input_size)
 
 **C implementation:** [cmp.c:1292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1292)
 
-Source: [cmp.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-220) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896) · [cmp.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-221) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+Source: [cmp.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-220) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895) · [cmp.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-221) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3322,25 +3322,25 @@ include: "../bindings/extensions/archives_cmp.lm2"
 CmpMessagepack:
     return: int
     run:
-        file :@Standard\File Standard\tmpfile()
+        file :@standard.File standard.tmpfile()
         document.binary\cmp\cmp_ctx_t: writer reader
         uint32_t:
             count := 0
             capacity := 8
         number :int32_t 0
         text :[8]char
-        Standard\assert(file != 0)
-        document.binary\cmp_init(@writer, file, CmpNative.readerCallback(), CmpNative.skipCallback(), CmpNative.writerCallback())
-        Standard\assert(document.binary\cmp_write_array(@writer, 2))
-        Standard\assert(document.binary\cmp_write_integer(@writer, -7))
-        Standard\assert(document.binary\cmp_write_str(@writer, "ok", 2))
-        Standard\rewind(file)
-        document.binary\cmp_init(@reader, file, CmpNative.readerCallback(), CmpNative.skipCallback(), CmpNative.writerCallback())
-        Standard\assert(document.binary\cmp_read_array(@reader, @count) && count = 2)
-        Standard\assert(document.binary\cmp_read_int(@reader, @number) && number = -7)
-        Standard\assert(document.binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && Standard\strcmp(@text[0], "ok") = 0)
-        Standard\assert(Standard\fclose(file) = 0)
-        Standard\puts("MessagePack: [-7, ok]")
+        standard.assert(file != 0)
+        document.binary\cmp_init(@writer, file, archives_cmp.readerCallback(), archives_cmp.skipCallback(), archives_cmp.writerCallback())
+        standard.assert(document.binary\cmp_write_array(@writer, 2))
+        standard.assert(document.binary\cmp_write_integer(@writer, -7))
+        standard.assert(document.binary\cmp_write_str(@writer, "ok", 2))
+        standard.rewind(file)
+        document.binary\cmp_init(@reader, file, archives_cmp.readerCallback(), archives_cmp.skipCallback(), archives_cmp.writerCallback())
+        standard.assert(document.binary\cmp_read_array(@reader, @count) && count = 2)
+        standard.assert(document.binary\cmp_read_int(@reader, @number) && number = -7)
+        standard.assert(document.binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && standard.strcmp(@text[0], "ok") = 0)
+        standard.assert(standard.fclose(file) = 0)
+        standard.puts("MessagePack: [-7, ok]")
         return: 0
 ```
 
@@ -3367,7 +3367,7 @@ bool cmp_write_array16 ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_array16`](../document.lm2#L1856):**
+**Call shape [`cmp_write_array16`](../document.lm2#L1855):**
 
 ```lm2
 document.binary\cmp\cmp_write_array16(input_ctx input_size)
@@ -3375,7 +3375,7 @@ document.binary\cmp\cmp_write_array16(input_ctx input_size)
 
 **C implementation:** [cmp.c:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1266)
 
-Source: [cmp.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-439) · [LMX adapter: document.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1848)
+Source: [cmp.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-439) · [LMX adapter: document.lm2:1847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1847)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3398,7 +3398,7 @@ bool cmp_write_array32 ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_array32`](../document.lm2#L1912):**
+**Call shape [`cmp_write_array32`](../document.lm2#L1911):**
 
 ```lm2
 document.binary\cmp\cmp_write_array32(input_ctx input_size)
@@ -3406,7 +3406,7 @@ document.binary\cmp\cmp_write_array32(input_ctx input_size)
 
 **C implementation:** [cmp.c:1279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1279)
 
-Source: [cmp.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-440) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+Source: [cmp.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-440) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -3432,7 +3432,7 @@ bool cmp_write_bin ( cmp_ctx_t * ctx , const void * data , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin`](../document.lm2#L758):**
+**Call shape [`cmp_write_bin`](../document.lm2#L757):**
 
 ```lm2
 document.binary\cmp\cmp_write_bin(input_ctx input_data input_size)
@@ -3440,7 +3440,7 @@ document.binary\cmp\cmp_write_bin(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1249)
 
-Source: [cmp.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-211) · [LMX adapter: document.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-746) · [cmp.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-212) · [LMX adapter: document.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-746)
+Source: [cmp.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-211) · [LMX adapter: document.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-745) · [cmp.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-212) · [LMX adapter: document.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-745)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3464,7 +3464,7 @@ bool cmp_write_bin16 ( cmp_ctx_t * ctx , const void * data , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin16`](../document.lm2#L741):**
+**Call shape [`cmp_write_bin16`](../document.lm2#L740):**
 
 ```lm2
 document.binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
@@ -3472,7 +3472,7 @@ document.binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1199)
 
-Source: [cmp.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-434) · [LMX adapter: document.lm2:730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-730)
+Source: [cmp.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-434) · [LMX adapter: document.lm2:729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-729)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3495,7 +3495,7 @@ bool cmp_write_bin16_marker ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin16_marker`](../document.lm2#L1864):**
+**Call shape [`cmp_write_bin16_marker`](../document.lm2#L1863):**
 
 ```lm2
 document.binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
@@ -3503,7 +3503,7 @@ document.binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
 
 **C implementation:** [cmp.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1186)
 
-Source: [cmp.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-433) · [LMX adapter: document.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1848)
+Source: [cmp.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-433) · [LMX adapter: document.lm2:1847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1847)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3527,7 +3527,7 @@ bool cmp_write_bin32 ( cmp_ctx_t * ctx , const void * data , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin32`](../document.lm2#L767):**
+**Call shape [`cmp_write_bin32`](../document.lm2#L766):**
 
 ```lm2
 document.binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
@@ -3535,7 +3535,7 @@ document.binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1226)
 
-Source: [cmp.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-436) · [LMX adapter: document.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-746)
+Source: [cmp.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-436) · [LMX adapter: document.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-745)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3558,7 +3558,7 @@ bool cmp_write_bin32_marker ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin32_marker`](../document.lm2#L1920):**
+**Call shape [`cmp_write_bin32_marker`](../document.lm2#L1919):**
 
 ```lm2
 document.binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
@@ -3566,7 +3566,7 @@ document.binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
 
 **C implementation:** [cmp.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1213)
 
-Source: [cmp.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-435) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+Source: [cmp.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-435) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3590,7 +3590,7 @@ bool cmp_write_bin8 ( cmp_ctx_t * ctx , const void * data , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin8`](../document.lm2#L783):**
+**Call shape [`cmp_write_bin8`](../document.lm2#L782):**
 
 ```lm2
 document.binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
@@ -3598,7 +3598,7 @@ document.binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1172)
 
-Source: [cmp.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-432) · [LMX adapter: document.lm2:772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-772)
+Source: [cmp.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-432) · [LMX adapter: document.lm2:771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-771)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3621,7 +3621,7 @@ bool cmp_write_bin8_marker ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin8_marker`](../document.lm2#L2054):**
+**Call shape [`cmp_write_bin8_marker`](../document.lm2#L2053):**
 
 ```lm2
 document.binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
@@ -3629,7 +3629,7 @@ document.binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
 
 **C implementation:** [cmp.c:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1161)
 
-Source: [cmp.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-431) · [LMX adapter: document.lm2:2045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2045)
+Source: [cmp.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-431) · [LMX adapter: document.lm2:2044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2044)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3654,7 +3654,7 @@ bool cmp_write_bin_marker ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bin_marker`](../document.lm2#L1930):**
+**Call shape [`cmp_write_bin_marker`](../document.lm2#L1929):**
 
 ```lm2
 document.binary\cmp\cmp_write_bin_marker(input_ctx input_size)
@@ -3662,7 +3662,7 @@ document.binary\cmp\cmp_write_bin_marker(input_ctx input_size)
 
 **C implementation:** [cmp.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1240)
 
-Source: [cmp.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-214) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896) · [cmp.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-218) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+Source: [cmp.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-214) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895) · [cmp.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-218) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3687,7 +3687,7 @@ bool cmp_write_bool ( cmp_ctx_t * ctx , bool b )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_bool`](../document.lm2#L1121):**
+**Call shape [`cmp_write_bool`](../document.lm2#L1120):**
 
 ```lm2
 document.binary\cmp\cmp_write_bool(input_ctx input_b)
@@ -3709,7 +3709,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [cmp.c:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1006)
 
-Source: [cmp.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-173) · [LMX adapter: document.lm2:1112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1112) · [cmp.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-174) · [LMX adapter: document.lm2:1112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1112)
+Source: [cmp.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-173) · [LMX adapter: document.lm2:1111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1111) · [cmp.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-174) · [LMX adapter: document.lm2:1111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1111)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3734,7 +3734,7 @@ bool cmp_write_decimal ( cmp_ctx_t * ctx , double d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_decimal`](../document.lm2#L797):**
+**Call shape [`cmp_write_decimal`](../document.lm2#L796):**
 
 ```lm2
 document.binary\cmp\cmp_write_decimal(input_ctx input_d)
@@ -3742,7 +3742,7 @@ document.binary\cmp\cmp_write_decimal(input_ctx input_d)
 
 **C implementation:** [cmp.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-983)
 
-Source: [cmp.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-156) · [LMX adapter: document.lm2:788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-788) · [cmp.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-161) · [LMX adapter: document.lm2:788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-788)
+Source: [cmp.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-156) · [LMX adapter: document.lm2:787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-787) · [cmp.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-161) · [LMX adapter: document.lm2:787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-787)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3765,7 +3765,7 @@ bool cmp_write_double ( cmp_ctx_t * ctx , double d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_double`](../document.lm2#L804):**
+**Call shape [`cmp_write_double`](../document.lm2#L803):**
 
 ```lm2
 document.binary\cmp\cmp_write_double(input_ctx input_d)
@@ -3773,7 +3773,7 @@ document.binary\cmp\cmp_write_double(input_ctx input_d)
 
 **C implementation:** [cmp.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-964)
 
-Source: [cmp.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-419) · [LMX adapter: document.lm2:788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-788)
+Source: [cmp.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-419) · [LMX adapter: document.lm2:787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-787)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -3800,7 +3800,7 @@ bool cmp_write_ext ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void 
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext`](../document.lm2#L1063):**
+**Call shape [`cmp_write_ext`](../document.lm2#L1062):**
 
 ```lm2
 document.binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
@@ -3808,7 +3808,7 @@ document.binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
 
 **C implementation:** [cmp.c:1558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1558)
 
-Source: [cmp.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-226) · [LMX adapter: document.lm2:1049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1049) · [cmp.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-227) · [LMX adapter: document.lm2:1049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1049)
+Source: [cmp.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-226) · [LMX adapter: document.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1048) · [cmp.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-227) · [LMX adapter: document.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1048)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3833,7 +3833,7 @@ bool cmp_write_ext16 ( cmp_ctx_t * ctx , int8_t type , uint16_t size , const voi
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext16`](../document.lm2#L1017):**
+**Call shape [`cmp_write_ext16`](../document.lm2#L1016):**
 
 ```lm2
 document.binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
@@ -3841,7 +3841,7 @@ document.binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
 
 **C implementation:** [cmp.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1499)
 
-Source: [cmp.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-461) · [LMX adapter: document.lm2:1004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1004)
+Source: [cmp.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-461) · [LMX adapter: document.lm2:1003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1003)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3865,7 +3865,7 @@ bool cmp_write_ext16_marker ( cmp_ctx_t * ctx , int8_t type , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext16_marker`](../document.lm2#L999):**
+**Call shape [`cmp_write_ext16_marker`](../document.lm2#L998):**
 
 ```lm2
 document.binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
@@ -3873,7 +3873,7 @@ document.binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
 
 **C implementation:** [cmp.c:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1481)
 
-Source: [cmp.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-460) · [LMX adapter: document.lm2:988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-988)
+Source: [cmp.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-460) · [LMX adapter: document.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-987)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3898,7 +3898,7 @@ bool cmp_write_ext32 ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const voi
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext32`](../document.lm2#L1073):**
+**Call shape [`cmp_write_ext32`](../document.lm2#L1072):**
 
 ```lm2
 document.binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
@@ -3906,7 +3906,7 @@ document.binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
 
 **C implementation:** [cmp.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1528)
 
-Source: [cmp.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-464) · [LMX adapter: document.lm2:1049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1049)
+Source: [cmp.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-464) · [LMX adapter: document.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1048)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3930,7 +3930,7 @@ bool cmp_write_ext32_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext32_marker`](../document.lm2#L1033):**
+**Call shape [`cmp_write_ext32_marker`](../document.lm2#L1032):**
 
 ```lm2
 document.binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
@@ -3938,7 +3938,7 @@ document.binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
 
 **C implementation:** [cmp.c:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1510)
 
-Source: [cmp.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-463) · [LMX adapter: document.lm2:1022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1022)
+Source: [cmp.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-463) · [LMX adapter: document.lm2:1021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1021)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3963,7 +3963,7 @@ bool cmp_write_ext8 ( cmp_ctx_t * ctx , int8_t type , uint8_t size , const void 
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext8`](../document.lm2#L1107):**
+**Call shape [`cmp_write_ext8`](../document.lm2#L1106):**
 
 ```lm2
 document.binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
@@ -3971,7 +3971,7 @@ document.binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
 
 **C implementation:** [cmp.c:1470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1470)
 
-Source: [cmp.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-458) · [LMX adapter: document.lm2:1094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1094)
+Source: [cmp.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-458) · [LMX adapter: document.lm2:1093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1093)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -3995,7 +3995,7 @@ bool cmp_write_ext8_marker ( cmp_ctx_t * ctx , int8_t type , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext8_marker`](../document.lm2#L1089):**
+**Call shape [`cmp_write_ext8_marker`](../document.lm2#L1088):**
 
 ```lm2
 document.binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
@@ -4003,7 +4003,7 @@ document.binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
 
 **C implementation:** [cmp.c:1454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1454)
 
-Source: [cmp.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-457) · [LMX adapter: document.lm2:1078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1078)
+Source: [cmp.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-457) · [LMX adapter: document.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1077)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4029,7 +4029,7 @@ bool cmp_write_ext_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ext_marker`](../document.lm2#L1044):**
+**Call shape [`cmp_write_ext_marker`](../document.lm2#L1043):**
 
 ```lm2
 document.binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
@@ -4037,7 +4037,7 @@ document.binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
 
 **C implementation:** [cmp.c:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1539)
 
-Source: [cmp.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-230) · [LMX adapter: document.lm2:1022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1022) · [cmp.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-234) · [LMX adapter: document.lm2:1022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1022)
+Source: [cmp.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-230) · [LMX adapter: document.lm2:1021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1021) · [cmp.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-234) · [LMX adapter: document.lm2:1021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1021)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4061,7 +4061,7 @@ bool cmp_write_false ( cmp_ctx_t * ctx )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_false`](../document.lm2#L2334):**
+**Call shape [`cmp_write_false`](../document.lm2#L2333):**
 
 ```lm2
 document.binary\cmp\cmp_write_false(input_ctx)
@@ -4069,7 +4069,7 @@ document.binary\cmp\cmp_write_false(input_ctx)
 
 **C implementation:** [cmp.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1002)
 
-Source: [cmp.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-170) · [LMX adapter: document.lm2:2313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313) · [cmp.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-171) · [LMX adapter: document.lm2:2313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313)
+Source: [cmp.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-170) · [LMX adapter: document.lm2:2312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312) · [cmp.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-171) · [LMX adapter: document.lm2:2312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4092,7 +4092,7 @@ bool cmp_write_fixarray ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixarray`](../document.lm2#L2061):**
+**Call shape [`cmp_write_fixarray`](../document.lm2#L2060):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixarray(input_ctx input_size)
@@ -4100,7 +4100,7 @@ document.binary\cmp\cmp_write_fixarray(input_ctx input_size)
 
 **C implementation:** [cmp.c:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1258)
 
-Source: [cmp.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-438) · [LMX adapter: document.lm2:2045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2045)
+Source: [cmp.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-438) · [LMX adapter: document.lm2:2044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2044)
 
 [Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
@@ -4124,7 +4124,7 @@ bool cmp_write_fixext1 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext1`](../document.lm2#L951):**
+**Call shape [`cmp_write_fixext1`](../document.lm2#L950):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
@@ -4132,7 +4132,7 @@ document.binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
 
 **C implementation:** [cmp.c:1355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1355)
 
-Source: [cmp.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-447) · [LMX adapter: document.lm2:941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-941)
+Source: [cmp.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-447) · [LMX adapter: document.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-940)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4156,7 +4156,7 @@ bool cmp_write_fixext16 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext16`](../document.lm2#L959):**
+**Call shape [`cmp_write_fixext16`](../document.lm2#L958):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
@@ -4164,7 +4164,7 @@ document.binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
 
 **C implementation:** [cmp.c:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1443)
 
-Source: [cmp.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-455) · [LMX adapter: document.lm2:941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-941)
+Source: [cmp.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-455) · [LMX adapter: document.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-940)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4187,7 +4187,7 @@ bool cmp_write_fixext16_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext16_marker`](../document.lm2#L908):**
+**Call shape [`cmp_write_fixext16_marker`](../document.lm2#L907):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
@@ -4195,7 +4195,7 @@ document.binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
 
 **C implementation:** [cmp.c:1432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1432)
 
-Source: [cmp.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-454) · [LMX adapter: document.lm2:900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-900)
+Source: [cmp.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-454) · [LMX adapter: document.lm2:899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-899)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4218,7 +4218,7 @@ bool cmp_write_fixext1_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext1_marker`](../document.lm2#L915):**
+**Call shape [`cmp_write_fixext1_marker`](../document.lm2#L914):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
@@ -4226,7 +4226,7 @@ document.binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
 
 **C implementation:** [cmp.c:1344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1344)
 
-Source: [cmp.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-446) · [LMX adapter: document.lm2:900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-900)
+Source: [cmp.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-446) · [LMX adapter: document.lm2:899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-899)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4250,7 +4250,7 @@ bool cmp_write_fixext2 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext2`](../document.lm2#L967):**
+**Call shape [`cmp_write_fixext2`](../document.lm2#L966):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
@@ -4258,7 +4258,7 @@ document.binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
 
 **C implementation:** [cmp.c:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1377)
 
-Source: [cmp.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-449) · [LMX adapter: document.lm2:941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-941)
+Source: [cmp.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-449) · [LMX adapter: document.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-940)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4281,7 +4281,7 @@ bool cmp_write_fixext2_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext2_marker`](../document.lm2#L922):**
+**Call shape [`cmp_write_fixext2_marker`](../document.lm2#L921):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
@@ -4289,7 +4289,7 @@ document.binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
 
 **C implementation:** [cmp.c:1366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1366)
 
-Source: [cmp.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-448) · [LMX adapter: document.lm2:900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-900)
+Source: [cmp.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-448) · [LMX adapter: document.lm2:899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-899)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4313,7 +4313,7 @@ bool cmp_write_fixext4 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext4`](../document.lm2#L975):**
+**Call shape [`cmp_write_fixext4`](../document.lm2#L974):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
@@ -4321,7 +4321,7 @@ document.binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
 
 **C implementation:** [cmp.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1399)
 
-Source: [cmp.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-451) · [LMX adapter: document.lm2:941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-941)
+Source: [cmp.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-451) · [LMX adapter: document.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-940)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4344,7 +4344,7 @@ bool cmp_write_fixext4_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext4_marker`](../document.lm2#L929):**
+**Call shape [`cmp_write_fixext4_marker`](../document.lm2#L928):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
@@ -4352,7 +4352,7 @@ document.binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
 
 **C implementation:** [cmp.c:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1388)
 
-Source: [cmp.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-450) · [LMX adapter: document.lm2:900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-900)
+Source: [cmp.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-450) · [LMX adapter: document.lm2:899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-899)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4376,7 +4376,7 @@ bool cmp_write_fixext8 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext8`](../document.lm2#L983):**
+**Call shape [`cmp_write_fixext8`](../document.lm2#L982):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
@@ -4384,7 +4384,7 @@ document.binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
 
 **C implementation:** [cmp.c:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1421)
 
-Source: [cmp.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-453) · [LMX adapter: document.lm2:941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-941)
+Source: [cmp.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-453) · [LMX adapter: document.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-940)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4407,7 +4407,7 @@ bool cmp_write_fixext8_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixext8_marker`](../document.lm2#L936):**
+**Call shape [`cmp_write_fixext8_marker`](../document.lm2#L935):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
@@ -4415,7 +4415,7 @@ document.binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
 
 **C implementation:** [cmp.c:1410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1410)
 
-Source: [cmp.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-452) · [LMX adapter: document.lm2:900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-900)
+Source: [cmp.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-452) · [LMX adapter: document.lm2:899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-899)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4438,7 +4438,7 @@ bool cmp_write_fixmap ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixmap`](../document.lm2#L2068):**
+**Call shape [`cmp_write_fixmap`](../document.lm2#L2067):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixmap(input_ctx input_size)
@@ -4446,7 +4446,7 @@ document.binary\cmp\cmp_write_fixmap(input_ctx input_size)
 
 **C implementation:** [cmp.c:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1301)
 
-Source: [cmp.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-442) · [LMX adapter: document.lm2:2045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2045)
+Source: [cmp.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-442) · [LMX adapter: document.lm2:2044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2044)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -4470,7 +4470,7 @@ bool cmp_write_fixstr ( cmp_ctx_t * ctx , const char * data , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixstr`](../document.lm2#L716):**
+**Call shape [`cmp_write_fixstr`](../document.lm2#L715):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
@@ -4478,7 +4478,7 @@ document.binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:1028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1028)
 
-Source: [cmp.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-423) · [LMX adapter: document.lm2:705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-705)
+Source: [cmp.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-423) · [LMX adapter: document.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-704)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -4501,7 +4501,7 @@ bool cmp_write_fixstr_marker ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_fixstr_marker`](../document.lm2#L2076):**
+**Call shape [`cmp_write_fixstr_marker`](../document.lm2#L2075):**
 
 ```lm2
 document.binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
@@ -4509,7 +4509,7 @@ document.binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
 
 **C implementation:** [cmp.c:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1020)
 
-Source: [cmp.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-422) · [LMX adapter: document.lm2:2045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2045)
+Source: [cmp.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-422) · [LMX adapter: document.lm2:2044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2044)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -4532,7 +4532,7 @@ bool cmp_write_float ( cmp_ctx_t * ctx , float f )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_float`](../document.lm2#L817):**
+**Call shape [`cmp_write_float`](../document.lm2#L816):**
 
 ```lm2
 document.binary\cmp\cmp_write_float(input_ctx input_f)
@@ -4540,7 +4540,7 @@ document.binary\cmp\cmp_write_float(input_ctx input_f)
 
 **C implementation:** [cmp.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-941)
 
-Source: [cmp.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-418) · [LMX adapter: document.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-809)
+Source: [cmp.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-418) · [LMX adapter: document.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-808)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -4565,7 +4565,7 @@ bool cmp_write_integer ( cmp_ctx_t * ctx , int64_t d )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_integer`](../document.lm2#L857):**
+**Call shape [`cmp_write_integer`](../document.lm2#L856):**
 
 ```lm2
 document.binary\cmp\cmp_write_integer(input_ctx input_d)
@@ -4587,7 +4587,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [cmp.c:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-874)
 
-Source: [cmp.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-150) · [LMX adapter: document.lm2:848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-848) · [cmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-151) · [LMX adapter: document.lm2:848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-848)
+Source: [cmp.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-150) · [LMX adapter: document.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-847) · [cmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-151) · [LMX adapter: document.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-847)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4612,7 +4612,7 @@ bool cmp_write_map ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_map`](../document.lm2#L1938):**
+**Call shape [`cmp_write_map`](../document.lm2#L1937):**
 
 ```lm2
 document.binary\cmp\cmp_write_map(input_ctx input_size)
@@ -4634,7 +4634,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [cmp.c:1335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1335)
 
-Source: [cmp.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-223) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896) · [cmp.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-224) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+Source: [cmp.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-223) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895) · [cmp.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-224) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -4657,7 +4657,7 @@ bool cmp_write_map16 ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_map16`](../document.lm2#L1871):**
+**Call shape [`cmp_write_map16`](../document.lm2#L1870):**
 
 ```lm2
 document.binary\cmp\cmp_write_map16(input_ctx input_size)
@@ -4665,7 +4665,7 @@ document.binary\cmp\cmp_write_map16(input_ctx input_size)
 
 **C implementation:** [cmp.c:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1309)
 
-Source: [cmp.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-443) · [LMX adapter: document.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1848)
+Source: [cmp.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-443) · [LMX adapter: document.lm2:1847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1847)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -4688,7 +4688,7 @@ bool cmp_write_map32 ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_map32`](../document.lm2#L1945):**
+**Call shape [`cmp_write_map32`](../document.lm2#L1944):**
 
 ```lm2
 document.binary\cmp\cmp_write_map32(input_ctx input_size)
@@ -4696,7 +4696,7 @@ document.binary\cmp\cmp_write_map32(input_ctx input_size)
 
 **C implementation:** [cmp.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1322)
 
-Source: [cmp.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-444) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+Source: [cmp.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-444) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
 [Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
@@ -4719,7 +4719,7 @@ bool cmp_write_nfix ( cmp_ctx_t * ctx , int8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_nfix`](../document.lm2#L882):**
+**Call shape [`cmp_write_nfix`](../document.lm2#L881):**
 
 ```lm2
 document.binary\cmp\cmp_write_nfix(input_ctx input_c)
@@ -4727,7 +4727,7 @@ document.binary\cmp\cmp_write_nfix(input_ctx input_c)
 
 **C implementation:** [cmp.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-822)
 
-Source: [cmp.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-403) · [LMX adapter: document.lm2:874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-874)
+Source: [cmp.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-403) · [LMX adapter: document.lm2:873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-873)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4751,7 +4751,7 @@ bool cmp_write_nil ( cmp_ctx_t * ctx )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_nil`](../document.lm2#L2341):**
+**Call shape [`cmp_write_nil`](../document.lm2#L2340):**
 
 ```lm2
 document.binary\cmp\cmp_write_nil(input_ctx)
@@ -4773,7 +4773,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [cmp.c:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-994)
 
-Source: [cmp.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-164) · [LMX adapter: document.lm2:2313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313) · [cmp.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-165) · [LMX adapter: document.lm2:2313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313)
+Source: [cmp.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-164) · [LMX adapter: document.lm2:2312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312) · [cmp.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-165) · [LMX adapter: document.lm2:2312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4798,7 +4798,7 @@ bool cmp_write_object ( cmp_ctx_t * ctx , const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_object`](../document.lm2#L1239):**
+**Call shape [`cmp_write_object`](../document.lm2#L1238):**
 
 ```lm2
 document.binary\cmp\cmp_write_object(input_ctx input_obj)
@@ -4806,7 +4806,7 @@ document.binary\cmp\cmp_write_object(input_ctx input_obj)
 
 **C implementation:** [cmp.c:1577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1577)
 
-Source: [cmp.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-236) · [LMX adapter: document.lm2:1230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1230) · [cmp.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-237) · [LMX adapter: document.lm2:1230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1230)
+Source: [cmp.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-236) · [LMX adapter: document.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1229) · [cmp.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-237) · [LMX adapter: document.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1229)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4831,7 +4831,7 @@ bool cmp_write_object_v4 ( cmp_ctx_t * ctx , const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_object_v4`](../document.lm2#L1248):**
+**Call shape [`cmp_write_object_v4`](../document.lm2#L1247):**
 
 ```lm2
 document.binary\cmp\cmp_write_object_v4(input_ctx input_obj)
@@ -4839,7 +4839,7 @@ document.binary\cmp\cmp_write_object_v4(input_ctx input_obj)
 
 **C implementation:** [cmp.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1671)
 
-Source: [cmp.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-239) · [LMX adapter: document.lm2:1230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1230) · [cmp.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-244) · [LMX adapter: document.lm2:1230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1230)
+Source: [cmp.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-239) · [LMX adapter: document.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1229) · [cmp.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-244) · [LMX adapter: document.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1229)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4862,7 +4862,7 @@ bool cmp_write_pfix ( cmp_ctx_t * ctx , uint8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_pfix`](../document.lm2#L2027):**
+**Call shape [`cmp_write_pfix`](../document.lm2#L2026):**
 
 ```lm2
 document.binary\cmp\cmp_write_pfix(input_ctx input_c)
@@ -4870,7 +4870,7 @@ document.binary\cmp\cmp_write_pfix(input_ctx input_c)
 
 **C implementation:** [cmp.c:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-814)
 
-Source: [cmp.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-402) · [LMX adapter: document.lm2:2019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2019)
+Source: [cmp.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-402) · [LMX adapter: document.lm2:2018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2018)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4893,7 +4893,7 @@ bool cmp_write_s16 ( cmp_ctx_t * ctx , int16_t s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_s16`](../document.lm2#L830):**
+**Call shape [`cmp_write_s16`](../document.lm2#L829):**
 
 ```lm2
 document.binary\cmp\cmp_write_s16(input_ctx input_s)
@@ -4901,7 +4901,7 @@ document.binary\cmp\cmp_write_s16(input_ctx input_s)
 
 **C implementation:** [cmp.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-847)
 
-Source: [cmp.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-407) · [LMX adapter: document.lm2:822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-822)
+Source: [cmp.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-407) · [LMX adapter: document.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-821)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4924,7 +4924,7 @@ bool cmp_write_s32 ( cmp_ctx_t * ctx , int32_t i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_s32`](../document.lm2#L843):**
+**Call shape [`cmp_write_s32`](../document.lm2#L842):**
 
 ```lm2
 document.binary\cmp\cmp_write_s32(input_ctx input_i)
@@ -4932,7 +4932,7 @@ document.binary\cmp\cmp_write_s32(input_ctx input_i)
 
 **C implementation:** [cmp.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-856)
 
-Source: [cmp.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-408) · [LMX adapter: document.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-835)
+Source: [cmp.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-408) · [LMX adapter: document.lm2:834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-834)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4955,7 +4955,7 @@ bool cmp_write_s64 ( cmp_ctx_t * ctx , int64_t l )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_s64`](../document.lm2#L869):**
+**Call shape [`cmp_write_s64`](../document.lm2#L868):**
 
 ```lm2
 document.binary\cmp\cmp_write_s64(input_ctx input_l)
@@ -4963,7 +4963,7 @@ document.binary\cmp\cmp_write_s64(input_ctx input_l)
 
 **C implementation:** [cmp.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-865)
 
-Source: [cmp.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-409) · [LMX adapter: document.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-861)
+Source: [cmp.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-409) · [LMX adapter: document.lm2:860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-860)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -4986,7 +4986,7 @@ bool cmp_write_s8 ( cmp_ctx_t * ctx , int8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_s8`](../document.lm2#L889):**
+**Call shape [`cmp_write_s8`](../document.lm2#L888):**
 
 ```lm2
 document.binary\cmp\cmp_write_s8(input_ctx input_c)
@@ -4994,7 +4994,7 @@ document.binary\cmp\cmp_write_s8(input_ctx input_c)
 
 **C implementation:** [cmp.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-840)
 
-Source: [cmp.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-406) · [LMX adapter: document.lm2:874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-874)
+Source: [cmp.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-406) · [LMX adapter: document.lm2:873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-873)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -5017,7 +5017,7 @@ bool cmp_write_sfix ( cmp_ctx_t * ctx , int8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_sfix`](../document.lm2#L896):**
+**Call shape [`cmp_write_sfix`](../document.lm2#L895):**
 
 ```lm2
 document.binary\cmp\cmp_write_sfix(input_ctx input_c)
@@ -5025,7 +5025,7 @@ document.binary\cmp\cmp_write_sfix(input_ctx input_c)
 
 **C implementation:** [cmp.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-830)
 
-Source: [cmp.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-405) · [LMX adapter: document.lm2:874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-874)
+Source: [cmp.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-405) · [LMX adapter: document.lm2:873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-873)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -5051,7 +5051,7 @@ bool cmp_write_str ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str`](../document.lm2#L679):**
+**Call shape [`cmp_write_str`](../document.lm2#L678):**
 
 ```lm2
 document.binary\cmp\cmp_write_str(input_ctx input_data input_size)
@@ -5059,7 +5059,7 @@ document.binary\cmp\cmp_write_str(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1141)
 
-Source: [cmp.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-182) · [LMX adapter: document.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-666) · [cmp.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-186) · [LMX adapter: document.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-666)
+Source: [cmp.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-182) · [LMX adapter: document.lm2:665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-665) · [cmp.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-186) · [LMX adapter: document.lm2:665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-665)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -5083,7 +5083,7 @@ bool cmp_write_str16 ( cmp_ctx_t * ctx , const char * data , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str16`](../document.lm2#L661):**
+**Call shape [`cmp_write_str16`](../document.lm2#L660):**
 
 ```lm2
 document.binary\cmp\cmp_write_str16(input_ctx input_data input_size)
@@ -5091,7 +5091,7 @@ document.binary\cmp\cmp_write_str16(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1080)
 
-Source: [cmp.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-427) · [LMX adapter: document.lm2:650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-650)
+Source: [cmp.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-427) · [LMX adapter: document.lm2:649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-649)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -5114,7 +5114,7 @@ bool cmp_write_str16_marker ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str16_marker`](../document.lm2#L1879):**
+**Call shape [`cmp_write_str16_marker`](../document.lm2#L1878):**
 
 ```lm2
 document.binary\cmp\cmp_write_str16_marker(input_ctx input_size)
@@ -5122,7 +5122,7 @@ document.binary\cmp\cmp_write_str16_marker(input_ctx input_size)
 
 **C implementation:** [cmp.c:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1067)
 
-Source: [cmp.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-426) · [LMX adapter: document.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1848)
+Source: [cmp.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-426) · [LMX adapter: document.lm2:1847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1847)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -5146,7 +5146,7 @@ bool cmp_write_str32 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str32`](../document.lm2#L688):**
+**Call shape [`cmp_write_str32`](../document.lm2#L687):**
 
 ```lm2
 document.binary\cmp\cmp_write_str32(input_ctx input_data input_size)
@@ -5154,7 +5154,7 @@ document.binary\cmp\cmp_write_str32(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1107)
 
-Source: [cmp.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-429) · [LMX adapter: document.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-666)
+Source: [cmp.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-429) · [LMX adapter: document.lm2:665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-665)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -5177,7 +5177,7 @@ bool cmp_write_str32_marker ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str32_marker`](../document.lm2#L1953):**
+**Call shape [`cmp_write_str32_marker`](../document.lm2#L1952):**
 
 ```lm2
 document.binary\cmp\cmp_write_str32_marker(input_ctx input_size)
@@ -5185,7 +5185,7 @@ document.binary\cmp\cmp_write_str32_marker(input_ctx input_size)
 
 **C implementation:** [cmp.c:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1094)
 
-Source: [cmp.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-428) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+Source: [cmp.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-428) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -5209,7 +5209,7 @@ bool cmp_write_str8 ( cmp_ctx_t * ctx , const char * data , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str8`](../document.lm2#L725):**
+**Call shape [`cmp_write_str8`](../document.lm2#L724):**
 
 ```lm2
 document.binary\cmp\cmp_write_str8(input_ctx input_data input_size)
@@ -5217,7 +5217,7 @@ document.binary\cmp\cmp_write_str8(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1053)
 
-Source: [cmp.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-425) · [LMX adapter: document.lm2:705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-705)
+Source: [cmp.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-425) · [LMX adapter: document.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-704)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -5240,7 +5240,7 @@ bool cmp_write_str8_marker ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str8_marker`](../document.lm2#L2084):**
+**Call shape [`cmp_write_str8_marker`](../document.lm2#L2083):**
 
 ```lm2
 document.binary\cmp\cmp_write_str8_marker(input_ctx input_size)
@@ -5248,7 +5248,7 @@ document.binary\cmp\cmp_write_str8_marker(input_ctx input_size)
 
 **C implementation:** [cmp.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1042)
 
-Source: [cmp.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-424) · [LMX adapter: document.lm2:2045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2045)
+Source: [cmp.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-424) · [LMX adapter: document.lm2:2044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2044)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -5273,7 +5273,7 @@ bool cmp_write_str_marker ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str_marker`](../document.lm2#L1963):**
+**Call shape [`cmp_write_str_marker`](../document.lm2#L1962):**
 
 ```lm2
 document.binary\cmp\cmp_write_str_marker(input_ctx input_size)
@@ -5281,7 +5281,7 @@ document.binary\cmp\cmp_write_str_marker(input_ctx input_size)
 
 **C implementation:** [cmp.c:1121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1121)
 
-Source: [cmp.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-196) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896) · [cmp.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-200) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+Source: [cmp.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-196) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895) · [cmp.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-200) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -5306,7 +5306,7 @@ bool cmp_write_str_marker_v4 ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str_marker_v4`](../document.lm2#L1974):**
+**Call shape [`cmp_write_str_marker_v4`](../document.lm2#L1973):**
 
 ```lm2
 document.binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
@@ -5314,7 +5314,7 @@ document.binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
 
 **C implementation:** [cmp.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1132)
 
-Source: [cmp.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-202) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896) · [cmp.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-209) · [LMX adapter: document.lm2:1896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1896)
+Source: [cmp.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-202) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895) · [cmp.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-209) · [LMX adapter: document.lm2:1895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1895)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -5340,7 +5340,7 @@ bool cmp_write_str_v4 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_str_v4`](../document.lm2#L700):**
+**Call shape [`cmp_write_str_v4`](../document.lm2#L699):**
 
 ```lm2
 document.binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
@@ -5348,7 +5348,7 @@ document.binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
 
 **C implementation:** [cmp.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1152)
 
-Source: [cmp.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-188) · [LMX adapter: document.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-666) · [cmp.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-194) · [LMX adapter: document.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-666)
+Source: [cmp.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-188) · [LMX adapter: document.lm2:665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-665) · [cmp.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-194) · [LMX adapter: document.lm2:665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-665)
 
 [Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
@@ -5372,7 +5372,7 @@ bool cmp_write_true ( cmp_ctx_t * ctx )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_true`](../document.lm2#L2348):**
+**Call shape [`cmp_write_true`](../document.lm2#L2347):**
 
 ```lm2
 document.binary\cmp\cmp_write_true(input_ctx)
@@ -5380,7 +5380,7 @@ document.binary\cmp\cmp_write_true(input_ctx)
 
 **C implementation:** [cmp.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-998)
 
-Source: [cmp.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-167) · [LMX adapter: document.lm2:2313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313) · [cmp.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-168) · [LMX adapter: document.lm2:2313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2313)
+Source: [cmp.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-167) · [LMX adapter: document.lm2:2312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312) · [cmp.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-168) · [LMX adapter: document.lm2:2312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2312)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -5403,7 +5403,7 @@ bool cmp_write_u16 ( cmp_ctx_t * ctx , uint16_t s )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_u16`](../document.lm2#L1844):**
+**Call shape [`cmp_write_u16`](../document.lm2#L1843):**
 
 ```lm2
 document.binary\cmp\cmp_write_u16(input_ctx input_s)
@@ -5411,7 +5411,7 @@ document.binary\cmp\cmp_write_u16(input_ctx input_s)
 
 **C implementation:** [cmp.c:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-900)
 
-Source: [cmp.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-413) · [LMX adapter: document.lm2:1836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1836)
+Source: [cmp.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-413) · [LMX adapter: document.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1835)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -5434,7 +5434,7 @@ bool cmp_write_u32 ( cmp_ctx_t * ctx , uint32_t i )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_u32`](../document.lm2#L1892):**
+**Call shape [`cmp_write_u32`](../document.lm2#L1891):**
 
 ```lm2
 document.binary\cmp\cmp_write_u32(input_ctx input_i)
@@ -5442,7 +5442,7 @@ document.binary\cmp\cmp_write_u32(input_ctx input_i)
 
 **C implementation:** [cmp.c:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-909)
 
-Source: [cmp.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-414) · [LMX adapter: document.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1884)
+Source: [cmp.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-414) · [LMX adapter: document.lm2:1883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1883)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -5465,7 +5465,7 @@ bool cmp_write_u64 ( cmp_ctx_t * ctx , uint64_t l )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_u64`](../document.lm2#L1987):**
+**Call shape [`cmp_write_u64`](../document.lm2#L1986):**
 
 ```lm2
 document.binary\cmp\cmp_write_u64(input_ctx input_l)
@@ -5473,7 +5473,7 @@ document.binary\cmp\cmp_write_u64(input_ctx input_l)
 
 **C implementation:** [cmp.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-918)
 
-Source: [cmp.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-415) · [LMX adapter: document.lm2:1979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1979)
+Source: [cmp.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-415) · [LMX adapter: document.lm2:1978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1978)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -5496,7 +5496,7 @@ bool cmp_write_u8 ( cmp_ctx_t * ctx , uint8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_u8`](../document.lm2#L2034):**
+**Call shape [`cmp_write_u8`](../document.lm2#L2033):**
 
 ```lm2
 document.binary\cmp\cmp_write_u8(input_ctx input_c)
@@ -5504,7 +5504,7 @@ document.binary\cmp\cmp_write_u8(input_ctx input_c)
 
 **C implementation:** [cmp.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-893)
 
-Source: [cmp.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-412) · [LMX adapter: document.lm2:2019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2019)
+Source: [cmp.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-412) · [LMX adapter: document.lm2:2018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2018)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -5529,7 +5529,7 @@ bool cmp_write_u8_as_bool ( cmp_ctx_t * ctx , uint8_t b )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_u8_as_bool`](../document.lm2#L2015):**
+**Call shape [`cmp_write_u8_as_bool`](../document.lm2#L2014):**
 
 ```lm2
 document.binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
@@ -5537,7 +5537,7 @@ document.binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
 
 **C implementation:** [cmp.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1013)
 
-Source: [cmp.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-176) · [LMX adapter: document.lm2:2005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2005) · [cmp.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-180) · [LMX adapter: document.lm2:2005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2005)
+Source: [cmp.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-176) · [LMX adapter: document.lm2:2004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2004) · [cmp.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-180) · [LMX adapter: document.lm2:2004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2004)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -5560,7 +5560,7 @@ bool cmp_write_ufix ( cmp_ctx_t * ctx , uint8_t c )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_ufix`](../document.lm2#L2041):**
+**Call shape [`cmp_write_ufix`](../document.lm2#L2040):**
 
 ```lm2
 document.binary\cmp\cmp_write_ufix(input_ctx input_c)
@@ -5568,7 +5568,7 @@ document.binary\cmp\cmp_write_ufix(input_ctx input_c)
 
 **C implementation:** [cmp.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-889)
 
-Source: [cmp.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-411) · [LMX adapter: document.lm2:2019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2019)
+Source: [cmp.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-411) · [LMX adapter: document.lm2:2018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2018)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
@@ -5593,7 +5593,7 @@ bool cmp_write_uinteger ( cmp_ctx_t * ctx , uint64_t u )
 
 **Native result:** `bool`.
 
-**Call shape [`cmp_write_uinteger`](../document.lm2#L2000):**
+**Call shape [`cmp_write_uinteger`](../document.lm2#L1999):**
 
 ```lm2
 document.binary\cmp\cmp_write_uinteger(input_ctx input_u)
@@ -5601,6 +5601,6 @@ document.binary\cmp\cmp_write_uinteger(input_ctx input_u)
 
 **C implementation:** [cmp.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-927)
 
-Source: [cmp.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-153) · [LMX adapter: document.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1991) · [cmp.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-154) · [LMX adapter: document.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1991)
+Source: [cmp.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-153) · [LMX adapter: document.lm2:1990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1990) · [cmp.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=en#line-154) · [LMX adapter: document.lm2:1990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-1990)
 
 [Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)

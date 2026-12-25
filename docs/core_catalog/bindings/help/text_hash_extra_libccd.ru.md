@@ -57,15 +57,15 @@ _ccd_inline int ccdEq ( ccd_real_t a , ccd_real_t b )
 
 **Нативный результат:** `_ccd_inline int`.
 
-**Форма вызова [`ccdEq`](../geo.lm2#L1305):**
+**Форма вызова [`ccdEq`](../geo.lm2#L1304):**
 
 ```lm2
 geo.collision\libccd\ccdEq(input_a input_b)
 ```
 
-**Реализация в заголовке:** [vec3.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-221) · [LMX adapter: geo.lm2:1298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1298)
+**Реализация в заголовке:** [vec3.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-221) · [LMX adapter: geo.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1297)
 
-Источник: [vec3.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-109) · [LMX adapter: geo.lm2:1298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1298) · [vec3.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-110) · [LMX adapter: geo.lm2:1298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1298)
+Источник: [vec3.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-109) · [LMX adapter: geo.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1297) · [vec3.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-110) · [LMX adapter: geo.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1297)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -89,7 +89,7 @@ CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ccdFirstDirDefault`](../geo.lm2#L1336):**
+**Форма вызова [`ccdFirstDirDefault`](../geo.lm2#L1335):**
 
 ```lm2
 geo.collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
@@ -97,7 +97,7 @@ geo.collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
 
 **Реализация C:** [ccd.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=ru#line-86)
 
-Источник: [ccd.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-72) · [LMX adapter: geo.lm2:1326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1326) · [ccd.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-75) · [LMX adapter: geo.lm2:1326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1326)
+Источник: [ccd.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-72) · [LMX adapter: geo.lm2:1325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1325) · [ccd.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-75) · [LMX adapter: geo.lm2:1325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1325)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -123,7 +123,7 @@ CCD_EXPORT int ccdGJKIntersect ( const void * obj1 , const void * obj2 , const c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ccdGJKIntersect`](../geo.lm2#L1351):**
+**Форма вызова [`ccdGJKIntersect`](../geo.lm2#L1350):**
 
 ```lm2
 geo.collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
@@ -131,7 +131,7 @@ geo.collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
 
 **Реализация C:** [ccd.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=ru#line-91)
 
-Источник: [ccd.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-93) · [LMX adapter: geo.lm2:1341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1341) · [ccd.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-96) · [LMX adapter: geo.lm2:1341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1341)
+Источник: [ccd.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-93) · [LMX adapter: geo.lm2:1340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1340) · [ccd.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-96) · [LMX adapter: geo.lm2:1340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1340)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -160,7 +160,7 @@ CCD_EXPORT int ccdGJKPenetration ( const void * obj1 , const void * obj2 , const
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ccdGJKPenetration`](../geo.lm2#L1382):**
+**Форма вызова [`ccdGJKPenetration`](../geo.lm2#L1381):**
 
 ```lm2
 geo.collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
@@ -179,7 +179,7 @@ geo.collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_dep
 
 **Реализация C:** [ccd.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=ru#line-175)
 
-Источник: [ccd.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-110) · [LMX adapter: geo.lm2:1365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1365) · [ccd.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-124) · [LMX adapter: geo.lm2:1365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1365)
+Источник: [ccd.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-110) · [LMX adapter: geo.lm2:1364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1364) · [ccd.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-124) · [LMX adapter: geo.lm2:1364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1364)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -206,7 +206,7 @@ CCD_EXPORT int ccdGJKSeparate ( const void * obj1 , const void * obj2 , const cc
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ccdGJKSeparate`](../geo.lm2#L1415):**
+**Форма вызова [`ccdGJKSeparate`](../geo.lm2#L1414):**
 
 ```lm2
 geo.collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
@@ -227,7 +227,7 @@ int:
 
 **Реализация C:** [ccd.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=ru#line-97)
 
-Источник: [ccd.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-99) · [LMX adapter: geo.lm2:1401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1401) · [ccd.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-107) · [LMX adapter: geo.lm2:1401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1401)
+Источник: [ccd.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-99) · [LMX adapter: geo.lm2:1400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1400) · [ccd.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-107) · [LMX adapter: geo.lm2:1400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1400)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -251,15 +251,15 @@ _ccd_inline int ccdIsZero ( ccd_real_t val )
 
 **Нативный результат:** `_ccd_inline int`.
 
-**Форма вызова [`ccdIsZero`](../geo.lm2#L1315):**
+**Форма вызова [`ccdIsZero`](../geo.lm2#L1314):**
 
 ```lm2
 geo.collision\libccd\ccdIsZero(input_val)
 ```
 
-**Реализация в заголовке:** [vec3.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-216) · [LMX adapter: geo.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1309)
+**Реализация в заголовке:** [vec3.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-216) · [LMX adapter: geo.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1308)
 
-Источник: [vec3.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-107) · [LMX adapter: geo.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1309) · [vec3.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-108) · [LMX adapter: geo.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1309)
+Источник: [vec3.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-107) · [LMX adapter: geo.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1308) · [vec3.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-108) · [LMX adapter: geo.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1308)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -285,7 +285,7 @@ CCD_EXPORT int ccdMPRIntersect ( const void * obj1 , const void * obj2 , const c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ccdMPRIntersect`](../geo.lm2#L1360):**
+**Форма вызова [`ccdMPRIntersect`](../geo.lm2#L1359):**
 
 ```lm2
 geo.collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
@@ -293,7 +293,7 @@ geo.collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
 
 **Реализация C:** [mpr.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fmpr.c&lang=ru#line-99)
 
-Источник: [ccd.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-128) · [LMX adapter: geo.lm2:1341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1341) · [ccd.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-131) · [LMX adapter: geo.lm2:1341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1341)
+Источник: [ccd.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-128) · [LMX adapter: geo.lm2:1340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1340) · [ccd.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-131) · [LMX adapter: geo.lm2:1340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1340)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -322,7 +322,7 @@ CCD_EXPORT int ccdMPRPenetration ( const void * obj1 , const void * obj2 , const
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ccdMPRPenetration`](../geo.lm2#L1396):**
+**Форма вызова [`ccdMPRPenetration`](../geo.lm2#L1395):**
 
 ```lm2
 geo.collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
@@ -339,7 +339,7 @@ geo.collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_dep
 
 **Реализация C:** [mpr.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fmpr.c&lang=ru#line-117)
 
-Источник: [ccd.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-134) · [LMX adapter: geo.lm2:1365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1365) · [ccd.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-146) · [LMX adapter: geo.lm2:1365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1365)
+Источник: [ccd.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-134) · [LMX adapter: geo.lm2:1364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1364) · [ccd.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=ru#line-146) · [LMX adapter: geo.lm2:1364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1364)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -362,15 +362,15 @@ _ccd_inline void ccdQuatCopy ( ccd_quat_t * dest , const ccd_quat_t * src )
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdQuatCopy`](../geo.lm2#L1482):**
+**Форма вызова [`ccdQuatCopy`](../geo.lm2#L1481):**
 
 ```lm2
 geo.collision\libccd\ccdQuatCopy(input_dest input_src)
 ```
 
-**Реализация в заголовке:** [quat.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-100) · [LMX adapter: geo.lm2:1475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1475)
+**Реализация в заголовке:** [quat.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-100) · [LMX adapter: geo.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1474)
 
-Источник: [quat.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-40) · [LMX adapter: geo.lm2:1475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1475)
+Источник: [quat.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-40) · [LMX adapter: geo.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1474)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -394,15 +394,15 @@ _ccd_inline int ccdQuatInvert ( ccd_quat_t * q )
 
 **Нативный результат:** `_ccd_inline int`.
 
-**Форма вызова [`ccdQuatInvert`](../geo.lm2#L1651):**
+**Форма вызова [`ccdQuatInvert`](../geo.lm2#L1650):**
 
 ```lm2
 geo.collision\libccd\ccdQuatInvert(input_q)
 ```
 
-**Реализация в заголовке:** [quat.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-179) · [LMX adapter: geo.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1644)
+**Реализация в заголовке:** [quat.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-179) · [LMX adapter: geo.lm2:1643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1643)
 
-Источник: [quat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-60) · [LMX adapter: geo.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1644) · [quat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-64) · [LMX adapter: geo.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1644)
+Источник: [quat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-60) · [LMX adapter: geo.lm2:1643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1643) · [quat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-64) · [LMX adapter: geo.lm2:1643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1643)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -425,15 +425,15 @@ _ccd_inline int ccdQuatInvert2 ( ccd_quat_t * dest , const ccd_quat_t * src )
 
 **Нативный результат:** `_ccd_inline int`.
 
-**Форма вызова [`ccdQuatInvert2`](../geo.lm2#L1471):**
+**Форма вызова [`ccdQuatInvert2`](../geo.lm2#L1470):**
 
 ```lm2
 geo.collision\libccd\ccdQuatInvert2(input_dest input_src)
 ```
 
-**Реализация в заголовке:** [quat.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-194) · [LMX adapter: geo.lm2:1464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1464)
+**Реализация в заголовке:** [quat.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-194) · [LMX adapter: geo.lm2:1463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1463)
 
-Источник: [quat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-65) · [LMX adapter: geo.lm2:1464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1464)
+Источник: [quat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-65) · [LMX adapter: geo.lm2:1463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1463)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -455,15 +455,15 @@ _ccd_inline ccd_real_t ccdQuatLen ( const ccd_quat_t * q )
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова [`ccdQuatLen`](../geo.lm2#L1678):**
+**Форма вызова [`ccdQuatLen`](../geo.lm2#L1677):**
 
 ```lm2
 geo.collision\libccd\ccdQuatLen(input_q)
 ```
 
-**Реализация в заголовке:** [quat.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-87) · [LMX adapter: geo.lm2:1673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1673)
+**Реализация в заголовке:** [quat.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-87) · [LMX adapter: geo.lm2:1672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1672)
 
-Источник: [quat.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-37) · [LMX adapter: geo.lm2:1673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1673)
+Источник: [quat.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-37) · [LMX adapter: geo.lm2:1672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1672)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -487,7 +487,7 @@ _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова [`ccdQuatLen2`](../geo.lm2#L1684):**
+**Форма вызова [`ccdQuatLen2`](../geo.lm2#L1683):**
 
 ```lm2
 geo.collision\libccd\ccdQuatLen2(input_q)
@@ -508,9 +508,9 @@ ReadCcdQuatLen2:
 
 При вызове `run` получим значение типа `ccd_inline_ccd_real_t`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [quat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-75) · [LMX adapter: geo.lm2:1673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1673)
+**Реализация в заголовке:** [quat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-75) · [LMX adapter: geo.lm2:1672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1672)
 
-Источник: [quat.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-74) · [LMX adapter: geo.lm2:1673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1673) · [quat.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-36) · [LMX adapter: geo.lm2:1673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1673)
+Источник: [quat.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-74) · [LMX adapter: geo.lm2:1672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1672) · [quat.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-36) · [LMX adapter: geo.lm2:1672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1672)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -535,15 +535,15 @@ _ccd_inline void ccdQuatMul ( ccd_quat_t * q , const ccd_quat_t * q2 )
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdQuatMul`](../geo.lm2#L1495):**
+**Форма вызова [`ccdQuatMul`](../geo.lm2#L1494):**
 
 ```lm2
 geo.collision\libccd\ccdQuatMul(input_q input_q2)
 ```
 
-**Реализация в заголовке:** [quat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-151) · [LMX adapter: geo.lm2:1486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1486)
+**Реализация в заголовке:** [quat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-151) · [LMX adapter: geo.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1485)
 
-Источник: [quat.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-49) · [LMX adapter: geo.lm2:1486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1486) · [quat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-52) · [LMX adapter: geo.lm2:1486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1486)
+Источник: [quat.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-49) · [LMX adapter: geo.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1485) · [quat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-52) · [LMX adapter: geo.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1485)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -569,15 +569,15 @@ _ccd_inline void ccdQuatMul2 ( ccd_quat_t * q , const ccd_quat_t * a , const ccd
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdQuatMul2`](../geo.lm2#L1510):**
+**Форма вызова [`ccdQuatMul2`](../geo.lm2#L1509):**
 
 ```lm2
 geo.collision\libccd\ccdQuatMul2(input_q input_a input_b)
 ```
 
-**Реализация в заголовке:** [quat.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-158) · [LMX adapter: geo.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1500)
+**Реализация в заголовке:** [quat.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-158) · [LMX adapter: geo.lm2:1499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1499)
 
-Источник: [quat.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-54) · [LMX adapter: geo.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1500) · [quat.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-57) · [LMX adapter: geo.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1500)
+Источник: [quat.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-54) · [LMX adapter: geo.lm2:1499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1499) · [quat.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-57) · [LMX adapter: geo.lm2:1499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1499)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -599,15 +599,15 @@ _ccd_inline int ccdQuatNormalize ( ccd_quat_t * q )
 
 **Нативный результат:** `_ccd_inline int`.
 
-**Форма вызова [`ccdQuatNormalize`](../geo.lm2#L1657):**
+**Форма вызова [`ccdQuatNormalize`](../geo.lm2#L1656):**
 
 ```lm2
 geo.collision\libccd\ccdQuatNormalize(input_q)
 ```
 
-**Реализация в заголовке:** [quat.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-106) · [LMX adapter: geo.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1644)
+**Реализация в заголовке:** [quat.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-106) · [LMX adapter: geo.lm2:1643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1643)
 
-Источник: [quat.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-42) · [LMX adapter: geo.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1644)
+Источник: [quat.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-42) · [LMX adapter: geo.lm2:1643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1643)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -632,15 +632,15 @@ _ccd_inline void ccdQuatRotVec ( ccd_vec3_t * v , const ccd_quat_t * q )
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdQuatRotVec`](../geo.lm2#L1550):**
+**Форма вызова [`ccdQuatRotVec`](../geo.lm2#L1549):**
 
 ```lm2
 geo.collision\libccd\ccdQuatRotVec(input_v input_q)
 ```
 
-**Реализация в заголовке:** [quat.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-200) · [LMX adapter: geo.lm2:1542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1542)
+**Реализация в заголовке:** [quat.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-200) · [LMX adapter: geo.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1541)
 
-Источник: [quat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-68) · [LMX adapter: geo.lm2:1542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1542) · [quat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-71) · [LMX adapter: geo.lm2:1542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1542)
+Источник: [quat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-68) · [LMX adapter: geo.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1541) · [quat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-71) · [LMX adapter: geo.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1541)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -663,15 +663,15 @@ _ccd_inline void ccdQuatScale ( ccd_quat_t * q , ccd_real_t k )
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdQuatScale`](../geo.lm2#L1428):**
+**Форма вызова [`ccdQuatScale`](../geo.lm2#L1427):**
 
 ```lm2
 geo.collision\libccd\ccdQuatScale(input_q input_k)
 ```
 
-**Реализация в заголовке:** [quat.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-144) · [LMX adapter: geo.lm2:1420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1420)
+**Реализация в заголовке:** [quat.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-144) · [LMX adapter: geo.lm2:1419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1419)
 
-Источник: [quat.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-47) · [LMX adapter: geo.lm2:1420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1420)
+Источник: [quat.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-47) · [LMX adapter: geo.lm2:1419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1419)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -697,15 +697,15 @@ _ccd_inline void ccdQuatSet ( ccd_quat_t * q , ccd_real_t x , ccd_real_t y , ccd
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdQuatSet`](../geo.lm2#L1444):**
+**Форма вызова [`ccdQuatSet`](../geo.lm2#L1443):**
 
 ```lm2
 geo.collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
 ```
 
-**Реализация в заголовке:** [quat.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-92) · [LMX adapter: geo.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1433)
+**Реализация в заголовке:** [quat.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-92) · [LMX adapter: geo.lm2:1432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1432)
 
-Источник: [quat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-39) · [LMX adapter: geo.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1433)
+Источник: [quat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-39) · [LMX adapter: geo.lm2:1432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1432)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -729,15 +729,15 @@ _ccd_inline void ccdQuatSetAngleAxis ( ccd_quat_t * q , ccd_real_t angle , const
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdQuatSetAngleAxis`](../geo.lm2#L1459):**
+**Форма вызова [`ccdQuatSetAngleAxis`](../geo.lm2#L1458):**
 
 ```lm2
 geo.collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
 ```
 
-**Реализация в заголовке:** [quat.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-116) · [LMX adapter: geo.lm2:1449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1449)
+**Реализация в заголовке:** [quat.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-116) · [LMX adapter: geo.lm2:1448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1448)
 
-Источник: [quat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-44) · [LMX adapter: geo.lm2:1449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1449)
+Источник: [quat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=ru#line-44) · [LMX adapter: geo.lm2:1448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1448)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -761,15 +761,15 @@ _ccd_inline int ccdSign ( ccd_real_t val )
 
 **Нативный результат:** `_ccd_inline int`.
 
-**Форма вызова [`ccdSign`](../geo.lm2#L1321):**
+**Форма вызова [`ccdSign`](../geo.lm2#L1320):**
 
 ```lm2
 geo.collision\libccd\ccdSign(input_val)
 ```
 
-**Реализация в заголовке:** [vec3.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-206) · [LMX adapter: geo.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1309)
+**Реализация в заголовке:** [vec3.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-206) · [LMX adapter: geo.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1308)
 
-Источник: [vec3.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-105) · [LMX adapter: geo.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1309) · [vec3.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-106) · [LMX adapter: geo.lm2:1309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1309)
+Источник: [vec3.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-105) · [LMX adapter: geo.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1308) · [vec3.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-106) · [LMX adapter: geo.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1308)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -794,15 +794,15 @@ _ccd_inline void ccdVec3Add ( ccd_vec3_t * v , const ccd_vec3_t * w )
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdVec3Add`](../geo.lm2#L1563):**
+**Форма вызова [`ccdVec3Add`](../geo.lm2#L1562):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Add(input_v input_w)
 ```
 
-**Реализация в заголовке:** [vec3.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-299) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1555)
+**Реализация в заголовке:** [vec3.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-299) · [LMX adapter: geo.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1554)
 
-Источник: [vec3.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-151) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1555) · [vec3.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-154) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1555)
+Источник: [vec3.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-151) · [LMX adapter: geo.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1554) · [vec3.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-154) · [LMX adapter: geo.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1554)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -827,15 +827,15 @@ _ccd_inline void ccdVec3Copy ( ccd_vec3_t * v , const ccd_vec3_t * w )
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdVec3Copy`](../geo.lm2#L1570):**
+**Форма вызова [`ccdVec3Copy`](../geo.lm2#L1569):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Copy(input_v input_w)
 ```
 
-**Реализация в заголовке:** [vec3.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-281) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1555)
+**Реализация в заголовке:** [vec3.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-281) · [LMX adapter: geo.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1554)
 
-Источник: [vec3.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-141) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1555) · [vec3.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-144) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1555)
+Источник: [vec3.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-141) · [LMX adapter: geo.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1554) · [vec3.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-144) · [LMX adapter: geo.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1554)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -861,15 +861,15 @@ _ccd_inline void ccdVec3Cross ( ccd_vec3_t * d , const ccd_vec3_t * a , const cc
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdVec3Cross`](../geo.lm2#L1593):**
+**Форма вызова [`ccdVec3Cross`](../geo.lm2#L1592):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Cross(input_d input_a input_b)
 ```
 
-**Реализация в заголовке:** [vec3.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-329) · [LMX adapter: geo.lm2:1582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1582)
+**Реализация в заголовке:** [vec3.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-329) · [LMX adapter: geo.lm2:1581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1581)
 
-Источник: [vec3.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-177) · [LMX adapter: geo.lm2:1582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1582) · [vec3.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-180) · [LMX adapter: geo.lm2:1582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1582)
+Источник: [vec3.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-177) · [LMX adapter: geo.lm2:1581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1581) · [vec3.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-180) · [LMX adapter: geo.lm2:1581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1581)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -894,15 +894,15 @@ _ccd_inline ccd_real_t ccdVec3Dist2 ( const ccd_vec3_t * a , const ccd_vec3_t * 
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова [`ccdVec3Dist2`](../geo.lm2#L1698):**
+**Форма вызова [`ccdVec3Dist2`](../geo.lm2#L1697):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Dist2(input_a input_b)
 ```
 
-**Реализация в заголовке:** [vec3.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-267) · [LMX adapter: geo.lm2:1689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1689)
+**Реализация в заголовке:** [vec3.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-267) · [LMX adapter: geo.lm2:1688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1688)
 
-Источник: [vec3.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-133) · [LMX adapter: geo.lm2:1689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1689) · [vec3.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-136) · [LMX adapter: geo.lm2:1689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1689)
+Источник: [vec3.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-133) · [LMX adapter: geo.lm2:1688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1688) · [vec3.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-136) · [LMX adapter: geo.lm2:1688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1688)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -927,15 +927,15 @@ _ccd_inline ccd_real_t ccdVec3Dot ( const ccd_vec3_t * a , const ccd_vec3_t * b 
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова [`ccdVec3Dot`](../geo.lm2#L1707):**
+**Форма вызова [`ccdVec3Dot`](../geo.lm2#L1706):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Dot(input_a input_b)
 ```
 
-**Реализация в заголовке:** [vec3.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-319) · [LMX adapter: geo.lm2:1689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1689)
+**Реализация в заголовке:** [vec3.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-319) · [LMX adapter: geo.lm2:1688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1688)
 
-Источник: [vec3.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-172) · [LMX adapter: geo.lm2:1689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1689) · [vec3.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-175) · [LMX adapter: geo.lm2:1689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1689)
+Источник: [vec3.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-172) · [LMX adapter: geo.lm2:1688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1688) · [vec3.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-175) · [LMX adapter: geo.lm2:1688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1688)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -960,15 +960,15 @@ _ccd_inline int ccdVec3Eq ( const ccd_vec3_t * a , const ccd_vec3_t * b )
 
 **Нативный результат:** `_ccd_inline int`.
 
-**Форма вызова [`ccdVec3Eq`](../geo.lm2#L1720):**
+**Форма вызова [`ccdVec3Eq`](../geo.lm2#L1719):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Eq(input_a input_b)
 ```
 
-**Реализация в заголовке:** [vec3.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-255) · [LMX adapter: geo.lm2:1711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1711)
+**Реализация в заголовке:** [vec3.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-255) · [LMX adapter: geo.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1710)
 
-Источник: [vec3.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-123) · [LMX adapter: geo.lm2:1711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1711) · [vec3.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-126) · [LMX adapter: geo.lm2:1711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1711)
+Источник: [vec3.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-123) · [LMX adapter: geo.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1710) · [vec3.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-126) · [LMX adapter: geo.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1710)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -992,15 +992,15 @@ _ccd_inline ccd_real_t ccdVec3Len2 ( const ccd_vec3_t * v )
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова [`ccdVec3Len2`](../geo.lm2#L1730):**
+**Форма вызова [`ccdVec3Len2`](../geo.lm2#L1729):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Len2(input_v)
 ```
 
-**Реализация в заголовке:** [vec3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-262) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1724)
+**Реализация в заголовке:** [vec3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-262) · [LMX adapter: geo.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1723)
 
-Источник: [vec3.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-128) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1724) · [vec3.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-131) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1724)
+Источник: [vec3.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-128) · [LMX adapter: geo.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1723) · [vec3.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-131) · [LMX adapter: geo.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1723)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -1024,15 +1024,15 @@ _ccd_inline void ccdVec3Normalize ( ccd_vec3_t * d )
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdVec3Normalize`](../geo.lm2#L1668):**
+**Форма вызова [`ccdVec3Normalize`](../geo.lm2#L1667):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Normalize(input_d)
 ```
 
-**Реализация в заголовке:** [vec3.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-313) · [LMX adapter: geo.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1662)
+**Реализация в заголовке:** [vec3.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-313) · [LMX adapter: geo.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1661)
 
-Источник: [vec3.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-166) · [LMX adapter: geo.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1662) · [vec3.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-169) · [LMX adapter: geo.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1662)
+Источник: [vec3.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-166) · [LMX adapter: geo.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1661) · [vec3.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-169) · [LMX adapter: geo.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1661)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -1059,7 +1059,7 @@ CCD_EXPORT ccd_real_t ccdVec3PointSegmentDist2 ( const ccd_vec3_t * P , const cc
 
 **Нативный результат:** `ccd_real_t`.
 
-**Форма вызова [`ccdVec3PointSegmentDist2`](../geo.lm2#L1639):**
+**Форма вызова [`ccdVec3PointSegmentDist2`](../geo.lm2#L1638):**
 
 ```lm2
 geo.collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
@@ -1067,7 +1067,7 @@ geo.collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witn
 
 **Реализация C:** [vec3.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fvec3.c&lang=ru#line-130)
 
-Источник: [vec3.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-183) · [LMX adapter: geo.lm2:1628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1628) · [vec3.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-188) · [LMX adapter: geo.lm2:1628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1628)
+Источник: [vec3.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-183) · [LMX adapter: geo.lm2:1627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1627) · [vec3.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-188) · [LMX adapter: geo.lm2:1627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1627)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -1089,10 +1089,10 @@ PointSegmentClearance:
         geo.collision\ccdVec3Set(@b 4 0 0)
         geo.collision\ccdVec3Set(@point 2 3 0)
         squared :double geo.collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
-        Standard\assert(math.fabs(squared - 9) < 1e-12)
-        Standard\assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
-        Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
-        Standard\puts("nearest point = (2, 0, 0); squared clearance = 9")
+        standard.assert(math.fabs(squared - 9) < 1e-12)
+        standard.assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
+        standard.assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
+        standard.puts("nearest point = (2, 0, 0); squared clearance = 9")
         return: 0
 ```
 
@@ -1124,7 +1124,7 @@ CCD_EXPORT ccd_real_t ccdVec3PointTriDist2 ( const ccd_vec3_t * P , const ccd_ve
 
 **Нативный результат:** `ccd_real_t`.
 
-**Форма вызова [`ccdVec3PointTriDist2`](../geo.lm2#L1623):**
+**Форма вызова [`ccdVec3PointTriDist2`](../geo.lm2#L1622):**
 
 ```lm2
 geo.collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
@@ -1132,7 +1132,7 @@ geo.collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_
 
 **Реализация C:** [vec3.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fvec3.c&lang=ru#line-137)
 
-Источник: [vec3.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-193) · [LMX adapter: geo.lm2:1611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1611) · [vec3.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-198) · [LMX adapter: geo.lm2:1611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1611)
+Источник: [vec3.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-193) · [LMX adapter: geo.lm2:1610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1610) · [vec3.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-198) · [LMX adapter: geo.lm2:1610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1610)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -1157,15 +1157,15 @@ _ccd_inline void ccdVec3Scale ( ccd_vec3_t * d , ccd_real_t k )
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdVec3Scale`](../geo.lm2#L1523):**
+**Форма вызова [`ccdVec3Scale`](../geo.lm2#L1522):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Scale(input_d input_k)
 ```
 
-**Реализация в заголовке:** [vec3.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-306) · [LMX adapter: geo.lm2:1515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1515)
+**Реализация в заголовке:** [vec3.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-306) · [LMX adapter: geo.lm2:1514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1514)
 
-Источник: [vec3.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-161) · [LMX adapter: geo.lm2:1515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1515) · [vec3.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-164) · [LMX adapter: geo.lm2:1515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1515)
+Источник: [vec3.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-161) · [LMX adapter: geo.lm2:1514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1514) · [vec3.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-164) · [LMX adapter: geo.lm2:1514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1514)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -1190,15 +1190,15 @@ _ccd_inline void ccdVec3Set ( ccd_vec3_t * v , ccd_real_t x , ccd_real_t y , ccd
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdVec3Set`](../geo.lm2#L1537):**
+**Форма вызова [`ccdVec3Set`](../geo.lm2#L1536):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
 ```
 
-**Реализация в заголовке:** [vec3.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-274) · [LMX adapter: geo.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1528)
+**Реализация в заголовке:** [vec3.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-274) · [LMX adapter: geo.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1527)
 
-Источник: [vec3.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-139) · [LMX adapter: geo.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1528)
+Источник: [vec3.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-139) · [LMX adapter: geo.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1527)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -1223,15 +1223,15 @@ _ccd_inline void ccdVec3Sub ( ccd_vec3_t * v , const ccd_vec3_t * w )
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdVec3Sub`](../geo.lm2#L1577):**
+**Форма вызова [`ccdVec3Sub`](../geo.lm2#L1576):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Sub(input_v input_w)
 ```
 
-**Реализация в заголовке:** [vec3.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-286) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1555)
+**Реализация в заголовке:** [vec3.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-286) · [LMX adapter: geo.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1554)
 
-Источник: [vec3.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-146) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1555) · [vec3.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-149) · [LMX adapter: geo.lm2:1555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1555)
+Источник: [vec3.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-146) · [LMX adapter: geo.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1554) · [vec3.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-149) · [LMX adapter: geo.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1554)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -1257,15 +1257,15 @@ _ccd_inline void ccdVec3Sub2 ( ccd_vec3_t * d , const ccd_vec3_t * v , const ccd
 
 **Нативный результат:** `_ccd_inline void`.
 
-**Форма вызова [`ccdVec3Sub2`](../geo.lm2#L1606):**
+**Форма вызова [`ccdVec3Sub2`](../geo.lm2#L1605):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Sub2(input_d input_v input_w)
 ```
 
-**Реализация в заголовке:** [vec3.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-292) · [LMX adapter: geo.lm2:1597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1597)
+**Реализация в заголовке:** [vec3.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-292) · [LMX adapter: geo.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1596)
 
-Источник: [vec3.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-156) · [LMX adapter: geo.lm2:1597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1597) · [vec3.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-159) · [LMX adapter: geo.lm2:1597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1597)
+Источник: [vec3.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-156) · [LMX adapter: geo.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1596) · [vec3.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-159) · [LMX adapter: geo.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1596)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -1287,15 +1287,15 @@ _ccd_inline ccd_real_t ccdVec3X ( const ccd_vec3_t * v )
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова [`ccdVec3X`](../geo.lm2#L1735):**
+**Форма вызова [`ccdVec3X`](../geo.lm2#L1734):**
 
 ```lm2
 geo.collision\libccd\ccdVec3X(input_v)
 ```
 
-**Реализация в заголовке:** [vec3.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-240) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1724)
+**Реализация в заголовке:** [vec3.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-240) · [LMX adapter: geo.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1723)
 
-Источник: [vec3.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-119) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1724)
+Источник: [vec3.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-119) · [LMX adapter: geo.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1723)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -1317,15 +1317,15 @@ _ccd_inline ccd_real_t ccdVec3Y ( const ccd_vec3_t * v )
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова [`ccdVec3Y`](../geo.lm2#L1740):**
+**Форма вызова [`ccdVec3Y`](../geo.lm2#L1739):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Y(input_v)
 ```
 
-**Реализация в заголовке:** [vec3.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-245) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1724)
+**Реализация в заголовке:** [vec3.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-245) · [LMX adapter: geo.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1723)
 
-Источник: [vec3.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-120) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1724)
+Источник: [vec3.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-120) · [LMX adapter: geo.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1723)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
@@ -1347,14 +1347,14 @@ _ccd_inline ccd_real_t ccdVec3Z ( const ccd_vec3_t * v )
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
-**Форма вызова [`ccdVec3Z`](../geo.lm2#L1745):**
+**Форма вызова [`ccdVec3Z`](../geo.lm2#L1744):**
 
 ```lm2
 geo.collision\libccd\ccdVec3Z(input_v)
 ```
 
-**Реализация в заголовке:** [vec3.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-250) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1724)
+**Реализация в заголовке:** [vec3.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-250) · [LMX adapter: geo.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1723)
 
-Источник: [vec3.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-121) · [LMX adapter: geo.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1724)
+Источник: [vec3.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=ru#line-121) · [LMX adapter: geo.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1723)
 
 [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../../../../html/read.html?doc=html/reading/collisions.ru.md&lang=ru)

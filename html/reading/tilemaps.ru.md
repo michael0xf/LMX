@@ -117,11 +117,11 @@ Layer — отдельный слой карты — объединяет эле
 JSON задаёт карту 2 × 1 с layer [1,2] и клетками 16 × 16 pixels. Tilesets здесь пуст: пример позволяет увидеть структуру независимо от загрузки изображений.
 
 ```lmx
-map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
-Standard\assert(map != 0 && map\width = 2 && map\height = 1)
-Standard\assert(map\tilewidth = 16 && map\tileheight = 16)
-Standard\assert(map\layers != 0 && map\layers\data_count = 2)
-Standard\assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
+map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] standard.strlen(@json[0]) 0)
+standard.assert(map != 0 && map\width = 2 && map\height = 1)
+standard.assert(map\tilewidth = 16 && map\tileheight = 16)
+standard.assert(map\layers != 0 && map\layers\data_count = 2)
+standard.assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
 document.map\cute_tiled\cute_tiled_free_map(map)
 ```
 
@@ -183,11 +183,11 @@ Packing относится к размещению изображений, а GI
 first = (0,0,10,8) и second = (6,3,10,10) задают два rectangles. Объявленный overlap примет их общую область.
 
 ```lmx
-Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap))
-Standard\assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
+standard.assert(image.sdl\GetRectIntersection(@first @second @overlap))
+standard.assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
 second\x := 20
-Standard\assert(image.sdl\HasRectIntersection(@first @second) = 0)
-Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap) = 0)
+standard.assert(image.sdl\HasRectIntersection(@first @second) = 0)
+standard.assert(image.sdl\GetRectIntersection(@first @second @overlap) = 0)
 ```
 
 Rectangle intersection полезен для viewport clipping карты.

@@ -6,15 +6,15 @@ QuadraticMinimum:
     run:
         x :@math.optimize\liblbfgs\lbfgsfloatval_t math.optimize\lbfgs_malloc(2)
         value :math.optimize\liblbfgs\lbfgsfloatval_t
-        Standard\assert(x != 0)
+        standard.assert(x != 0)
         x[0] := 0
         x[1] := 0
         parameters :math.optimize\liblbfgs\lbfgs_parameter_t
         math.optimize\lbfgs_parameter_init(@parameters)
-        status :int math.optimize\lbfgs(2 x @value LbfgsNative.quadraticObjective() 0 0 @parameters)
-        Standard\assert(status = LbfgsNative.success())
-        Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
-        Standard\assert(value < 1e-12)
+        status :int math.optimize\lbfgs(2 x @value knowledge_extra_liblbfgs.quadraticObjective() 0 0 @parameters)
+        standard.assert(status = knowledge_extra_liblbfgs.success())
+        standard.assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
+        standard.assert(value < 1e-12)
         math.optimize\lbfgs_free(x)
-        Standard\puts("minimum = (3, -2); objective < 1e-12")
+        standard.puts("minimum = (3, -2); objective < 1e-12")
         return: 0

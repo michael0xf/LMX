@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/tensors_mint.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [tensor](../bindings/tensor.lm2#L5).
+Адаптеры: [tensor](../bindings/tensor.lm2#L4).
 
 Версия: `pinned upstream snapshot 2025-07-19`.
 Записей: **116**; кандидатов вызова: **51**; scalar prototypes: **0**.

@@ -60,7 +60,7 @@ PFFASTCONV_EXPORT int pffastconv_apply ( PFFASTCONV_Setup * s , const float * in
 
 **Native result:** `int`.
 
-**Call shape [`pffastconv_apply`](../math.lm2#L39481):**
+**Call shape [`pffastconv_apply`](../math.lm2#L39480):**
 
 ```lm2
 math.transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
@@ -94,7 +94,7 @@ input[].
 
 **C implementation:** [pffastconv.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-142)
 
-Source: [pffastconv.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-149) · [LMX adapter: math.lm2:39466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39466) · [pffastconv.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-174) · [LMX adapter: math.lm2:39466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39466)
+Source: [pffastconv.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-149) · [LMX adapter: math.lm2:39465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39465) · [pffastconv.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-174) · [LMX adapter: math.lm2:39465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39465)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -114,7 +114,7 @@ PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
 
 **Native result:** `void`.
 
-**Call shape [`pffastconv_destroy_setup`](../math.lm2#L39882):**
+**Call shape [`pffastconv_destroy_setup`](../math.lm2#L39881):**
 
 ```lm2
 math.transform\pffft\pffastconv_destroy_setup(input_arg1)
@@ -122,7 +122,7 @@ math.transform\pffft\pffastconv_destroy_setup(input_arg1)
 
 **C implementation:** [pffastconv.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-128)
 
-Source: [pffastconv.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-147) · [LMX adapter: math.lm2:39877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39877) · [pffastconv.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-128)
+Source: [pffastconv.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-147) · [LMX adapter: math.lm2:39876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39876) · [pffastconv.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-128)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -142,7 +142,7 @@ PFFASTCONV_EXPORT void pffastconv_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape [`pffastconv_free`](../math.lm2#L39862):**
+**Call shape [`pffastconv_free`](../math.lm2#L39861):**
 
 ```lm2
 math.transform\pffft\pffastconv_free(input_arg1)
@@ -150,7 +150,7 @@ math.transform\pffft\pffastconv_free(input_arg1)
 
 **C implementation:** [pffastconv.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-32)
 
-Source: [pffastconv.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-177) · [LMX adapter: math.lm2:39858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39858) · [pffastconv.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-32)
+Source: [pffastconv.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-177) · [LMX adapter: math.lm2:39857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39857) · [pffastconv.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-32)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -174,7 +174,7 @@ PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )
 
 **Native result:** `void *`.
 
-**Call shape [`pffastconv_malloc`](../math.lm2#L39911):**
+**Call shape [`pffastconv_malloc`](../math.lm2#L39910):**
 
 ```lm2
 math.transform\pffft\pffastconv_malloc(input_nb_bytes)
@@ -182,7 +182,7 @@ math.transform\pffft\pffastconv_malloc(input_nb_bytes)
 
 **C implementation:** [pffastconv.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-27)
 
-Source: [pffastconv.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-18) · [pffastconv.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-176) · [LMX adapter: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39905)
+Source: [pffastconv.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-18) · [pffastconv.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-176) · [LMX adapter: math.lm2:39904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39904)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -209,7 +209,7 @@ PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filter
 
 **Native result:** `PFFASTCONV_Setup *`.
 
-**Call shape [`pffastconv_new_setup`](../math.lm2#L39389):**
+**Call shape [`pffastconv_new_setup`](../math.lm2#L39388):**
 
 ```lm2
 math.transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
@@ -227,7 +227,7 @@ or concurrent threads.
 
 **C implementation:** [pffastconv.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-57)
 
-Source: [pffastconv.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-136) · [LMX adapter: math.lm2:39373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39373) · [pffastconv.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-145) · [LMX adapter: math.lm2:39373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39373)
+Source: [pffastconv.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-136) · [LMX adapter: math.lm2:39372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39372) · [pffastconv.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=en#line-145) · [LMX adapter: math.lm2:39372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39372)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -273,7 +273,7 @@ PFFFT_EXPORT void pffft_aligned_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape [`pffft_aligned_free`](../math.lm2#L39867):**
+**Call shape [`pffft_aligned_free`](../math.lm2#L39866):**
 
 ```lm2
 math.transform\pffft\pffft_aligned_free(input_arg1)
@@ -281,7 +281,7 @@ math.transform\pffft\pffft_aligned_free(input_arg1)
 
 **C implementation:** [pffft_common.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-48)
 
-Source: [pffft.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-320) · [LMX adapter: math.lm2:39858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39858) · [pffft_common.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-48)
+Source: [pffft.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-320) · [LMX adapter: math.lm2:39857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39857) · [pffft_common.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-48)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -305,7 +305,7 @@ PFFFT_EXPORT void * pffft_aligned_malloc ( size_t nb_bytes )
 
 **Native result:** `void *`.
 
-**Call shape [`pffft_aligned_malloc`](../math.lm2#L39918):**
+**Call shape [`pffft_aligned_malloc`](../math.lm2#L39917):**
 
 ```lm2
 math.transform\pffft\pffft_aligned_malloc(input_nb_bytes)
@@ -313,7 +313,7 @@ math.transform\pffft\pffft_aligned_malloc(input_nb_bytes)
 
 **C implementation:** [pffft_common.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-47)
 
-Source: [pffft.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-314) · [LMX adapter: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39905) · [pffft.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-319) · [LMX adapter: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39905)
+Source: [pffft.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-314) · [LMX adapter: math.lm2:39904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39904) · [pffft.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-319) · [LMX adapter: math.lm2:39904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39904)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -333,15 +333,15 @@ PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
 
 **Native result:** `void`.
 
-**Call shape [`pffft_destroy_setup`](../math.lm2#L39900):**
+**Call shape [`pffft_destroy_setup`](../math.lm2#L39899):**
 
 ```lm2
 math.transform\pffft\pffft_destroy_setup(input_arg1)
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2200) · [LMX adapter: math.lm2:39896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39896)
+**Implementation in header:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2200) · [LMX adapter: math.lm2:39895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39895)
 
-Source: [pffft.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-135) · [LMX adapter: math.lm2:39896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39896)
+Source: [pffft.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-135) · [LMX adapter: math.lm2:39895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39895)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -365,7 +365,7 @@ PFFFT_EXPORT int pffft_is_power_of_two ( int N )
 
 **Native result:** `int`.
 
-**Call shape [`pffft_is_power_of_two`](../math.lm2#L39350):**
+**Call shape [`pffft_is_power_of_two`](../math.lm2#L39349):**
 
 ```lm2
 math.transform\pffft\pffft_is_power_of_two(input_N)
@@ -388,7 +388,7 @@ The result is 0. The length falls between 512 and 1,024.
 
 **C implementation:** [pffft_common.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-50)
 
-Source: [pffft.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-299) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39344) · [pffft.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-300) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39344)
+Source: [pffft.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-299) · [LMX adapter: math.lm2:39343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39343) · [pffft.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-300) · [LMX adapter: math.lm2:39343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39343)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -413,15 +413,15 @@ PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
 
 **Native result:** `int`.
 
-**Call shape [`pffft_is_valid_size`](../math.lm2#L39403):**
+**Call shape [`pffft_is_valid_size`](../math.lm2#L39402):**
 
 ```lm2
 math.transform\pffft\pffft_is_valid_size(input_N input_cplx)
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-91) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39394)
+**Implementation in header:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-91) · [LMX adapter: math.lm2:39393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39393)
 
-Source: [pffft.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-302) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39394) · [pffft.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-306) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39394)
+Source: [pffft.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-302) · [LMX adapter: math.lm2:39393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39393) · [pffft.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-306) · [LMX adapter: math.lm2:39393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39393)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -445,7 +445,7 @@ PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
 
 **Native result:** `int`.
 
-**Call shape [`pffft_min_fft_size`](../math.lm2#L39847):**
+**Call shape [`pffft_min_fft_size`](../math.lm2#L39846):**
 
 ```lm2
 math.transform\pffft\pffft_min_fft_size(input_transform)
@@ -464,9 +464,9 @@ int:
 
 The test is false for 15 and true for 16. The measured value remains available.
 
-**Implementation in header:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-78) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39841)
+**Implementation in header:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-78) · [LMX adapter: math.lm2:39840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39840)
 
-Source: [pffft.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-291) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39841) · [pffft.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-292) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39841)
+Source: [pffft.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-291) · [LMX adapter: math.lm2:39840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39840) · [pffft.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-292) · [LMX adapter: math.lm2:39840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39840)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -492,15 +492,15 @@ PFFFT_EXPORT int pffft_nearest_transform_size ( int N , pffft_transform_t cplx ,
 
 **Native result:** `int`.
 
-**Call shape [`pffft_nearest_transform_size`](../math.lm2#L39452):**
+**Call shape [`pffft_nearest_transform_size`](../math.lm2#L39451):**
 
 ```lm2
 math.transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-100) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39441)
+**Implementation in header:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-100) · [LMX adapter: math.lm2:39440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39440)
 
-Source: [pffft.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-308) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39441) · [pffft.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-312) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39441)
+Source: [pffft.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-308) · [LMX adapter: math.lm2:39440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39440) · [pffft.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-312) · [LMX adapter: math.lm2:39440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39440)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -525,15 +525,15 @@ PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform
 
 **Native result:** `PFFFT_Setup *`.
 
-**Call shape [`pffft_new_setup`](../math.lm2#L39436):**
+**Call shape [`pffft_new_setup`](../math.lm2#L39435):**
 
 ```lm2
 math.transform\pffft\pffft_new_setup(input_N input_transform)
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2147) · [LMX adapter: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39427)
+**Implementation in header:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2147) · [LMX adapter: math.lm2:39426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39426)
 
-Source: [pffft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-129) · [LMX adapter: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39427) · [pffft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-134) · [LMX adapter: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39427)
+Source: [pffft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-129) · [LMX adapter: math.lm2:39426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39426) · [pffft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-134) · [LMX adapter: math.lm2:39426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39426)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -557,7 +557,7 @@ PFFFT_EXPORT int pffft_next_power_of_two ( int N )
 
 **Native result:** `int`.
 
-**Call shape [`pffft_next_power_of_two`](../math.lm2#L39356):**
+**Call shape [`pffft_next_power_of_two`](../math.lm2#L39355):**
 
 ```lm2
 math.transform\pffft\pffft_next_power_of_two(input_N)
@@ -565,7 +565,7 @@ math.transform\pffft\pffft_next_power_of_two(input_N)
 
 **C implementation:** [pffft_common.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-49)
 
-Source: [pffft.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-294) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39344) · [pffft.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-297) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39344)
+Source: [pffft.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-294) · [LMX adapter: math.lm2:39343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39343) · [pffft.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-297) · [LMX adapter: math.lm2:39343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39343)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -587,15 +587,15 @@ PFFFT_EXPORT const char * pffft_simd_arch ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`pffft_simd_arch`](../math.lm2#L39827):**
+**Call shape [`pffft_simd_arch`](../math.lm2#L39826):**
 
 ```lm2
 math.transform\pffft\pffft_simd_arch()
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:116 (FUNC_SIMD_ARCH)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-116) · [LMX adapter: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39821)
+**Implementation in header:** [pffft_priv_impl.h:116 (FUNC_SIMD_ARCH)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-116) · [LMX adapter: math.lm2:39820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39820)
 
-Source: [pffft.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-285) · [LMX adapter: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39821) · [pffft.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-286) · [LMX adapter: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39821)
+Source: [pffft.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-285) · [LMX adapter: math.lm2:39820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39820) · [pffft.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-286) · [LMX adapter: math.lm2:39820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39820)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -617,15 +617,15 @@ PFFFT_EXPORT int pffft_simd_size ( void )
 
 **Native result:** `int`.
 
-**Call shape [`pffft_simd_size`](../math.lm2#L39836):**
+**Call shape [`pffft_simd_size`](../math.lm2#L39835):**
 
 ```lm2
 math.transform\pffft\pffft_simd_size()
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:76 (FUNC_SIMD_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-76) · [LMX adapter: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39830)
+**Implementation in header:** [pffft_priv_impl.h:76 (FUNC_SIMD_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-76) · [LMX adapter: math.lm2:39829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39829)
 
-Source: [pffft.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-282) · [LMX adapter: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39830) · [pffft.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-283) · [LMX adapter: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39830)
+Source: [pffft.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-282) · [LMX adapter: math.lm2:39829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39829) · [pffft.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-283) · [LMX adapter: math.lm2:39829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39829)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -651,7 +651,7 @@ PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * in
 
 **Native result:** `void`.
 
-**Call shape [`pffft_transform`](../math.lm2#L39804):**
+**Call shape [`pffft_transform`](../math.lm2#L39803):**
 
 ```lm2
 math.transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
@@ -687,9 +687,9 @@ input and output may alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3026) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39787)
+**Implementation in header:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3026) · [LMX adapter: math.lm2:39786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39786)
 
-Source: [pffft.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-136) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39787) · [pffft.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-169) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39787)
+Source: [pffft.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-136) · [LMX adapter: math.lm2:39786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39786) · [pffft.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-169) · [LMX adapter: math.lm2:39786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39786)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -715,7 +715,7 @@ PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const fl
 
 **Native result:** `void`.
 
-**Call shape [`pffft_transform_ordered`](../math.lm2#L39817):**
+**Call shape [`pffft_transform_ordered`](../math.lm2#L39816):**
 
 ```lm2
 math.transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -728,9 +728,9 @@ input and output may alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3030) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39787)
+**Implementation in header:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3030) · [LMX adapter: math.lm2:39786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39786)
 
-Source: [pffft.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-171) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39787) · [pffft.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-178) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39787)
+Source: [pffft.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-171) · [LMX adapter: math.lm2:39786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39786) · [pffft.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-178) · [LMX adapter: math.lm2:39786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39786)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -746,32 +746,32 @@ include: "../bindings/extensions/numeric_extra_pffft.lm2"
 RealFftRoundtrip:
     return: int
     run:
-        plan :@math.transform\pffft\PFFFT_Setup math.transform\pffft_new_setup(32 PffftNative.realTransform())
+        plan :@math.transform\pffft\PFFFT_Setup math.transform\pffft_new_setup(32 numeric_extra_pffft.realTransform())
         @float:
             input := math.transform\pffft_aligned_malloc(32 * sizeof(float))
             spectrum := math.transform\pffft_aligned_malloc(32 * sizeof(float))
             output := math.transform\pffft_aligned_malloc(32 * sizeof(float))
-        Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
+        standard.assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
         i :int 0
         while: i < 32
             input[i] := 1
             i := i + 1
-        math.transform\pffft_transform_ordered(plan input spectrum 0 PffftNative.forward())
-        Standard\assert(math.fabsf(spectrum[0] - 32) < 1e-5)
+        math.transform\pffft_transform_ordered(plan input spectrum 0 numeric_extra_pffft.forward())
+        standard.assert(math.fabsf(spectrum[0] - 32) < 1e-5)
         i := 1
         while: i < 32
-            Standard\assert(math.fabsf(spectrum[i]) < 1e-5)
+            standard.assert(math.fabsf(spectrum[i]) < 1e-5)
             i := i + 1
-        math.transform\pffft_transform_ordered(plan spectrum output 0 PffftNative.backward())
+        math.transform\pffft_transform_ordered(plan spectrum output 0 numeric_extra_pffft.backward())
         i := 0
         while: i < 32
-            Standard\assert(math.fabsf(output[i] / 32 - 1) < 1e-5)
+            standard.assert(math.fabsf(output[i] / 32 - 1) < 1e-5)
             i := i + 1
         math.transform\pffft_aligned_free(output)
         math.transform\pffft_aligned_free(spectrum)
         math.transform\pffft_aligned_free(input)
         math.transform\pffft_destroy_setup(plan)
-        Standard\puts("DC = 32; inverse / 32 restores 32 unit samples")
+        standard.puts("DC = 32; inverse / 32 restores 32 unit samples")
         return: 0
 ```
 
@@ -802,7 +802,7 @@ PFFFT_EXPORT int pffft_zconvert_zp ( const PFFFT_Setup * setup , const float * i
 
 **Native result:** `int`.
 
-**Call shape [`pffft_zconvert_zp`](../math.lm2#L39763):**
+**Call shape [`pffft_zconvert_zp`](../math.lm2#L39762):**
 
 ```lm2
 math.transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -829,9 +829,9 @@ PFFFT_REAL.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2774) · [LMX adapter: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39746)
+**Implementation in header:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2774) · [LMX adapter: math.lm2:39745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39745)
 
-Source: [pffft.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-236) · [LMX adapter: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39746) · [pffft.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-261) · [LMX adapter: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39746)
+Source: [pffft.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-236) · [LMX adapter: math.lm2:39745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39745) · [pffft.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-261) · [LMX adapter: math.lm2:39745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39745)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -856,7 +856,7 @@ PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * df
 
 **Native result:** `void`.
 
-**Call shape [`pffft_zconvolve`](../math.lm2#L39668):**
+**Call shape [`pffft_zconvolve`](../math.lm2#L39667):**
 
 ```lm2
 math.transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -871,9 +871,9 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2723) · [LMX adapter: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39654)
+**Implementation in header:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2723) · [LMX adapter: math.lm2:39653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39653)
 
-Source: [pffft.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-222) · [LMX adapter: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39654) · [pffft.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-234) · [LMX adapter: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39654)
+Source: [pffft.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-222) · [LMX adapter: math.lm2:39653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39653) · [pffft.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-234) · [LMX adapter: math.lm2:39653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39653)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -899,7 +899,7 @@ PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const
 
 **Native result:** `void`.
 
-**Call shape [`pffft_zconvolve_accumulate`](../math.lm2#L39709):**
+**Call shape [`pffft_zconvolve_accumulate`](../math.lm2#L39708):**
 
 ```lm2
 math.transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -914,9 +914,9 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2619) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39693)
+**Implementation in header:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2619) · [LMX adapter: math.lm2:39692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39692)
 
-Source: [pffft.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-194) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39693) · [pffft.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-206) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39693)
+Source: [pffft.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-194) · [LMX adapter: math.lm2:39692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39692) · [pffft.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-206) · [LMX adapter: math.lm2:39692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39692)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -944,7 +944,7 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup *
 
 **Native result:** `void PFFFT_DEPRECATED`.
 
-**Call shape [`pffft_zconvolve_no_accu`](../math.lm2#L39741):**
+**Call shape [`pffft_zconvolve_no_accu`](../math.lm2#L39740):**
 
 ```lm2
 math.transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -959,7 +959,7 @@ deprecated synonym for pffft_zconvolve_scale() -- kept for ABI compatibility
 
 **C implementation:** [pffft.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=en#line-140)
 
-Source: [pffft.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=en#line-139) · [pffft.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-277) · [LMX adapter: math.lm2:39727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39727) · [pffft.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-280) · [LMX adapter: math.lm2:39727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39727)
+Source: [pffft.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=en#line-139) · [pffft.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-277) · [LMX adapter: math.lm2:39726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39726) · [pffft.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-280) · [LMX adapter: math.lm2:39726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39726)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -985,7 +985,7 @@ PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const floa
 
 **Native result:** `void`.
 
-**Call shape [`pffft_zconvolve_scale`](../math.lm2#L39723):**
+**Call shape [`pffft_zconvolve_scale`](../math.lm2#L39722):**
 
 ```lm2
 math.transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1000,9 +1000,9 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2671) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39693)
+**Implementation in header:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2671) · [LMX adapter: math.lm2:39692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39692)
 
-Source: [pffft.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-208) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39693) · [pffft.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-220) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39693)
+Source: [pffft.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-208) · [LMX adapter: math.lm2:39692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39692) · [pffft.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-220) · [LMX adapter: math.lm2:39692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39692)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1029,7 +1029,7 @@ PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * 
 
 **Native result:** `int`.
 
-**Call shape [`pffft_zconvolve_zp`](../math.lm2#L39688):**
+**Call shape [`pffft_zconvolve_zp`](../math.lm2#L39687):**
 
 ```lm2
 math.transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -1043,9 +1043,9 @@ PFFFT_REAL.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2812) · [LMX adapter: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39672)
+**Implementation in header:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2812) · [LMX adapter: math.lm2:39671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39671)
 
-Source: [pffft.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-263) · [LMX adapter: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39672) · [pffft.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-275) · [LMX adapter: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39672)
+Source: [pffft.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-263) · [LMX adapter: math.lm2:39671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39671) · [pffft.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-275) · [LMX adapter: math.lm2:39671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39671)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1070,7 +1070,7 @@ PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * inp
 
 **Native result:** `void`.
 
-**Call shape [`pffft_zreorder`](../math.lm2#L39782):**
+**Call shape [`pffft_zreorder`](../math.lm2#L39781):**
 
 ```lm2
 math.transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
@@ -1088,9 +1088,9 @@ input and output should not alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2243) · [LMX adapter: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39768)
+**Implementation in header:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2243) · [LMX adapter: math.lm2:39767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39767)
 
-Source: [pffft.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-180) · [LMX adapter: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39768) · [pffft.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-192) · [LMX adapter: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39768)
+Source: [pffft.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-180) · [LMX adapter: math.lm2:39767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39767) · [pffft.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=en#line-192) · [LMX adapter: math.lm2:39767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39767)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1110,7 +1110,7 @@ PFFFT_EXPORT void pffftd_aligned_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_aligned_free`](../math.lm2#L39872):**
+**Call shape [`pffftd_aligned_free`](../math.lm2#L39871):**
 
 ```lm2
 math.transform\pffft\pffftd_aligned_free(input_arg1)
@@ -1118,7 +1118,7 @@ math.transform\pffft\pffftd_aligned_free(input_arg1)
 
 **C implementation:** [pffft_common.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-53)
 
-Source: [pffft_double.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-314) · [LMX adapter: math.lm2:39858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39858) · [pffft_common.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-53)
+Source: [pffft_double.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-314) · [LMX adapter: math.lm2:39857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39857) · [pffft_common.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-53)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1142,7 +1142,7 @@ PFFFT_EXPORT void * pffftd_aligned_malloc ( size_t nb_bytes )
 
 **Native result:** `void *`.
 
-**Call shape [`pffftd_aligned_malloc`](../math.lm2#L39925):**
+**Call shape [`pffftd_aligned_malloc`](../math.lm2#L39924):**
 
 ```lm2
 math.transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
@@ -1150,7 +1150,7 @@ math.transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
 
 **C implementation:** [pffft_common.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-52)
 
-Source: [pffft_double.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-307) · [LMX adapter: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39905) · [pffft_double.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-312) · [LMX adapter: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39905)
+Source: [pffft_double.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-307) · [LMX adapter: math.lm2:39904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39904) · [pffft_double.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-312) · [LMX adapter: math.lm2:39904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39904)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1170,15 +1170,15 @@ PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_destroy_setup`](../math.lm2#L39891):**
+**Call shape [`pffftd_destroy_setup`](../math.lm2#L39890):**
 
 ```lm2
 math.transform\pffft\pffftd_destroy_setup(input_arg1)
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2200) · [LMX adapter: math.lm2:39887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39887)
+**Implementation in header:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2200) · [LMX adapter: math.lm2:39886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39886)
 
-Source: [pffft_double.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-140) · [LMX adapter: math.lm2:39887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39887)
+Source: [pffft_double.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-140) · [LMX adapter: math.lm2:39886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39886)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1202,7 +1202,7 @@ PFFFT_EXPORT int pffftd_is_power_of_two ( int N )
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_is_power_of_two`](../math.lm2#L39362):**
+**Call shape [`pffftd_is_power_of_two`](../math.lm2#L39361):**
 
 ```lm2
 math.transform\pffft\pffftd_is_power_of_two(input_N)
@@ -1210,7 +1210,7 @@ math.transform\pffft\pffftd_is_power_of_two(input_N)
 
 **C implementation:** [pffft_common.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-55)
 
-Source: [pffft_double.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-303) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39344) · [pffft_double.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-304) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39344)
+Source: [pffft_double.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-303) · [LMX adapter: math.lm2:39343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39343) · [pffft_double.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-304) · [LMX adapter: math.lm2:39343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39343)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1235,15 +1235,15 @@ PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_is_valid_size`](../math.lm2#L39410):**
+**Call shape [`pffftd_is_valid_size`](../math.lm2#L39409):**
 
 ```lm2
 math.transform\pffft\pffftd_is_valid_size(input_N input_cplx)
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-91) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39394)
+**Implementation in header:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-91) · [LMX adapter: math.lm2:39393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39393)
 
-Source: [pffft_double.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-283) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39394) · [pffft_double.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-286) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39394)
+Source: [pffft_double.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-283) · [LMX adapter: math.lm2:39393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39393) · [pffft_double.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-286) · [LMX adapter: math.lm2:39393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39393)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1267,15 +1267,15 @@ PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_min_fft_size`](../math.lm2#L39853):**
+**Call shape [`pffftd_min_fft_size`](../math.lm2#L39852):**
 
 ```lm2
 math.transform\pffft\pffftd_min_fft_size(input_transform)
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-78) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39841)
+**Implementation in header:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-78) · [LMX adapter: math.lm2:39840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39840)
 
-Source: [pffft_double.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-280) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39841) · [pffft_double.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-281) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39841)
+Source: [pffft_double.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-280) · [LMX adapter: math.lm2:39840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39840) · [pffft_double.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-281) · [LMX adapter: math.lm2:39840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39840)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1301,15 +1301,15 @@ PFFFT_EXPORT int pffftd_nearest_transform_size ( int N , pffft_transform_t cplx 
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_nearest_transform_size`](../math.lm2#L39461):**
+**Call shape [`pffftd_nearest_transform_size`](../math.lm2#L39460):**
 
 ```lm2
 math.transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-100) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39441)
+**Implementation in header:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-100) · [LMX adapter: math.lm2:39440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39440)
 
-Source: [pffft_double.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-288) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39441) · [pffft_double.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-292) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39441)
+Source: [pffft_double.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-288) · [LMX adapter: math.lm2:39440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39440) · [pffft_double.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-292) · [LMX adapter: math.lm2:39440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39440)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1334,15 +1334,15 @@ PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transfo
 
 **Native result:** `PFFFTD_Setup *`.
 
-**Call shape [`pffftd_new_setup`](../math.lm2#L39423):**
+**Call shape [`pffftd_new_setup`](../math.lm2#L39422):**
 
 ```lm2
 math.transform\pffft\pffftd_new_setup(input_N input_transform)
 ```
 
-**Implementation in header:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2147) · [LMX adapter: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39414)
+**Implementation in header:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2147) · [LMX adapter: math.lm2:39413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39413)
 
-Source: [pffft_double.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-134) · [LMX adapter: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39414) · [pffft_double.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-139) · [LMX adapter: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39414)
+Source: [pffft_double.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-134) · [LMX adapter: math.lm2:39413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39413) · [pffft_double.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-139) · [LMX adapter: math.lm2:39413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39413)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1366,7 +1366,7 @@ PFFFT_EXPORT int pffftd_next_power_of_two ( int N )
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_next_power_of_two`](../math.lm2#L39368):**
+**Call shape [`pffftd_next_power_of_two`](../math.lm2#L39367):**
 
 ```lm2
 math.transform\pffft\pffftd_next_power_of_two(input_N)
@@ -1389,7 +1389,7 @@ The result is 1,024. Padding the block takes 24 zeros.
 
 **C implementation:** [pffft_common.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-54)
 
-Source: [pffft_double.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-297) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39344) · [pffft_double.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-300) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39344)
+Source: [pffft_double.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-297) · [LMX adapter: math.lm2:39343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39343) · [pffft_double.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-300) · [LMX adapter: math.lm2:39343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39343)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1467,7 +1467,7 @@ PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double *
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_transform`](../math.lm2#L39636):**
+**Call shape [`pffftd_transform`](../math.lm2#L39635):**
 
 ```lm2
 math.transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
@@ -1490,9 +1490,9 @@ input and output may alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3026) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39619)
+**Implementation in header:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3026) · [LMX adapter: math.lm2:39618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39618)
 
-Source: [pffft_double.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-141) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39619) · [pffft_double.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-161) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39619)
+Source: [pffft_double.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-141) · [LMX adapter: math.lm2:39618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39618) · [pffft_double.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-161) · [LMX adapter: math.lm2:39618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39618)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1518,7 +1518,7 @@ PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const 
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_transform_ordered`](../math.lm2#L39649):**
+**Call shape [`pffftd_transform_ordered`](../math.lm2#L39648):**
 
 ```lm2
 math.transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -1531,9 +1531,9 @@ input and output may alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3030) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39619)
+**Implementation in header:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3030) · [LMX adapter: math.lm2:39618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39618)
 
-Source: [pffft_double.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-163) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39619) · [pffft_double.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-170) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39619)
+Source: [pffft_double.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-163) · [LMX adapter: math.lm2:39618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39618) · [pffft_double.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-170) · [LMX adapter: math.lm2:39618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39618)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1560,7 +1560,7 @@ PFFFT_EXPORT int pffftd_zconvert_zp ( const PFFFTD_Setup * setup , const double 
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_zconvert_zp`](../math.lm2#L39595):**
+**Call shape [`pffftd_zconvert_zp`](../math.lm2#L39594):**
 
 ```lm2
 math.transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -1587,9 +1587,9 @@ PFFFT_REAL.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2774) · [LMX adapter: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39578)
+**Implementation in header:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2774) · [LMX adapter: math.lm2:39577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39577)
 
-Source: [pffft_double.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-228) · [LMX adapter: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39578) · [pffft_double.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-253) · [LMX adapter: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39578)
+Source: [pffft_double.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-228) · [LMX adapter: math.lm2:39577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39577) · [pffft_double.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-253) · [LMX adapter: math.lm2:39577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39577)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1614,7 +1614,7 @@ PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double *
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_zconvolve`](../math.lm2#L39500):**
+**Call shape [`pffftd_zconvolve`](../math.lm2#L39499):**
 
 ```lm2
 math.transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -1629,9 +1629,9 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2723) · [LMX adapter: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39486)
+**Implementation in header:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2723) · [LMX adapter: math.lm2:39485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39485)
 
-Source: [pffft_double.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-214) · [LMX adapter: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39486) · [pffft_double.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-226) · [LMX adapter: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39486)
+Source: [pffft_double.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-214) · [LMX adapter: math.lm2:39485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39485) · [pffft_double.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-226) · [LMX adapter: math.lm2:39485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39485)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1657,7 +1657,7 @@ PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , con
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_zconvolve_accumulate`](../math.lm2#L39541):**
+**Call shape [`pffftd_zconvolve_accumulate`](../math.lm2#L39540):**
 
 ```lm2
 math.transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1672,9 +1672,9 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2619) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39525)
+**Implementation in header:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2619) · [LMX adapter: math.lm2:39524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39524)
 
-Source: [pffft_double.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-186) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39525) · [pffft_double.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-198) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39525)
+Source: [pffft_double.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-186) · [LMX adapter: math.lm2:39524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39524) · [pffft_double.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-198) · [LMX adapter: math.lm2:39524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39524)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1702,7 +1702,7 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup
 
 **Native result:** `void PFFFT_DEPRECATED`.
 
-**Call shape [`pffftd_zconvolve_no_accu`](../math.lm2#L39573):**
+**Call shape [`pffftd_zconvolve_no_accu`](../math.lm2#L39572):**
 
 ```lm2
 math.transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1717,7 +1717,7 @@ deprecated synonym for pffftd_zconvolve_scale() -- kept for ABI compatibility
 
 **C implementation:** [pffft_double.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=en#line-151)
 
-Source: [pffft_double.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=en#line-150) · [pffft_double.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-269) · [LMX adapter: math.lm2:39559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39559) · [pffft_double.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-272) · [LMX adapter: math.lm2:39559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39559)
+Source: [pffft_double.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=en#line-150) · [pffft_double.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-269) · [LMX adapter: math.lm2:39558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39558) · [pffft_double.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-272) · [LMX adapter: math.lm2:39558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39558)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1743,7 +1743,7 @@ PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const do
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_zconvolve_scale`](../math.lm2#L39555):**
+**Call shape [`pffftd_zconvolve_scale`](../math.lm2#L39554):**
 
 ```lm2
 math.transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1758,9 +1758,9 @@ The dft_a, dft_b and dft_ab pointers may alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2671) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39525)
+**Implementation in header:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2671) · [LMX adapter: math.lm2:39524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39524)
 
-Source: [pffft_double.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-200) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39525) · [pffft_double.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-212) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39525)
+Source: [pffft_double.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-200) · [LMX adapter: math.lm2:39524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39524) · [pffft_double.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-212) · [LMX adapter: math.lm2:39524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39524)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1787,7 +1787,7 @@ PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double
 
 **Native result:** `int`.
 
-**Call shape [`pffftd_zconvolve_zp`](../math.lm2#L39520):**
+**Call shape [`pffftd_zconvolve_zp`](../math.lm2#L39519):**
 
 ```lm2
 math.transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -1801,9 +1801,9 @@ PFFFT_REAL.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2812) · [LMX adapter: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39504)
+**Implementation in header:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2812) · [LMX adapter: math.lm2:39503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39503)
 
-Source: [pffft_double.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-255) · [LMX adapter: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39504) · [pffft_double.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-267) · [LMX adapter: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39504)
+Source: [pffft_double.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-255) · [LMX adapter: math.lm2:39503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39503) · [pffft_double.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-267) · [LMX adapter: math.lm2:39503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39503)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
@@ -1828,7 +1828,7 @@ PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * 
 
 **Native result:** `void`.
 
-**Call shape [`pffftd_zreorder`](../math.lm2#L39614):**
+**Call shape [`pffftd_zreorder`](../math.lm2#L39613):**
 
 ```lm2
 math.transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
@@ -1846,8 +1846,8 @@ input and output should not alias.
 
 </details>
 
-**Implementation in header:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2243) · [LMX adapter: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39600)
+**Implementation in header:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2243) · [LMX adapter: math.lm2:39599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39599)
 
-Source: [pffft_double.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-172) · [LMX adapter: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39600) · [pffft_double.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-184) · [LMX adapter: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39600)
+Source: [pffft_double.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-172) · [LMX adapter: math.lm2:39599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39599) · [pffft_double.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=en#line-184) · [LMX adapter: math.lm2:39599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39599)
 
 [Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)

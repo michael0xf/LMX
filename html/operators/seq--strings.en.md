@@ -10,11 +10,11 @@ Group: `seq`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| klib | [Help](../../docs/core_catalog/bindings/base_klib.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_klib.md#example) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L2471) | Containers, hash tables, strings, sorting and numerical utilities. |
-| STC | [Help](../../docs/core_catalog/bindings/base_stc.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stc.md#example) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L5666) | Typed containers, strings, views and regular expressions. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L12) | Arrays, tables and hash tables associated with APR memory pools. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L4956) | Typed property tables, sorting and element lookup. |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L4772) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| klib | [Help](../../docs/core_catalog/bindings/base_klib.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_klib.md#example) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L2470) | Containers, hash tables, strings, sorting and numerical utilities. |
+| STC | [Help](../../docs/core_catalog/bindings/base_stc.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_stc.md#example) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L5665) | Typed containers, strings, views and regular expressions. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L11) | Arrays, tables and hash tables associated with APR memory pools. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L4955) | Typed property tables, sorting and element lookup. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/seq.lm2#L4771) | Reading and writing scientific arrays, dimensions, variables and metadata. |
 
 <a id="purpose-strings"></a>
 ## String sequences
@@ -29,19 +29,19 @@ A string view describes a range without copying, while a mutable string owns its
 | `sv`, `zs`, `str`, `x`, `y`, `self`, `it`, `sv1` | String views, a searched string/substring and separator. A view refers to source bytes, which must remain valid while it is used. |
 | `u8pos`, `pos`, `u8len`, `len`, `n`, `p1`, `p2` | Slice position/length. U8pos/u8len counts UTF-8 code points, while ordinary view positions select byte ranges; p1/p2 supplies boundaries. |
 
-- [`seq.csview_advance`](../../docs/core_catalog/bindings/seq.lm2#L6177)
+- [`seq.csview_advance`](../../docs/core_catalog/bindings/seq.lm2#L6176)
 
   csview is a non-zero-terminated string view.
 
-  **Call shape [`csview_advance`](../../docs/core_catalog/bindings/seq.lm2#L6177):**
+  **Call shape [`csview_advance`](../../docs/core_catalog/bindings/seq.lm2#L6176):**
 
   ```lm2
   seq.stc\csview_advance(input_it input_u8pos)
   ```
 
-  **Implementation in header:** [csview.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-183) · [LMX adapter: seq.lm2:6169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6169)
+  **Implementation in header:** [csview.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-183) · [LMX adapter: seq.lm2:6168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6168)
 
-  Source: [csview.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-23) · [LMX adapter: seq.lm2:6169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6169) · [csview.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-36) · [LMX adapter: seq.lm2:6169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6169)
+  Source: [csview.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-23) · [LMX adapter: seq.lm2:6168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6168) · [csview.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-36) · [LMX adapter: seq.lm2:6168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_d73ba06d5a316230).
 
@@ -49,19 +49,19 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_begin`](../../docs/core_catalog/bindings/seq.lm2#L6798)
+- [`seq.csview_begin`](../../docs/core_catalog/bindings/seq.lm2#L6797)
 
   utf8 iterator
 
-  **Call shape [`csview_begin`](../../docs/core_catalog/bindings/seq.lm2#L6798):**
+  **Call shape [`csview_begin`](../../docs/core_catalog/bindings/seq.lm2#L6797):**
 
   ```lm2
   seq.stc\csview_begin(input_self)
   ```
 
-  **Implementation in header:** [csview.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-109) · [LMX adapter: seq.lm2:6792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6792)
+  **Implementation in header:** [csview.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-109) · [LMX adapter: seq.lm2:6791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6791)
 
-  Source: [csview.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-108) · [LMX adapter: seq.lm2:6792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6792) · [csview.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-109) · [LMX adapter: seq.lm2:6792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6792)
+  Source: [csview.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-108) · [LMX adapter: seq.lm2:6791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6791) · [csview.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-109) · [LMX adapter: seq.lm2:6791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6791)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_3d136fae3eabdd3e).
 
@@ -69,17 +69,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6954)
+- [`seq.csview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6953)
 
-  **Call shape [`csview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6954):**
+  **Call shape [`csview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6953):**
 
   ```lm2
   seq.stc\csview_clear(input_self)
   ```
 
-  **Implementation in header:** [csview.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-48) · [LMX adapter: seq.lm2:6950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6950)
+  **Implementation in header:** [csview.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-48) · [LMX adapter: seq.lm2:6949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6949)
 
-  Source: [csview.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-48) · [LMX adapter: seq.lm2:6950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6950)
+  Source: [csview.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-48) · [LMX adapter: seq.lm2:6949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6949)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_01bb36a15bdac590).
 
@@ -87,19 +87,19 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L6823)
+- [`seq.csview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L6822)
 
   ---- Container helper functions ----
 
-  **Call shape [`csview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L6823):**
+  **Call shape [`csview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L6822):**
 
   ```lm2
   seq.stc\csview_cmp(input_x input_y)
   ```
 
-  **Implementation in header:** [csview.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-143) · [LMX adapter: seq.lm2:6816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6816)
+  **Implementation in header:** [csview.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-143) · [LMX adapter: seq.lm2:6815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6815)
 
-  Source: [csview.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-141) · [LMX adapter: seq.lm2:6816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6816) · [csview.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-143) · [LMX adapter: seq.lm2:6816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6816)
+  Source: [csview.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-141) · [LMX adapter: seq.lm2:6815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6815) · [csview.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-143) · [LMX adapter: seq.lm2:6815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_4b3d9d7666f1931d).
 
@@ -107,17 +107,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6031)
+- [`seq.csview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6030)
 
-  **Call shape [`csview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6031):**
+  **Call shape [`csview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6030):**
 
   ```lm2
   seq.stc\csview_contains(input_sv input_str)
   ```
 
-  **Implementation in header:** [csview.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-69) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  **Implementation in header:** [csview.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-69) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
-  Source: [csview.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-69) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  Source: [csview.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-69) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_d3f2372a5a2fcf13).
 
@@ -125,17 +125,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_end`](../../docs/core_catalog/bindings/seq.lm2#L6803)
+- [`seq.csview_end`](../../docs/core_catalog/bindings/seq.lm2#L6802)
 
-  **Call shape [`csview_end`](../../docs/core_catalog/bindings/seq.lm2#L6803):**
+  **Call shape [`csview_end`](../../docs/core_catalog/bindings/seq.lm2#L6802):**
 
   ```lm2
   seq.stc\csview_end(input_self)
   ```
 
-  **Implementation in header:** [csview.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-114) · [LMX adapter: seq.lm2:6792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6792)
+  **Implementation in header:** [csview.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-114) · [LMX adapter: seq.lm2:6791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6791)
 
-  Source: [csview.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-114) · [LMX adapter: seq.lm2:6792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6792)
+  Source: [csview.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-114) · [LMX adapter: seq.lm2:6791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6791)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_5d64417bf3d54354).
 
@@ -143,17 +143,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6037)
+- [`seq.csview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6036)
 
-  **Call shape [`csview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6037):**
+  **Call shape [`csview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6036):**
 
   ```lm2
   seq.stc\csview_ends_with(input_sv input_str)
   ```
 
-  **Implementation in header:** [csview.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-77) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  **Implementation in header:** [csview.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-77) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
-  Source: [csview.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-77) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  Source: [csview.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-77) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_ff9bba2b0e0578f8).
 
@@ -161,17 +161,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_eq`](../../docs/core_catalog/bindings/seq.lm2#L6839)
+- [`seq.csview_eq`](../../docs/core_catalog/bindings/seq.lm2#L6838)
 
-  **Call shape [`csview_eq`](../../docs/core_catalog/bindings/seq.lm2#L6839):**
+  **Call shape [`csview_eq`](../../docs/core_catalog/bindings/seq.lm2#L6838):**
 
   ```lm2
   seq.stc\csview_eq(input_x input_y)
   ```
 
-  **Implementation in header:** [csview.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-149) · [LMX adapter: seq.lm2:6833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6833)
+  **Implementation in header:** [csview.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-149) · [LMX adapter: seq.lm2:6832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6832)
 
-  Source: [csview.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-149) · [LMX adapter: seq.lm2:6833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6833)
+  Source: [csview.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-149) · [LMX adapter: seq.lm2:6832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6832)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_15ed5985ac226be1).
 
@@ -179,17 +179,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6043)
+- [`seq.csview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6042)
 
-  **Call shape [`csview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6043):**
+  **Call shape [`csview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6042):**
 
   ```lm2
   seq.stc\csview_equals(input_sv input_str)
   ```
 
-  **Implementation in header:** [csview.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-55) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  **Implementation in header:** [csview.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-55) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
-  Source: [csview.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-55) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  Source: [csview.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-55) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_04ddced93b6bd8e3).
 
@@ -197,17 +197,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_equals_sv`](../../docs/core_catalog/bindings/seq.lm2#L5764)
+- [`seq.csview_equals_sv`](../../docs/core_catalog/bindings/seq.lm2#L5763)
 
-  **Call shape [`csview_equals_sv`](../../docs/core_catalog/bindings/seq.lm2#L5764):**
+  **Call shape [`csview_equals_sv`](../../docs/core_catalog/bindings/seq.lm2#L5763):**
 
   ```lm2
   seq.stc\csview_equals_sv(input_sv1 input_sv2)
   ```
 
-  **Implementation in header:** [csview.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-52) · [LMX adapter: seq.lm2:5758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5758)
+  **Implementation in header:** [csview.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-52) · [LMX adapter: seq.lm2:5757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5757)
 
-  Source: [csview.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-52) · [LMX adapter: seq.lm2:5758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5758)
+  Source: [csview.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-52) · [LMX adapter: seq.lm2:5757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5757)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_24e075150bf3ea2e).
 
@@ -215,17 +215,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_find`](../../docs/core_catalog/bindings/seq.lm2#L6020)
+- [`seq.csview_find`](../../docs/core_catalog/bindings/seq.lm2#L6019)
 
-  **Call shape [`csview_find`](../../docs/core_catalog/bindings/seq.lm2#L6020):**
+  **Call shape [`csview_find`](../../docs/core_catalog/bindings/seq.lm2#L6019):**
 
   ```lm2
   seq.stc\csview_find(input_sv input_str)
   ```
 
-  **Implementation in header:** [csview.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-66) · [LMX adapter: seq.lm2:6013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6013)
+  **Implementation in header:** [csview.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-66) · [LMX adapter: seq.lm2:6012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6012)
 
-  Source: [csview.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-66) · [LMX adapter: seq.lm2:6013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6013)
+  Source: [csview.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-66) · [LMX adapter: seq.lm2:6012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6012)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_20db4cab7d6d259c).
 
@@ -233,17 +233,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_find_sv`](../../docs/core_catalog/bindings/seq.lm2#L5781)
+- [`seq.csview_find_sv`](../../docs/core_catalog/bindings/seq.lm2#L5780)
 
-  **Call shape [`csview_find_sv`](../../docs/core_catalog/bindings/seq.lm2#L5781):**
+  **Call shape [`csview_find_sv`](../../docs/core_catalog/bindings/seq.lm2#L5780):**
 
   ```lm2
   seq.stc\csview_find_sv(input_sv input_search)
   ```
 
-  **Implementation in header:** [csview.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-61) · [LMX adapter: seq.lm2:5775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5775)
+  **Implementation in header:** [csview.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-61) · [LMX adapter: seq.lm2:5774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5774)
 
-  Source: [csview.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-61) · [LMX adapter: seq.lm2:5775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5775)
+  Source: [csview.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-61) · [LMX adapter: seq.lm2:5774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_1e7e1084a18d279c).
 
@@ -251,17 +251,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_from`](../../docs/core_catalog/bindings/seq.lm2#L5715)
+- [`seq.csview_from`](../../docs/core_catalog/bindings/seq.lm2#L5714)
 
-  **Call shape [`csview_from`](../../docs/core_catalog/bindings/seq.lm2#L5715):**
+  **Call shape [`csview_from`](../../docs/core_catalog/bindings/seq.lm2#L5714):**
 
   ```lm2
   seq.stc\csview_from(input_str)
   ```
 
-  **Implementation in header:** [csview.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-43) · [LMX adapter: seq.lm2:5710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5710)
+  **Implementation in header:** [csview.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-43) · [LMX adapter: seq.lm2:5709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5709)
 
-  Source: [csview.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-43) · [LMX adapter: seq.lm2:5710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5710)
+  Source: [csview.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-43) · [LMX adapter: seq.lm2:5709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5709)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_5d176f98dd5ad980).
 
@@ -269,17 +269,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L6829)
+- [`seq.csview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L6828)
 
-  **Call shape [`csview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L6829):**
+  **Call shape [`csview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L6828):**
 
   ```lm2
   seq.stc\csview_icmp(input_x input_y)
   ```
 
-  **Implementation in header:** [csview.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-163) · [LMX adapter: seq.lm2:6816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6816)
+  **Implementation in header:** [csview.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-163) · [LMX adapter: seq.lm2:6815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6815)
 
-  Source: [csview.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-163) · [LMX adapter: seq.lm2:6816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6816)
+  Source: [csview.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-163) · [LMX adapter: seq.lm2:6815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_fa601d4c0760af48).
 
@@ -287,17 +287,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6049)
+- [`seq.csview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6048)
 
-  **Call shape [`csview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6049):**
+  **Call shape [`csview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6048):**
 
   ```lm2
   seq.stc\csview_iends_with(input_sv input_str)
   ```
 
-  **Implementation in header:** [csview.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-171) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  **Implementation in header:** [csview.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-171) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
-  Source: [csview.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-171) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  Source: [csview.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-171) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_cc02524c840fca3a).
 
@@ -305,17 +305,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L6845)
+- [`seq.csview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L6844)
 
-  **Call shape [`csview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L6845):**
+  **Call shape [`csview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L6844):**
 
   ```lm2
   seq.stc\csview_ieq(input_x input_y)
   ```
 
-  **Implementation in header:** [csview.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-160) · [LMX adapter: seq.lm2:6833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6833)
+  **Implementation in header:** [csview.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-160) · [LMX adapter: seq.lm2:6832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6832)
 
-  Source: [csview.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-160) · [LMX adapter: seq.lm2:6833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6833)
+  Source: [csview.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-160) · [LMX adapter: seq.lm2:6832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6832)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_d9b68960329e4183).
 
@@ -323,17 +323,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6055)
+- [`seq.csview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6054)
 
-  **Call shape [`csview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6055):**
+  **Call shape [`csview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6054):**
 
   ```lm2
   seq.stc\csview_iequals(input_sv input_str)
   ```
 
-  **Implementation in header:** [csview.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-157) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  **Implementation in header:** [csview.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-157) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
-  Source: [csview.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-157) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  Source: [csview.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-157) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_0c8577a3577edfec).
 
@@ -341,19 +341,19 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_iequals_sv`](../../docs/core_catalog/bindings/seq.lm2#L5771)
+- [`seq.csview_iequals_sv`](../../docs/core_catalog/bindings/seq.lm2#L5770)
 
   ---- case insensitive ----
 
-  **Call shape [`csview_iequals_sv`](../../docs/core_catalog/bindings/seq.lm2#L5771):**
+  **Call shape [`csview_iequals_sv`](../../docs/core_catalog/bindings/seq.lm2#L5770):**
 
   ```lm2
   seq.stc\csview_iequals_sv(input_sv1 input_sv2)
   ```
 
-  **Implementation in header:** [csview.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-154) · [LMX adapter: seq.lm2:5758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5758)
+  **Implementation in header:** [csview.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-154) · [LMX adapter: seq.lm2:5757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5757)
 
-  Source: [csview.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-152) · [LMX adapter: seq.lm2:5758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5758) · [csview.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-154) · [LMX adapter: seq.lm2:5758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5758)
+  Source: [csview.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-152) · [LMX adapter: seq.lm2:5757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5757) · [csview.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-154) · [LMX adapter: seq.lm2:5757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5757)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_3f771b71a4b7c883).
 
@@ -361,17 +361,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L5804)
+- [`seq.csview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L5803)
 
-  **Call shape [`csview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L5804):**
+  **Call shape [`csview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L5803):**
 
   ```lm2
   seq.stc\csview_is_empty(input_sv)
   ```
 
-  **Implementation in header:** [csview.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-50) · [LMX adapter: seq.lm2:5799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5799)
+  **Implementation in header:** [csview.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-50) · [LMX adapter: seq.lm2:5798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5798)
 
-  Source: [csview.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-50) · [LMX adapter: seq.lm2:5799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5799)
+  Source: [csview.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-50) · [LMX adapter: seq.lm2:5798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5798)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_b4c9b43d9ca46063).
 
@@ -379,17 +379,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6061)
+- [`seq.csview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6060)
 
-  **Call shape [`csview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6061):**
+  **Call shape [`csview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6060):**
 
   ```lm2
   seq.stc\csview_istarts_with(input_sv input_str)
   ```
 
-  **Implementation in header:** [csview.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-166) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  **Implementation in header:** [csview.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-166) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
-  Source: [csview.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-166) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  Source: [csview.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-166) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_657acf5241be31c7).
 
@@ -397,17 +397,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_next`](../../docs/core_catalog/bindings/seq.lm2#L6963)
+- [`seq.csview_next`](../../docs/core_catalog/bindings/seq.lm2#L6962)
 
-  **Call shape [`csview_next`](../../docs/core_catalog/bindings/seq.lm2#L6963):**
+  **Call shape [`csview_next`](../../docs/core_catalog/bindings/seq.lm2#L6962):**
 
   ```lm2
   seq.stc\csview_next(input_it)
   ```
 
-  **Implementation in header:** [csview.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-117) · [LMX adapter: seq.lm2:6959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6959)
+  **Implementation in header:** [csview.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-117) · [LMX adapter: seq.lm2:6958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6958)
 
-  Source: [csview.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-117) · [LMX adapter: seq.lm2:6959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6959)
+  Source: [csview.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-117) · [LMX adapter: seq.lm2:6958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6958)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_b872d8deb60c3d3c).
 
@@ -415,9 +415,9 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_size`](../../docs/core_catalog/bindings/seq.lm2#L5790)
+- [`seq.csview_size`](../../docs/core_catalog/bindings/seq.lm2#L5789)
 
-  **Call shape [`csview_size`](../../docs/core_catalog/bindings/seq.lm2#L5790):**
+  **Call shape [`csview_size`](../../docs/core_catalog/bindings/seq.lm2#L5789):**
 
   ```lm2
   seq.stc\csview_size(input_sv)
@@ -438,9 +438,9 @@ A string view describes a range without copying, while a mutable string owns its
 
   Calling `run` yields a `isize` value that another method of the same input type can receive.
 
-  **Implementation in header:** [csview.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-49) · [LMX adapter: seq.lm2:5785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5785)
+  **Implementation in header:** [csview.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-49) · [LMX adapter: seq.lm2:5784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5784)
 
-  Source: [csview.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-49) · [LMX adapter: seq.lm2:5785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5785)
+  Source: [csview.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-49) · [LMX adapter: seq.lm2:5784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5784)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_b94c8d68fe07fb64).
 
@@ -448,17 +448,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_slice`](../../docs/core_catalog/bindings/seq.lm2#L6128)
+- [`seq.csview_slice`](../../docs/core_catalog/bindings/seq.lm2#L6127)
 
-  **Call shape [`csview_slice`](../../docs/core_catalog/bindings/seq.lm2#L6128):**
+  **Call shape [`csview_slice`](../../docs/core_catalog/bindings/seq.lm2#L6127):**
 
   ```lm2
   seq.stc\csview_slice(input_sv input_p1 input_p2)
   ```
 
-  **Implementation in header:** [csview.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-89) · [LMX adapter: seq.lm2:6120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6120)
+  **Implementation in header:** [csview.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-89) · [LMX adapter: seq.lm2:6119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6119)
 
-  Source: [csview.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-89) · [LMX adapter: seq.lm2:6120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6120)
+  Source: [csview.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-89) · [LMX adapter: seq.lm2:6119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_387e1b17e88b626b).
 
@@ -466,17 +466,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6067)
+- [`seq.csview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6066)
 
-  **Call shape [`csview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6067):**
+  **Call shape [`csview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6066):**
 
   ```lm2
   seq.stc\csview_starts_with(input_sv input_str)
   ```
 
-  **Implementation in header:** [csview.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-72) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  **Implementation in header:** [csview.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-72) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
-  Source: [csview.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-72) · [LMX adapter: seq.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6024)
+  Source: [csview.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-72) · [LMX adapter: seq.lm2:6023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_275877dc7eb8208f).
 
@@ -484,17 +484,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_subview`](../../docs/core_catalog/bindings/seq.lm2#L6140)
+- [`seq.csview_subview`](../../docs/core_catalog/bindings/seq.lm2#L6139)
 
-  **Call shape [`csview_subview`](../../docs/core_catalog/bindings/seq.lm2#L6140):**
+  **Call shape [`csview_subview`](../../docs/core_catalog/bindings/seq.lm2#L6139):**
 
   ```lm2
   seq.stc\csview_subview(input_sv input_pos input_len)
   ```
 
-  **Implementation in header:** [csview.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-82) · [LMX adapter: seq.lm2:6132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6132)
+  **Implementation in header:** [csview.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-82) · [LMX adapter: seq.lm2:6131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6131)
 
-  Source: [csview.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-82) · [LMX adapter: seq.lm2:6132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6132)
+  Source: [csview.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-82) · [LMX adapter: seq.lm2:6131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_752c9c7fd337df97).
 
@@ -502,17 +502,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_subview_pro`](../../docs/core_catalog/bindings/seq.lm2#L6152)
+- [`seq.csview_subview_pro`](../../docs/core_catalog/bindings/seq.lm2#L6151)
 
-  **Call shape [`csview_subview_pro`](../../docs/core_catalog/bindings/seq.lm2#L6152):**
+  **Call shape [`csview_subview_pro`](../../docs/core_catalog/bindings/seq.lm2#L6151):**
 
   ```lm2
   seq.stc\csview_subview_pro(input_sv input_pos input_n)
   ```
 
-  **Implementation in header:** [csview.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-193) · [LMX adapter: seq.lm2:6144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6144)
+  **Implementation in header:** [csview.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-193) · [LMX adapter: seq.lm2:6143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6143)
 
-  Source: [csview.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-37) · [LMX adapter: seq.lm2:6144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6144)
+  Source: [csview.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-37) · [LMX adapter: seq.lm2:6143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_583fb1001eb866f5).
 
@@ -520,17 +520,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6093)
+- [`seq.csview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6092)
 
-  **Call shape [`csview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6093):**
+  **Call shape [`csview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6092):**
 
   ```lm2
   seq.stc\csview_tail(input_sv input_len)
   ```
 
-  **Implementation in header:** [csview.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-105) · [LMX adapter: seq.lm2:6086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6086)
+  **Implementation in header:** [csview.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-105) · [LMX adapter: seq.lm2:6085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6085)
 
-  Source: [csview.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-105) · [LMX adapter: seq.lm2:6086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6086)
+  Source: [csview.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-105) · [LMX adapter: seq.lm2:6085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6085)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_aa7872e77a77c67f).
 
@@ -538,17 +538,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_token`](../../docs/core_catalog/bindings/seq.lm2#L6081)
+- [`seq.csview_token`](../../docs/core_catalog/bindings/seq.lm2#L6080)
 
-  **Call shape [`csview_token`](../../docs/core_catalog/bindings/seq.lm2#L6081):**
+  **Call shape [`csview_token`](../../docs/core_catalog/bindings/seq.lm2#L6080):**
 
   ```lm2
   seq.stc\csview_token(input_sv input_sep input_pos)
   ```
 
-  **Implementation in header:** [csview.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-204) · [LMX adapter: seq.lm2:6072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6072)
+  **Implementation in header:** [csview.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-204) · [LMX adapter: seq.lm2:6071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6071)
 
-  Source: [csview.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-38) · [LMX adapter: seq.lm2:6072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6072)
+  Source: [csview.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-38) · [LMX adapter: seq.lm2:6071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6071)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_5fce2c51790b68de).
 
@@ -556,17 +556,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_trim`](../../docs/core_catalog/bindings/seq.lm2#L5744)
+- [`seq.csview_trim`](../../docs/core_catalog/bindings/seq.lm2#L5743)
 
-  **Call shape [`csview_trim`](../../docs/core_catalog/bindings/seq.lm2#L5744):**
+  **Call shape [`csview_trim`](../../docs/core_catalog/bindings/seq.lm2#L5743):**
 
   ```lm2
   seq.stc\csview_trim(input_sv)
   ```
 
-  **Implementation in header:** [csview.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-102) · [LMX adapter: seq.lm2:5739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5739)
+  **Implementation in header:** [csview.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-102) · [LMX adapter: seq.lm2:5738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5738)
 
-  Source: [csview.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-102) · [LMX adapter: seq.lm2:5739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5739)
+  Source: [csview.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-102) · [LMX adapter: seq.lm2:5738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_aec28bc82f1ddabd).
 
@@ -589,11 +589,11 @@ A string view describes a range without copying, while a mutable string owns its
           input :[]char "  color=blue  \0"
           text :seq.stc\csview seq.csview_trim(seq.csview_from(@input[0]))
           split :seq.stc\isize seq.csview_find(text, "=")
-          Standard\assert(split = 5)
+          standard.assert(split = 5)
           value :seq.stc\csview seq.csview_subview(text, split + 1, text\size - split - 1)
-          Standard\assert(value\size = 4 && seq.csview_equals(value, "blue"))
-          Standard\assert(Standard\strcmp(@input[0], "  color=blue  ") = 0)
-          Standard\puts("color: blue")
+          standard.assert(value\size = 4 && seq.csview_equals(value, "blue"))
+          standard.assert(standard.strcmp(@input[0], "  color=blue  ") = 0)
+          standard.puts("color: blue")
           return: 0
   ```
 
@@ -601,17 +601,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_stc_string_view.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_stc_string_view.lm3&lang=en&ref=main#line-1)
 
-- [`seq.csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L5749)
+- [`seq.csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L5748)
 
-  **Call shape [`csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L5749):**
+  **Call shape [`csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L5748):**
 
   ```lm2
   seq.stc\csview_trim_end(input_sv)
   ```
 
-  **Implementation in header:** [csview.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-99) · [LMX adapter: seq.lm2:5739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5739)
+  **Implementation in header:** [csview.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-99) · [LMX adapter: seq.lm2:5738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5738)
 
-  Source: [csview.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-99) · [LMX adapter: seq.lm2:5739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5739)
+  Source: [csview.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-99) · [LMX adapter: seq.lm2:5738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_213874c493ba56e7).
 
@@ -619,17 +619,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_trim_start`](../../docs/core_catalog/bindings/seq.lm2#L5754)
+- [`seq.csview_trim_start`](../../docs/core_catalog/bindings/seq.lm2#L5753)
 
-  **Call shape [`csview_trim_start`](../../docs/core_catalog/bindings/seq.lm2#L5754):**
+  **Call shape [`csview_trim_start`](../../docs/core_catalog/bindings/seq.lm2#L5753):**
 
   ```lm2
   seq.stc\csview_trim_start(input_sv)
   ```
 
-  **Implementation in header:** [csview.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-96) · [LMX adapter: seq.lm2:5739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5739)
+  **Implementation in header:** [csview.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-96) · [LMX adapter: seq.lm2:5738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5738)
 
-  Source: [csview.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-96) · [LMX adapter: seq.lm2:5739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5739)
+  Source: [csview.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-96) · [LMX adapter: seq.lm2:5738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_c326b2858b44109e).
 
@@ -637,17 +637,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6115)
+- [`seq.csview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6114)
 
-  **Call shape [`csview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6115):**
+  **Call shape [`csview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6114):**
 
   ```lm2
   seq.stc\csview_u8_at(input_sv input_u8pos)
   ```
 
-  **Implementation in header:** [csview.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-231) · [LMX adapter: seq.lm2:6108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6108)
+  **Implementation in header:** [csview.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-231) · [LMX adapter: seq.lm2:6107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6107)
 
-  Source: [csview.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-41) · [LMX adapter: seq.lm2:6108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6108)
+  Source: [csview.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-41) · [LMX adapter: seq.lm2:6107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_0e643c6b67ea4204).
 
@@ -655,19 +655,19 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_u8_from`](../../docs/core_catalog/bindings/seq.lm2#L5965)
+- [`seq.csview_u8_from`](../../docs/core_catalog/bindings/seq.lm2#L5964)
 
   utf8
 
-  **Call shape [`csview_u8_from`](../../docs/core_catalog/bindings/seq.lm2#L5965):**
+  **Call shape [`csview_u8_from`](../../docs/core_catalog/bindings/seq.lm2#L5964):**
 
   ```lm2
   seq.stc\csview_u8_from(input_str input_u8pos input_u8len)
   ```
 
-  **Implementation in header:** [csview.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-124) · [LMX adapter: seq.lm2:5956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5956)
+  **Implementation in header:** [csview.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-124) · [LMX adapter: seq.lm2:5955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5955)
 
-  Source: [csview.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-123) · [LMX adapter: seq.lm2:5956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5956) · [csview.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-124) · [LMX adapter: seq.lm2:5956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5956)
+  Source: [csview.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-123) · [LMX adapter: seq.lm2:5955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5955) · [csview.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-124) · [LMX adapter: seq.lm2:5955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5955)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_745660c36cb4cebd).
 
@@ -675,17 +675,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L5795)
+- [`seq.csview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L5794)
 
-  **Call shape [`csview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L5795):**
+  **Call shape [`csview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L5794):**
 
   ```lm2
   seq.stc\csview_u8_size(input_sv)
   ```
 
-  **Implementation in header:** [csview.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-127) · [LMX adapter: seq.lm2:5785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5785)
+  **Implementation in header:** [csview.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-127) · [LMX adapter: seq.lm2:5784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5784)
 
-  Source: [csview.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-127) · [LMX adapter: seq.lm2:5785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5785)
+  Source: [csview.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-127) · [LMX adapter: seq.lm2:5784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5784)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_4a7b1db97cc467fa).
 
@@ -693,17 +693,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L6164)
+- [`seq.csview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L6163)
 
-  **Call shape [`csview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L6164):**
+  **Call shape [`csview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L6163):**
 
   ```lm2
   seq.stc\csview_u8_subview(input_sv input_u8pos input_u8len)
   ```
 
-  **Implementation in header:** [csview.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-213) · [LMX adapter: seq.lm2:6156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6156)
+  **Implementation in header:** [csview.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-213) · [LMX adapter: seq.lm2:6155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6155)
 
-  Source: [csview.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-39) · [LMX adapter: seq.lm2:6156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6156)
+  Source: [csview.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-39) · [LMX adapter: seq.lm2:6155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_653e4eea2dc7f258).
 
@@ -711,17 +711,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6104)
+- [`seq.csview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6103)
 
-  **Call shape [`csview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6104):**
+  **Call shape [`csview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6103):**
 
   ```lm2
   seq.stc\csview_u8_tail(input_sv input_u8len)
   ```
 
-  **Implementation in header:** [csview.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-223) · [LMX adapter: seq.lm2:6097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6097)
+  **Implementation in header:** [csview.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-223) · [LMX adapter: seq.lm2:6096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6096)
 
-  Source: [csview.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-40) · [LMX adapter: seq.lm2:6097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6097)
+  Source: [csview.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-40) · [LMX adapter: seq.lm2:6096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6096)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_0b3dbbcd329b9350).
 
@@ -729,17 +729,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L5809)
+- [`seq.csview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L5808)
 
-  **Call shape [`csview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L5809):**
+  **Call shape [`csview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L5808):**
 
   ```lm2
   seq.stc\csview_u8_valid(input_sv)
   ```
 
-  **Implementation in header:** [csview.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-130) · [LMX adapter: seq.lm2:5799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5799)
+  **Implementation in header:** [csview.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-130) · [LMX adapter: seq.lm2:5798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5798)
 
-  Source: [csview.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-130) · [LMX adapter: seq.lm2:5799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5799)
+  Source: [csview.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-130) · [LMX adapter: seq.lm2:5798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5798)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_1cafc644f0651393).
 
@@ -747,17 +747,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.csview_with_n`](../../docs/core_catalog/bindings/seq.lm2#L5935)
+- [`seq.csview_with_n`](../../docs/core_catalog/bindings/seq.lm2#L5934)
 
-  **Call shape [`csview_with_n`](../../docs/core_catalog/bindings/seq.lm2#L5935):**
+  **Call shape [`csview_with_n`](../../docs/core_catalog/bindings/seq.lm2#L5934):**
 
   ```lm2
   seq.stc\csview_with_n(input_str input_n)
   ```
 
-  **Implementation in header:** [csview.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-45) · [LMX adapter: seq.lm2:5928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5928)
+  **Implementation in header:** [csview.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-45) · [LMX adapter: seq.lm2:5927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5927)
 
-  Source: [csview.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-45) · [LMX adapter: seq.lm2:5928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5928)
+  Source: [csview.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=en#line-45) · [LMX adapter: seq.lm2:5927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5927)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_3e2d0ff770cd8847).
 
@@ -765,17 +765,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_advance`](../../docs/core_catalog/bindings/seq.lm2#L6672)
+- [`seq.zsview_advance`](../../docs/core_catalog/bindings/seq.lm2#L6671)
 
-  **Call shape [`zsview_advance`](../../docs/core_catalog/bindings/seq.lm2#L6672):**
+  **Call shape [`zsview_advance`](../../docs/core_catalog/bindings/seq.lm2#L6671):**
 
   ```lm2
   seq.stc\zsview_advance(input_it input_u8pos)
   ```
 
-  **Implementation in header:** [zsview.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-132) · [LMX adapter: seq.lm2:6665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6665)
+  **Implementation in header:** [zsview.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-132) · [LMX adapter: seq.lm2:6664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6664)
 
-  Source: [zsview.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-132) · [LMX adapter: seq.lm2:6665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6665)
+  Source: [zsview.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-132) · [LMX adapter: seq.lm2:6664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6664)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_aa707f0518b2dce5).
 
@@ -783,19 +783,19 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_begin`](../../docs/core_catalog/bindings/seq.lm2#L6866)
+- [`seq.zsview_begin`](../../docs/core_catalog/bindings/seq.lm2#L6865)
 
   utf8 iterator
 
-  **Call shape [`zsview_begin`](../../docs/core_catalog/bindings/seq.lm2#L6866):**
+  **Call shape [`zsview_begin`](../../docs/core_catalog/bindings/seq.lm2#L6865):**
 
   ```lm2
   seq.stc\zsview_begin(input_self)
   ```
 
-  **Implementation in header:** [zsview.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-118) · [LMX adapter: seq.lm2:6860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6860)
+  **Implementation in header:** [zsview.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-118) · [LMX adapter: seq.lm2:6859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6859)
 
-  Source: [zsview.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-116) · [LMX adapter: seq.lm2:6860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6860) · [zsview.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-118) · [LMX adapter: seq.lm2:6860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6860)
+  Source: [zsview.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-116) · [LMX adapter: seq.lm2:6859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6859) · [zsview.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-118) · [LMX adapter: seq.lm2:6859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6859)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_4bc26f6ed19700b1).
 
@@ -803,17 +803,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6992)
+- [`seq.zsview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6991)
 
-  **Call shape [`zsview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6992):**
+  **Call shape [`zsview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6991):**
 
   ```lm2
   seq.stc\zsview_clear(input_self)
   ```
 
-  **Implementation in header:** [zsview.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-40) · [LMX adapter: seq.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6988)
+  **Implementation in header:** [zsview.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-40) · [LMX adapter: seq.lm2:6987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6987)
 
-  Source: [zsview.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-40) · [LMX adapter: seq.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6988)
+  Source: [zsview.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-40) · [LMX adapter: seq.lm2:6987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_ae80b219be7f75b2).
 
@@ -821,17 +821,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L6881)
+- [`seq.zsview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L6880)
 
-  **Call shape [`zsview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L6881):**
+  **Call shape [`zsview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L6880):**
 
   ```lm2
   seq.stc\zsview_cmp(input_x input_y)
   ```
 
-  **Implementation in header:** [zsview.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-144) · [LMX adapter: seq.lm2:6875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6875)
+  **Implementation in header:** [zsview.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-144) · [LMX adapter: seq.lm2:6874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6874)
 
-  Source: [zsview.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-144) · [LMX adapter: seq.lm2:6875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6875)
+  Source: [zsview.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-144) · [LMX adapter: seq.lm2:6874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_313a8960ccc33efe).
 
@@ -839,17 +839,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6541)
+- [`seq.zsview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6540)
 
-  **Call shape [`zsview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6541):**
+  **Call shape [`zsview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6540):**
 
   ```lm2
   seq.stc\zsview_contains(input_zs input_str)
   ```
 
-  **Implementation in header:** [zsview.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-56) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  **Implementation in header:** [zsview.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-56) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
-  Source: [zsview.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-56) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  Source: [zsview.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-56) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_ddef91d1870be468).
 
@@ -857,17 +857,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_end`](../../docs/core_catalog/bindings/seq.lm2#L6871)
+- [`seq.zsview_end`](../../docs/core_catalog/bindings/seq.lm2#L6870)
 
-  **Call shape [`zsview_end`](../../docs/core_catalog/bindings/seq.lm2#L6871):**
+  **Call shape [`zsview_end`](../../docs/core_catalog/bindings/seq.lm2#L6870):**
 
   ```lm2
   seq.stc\zsview_end(input_self)
   ```
 
-  **Implementation in header:** [zsview.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-122) · [LMX adapter: seq.lm2:6860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6860)
+  **Implementation in header:** [zsview.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-122) · [LMX adapter: seq.lm2:6859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6859)
 
-  Source: [zsview.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-122) · [LMX adapter: seq.lm2:6860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6860)
+  Source: [zsview.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-122) · [LMX adapter: seq.lm2:6859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6859)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_189a69e58ea3202f).
 
@@ -875,17 +875,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6547)
+- [`seq.zsview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6546)
 
-  **Call shape [`zsview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6547):**
+  **Call shape [`zsview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6546):**
 
   ```lm2
   seq.stc\zsview_ends_with(input_zs input_str)
   ```
 
-  **Implementation in header:** [zsview.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-64) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  **Implementation in header:** [zsview.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-64) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
-  Source: [zsview.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-64) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  Source: [zsview.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-64) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_a31a14c088f2437a).
 
@@ -893,17 +893,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_eq`](../../docs/core_catalog/bindings/seq.lm2#L6897)
+- [`seq.zsview_eq`](../../docs/core_catalog/bindings/seq.lm2#L6896)
 
-  **Call shape [`zsview_eq`](../../docs/core_catalog/bindings/seq.lm2#L6897):**
+  **Call shape [`zsview_eq`](../../docs/core_catalog/bindings/seq.lm2#L6896):**
 
   ```lm2
   seq.stc\zsview_eq(input_x input_y)
   ```
 
-  **Implementation in header:** [zsview.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-147) · [LMX adapter: seq.lm2:6891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6891)
+  **Implementation in header:** [zsview.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-147) · [LMX adapter: seq.lm2:6890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6890)
 
-  Source: [zsview.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-147) · [LMX adapter: seq.lm2:6891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6891)
+  Source: [zsview.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-147) · [LMX adapter: seq.lm2:6890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6890)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_de69d05c1d0a0a8b).
 
@@ -911,17 +911,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6553)
+- [`seq.zsview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6552)
 
-  **Call shape [`zsview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6553):**
+  **Call shape [`zsview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6552):**
 
   ```lm2
   seq.stc\zsview_equals(input_zs input_str)
   ```
 
-  **Implementation in header:** [zsview.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-46) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  **Implementation in header:** [zsview.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-46) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
-  Source: [zsview.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-46) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  Source: [zsview.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-46) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_1e8b8d2dc389e58d).
 
@@ -929,17 +929,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_find`](../../docs/core_catalog/bindings/seq.lm2#L6530)
+- [`seq.zsview_find`](../../docs/core_catalog/bindings/seq.lm2#L6529)
 
-  **Call shape [`zsview_find`](../../docs/core_catalog/bindings/seq.lm2#L6530):**
+  **Call shape [`zsview_find`](../../docs/core_catalog/bindings/seq.lm2#L6529):**
 
   ```lm2
   seq.stc\zsview_find(input_zs input_search)
   ```
 
-  **Implementation in header:** [zsview.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-51) · [LMX adapter: seq.lm2:6523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6523)
+  **Implementation in header:** [zsview.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-51) · [LMX adapter: seq.lm2:6522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6522)
 
-  Source: [zsview.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-51) · [LMX adapter: seq.lm2:6523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6523)
+  Source: [zsview.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-51) · [LMX adapter: seq.lm2:6522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6522)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_4c22d142ffd86b50).
 
@@ -947,19 +947,19 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_from`](../../docs/core_catalog/bindings/seq.lm2#L5734)
+- [`seq.zsview_from`](../../docs/core_catalog/bindings/seq.lm2#L5733)
 
   zsview is a zero-terminated string view.
 
-  **Call shape [`zsview_from`](../../docs/core_catalog/bindings/seq.lm2#L5734):**
+  **Call shape [`zsview_from`](../../docs/core_catalog/bindings/seq.lm2#L5733):**
 
   ```lm2
   seq.stc\zsview_from(input_str)
   ```
 
-  **Implementation in header:** [zsview.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-38) · [LMX adapter: seq.lm2:5728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5728)
+  **Implementation in header:** [zsview.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-38) · [LMX adapter: seq.lm2:5727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5727)
 
-  Source: [zsview.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-24) · [LMX adapter: seq.lm2:5728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5728) · [zsview.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-38) · [LMX adapter: seq.lm2:5728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5728)
+  Source: [zsview.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-24) · [LMX adapter: seq.lm2:5727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5727) · [zsview.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-38) · [LMX adapter: seq.lm2:5727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5727)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_3cc4a3f619bb1c22).
 
@@ -967,17 +967,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6601)
+- [`seq.zsview_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6600)
 
-  **Call shape [`zsview_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6601):**
+  **Call shape [`zsview_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6600):**
 
   ```lm2
   seq.stc\zsview_from_pos(input_zs input_pos)
   ```
 
-  **Implementation in header:** [zsview.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-69) · [LMX adapter: seq.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6594)
+  **Implementation in header:** [zsview.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-69) · [LMX adapter: seq.lm2:6593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6593)
 
-  Source: [zsview.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-69) · [LMX adapter: seq.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6594)
+  Source: [zsview.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-69) · [LMX adapter: seq.lm2:6593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_0997938dae921cc8).
 
@@ -985,17 +985,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L6887)
+- [`seq.zsview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L6886)
 
-  **Call shape [`zsview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L6887):**
+  **Call shape [`zsview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L6886):**
 
   ```lm2
   seq.stc\zsview_icmp(input_x input_y)
   ```
 
-  **Implementation in header:** [zsview.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-150) · [LMX adapter: seq.lm2:6875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6875)
+  **Implementation in header:** [zsview.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-150) · [LMX adapter: seq.lm2:6874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6874)
 
-  Source: [zsview.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-150) · [LMX adapter: seq.lm2:6875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6875)
+  Source: [zsview.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-150) · [LMX adapter: seq.lm2:6874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_7dd94195be578dd7).
 
@@ -1003,17 +1003,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6559)
+- [`seq.zsview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6558)
 
-  **Call shape [`zsview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6559):**
+  **Call shape [`zsview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6558):**
 
   ```lm2
   seq.stc\zsview_iends_with(input_zs input_str)
   ```
 
-  **Implementation in header:** [zsview.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-164) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  **Implementation in header:** [zsview.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-164) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
-  Source: [zsview.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-164) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  Source: [zsview.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-164) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_a18c1cc8219d39cc).
 
@@ -1021,17 +1021,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L6903)
+- [`seq.zsview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L6902)
 
-  **Call shape [`zsview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L6903):**
+  **Call shape [`zsview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L6902):**
 
   ```lm2
   seq.stc\zsview_ieq(input_x input_y)
   ```
 
-  **Implementation in header:** [zsview.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-153) · [LMX adapter: seq.lm2:6891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6891)
+  **Implementation in header:** [zsview.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-153) · [LMX adapter: seq.lm2:6890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6890)
 
-  Source: [zsview.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-153) · [LMX adapter: seq.lm2:6891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6891)
+  Source: [zsview.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-153) · [LMX adapter: seq.lm2:6890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6890)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_42b2fbbd775bb905).
 
@@ -1039,19 +1039,19 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6566)
+- [`seq.zsview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6565)
 
   ---- case insensitive ----
 
-  **Call shape [`zsview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6566):**
+  **Call shape [`zsview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6565):**
 
   ```lm2
   seq.stc\zsview_iequals(input_zs input_str)
   ```
 
-  **Implementation in header:** [zsview.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-158) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  **Implementation in header:** [zsview.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-158) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
-  Source: [zsview.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-156) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534) · [zsview.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-158) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  Source: [zsview.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-156) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533) · [zsview.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-158) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_a1cafb48086e35fb).
 
@@ -1059,17 +1059,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L7091)
+- [`seq.zsview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L7090)
 
-  **Call shape [`zsview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L7091):**
+  **Call shape [`zsview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L7090):**
 
   ```lm2
   seq.stc\zsview_is_empty(input_zs)
   ```
 
-  **Implementation in header:** [zsview.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-44) · [LMX adapter: seq.lm2:7086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7086)
+  **Implementation in header:** [zsview.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-44) · [LMX adapter: seq.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7085)
 
-  Source: [zsview.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-44) · [LMX adapter: seq.lm2:7086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7086)
+  Source: [zsview.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-44) · [LMX adapter: seq.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7085)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_185bf56015495ce5).
 
@@ -1077,17 +1077,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6572)
+- [`seq.zsview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6571)
 
-  **Call shape [`zsview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6572):**
+  **Call shape [`zsview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6571):**
 
   ```lm2
   seq.stc\zsview_istarts_with(input_zs input_str)
   ```
 
-  **Implementation in header:** [zsview.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-161) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  **Implementation in header:** [zsview.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-161) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
-  Source: [zsview.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-161) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  Source: [zsview.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-161) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_5e0d76d4cd08a870).
 
@@ -1095,17 +1095,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_next`](../../docs/core_catalog/bindings/seq.lm2#L7001)
+- [`seq.zsview_next`](../../docs/core_catalog/bindings/seq.lm2#L7000)
 
-  **Call shape [`zsview_next`](../../docs/core_catalog/bindings/seq.lm2#L7001):**
+  **Call shape [`zsview_next`](../../docs/core_catalog/bindings/seq.lm2#L7000):**
 
   ```lm2
   seq.stc\zsview_next(input_it)
   ```
 
-  **Implementation in header:** [zsview.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-126) · [LMX adapter: seq.lm2:6997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6997)
+  **Implementation in header:** [zsview.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-126) · [LMX adapter: seq.lm2:6996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6996)
 
-  Source: [zsview.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-126) · [LMX adapter: seq.lm2:6997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6997)
+  Source: [zsview.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-126) · [LMX adapter: seq.lm2:6996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_655c188e57b823e5).
 
@@ -1113,17 +1113,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_size`](../../docs/core_catalog/bindings/seq.lm2#L7077)
+- [`seq.zsview_size`](../../docs/core_catalog/bindings/seq.lm2#L7076)
 
-  **Call shape [`zsview_size`](../../docs/core_catalog/bindings/seq.lm2#L7077):**
+  **Call shape [`zsview_size`](../../docs/core_catalog/bindings/seq.lm2#L7076):**
 
   ```lm2
   seq.stc\zsview_size(input_zs)
   ```
 
-  **Implementation in header:** [zsview.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-43) · [LMX adapter: seq.lm2:7072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7072)
+  **Implementation in header:** [zsview.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-43) · [LMX adapter: seq.lm2:7071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7071)
 
-  Source: [zsview.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-43) · [LMX adapter: seq.lm2:7072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7072)
+  Source: [zsview.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-43) · [LMX adapter: seq.lm2:7071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7071)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_8db705bcad6c6b45).
 
@@ -1131,17 +1131,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6578)
+- [`seq.zsview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6577)
 
-  **Call shape [`zsview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6578):**
+  **Call shape [`zsview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6577):**
 
   ```lm2
   seq.stc\zsview_starts_with(input_zs input_str)
   ```
 
-  **Implementation in header:** [zsview.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-59) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  **Implementation in header:** [zsview.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-59) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
-  Source: [zsview.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-59) · [LMX adapter: seq.lm2:6534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6534)
+  Source: [zsview.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-59) · [LMX adapter: seq.lm2:6533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6533)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_abef0db42d236df5).
 
@@ -1149,17 +1149,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_subview`](../../docs/core_catalog/bindings/seq.lm2#L6648)
+- [`seq.zsview_subview`](../../docs/core_catalog/bindings/seq.lm2#L6647)
 
-  **Call shape [`zsview_subview`](../../docs/core_catalog/bindings/seq.lm2#L6648):**
+  **Call shape [`zsview_subview`](../../docs/core_catalog/bindings/seq.lm2#L6647):**
 
   ```lm2
   seq.stc\zsview_subview(input_zs input_pos input_len)
   ```
 
-  **Implementation in header:** [zsview.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-74) · [LMX adapter: seq.lm2:6640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6640)
+  **Implementation in header:** [zsview.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-74) · [LMX adapter: seq.lm2:6639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6639)
 
-  Source: [zsview.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-74) · [LMX adapter: seq.lm2:6640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6640)
+  Source: [zsview.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-74) · [LMX adapter: seq.lm2:6639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6639)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_a5fa3b3065e55844).
 
@@ -1167,17 +1167,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_sv`](../../docs/core_catalog/bindings/seq.lm2#L7068)
+- [`seq.zsview_sv`](../../docs/core_catalog/bindings/seq.lm2#L7067)
 
-  **Call shape [`zsview_sv`](../../docs/core_catalog/bindings/seq.lm2#L7068):**
+  **Call shape [`zsview_sv`](../../docs/core_catalog/bindings/seq.lm2#L7067):**
 
   ```lm2
   seq.stc\zsview_sv(input_zs)
   ```
 
-  **Implementation in header:** [zsview.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-41) · [LMX adapter: seq.lm2:7063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7063)
+  **Implementation in header:** [zsview.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-41) · [LMX adapter: seq.lm2:7062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7062)
 
-  Source: [zsview.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-41) · [LMX adapter: seq.lm2:7063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7063)
+  Source: [zsview.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-41) · [LMX adapter: seq.lm2:7062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7062)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_f49e0e27f4ddd469).
 
@@ -1185,17 +1185,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6590)
+- [`seq.zsview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6589)
 
-  **Call shape [`zsview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6590):**
+  **Call shape [`zsview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6589):**
 
   ```lm2
   seq.stc\zsview_tail(input_zs input_len)
   ```
 
-  **Implementation in header:** [zsview.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-80) · [LMX adapter: seq.lm2:6583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6583)
+  **Implementation in header:** [zsview.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-80) · [LMX adapter: seq.lm2:6582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6582)
 
-  Source: [zsview.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-80) · [LMX adapter: seq.lm2:6583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6583)
+  Source: [zsview.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-80) · [LMX adapter: seq.lm2:6582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_0b8daca597e9fd9e).
 
@@ -1203,17 +1203,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6635)
+- [`seq.zsview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6634)
 
-  **Call shape [`zsview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6635):**
+  **Call shape [`zsview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6634):**
 
   ```lm2
   seq.stc\zsview_u8_at(input_zs input_u8pos)
   ```
 
-  **Implementation in header:** [zsview.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-103) · [LMX adapter: seq.lm2:6628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6628)
+  **Implementation in header:** [zsview.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-103) · [LMX adapter: seq.lm2:6627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6627)
 
-  Source: [zsview.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-103) · [LMX adapter: seq.lm2:6628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6628)
+  Source: [zsview.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-103) · [LMX adapter: seq.lm2:6627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6627)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_d8b997bdefb1b10c).
 
@@ -1221,19 +1221,19 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_u8_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6624)
+- [`seq.zsview_u8_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6623)
 
   utf8
 
-  **Call shape [`zsview_u8_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6624):**
+  **Call shape [`zsview_u8_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6623):**
 
   ```lm2
   seq.stc\zsview_u8_from_pos(input_zs input_u8pos)
   ```
 
-  **Implementation in header:** [zsview.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-89) · [LMX adapter: seq.lm2:6616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6616)
+  **Implementation in header:** [zsview.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-89) · [LMX adapter: seq.lm2:6615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6615)
 
-  Source: [zsview.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-87) · [LMX adapter: seq.lm2:6616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6616) · [zsview.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-89) · [LMX adapter: seq.lm2:6616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6616)
+  Source: [zsview.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-87) · [LMX adapter: seq.lm2:6615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6615) · [zsview.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-89) · [LMX adapter: seq.lm2:6615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6615)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_9a099be311f3148f).
 
@@ -1241,17 +1241,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L7082)
+- [`seq.zsview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L7081)
 
-  **Call shape [`zsview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L7082):**
+  **Call shape [`zsview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L7081):**
 
   ```lm2
   seq.stc\zsview_u8_size(input_zs)
   ```
 
-  **Implementation in header:** [zsview.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-110) · [LMX adapter: seq.lm2:7072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7072)
+  **Implementation in header:** [zsview.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-110) · [LMX adapter: seq.lm2:7071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7071)
 
-  Source: [zsview.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-110) · [LMX adapter: seq.lm2:7072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7072)
+  Source: [zsview.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-110) · [LMX adapter: seq.lm2:7071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7071)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_bc5903e309f36dba).
 
@@ -1259,17 +1259,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L6660)
+- [`seq.zsview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L6659)
 
-  **Call shape [`zsview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L6660):**
+  **Call shape [`zsview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L6659):**
 
   ```lm2
   seq.stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
   ```
 
-  **Implementation in header:** [zsview.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-100) · [LMX adapter: seq.lm2:6652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6652)
+  **Implementation in header:** [zsview.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-100) · [LMX adapter: seq.lm2:6651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6651)
 
-  Source: [zsview.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-100) · [LMX adapter: seq.lm2:6652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6652)
+  Source: [zsview.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-100) · [LMX adapter: seq.lm2:6651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6651)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_c0b7cdca53591efd).
 
@@ -1277,17 +1277,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6612)
+- [`seq.zsview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6611)
 
-  **Call shape [`zsview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6612):**
+  **Call shape [`zsview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6611):**
 
   ```lm2
   seq.stc\zsview_u8_tail(input_zs input_u8len)
   ```
 
-  **Implementation in header:** [zsview.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-92) · [LMX adapter: seq.lm2:6605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6605)
+  **Implementation in header:** [zsview.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-92) · [LMX adapter: seq.lm2:6604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6604)
 
-  Source: [zsview.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-92) · [LMX adapter: seq.lm2:6605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6605)
+  Source: [zsview.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-92) · [LMX adapter: seq.lm2:6604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_8d2553e3a876bd47).
 
@@ -1295,17 +1295,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.zsview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L7096)
+- [`seq.zsview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L7095)
 
-  **Call shape [`zsview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L7096):**
+  **Call shape [`zsview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L7095):**
 
   ```lm2
   seq.stc\zsview_u8_valid(input_zs)
   ```
 
-  **Implementation in header:** [zsview.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-113) · [LMX adapter: seq.lm2:7086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7086)
+  **Implementation in header:** [zsview.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-113) · [LMX adapter: seq.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7085)
 
-  Source: [zsview.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-113) · [LMX adapter: seq.lm2:7086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7086)
+  Source: [zsview.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=en#line-113) · [LMX adapter: seq.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-7085)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_73054bf93fa29d78).
 
@@ -1319,11 +1319,11 @@ A string view describes a range without copying, while a mutable string owns its
 | --- | --- |
 | `re`, `input`, `pattern`, `match`, `replace`, `count`, `transform`, `cflags` | A compiled regex, pattern/input, match array and replacement. Cflags/mflags/rflags separates compile, match and replacement options; transform processes a replacement fragment. |
 
-- [`seq.cregex_captures`](../../docs/core_catalog/bindings/seq.lm2#L6787)
+- [`seq.cregex_captures`](../../docs/core_catalog/bindings/seq.lm2#L6786)
 
   number of capture groups in a regex pattern, excluding the full match capture (0)
 
-  **Call shape [`cregex_captures`](../../docs/core_catalog/bindings/seq.lm2#L6787):**
+  **Call shape [`cregex_captures`](../../docs/core_catalog/bindings/seq.lm2#L6786):**
 
   ```lm2
   seq.stc\cregex_captures(input_re)
@@ -1331,7 +1331,7 @@ A string view describes a range without copying, while a mutable string owns its
 
   **C implementation:** [cregex_prv.c:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1283)
 
-  Source: [cregex.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-108) · [LMX adapter: seq.lm2:6781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6781) · [cregex.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-109) · [LMX adapter: seq.lm2:6781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6781)
+  Source: [cregex.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-108) · [LMX adapter: seq.lm2:6780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6780) · [cregex.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-109) · [LMX adapter: seq.lm2:6780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6780)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_db858b3d4647e394).
 
@@ -1339,17 +1339,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_compile`](../../docs/core_catalog/bindings/seq.lm2#L6503)
+- [`seq.cregex_compile`](../../docs/core_catalog/bindings/seq.lm2#L6502)
 
-  **Call shape [`cregex_compile`](../../docs/core_catalog/bindings/seq.lm2#L6503):**
+  **Call shape [`cregex_compile`](../../docs/core_catalog/bindings/seq.lm2#L6502):**
 
   ```lm2
   seq.stc\cregex_compile(input_re input_pattern)
   ```
 
-  **Implementation in header:** [cregex.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-95) · [LMX adapter: seq.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6496)
+  **Implementation in header:** [cregex.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-95) · [LMX adapter: seq.lm2:6495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6495)
 
-  Source: [cregex.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-95) · [LMX adapter: seq.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6496)
+  Source: [cregex.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-95) · [LMX adapter: seq.lm2:6495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6495)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_3ec8f060c162d032).
 
@@ -1357,11 +1357,11 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_compile_pro`](../../docs/core_catalog/bindings/seq.lm2#L6518)
+- [`seq.cregex_compile_pro`](../../docs/core_catalog/bindings/seq.lm2#L6517)
 
   compile a regex from a pattern. return CREG_OK, or negative error code on failure.
 
-  **Call shape [`cregex_compile_pro`](../../docs/core_catalog/bindings/seq.lm2#L6518):**
+  **Call shape [`cregex_compile_pro`](../../docs/core_catalog/bindings/seq.lm2#L6517):**
 
   ```lm2
   seq.stc\cregex_compile_pro(input_re input_pattern input_cflags)
@@ -1377,7 +1377,7 @@ A string view describes a range without copying, while a mutable string owns its
 
   **C implementation:** [cregex_prv.c:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1276)
 
-  Source: [cregex_prv.c:1271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1271) · [cregex.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-92) · [LMX adapter: seq.lm2:6508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6508)
+  Source: [cregex_prv.c:1271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1271) · [cregex.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-92) · [LMX adapter: seq.lm2:6507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_d90cde3232737fe3).
 
@@ -1385,11 +1385,11 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_drop`](../../docs/core_catalog/bindings/seq.lm2#L6945)
+- [`seq.cregex_drop`](../../docs/core_catalog/bindings/seq.lm2#L6944)
 
   destroy regex
 
-  **Call shape [`cregex_drop`](../../docs/core_catalog/bindings/seq.lm2#L6945):**
+  **Call shape [`cregex_drop`](../../docs/core_catalog/bindings/seq.lm2#L6944):**
 
   ```lm2
   seq.stc\cregex_drop(input_re)
@@ -1397,7 +1397,7 @@ A string view describes a range without copying, while a mutable string owns its
 
   **C implementation:** [cregex_prv.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1340)
 
-  Source: [cregex.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-162) · [LMX adapter: seq.lm2:6940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6940) · [cregex.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-163) · [LMX adapter: seq.lm2:6940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6940)
+  Source: [cregex.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-162) · [LMX adapter: seq.lm2:6939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6939) · [cregex.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-163) · [LMX adapter: seq.lm2:6939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6939)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_2b33d15869e33f3d).
 
@@ -1405,17 +1405,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_from`](../../docs/core_catalog/bindings/seq.lm2#L5706)
+- [`seq.cregex_from`](../../docs/core_catalog/bindings/seq.lm2#L5705)
 
-  **Call shape [`cregex_from`](../../docs/core_catalog/bindings/seq.lm2#L5706):**
+  **Call shape [`cregex_from`](../../docs/core_catalog/bindings/seq.lm2#L5705):**
 
   ```lm2
   seq.stc\cregex_from(input_pattern)
   ```
 
-  **Implementation in header:** [cregex.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-104) · [LMX adapter: seq.lm2:5701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5701)
+  **Implementation in header:** [cregex.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-104) · [LMX adapter: seq.lm2:5700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5700)
 
-  Source: [cregex.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-104) · [LMX adapter: seq.lm2:5701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5701)
+  Source: [cregex.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-104) · [LMX adapter: seq.lm2:5700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5700)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_fe2b003e6a69ce59).
 
@@ -1423,9 +1423,9 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_is_match`](../../docs/core_catalog/bindings/seq.lm2#L6260)
+- [`seq.cregex_is_match`](../../docs/core_catalog/bindings/seq.lm2#L6259)
 
-  **Call shape [`cregex_is_match`](../../docs/core_catalog/bindings/seq.lm2#L6260):**
+  **Call shape [`cregex_is_match`](../../docs/core_catalog/bindings/seq.lm2#L6259):**
 
   ```lm2
   seq.stc\cregex_is_match(input_re input_input)
@@ -1445,9 +1445,9 @@ A string view describes a range without copying, while a mutable string owns its
 
   After this call the count is 1 for true and 0 for false.
 
-  **Implementation in header:** [cregex.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-123) · [LMX adapter: seq.lm2:6253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6253)
+  **Implementation in header:** [cregex.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-123) · [LMX adapter: seq.lm2:6252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6252)
 
-  Source: [cregex.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-123) · [LMX adapter: seq.lm2:6253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6253)
+  Source: [cregex.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-123) · [LMX adapter: seq.lm2:6252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_a445887439b85bbc).
 
@@ -1455,19 +1455,19 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_make`](../../docs/core_catalog/bindings/seq.lm2#L5923)
+- [`seq.cregex_make`](../../docs/core_catalog/bindings/seq.lm2#L5922)
 
   construct and return a regex from a pattern. return CREG_OK, or negative error code on failure.
 
-  **Call shape [`cregex_make`](../../docs/core_catalog/bindings/seq.lm2#L5923):**
+  **Call shape [`cregex_make`](../../docs/core_catalog/bindings/seq.lm2#L5922):**
 
   ```lm2
   seq.stc\cregex_make(input_pattern input_cflags)
   ```
 
-  **Implementation in header:** [cregex.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-99) · [LMX adapter: seq.lm2:5915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5915)
+  **Implementation in header:** [cregex.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-99) · [LMX adapter: seq.lm2:5914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5914)
 
-  Source: [cregex.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-98) · [LMX adapter: seq.lm2:5915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5915) · [cregex.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-99) · [LMX adapter: seq.lm2:5915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5915)
+  Source: [cregex.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-98) · [LMX adapter: seq.lm2:5914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5914) · [cregex.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-99) · [LMX adapter: seq.lm2:5914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5914)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_3b5387cc6267165d).
 
@@ -1475,17 +1475,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_match`](../../docs/core_catalog/bindings/seq.lm2#L6288)
+- [`seq.cregex_match`](../../docs/core_catalog/bindings/seq.lm2#L6287)
 
-  **Call shape [`cregex_match`](../../docs/core_catalog/bindings/seq.lm2#L6288):**
+  **Call shape [`cregex_match`](../../docs/core_catalog/bindings/seq.lm2#L6287):**
 
   ```lm2
   seq.stc\cregex_match(input_re input_input input_match)
   ```
 
-  **Implementation in header:** [cregex.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-120) · [LMX adapter: seq.lm2:6279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6279)
+  **Implementation in header:** [cregex.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-120) · [LMX adapter: seq.lm2:6278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6278)
 
-  Source: [cregex.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-120) · [LMX adapter: seq.lm2:6279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6279)
+  Source: [cregex.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-120) · [LMX adapter: seq.lm2:6278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_dd4c6120768043c4).
 
@@ -1493,11 +1493,11 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_match_aio`](../../docs/core_catalog/bindings/seq.lm2#L5888)
+- [`seq.cregex_match_aio`](../../docs/core_catalog/bindings/seq.lm2#L5887)
 
   match + compile RE pattern
 
-  **Call shape [`cregex_match_aio`](../../docs/core_catalog/bindings/seq.lm2#L5888):**
+  **Call shape [`cregex_match_aio`](../../docs/core_catalog/bindings/seq.lm2#L5887):**
 
   ```lm2
   seq.stc\cregex_match_aio(input_pattern input_input input_match)
@@ -1505,7 +1505,7 @@ A string view describes a range without copying, while a mutable string owns its
 
   **C implementation:** [cregex_prv.c:1298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1298)
 
-  Source: [cregex.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-138) · [LMX adapter: seq.lm2:5879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5879) · [cregex.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-139) · [LMX adapter: seq.lm2:5879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5879)
+  Source: [cregex.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-138) · [LMX adapter: seq.lm2:5878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5878) · [cregex.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-139) · [LMX adapter: seq.lm2:5878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5878)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_9a4e35cc19ed9451).
 
@@ -1513,17 +1513,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_match_next`](../../docs/core_catalog/bindings/seq.lm2#L6296)
+- [`seq.cregex_match_next`](../../docs/core_catalog/bindings/seq.lm2#L6295)
 
-  **Call shape [`cregex_match_next`](../../docs/core_catalog/bindings/seq.lm2#L6296):**
+  **Call shape [`cregex_match_next`](../../docs/core_catalog/bindings/seq.lm2#L6295):**
 
   ```lm2
   seq.stc\cregex_match_next(input_re input_input input_match)
   ```
 
-  **Implementation in header:** [cregex.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-134) · [LMX adapter: seq.lm2:6279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6279)
+  **Implementation in header:** [cregex.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-134) · [LMX adapter: seq.lm2:6278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6278)
 
-  Source: [cregex.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-134) · [LMX adapter: seq.lm2:6279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6279)
+  Source: [cregex.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-134) · [LMX adapter: seq.lm2:6278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_e29bd49cbf965bf6).
 
@@ -1531,17 +1531,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_match_next_sv`](../../docs/core_catalog/bindings/seq.lm2#L6350)
+- [`seq.cregex_match_next_sv`](../../docs/core_catalog/bindings/seq.lm2#L6349)
 
-  **Call shape [`cregex_match_next_sv`](../../docs/core_catalog/bindings/seq.lm2#L6350):**
+  **Call shape [`cregex_match_next_sv`](../../docs/core_catalog/bindings/seq.lm2#L6349):**
 
   ```lm2
   seq.stc\cregex_match_next_sv(input_re input_input input_match)
   ```
 
-  **Implementation in header:** [cregex.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-126) · [LMX adapter: seq.lm2:6340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6340)
+  **Implementation in header:** [cregex.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-126) · [LMX adapter: seq.lm2:6339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6339)
 
-  Source: [cregex.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-126) · [LMX adapter: seq.lm2:6340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6340)
+  Source: [cregex.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-126) · [LMX adapter: seq.lm2:6339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6339)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_c712bd4a776fdb20).
 
@@ -1549,11 +1549,11 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_match_pro`](../../docs/core_catalog/bindings/seq.lm2#L6313)
+- [`seq.cregex_match_pro`](../../docs/core_catalog/bindings/seq.lm2#L6312)
 
   return CREG_OK, CREG_NOMATCH or CREG_MATCHERROR.
 
-  **Call shape [`cregex_match_pro`](../../docs/core_catalog/bindings/seq.lm2#L6313):**
+  **Call shape [`cregex_match_pro`](../../docs/core_catalog/bindings/seq.lm2#L6312):**
 
   ```lm2
   seq.stc\cregex_match_pro(input_re input_input input_match input_mflags)
@@ -1561,7 +1561,7 @@ A string view describes a range without copying, while a mutable string owns its
 
   **C implementation:** [cregex_prv.c:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1288)
 
-  Source: [cregex.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-112) · [LMX adapter: seq.lm2:6301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6301) · [cregex.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-113) · [LMX adapter: seq.lm2:6301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6301)
+  Source: [cregex.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-112) · [LMX adapter: seq.lm2:6300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6300) · [cregex.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-113) · [LMX adapter: seq.lm2:6300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_30b65a9b776c12cd).
 
@@ -1569,17 +1569,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_match_sv`](../../docs/core_catalog/bindings/seq.lm2#L6357)
+- [`seq.cregex_match_sv`](../../docs/core_catalog/bindings/seq.lm2#L6356)
 
-  **Call shape [`cregex_match_sv`](../../docs/core_catalog/bindings/seq.lm2#L6357):**
+  **Call shape [`cregex_match_sv`](../../docs/core_catalog/bindings/seq.lm2#L6356):**
 
   ```lm2
   seq.stc\cregex_match_sv(input_re input_input input_match)
   ```
 
-  **Implementation in header:** [cregex.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-115) · [LMX adapter: seq.lm2:6340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6340)
+  **Implementation in header:** [cregex.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-115) · [LMX adapter: seq.lm2:6339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6339)
 
-  Source: [cregex.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-115) · [LMX adapter: seq.lm2:6340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6340)
+  Source: [cregex.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-115) · [LMX adapter: seq.lm2:6339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6339)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_6f699756a2a890e5).
 
@@ -1587,19 +1587,19 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_replace`](../../docs/core_catalog/bindings/seq.lm2#L6274)
+- [`seq.cregex_replace`](../../docs/core_catalog/bindings/seq.lm2#L6273)
 
   replace const char* input with replace using regular expression pattern
 
-  **Call shape [`cregex_replace`](../../docs/core_catalog/bindings/seq.lm2#L6274):**
+  **Call shape [`cregex_replace`](../../docs/core_catalog/bindings/seq.lm2#L6273):**
 
   ```lm2
   seq.stc\cregex_replace(input_re input_input input_replace)
   ```
 
-  **Implementation in header:** [cregex.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-147) · [LMX adapter: seq.lm2:6265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6265)
+  **Implementation in header:** [cregex.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-147) · [LMX adapter: seq.lm2:6264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6264)
 
-  Source: [cregex.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-146) · [LMX adapter: seq.lm2:6265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6265) · [cregex.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-147) · [LMX adapter: seq.lm2:6265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6265)
+  Source: [cregex.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-146) · [LMX adapter: seq.lm2:6264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6264) · [cregex.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-147) · [LMX adapter: seq.lm2:6264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_cfab0a381cc59115).
 
@@ -1607,17 +1607,17 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_replace_aio`](../../docs/core_catalog/bindings/seq.lm2#L5697)
+- [`seq.cregex_replace_aio`](../../docs/core_catalog/bindings/seq.lm2#L5696)
 
-  **Call shape [`cregex_replace_aio`](../../docs/core_catalog/bindings/seq.lm2#L5697):**
+  **Call shape [`cregex_replace_aio`](../../docs/core_catalog/bindings/seq.lm2#L5696):**
 
   ```lm2
   seq.stc\cregex_replace_aio(input_pattern input_input input_replace)
   ```
 
-  **Implementation in header:** [cregex.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-157) · [LMX adapter: seq.lm2:5690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5690)
+  **Implementation in header:** [cregex.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-157) · [LMX adapter: seq.lm2:5689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5689)
 
-  Source: [cregex.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-157) · [LMX adapter: seq.lm2:5690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5690)
+  Source: [cregex.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-157) · [LMX adapter: seq.lm2:5689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_47e226c366e5bcec).
 
@@ -1625,11 +1625,11 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_replace_aio_pro`](../../docs/core_catalog/bindings/seq.lm2#L5910)
+- [`seq.cregex_replace_aio_pro`](../../docs/core_catalog/bindings/seq.lm2#L5909)
 
   replace + compile RE pattern, and extra arguments
 
-  **Call shape [`cregex_replace_aio_pro`](../../docs/core_catalog/bindings/seq.lm2#L5910):**
+  **Call shape [`cregex_replace_aio_pro`](../../docs/core_catalog/bindings/seq.lm2#L5909):**
 
   ```lm2
   seq.stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_count input_transform input_crflags)
@@ -1637,7 +1637,7 @@ A string view describes a range without copying, while a mutable string owns its
 
   **C implementation:** [cregex_prv.c:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1329)
 
-  Source: [cregex.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-153) · [LMX adapter: seq.lm2:5893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5893) · [cregex.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-154) · [LMX adapter: seq.lm2:5893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5893)
+  Source: [cregex.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-153) · [LMX adapter: seq.lm2:5892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5892) · [cregex.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-154) · [LMX adapter: seq.lm2:5892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5892)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_8713da8435ae9b33).
 
@@ -1645,11 +1645,11 @@ A string view describes a range without copying, while a mutable string owns its
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.cregex_replace_pro`](../../docs/core_catalog/bindings/seq.lm2#L6335)
+- [`seq.cregex_replace_pro`](../../docs/core_catalog/bindings/seq.lm2#L6334)
 
   replace csview input with replace using regular expression pattern
 
-  **Call shape [`cregex_replace_pro`](../../docs/core_catalog/bindings/seq.lm2#L6335):**
+  **Call shape [`cregex_replace_pro`](../../docs/core_catalog/bindings/seq.lm2#L6334):**
 
   ```lm2
   seq.stc\cregex_replace_pro(input_re input_input input_replace input_count input_transform input_rflags)
@@ -1657,7 +1657,7 @@ A string view describes a range without copying, while a mutable string owns its
 
   **C implementation:** [cregex_prv.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1307)
 
-  Source: [cregex.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-142) · [LMX adapter: seq.lm2:6318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6318) · [cregex.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-143) · [LMX adapter: seq.lm2:6318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6318)
+  Source: [cregex.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-142) · [LMX adapter: seq.lm2:6317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6317) · [cregex.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcregex.h&lang=en#line-143) · [LMX adapter: seq.lm2:6317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-6317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stc.md#method-capi_9bc40a34a2ded929).
 
@@ -1694,14 +1694,14 @@ Two groups plus the entire match require three slots.
 | `arr`, `plist`, `props` | The selected family’s container: array, table, queue, list or brigade. Indices and operations refer to that instance. |
 | `s`, `c`, `str`, `p`, `n`, `sep`, `delimiter`, `fmt` | A mutable string/source and length, join separator or format. Reading takes a stream/read function; offsets stores found positions. |
 
-- [`seq.GetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5161)
+- [`seq.GetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5160)
 
   Get a string property from a group of properties.
 
   **Result:** the value of the property, or `default_value` if it is not set or
   not a string property.
 
-  **Call shape [`SDL_GetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5161):**
+  **Call shape [`SDL_GetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5160):**
 
   ```lm2
   seq.sdl\GetStringProperty(input_props input_name input_default_value)
@@ -1727,7 +1727,7 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [SDL_properties.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-542)
 
-  Source: [SDL_properties.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_properties.h&lang=en#line-407) · [LMX adapter: seq.lm2:5151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5151) · [SDL_properties.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_properties.h&lang=en#line-429) · [LMX adapter: seq.lm2:5151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5151)
+  Source: [SDL_properties.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_properties.h&lang=en#line-407) · [LMX adapter: seq.lm2:5150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5150) · [SDL_properties.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_properties.h&lang=en#line-429) · [LMX adapter: seq.lm2:5150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-5150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3af3301dad4cf8e6).
 
@@ -1735,13 +1735,13 @@ Two groups plus the entire match require three slots.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`seq.array_pstrcat`](../../docs/core_catalog/bindings/seq.lm2#L306)
+- [`seq.array_pstrcat`](../../docs/core_catalog/bindings/seq.lm2#L305)
 
   Generate a new string from the apr_pool_t containing the concatenated sequence of substrings referenced as elements within the array. The string will be empty if all substrings are empty or null, or if there are no elements in the array. If sep is non-NUL, it will be inserted between elements as a separator.
 
   **Result:** A string containing all of the data in the array.
 
-  **Call shape [`apr_array_pstrcat`](../../docs/core_catalog/bindings/seq.lm2#L306):**
+  **Call shape [`apr_array_pstrcat`](../../docs/core_catalog/bindings/seq.lm2#L305):**
 
   ```lm2
   seq.apr\array_pstrcat(input_p input_arr input_sep)
@@ -1749,7 +1749,7 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [apr_tables.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-229)
 
-  Source: [apr_tables.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-210) · [LMX adapter: seq.lm2:293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-293) · [apr_tables.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-221) · [LMX adapter: seq.lm2:293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-293)
+  Source: [apr_tables.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-210) · [LMX adapter: seq.lm2:292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-292) · [apr_tables.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-221) · [LMX adapter: seq.lm2:292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-292)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f5b61bc87ddf3f13).
 
@@ -1757,9 +1757,9 @@ Two groups plus the entire match require three slots.
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`seq.kgetline`](../../docs/core_catalog/bindings/seq.lm2#L3702)
+- [`seq.kgetline`](../../docs/core_catalog/bindings/seq.lm2#L3701)
 
-  **Call shape [`kgetline`](../../docs/core_catalog/bindings/seq.lm2#L3702):**
+  **Call shape [`kgetline`](../../docs/core_catalog/bindings/seq.lm2#L3701):**
 
   ```lm2
   seq.klib\kgetline(input_s input_fgets input_fp)
@@ -1767,7 +1767,7 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [kstring.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-109)
 
-  Source: [kstring.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-90) · [LMX adapter: seq.lm2:3693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3693)
+  Source: [kstring.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-90) · [LMX adapter: seq.lm2:3692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3692)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_dbe88944f6deb6a0).
 
@@ -1775,9 +1775,9 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kmemmem`](../../docs/core_catalog/bindings/seq.lm2#L2864)
+- [`seq.kmemmem`](../../docs/core_catalog/bindings/seq.lm2#L2863)
 
-  **Call shape [`kmemmem`](../../docs/core_catalog/bindings/seq.lm2#L2864):**
+  **Call shape [`kmemmem`](../../docs/core_catalog/bindings/seq.lm2#L2863):**
 
   ```lm2
   seq.klib\kmemmem(input__str input_n input__pat input_m input__prep)
@@ -1785,7 +1785,7 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [kstring.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-176)
 
-  Source: [kstring.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-77) · [LMX adapter: seq.lm2:2851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2851)
+  Source: [kstring.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-77) · [LMX adapter: seq.lm2:2850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2850)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_0e467b574fbbaef6).
 
@@ -1793,9 +1793,9 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kputc`](../../docs/core_catalog/bindings/seq.lm2#L3045)
+- [`seq.kputc`](../../docs/core_catalog/bindings/seq.lm2#L3044)
 
-  **Call shape [`kputc`](../../docs/core_catalog/bindings/seq.lm2#L3045):**
+  **Call shape [`kputc`](../../docs/core_catalog/bindings/seq.lm2#L3044):**
 
   ```lm2
   seq.klib\kputc(input_c input_s)
@@ -1803,9 +1803,9 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [knhx.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-110)
 
-  **Implementation in header:** [kstring.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+  **Implementation in header:** [kstring.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
-  Source: [kstring.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+  Source: [kstring.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6de02f8cf9193cdb).
 
@@ -1813,17 +1813,17 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kputc_`](../../docs/core_catalog/bindings/seq.lm2#L3051)
+- [`seq.kputc_`](../../docs/core_catalog/bindings/seq.lm2#L3050)
 
-  **Call shape [`kputc_`](../../docs/core_catalog/bindings/seq.lm2#L3051):**
+  **Call shape [`kputc_`](../../docs/core_catalog/bindings/seq.lm2#L3050):**
 
   ```lm2
   seq.klib\kputc_(input_c input_s)
   ```
 
-  **Implementation in header:** [kstring.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+  **Implementation in header:** [kstring.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
-  Source: [kstring.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+  Source: [kstring.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_07c4cc335c91daa5).
 
@@ -1831,17 +1831,17 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kputl`](../../docs/core_catalog/bindings/seq.lm2#L3110)
+- [`seq.kputl`](../../docs/core_catalog/bindings/seq.lm2#L3109)
 
-  **Call shape [`kputl`](../../docs/core_catalog/bindings/seq.lm2#L3110):**
+  **Call shape [`kputl`](../../docs/core_catalog/bindings/seq.lm2#L3109):**
 
   ```lm2
   seq.klib\kputl(input_c input_s)
   ```
 
-  **Implementation in header:** [kstring.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3103)
+  **Implementation in header:** [kstring.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3102)
 
-  Source: [kstring.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3103)
+  Source: [kstring.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_f932c72937b07ab7).
 
@@ -1849,17 +1849,17 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kputs`](../../docs/core_catalog/bindings/seq.lm2#L2803)
+- [`seq.kputs`](../../docs/core_catalog/bindings/seq.lm2#L2802)
 
-  **Call shape [`kputs`](../../docs/core_catalog/bindings/seq.lm2#L2803):**
+  **Call shape [`kputs`](../../docs/core_catalog/bindings/seq.lm2#L2802):**
 
   ```lm2
   seq.klib\kputs(input_p input_s)
   ```
 
-  **Implementation in header:** [kstring.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:2796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2796)
+  **Implementation in header:** [kstring.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:2795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2795)
 
-  Source: [kstring.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:2796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2796)
+  Source: [kstring.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:2795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2795)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_1c72c7eb93234261).
 
@@ -1883,13 +1883,13 @@ Two groups plus the entire match require three slots.
           text\l := 0
           text\m := 0
           text\s := 0
-          Standard\assert(seq.kputs("sensor-", @text) >= 0)
-          Standard\assert(seq.kputw(42, @text) >= 0)
-          Standard\assert(seq.ks_len(@text) = 9 && Standard\strcmp(seq.ks_str(@text), "sensor-42") = 0)
+          standard.assert(seq.kputs("sensor-", @text) >= 0)
+          standard.assert(seq.kputw(42, @text) >= 0)
+          standard.assert(seq.ks_len(@text) = 9 && standard.strcmp(seq.ks_str(@text), "sensor-42") = 0)
           owned :@char seq.ks_release(@text)
-          Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
-          Standard\puts(owned)
-          Standard\free(owned)
+          standard.assert(owned != 0 && text\s = 0 && text\l = 0)
+          standard.puts(owned)
+          standard.free(owned)
           return: 0
   ```
 
@@ -1897,9 +1897,9 @@ Two groups plus the entire match require three slots.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_klib_string.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_klib_string.lm3&lang=en&ref=main#line-1)
 
-- [`seq.kputsn`](../../docs/core_catalog/bindings/seq.lm2#L2754)
+- [`seq.kputsn`](../../docs/core_catalog/bindings/seq.lm2#L2753)
 
-  **Call shape [`kputsn`](../../docs/core_catalog/bindings/seq.lm2#L2754):**
+  **Call shape [`kputsn`](../../docs/core_catalog/bindings/seq.lm2#L2753):**
 
   ```lm2
   seq.klib\kputsn(input_p input_l input_s)
@@ -1907,9 +1907,9 @@ Two groups plus the entire match require three slots.
 
   **C implementation — source variants:** [knhx.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-98) · [kurl.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-469)
 
-  **Implementation in header:** [kstring.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:2745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2745)
+  **Implementation in header:** [kstring.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:2744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2744)
 
-  Source: [kstring.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:2745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2745)
+  Source: [kstring.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:2744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2744)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_e625cb1e50973be8).
 
@@ -1917,17 +1917,17 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kputsn_`](../../docs/core_catalog/bindings/seq.lm2#L2878)
+- [`seq.kputsn_`](../../docs/core_catalog/bindings/seq.lm2#L2877)
 
-  **Call shape [`kputsn_`](../../docs/core_catalog/bindings/seq.lm2#L2878):**
+  **Call shape [`kputsn_`](../../docs/core_catalog/bindings/seq.lm2#L2877):**
 
   ```lm2
   seq.klib\kputsn_(input_p input_l input_s)
   ```
 
-  **Implementation in header:** [kstring.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:2869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2869)
+  **Implementation in header:** [kstring.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:2868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2868)
 
-  Source: [kstring.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:2869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2869)
+  Source: [kstring.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:2868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2868)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_974312389bc596d9).
 
@@ -1935,17 +1935,17 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kputuw`](../../docs/core_catalog/bindings/seq.lm2#L3805)
+- [`seq.kputuw`](../../docs/core_catalog/bindings/seq.lm2#L3804)
 
-  **Call shape [`kputuw`](../../docs/core_catalog/bindings/seq.lm2#L3805):**
+  **Call shape [`kputuw`](../../docs/core_catalog/bindings/seq.lm2#L3804):**
 
   ```lm2
   seq.klib\kputuw(input_c input_s)
   ```
 
-  **Implementation in header:** [kstring.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:3798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3798)
+  **Implementation in header:** [kstring.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:3797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3797)
 
-  Source: [kstring.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:3798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3798)
+  Source: [kstring.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:3797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3797)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_efc48c116154e556).
 
@@ -1953,17 +1953,17 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kputw`](../../docs/core_catalog/bindings/seq.lm2#L3057)
+- [`seq.kputw`](../../docs/core_catalog/bindings/seq.lm2#L3056)
 
-  **Call shape [`kputw`](../../docs/core_catalog/bindings/seq.lm2#L3057):**
+  **Call shape [`kputw`](../../docs/core_catalog/bindings/seq.lm2#L3056):**
 
   ```lm2
   seq.klib\kputw(input_c input_s)
   ```
 
-  **Implementation in header:** [kstring.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+  **Implementation in header:** [kstring.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
-  Source: [kstring.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3038)
+  Source: [kstring.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_75c86f02252f7967).
 
@@ -1971,17 +1971,17 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.ks_len`](../../docs/core_catalog/bindings/seq.lm2#L4163)
+- [`seq.ks_len`](../../docs/core_catalog/bindings/seq.lm2#L4162)
 
-  **Call shape [`ks_len`](../../docs/core_catalog/bindings/seq.lm2#L4163):**
+  **Call shape [`ks_len`](../../docs/core_catalog/bindings/seq.lm2#L4162):**
 
   ```lm2
   seq.klib\ks_len(input_s)
   ```
 
-  **Implementation in header:** [kstring.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4158)
+  **Implementation in header:** [kstring.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4157)
 
-  Source: [kstring.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4158)
+  Source: [kstring.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_dc2863b7a3402dba).
 
@@ -1989,19 +1989,19 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.ks_release`](../../docs/core_catalog/bindings/seq.lm2#L4149)
+- [`seq.ks_release`](../../docs/core_catalog/bindings/seq.lm2#L4148)
 
   Give ownership of the underlying buffer away to something else (making that something else responsible for freeing it), leaving the kstring_t empty and ready to be used again, or ready to go out of scope without needing free(str.s) to prevent a memory leak.
 
-  **Call shape [`ks_release`](../../docs/core_catalog/bindings/seq.lm2#L4149):**
+  **Call shape [`ks_release`](../../docs/core_catalog/bindings/seq.lm2#L4148):**
 
   ```lm2
   seq.klib\ks_release(input_s)
   ```
 
-  **Implementation in header:** [kstring.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4141)
+  **Implementation in header:** [kstring.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140)
 
-  Source: [kstring.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-120) · [LMX adapter: seq.lm2:4141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4141) · [kstring.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4141)
+  Source: [kstring.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-120) · [LMX adapter: seq.lm2:4140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140) · [kstring.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_36e1c3ab5cc97d26).
 
@@ -2009,9 +2009,9 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.ks_resize`](../../docs/core_catalog/bindings/seq.lm2#L3714)
+- [`seq.ks_resize`](../../docs/core_catalog/bindings/seq.lm2#L3713)
 
-  **Call shape [`ks_resize`](../../docs/core_catalog/bindings/seq.lm2#L3714):**
+  **Call shape [`ks_resize`](../../docs/core_catalog/bindings/seq.lm2#L3713):**
 
   ```lm2
   seq.klib\ks_resize(input_s input_size)
@@ -2028,9 +2028,9 @@ Two groups plus the entire match require three slots.
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
-  **Implementation in header:** [kstring.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:3707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3707)
+  **Implementation in header:** [kstring.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:3706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3706)
 
-  Source: [kstring.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:3707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3707)
+  Source: [kstring.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:3706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_98f45ffff194b0e9).
 
@@ -2038,17 +2038,17 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.ks_str`](../../docs/core_catalog/bindings/seq.lm2#L4154)
+- [`seq.ks_str`](../../docs/core_catalog/bindings/seq.lm2#L4153)
 
-  **Call shape [`ks_str`](../../docs/core_catalog/bindings/seq.lm2#L4154):**
+  **Call shape [`ks_str`](../../docs/core_catalog/bindings/seq.lm2#L4153):**
 
   ```lm2
   seq.klib\ks_str(input_s)
   ```
 
-  **Implementation in header:** [kstring.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4141)
+  **Implementation in header:** [kstring.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140)
 
-  Source: [kstring.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4141)
+  Source: [kstring.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_285eea2cfa0cb52b).
 
@@ -2056,19 +2056,19 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.ksplit`](../../docs/core_catalog/bindings/seq.lm2#L3688)
+- [`seq.ksplit`](../../docs/core_catalog/bindings/seq.lm2#L3687)
 
   Returns 's' split by delimiter, with *n being the number of components; NULL on failue.
 
-  **Call shape [`ksplit`](../../docs/core_catalog/bindings/seq.lm2#L3688):**
+  **Call shape [`ksplit`](../../docs/core_catalog/bindings/seq.lm2#L3687):**
 
   ```lm2
   seq.klib\ksplit(input_s input_delimiter input_n)
   ```
 
-  **Implementation in header:** [kstring.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:3678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3678)
+  **Implementation in header:** [kstring.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3677)
 
-  Source: [kstring.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-266) · [LMX adapter: seq.lm2:3678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3678) · [kstring.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:3678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3678)
+  Source: [kstring.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-266) · [LMX adapter: seq.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3677) · [kstring.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3677)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_e23b2bd51ed296f3).
 
@@ -2076,11 +2076,11 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.ksplit_core`](../../docs/core_catalog/bindings/seq.lm2#L3308)
+- [`seq.ksplit_core`](../../docs/core_catalog/bindings/seq.lm2#L3307)
 
   s MUST BE a null terminated string; l = strlen(s)
 
-  **Call shape [`ksplit_core`](../../docs/core_catalog/bindings/seq.lm2#L3308):**
+  **Call shape [`ksplit_core`](../../docs/core_catalog/bindings/seq.lm2#L3307):**
 
   ```lm2
   seq.klib\ksplit_core(input_s input_delimiter input__max input__offsets)
@@ -2088,7 +2088,7 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [kstring.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-65)
 
-  Source: [kstring.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-64) · [kstring.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-74) · [LMX adapter: seq.lm2:3296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3296)
+  Source: [kstring.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-64) · [kstring.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-74) · [LMX adapter: seq.lm2:3295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3295)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_4777eee2fcedbe54).
 
@@ -2110,9 +2110,9 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kstrnstr`](../../docs/core_catalog/bindings/seq.lm2#L2712)
+- [`seq.kstrnstr`](../../docs/core_catalog/bindings/seq.lm2#L2711)
 
-  **Call shape [`kstrnstr`](../../docs/core_catalog/bindings/seq.lm2#L2712):**
+  **Call shape [`kstrnstr`](../../docs/core_catalog/bindings/seq.lm2#L2711):**
 
   ```lm2
   seq.klib\kstrnstr(input_str input_pat input_n input__prep)
@@ -2120,7 +2120,7 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [kstring.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-202)
 
-  Source: [kstring.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-76) · [LMX adapter: seq.lm2:2702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2702)
+  Source: [kstring.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-76) · [LMX adapter: seq.lm2:2701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2701)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_bbdca4b3de7d1f52).
 
@@ -2128,9 +2128,9 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kstrstr`](../../docs/core_catalog/bindings/seq.lm2#L2740)
+- [`seq.kstrstr`](../../docs/core_catalog/bindings/seq.lm2#L2739)
 
-  **Call shape [`kstrstr`](../../docs/core_catalog/bindings/seq.lm2#L2740):**
+  **Call shape [`kstrstr`](../../docs/core_catalog/bindings/seq.lm2#L2739):**
 
   ```lm2
   seq.klib\kstrstr(input_str input_pat input__prep)
@@ -2138,7 +2138,7 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [kstring.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-197)
 
-  Source: [kstring.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-75) · [LMX adapter: seq.lm2:2732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2732)
+  Source: [kstring.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-75) · [LMX adapter: seq.lm2:2731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2731)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_7bf61c60820554bc).
 
@@ -2146,11 +2146,11 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kstrtok`](../../docs/core_catalog/bindings/seq.lm2#L2727)
+- [`seq.kstrtok`](../../docs/core_catalog/bindings/seq.lm2#L2726)
 
   kstrtok() is similar to strtok_r() except that str is not modified and both str and sep can be NULL. For efficiency, it is actually recommended to set both to NULL in the subsequent calls if sep is not changed.
 
-  **Call shape [`kstrtok`](../../docs/core_catalog/bindings/seq.lm2#L2727):**
+  **Call shape [`kstrtok`](../../docs/core_catalog/bindings/seq.lm2#L2726):**
 
   ```lm2
   seq.klib\kstrtok(input_str input_sep input_aux)
@@ -2158,7 +2158,7 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [kstring.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-37)
 
-  Source: [kstring.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-79) · [LMX adapter: seq.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2717) · [kstring.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-83) · [LMX adapter: seq.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2717)
+  Source: [kstring.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-79) · [LMX adapter: seq.lm2:2716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2716) · [kstring.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-83) · [LMX adapter: seq.lm2:2716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2716)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_9b363cdd80130acb).
 
@@ -2166,9 +2166,9 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.kvsprintf`](../../docs/core_catalog/bindings/seq.lm2#L3673)
+- [`seq.kvsprintf`](../../docs/core_catalog/bindings/seq.lm2#L3672)
 
-  **Call shape [`kvsprintf`](../../docs/core_catalog/bindings/seq.lm2#L3673):**
+  **Call shape [`kvsprintf`](../../docs/core_catalog/bindings/seq.lm2#L3672):**
 
   ```lm2
   seq.klib\kvsprintf(input_s input_fmt input_ap)
@@ -2176,7 +2176,7 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [kstring.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-8)
 
-  Source: [kstring.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-72) · [LMX adapter: seq.lm2:3664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3664)
+  Source: [kstring.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-72) · [LMX adapter: seq.lm2:3663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3663)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d7ffd06d948c0176).
 
@@ -2184,19 +2184,19 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.lmx_klib_strdup`](../../docs/core_catalog/bindings/seq.lm2#L2544)
+- [`seq.lmx_klib_strdup`](../../docs/core_catalog/bindings/seq.lm2#L2543)
 
   LMX adapter, MIT. Private ISO C99 replacement for the POSIX strdup calls. Upstream source is included by the wrapper only after standard headers.
 
-  **Call shape [`lmx_klib_strdup`](../../docs/core_catalog/bindings/seq.lm2#L2544):**
+  **Call shape [`lmx_klib_strdup`](../../docs/core_catalog/bindings/seq.lm2#L2543):**
 
   ```lm2
   seq.klib\lmx_klib_strdup(input_s)
   ```
 
-  **Implementation in header:** [c99_strdup.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7) · [LMX adapter: seq.lm2:2537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2537)
+  **Implementation in header:** [c99_strdup.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7) · [LMX adapter: seq.lm2:2536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2536)
 
-  Source: [c99_strdup.h:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-1) · [LMX adapter: seq.lm2:2537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2537) · [c99_strdup.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7) · [LMX adapter: seq.lm2:2537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2537)
+  Source: [c99_strdup.h:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-1) · [LMX adapter: seq.lm2:2536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2536) · [c99_strdup.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7) · [LMX adapter: seq.lm2:2536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_a3a5a0cc000bbc49).
 
@@ -2204,13 +2204,13 @@ Two groups plus the entire match require three slots.
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`seq.ncproplistaddstring`](../../docs/core_catalog/bindings/seq.lm2#L4806)
+- [`seq.ncproplistaddstring`](../../docs/core_catalog/bindings/seq.lm2#L4805)
 
   use when value is simple string (char*)
 
   **Result:** >= 0 if succeed, < 0 if fail.
 
-  **Call shape [`ncproplistaddstring`](../../docs/core_catalog/bindings/seq.lm2#L4806):**
+  **Call shape [`ncproplistaddstring`](../../docs/core_catalog/bindings/seq.lm2#L4805):**
 
   ```lm2
   seq.netcdf\ncproplistaddstring(input_plist input_key input_str)
@@ -2227,7 +2227,7 @@ Two groups plus the entire match require three slots.
 
   **C implementation:** [ncproplist.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-203)
 
-  Source: [ncproplist.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-192) · [ncproplist.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=en#line-105) · [LMX adapter: seq.lm2:4796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4796)
+  Source: [ncproplist.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-192) · [ncproplist.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=en#line-105) · [LMX adapter: seq.lm2:4795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4795)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_efb2ed75be6c2790).
 

@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L212) | Усреднение векторов из таблицы с необязательной L2-нормализацией. |
+| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L211) | Усреднение векторов из таблицы с необязательной L2-нормализацией. |
 
 <a id="purpose-utilities"></a>
 ## Средний вектор и результат операции
@@ -27,9 +27,9 @@
 | `output`, `output_count` | Буфер минимум из `dimensions` float-элементов; вместимость задаётся в элементах. |
 | `status` | Код результата для текстового описания. |
 
-- [`ml.embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L221)
+- [`ml.embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L220)
 
-  **Форма вызова [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L221):**
+  **Форма вызова [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L220):**
 
   ```lm2
   ml.embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -49,7 +49,7 @@
 
   **Реализация C:** [lmx_static_embeddings.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-64)
 
-  Источник: [lmx_static_embeddings.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-47) · [LMX adapter: ml.lm2:216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-216)
+  Источник: [lmx_static_embeddings.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-47) · [LMX adapter: ml.lm2:215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-215)
 
   [Полная справка](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.ru.md#method-capi_2d81a5a9e0f0d3cc).
 
@@ -57,11 +57,11 @@
 
   [По теме: Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru)
 
-- [`ml.embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L244)
+- [`ml.embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L243)
 
   Среднее арифметическое строк, выбранных по идентификаторам, необязательно нормализованное по L2.
 
-  **Форма вызова [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L244):**
+  **Форма вызова [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L243):**
 
   ```lm2
   ml.embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
@@ -82,7 +82,7 @@
 
   **Реализация C:** [lmx_static_embeddings.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-7)
 
-  Источник: [lmx_static_embeddings.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-27) · [LMX adapter: ml.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-226) · [lmx_static_embeddings.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-42) · [LMX adapter: ml.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-226)
+  Источник: [lmx_static_embeddings.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-27) · [LMX adapter: ml.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-225) · [lmx_static_embeddings.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-42) · [LMX adapter: ml.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.ru.md#method-capi_1366d11eaa6d7b12).
 
@@ -106,17 +106,17 @@
           values :[4]float [3, 0, 0, 3]
           ids :[2]uint32_t [0, 1]
           # Vocabulary table with two vectors, each containing two coordinates.
-          StaticEmbeddingsNative.Table: table
+          embeddings_static_embeddings.Table: table
           table\values := @values[0]
           table\value_count := 4
           table\vocabulary_size := 2
           table\dimensions := 2
           out :[2]float
-          Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative.okay())
-          Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
-          Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
-          Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
-          Standard\puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
+          standard.assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = embeddings_static_embeddings.okay())
+          standard.assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
+          standard.assert(math.fabsf(out[1] - out[0]) < 1e-6)
+          standard.assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+          standard.puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
           return: 0
   ```
 

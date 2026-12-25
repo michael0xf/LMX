@@ -56,7 +56,7 @@ int cnd_broadcast ( cnd_t * cond )
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`cnd_broadcast`](../os.lm2#L13075):**
+**Call shape [`cnd_broadcast`](../os.lm2#L13074):**
 
 ```lm2
 os.thread\tinycthread\cnd_broadcast(input_cond)
@@ -64,7 +64,7 @@ os.thread\tinycthread\cnd_broadcast(input_cond)
 
 **C implementation:** [tinycthread.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-205)
 
-Source: [tinycthread.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-271) · [LMX adapter: os.lm2:13066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13066) · [tinycthread.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-279) · [LMX adapter: os.lm2:13066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13066)
+Source: [tinycthread.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-271) · [LMX adapter: os.lm2:13065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13065) · [tinycthread.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-279) · [LMX adapter: os.lm2:13065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13065)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -86,7 +86,7 @@ void cnd_destroy ( cnd_t * cond )
 
 **Native result:** `void`.
 
-**Call shape [`cnd_destroy`](../os.lm2#L13100):**
+**Call shape [`cnd_destroy`](../os.lm2#L13099):**
 
 ```lm2
 os.thread\tinycthread\cnd_destroy(input_cond)
@@ -94,7 +94,7 @@ os.thread\tinycthread\cnd_destroy(input_cond)
 
 **C implementation:** [tinycthread.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-163)
 
-Source: [tinycthread.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-256) · [LMX adapter: os.lm2:13095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13095) · [tinycthread.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-259) · [LMX adapter: os.lm2:13095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13095)
+Source: [tinycthread.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-256) · [LMX adapter: os.lm2:13094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13094) · [tinycthread.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-259) · [LMX adapter: os.lm2:13094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13094)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -119,7 +119,7 @@ int cnd_init ( cnd_t * cond )
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`cnd_init`](../os.lm2#L13082):**
+**Call shape [`cnd_init`](../os.lm2#L13081):**
 
 ```lm2
 os.thread\tinycthread\cnd_init(input_cond)
@@ -127,7 +127,7 @@ os.thread\tinycthread\cnd_init(input_cond)
 
 **C implementation:** [tinycthread.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-134)
 
-Source: [tinycthread.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-249) · [LMX adapter: os.lm2:13066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13066) · [tinycthread.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-254) · [LMX adapter: os.lm2:13066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13066)
+Source: [tinycthread.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-249) · [LMX adapter: os.lm2:13065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13065) · [tinycthread.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-254) · [LMX adapter: os.lm2:13065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13065)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -152,7 +152,7 @@ int cnd_signal ( cnd_t * cond )
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`cnd_signal`](../os.lm2#L13091):**
+**Call shape [`cnd_signal`](../os.lm2#L13090):**
 
 ```lm2
 os.thread\tinycthread\cnd_signal(input_cond)
@@ -160,7 +160,7 @@ os.thread\tinycthread\cnd_signal(input_cond)
 
 **C implementation:** [tinycthread.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-180)
 
-Source: [tinycthread.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-261) · [LMX adapter: os.lm2:13066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13066) · [tinycthread.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-269) · [LMX adapter: os.lm2:13066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13066)
+Source: [tinycthread.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-261) · [LMX adapter: os.lm2:13065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13065) · [tinycthread.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-269) · [LMX adapter: os.lm2:13065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13065)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -187,7 +187,7 @@ int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )
 **Result:** `thrd_success` upon success, or `thrd_timeout` if the time
 specified in the call was reached without acquiring the requested resource, or
 
-**Call shape [`cnd_timedwait`](../os.lm2#L12935):**
+**Call shape [`cnd_timedwait`](../os.lm2#L12934):**
 
 ```lm2
 os.thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
@@ -195,7 +195,7 @@ os.thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
 
 **C implementation:** [tinycthread.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-288)
 
-Source: [tinycthread.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-293) · [LMX adapter: os.lm2:12921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12921) · [tinycthread.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-305) · [LMX adapter: os.lm2:12921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12921)
+Source: [tinycthread.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-293) · [LMX adapter: os.lm2:12920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12920) · [tinycthread.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-305) · [LMX adapter: os.lm2:12920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12920)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -221,7 +221,7 @@ int cnd_wait ( cnd_t * cond , mtx_t * mtx )
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`cnd_wait`](../os.lm2#L12916):**
+**Call shape [`cnd_wait`](../os.lm2#L12915):**
 
 ```lm2
 os.thread\tinycthread\cnd_wait(input_cond input_mtx)
@@ -229,7 +229,7 @@ os.thread\tinycthread\cnd_wait(input_cond input_mtx)
 
 **C implementation:** [tinycthread.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-279)
 
-Source: [tinycthread.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-281) · [LMX adapter: os.lm2:12905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12905) · [tinycthread.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-291) · [LMX adapter: os.lm2:12905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12905)
+Source: [tinycthread.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-281) · [LMX adapter: os.lm2:12904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12904) · [tinycthread.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-291) · [LMX adapter: os.lm2:12904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12904)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -251,7 +251,7 @@ void mtx_destroy ( mtx_t * mtx )
 
 **Native result:** `void`.
 
-**Call shape [`mtx_destroy`](../os.lm2#L13138):**
+**Call shape [`mtx_destroy`](../os.lm2#L13137):**
 
 ```lm2
 os.thread\tinycthread\mtx_destroy(input_mtx)
@@ -259,7 +259,7 @@ os.thread\tinycthread\mtx_destroy(input_mtx)
 
 **C implementation:** [tinycthread.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-71)
 
-Source: [tinycthread.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-202) · [LMX adapter: os.lm2:13133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13133) · [tinycthread.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-205) · [LMX adapter: os.lm2:13133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13133)
+Source: [tinycthread.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-202) · [LMX adapter: os.lm2:13132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13132) · [tinycthread.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-205) · [LMX adapter: os.lm2:13132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13132)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -285,7 +285,7 @@ int mtx_init ( mtx_t * mtx , int type )
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`mtx_init`](../os.lm2#L12967):**
+**Call shape [`mtx_init`](../os.lm2#L12966):**
 
 ```lm2
 os.thread\tinycthread\mtx_init(input_mtx input_type)
@@ -300,7 +300,7 @@ Standard, good-to-have defines
 
 **C implementation:** [tinycthread.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-50)
 
-Source: [tinycthread.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-39) · [tinycthread.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-188) · [LMX adapter: os.lm2:12956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12956) · [tinycthread.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-200) · [LMX adapter: os.lm2:12956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12956)
+Source: [tinycthread.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-39) · [tinycthread.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-188) · [LMX adapter: os.lm2:12955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12955) · [tinycthread.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-200) · [LMX adapter: os.lm2:12955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12955)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -325,7 +325,7 @@ int mtx_lock ( mtx_t * mtx )
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`mtx_lock`](../os.lm2#L13113):**
+**Call shape [`mtx_lock`](../os.lm2#L13112):**
 
 ```lm2
 os.thread\tinycthread\mtx_lock(input_mtx)
@@ -333,7 +333,7 @@ os.thread\tinycthread\mtx_lock(input_mtx)
 
 **C implementation:** [tinycthread.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-80)
 
-Source: [tinycthread.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-207) · [LMX adapter: os.lm2:13105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13105) · [tinycthread.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-215) · [LMX adapter: os.lm2:13105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13105)
+Source: [tinycthread.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-207) · [LMX adapter: os.lm2:13104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13104) · [tinycthread.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-215) · [LMX adapter: os.lm2:13104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13104)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -358,7 +358,7 @@ int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
 
 **Native result:** `int`.
 
-**Call shape [`mtx_timedlock`](../os.lm2#L12980):**
+**Call shape [`mtx_timedlock`](../os.lm2#L12979):**
 
 ```lm2
 os.thread\tinycthread\mtx_timedlock(input_mtx input_ts)
@@ -366,7 +366,7 @@ os.thread\tinycthread\mtx_timedlock(input_mtx input_ts)
 
 **C implementation:** [tinycthread.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-95)
 
-Source: [tinycthread.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-217) · [LMX adapter: os.lm2:12972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12972) · [tinycthread.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-219) · [LMX adapter: os.lm2:12972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12972)
+Source: [tinycthread.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-217) · [LMX adapter: os.lm2:12971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12971) · [tinycthread.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-219) · [LMX adapter: os.lm2:12971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12971)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -392,7 +392,7 @@ int mtx_trylock ( mtx_t * mtx )
 requested is already in use, or `thrd_error` if the request could not be
 honored.
 
-**Call shape [`mtx_trylock`](../os.lm2#L13122):**
+**Call shape [`mtx_trylock`](../os.lm2#L13121):**
 
 ```lm2
 os.thread\tinycthread\mtx_trylock(input_mtx)
@@ -400,7 +400,7 @@ os.thread\tinycthread\mtx_trylock(input_mtx)
 
 **C implementation:** [tinycthread.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-103)
 
-Source: [tinycthread.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-221) · [LMX adapter: os.lm2:13105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13105) · [tinycthread.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-229) · [LMX adapter: os.lm2:13105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13105)
+Source: [tinycthread.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-221) · [LMX adapter: os.lm2:13104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13104) · [tinycthread.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-229) · [LMX adapter: os.lm2:13104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13104)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -425,7 +425,7 @@ int mtx_unlock ( mtx_t * mtx )
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`mtx_unlock`](../os.lm2#L13129):**
+**Call shape [`mtx_unlock`](../os.lm2#L13128):**
 
 ```lm2
 os.thread\tinycthread\mtx_unlock(input_mtx)
@@ -433,7 +433,7 @@ os.thread\tinycthread\mtx_unlock(input_mtx)
 
 **C implementation:** [tinycthread.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-118)
 
-Source: [tinycthread.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-231) · [LMX adapter: os.lm2:13105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13105) · [tinycthread.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-236) · [LMX adapter: os.lm2:13105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13105)
+Source: [tinycthread.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-231) · [LMX adapter: os.lm2:13104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13104) · [tinycthread.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-236) · [LMX adapter: os.lm2:13104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13104)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -481,7 +481,7 @@ int main()
 
 Example license — Zlib.
 
-**Call shape [`thrd_create`](../os.lm2#L12997):**
+**Call shape [`thrd_create`](../os.lm2#L12996):**
 
 ```lm2
 os.thread\tinycthread\thrd_create(input_thr input_func input_arg)
@@ -498,7 +498,7 @@ thread.
 
 **C implementation:** [tinycthread.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-355)
 
-Source: [tinycthread.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-324) · [LMX adapter: os.lm2:12985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12985) · [tinycthread.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-336) · [LMX adapter: os.lm2:12985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12985) · [hello.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinycthread%2Ftest%2Fhello.c&lang=en#line-39)
+Source: [tinycthread.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-324) · [LMX adapter: os.lm2:12984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12984) · [tinycthread.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-336) · [LMX adapter: os.lm2:12984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12984) · [hello.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinycthread%2Ftest%2Fhello.c&lang=en#line-39)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -520,7 +520,7 @@ thrd_t thrd_current ( void )
 
 **Result:** The identifier of the calling thread.
 
-**Call shape [`thrd_current`](../os.lm2#L13052):**
+**Call shape [`thrd_current`](../os.lm2#L13051):**
 
 ```lm2
 os.thread\tinycthread\thrd_current()
@@ -528,7 +528,7 @@ os.thread\tinycthread\thrd_current()
 
 **C implementation:** [tinycthread.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-387)
 
-Source: [tinycthread.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-338) · [LMX adapter: os.lm2:13045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13045) · [tinycthread.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-341) · [LMX adapter: os.lm2:13045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13045)
+Source: [tinycthread.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-338) · [LMX adapter: os.lm2:13044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13044) · [tinycthread.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-341) · [LMX adapter: os.lm2:13044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13044)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -552,7 +552,7 @@ int thrd_detach ( thrd_t thr )
 
 **Native result:** `int`.
 
-**Call shape [`thrd_detach`](../os.lm2#L13161):**
+**Call shape [`thrd_detach`](../os.lm2#L13160):**
 
 ```lm2
 os.thread\tinycthread\thrd_detach(input_thr)
@@ -560,7 +560,7 @@ os.thread\tinycthread\thrd_detach(input_thr)
 
 **C implementation:** [tinycthread.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-396)
 
-Source: [tinycthread.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-343) · [LMX adapter: os.lm2:13155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13155) · [tinycthread.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-345) · [LMX adapter: os.lm2:13155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13155)
+Source: [tinycthread.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-343) · [LMX adapter: os.lm2:13154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13154) · [tinycthread.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-345) · [LMX adapter: os.lm2:13154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13154)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -586,7 +586,7 @@ int thrd_equal ( thrd_t thr0 , thrd_t thr1 )
 **Result:** Zero if the two thread identifiers refer to different threads.
 Otherwise a nonzero value is returned.
 
-**Call shape [`thrd_equal`](../os.lm2#L13151):**
+**Call shape [`thrd_equal`](../os.lm2#L13150):**
 
 ```lm2
 os.thread\tinycthread\thrd_equal(input_thr0 input_thr1)
@@ -594,7 +594,7 @@ os.thread\tinycthread\thrd_equal(input_thr0 input_thr1)
 
 **C implementation:** [tinycthread.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-403)
 
-Source: [tinycthread.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-347) · [LMX adapter: os.lm2:13143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13143) · [tinycthread.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-352) · [LMX adapter: os.lm2:13143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13143)
+Source: [tinycthread.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-347) · [LMX adapter: os.lm2:13142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13142) · [tinycthread.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-352) · [LMX adapter: os.lm2:13142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13142)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -616,7 +616,7 @@ void thrd_exit ( int res )
 
 **Native result:** `void`.
 
-**Call shape [`thrd_exit`](../os.lm2#L12900):**
+**Call shape [`thrd_exit`](../os.lm2#L12899):**
 
 ```lm2
 os.thread\tinycthread\thrd_exit(input_res)
@@ -624,7 +624,7 @@ os.thread\tinycthread\thrd_exit(input_res)
 
 **C implementation:** [tinycthread.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-412)
 
-Source: [tinycthread.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-354) · [LMX adapter: os.lm2:12895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12895) · [tinycthread.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-357) · [LMX adapter: os.lm2:12895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12895)
+Source: [tinycthread.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-354) · [LMX adapter: os.lm2:12894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12894) · [tinycthread.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-357) · [LMX adapter: os.lm2:12894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12894)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -667,7 +667,7 @@ not be honored.
 
 Example license — Zlib.
 
-**Call shape [`thrd_join`](../os.lm2#L13027):**
+**Call shape [`thrd_join`](../os.lm2#L13026):**
 
 ```lm2
 os.thread\tinycthread\thrd_join(input_thr input_res)
@@ -675,7 +675,7 @@ os.thread\tinycthread\thrd_join(input_thr input_res)
 
 **C implementation:** [tinycthread.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-426)
 
-Source: [tinycthread.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-359) · [LMX adapter: os.lm2:13016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13016) · [tinycthread.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-368) · [LMX adapter: os.lm2:13016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13016) · [hello.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinycthread%2Ftest%2Fhello.c&lang=en#line-42)
+Source: [tinycthread.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-359) · [LMX adapter: os.lm2:13015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13015) · [tinycthread.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-368) · [LMX adapter: os.lm2:13015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13015) · [hello.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinycthread%2Ftest%2Fhello.c&lang=en#line-42)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -700,7 +700,7 @@ int thrd_sleep ( const struct timespec * time_point , struct timespec * remainin
 
 **Result:** 0 (zero) on successful sleep, or -1 if an interrupt occurred.
 
-**Call shape [`thrd_sleep`](../os.lm2#L12951):**
+**Call shape [`thrd_sleep`](../os.lm2#L12950):**
 
 ```lm2
 os.thread\tinycthread\thrd_sleep(input_time_point input_remaining)
@@ -721,7 +721,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tinycthread.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-459)
 
-Source: [tinycthread.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-370) · [LMX adapter: os.lm2:12940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12940) · [tinycthread.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-380) · [LMX adapter: os.lm2:12940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12940)
+Source: [tinycthread.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-370) · [LMX adapter: os.lm2:12939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12939) · [tinycthread.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-380) · [LMX adapter: os.lm2:12939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-12939)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -741,7 +741,7 @@ void thrd_yield ( void )
 
 **Native result:** `void`.
 
-**Call shape [`thrd_yield`](../os.lm2#L13061):**
+**Call shape [`thrd_yield`](../os.lm2#L13060):**
 
 ```lm2
 os.thread\tinycthread\thrd_yield()
@@ -749,7 +749,7 @@ os.thread\tinycthread\thrd_yield()
 
 **C implementation:** [tinycthread.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-506)
 
-Source: [tinycthread.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-382) · [LMX adapter: os.lm2:13055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13055) · [tinycthread.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-386) · [LMX adapter: os.lm2:13055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13055)
+Source: [tinycthread.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-382) · [LMX adapter: os.lm2:13054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13054) · [tinycthread.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-386) · [LMX adapter: os.lm2:13054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13054)
 
 [Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
@@ -775,7 +775,7 @@ int tss_create ( tss_t * key , tss_dtor_t dtor )
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`tss_create`](../os.lm2#L13011):**
+**Call shape [`tss_create`](../os.lm2#L13010):**
 
 ```lm2
 os.thread\tinycthread\tss_create(input_key input_dtor)
@@ -792,7 +792,7 @@ and return `thrd_error`.
 
 **C implementation:** [tinycthread.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-515)
 
-Source: [tinycthread.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-400) · [LMX adapter: os.lm2:13002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13002) · [tinycthread.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-410) · [LMX adapter: os.lm2:13002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13002)
+Source: [tinycthread.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-400) · [LMX adapter: os.lm2:13001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13001) · [tinycthread.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-410) · [LMX adapter: os.lm2:13001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13001)
 
 [Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
@@ -811,15 +811,15 @@ MoreSystemsThreadLocalSlot:
     run:
         key :os.thread\tinycthread\tss_t
         counter :int 42
-        Standard\assert(os.thread\tinycthread\tss_create(@key 0) = TinycthreadNative.thrd_success())
-        Standard\assert(os.thread\tinycthread\tss_get(key) = 0)
-        Standard\assert(os.thread\tinycthread\tss_set(key @counter) = TinycthreadNative.thrd_success())
+        standard.assert(os.thread\tinycthread\tss_create(@key 0) = systems_tinycthread.thrd_success())
+        standard.assert(os.thread\tinycthread\tss_get(key) = 0)
+        standard.assert(os.thread\tinycthread\tss_set(key @counter) = systems_tinycthread.thrd_success())
         saved :@int os.thread\tinycthread\tss_get(key)
-        Standard\assert(saved = @counter && saved[0] = 42)
-        Standard\assert(os.thread\tinycthread\tss_set(key 0) = TinycthreadNative.thrd_success())
-        Standard\assert(os.thread\tinycthread\tss_get(key) = 0)
+        standard.assert(saved = @counter && saved[0] = 42)
+        standard.assert(os.thread\tinycthread\tss_set(key 0) = systems_tinycthread.thrd_success())
+        standard.assert(os.thread\tinycthread\tss_get(key) = 0)
         os.thread\tinycthread\tss_delete(key)
-        Standard\puts("thread-local slot: 42, then empty")
+        standard.puts("thread-local slot: 42, then empty")
         return: 0
 ```
 
@@ -845,7 +845,7 @@ void tss_delete ( tss_t key )
 
 **Native result:** `void`.
 
-**Call shape [`tss_delete`](../os.lm2#L13182):**
+**Call shape [`tss_delete`](../os.lm2#L13181):**
 
 ```lm2
 os.thread\tinycthread\tss_delete(input_key)
@@ -853,7 +853,7 @@ os.thread\tinycthread\tss_delete(input_key)
 
 **C implementation:** [tinycthread.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-537)
 
-Source: [tinycthread.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-412) · [LMX adapter: os.lm2:13177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13177) · [tinycthread.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-417) · [LMX adapter: os.lm2:13177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13177)
+Source: [tinycthread.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-412) · [LMX adapter: os.lm2:13176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13176) · [tinycthread.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-417) · [LMX adapter: os.lm2:13176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13176)
 
 [Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
@@ -878,7 +878,7 @@ void * tss_get ( tss_t key )
 **Result:** The value for the current thread held in the given thread-specific
 storage.
 
-**Call shape [`tss_get`](../os.lm2#L13173):**
+**Call shape [`tss_get`](../os.lm2#L13172):**
 
 ```lm2
 os.thread\tinycthread\tss_get(input_key)
@@ -886,7 +886,7 @@ os.thread\tinycthread\tss_get(input_key)
 
 **C implementation:** [tinycthread.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-546)
 
-Source: [tinycthread.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-419) · [LMX adapter: os.lm2:13166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13166) · [tinycthread.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-424) · [LMX adapter: os.lm2:13166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13166)
+Source: [tinycthread.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-419) · [LMX adapter: os.lm2:13165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13165) · [tinycthread.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-424) · [LMX adapter: os.lm2:13165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13165)
 
 [Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
@@ -912,7 +912,7 @@ int tss_set ( tss_t key , void * val )
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
-**Call shape [`tss_set`](../os.lm2#L13041):**
+**Call shape [`tss_set`](../os.lm2#L13040):**
 
 ```lm2
 os.thread\tinycthread\tss_set(input_key input_val)
@@ -920,6 +920,6 @@ os.thread\tinycthread\tss_set(input_key input_val)
 
 **C implementation:** [tinycthread.c:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-555)
 
-Source: [tinycthread.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-426) · [LMX adapter: os.lm2:13032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13032) · [tinycthread.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-433) · [LMX adapter: os.lm2:13032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13032)
+Source: [tinycthread.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-426) · [LMX adapter: os.lm2:13031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13031) · [tinycthread.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=en#line-433) · [LMX adapter: os.lm2:13031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13031)
 
 [Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)

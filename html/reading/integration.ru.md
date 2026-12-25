@@ -133,8 +133,8 @@ while: i < 3
     value := value + w[i] * x[i] * x[i] * x[i] * x[i]
     mass := mass + w[i]
     i := i + 1
-Standard\assert(math.fabs(mass - 1.0) < 1e-14)
-Standard\assert(math.fabs(value - 0.2) < 1e-14)
+standard.assert(math.fabs(mass - 1.0) < 1e-14)
+standard.assert(math.fabs(value - 0.2) < 1e-14)
 ```
 
 value приближает integral x⁴, а mass отдельно проверяет длину области. Здесь ожидаются 1/5 и 1.
@@ -164,7 +164,7 @@ value приближает integral x⁴, а mass отдельно провер�
 nodes содержит координаты четырёх двумерных точек, weights — их веса. integral и mass изначально равны нулю.
 
 ```lmx
-Standard\assert(math.integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+standard.assert(math.integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
 math.integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
 i :int 0
 while: i < 4
@@ -174,8 +174,8 @@ while: i < 4
     integral := integral + weights[i] * (x * x + y * y)
     mass := mass + weights[i]
     i := i + 1
-Standard\assert(math.fabs(mass - 4) < 1e-12)
-Standard\assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)
+standard.assert(math.fabs(mass - 4) < 1e-12)
+standard.assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)
 ```
 
 Проверки получают площадь 4 и integral 8/3. Координаты и веса должны относиться к одному и тому же правилу.
@@ -208,9 +208,9 @@ Callback exponentialIntegrand возвращает exp(−x); границы з�
 ```lmx
 error :double
 int: evaluations status
-integral :double math.integrate\lmx_quadpack_dqagi(QuadpackNative.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
-Standard\assert(status = 0 && evaluations > 0)
-Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
+integral :double math.integrate\lmx_quadpack_dqagi(base_cquadpack.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+standard.assert(status = 0 && evaluations > 0)
+standard.assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
 ```
 
 Конечный ответ 1 согласуется с известной площадью под кривой; status и error estimate проверены отдельно.

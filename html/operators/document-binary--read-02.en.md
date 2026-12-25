@@ -10,8 +10,8 @@ Group: `document.binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_mpack.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2756) | MessagePack readers, writers, tags and trees. |
-| Nanopb | [Help](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_nanopb.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7788) | Small Protocol Buffers encoder/decoder using generated message descriptors and bounded streams. |
+| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_mpack.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2755) | MessagePack readers, writers, tags and trees. |
+| Nanopb | [Help](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_nanopb.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7787) | Small Protocol Buffers encoder/decoder using generated message descriptors and bounded streams. |
 
 <a id="purpose-read"></a>
 ## Decoding and reading
@@ -26,11 +26,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `max_count`, `count`, `min_count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `substream` | Nanopb takes a field descriptor and destination object; substream bounds a nested field, and wire_type selects its decoding. Callbacks supply bytes and report errors. |
 
-- [`document.binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6374)
+- [`document.binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6373)
 
   Reads the start of a map, returning its element count.
 
-  **Call shape [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6374):**
+  **Call shape [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6373):**
 
   ```lm2
   document.binary\mpack\mpack_expect_map(input_reader)
@@ -64,7 +64,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-369)
 
-  Source: [mpack-expect.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-367) · [mpack-expect.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-631) · [LMX adapter: document.lm2:6356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6356)
+  Source: [mpack-expect.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-367) · [mpack-expect.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-631) · [LMX adapter: document.lm2:6355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6355)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2695176d71d17b37).
 
@@ -72,11 +72,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4617)
+- [`document.binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4616)
 
   Reads the start of a map of the exact size given.
 
-  **Call shape [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4617):**
+  **Call shape [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4616):**
 
   ```lm2
   document.binary\mpack\mpack_expect_map_match(input_reader input_count)
@@ -100,7 +100,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-377)
 
-  Source: [mpack-expect.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-695) · [LMX adapter: document.lm2:4596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4596) · [mpack-expect.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-709) · [LMX adapter: document.lm2:4596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4596)
+  Source: [mpack-expect.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-695) · [LMX adapter: document.lm2:4595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4595) · [mpack-expect.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-709) · [LMX adapter: document.lm2:4595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ebcda0a4de06fc59).
 
@@ -108,11 +108,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4644)
+- [`document.binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4643)
 
   Reads the start of a map with a number of elements at most `max_count`, returning its element count.
 
-  **Call shape [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4644):**
+  **Call shape [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4643):**
 
   ```lm2
   document.binary\mpack\mpack_expect_map_max(input_reader input_max_count)
@@ -136,9 +136,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-691) · [LMX adapter: document.lm2:4629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4629)
+  **Implementation in header:** [mpack-expect.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-691) · [LMX adapter: document.lm2:4628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4628)
 
-  Source: [mpack-expect.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-674) · [LMX adapter: document.lm2:4629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4629) · [mpack-expect.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-691) · [LMX adapter: document.lm2:4629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4629)
+  Source: [mpack-expect.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-674) · [LMX adapter: document.lm2:4628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4628) · [mpack-expect.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-691) · [LMX adapter: document.lm2:4628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a9c8835183203dd0).
 
@@ -146,14 +146,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4707)
+- [`document.binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4706)
 
   Reads a nil node or the start of a map with a number of elements at most max_count, returning whether a map was read and placing its number of key/value pairs in count.
 
   **Result:** `true` if a map was read successfully; `false` if nil was read
   or an error occurred.
 
-  **Call shape [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4707):**
+  **Call shape [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4706):**
 
   ```lm2
   document.binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
@@ -177,7 +177,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-399)
 
-  Source: [mpack-expect.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-738) · [LMX adapter: document.lm2:4683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4683) · [mpack-expect.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-756) · [LMX adapter: document.lm2:4683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4683)
+  Source: [mpack-expect.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-738) · [LMX adapter: document.lm2:4682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4682) · [mpack-expect.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-756) · [LMX adapter: document.lm2:4682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4682)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_83f1122d9b0e9f9f).
 
@@ -185,14 +185,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4373)
+- [`document.binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4372)
 
   Reads a nil node or the start of a map, returning whether a map was read and placing its number of key/value pairs in count.
 
   **Result:** `true` if a map was read successfully; `false` if nil was read
   or an error occurred.
 
-  **Call shape [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4373):**
+  **Call shape [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4372):**
 
   ```lm2
   document.binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
@@ -238,7 +238,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-382)
 
-  Source: [mpack-expect.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-711) · [LMX adapter: document.lm2:4352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4352) · [mpack-expect.h:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-736) · [LMX adapter: document.lm2:4352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4352)
+  Source: [mpack-expect.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-711) · [LMX adapter: document.lm2:4351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4351) · [mpack-expect.h:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-736) · [LMX adapter: document.lm2:4351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e6daeed1dae0a129).
 
@@ -246,11 +246,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4729)
+- [`document.binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4728)
 
   Reads the start of a map with a number of elements in the given range, returning its element count.
 
-  **Call shape [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4729):**
+  **Call shape [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4728):**
 
   ```lm2
   document.binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
@@ -276,7 +276,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-303)
 
-  Source: [mpack-expect.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-655) · [LMX adapter: document.lm2:4712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4712) · [mpack-expect.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-672) · [LMX adapter: document.lm2:4712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4712)
+  Source: [mpack-expect.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-655) · [LMX adapter: document.lm2:4711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4711) · [mpack-expect.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-672) · [LMX adapter: document.lm2:4711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4711)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fe34f26774ae497e).
 
@@ -284,9 +284,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document.binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8344)
+- [`document.binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8343)
 
-  **Call shape [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8344):**
+  **Call shape [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8343):**
 
   ```lm2
   document.binary\nanopb\pb_close_string_substream(input_stream input_substream)
@@ -294,7 +294,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-386)
 
-  Source: [pb_decode.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-210) · [LMX adapter: document.lm2:8336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8336)
+  Source: [pb_decode.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-210) · [LMX adapter: document.lm2:8335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_1695c2b640333caa).
 
@@ -311,11 +311,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `max_value`, `min_value`, `count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `dest`, `data`, `buffer`, `size`, `data_size`, `buffer_size` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document.binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6213)
+- [`document.binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6212)
 
   Reads a signed int.
 
-  **Call shape [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6213):**
+  **Call shape [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6212):**
 
   ```lm2
   document.binary\mpack\mpack_expect_int(input_reader)
@@ -331,9 +331,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-528) · [LMX adapter: document.lm2:6207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6207)
+  **Implementation in header:** [mpack-expect.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-528) · [LMX adapter: document.lm2:6206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6206)
 
-  Source: [mpack-expect.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-520) · [LMX adapter: document.lm2:6207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6207) · [mpack-expect.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-528) · [LMX adapter: document.lm2:6207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6207)
+  Source: [mpack-expect.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-520) · [LMX adapter: document.lm2:6206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6206) · [mpack-expect.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-528) · [LMX adapter: document.lm2:6206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f2bf8284f9403728).
 
@@ -341,11 +341,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3899)
+- [`document.binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3898)
 
   Reads a signed integer, ensuring that it exactly matches the given value.
 
-  **Call shape [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3899):**
+  **Call shape [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3898):**
 
   ```lm2
   document.binary\mpack\mpack_expect_int_match(input_reader input_value)
@@ -361,7 +361,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-314)
 
-  Source: [mpack-expect.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-558) · [LMX adapter: document.lm2:3892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3892) · [mpack-expect.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-564) · [LMX adapter: document.lm2:3892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3892)
+  Source: [mpack-expect.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-558) · [LMX adapter: document.lm2:3891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3891) · [mpack-expect.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-564) · [LMX adapter: document.lm2:3891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a081dd9a25a06bbd).
 
@@ -369,11 +369,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3821)
+- [`document.binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3820)
 
   Reads an int, ensuring that it is at least zero and at most `max_value.`
 
-  **Call shape [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3821):**
+  **Call shape [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3820):**
 
   ```lm2
   document.binary\mpack\mpack_expect_int_max(input_reader input_max_value)
@@ -389,9 +389,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-456) · [LMX adapter: document.lm2:3813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3813)
+  **Implementation in header:** [mpack-expect.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-456) · [LMX adapter: document.lm2:3812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3812)
 
-  Source: [mpack-expect.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-448) · [LMX adapter: document.lm2:3813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3813) · [mpack-expect.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-456) · [LMX adapter: document.lm2:3813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3813)
+  Source: [mpack-expect.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-448) · [LMX adapter: document.lm2:3812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3812) · [mpack-expect.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-456) · [LMX adapter: document.lm2:3812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3812)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_25ec711bdab9964b).
 
@@ -399,11 +399,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3954)
+- [`document.binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3953)
 
   Reads a signed integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3954):**
+  **Call shape [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3953):**
 
   ```lm2
   document.binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
@@ -419,9 +419,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-388) · [LMX adapter: document.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3945)
+  **Implementation in header:** [mpack-expect.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-388) · [LMX adapter: document.lm2:3944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3944)
 
-  Source: [mpack-expect.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-380) · [LMX adapter: document.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3945) · [mpack-expect.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-388) · [LMX adapter: document.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3945)
+  Source: [mpack-expect.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-380) · [LMX adapter: document.lm2:3944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3944) · [mpack-expect.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-388) · [LMX adapter: document.lm2:3944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3944)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_00ca852fbe767f76).
 
@@ -429,11 +429,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4075)
+- [`document.binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4074)
 
   Expects an unsigned integer map key between 0 and count-1, marking it as found in the given bool array and returning it.
 
-  **Call shape [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4075):**
+  **Call shape [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4074):**
 
   ```lm2
   document.binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
@@ -462,7 +462,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-827)
 
-  Source: [mpack-expect.h:1418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1418) · [LMX adapter: document.lm2:4064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4064) · [mpack-expect.h:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1443) · [LMX adapter: document.lm2:4064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4064)
+  Source: [mpack-expect.h:1418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1418) · [LMX adapter: document.lm2:4063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4063) · [mpack-expect.h:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1443) · [LMX adapter: document.lm2:4063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ffe428eb0d09b6d3).
 
@@ -470,11 +470,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6402)
+- [`document.binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6401)
 
   Reads a double as a raw uint64_t. The underlying value must be a double, not a float or an integer.
 
-  **Call shape [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6402):**
+  **Call shape [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6401):**
 
   ```lm2
   document.binary\mpack\mpack_expect_raw_double(input_reader)
@@ -489,7 +489,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-250)
 
-  Source: [mpack-expect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-206) · [LMX adapter: document.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6396) · [mpack-expect.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-212) · [LMX adapter: document.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6396)
+  Source: [mpack-expect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-206) · [LMX adapter: document.lm2:6395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6395) · [mpack-expect.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-212) · [LMX adapter: document.lm2:6395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2d6645d0c452875a).
 
@@ -497,11 +497,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6380)
+- [`document.binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6379)
 
   Reads a float as a raw uint32_t. The underlying value must be a float, not a double or an integer.
 
-  **Call shape [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6380):**
+  **Call shape [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6379):**
 
   ```lm2
   document.binary\mpack\mpack_expect_raw_float(input_reader)
@@ -516,7 +516,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-240)
 
-  Source: [mpack-expect.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-196) · [LMX adapter: document.lm2:6356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6356) · [mpack-expect.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-202) · [LMX adapter: document.lm2:6356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6356)
+  Source: [mpack-expect.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-196) · [LMX adapter: document.lm2:6355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6355) · [mpack-expect.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-202) · [LMX adapter: document.lm2:6355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6355)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a4c9af48cacde3dd).
 
@@ -524,11 +524,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6352)
+- [`document.binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6351)
 
   Reads a 16-bit unsigned integer.
 
-  **Call shape [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6352):**
+  **Call shape [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6351):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u16(input_reader)
@@ -546,7 +546,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-89)
 
-  Source: [mpack-expect.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-79) · [LMX adapter: document.lm2:6346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6346) · [mpack-expect.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-87) · [LMX adapter: document.lm2:6346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6346)
+  Source: [mpack-expect.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-79) · [LMX adapter: document.lm2:6345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6345) · [mpack-expect.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-87) · [LMX adapter: document.lm2:6345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6345)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_09bab1f53ec43ac3).
 
@@ -554,11 +554,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4577)
+- [`document.binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4576)
 
   Reads a 16-bit unsigned integer, ensuring that it is at most `max_value.`
 
-  **Call shape [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4577):**
+  **Call shape [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4576):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
@@ -574,9 +574,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-300) · [LMX adapter: document.lm2:4569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4569)
+  **Implementation in header:** [mpack-expect.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-300) · [LMX adapter: document.lm2:4568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4568)
 
-  Source: [mpack-expect.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-292) · [LMX adapter: document.lm2:4569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4569) · [mpack-expect.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-300) · [LMX adapter: document.lm2:4569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4569)
+  Source: [mpack-expect.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-292) · [LMX adapter: document.lm2:4568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4568) · [mpack-expect.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-300) · [LMX adapter: document.lm2:4568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_47fd46011a639476).
 
@@ -584,11 +584,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4591)
+- [`document.binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4590)
 
   Reads a 16-bit unsigned integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4591):**
+  **Call shape [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4590):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
@@ -606,7 +606,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-287)
 
-  Source: [mpack-expect.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-234) · [LMX adapter: document.lm2:4582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4582) · [mpack-expect.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-242) · [LMX adapter: document.lm2:4582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4582)
+  Source: [mpack-expect.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-234) · [LMX adapter: document.lm2:4581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4581) · [mpack-expect.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-242) · [LMX adapter: document.lm2:4581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4581)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4bac13dc6229960b).
 
@@ -614,11 +614,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6392)
+- [`document.binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6391)
 
   Reads a 32-bit unsigned integer.
 
-  **Call shape [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6392):**
+  **Call shape [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6391):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u32(input_reader)
@@ -636,7 +636,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-102)
 
-  Source: [mpack-expect.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-89) · [LMX adapter: document.lm2:6356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6356) · [mpack-expect.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-97) · [LMX adapter: document.lm2:6356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6356)
+  Source: [mpack-expect.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-89) · [LMX adapter: document.lm2:6355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6355) · [mpack-expect.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-97) · [LMX adapter: document.lm2:6355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6355)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_75d3b006576e23e5).
 
@@ -644,11 +644,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4656)
+- [`document.binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4655)
 
   Reads a 32-bit unsigned integer, ensuring that it is at most `max_value.`
 
-  **Call shape [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4656):**
+  **Call shape [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4655):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
@@ -664,9 +664,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-312) · [LMX adapter: document.lm2:4648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4648)
+  **Implementation in header:** [mpack-expect.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-312) · [LMX adapter: document.lm2:4647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4647)
 
-  Source: [mpack-expect.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-304) · [LMX adapter: document.lm2:4648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4648) · [mpack-expect.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-312) · [LMX adapter: document.lm2:4648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4648)
+  Source: [mpack-expect.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-304) · [LMX adapter: document.lm2:4647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4647) · [mpack-expect.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-312) · [LMX adapter: document.lm2:4647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4647)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_84737ce81f332b69).
 
@@ -674,11 +674,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4742)
+- [`document.binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4741)
 
   Reads a 32-bit unsigned integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4742):**
+  **Call shape [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4741):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
@@ -696,7 +696,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-288)
 
-  Source: [mpack-expect.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-244) · [LMX adapter: document.lm2:4733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4733) · [mpack-expect.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-252) · [LMX adapter: document.lm2:4733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4733)
+  Source: [mpack-expect.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-244) · [LMX adapter: document.lm2:4732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4732) · [mpack-expect.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-252) · [LMX adapter: document.lm2:4732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4732)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f72275830625a29c).
 
@@ -704,11 +704,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6408)
+- [`document.binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6407)
 
   Reads a 64-bit unsigned integer.
 
-  **Call shape [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6408):**
+  **Call shape [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6407):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u64(input_reader)
@@ -726,7 +726,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-115)
 
-  Source: [mpack-expect.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-99) · [LMX adapter: document.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6396) · [mpack-expect.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-107) · [LMX adapter: document.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6396)
+  Source: [mpack-expect.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-99) · [LMX adapter: document.lm2:6395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6395) · [mpack-expect.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-107) · [LMX adapter: document.lm2:6395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a84ea7f7ebec7c62).
 
@@ -734,11 +734,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4755)
+- [`document.binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4754)
 
   Reads a 64-bit unsigned integer, ensuring that it is at most `max_value.`
 
-  **Call shape [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4755):**
+  **Call shape [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4754):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
@@ -754,9 +754,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-324) · [LMX adapter: document.lm2:4747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4747)
+  **Implementation in header:** [mpack-expect.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-324) · [LMX adapter: document.lm2:4746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4746)
 
-  Source: [mpack-expect.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-316) · [LMX adapter: document.lm2:4747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4747) · [mpack-expect.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-324) · [LMX adapter: document.lm2:4747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4747)
+  Source: [mpack-expect.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-316) · [LMX adapter: document.lm2:4746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4746) · [mpack-expect.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-324) · [LMX adapter: document.lm2:4746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4746)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b750c55b3350c29e).
 
@@ -764,11 +764,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4780)
+- [`document.binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4779)
 
   Reads a 64-bit unsigned integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4780):**
+  **Call shape [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4779):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
@@ -786,7 +786,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-289)
 
-  Source: [mpack-expect.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-254) · [LMX adapter: document.lm2:4771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4771) · [mpack-expect.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-262) · [LMX adapter: document.lm2:4771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4771)
+  Source: [mpack-expect.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-254) · [LMX adapter: document.lm2:4770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4770) · [mpack-expect.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-262) · [LMX adapter: document.lm2:4770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4770)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f7491fc550158fc5).
 
@@ -794,11 +794,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6418)
+- [`document.binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6417)
 
   Reads an 8-bit unsigned integer.
 
-  **Call shape [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6418):**
+  **Call shape [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6417):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u8(input_reader)
@@ -818,7 +818,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-76)
 
-  Source: [mpack-expect.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-74) · [mpack-expect.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-69) · [LMX adapter: document.lm2:6412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6412)
+  Source: [mpack-expect.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-74) · [mpack-expect.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-69) · [LMX adapter: document.lm2:6411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6411)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d570d5884efe3c5d).
 
@@ -826,11 +826,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4793)
+- [`document.binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4792)
 
   Reads an 8-bit unsigned integer, ensuring that it is at most `max_value.`
 
-  **Call shape [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4793):**
+  **Call shape [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4792):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
@@ -846,9 +846,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-288) · [LMX adapter: document.lm2:4785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4785)
+  **Implementation in header:** [mpack-expect.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-288) · [LMX adapter: document.lm2:4784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4784)
 
-  Source: [mpack-expect.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-280) · [LMX adapter: document.lm2:4785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4785) · [mpack-expect.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-288) · [LMX adapter: document.lm2:4785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4785)
+  Source: [mpack-expect.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-280) · [LMX adapter: document.lm2:4784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4784) · [mpack-expect.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-288) · [LMX adapter: document.lm2:4784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4784)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6403a3d0fc9843b4).
 
@@ -856,11 +856,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4807)
+- [`document.binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4806)
 
   Reads an 8-bit unsigned integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4807):**
+  **Call shape [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4806):**
 
   ```lm2
   document.binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
@@ -878,7 +878,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-286)
 
-  Source: [mpack-expect.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-224) · [LMX adapter: document.lm2:4798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4798) · [mpack-expect.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-232) · [LMX adapter: document.lm2:4798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4798)
+  Source: [mpack-expect.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-224) · [LMX adapter: document.lm2:4797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4797) · [mpack-expect.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-232) · [LMX adapter: document.lm2:4797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4797)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9054a6c98d5921b6).
 
@@ -886,11 +886,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6342)
+- [`document.binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6341)
 
   Reads an unsigned int.
 
-  **Call shape [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6342):**
+  **Call shape [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6341):**
 
   ```lm2
   document.binary\mpack\mpack_expect_uint(input_reader)
@@ -906,9 +906,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-509) · [LMX adapter: document.lm2:6336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6336)
+  **Implementation in header:** [mpack-expect.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-509) · [LMX adapter: document.lm2:6335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6335)
 
-  Source: [mpack-expect.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-501) · [LMX adapter: document.lm2:6336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6336) · [mpack-expect.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-509) · [LMX adapter: document.lm2:6336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6336)
+  Source: [mpack-expect.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-501) · [LMX adapter: document.lm2:6335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6335) · [mpack-expect.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-509) · [LMX adapter: document.lm2:6335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fc299a26c547ba2b).
 
@@ -916,11 +916,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4766)
+- [`document.binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4765)
 
   Reads an unsigned integer, ensuring that it exactly matches the given value.
 
-  **Call shape [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4766):**
+  **Call shape [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4765):**
 
   ```lm2
   document.binary\mpack\mpack_expect_uint_match(input_reader input_value)
@@ -938,7 +938,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-309)
 
-  Source: [mpack-expect.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-307) · [mpack-expect.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-550) · [LMX adapter: document.lm2:4759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4759)
+  Source: [mpack-expect.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-307) · [mpack-expect.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-550) · [LMX adapter: document.lm2:4758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_628b53b4d678f805).
 
@@ -946,11 +946,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4564)
+- [`document.binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4563)
 
   Reads an unsigned integer, ensuring that it is at most `max_value.`
 
-  **Call shape [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4564):**
+  **Call shape [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4563):**
 
   ```lm2
   document.binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
@@ -966,9 +966,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-336) · [LMX adapter: document.lm2:4556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4556)
+  **Implementation in header:** [mpack-expect.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-336) · [LMX adapter: document.lm2:4555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4555)
 
-  Source: [mpack-expect.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-328) · [LMX adapter: document.lm2:4556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4556) · [mpack-expect.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-336) · [LMX adapter: document.lm2:4556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4556)
+  Source: [mpack-expect.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-328) · [LMX adapter: document.lm2:4555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4555) · [mpack-expect.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-336) · [LMX adapter: document.lm2:4555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4555)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_02a4967853584783).
 
@@ -976,11 +976,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4821)
+- [`document.binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4820)
 
   Reads an unsigned integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4821):**
+  **Call shape [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4820):**
 
   ```lm2
   document.binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
@@ -996,9 +996,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-272) · [LMX adapter: document.lm2:4812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4812)
+  **Implementation in header:** [mpack-expect.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-272) · [LMX adapter: document.lm2:4811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4811)
 
-  Source: [mpack-expect.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-264) · [LMX adapter: document.lm2:4812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4812) · [mpack-expect.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-272) · [LMX adapter: document.lm2:4812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4812)
+  Source: [mpack-expect.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-264) · [LMX adapter: document.lm2:4811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4811) · [mpack-expect.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-272) · [LMX adapter: document.lm2:4811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4811)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9304db0c9d430523).
 
@@ -1006,17 +1006,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2791)
+- [`document.binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2790)
 
-  **Call shape [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2791):**
+  **Call shape [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2790):**
 
   ```lm2
   document.binary\mpack\mpack_load_double(input_p)
   ```
 
-  **Implementation in header:** [mpack-common.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-961) · [LMX adapter: document.lm2:2786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2786)
+  **Implementation in header:** [mpack-common.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-961) · [LMX adapter: document.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2785)
 
-  Source: [mpack-common.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-961) · [LMX adapter: document.lm2:2786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2786)
+  Source: [mpack-common.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-961) · [LMX adapter: document.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2785)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ac084f2e86f8c33d).
 
@@ -1024,17 +1024,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2800)
+- [`document.binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2799)
 
-  **Call shape [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2800):**
+  **Call shape [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2799):**
 
   ```lm2
   document.binary\mpack\mpack_load_float(input_p)
   ```
 
-  **Implementation in header:** [mpack-common.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-948) · [LMX adapter: document.lm2:2795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2795)
+  **Implementation in header:** [mpack-common.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-948) · [LMX adapter: document.lm2:2794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2794)
 
-  Source: [mpack-common.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-948) · [LMX adapter: document.lm2:2795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2795)
+  Source: [mpack-common.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-948) · [LMX adapter: document.lm2:2794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2794)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d6ad5b8b18ae7ae7).
 
@@ -1042,17 +1042,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2845)
+- [`document.binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2844)
 
-  **Call shape [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2845):**
+  **Call shape [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2844):**
 
   ```lm2
   document.binary\mpack\mpack_load_u16(input_p)
   ```
 
-  **Implementation in header:** [mpack-common.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-851) · [LMX adapter: document.lm2:2840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2840)
+  **Implementation in header:** [mpack-common.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-851) · [LMX adapter: document.lm2:2839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2839)
 
-  Source: [mpack-common.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-851) · [LMX adapter: document.lm2:2840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2840)
+  Source: [mpack-common.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-851) · [LMX adapter: document.lm2:2839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ee5b3617036a9f8a).
 
@@ -1060,17 +1060,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2854)
+- [`document.binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2853)
 
-  **Call shape [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2854):**
+  **Call shape [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2853):**
 
   ```lm2
   document.binary\mpack\mpack_load_u32(input_p)
   ```
 
-  **Implementation in header:** [mpack-common.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-862) · [LMX adapter: document.lm2:2849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2849)
+  **Implementation in header:** [mpack-common.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-862) · [LMX adapter: document.lm2:2848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2848)
 
-  Source: [mpack-common.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-862) · [LMX adapter: document.lm2:2849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2849)
+  Source: [mpack-common.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-862) · [LMX adapter: document.lm2:2848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fabc9d138d370636).
 
@@ -1078,17 +1078,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2863)
+- [`document.binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2862)
 
-  **Call shape [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2863):**
+  **Call shape [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2862):**
 
   ```lm2
   document.binary\mpack\mpack_load_u64(input_p)
   ```
 
-  **Implementation in header:** [mpack-common.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-875) · [LMX adapter: document.lm2:2858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2858)
+  **Implementation in header:** [mpack-common.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-875) · [LMX adapter: document.lm2:2857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2857)
 
-  Source: [mpack-common.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-875) · [LMX adapter: document.lm2:2858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2858)
+  Source: [mpack-common.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-875) · [LMX adapter: document.lm2:2857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2857)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ea2de03725d4048e).
 
@@ -1096,11 +1096,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2874)
+- [`document.binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2873)
 
   Helpers to perform unaligned network-endian loads and stores at arbitrary addresses. Byte-swapping builtins are used if they are available and if they improve performance.
 
-  **Call shape [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2874):**
+  **Call shape [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2873):**
 
   ```lm2
   document.binary\mpack\mpack_load_u8(input_p)
@@ -1114,9 +1114,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-common.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-847) · [LMX adapter: document.lm2:2867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2867)
+  **Implementation in header:** [mpack-common.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-847) · [LMX adapter: document.lm2:2866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2866)
 
-  Source: [mpack-common.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-838) · [LMX adapter: document.lm2:2867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2867) · [mpack-common.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-847) · [LMX adapter: document.lm2:2867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2867)
+  Source: [mpack-common.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-838) · [LMX adapter: document.lm2:2866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2866) · [mpack-common.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-847) · [LMX adapter: document.lm2:2866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2866)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_64e6d84257f9a2fe).
 
@@ -1124,11 +1124,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2960)
+- [`document.binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2959)
 
   Deprecated.
 
-  **Call shape [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2960):**
+  **Call shape [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2959):**
 
   ```lm2
   document.binary\mpack\mpack_print(input_data input_len)
@@ -1141,9 +1141,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-reader.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-879) · [LMX adapter: document.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2953)
+  **Implementation in header:** [mpack-reader.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-879) · [LMX adapter: document.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2952)
 
-  Source: [mpack-reader.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-874) · [LMX adapter: document.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2953) · [mpack-reader.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-879) · [LMX adapter: document.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2953)
+  Source: [mpack-reader.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-874) · [LMX adapter: document.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2952) · [mpack-reader.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-879) · [LMX adapter: document.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5adc8578eaba33c6).
 
@@ -1151,11 +1151,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3041)
+- [`document.binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3040)
 
   Converts a blob of MessagePack to a pseudo-JSON string for debugging purposes, placing the result in the given buffer with a null-terminator.
 
-  **Call shape [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3041):**
+  **Call shape [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3040):**
 
   ```lm2
   document.binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
@@ -1174,7 +1174,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1221)
 
-  Source: [mpack-reader.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-830) · [LMX adapter: document.lm2:3029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3029) · [mpack-reader.h:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-840) · [LMX adapter: document.lm2:3029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3029)
+  Source: [mpack-reader.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-830) · [LMX adapter: document.lm2:3028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3028) · [mpack-reader.h:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-840) · [LMX adapter: document.lm2:3028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3028)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0dfc6ec159c6765e).
 
@@ -1182,11 +1182,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3010)
+- [`document.binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3009)
 
   Converts a node to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
 
-  **Call shape [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3010):**
+  **Call shape [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3009):**
 
   ```lm2
   document.binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
@@ -1204,7 +1204,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1240)
 
-  Source: [mpack-reader.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-842) · [LMX adapter: document.lm2:2998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2998) · [mpack-reader.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-851) · [LMX adapter: document.lm2:2998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2998)
+  Source: [mpack-reader.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-842) · [LMX adapter: document.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2997) · [mpack-reader.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-851) · [LMX adapter: document.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2997)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e4ff647658d9177c).
 
@@ -1212,11 +1212,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3024)
+- [`document.binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3023)
 
   Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-prints it to the given file.
 
-  **Call shape [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3024):**
+  **Call shape [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3023):**
 
   ```lm2
   document.binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
@@ -1224,7 +1224,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1252)
 
-  Source: [mpack-reader.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-853) · [LMX adapter: document.lm2:3015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3015) · [mpack-reader.h:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-857) · [LMX adapter: document.lm2:3015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3015)
+  Source: [mpack-reader.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-853) · [LMX adapter: document.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3014) · [mpack-reader.h:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-857) · [LMX adapter: document.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3014)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ec8e994b6b825516).
 
@@ -1232,19 +1232,19 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2967)
+- [`document.binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2966)
 
   Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-prints it to stdout.
 
-  **Call shape [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2967):**
+  **Call shape [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2966):**
 
   ```lm2
   document.binary\mpack\mpack_print_data_to_stdout(input_data input_len)
   ```
 
-  **Implementation in header:** [mpack-reader.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-863) · [LMX adapter: document.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2953)
+  **Implementation in header:** [mpack-reader.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-863) · [LMX adapter: document.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2952)
 
-  Source: [mpack-reader.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-859) · [LMX adapter: document.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2953) · [mpack-reader.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-863) · [LMX adapter: document.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2953)
+  Source: [mpack-reader.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-859) · [LMX adapter: document.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2952) · [mpack-reader.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-863) · [LMX adapter: document.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1f760cb728faa6ab).
 
@@ -1252,11 +1252,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3474)
+- [`document.binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3473)
 
   Converts the MessagePack contained in the given `FILE*` to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
 
-  **Call shape [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3474):**
+  **Call shape [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3473):**
 
   ```lm2
   document.binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
@@ -1264,7 +1264,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1269)
 
-  Source: [mpack-reader.h:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-867) · [LMX adapter: document.lm2:3464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3464) · [mpack-reader.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-872) · [LMX adapter: document.lm2:3464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3464)
+  Source: [mpack-reader.h:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-867) · [LMX adapter: document.lm2:3463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3463) · [mpack-reader.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-872) · [LMX adapter: document.lm2:3463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_de464fa28dbcde42).
 
@@ -1272,11 +1272,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8035)
+- [`document.binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8034)
 
   Decode a bool value in varint format.
 
-  **Call shape [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8035):**
+  **Call shape [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8034):**
 
   ```lm2
   document.binary\nanopb\pb_decode_bool(input_stream input_dest)
@@ -1305,7 +1305,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1450)
 
-  Source: [pb_decode.c:1448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1448) · [pb_decode.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-182) · [LMX adapter: document.lm2:8026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8026)
+  Source: [pb_decode.c:1448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1448) · [pb_decode.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-182) · [LMX adapter: document.lm2:8025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8025)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d09f8c7bad46bb3c).
 
@@ -1313,11 +1313,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8007)
+- [`document.binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8006)
 
   Decode a double value into float variable.
 
-  **Call shape [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8007):**
+  **Call shape [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8006):**
 
   ```lm2
   document.binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
@@ -1325,7 +1325,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1767)
 
-  Source: [pb_decode.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-204) · [LMX adapter: document.lm2:7998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7998) · [pb_decode.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-205) · [LMX adapter: document.lm2:7998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7998)
+  Source: [pb_decode.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-204) · [LMX adapter: document.lm2:7997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7997) · [pb_decode.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-205) · [LMX adapter: document.lm2:7997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7997)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_ec49aebf299e2229).
 
@@ -1333,11 +1333,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document.binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8021)
+- [`document.binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8020)
 
   Decode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
 
-  **Call shape [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8021):**
+  **Call shape [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8020):**
 
   ```lm2
   document.binary\nanopb\pb_decode_svarint(input_stream input_dest)
@@ -1345,7 +1345,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:1460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1460)
 
-  Source: [pb_decode.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-185) · [LMX adapter: document.lm2:8012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8012) · [pb_decode.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-188) · [LMX adapter: document.lm2:8012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8012)
+  Source: [pb_decode.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-185) · [LMX adapter: document.lm2:8011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8011) · [pb_decode.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-188) · [LMX adapter: document.lm2:8011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d9aadb871499d889).
 
@@ -1353,11 +1353,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8113)
+- [`document.binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8112)
 
   Decode an integer in the varint format. This works for enum, int32, int64, uint32 and uint64 field types.
 
-  **Call shape [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8113):**
+  **Call shape [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8112):**
 
   ```lm2
   document.binary\nanopb\pb_decode_varint(input_stream input_dest)
@@ -1365,7 +1365,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-246)
 
-  Source: [pb_decode.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-170) · [LMX adapter: document.lm2:8104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8104) · [pb_decode.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-173) · [LMX adapter: document.lm2:8104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8104)
+  Source: [pb_decode.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-170) · [LMX adapter: document.lm2:8103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8103) · [pb_decode.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-173) · [LMX adapter: document.lm2:8103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d4b0434a59cbbe38).
 
@@ -1373,11 +1373,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8099)
+- [`document.binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8098)
 
   Decode an integer in the varint format. This works for enum, int32, and uint32 field types.
 
-  **Call shape [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8099):**
+  **Call shape [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8098):**
 
   ```lm2
   document.binary\nanopb\pb_decode_varint32(input_stream input_dest)
@@ -1385,7 +1385,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-240)
 
-  Source: [pb_decode.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-178) · [LMX adapter: document.lm2:8090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8090) · [pb_decode.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-180) · [LMX adapter: document.lm2:8090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8090)
+  Source: [pb_decode.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-178) · [LMX adapter: document.lm2:8089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8089) · [pb_decode.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-180) · [LMX adapter: document.lm2:8089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8089)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_332269acbc6c4581).
 
@@ -1402,11 +1402,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `buf`, `maxsize`, `byte_count`, `buffer_size`, `size`, `bufsize`, `length` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 | `substream`, `wire_type`, `eof` | Nanopb takes a field descriptor and destination object; substream bounds a nested field, and wire_type selects its decoding. Callbacks supply bytes and report errors. |
 
-- [`document.binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3710)
+- [`document.binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3709)
 
   Expects a string map key matching one of the strings in the given key list, marking it as found in the given bool array and returning its index.
 
-  **Call shape [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3710):**
+  **Call shape [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3709):**
 
   ```lm2
   document.binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
@@ -1436,7 +1436,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-863)
 
-  Source: [mpack-expect.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1445) · [LMX adapter: document.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3697) · [mpack-expect.h:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1471) · [LMX adapter: document.lm2:3697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3697)
+  Source: [mpack-expect.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1445) · [LMX adapter: document.lm2:3696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3696) · [mpack-expect.h:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1471) · [LMX adapter: document.lm2:3696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3696)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_728bef234dd6cd2e).
 
@@ -1444,11 +1444,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6470)
+- [`document.binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6469)
 
   Reads a nil, raising `mpack_error_type` if the value is not nil.
 
-  **Call shape [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6470):**
+  **Call shape [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6469):**
 
   ```lm2
   document.binary\mpack\mpack_expect_nil(input_reader)
@@ -1463,7 +1463,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-322)
 
-  Source: [mpack-expect.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-320) · [mpack-expect.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-575) · [LMX adapter: document.lm2:6422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6422)
+  Source: [mpack-expect.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-320) · [mpack-expect.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-575) · [LMX adapter: document.lm2:6421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8e8b572be8ba15ca).
 
@@ -1471,11 +1471,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6386)
+- [`document.binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6385)
 
   Reads the start of a string, returning its size in bytes.
 
-  **Call shape [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6386):**
+  **Call shape [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6385):**
 
   ```lm2
   document.binary\mpack\mpack_expect_str(input_reader)
@@ -1498,7 +1498,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-491)
 
-  Source: [mpack-expect.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-489) · [mpack-expect.h:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-925) · [LMX adapter: document.lm2:6356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6356)
+  Source: [mpack-expect.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-489) · [mpack-expect.h:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-925) · [LMX adapter: document.lm2:6355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6355)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_53a88264dfa354b5).
 
@@ -1506,11 +1506,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4118)
+- [`document.binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4117)
 
   Reads a string of at most the given size, writing it into the given buffer and returning its size in bytes.
 
-  **Call shape [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4118):**
+  **Call shape [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4117):**
 
   ```lm2
   document.binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
@@ -1528,7 +1528,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-522)
 
-  Source: [mpack-expect.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-938) · [LMX adapter: document.lm2:4108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4108) · [mpack-expect.h:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-947) · [LMX adapter: document.lm2:4108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4108)
+  Source: [mpack-expect.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-938) · [LMX adapter: document.lm2:4107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4107) · [mpack-expect.h:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-947) · [LMX adapter: document.lm2:4107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_af21388162d283a7).
 
@@ -1536,11 +1536,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4625)
+- [`document.binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4624)
 
   Reads the start of a string, raising an error if its length is not exactly the given number of bytes (not including any null-terminator.)
 
-  **Call shape [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4625):**
+  **Call shape [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4624):**
 
   ```lm2
   document.binary\mpack\mpack_expect_str_length(input_reader input_count)
@@ -1558,9 +1558,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-997) · [LMX adapter: document.lm2:4596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4596)
+  **Implementation in header:** [mpack-expect.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-997) · [LMX adapter: document.lm2:4595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4595)
 
-  Source: [mpack-expect.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-986) · [LMX adapter: document.lm2:4596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4596) · [mpack-expect.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-997) · [LMX adapter: document.lm2:4596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4596)
+  Source: [mpack-expect.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-986) · [LMX adapter: document.lm2:4595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4595) · [mpack-expect.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-997) · [LMX adapter: document.lm2:4595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b74af754eae42b81).
 
@@ -1568,11 +1568,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3778)
+- [`document.binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3777)
 
   Reads a string, ensuring it exactly matches the given string.
 
-  **Call shape [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3778):**
+  **Call shape [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3777):**
 
   ```lm2
   document.binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
@@ -1588,7 +1588,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-688)
 
-  Source: [mpack-expect.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1002) · [LMX adapter: document.lm2:3769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3769) · [mpack-expect.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1008) · [LMX adapter: document.lm2:3769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3769)
+  Source: [mpack-expect.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1002) · [LMX adapter: document.lm2:3768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3768) · [mpack-expect.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1008) · [LMX adapter: document.lm2:3768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3768)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_bae4a17def543ac5).
 
@@ -1596,11 +1596,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4678)
+- [`document.binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4677)
 
   Reads the start of a string, raising an error if its length is not at most the given number of bytes (not including any null-terminator.)
 
-  **Call shape [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4678):**
+  **Call shape [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4677):**
 
   ```lm2
   document.binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
@@ -1618,9 +1618,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-expect.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-977) · [LMX adapter: document.lm2:4660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4660)
+  **Implementation in header:** [mpack-expect.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-977) · [LMX adapter: document.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4659)
 
-  Source: [mpack-expect.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-966) · [LMX adapter: document.lm2:4660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4660) · [mpack-expect.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-977) · [LMX adapter: document.lm2:4660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4660)
+  Source: [mpack-expect.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-966) · [LMX adapter: document.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4659) · [mpack-expect.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-977) · [LMX adapter: document.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4659)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_566153917c9bf9ac).
 
@@ -1628,11 +1628,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4047)
+- [`document.binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4046)
 
   Reads a MessagePack object header (an MPack tag), expecting it to exactly match the given tag.
 
-  **Call shape [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4047):**
+  **Call shape [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4046):**
 
   ```lm2
   document.binary\mpack\mpack_expect_tag(input_reader input_tag)
@@ -1658,7 +1658,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-710)
 
-  Source: [mpack-expect.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1330) · [LMX adapter: document.lm2:4040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4040) · [mpack-expect.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1347) · [LMX adapter: document.lm2:4040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4040)
+  Source: [mpack-expect.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1330) · [LMX adapter: document.lm2:4039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4039) · [mpack-expect.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1347) · [LMX adapter: document.lm2:4039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4039)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5fa7a2d8d2b5f434).
 
@@ -1666,11 +1666,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4165)
+- [`document.binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4164)
 
   Reads a string into the given buffer, ensures it is a valid UTF-8 string without NUL characters, and adds a null-terminator at the end.
 
-  **Call shape [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4165):**
+  **Call shape [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4164):**
 
   ```lm2
   document.binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
@@ -1690,7 +1690,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-626)
 
-  Source: [mpack-expect.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1019) · [LMX adapter: document.lm2:4145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4145) · [mpack-expect.h:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1030) · [LMX adapter: document.lm2:4145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4145)
+  Source: [mpack-expect.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1019) · [LMX adapter: document.lm2:4144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4144) · [mpack-expect.h:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1030) · [LMX adapter: document.lm2:4144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fe8a49510e768682).
 
@@ -1698,11 +1698,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4488)
+- [`document.binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4487)
 
   Reads a string with the given total maximum size (including space for a null-terminator), allocates storage for it, ensures it is valid UTF-8 with no null-bytes, and adds a null-terminator at the end. You assume ownership of the returned pointer if reading succeeds.
 
-  **Call shape [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4488):**
+  **Call shape [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4487):**
 
   ```lm2
   document.binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
@@ -1731,7 +1731,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-674)
 
-  Source: [mpack-expect.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1047) · [LMX adapter: document.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4467) · [mpack-expect.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1069) · [LMX adapter: document.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4467)
+  Source: [mpack-expect.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1047) · [LMX adapter: document.lm2:4466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4466) · [mpack-expect.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1069) · [LMX adapter: document.lm2:4466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4466)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_56d5a1ef07d611bb).
 
@@ -1739,11 +1739,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6296)
+- [`document.binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6295)
 
   Parses the next MessagePack object header (an MPack tag) without advancing the reader.
 
-  **Call shape [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6296):**
+  **Call shape [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6295):**
 
   ```lm2
   document.binary\mpack\mpack_peek_tag(input_reader)
@@ -1767,7 +1767,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-976)
 
-  Source: [mpack-reader.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-467) · [LMX adapter: document.lm2:6290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6290) · [mpack-reader.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-482) · [LMX adapter: document.lm2:6290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6290)
+  Source: [mpack-reader.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-467) · [LMX adapter: document.lm2:6289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6289) · [mpack-reader.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-482) · [LMX adapter: document.lm2:6289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_863d677abecce32f).
 
@@ -1775,11 +1775,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4191)
+- [`document.binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4190)
 
   Reads bytes from a string, binary blob or extension object, copying them into the given buffer.
 
-  **Call shape [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4191):**
+  **Call shape [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4190):**
 
   ```lm2
   document.binary\mpack\mpack_read_bytes(input_reader input_p input_count)
@@ -1802,7 +1802,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-441)
 
-  Source: [mpack-reader.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-499) · [LMX adapter: document.lm2:4182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4182) · [mpack-reader.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-517) · [LMX adapter: document.lm2:4182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4182)
+  Source: [mpack-reader.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-499) · [LMX adapter: document.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4181) · [mpack-reader.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-517) · [LMX adapter: document.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_675fd5820161b808).
 
@@ -1810,11 +1810,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4451)
+- [`document.binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4450)
 
   Reads bytes from a string, binary blob or extension object, allocating storage for them and returning the allocated pointer.
 
-  **Call shape [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4451):**
+  **Call shape [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4450):**
 
   ```lm2
   document.binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
@@ -1842,9 +1842,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-reader.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-621) · [LMX adapter: document.lm2:4442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4442)
+  **Implementation in header:** [mpack-reader.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-621) · [LMX adapter: document.lm2:4441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4441)
 
-  Source: [mpack-reader.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-612) · [LMX adapter: document.lm2:4442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4442) · [mpack-reader.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-621) · [LMX adapter: document.lm2:4442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4442)
+  Source: [mpack-reader.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-612) · [LMX adapter: document.lm2:4441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4441) · [mpack-reader.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-621) · [LMX adapter: document.lm2:4441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4441)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a1ec6f051041eb91).
 
@@ -1852,11 +1852,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4516)
+- [`document.binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4515)
 
   This can optionally add a null-terminator, but it does not check whether the data contains null bytes. This must be done separately in a cstring read function (possibly as part of a UTF-8 check.)
 
-  **Call shape [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4516):**
+  **Call shape [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4515):**
 
   ```lm2
   document.binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
@@ -1864,7 +1864,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-508)
 
-  Source: [mpack-reader.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-606) · [LMX adapter: document.lm2:4505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4505) · [mpack-reader.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-609) · [LMX adapter: document.lm2:4505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4505)
+  Source: [mpack-reader.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-606) · [LMX adapter: document.lm2:4504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4504) · [mpack-reader.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-609) · [LMX adapter: document.lm2:4504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a4699eac5684a223).
 
@@ -1872,11 +1872,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4387)
+- [`document.binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4386)
 
   Reads bytes from a string, binary blob or extension object in-place in the buffer. This can be used to avoid copying the data.
 
-  **Call shape [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4387):**
+  **Call shape [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4386):**
 
   ```lm2
   document.binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
@@ -1915,7 +1915,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-564)
 
-  Source: [mpack-reader.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-626) · [LMX adapter: document.lm2:4378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4378) · [mpack-reader.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-656) · [LMX adapter: document.lm2:4378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4378)
+  Source: [mpack-reader.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-626) · [LMX adapter: document.lm2:4377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4377) · [mpack-reader.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-656) · [LMX adapter: document.lm2:4377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b39737ed81988f2d).
 
@@ -1923,11 +1923,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4225)
+- [`document.binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4224)
 
   Reads bytes from a string, ensures that the string contains no NUL bytes, copies the bytes into the given buffer and adds a null-terminator.
 
-  **Call shape [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4225):**
+  **Call shape [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4224):**
 
   ```lm2
   document.binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -1962,7 +1962,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-476)
 
-  Source: [mpack-reader.h:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-544) · [LMX adapter: document.lm2:4213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4213) · [mpack-reader.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-570) · [LMX adapter: document.lm2:4213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4213)
+  Source: [mpack-reader.h:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-544) · [LMX adapter: document.lm2:4212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4212) · [mpack-reader.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-570) · [LMX adapter: document.lm2:4212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9615a53f959fe922).
 
@@ -1970,11 +1970,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4208)
+- [`document.binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4207)
 
   Reads count bytes into p. Used when there are not enough bytes left in the buffer to satisfy a read.
 
-  **Call shape [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4208):**
+  **Call shape [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4207):**
 
   ```lm2
   document.binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
@@ -1982,7 +1982,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-294)
 
-  Source: [mpack-reader.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-292) · [mpack-reader.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-914) · [LMX adapter: document.lm2:4182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4182)
+  Source: [mpack-reader.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-292) · [mpack-reader.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-914) · [LMX adapter: document.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_41edf4a40ada7cae).
 
@@ -1990,11 +1990,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6302)
+- [`document.binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6301)
 
   Reads a MessagePack object header (an MPack tag.)
 
-  **Call shape [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6302):**
+  **Call shape [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6301):**
 
   ```lm2
   document.binary\mpack\mpack_read_tag(input_reader)
@@ -2026,7 +2026,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-933)
 
-  Source: [mpack-reader.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-443) · [LMX adapter: document.lm2:6290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6290) · [mpack-reader.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-465) · [LMX adapter: document.lm2:6290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6290)
+  Source: [mpack-reader.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-443) · [LMX adapter: document.lm2:6289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6289) · [mpack-reader.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-465) · [LMX adapter: document.lm2:6289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_927f3a2034dcf784).
 
@@ -2034,11 +2034,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4236)
+- [`document.binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4235)
 
   Reads bytes from a string, ensures that the string is valid UTF-8 with no NUL bytes, copies the bytes into the given buffer and adds a null-terminator.
 
-  **Call shape [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4236):**
+  **Call shape [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4235):**
 
   ```lm2
   document.binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -2076,7 +2076,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-486)
 
-  Source: [mpack-reader.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-572) · [LMX adapter: document.lm2:4213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4213) · [mpack-reader.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-602) · [LMX adapter: document.lm2:4213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4213)
+  Source: [mpack-reader.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-572) · [LMX adapter: document.lm2:4212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4212) · [mpack-reader.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-602) · [LMX adapter: document.lm2:4212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7bb9e3119a3a22ba).
 
@@ -2084,11 +2084,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6332)
+- [`document.binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6331)
 
   Returns the custom context for reader callbacks.
 
-  **Call shape [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6332):**
+  **Call shape [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6331):**
 
   ```lm2
   document.binary\mpack\mpack_reader_context(input_reader)
@@ -2103,9 +2103,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-reader.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-305) · [LMX adapter: document.lm2:6326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6326)
+  **Implementation in header:** [mpack-reader.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-305) · [LMX adapter: document.lm2:6325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6325)
 
-  Source: [mpack-reader.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-298) · [LMX adapter: document.lm2:6326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6326) · [mpack-reader.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-305) · [LMX adapter: document.lm2:6326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6326)
+  Source: [mpack-reader.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-298) · [LMX adapter: document.lm2:6325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6325) · [mpack-reader.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-305) · [LMX adapter: document.lm2:6325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d54be581eb873cb0).
 
@@ -2113,11 +2113,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6270)
+- [`document.binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6269)
 
   Cleans up the MPack reader, ensuring that all compound elements have been completely read. Returns the final error state of the reader.
 
-  **Call shape [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6270):**
+  **Call shape [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6269):**
 
   ```lm2
   document.binary\mpack\mpack_reader_destroy(input_reader)
@@ -2139,7 +2139,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-185)
 
-  Source: [mpack-reader.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-260) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263) · [mpack-reader.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-274) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
+  Source: [mpack-reader.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-260) · [LMX adapter: document.lm2:6262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6262) · [mpack-reader.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-274) · [LMX adapter: document.lm2:6262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f0a8fe877c8a9bdb).
 
@@ -2147,15 +2147,15 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4431)
+- [`document.binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4430)
 
-  **Call shape [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4431):**
+  **Call shape [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4430):**
 
   ```lm2
   document.binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
   ```
 
-  Source: [mpack-reader.h:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-898) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416)
+  Source: [mpack-reader.h:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-898) · [LMX adapter: document.lm2:4415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_455c9ae42eac5e70).
 
@@ -2163,11 +2163,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4087)
+- [`document.binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4086)
 
   Sets the custom pointer to pass to the reader callbacks, such as fill or teardown.
 
-  **Call shape [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4087):**
+  **Call shape [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4086):**
 
   ```lm2
   document.binary\mpack\mpack_reader_set_context(input_reader input_context)
@@ -2180,9 +2180,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-reader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-294) · [LMX adapter: document.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4080)
+  **Implementation in header:** [mpack-reader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-294) · [LMX adapter: document.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4079)
 
-  Source: [mpack-reader.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-285) · [LMX adapter: document.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4080) · [mpack-reader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-294) · [LMX adapter: document.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4080)
+  Source: [mpack-reader.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-285) · [LMX adapter: document.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4079) · [mpack-reader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-294) · [LMX adapter: document.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4079)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8e4db64feb283ff9).
 
@@ -2190,17 +2190,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4406)
+- [`document.binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4405)
 
-  **Call shape [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4406):**
+  **Call shape [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4405):**
 
   ```lm2
   document.binary\mpack\mpack_reader_track_bytes(input_reader input_count)
   ```
 
-  **Implementation in header:** [mpack-reader.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-944) · [LMX adapter: document.lm2:4399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4399)
+  **Implementation in header:** [mpack-reader.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-944) · [LMX adapter: document.lm2:4398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4398)
 
-  Source: [mpack-reader.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-944) · [LMX adapter: document.lm2:4399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4399)
+  Source: [mpack-reader.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-944) · [LMX adapter: document.lm2:4398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4de283f9ad930ecc).
 
@@ -2208,17 +2208,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4412)
+- [`document.binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4411)
 
-  **Call shape [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4412):**
+  **Call shape [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4411):**
 
   ```lm2
   document.binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
   ```
 
-  **Implementation in header:** [mpack-reader.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-949) · [LMX adapter: document.lm2:4399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4399)
+  **Implementation in header:** [mpack-reader.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-949) · [LMX adapter: document.lm2:4398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4398)
 
-  Source: [mpack-reader.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-949) · [LMX adapter: document.lm2:4399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4399)
+  Source: [mpack-reader.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-949) · [LMX adapter: document.lm2:4398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c31a2eef012734fe).
 
@@ -2226,11 +2226,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4438)
+- [`document.binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4437)
 
   Returns true if it's a good idea to read the given number of bytes in-place.
 
-  **Call shape [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4438):**
+  **Call shape [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4437):**
 
   ```lm2
   document.binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
@@ -2251,9 +2251,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-reader.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-708) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416)
+  **Implementation in header:** [mpack-reader.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-708) · [LMX adapter: document.lm2:4415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4415)
 
-  Source: [mpack-reader.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-694) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416) · [mpack-reader.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-708) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416)
+  Source: [mpack-reader.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-694) · [LMX adapter: document.lm2:4415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4415) · [mpack-reader.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-708) · [LMX adapter: document.lm2:4415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c61408ee6c15329f).
 
@@ -2261,11 +2261,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4463)
+- [`document.binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4462)
 
   Skips bytes from the underlying stream. This is used only to skip the contents of a string, binary blob or extension object.
 
-  **Call shape [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4463):**
+  **Call shape [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4462):**
 
   ```lm2
   document.binary\mpack\mpack_skip_bytes(input_reader input_count)
@@ -2273,7 +2273,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-395)
 
-  Source: [mpack-reader.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-493) · [LMX adapter: document.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4455) · [mpack-reader.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-497) · [LMX adapter: document.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4455)
+  Source: [mpack-reader.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-493) · [LMX adapter: document.lm2:4454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4454) · [mpack-reader.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-497) · [LMX adapter: document.lm2:4454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8a3379c356e9cefb).
 
@@ -2281,11 +2281,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8085)
+- [`document.binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8084)
 
   Decode the tag for the next field in the stream. Gives the wire type and field tag. At end of the message, returns false and sets eof to true.
 
-  **Call shape [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8085):**
+  **Call shape [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8084):**
 
   ```lm2
   document.binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
@@ -2293,7 +2293,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-294)
 
-  Source: [pb_decode.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-163) · [LMX adapter: document.lm2:8071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8071) · [pb_decode.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-165) · [LMX adapter: document.lm2:8071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8071)
+  Source: [pb_decode.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-163) · [LMX adapter: document.lm2:8070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8070) · [pb_decode.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-165) · [LMX adapter: document.lm2:8070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_bc02e1b443fd3ecf).
 
@@ -2301,11 +2301,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7811)
+- [`document.binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7810)
 
   Create an input stream for reading from a memory buffer.
 
-  **Call shape [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7811):**
+  **Call shape [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7810):**
 
   ```lm2
   document.binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
@@ -2324,7 +2324,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-143)
 
-  Source: [pb_decode.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-143) · [LMX adapter: document.lm2:7803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7803) · [pb_decode.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-151) · [LMX adapter: document.lm2:7803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7803)
+  Source: [pb_decode.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-143) · [LMX adapter: document.lm2:7802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7802) · [pb_decode.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-151) · [LMX adapter: document.lm2:7802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_749724f6a09cbfc0).
 
@@ -2332,11 +2332,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8352)
+- [`document.binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8351)
 
   Make a limited-length substream for reading a PB_WT_STRING field.
 
-  **Call shape [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8352):**
+  **Call shape [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8351):**
 
   ```lm2
   document.binary\nanopb\pb_make_string_substream(input_stream input_substream)
@@ -2352,7 +2352,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-365)
 
-  Source: [pb_decode.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-362) · [pb_decode.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-208) · [LMX adapter: document.lm2:8336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8336)
+  Source: [pb_decode.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-362) · [pb_decode.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-208) · [LMX adapter: document.lm2:8335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_310818ad93097060).
 
@@ -2369,11 +2369,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `buf`, `dest`, `data`, `size`, `buffer`, `bufsize`, `byte_count` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 | `fields`, `dest_struct`, `error`, `wire_type`, `fill`, `skip`, `teardown`, `error_fn` | Nanopb takes a field descriptor and destination object; substream bounds a nested field, and wire_type selects its decoding. Callbacks supply bytes and report errors. |
 
-- [`document.binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6312)
+- [`document.binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6311)
 
   Reads a timestamp.
 
-  **Call shape [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6312):**
+  **Call shape [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6311):**
 
   ```lm2
   document.binary\mpack\mpack_expect_timestamp(input_reader)
@@ -2388,7 +2388,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-345)
 
-  Source: [mpack-expect.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-607) · [LMX adapter: document.lm2:6306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6306) · [mpack-expect.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-612) · [LMX adapter: document.lm2:6306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6306)
+  Source: [mpack-expect.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-607) · [LMX adapter: document.lm2:6305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6305) · [mpack-expect.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-612) · [LMX adapter: document.lm2:6305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e1b2d28b4599b0a6).
 
@@ -2396,11 +2396,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6249)
+- [`document.binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6248)
 
   Reads a timestamp in seconds, truncating the nanoseconds (if any).
 
-  **Call shape [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6249):**
+  **Call shape [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6248):**
 
   ```lm2
   document.binary\mpack\mpack_expect_timestamp_truncate(input_reader)
@@ -2415,7 +2415,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-361)
 
-  Source: [mpack-expect.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-614) · [LMX adapter: document.lm2:6237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6237) · [mpack-expect.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-619) · [LMX adapter: document.lm2:6237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6237)
+  Source: [mpack-expect.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-614) · [LMX adapter: document.lm2:6236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6236) · [mpack-expect.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-619) · [LMX adapter: document.lm2:6236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_3fc710510143c7a5).
 
@@ -2423,11 +2423,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6476)
+- [`document.binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6475)
 
   Reads a boolean, raising `mpack_error_type` if its value is not `true.`
 
-  **Call shape [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6476):**
+  **Call shape [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6475):**
 
   ```lm2
   document.binary\mpack\mpack_expect_true(input_reader)
@@ -2435,7 +2435,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-334)
 
-  Source: [mpack-expect.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-587) · [LMX adapter: document.lm2:6422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6422) · [mpack-expect.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-590) · [LMX adapter: document.lm2:6422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6422)
+  Source: [mpack-expect.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-587) · [LMX adapter: document.lm2:6421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6421) · [mpack-expect.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-590) · [LMX adapter: document.lm2:6421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_79f2e7587c7af157).
 
@@ -2443,11 +2443,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4126)
+- [`document.binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4125)
 
   Reads a string into the given buffer, ensuring it is a valid UTF-8 string and returning its size in bytes.
 
-  **Call shape [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4126):**
+  **Call shape [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4125):**
 
   ```lm2
   document.binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
@@ -2471,7 +2471,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-expect.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-542)
 
-  Source: [mpack-expect.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-949) · [LMX adapter: document.lm2:4108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4108) · [mpack-expect.h:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-964) · [LMX adapter: document.lm2:4108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4108)
+  Source: [mpack-expect.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-949) · [LMX adapter: document.lm2:4107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4107) · [mpack-expect.h:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-964) · [LMX adapter: document.lm2:4107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d6ca39c32a2b0212).
 
@@ -2479,17 +2479,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2809)
+- [`document.binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2808)
 
-  **Call shape [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2809):**
+  **Call shape [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2808):**
 
   ```lm2
   document.binary\mpack\mpack_load_i16(input_p)
   ```
 
-  **Implementation in header:** [mpack-common.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-939) · [LMX adapter: document.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2804)
+  **Implementation in header:** [mpack-common.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-939) · [LMX adapter: document.lm2:2803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2803)
 
-  Source: [mpack-common.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-939) · [LMX adapter: document.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2804)
+  Source: [mpack-common.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-939) · [LMX adapter: document.lm2:2803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ea1d35da5185199d).
 
@@ -2497,17 +2497,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2818)
+- [`document.binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2817)
 
-  **Call shape [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2818):**
+  **Call shape [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2817):**
 
   ```lm2
   document.binary\mpack\mpack_load_i32(input_p)
   ```
 
-  **Implementation in header:** [mpack-common.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-940) · [LMX adapter: document.lm2:2813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2813)
+  **Implementation in header:** [mpack-common.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-940) · [LMX adapter: document.lm2:2812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2812)
 
-  Source: [mpack-common.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-940) · [LMX adapter: document.lm2:2813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2813)
+  Source: [mpack-common.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-940) · [LMX adapter: document.lm2:2812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2812)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_81dc0dbe66d1c079).
 
@@ -2515,17 +2515,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2827)
+- [`document.binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2826)
 
-  **Call shape [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2827):**
+  **Call shape [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2826):**
 
   ```lm2
   document.binary\mpack\mpack_load_i64(input_p)
   ```
 
-  **Implementation in header:** [mpack-common.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-941) · [LMX adapter: document.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2822)
+  **Implementation in header:** [mpack-common.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-941) · [LMX adapter: document.lm2:2821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2821)
 
-  Source: [mpack-common.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-941) · [LMX adapter: document.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2822)
+  Source: [mpack-common.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-941) · [LMX adapter: document.lm2:2821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_807438a07dbf2212).
 
@@ -2533,17 +2533,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2836)
+- [`document.binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2835)
 
-  **Call shape [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2836):**
+  **Call shape [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2835):**
 
   ```lm2
   document.binary\mpack\mpack_load_i8(input_p)
   ```
 
-  **Implementation in header:** [mpack-common.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-938) · [LMX adapter: document.lm2:2831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2831)
+  **Implementation in header:** [mpack-common.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-938) · [LMX adapter: document.lm2:2830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2830)
 
-  Source: [mpack-common.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-938) · [LMX adapter: document.lm2:2831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2831)
+  Source: [mpack-common.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-938) · [LMX adapter: document.lm2:2830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_596d455ce88dd80c).
 
@@ -2551,19 +2551,19 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4200)
+- [`document.binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4199)
 
   Reads count bytes into p, deferring to mpack_read_native_straddle() if more bytes are needed than are available in the buffer.
 
-  **Call shape [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4200):**
+  **Call shape [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4199):**
 
   ```lm2
   document.binary\mpack\mpack_read_native(input_reader input_p input_count)
   ```
 
-  **Implementation in header:** [mpack-reader.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-918) · [LMX adapter: document.lm2:4182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4182)
+  **Implementation in header:** [mpack-reader.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-918) · [LMX adapter: document.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4181)
 
-  Source: [mpack-reader.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-916) · [LMX adapter: document.lm2:4182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4182) · [mpack-reader.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-918) · [LMX adapter: document.lm2:4182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4182)
+  Source: [mpack-reader.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-916) · [LMX adapter: document.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4181) · [mpack-reader.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-918) · [LMX adapter: document.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f6cc7b7f97944949).
 
@@ -2571,11 +2571,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4500)
+- [`document.binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4499)
 
   Reads a timestamp contained in an ext object of the given size, closing the ext type.
 
-  **Call shape [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4500):**
+  **Call shape [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4499):**
 
   ```lm2
   document.binary\mpack\mpack_read_timestamp(input_reader input_size)
@@ -2600,7 +2600,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1035)
 
-  Source: [mpack-reader.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-713) · [LMX adapter: document.lm2:4492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4492) · [mpack-reader.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-729) · [LMX adapter: document.lm2:4492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4492)
+  Source: [mpack-reader.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-713) · [LMX adapter: document.lm2:4491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4491) · [mpack-reader.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-729) · [LMX adapter: document.lm2:4491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fdf53eb3fd9766f4).
 
@@ -2608,11 +2608,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4178)
+- [`document.binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4177)
 
   Reads bytes from a string, ensures that the string is valid UTF-8, and copies the bytes into the given buffer.
 
-  **Call shape [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4178):**
+  **Call shape [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4177):**
 
   ```lm2
   document.binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
@@ -2644,7 +2644,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-447)
 
-  Source: [mpack-reader.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-519) · [LMX adapter: document.lm2:4169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4169) · [mpack-reader.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-542) · [LMX adapter: document.lm2:4169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4169)
+  Source: [mpack-reader.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-519) · [LMX adapter: document.lm2:4168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4168) · [mpack-reader.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-542) · [LMX adapter: document.lm2:4168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cf8a083eca503f7d).
 
@@ -2652,11 +2652,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4395)
+- [`document.binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4394)
 
   Reads bytes from a string in-place in the buffer and ensures they are valid UTF-8. This can be used to avoid copying the data.
 
-  **Call shape [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4395):**
+  **Call shape [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4394):**
 
   ```lm2
   document.binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
@@ -2699,7 +2699,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-569)
 
-  Source: [mpack-reader.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-658) · [LMX adapter: document.lm2:4378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4378) · [mpack-reader.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-692) · [LMX adapter: document.lm2:4378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4378)
+  Source: [mpack-reader.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-658) · [LMX adapter: document.lm2:4377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4377) · [mpack-reader.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-692) · [LMX adapter: document.lm2:4377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ee785aa1eca1d1da).
 
@@ -2707,19 +2707,19 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document.binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4425)
+- [`document.binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4424)
 
   Ensures there are at least `count` bytes left in the data, raising an error and returning false if more data cannot be made available.
 
-  **Call shape [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4425):**
+  **Call shape [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4424):**
 
   ```lm2
   document.binary\mpack\mpack_reader_ensure(input_reader input_count)
   ```
 
-  **Implementation in header:** [mpack-reader.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-905) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416)
+  **Implementation in header:** [mpack-reader.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-905) · [LMX adapter: document.lm2:4415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4415)
 
-  Source: [mpack-reader.h:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-900) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416) · [mpack-reader.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-905) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416)
+  Source: [mpack-reader.h:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-900) · [LMX adapter: document.lm2:4415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4415) · [mpack-reader.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-905) · [LMX adapter: document.lm2:4415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_02d8d75f5a0de138).
 
@@ -2727,11 +2727,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6276)
+- [`document.binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6275)
 
   Queries the error state of the MPack reader.
 
-  **Call shape [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6276):**
+  **Call shape [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6275):**
 
   ```lm2
   document.binary\mpack\mpack_reader_error(input_reader)
@@ -2745,9 +2745,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-reader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-391) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
+  **Implementation in header:** [mpack-reader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-391) · [LMX adapter: document.lm2:6262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6262)
 
-  Source: [mpack-reader.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-385) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263) · [mpack-reader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-391) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
+  Source: [mpack-reader.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-385) · [LMX adapter: document.lm2:6262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6262) · [mpack-reader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-391) · [LMX adapter: document.lm2:6262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f54528396792673e).
 
@@ -2755,11 +2755,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3979)
+- [`document.binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3978)
 
   Places the reader in the given error state, calling the error callback if one is set.
 
-  **Call shape [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3979):**
+  **Call shape [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3978):**
 
   ```lm2
   document.binary\mpack\mpack_reader_flag_error(input_reader input_error)
@@ -2778,7 +2778,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-213)
 
-  Source: [mpack-reader.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-395) · [LMX adapter: document.lm2:3972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3972) · [mpack-reader.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-405) · [LMX adapter: document.lm2:3972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3972)
+  Source: [mpack-reader.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-395) · [LMX adapter: document.lm2:3971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3971) · [mpack-reader.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-405) · [LMX adapter: document.lm2:3971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a251d440ae43e8b5).
 
@@ -2786,11 +2786,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3968)
+- [`document.binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3967)
 
   Places the reader in the given error state if the given error is not mpack_ok, returning the resulting error state of the reader.
 
-  **Call shape [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3968):**
+  **Call shape [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3967):**
 
   ```lm2
   document.binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
@@ -2807,9 +2807,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-reader.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-417) · [LMX adapter: document.lm2:3959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3959)
+  **Implementation in header:** [mpack-reader.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-417) · [LMX adapter: document.lm2:3958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3958)
 
-  Source: [mpack-reader.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-407) · [LMX adapter: document.lm2:3959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3959) · [mpack-reader.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-417) · [LMX adapter: document.lm2:3959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3959)
+  Source: [mpack-reader.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-407) · [LMX adapter: document.lm2:3958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3958) · [mpack-reader.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-417) · [LMX adapter: document.lm2:3958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3958)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c5c353a24a8ce9ee).
 
@@ -2817,11 +2817,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4251)
+- [`document.binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4250)
 
   Initializes an MPack reader with the given buffer. The reader does not assume ownership of the buffer, but the buffer must be writeable if a fill function will be used to refill it.
 
-  **Call shape [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4251):**
+  **Call shape [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4250):**
 
   ```lm2
   document.binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
@@ -2829,7 +2829,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-32)
 
-  Source: [mpack-reader.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-176) · [LMX adapter: document.lm2:4240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4240) · [mpack-reader.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-186) · [LMX adapter: document.lm2:4240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4240)
+  Source: [mpack-reader.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-176) · [LMX adapter: document.lm2:4239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4239) · [mpack-reader.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-186) · [LMX adapter: document.lm2:4239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2e6b4f7e3f7d3a65).
 
@@ -2837,11 +2837,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3765)
+- [`document.binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3764)
 
   Initializes an MPack reader to parse a pre-loaded contiguous chunk of data. The reader does not assume ownership of the data.
 
-  **Call shape [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3765):**
+  **Call shape [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3764):**
 
   ```lm2
   document.binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
@@ -2849,7 +2849,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-57)
 
-  Source: [mpack-reader.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-194) · [LMX adapter: document.lm2:3755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3755) · [mpack-reader.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-202) · [LMX adapter: document.lm2:3755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3755)
+  Source: [mpack-reader.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-194) · [LMX adapter: document.lm2:3754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3754) · [mpack-reader.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-202) · [LMX adapter: document.lm2:3754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e21b7ebab4e06978).
 
@@ -2857,11 +2857,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3987)
+- [`document.binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3986)
 
   Initializes an MPack reader directly into an error state. Use this if you are writing a wrapper to mpack_reader_init() which can fail its setup.
 
-  **Call shape [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3987):**
+  **Call shape [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3986):**
 
   ```lm2
   document.binary\mpack\mpack_reader_init_error(input_reader input_error)
@@ -2869,7 +2869,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-49)
 
-  Source: [mpack-reader.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-188) · [LMX adapter: document.lm2:3972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3972) · [mpack-reader.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-192) · [LMX adapter: document.lm2:3972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3972)
+  Source: [mpack-reader.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-188) · [LMX adapter: document.lm2:3971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3971) · [mpack-reader.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-192) · [LMX adapter: document.lm2:3971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1d1b2b0177d3cd17).
 
@@ -2877,11 +2877,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3685)
+- [`document.binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3684)
 
   Deprecated.
 
-  **Call shape [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3685):**
+  **Call shape [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3684):**
 
   ```lm2
   document.binary\mpack\mpack_reader_init_file(input_reader input_filename)
@@ -2894,9 +2894,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-reader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-217) · [LMX adapter: document.lm2:3678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3678)
+  **Implementation in header:** [mpack-reader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-217) · [LMX adapter: document.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3677)
 
-  Source: [mpack-reader.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-212) · [LMX adapter: document.lm2:3678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3678) · [mpack-reader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-217) · [LMX adapter: document.lm2:3678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3678)
+  Source: [mpack-reader.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-212) · [LMX adapter: document.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3677) · [mpack-reader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-217) · [LMX adapter: document.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3677)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ddea6cdbba07c56b).
 
@@ -2904,11 +2904,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3692)
+- [`document.binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3691)
 
   Initializes an MPack reader that reads from a file.
 
-  **Call shape [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3692):**
+  **Call shape [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3691):**
 
   ```lm2
   document.binary\mpack\mpack_reader_init_filename(input_reader input_filename)
@@ -2923,7 +2923,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-172)
 
-  Source: [mpack-reader.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-205) · [LMX adapter: document.lm2:3678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3678) · [mpack-reader.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-210) · [LMX adapter: document.lm2:3678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3678)
+  Source: [mpack-reader.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-205) · [LMX adapter: document.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3677) · [mpack-reader.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-210) · [LMX adapter: document.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3677)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a09420e7a56f0e54).
 
@@ -2931,11 +2931,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4103)
+- [`document.binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4102)
 
   Initializes an MPack reader that reads from a libc FILE. This can be used to read from stdin, or from a file opened separately.
 
-  **Call shape [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4103):**
+  **Call shape [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4102):**
 
   ```lm2
   document.binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
@@ -2952,7 +2952,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-150)
 
-  Source: [mpack-reader.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-221) · [LMX adapter: document.lm2:4092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4092) · [mpack-reader.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-235) · [LMX adapter: document.lm2:4092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4092)
+  Source: [mpack-reader.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-221) · [LMX adapter: document.lm2:4091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4091) · [mpack-reader.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-235) · [LMX adapter: document.lm2:4091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4091)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_eb42b1da50ca6f79).
 
@@ -2960,13 +2960,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3750)
+- [`document.binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3749)
 
   Returns bytes left in the reader's buffer.
 
   **Result:** The number of bytes remaining in the buffer.
 
-  **Call shape [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3750):**
+  **Call shape [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3749):**
 
   ```lm2
   document.binary\mpack\mpack_reader_remaining(input_reader input_data)
@@ -2990,7 +2990,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-199)
 
-  Source: [mpack-reader.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-423) · [LMX adapter: document.lm2:3741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3741) · [mpack-reader.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-441) · [LMX adapter: document.lm2:3741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3741)
+  Source: [mpack-reader.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-423) · [LMX adapter: document.lm2:3740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3740) · [mpack-reader.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-441) · [LMX adapter: document.lm2:3740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3740)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2ecef6c77da38e70).
 
@@ -2998,11 +2998,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3999)
+- [`document.binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3998)
 
   Sets the error function to call when an error is flagged on the reader.
 
-  **Call shape [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3999):**
+  **Call shape [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3998):**
 
   ```lm2
   document.binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
@@ -3021,9 +3021,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-reader.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-359) · [LMX adapter: document.lm2:3992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3992)
+  **Implementation in header:** [mpack-reader.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-359) · [LMX adapter: document.lm2:3991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3991)
 
-  Source: [mpack-reader.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-346) · [LMX adapter: document.lm2:3992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3992) · [mpack-reader.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-359) · [LMX adapter: document.lm2:3992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3992)
+  Source: [mpack-reader.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-346) · [LMX adapter: document.lm2:3991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3991) · [mpack-reader.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-359) · [LMX adapter: document.lm2:3991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3991)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_87144ef21b8a653b).
 
@@ -3031,11 +3031,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4011)
+- [`document.binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4010)
 
   Sets the fill function to refill the data buffer when it runs out of data.
 
-  **Call shape [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4011):**
+  **Call shape [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4010):**
 
   ```lm2
   document.binary\mpack\mpack_reader_set_fill(input_reader input_fill)
@@ -3059,7 +3059,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-72)
 
-  Source: [mpack-reader.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-309) · [LMX adapter: document.lm2:4004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4004) · [mpack-reader.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-326) · [LMX adapter: document.lm2:4004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4004)
+  Source: [mpack-reader.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-309) · [LMX adapter: document.lm2:4003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4003) · [mpack-reader.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-326) · [LMX adapter: document.lm2:4003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4003)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_03394e2272c173ed).
 
@@ -3067,11 +3067,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4023)
+- [`document.binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4022)
 
   Sets the skip function to discard bytes from the source stream.
 
-  **Call shape [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4023):**
+  **Call shape [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4022):**
 
   ```lm2
   document.binary\mpack\mpack_reader_set_skip(input_reader input_skip)
@@ -3094,7 +3094,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [mpack-reader.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-92)
 
-  Source: [mpack-reader.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-328) · [LMX adapter: document.lm2:4016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4016) · [mpack-reader.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-344) · [LMX adapter: document.lm2:4016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4016)
+  Source: [mpack-reader.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-328) · [LMX adapter: document.lm2:4015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4015) · [mpack-reader.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-344) · [LMX adapter: document.lm2:4015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c2ba0969be333332).
 
@@ -3102,11 +3102,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4035)
+- [`document.binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4034)
 
   Sets the teardown function to call when the reader is destroyed.
 
-  **Call shape [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4035):**
+  **Call shape [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4034):**
 
   ```lm2
   document.binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
@@ -3120,9 +3120,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   </details>
 
-  **Implementation in header:** [mpack-reader.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-372) · [LMX adapter: document.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4028)
+  **Implementation in header:** [mpack-reader.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-372) · [LMX adapter: document.lm2:4027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4027)
 
-  Source: [mpack-reader.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-363) · [LMX adapter: document.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4028) · [mpack-reader.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-372) · [LMX adapter: document.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4028)
+  Source: [mpack-reader.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-363) · [LMX adapter: document.lm2:4027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4027) · [mpack-reader.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-372) · [LMX adapter: document.lm2:4027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4809df38bfd0bd91).
 
@@ -3130,17 +3130,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6281)
+- [`document.binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6280)
 
-  **Call shape [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6281):**
+  **Call shape [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6280):**
 
   ```lm2
   document.binary\mpack\mpack_reader_track_element(input_reader)
   ```
 
-  **Implementation in header:** [mpack-reader.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-936) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
+  **Implementation in header:** [mpack-reader.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-936) · [LMX adapter: document.lm2:6262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6262)
 
-  Source: [mpack-reader.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-936) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
+  Source: [mpack-reader.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-936) · [LMX adapter: document.lm2:6262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ba9f4684e5afe6a4).
 
@@ -3148,17 +3148,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6286)
+- [`document.binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6285)
 
-  **Call shape [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6286):**
+  **Call shape [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6285):**
 
   ```lm2
   document.binary\mpack\mpack_reader_track_peek_element(input_reader)
   ```
 
-  **Implementation in header:** [mpack-reader.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-940) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
+  **Implementation in header:** [mpack-reader.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-940) · [LMX adapter: document.lm2:6262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6262)
 
-  Source: [mpack-reader.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-940) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
+  Source: [mpack-reader.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-940) · [LMX adapter: document.lm2:6262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_61a9de2112d48bf1).
 
@@ -3166,11 +3166,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7972)
+- [`document.binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7971)
 
   Decode a single protocol buffers message from input stream into a C structure. Returns true on success, false on any failure. The actual struct pointed to by dest must match the description in fields. Callback fields of the destination structure must be initialized by caller. All other fields will be initialized by this function.
 
-  **Call shape [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7972):**
+  **Call shape [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7971):**
 
   ```lm2
   document.binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
@@ -3193,7 +3193,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1280)
 
-  Source: [pb_decode.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-81) · [LMX adapter: document.lm2:7957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7957) · [pb_decode.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-97) · [LMX adapter: document.lm2:7957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7957)
+  Source: [pb_decode.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-81) · [LMX adapter: document.lm2:7956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7956) · [pb_decode.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-97) · [LMX adapter: document.lm2:7956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7956)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_eacca447bf380600).
 
@@ -3201,11 +3201,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7993)
+- [`document.binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7992)
 
   Extended version of pb_decode, with several options to control the decoding process:
 
-  **Call shape [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7993):**
+  **Call shape [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7992):**
 
   ```lm2
   document.binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
@@ -3238,7 +3238,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1252)
 
-  Source: [pb_decode.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-99) · [LMX adapter: document.lm2:7977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7977) · [pb_decode.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-125) · [LMX adapter: document.lm2:7977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7977)
+  Source: [pb_decode.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-99) · [LMX adapter: document.lm2:7976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7976) · [pb_decode.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-125) · [LMX adapter: document.lm2:7976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7976)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_fa118257211c9d67).
 
@@ -3246,11 +3246,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7944)
+- [`document.binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7943)
 
   Decode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byte wide C variable.
 
-  **Call shape [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7944):**
+  **Call shape [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7943):**
 
   ```lm2
   document.binary\nanopb\pb_decode_fixed32(input_stream input_dest)
@@ -3258,7 +3258,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1474)
 
-  Source: [pb_decode.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-193) · [LMX adapter: document.lm2:7935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7935) · [pb_decode.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-195) · [LMX adapter: document.lm2:7935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7935)
+  Source: [pb_decode.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-193) · [LMX adapter: document.lm2:7934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7934) · [pb_decode.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-195) · [LMX adapter: document.lm2:7934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_442a0972c3731f98).
 
@@ -3266,11 +3266,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7952)
+- [`document.binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7951)
 
   Decode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
 
-  **Call shape [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7952):**
+  **Call shape [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7951):**
 
   ```lm2
   document.binary\nanopb\pb_decode_fixed64(input_stream input_dest)
@@ -3278,7 +3278,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1497)
 
-  Source: [pb_decode.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-198) · [LMX adapter: document.lm2:7935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7935) · [pb_decode.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-200) · [LMX adapter: document.lm2:7935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7935)
+  Source: [pb_decode.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-198) · [LMX adapter: document.lm2:7934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7934) · [pb_decode.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-200) · [LMX adapter: document.lm2:7934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_840a79ecd2f52735).
 
@@ -3286,11 +3286,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L8052)
+- [`document.binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L8051)
 
   Function to read from a pb_istream_t. You can use this if you need to read some custom header data, or to read data in field callbacks.
 
-  **Call shape [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L8052):**
+  **Call shape [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L8051):**
 
   ```lm2
   document.binary\nanopb\pb_read(input_stream input_buf input_count)
@@ -3298,7 +3298,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-82)
 
-  Source: [pb_decode.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-153) · [LMX adapter: document.lm2:8040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8040) · [pb_decode.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-156) · [LMX adapter: document.lm2:8040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8040)
+  Source: [pb_decode.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-153) · [LMX adapter: document.lm2:8039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8039) · [pb_decode.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-156) · [LMX adapter: document.lm2:8039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8039)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_82670cb00e26698b).
 
@@ -3306,11 +3306,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7826)
+- [`document.binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7825)
 
   Release any allocated pointer fields. If you use dynamic allocation, you should call this for any successfully decoded message when you are done with it. If pb_decode() returns with an error, the message is already released.
 
-  **Call shape [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7826):**
+  **Call shape [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7825):**
 
   ```lm2
   document.binary\nanopb\pb_release(input_fields input_dest_struct)
@@ -3318,7 +3318,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation — source variants:** [pb_decode.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1424) · [pb_decode.c:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1440)
 
-  Source: [pb_decode.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-133) · [LMX adapter: document.lm2:7816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7816) · [pb_decode.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-137) · [LMX adapter: document.lm2:7816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7816)
+  Source: [pb_decode.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-133) · [LMX adapter: document.lm2:7815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7815) · [pb_decode.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-137) · [LMX adapter: document.lm2:7815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_e214601120be9049).
 
@@ -3326,11 +3326,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document.binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7930)
+- [`document.binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7929)
 
   Skip the field payload data, given the wire type.
 
-  **Call shape [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7930):**
+  **Call shape [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7929):**
 
   ```lm2
   document.binary\nanopb\pb_skip_field(input_stream input_wire_type)
@@ -3352,7 +3352,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   **C implementation:** [pb_decode.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-311)
 
-  Source: [pb_decode.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-167) · [LMX adapter: document.lm2:7921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7921) · [pb_decode.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-168) · [LMX adapter: document.lm2:7921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7921)
+  Source: [pb_decode.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-167) · [LMX adapter: document.lm2:7920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7920) · [pb_decode.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-168) · [LMX adapter: document.lm2:7920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7920)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_ce05218773a74065).
 

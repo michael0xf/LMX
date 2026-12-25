@@ -64,7 +64,7 @@ DIVSUFSORT_API saint_t bw_transform ( const sauchar_t * T , sauchar_t * U , said
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`bw_transform`](../text.lm2#L9026):**
+**Форма вызова [`bw_transform`](../text.lm2#L9025):**
 
 ```lm2
 text.search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
@@ -79,7 +79,7 @@ text.search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_id
 
 **Реализация C:** [utils.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-53)
 
-Источник: [utils.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-51) · [divsufsort.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-101) · [LMX adapter: text.lm2:9011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9011) · [divsufsort.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-112) · [LMX adapter: text.lm2:9011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9011)
+Источник: [utils.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-51) · [divsufsort.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-101) · [LMX adapter: text.lm2:9010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9010) · [divsufsort.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-112) · [LMX adapter: text.lm2:9010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9010)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -107,7 +107,7 @@ DIVSUFSORT_API saint_t bw_transform64 ( const sauchar_t * T , sauchar_t * U , sa
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`bw_transform64`](../text.lm2#L8969):**
+**Форма вызова [`bw_transform64`](../text.lm2#L8968):**
 
 ```lm2
 text.search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
@@ -115,7 +115,7 @@ text.search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_
 
 **Реализация C:** [utils.c:53 (bw_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-53)
 
-Источник: [divsufsort64.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-101) · [LMX adapter: text.lm2:8954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8954) · [divsufsort64.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-112) · [LMX adapter: text.lm2:8954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8954)
+Источник: [divsufsort64.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-101) · [LMX adapter: text.lm2:8953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8953) · [divsufsort64.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-112) · [LMX adapter: text.lm2:8953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8953)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -142,7 +142,7 @@ DIVSUFSORT_API saidx_t divbwt ( const sauchar_t * T , sauchar_t * U , saidx_t * 
 
 **Результат:** Основной index, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`divbwt`](../text.lm2#L9006):**
+**Форма вызова [`divbwt`](../text.lm2#L9005):**
 
 ```lm2
 text.search\libdivsufsort\divbwt(input_T input_U input_A input_n)
@@ -150,7 +150,7 @@ text.search\libdivsufsort\divbwt(input_T input_U input_A input_n)
 
 **Реализация C:** [divsufsort.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-361)
 
-Источник: [divsufsort.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-80) · [LMX adapter: text.lm2:8993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8993) · [divsufsort.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-90) · [LMX adapter: text.lm2:8993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8993)
+Источник: [divsufsort.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-80) · [LMX adapter: text.lm2:8992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8992) · [divsufsort.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-90) · [LMX adapter: text.lm2:8992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8992)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -177,7 +177,7 @@ DIVSUFSORT_API saidx64_t divbwt64 ( const sauchar_t * T , sauchar_t * U , saidx6
 
 **Результат:** Основной index, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`divbwt64`](../text.lm2#L8949):**
+**Форма вызова [`divbwt64`](../text.lm2#L8948):**
 
 ```lm2
 text.search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
@@ -185,7 +185,7 @@ text.search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
 
 **Реализация C:** [divsufsort.c:361 (divbwt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-361)
 
-Источник: [divsufsort64.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-80) · [LMX adapter: text.lm2:8936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8936) · [divsufsort64.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-90) · [LMX adapter: text.lm2:8936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8936)
+Источник: [divsufsort64.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-80) · [LMX adapter: text.lm2:8935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8935) · [divsufsort64.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-90) · [LMX adapter: text.lm2:8935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8935)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -211,7 +211,7 @@ DIVSUFSORT_API saint_t divsufsort ( const sauchar_t * T , saidx_t * SA , saidx_t
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`divsufsort`](../text.lm2#L8931):**
+**Форма вызова [`divsufsort`](../text.lm2#L8930):**
 
 ```lm2
 text.search\libdivsufsort\divsufsort(input_T input_SA input_n)
@@ -226,7 +226,7 @@ text.search\libdivsufsort\divsufsort(input_T input_SA input_n)
 
 **Реализация C:** [divsufsort.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-332)
 
-Источник: [divsufsort.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-329) · [divsufsort.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-69) · [LMX adapter: text.lm2:8920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8920) · [divsufsort.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-78) · [LMX adapter: text.lm2:8920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8920)
+Источник: [divsufsort.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-329) · [divsufsort.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-69) · [LMX adapter: text.lm2:8919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8919) · [divsufsort.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-78) · [LMX adapter: text.lm2:8919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8919)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -247,12 +247,12 @@ DivsufsortSearch:
             expected := [5, 3, 1, 0, 4, 2]
             suffixes
         first :int32_t -1
-        Standard\assert(text.search\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6) = 0)
-        Standard\assert(text.search\sufcheck((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6, 0) = 0)
-        Standard\assert(Standard\memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
-        Standard\assert(text.search\sa_search((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), 6, (cast: (const: @(text.search\libdivsufsort\sauchar_t)) "ana"), 3, @suffixes[0], 6, @first) = 2)
-        Standard\assert(first = 1 && suffixes[first] = 3 && suffixes[first + 1] = 1)
-        Standard\puts("banana: ana occurs at positions 1 and 3")
+        standard.assert(text.search\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6) = 0)
+        standard.assert(text.search\sufcheck((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6, 0) = 0)
+        standard.assert(standard.memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
+        standard.assert(text.search\sa_search((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), 6, (cast: (const: @(text.search\libdivsufsort\sauchar_t)) "ana"), 3, @suffixes[0], 6, @first) = 2)
+        standard.assert(first = 1 && suffixes[first] = 3 && suffixes[first + 1] = 1)
+        standard.puts("banana: ana occurs at positions 1 and 3")
         return: 0
 ```
 
@@ -282,7 +282,7 @@ DIVSUFSORT_API saint_t divsufsort64 ( const sauchar_t * T , saidx64_t * SA , sai
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`divsufsort64`](../text.lm2#L8915):**
+**Форма вызова [`divsufsort64`](../text.lm2#L8914):**
 
 ```lm2
 text.search\libdivsufsort\divsufsort64(input_T input_SA input_n)
@@ -290,7 +290,7 @@ text.search\libdivsufsort\divsufsort64(input_T input_SA input_n)
 
 **Реализация C:** [divsufsort.c:332 (divsufsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-332)
 
-Источник: [divsufsort64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-69) · [LMX adapter: text.lm2:8904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8904) · [divsufsort64.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-78) · [LMX adapter: text.lm2:8904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8904)
+Источник: [divsufsort64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-69) · [LMX adapter: text.lm2:8903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8903) · [divsufsort64.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-78) · [LMX adapter: text.lm2:8903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8903)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -312,7 +312,7 @@ DIVSUFSORT_API const char * divsufsort64_version ( void )
 
 **Результат:** string номера версии.
 
-**Форма вызова [`divsufsort64_version`](../text.lm2#L9152):**
+**Форма вызова [`divsufsort64_version`](../text.lm2#L9151):**
 
 ```lm2
 text.search\libdivsufsort\divsufsort64_version()
@@ -320,7 +320,7 @@ text.search\libdivsufsort\divsufsort64_version()
 
 **Реализация C:** [divsufsort.c:396 (divsufsort_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-396)
 
-Источник: [divsufsort64.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-92) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9145) · [divsufsort64.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-98) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9145)
+Источник: [divsufsort64.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-92) · [LMX adapter: text.lm2:9144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9144) · [divsufsort64.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-98) · [LMX adapter: text.lm2:9144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9144)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -342,7 +342,7 @@ DIVSUFSORT_API const char * divsufsort_version ( void )
 
 **Результат:** string номера версии.
 
-**Форма вызова [`divsufsort_version`](../text.lm2#L9159):**
+**Форма вызова [`divsufsort_version`](../text.lm2#L9158):**
 
 ```lm2
 text.search\libdivsufsort\divsufsort_version()
@@ -362,7 +362,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [divsufsort.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-396)
 
-Источник: [divsufsort.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-92) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9145) · [divsufsort.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-98) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9145)
+Источник: [divsufsort.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-92) · [LMX adapter: text.lm2:9144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9144) · [divsufsort.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-98) · [LMX adapter: text.lm2:9144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9144)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -390,7 +390,7 @@ DIVSUFSORT_API saint_t inverse_bw_transform ( const sauchar_t * T , sauchar_t * 
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`inverse_bw_transform`](../text.lm2#L9045):**
+**Форма вызова [`inverse_bw_transform`](../text.lm2#L9044):**
 
 ```lm2
 text.search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
@@ -405,7 +405,7 @@ text.search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n i
 
 **Реализация C:** [utils.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-112)
 
-Источник: [utils.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-110) · [divsufsort.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-116) · [LMX adapter: text.lm2:9031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9031) · [divsufsort.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-127) · [LMX adapter: text.lm2:9031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9031)
+Источник: [utils.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-110) · [divsufsort.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-116) · [LMX adapter: text.lm2:9030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9030) · [divsufsort.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-127) · [LMX adapter: text.lm2:9030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9030)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -433,7 +433,7 @@ DIVSUFSORT_API saint_t inverse_bw_transform64 ( const sauchar_t * T , sauchar_t 
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`inverse_bw_transform64`](../text.lm2#L8988):**
+**Форма вызова [`inverse_bw_transform64`](../text.lm2#L8987):**
 
 ```lm2
 text.search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
@@ -441,7 +441,7 @@ text.search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n
 
 **Реализация C:** [utils.c:112 (inverse_bw_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-112)
 
-Источник: [divsufsort64.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-116) · [LMX adapter: text.lm2:8974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8974) · [divsufsort64.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-127) · [LMX adapter: text.lm2:8974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8974)
+Источник: [divsufsort64.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-116) · [LMX adapter: text.lm2:8973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8973) · [divsufsort64.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-127) · [LMX adapter: text.lm2:8973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8973)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -471,7 +471,7 @@ DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const s
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова [`sa_search`](../text.lm2#L9141):**
+**Форма вызова [`sa_search`](../text.lm2#L9140):**
 
 ```lm2
 text.search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
@@ -479,7 +479,7 @@ text.search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize inpu
 
 **Реализация C:** [utils.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-259)
 
-Источник: [utils.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-257) · [divsufsort.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-143) · [LMX adapter: text.lm2:9121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9121) · [divsufsort.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-156) · [LMX adapter: text.lm2:9121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9121)
+Источник: [utils.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-257) · [divsufsort.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-143) · [LMX adapter: text.lm2:9120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9120) · [divsufsort.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-156) · [LMX adapter: text.lm2:9120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9120)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -509,7 +509,7 @@ DIVSUFSORT_API saidx64_t sa_search64 ( const sauchar_t * T , saidx64_t Tsize , c
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова [`sa_search64`](../text.lm2#L9093):**
+**Форма вызова [`sa_search64`](../text.lm2#L9092):**
 
 ```lm2
 text.search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
@@ -517,7 +517,7 @@ text.search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize in
 
 **Реализация C:** [utils.c:259 (sa_search)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-259)
 
-Источник: [divsufsort64.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-143) · [LMX adapter: text.lm2:9073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9073) · [divsufsort64.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-156) · [LMX adapter: text.lm2:9073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9073)
+Источник: [divsufsort64.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-143) · [LMX adapter: text.lm2:9072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9072) · [divsufsort64.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-156) · [LMX adapter: text.lm2:9072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9072)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -546,7 +546,7 @@ DIVSUFSORT_API saidx_t sa_simplesearch ( const sauchar_t * T , saidx_t Tsize , c
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова [`sa_simplesearch`](../text.lm2#L9116):**
+**Форма вызова [`sa_simplesearch`](../text.lm2#L9115):**
 
 ```lm2
 text.search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
@@ -554,7 +554,7 @@ text.search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAs
 
 **Реализация C:** [utils.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-329)
 
-Источник: [utils.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-327) · [divsufsort.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-161) · [LMX adapter: text.lm2:9098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9098) · [divsufsort.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-173) · [LMX adapter: text.lm2:9098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9098)
+Источник: [utils.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-327) · [divsufsort.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-161) · [LMX adapter: text.lm2:9097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9097) · [divsufsort.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-173) · [LMX adapter: text.lm2:9097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9097)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -583,7 +583,7 @@ DIVSUFSORT_API saidx64_t sa_simplesearch64 ( const sauchar_t * T , saidx64_t Tsi
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова [`sa_simplesearch64`](../text.lm2#L9068):**
+**Форма вызова [`sa_simplesearch64`](../text.lm2#L9067):**
 
 ```lm2
 text.search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
@@ -591,7 +591,7 @@ text.search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_S
 
 **Реализация C:** [utils.c:329 (sa_simplesearch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-329)
 
-Источник: [divsufsort64.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-161) · [LMX adapter: text.lm2:9050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9050) · [divsufsort64.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-173) · [LMX adapter: text.lm2:9050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9050)
+Источник: [divsufsort64.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-161) · [LMX adapter: text.lm2:9049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9049) · [divsufsort64.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-173) · [LMX adapter: text.lm2:9049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9049)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -618,7 +618,7 @@ DIVSUFSORT_API saint_t sufcheck ( const sauchar_t * T , const saidx_t * SA , sai
 
 **Результат:** 0, если ошибок не произошло.
 
-**Форма вызова [`sufcheck`](../text.lm2#L8899):**
+**Форма вызова [`sufcheck`](../text.lm2#L8898):**
 
 ```lm2
 text.search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
@@ -633,7 +633,7 @@ text.search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
 
 **Реализация C:** [utils.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-161)
 
-Источник: [utils.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-159) · [divsufsort.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-131) · [LMX adapter: text.lm2:8886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8886) · [divsufsort.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-141) · [LMX adapter: text.lm2:8886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8886)
+Источник: [utils.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-159) · [divsufsort.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-131) · [LMX adapter: text.lm2:8885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8885) · [divsufsort.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-141) · [LMX adapter: text.lm2:8885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8885)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -660,7 +660,7 @@ DIVSUFSORT_API saint_t sufcheck64 ( const sauchar_t * T , const saidx64_t * SA ,
 
 **Результат:** 0, если ошибок не произошло.
 
-**Форма вызова [`sufcheck64`](../text.lm2#L8881):**
+**Форма вызова [`sufcheck64`](../text.lm2#L8880):**
 
 ```lm2
 text.search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
@@ -668,6 +668,6 @@ text.search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
 
 **Реализация C:** [utils.c:161 (sufcheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-161)
 
-Источник: [divsufsort64.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-131) · [LMX adapter: text.lm2:8868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8868) · [divsufsort64.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-141) · [LMX adapter: text.lm2:8868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8868)
+Источник: [divsufsort64.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-131) · [LMX adapter: text.lm2:8867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8867) · [divsufsort64.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-141) · [LMX adapter: text.lm2:8867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8867)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)

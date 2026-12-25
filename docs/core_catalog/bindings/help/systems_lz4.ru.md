@@ -59,7 +59,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_cctx_size ( const LZ4F_cctx * cctx )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`LZ4F_cctx_size`](../archive.lm2#L2865):**
+**Форма вызова [`LZ4F_cctx_size`](../archive.lm2#L2864):**
 
 ```lm2
 archive.lz4\LZ4F_cctx_size(input_cctx)
@@ -79,7 +79,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [lz4frame.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-905)
 
-Источник: [lz4frame.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-902) · [LMX adapter: archive.lm2:2858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2858) · [lz4frame.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-905) · [LMX adapter: archive.lm2:2858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2858)
+Источник: [lz4frame.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-902) · [LMX adapter: archive.lm2:2857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2857) · [lz4frame.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-905) · [LMX adapter: archive.lm2:2857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2857)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -106,7 +106,7 @@ LZ4FLIB_API size_t LZ4F_compressBegin ( LZ4F_cctx * cctx , void * dstBuffer , si
 
 **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code (который можно проверить с помощью LZ4F_isError())
 
-**Форма вызова [`LZ4F_compressBegin`](../archive.lm2#L1745):**
+**Форма вызова [`LZ4F_compressBegin`](../archive.lm2#L1744):**
 
 ```lm2
 archive.lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity input_prefsPtr)
@@ -114,7 +114,7 @@ archive.lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity inpu
 
 **Реализация C:** [lz4frame.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-1093)
 
-Источник: [lz4frame.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-375) · [LMX adapter: archive.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1726) · [lz4frame.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-386) · [LMX adapter: archive.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1726)
+Источник: [lz4frame.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-375) · [LMX adapter: archive.lm2:1725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1725) · [lz4frame.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-386) · [LMX adapter: archive.lm2:1725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1725)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -142,7 +142,7 @@ LZ4FLIB_API size_t LZ4F_compressBegin_usingCDict ( LZ4F_cctx * cctx , void * dst
 
 **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code, который можно проверить с помощью LZ4F_isError().
 
-**Форма вызова [`LZ4F_compressBegin_usingCDict`](../archive.lm2#L1679):**
+**Форма вызова [`LZ4F_compressBegin_usingCDict`](../archive.lm2#L1678):**
 
 ```lm2
 archive.lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCapacity input_cdict input_prefsPtr)
@@ -150,7 +150,7 @@ archive.lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCa
 
 **Реализация C:** [lz4frame.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-1112)
 
-Источник: [lz4frame.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-731) · [LMX adapter: archive.lm2:1658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1658) · [lz4frame.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-740) · [LMX adapter: archive.lm2:1658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1658)
+Источник: [lz4frame.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-731) · [LMX adapter: archive.lm2:1657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1657) · [lz4frame.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-740) · [LMX adapter: archive.lm2:1657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1657)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -182,7 +182,7 @@ LZ4FLIB_API size_t LZ4F_compressBegin_usingDict ( LZ4F_cctx * cctx , void * dstB
 Словарь переваривается при каждом запуске frame для его уровня сжатия: быстрее, чем LZ4F_createCDict(), но менее тщательно на быстрых уровнях (frame могут быть немного больше, чем при использовании CDict, или меньше на уровне 2).
 Чтобы сжать несколько frame, выберите CDict.
 
-**Форма вызова [`LZ4F_compressBegin_usingDict`](../archive.lm2#L1653):**
+**Форма вызова [`LZ4F_compressBegin_usingDict`](../archive.lm2#L1652):**
 
 ```lm2
 archive.lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCapacity input_dictBuffer input_dictSize input_prefsPtr)
@@ -190,7 +190,7 @@ archive.lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCap
 
 **Реализация C:** [lz4frame.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-1102)
 
-Источник: [lz4frame.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-656) · [LMX adapter: archive.lm2:1626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1626) · [lz4frame.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-672) · [LMX adapter: archive.lm2:1626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1626)
+Источник: [lz4frame.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-656) · [LMX adapter: archive.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1625) · [lz4frame.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-672) · [LMX adapter: archive.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1625)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -228,7 +228,7 @@ prefsPtr . Это необязательно: если указан NULL, пре
 structure LZ4F_preferences_t не является обязательной: если NULL, настройки будут установлены для покрытия наихудшего сценария.
 Эта function не может дать сбой.
 
-**Форма вызова [`LZ4F_compressBound`](../archive.lm2#L2613):**
+**Форма вызова [`LZ4F_compressBound`](../archive.lm2#L2612):**
 
 ```lm2
 archive.lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
@@ -247,7 +247,7 @@ LZ4F_compressBound() :
 
 **Реализация C:** [lz4frame.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-1128)
 
-Источник: [lz4frame.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-1123) · [lz4frame.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-390) · [LMX adapter: archive.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2592) · [lz4frame.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-412) · [LMX adapter: archive.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2592)
+Источник: [lz4frame.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-1123) · [lz4frame.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-390) · [LMX adapter: archive.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2591) · [lz4frame.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-412) · [LMX adapter: archive.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2591)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -276,7 +276,7 @@ LZ4FLIB_API size_t LZ4F_compressEnd ( LZ4F_cctx * cctx , void * dstBuffer , size
 dstCapacity == 0  отклонен (LZ4F_ERROR_dstCapacity_tooSmall), без изменения frame.
 После завершения или после ошибки `cctx` снова доступен для другой задачи сжатия.
 
-**Форма вызова [`LZ4F_compressEnd`](../archive.lm2#L1703):**
+**Форма вызова [`LZ4F_compressEnd`](../archive.lm2#L1702):**
 
 ```lm2
 archive.lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -301,7 +301,7 @@ structure LZ4F_compressOptions_t необязательна: в качестве
 
 **Реализация C:** [lz4frame.c:2656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2656)
 
-Источник: [lz4frame.c:2645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2645) · [lz4frame.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-452) · [LMX adapter: archive.lm2:1684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1684) · [lz4frame.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-466) · [LMX adapter: archive.lm2:1684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1684)
+Источник: [lz4frame.c:2645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2645) · [lz4frame.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-452) · [LMX adapter: archive.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1683) · [lz4frame.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-466) · [LMX adapter: archive.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1683)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -330,7 +330,7 @@ LZ4FLIB_API size_t LZ4F_compressFrame ( void * dstBuffer , size_t dstCapacity , 
 **Результат:** : количество byte, записанных в dstBuffer.
 или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
-**Форма вызова [`LZ4F_compressFrame`](../archive.lm2#L2467):**
+**Форма вызова [`LZ4F_compressFrame`](../archive.lm2#L2466):**
 
 ```lm2
 archive.lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
@@ -359,7 +359,7 @@ structure LZ4F_preferences_t не является обязательной: в�
 
 **Реализация C:** [lz4frame.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-649)
 
-Источник: [lz4frame.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-641) · [lz4frame.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-264) · [LMX adapter: archive.lm2:2449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2449) · [lz4frame.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-284) · [LMX adapter: archive.lm2:2449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2449)
+Источник: [lz4frame.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-641) · [lz4frame.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-264) · [LMX adapter: archive.lm2:2448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2448) · [lz4frame.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-284) · [LMX adapter: archive.lm2:2448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2448)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -384,7 +384,7 @@ LZ4FLIB_API size_t LZ4F_compressFrameBound ( size_t srcSize , const LZ4F_prefere
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`LZ4F_compressFrameBound`](../archive.lm2#L2588):**
+**Форма вызова [`LZ4F_compressFrameBound`](../archive.lm2#L2587):**
 
 ```lm2
 archive.lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
@@ -401,7 +401,7 @@ archive.lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
 
 **Реализация C:** [lz4frame.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-470)
 
-Источник: [lz4frame.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-288) · [LMX adapter: archive.lm2:2576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2576) · [lz4frame.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-294) · [LMX adapter: archive.lm2:2576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2576)
+Источник: [lz4frame.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-288) · [LMX adapter: archive.lm2:2575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2575) · [lz4frame.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-294) · [LMX adapter: archive.lm2:2575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2575)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -435,7 +435,7 @@ LZ4FLIB_API size_t LZ4F_compressFrame_usingCDict ( LZ4F_cctx * cctx , void * dst
 
 : количество byte, записанных в dstBuffer, или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
-**Форма вызова [`LZ4F_compressFrame_usingCDict`](../archive.lm2#L1591):**
+**Форма вызова [`LZ4F_compressFrame_usingCDict`](../archive.lm2#L1590):**
 
 ```lm2
 archive.lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
@@ -458,7 +458,7 @@ Structure LZ4F_preferences_t необязательна: в качестве arg
 
 **Реализация C:** [lz4frame.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-580)
 
-Источник: [lz4frame.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-570) · [lz4frame.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-711) · [LMX adapter: archive.lm2:1563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1563) · [lz4frame.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-725) · [LMX adapter: archive.lm2:1563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1563)
+Источник: [lz4frame.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-570) · [lz4frame.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-711) · [LMX adapter: archive.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1562) · [lz4frame.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-725) · [LMX adapter: archive.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1562)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -491,7 +491,7 @@ LZ4FLIB_API size_t LZ4F_compressUpdate ( LZ4F_cctx * cctx , void * dstBuffer , s
 : количество byte, записанных в dstBuffer. Оно может быть нулевым, что означает, что входные данные были только что буферизованы.
 или error code в случае сбоя (который можно проверить с помощью LZ4F_isError()). После ошибки frame становится недействительным и его необходимо перезапустить с помощью LZ4F_compressBegin().
 
-**Форма вызова [`LZ4F_compressUpdate`](../archive.lm2#L1621):**
+**Форма вызова [`LZ4F_compressUpdate`](../archive.lm2#L1620):**
 
 ```lm2
 archive.lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
@@ -518,7 +518,7 @@ LZ4F_compressUpdate()  можно вызывать повторно, чтобы 
 
 **Реализация C:** [lz4frame.c:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2538)
 
-Источник: [lz4frame.c:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2523) · [lz4frame.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-414) · [LMX adapter: archive.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1596) · [lz4frame.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-429) · [LMX adapter: archive.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1596)
+Источник: [lz4frame.c:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2523) · [lz4frame.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-414) · [LMX adapter: archive.lm2:1595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1595) · [lz4frame.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-429) · [LMX adapter: archive.lm2:1595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1595)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -538,7 +538,7 @@ LZ4FLIB_API int LZ4F_compressionLevel_max ( void )
 
 **Результат:** максимально допустимый уровень сжатия (на данный момент: 12)
 
-**Форма вызова [`LZ4F_compressionLevel_max`](../archive.lm2#L2632):**
+**Форма вызова [`LZ4F_compressionLevel_max`](../archive.lm2#L2631):**
 
 ```lm2
 archive.lz4\LZ4F_compressionLevel_max()
@@ -557,7 +557,7 @@ int: observed := archive.lz4\LZ4F_compressionLevel_max(), matches := observed = 
 
 **Реализация C:** [lz4frame.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-409)
 
-Источник: [lz4frame.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-297) · [LMX adapter: archive.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2626) · [lz4frame.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-300) · [LMX adapter: archive.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2626)
+Источник: [lz4frame.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-297) · [LMX adapter: archive.lm2:2625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2625) · [lz4frame.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-300) · [LMX adapter: archive.lm2:2625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2625)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -582,7 +582,7 @@ LZ4FLIB_API LZ4F_CDict * LZ4F_createCDict ( const void * dictBuffer , size_t dic
 
 **Результат:** : обработанный словарь для сжатия или NULL в случае неудачи.
 
-**Форма вызова [`LZ4F_createCDict`](../archive.lm2#L1508):**
+**Форма вызова [`LZ4F_createCDict`](../archive.lm2#L1507):**
 
 ```lm2
 archive.lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
@@ -601,7 +601,7 @@ LZ4F_CDict можно создать один раз и одновременно
 
 **Реализация C:** [lz4frame.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-742)
 
-Источник: [lz4frame.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-736) · [lz4frame.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-703) · [LMX adapter: archive.lm2:1496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1496) · [lz4frame.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-708) · [LMX adapter: archive.lm2:1496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1496)
+Источник: [lz4frame.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-736) · [lz4frame.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-703) · [LMX adapter: archive.lm2:1495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1495) · [lz4frame.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-708) · [LMX adapter: archive.lm2:1495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1495)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -627,7 +627,7 @@ LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem custo
 
 **Нативный результат:** `LZ4F_CDict *`.
 
-**Форма вызова [`LZ4F_createCDict_advanced`](../archive.lm2#L1274):**
+**Форма вызова [`LZ4F_createCDict_advanced`](../archive.lm2#L1273):**
 
 ```lm2
 archive.lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
@@ -635,7 +635,7 @@ archive.lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dic
 
 **Реализация C:** [lz4frame.c:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-699)
 
-Источник: [lz4frame.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-694) · [lz4frame.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-900) · [LMX adapter: archive.lm2:1262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1262)
+Источник: [lz4frame.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-694) · [lz4frame.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-900) · [LMX adapter: archive.lm2:1261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1261)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -660,7 +660,7 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_createCompressionContext ( LZ4F_cctx * * cctxP
 
 **Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_createCompressionContext`](../archive.lm2#L2483):**
+**Форма вызова [`LZ4F_createCompressionContext`](../archive.lm2#L2482):**
 
 ```lm2
 archive.lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
@@ -689,7 +689,7 @@ object может освободить свою memory с помощью LZ4F_fr
 
 **Реализация C:** [lz4frame.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-785)
 
-Источник: [lz4frame.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-776) · [lz4frame.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-339) · [LMX adapter: archive.lm2:2472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2472) · [lz4frame.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-354) · [LMX adapter: archive.lm2:2472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2472)
+Источник: [lz4frame.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-776) · [lz4frame.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-339) · [LMX adapter: archive.lm2:2471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2471) · [lz4frame.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-354) · [LMX adapter: archive.lm2:2471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2471)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -714,7 +714,7 @@ LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_Cus
 
 **Нативный результат:** `LZ4F_cctx *`.
 
-**Форма вызова [`LZ4F_createCompressionContext_advanced`](../archive.lm2#L1288):**
+**Форма вызова [`LZ4F_createCompressionContext_advanced`](../archive.lm2#L1287):**
 
 ```lm2
 archive.lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version)
@@ -722,7 +722,7 @@ archive.lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version
 
 **Реализация C:** [lz4frame.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-763)
 
-Источник: [lz4frame.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-758) · [lz4frame.h:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-898) · [LMX adapter: archive.lm2:1279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1279)
+Источник: [lz4frame.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-758) · [lz4frame.h:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-898) · [LMX adapter: archive.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1278)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -747,7 +747,7 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_createDecompressionContext ( LZ4F_dctx * * dct
 
 **Результат:** : если != 0, при создании context произошла ошибка.
 
-**Форма вызова [`LZ4F_createDecompressionContext`](../archive.lm2#L2499):**
+**Форма вызова [`LZ4F_createDecompressionContext`](../archive.lm2#L2498):**
 
 ```lm2
 archive.lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
@@ -765,7 +765,7 @@ LZ4F_createDecompressionContext() :
 
 **Реализация C:** [lz4frame.c:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2771)
 
-Источник: [lz4frame.c:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2764) · [lz4frame.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-490) · [LMX adapter: archive.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2488) · [lz4frame.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-500) · [LMX adapter: archive.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2488)
+Источник: [lz4frame.c:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2764) · [lz4frame.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-490) · [LMX adapter: archive.lm2:2487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2487) · [lz4frame.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-500) · [LMX adapter: archive.lm2:2487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2487)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -788,7 +788,7 @@ LZ4FLIB_STATIC_API LZ4F_dctx * LZ4F_createDecompressionContext_advanced ( LZ4F_C
 
 **Нативный результат:** `LZ4F_dctx *`.
 
-**Форма вызова [`LZ4F_createDecompressionContext_advanced`](../archive.lm2#L1300):**
+**Форма вызова [`LZ4F_createDecompressionContext_advanced`](../archive.lm2#L1299):**
 
 ```lm2
 archive.lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
@@ -796,7 +796,7 @@ archive.lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_versi
 
 **Реализация C:** [lz4frame.c:2754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2754)
 
-Источник: [lz4frame.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-899) · [LMX adapter: archive.lm2:1292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1292)
+Источник: [lz4frame.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-899) · [LMX adapter: archive.lm2:1291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1291)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -818,7 +818,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_dctx_size ( const LZ4F_dctx * dctx )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`LZ4F_dctx_size`](../archive.lm2#L2876):**
+**Форма вызова [`LZ4F_dctx_size`](../archive.lm2#L2875):**
 
 ```lm2
 archive.lz4\LZ4F_dctx_size(input_dctx)
@@ -826,7 +826,7 @@ archive.lz4\LZ4F_dctx_size(input_dctx)
 
 **Реализация C:** [lz4frame.c:2795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2795)
 
-Источник: [lz4frame.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-906) · [LMX adapter: archive.lm2:2870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2870)
+Источник: [lz4frame.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-906) · [LMX adapter: archive.lm2:2869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2869)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -862,7 +862,7 @@ LZ4FLIB_API size_t LZ4F_decompress ( LZ4F_dctx * dctx , void * dstBuffer , size_
 Если *srcSizePtr меньше указанного значения, неизрасходованный хвост является началом другого frame (если есть).
 error error code; протестируйте с LZ4F_isError(ret). pointer размера по-прежнему сообщают о byte, израсходованных и произведенных до возникновения ошибки, но созданные byte могут быть недействительными. После ошибки dctx не возобновляется: перед повторным использованием вызовите LZ4F_resetDecompressionContext().
 
-**Форма вызова [`LZ4F_decompress`](../archive.lm2#L1835):**
+**Форма вызова [`LZ4F_decompress`](../archive.lm2#L1834):**
 
 ```lm2
 archive.lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
@@ -915,7 +915,7 @@ LZ4F_createDecompressionContext(), LZ4F_freeDecompressionContext()
 
 **Реализация C:** [lz4frame.c:3170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3170)
 
-Источник: [lz4frame.c:3152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3152) · [lz4frame.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-571) · [LMX adapter: archive.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1805) · [lz4frame.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-625) · [LMX adapter: archive.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1805)
+Источник: [lz4frame.c:3152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3152) · [lz4frame.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-571) · [LMX adapter: archive.lm2:1804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1804) · [lz4frame.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-625) · [LMX adapter: archive.lm2:1804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1804)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -946,7 +946,7 @@ LZ4FLIB_API size_t LZ4F_decompress_usingDict ( LZ4F_dctx * dctxPtr , void * dstB
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`LZ4F_decompress_usingDict`](../archive.lm2#L1800):**
+**Форма вызова [`LZ4F_decompress_usingDict`](../archive.lm2#L1799):**
 
 ```lm2
 archive.lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
@@ -964,7 +964,7 @@ Dictionary используется "in place", без предваритель�
 
 **Реализация C:** [lz4frame.c:3583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3583)
 
-Источник: [lz4frame.c:3578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3578) · [lz4frame.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-677) · [LMX adapter: archive.lm2:1777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1777) · [lz4frame.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-682) · [LMX adapter: archive.lm2:1777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1777)
+Источник: [lz4frame.c:3578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3578) · [lz4frame.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-677) · [LMX adapter: archive.lm2:1776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1776) · [lz4frame.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-682) · [LMX adapter: archive.lm2:1776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1776)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -993,7 +993,7 @@ LZ4FLIB_API size_t LZ4F_flush ( LZ4F_cctx * cctx , void * dstBuffer , size_t dst
 dstCapacity == 0  отклонено (LZ4F_ERROR_dstCapacity_tooSmall), когда вывод остается без изменения frame.
 LZ4F_flush() требует наличия текущего frame.
 
-**Форма вызова [`LZ4F_flush`](../archive.lm2#L1721):**
+**Форма вызова [`LZ4F_flush`](../archive.lm2#L1720):**
 
 ```lm2
 archive.lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -1023,7 +1023,7 @@ LZ4F_compressOptions_t* не является обязательным: NULL я�
 
 **Реализация C:** [lz4frame.c:2619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2619)
 
-Источник: [lz4frame.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2606) · [lz4frame.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-434) · [LMX adapter: archive.lm2:1684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1684) · [lz4frame.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-448) · [LMX adapter: archive.lm2:1684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1684)
+Источник: [lz4frame.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2606) · [lz4frame.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-434) · [LMX adapter: archive.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1683) · [lz4frame.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-448) · [LMX adapter: archive.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1683)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1043,7 +1043,7 @@ LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`LZ4F_freeCDict`](../archive.lm2#L2733):**
+**Форма вызова [`LZ4F_freeCDict`](../archive.lm2#L2732):**
 
 ```lm2
 archive.lz4\LZ4F_freeCDict(input_CDict)
@@ -1051,7 +1051,7 @@ archive.lz4\LZ4F_freeCDict(input_CDict)
 
 **Реализация C:** [lz4frame.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-748)
 
-Источник: [lz4frame.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-709) · [LMX adapter: archive.lm2:2729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2729)
+Источник: [lz4frame.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-709) · [LMX adapter: archive.lm2:2728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2728)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1073,7 +1073,7 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeCompressionContext ( LZ4F_cctx * cctx )
 
 **Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_freeCompressionContext`](../archive.lm2#L2744):**
+**Форма вызова [`LZ4F_freeCompressionContext`](../archive.lm2#L2743):**
 
 ```lm2
 archive.lz4\LZ4F_freeCompressionContext(input_cctx)
@@ -1081,7 +1081,7 @@ archive.lz4\LZ4F_freeCompressionContext(input_cctx)
 
 **Реализация C:** [lz4frame.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-796)
 
-Источник: [lz4frame.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-355) · [LMX adapter: archive.lm2:2738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2738)
+Источник: [lz4frame.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-355) · [LMX adapter: archive.lm2:2737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2737)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1103,7 +1103,7 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeDecompressionContext ( LZ4F_dctx * dctx )
 
 **Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_freeDecompressionContext`](../archive.lm2#L2755):**
+**Форма вызова [`LZ4F_freeDecompressionContext`](../archive.lm2#L2754):**
 
 ```lm2
 archive.lz4\LZ4F_freeDecompressionContext(input_dctx)
@@ -1111,7 +1111,7 @@ archive.lz4\LZ4F_freeDecompressionContext(input_dctx)
 
 **Реализация C:** [lz4frame.c:2783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2783)
 
-Источник: [lz4frame.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-501) · [LMX adapter: archive.lm2:2749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2749)
+Источник: [lz4frame.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-501) · [LMX adapter: archive.lm2:2748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2748)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1133,7 +1133,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )
 
 **Результат:** , в скалярном format (size_t), максимальный размер блока, связанный с @blockSizeID, или error code (можно проверить с помощью LZ4F_isError()), если @blockSizeID недействителен.
 
-**Форма вызова [`LZ4F_getBlockSize`](../archive.lm2#L1207):**
+**Форма вызова [`LZ4F_getBlockSize`](../archive.lm2#L1206):**
 
 ```lm2
 archive.lz4\LZ4F_getBlockSize(input_blockSizeID)
@@ -1141,7 +1141,7 @@ archive.lz4\LZ4F_getBlockSize(input_blockSizeID)
 
 **Реализация C:** [lz4frame.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-411)
 
-Источник: [lz4frame.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-821) · [LMX adapter: archive.lm2:1200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1200) · [lz4frame.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-826) · [LMX adapter: archive.lm2:1200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1200)
+Источник: [lz4frame.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-821) · [LMX adapter: archive.lm2:1199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1199) · [lz4frame.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-826) · [LMX adapter: archive.lm2:1199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1199)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1165,7 +1165,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCodes LZ4F_getErrorCode ( size_t functionResult )
 
 **Нативный результат:** `LZ4F_errorCodes`.
 
-**Форма вызова [`LZ4F_getErrorCode`](../archive.lm2#L2942):**
+**Форма вызова [`LZ4F_getErrorCode`](../archive.lm2#L2941):**
 
 ```lm2
 archive.lz4\LZ4F_getErrorCode(input_functionResult)
@@ -1188,7 +1188,7 @@ ReadLZ4FGetErrorCode:
 
 **Реализация C:** [lz4frame.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-362)
 
-Источник: [lz4frame.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-812) · [LMX adapter: archive.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2936) · [lz4frame.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-815) · [LMX adapter: archive.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2936)
+Источник: [lz4frame.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-812) · [LMX adapter: archive.lm2:2935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2935) · [lz4frame.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-815) · [LMX adapter: archive.lm2:2935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2935)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1212,7 +1212,7 @@ LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`LZ4F_getErrorName`](../archive.lm2#L1218):**
+**Форма вызова [`LZ4F_getErrorName`](../archive.lm2#L1217):**
 
 ```lm2
 archive.lz4\LZ4F_getErrorName(input_code)
@@ -1220,7 +1220,7 @@ archive.lz4\LZ4F_getErrorName(input_code)
 
 **Реализация C:** [lz4frame.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-355)
 
-Источник: [lz4frame.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-120) · [LMX adapter: archive.lm2:1212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1212)
+Источник: [lz4frame.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-120) · [LMX adapter: archive.lm2:1211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1211)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1252,7 +1252,7 @@ LZ4FLIB_API size_t LZ4F_getFrameInfo ( LZ4F_dctx * dctx , LZ4F_frameInfo_t * fra
 : подсказка о том, сколько byte srcSize ожидает LZ4F_decompress() для следующего вызова, или error code, который можно проверить с помощью LZ4F_isError(). Примечание 1 : в случае ошибки dctx не изменяется. Операции декодирования могут возобновиться с того места, где они были остановлены.
 Примечание 2: parameter frame *копируются* в уже выделенную structure LZ4F_frameInfo_t.
 
-**Форма вызова [`LZ4F_getFrameInfo`](../archive.lm2#L1772):**
+**Форма вызова [`LZ4F_getFrameInfo`](../archive.lm2#L1771):**
 
 ```lm2
 archive.lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
@@ -1300,7 +1300,7 @@ LZ4F_getFrameInfo() :
 
 **Реализация C:** [lz4frame.c:2961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2961)
 
-Источник: [lz4frame.c:2946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2946) · [lz4frame.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-523) · [LMX adapter: archive.lm2:1750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1750) · [lz4frame.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-567) · [LMX adapter: archive.lm2:1750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1750)
+Источник: [lz4frame.c:2946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2946) · [lz4frame.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-523) · [LMX adapter: archive.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1749) · [lz4frame.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-567) · [LMX adapter: archive.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1749)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1323,7 +1323,7 @@ LZ4FLIB_STATIC_API unsigned LZ4F_getMaxNbWorkers ( void )
 **Результат:** : максимальное количество worker thread, которые может использовать context сжатия:
 0, когда эта библиотека скомпилирована без поддержки многопоточности (LZ4F_MULTITHREAD), в противном случае ограничение применяется к LZ4F_preferences_t.nbWorkers (1024,  или 128 в битовых системах 32).
 
-**Форма вызова [`LZ4F_getMaxNbWorkers`](../archive.lm2#L2713):**
+**Форма вызова [`LZ4F_getMaxNbWorkers`](../archive.lm2#L2712):**
 
 ```lm2
 archive.lz4\LZ4F_getMaxNbWorkers()
@@ -1331,7 +1331,7 @@ archive.lz4\LZ4F_getMaxNbWorkers()
 
 **Реализация C:** [lz4frame.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-510)
 
-Источник: [lz4frame.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-828) · [LMX adapter: archive.lm2:2704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2704) · [lz4frame.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-833) · [LMX adapter: archive.lm2:2704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2704)
+Источник: [lz4frame.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-828) · [LMX adapter: archive.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2703) · [lz4frame.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-833) · [LMX adapter: archive.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2703)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1351,7 +1351,7 @@ LZ4FLIB_API unsigned LZ4F_getVersion ( void )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`LZ4F_getVersion`](../archive.lm2#L2718):**
+**Форма вызова [`LZ4F_getVersion`](../archive.lm2#L2717):**
 
 ```lm2
 archive.lz4\LZ4F_getVersion()
@@ -1359,7 +1359,7 @@ archive.lz4\LZ4F_getVersion()
 
 **Реализация C:** [lz4frame.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-407)
 
-Источник: [lz4frame.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-337) · [LMX adapter: archive.lm2:2704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2704)
+Источник: [lz4frame.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-337) · [LMX adapter: archive.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2703)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1387,7 +1387,7 @@ LZ4FLIB_API size_t LZ4F_headerSize ( const void * src , size_t srcSize )
 
 : размер заголовка frame или error code, который можно проверить с помощью LZ4F_isError().
 
-**Форма вызова [`LZ4F_headerSize`](../archive.lm2#L1524):**
+**Форма вызова [`LZ4F_headerSize`](../archive.lm2#L1523):**
 
 ```lm2
 archive.lz4\LZ4F_headerSize(input_src input_srcSize)
@@ -1402,7 +1402,7 @@ LZ4F_headerSize() :
 
 **Реализация C:** [lz4frame.c:2920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2920)
 
-Источник: [lz4frame.c:2916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2916) · [lz4frame.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-512) · [LMX adapter: archive.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1512) · [lz4frame.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-521) · [LMX adapter: archive.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1512)
+Источник: [lz4frame.c:2916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2916) · [lz4frame.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-512) · [LMX adapter: archive.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1511) · [lz4frame.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-521) · [LMX adapter: archive.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1511)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1426,7 +1426,7 @@ LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`LZ4F_isError`](../archive.lm2#L1228):**
+**Форма вызова [`LZ4F_isError`](../archive.lm2#L1227):**
 
 ```lm2
 archive.lz4\LZ4F_isError(input_code)
@@ -1434,7 +1434,7 @@ archive.lz4\LZ4F_isError(input_code)
 
 **Реализация C:** [lz4frame.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-350)
 
-Источник: [lz4frame.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-119) · [LMX adapter: archive.lm2:1222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1222)
+Источник: [lz4frame.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-119) · [LMX adapter: archive.lm2:1221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1221)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1462,7 +1462,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_read ( LZ4_readFile_t * lz4fRead , void * buf , s
 Файл, заканчивающийся внутри фрейма (усеченный), считается ошибкой (ERROR_io_read).
 После ошибки декодирования (поврежденные данные) он продолжает возвращать эту ошибку до тех пор, пока не будет выполнен обратный вызов LZ4F_seek().
 
-**Форма вызова [`LZ4F_read`](../archive.lm2#L1900):**
+**Форма вызова [`LZ4F_read`](../archive.lm2#L1899):**
 
 ```lm2
 archive.lz4\LZ4F_read(input_lz4fRead input_buf input_size)
@@ -1470,7 +1470,7 @@ archive.lz4\LZ4F_read(input_lz4fRead input_buf input_size)
 
 **Реализация C:** [lz4file.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-292)
 
-Источник: [lz4file.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-74) · [LMX adapter: archive.lm2:1886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1886) · [lz4file.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-83) · [LMX adapter: archive.lm2:1886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1886)
+Источник: [lz4file.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-74) · [LMX adapter: archive.lm2:1885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1885) · [lz4file.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-83) · [LMX adapter: archive.lm2:1885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1885)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1494,7 +1494,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readClose ( LZ4_readFile_t * lz4fRead )
 
 **Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_readClose`](../archive.lm2#L2778):**
+**Форма вызова [`LZ4F_readClose`](../archive.lm2#L2777):**
 
 ```lm2
 archive.lz4\LZ4F_readClose(input_lz4fRead)
@@ -1502,7 +1502,7 @@ archive.lz4\LZ4F_readClose(input_lz4fRead)
 
 **Реализация C:** [lz4file.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-448)
 
-Источник: [lz4file.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-104) · [LMX adapter: archive.lm2:2772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2772) · [lz4file.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-108) · [LMX adapter: archive.lm2:2772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2772)
+Источник: [lz4file.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-104) · [LMX adapter: archive.lm2:2771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2771) · [lz4file.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-108) · [LMX adapter: archive.lm2:2771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2771)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1528,7 +1528,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen ( LZ4_readFile_t * * lz4fRead 
 **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае неудачи.
 Можно протестировать с помощью LZ4F_isError().
 
-**Форма вызова [`LZ4F_readOpen`](../archive.lm2#L2515):**
+**Форма вызова [`LZ4F_readOpen`](../archive.lm2#L2514):**
 
 ```lm2
 archive.lz4\LZ4F_readOpen(input_lz4fRead input_fp)
@@ -1543,7 +1543,7 @@ archive.lz4\LZ4F_readOpen(input_lz4fRead input_fp)
 
 **Реализация C:** [lz4file.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-222)
 
-Источник: [lz4file.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-51) · [LMX adapter: archive.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2504) · [lz4file.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-66) · [LMX adapter: archive.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2504)
+Источник: [lz4file.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-51) · [LMX adapter: archive.lm2:2503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2503) · [lz4file.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-66) · [LMX adapter: archive.lm2:2503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2503)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1569,7 +1569,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen_advanced ( LZ4_readFile_t * * 
 
 **Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_readOpen_advanced`](../archive.lm2#L2532):**
+**Форма вызова [`LZ4F_readOpen_advanced`](../archive.lm2#L2531):**
 
 ```lm2
 archive.lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
@@ -1577,7 +1577,7 @@ archive.lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
 
 **Реализация C:** [lz4file.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-180)
 
-Источник: [lz4file.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-68) · [LMX adapter: archive.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2520) · [lz4file.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-72) · [LMX adapter: archive.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2520)
+Источник: [lz4file.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-68) · [LMX adapter: archive.lm2:2519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2519) · [lz4file.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-72) · [LMX adapter: archive.lm2:2519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2519)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1599,7 +1599,7 @@ LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`LZ4F_resetDecompressionContext`](../archive.lm2#L2767):**
+**Форма вызова [`LZ4F_resetDecompressionContext`](../archive.lm2#L2766):**
 
 ```lm2
 archive.lz4\LZ4F_resetDecompressionContext(input_dctx)
@@ -1614,7 +1614,7 @@ archive.lz4\LZ4F_resetDecompressionContext(input_dctx)
 
 **Реализация C:** [lz4frame.c:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2804)
 
-Источник: [lz4frame.c:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2803) · [lz4frame.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-631) · [LMX adapter: archive.lm2:2759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2759) · [lz4frame.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-636) · [LMX adapter: archive.lm2:2759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2759)
+Источник: [lz4frame.c:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2803) · [lz4frame.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-631) · [LMX adapter: archive.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2758) · [lz4frame.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-636) · [LMX adapter: archive.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2758)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1642,7 +1642,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_resumeFrame ( LZ4F_dctx * dctx , const LZ4F_frame
 
 **Результат:** : 0 или error code (можно проверить с помощью LZ4F_isError())
 
-**Форма вызова [`LZ4F_resumeFrame`](../archive.lm2#L1861):**
+**Форма вызова [`LZ4F_resumeFrame`](../archive.lm2#L1860):**
 
 ```lm2
 archive.lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
@@ -1666,7 +1666,7 @@ LZ4F_resumeFrame() :
 
 **Реализация C:** [lz4frame.c:3600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3600)
 
-Источник: [lz4frame.c:3598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3598) · [lz4frame.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-850) · [LMX adapter: archive.lm2:1840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1840) · [lz4frame.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-870) · [LMX adapter: archive.lm2:1840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1840)
+Источник: [lz4frame.c:3598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3598) · [lz4frame.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-850) · [LMX adapter: archive.lm2:1839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1839) · [lz4frame.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-870) · [LMX adapter: archive.lm2:1839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1839)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1693,7 +1693,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_seek ( LZ4_readFile_t * lz4fRead , long
 **Результат:** : 0 в случае успеха или error code (можно проверить с помощью LZ4F_isError()).
 Поиск за пределами декодированных данных останавливается в конце и возвращает ошибку.
 
-**Форма вызова [`LZ4F_seek`](../archive.lm2#L1881):**
+**Форма вызова [`LZ4F_seek`](../archive.lm2#L1880):**
 
 ```lm2
 archive.lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
@@ -1708,7 +1708,7 @@ v1.11.0+ Перемещает позицию чтения в декодиров�
 
 **Реализация C:** [lz4file.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-397)
 
-Источник: [lz4file.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-85) · [LMX adapter: archive.lm2:1866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1866) · [lz4file.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-97) · [LMX adapter: archive.lm2:1866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1866)
+Источник: [lz4file.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-85) · [LMX adapter: archive.lm2:1865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1865) · [lz4file.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-97) · [LMX adapter: archive.lm2:1865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1865)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1732,7 +1732,7 @@ LZ4FLIB_STATIC_API unsigned long long LZ4F_tell ( const LZ4_readFile_t * lz4fRea
 
 **Результат:** : текущая позиция чтения в декодированных данных.
 
-**Форма вызова [`LZ4F_tell`](../archive.lm2#L2889):**
+**Форма вызова [`LZ4F_tell`](../archive.lm2#L2888):**
 
 ```lm2
 archive.lz4\LZ4F_tell(input_lz4fRead)
@@ -1752,7 +1752,7 @@ matches :int (observed = expected)
 
 **Реализация C:** [lz4file.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-443)
 
-Источник: [lz4file.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-99) · [LMX adapter: archive.lm2:2881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2881) · [lz4file.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-102) · [LMX adapter: archive.lm2:2881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2881)
+Источник: [lz4file.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-99) · [LMX adapter: archive.lm2:2880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2880) · [lz4file.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-102) · [LMX adapter: archive.lm2:2880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2880)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1809,7 +1809,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_write ( LZ4_writeFile_t * lz4fWrite , const void 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`LZ4F_write`](../archive.lm2#L2201):**
+**Форма вызова [`LZ4F_write`](../archive.lm2#L2200):**
 
 ```lm2
 archive.lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
@@ -1817,7 +1817,7 @@ archive.lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
 
 **Реализация C:** [lz4file.c:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-558)
 
-Источник: [lz4file.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-136) · [LMX adapter: archive.lm2:2190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2190) · [lz4file.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-142) · [LMX adapter: archive.lm2:2190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2190)
+Источник: [lz4file.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-136) · [LMX adapter: archive.lm2:2189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2189) · [lz4file.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-142) · [LMX adapter: archive.lm2:2189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2189)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1842,7 +1842,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeClose ( LZ4_writeFile_t * lz4fWrit
 **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае сбоя, включая код из предыдущего LZ4F_write() : тогда frame будет неполным.
 Ресурсы освобождаются во всех случаях.
 
-**Форма вызова [`LZ4F_writeClose`](../archive.lm2#L2833):**
+**Форма вызова [`LZ4F_writeClose`](../archive.lm2#L2832):**
 
 ```lm2
 archive.lz4\LZ4F_writeClose(input_lz4fWrite)
@@ -1850,7 +1850,7 @@ archive.lz4\LZ4F_writeClose(input_lz4fWrite)
 
 **Реализация C:** [lz4file.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-593)
 
-Источник: [lz4file.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-144) · [LMX adapter: archive.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2825) · [lz4file.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-151) · [LMX adapter: archive.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2825)
+Источник: [lz4file.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-144) · [LMX adapter: archive.lm2:2824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2824) · [lz4file.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-151) · [LMX adapter: archive.lm2:2824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2824)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1877,7 +1877,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen ( LZ4_writeFile_t * * lz4fWri
 **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае неудачи.
 Можно протестировать с помощью LZ4F_isError().
 
-**Форма вызова [`LZ4F_writeOpen`](../archive.lm2#L2551):**
+**Форма вызова [`LZ4F_writeOpen`](../archive.lm2#L2550):**
 
 ```lm2
 archive.lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
@@ -1892,7 +1892,7 @@ archive.lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
 
 **Реализация C:** [lz4file.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-553)
 
-Источник: [lz4file.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-112) · [LMX adapter: archive.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2537) · [lz4file.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-127) · [LMX adapter: archive.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2537)
+Источник: [lz4file.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-112) · [LMX adapter: archive.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2536) · [lz4file.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-127) · [LMX adapter: archive.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2536)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1919,7 +1919,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen_advanced ( LZ4_writeFile_t * 
 
 **Нативный результат:** `LZ4F_errorCode_t`.
 
-**Форма вызова [`LZ4F_writeOpen_advanced`](../archive.lm2#L2571):**
+**Форма вызова [`LZ4F_writeOpen_advanced`](../archive.lm2#L2570):**
 
 ```lm2
 archive.lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
@@ -1927,7 +1927,7 @@ archive.lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr inpu
 
 **Реализация C:** [lz4file.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-497)
 
-Источник: [lz4file.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-129) · [LMX adapter: archive.lm2:2556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2556) · [lz4file.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-133) · [LMX adapter: archive.lm2:2556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2556)
+Источник: [lz4file.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-129) · [LMX adapter: archive.lm2:2555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2555) · [lz4file.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=ru#line-133) · [LMX adapter: archive.lm2:2555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2555)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1950,7 +1950,7 @@ LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , con
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_attach_HC_dictionary`](../archive.lm2#L2093):**
+**Форма вызова [`LZ4_attach_HC_dictionary`](../archive.lm2#L2092):**
 
 ```lm2
 archive.lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
@@ -1974,7 +1974,7 @@ archive.lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
 
 **Реализация C:** [lz4hc.c:1763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1763)
 
-Источник: [lz4hc.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-191) · [LMX adapter: archive.lm2:2084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2084) · [lz4hc.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-216) · [LMX adapter: archive.lm2:2084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2084)
+Источник: [lz4hc.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-191) · [LMX adapter: archive.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2083) · [lz4hc.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-216) · [LMX adapter: archive.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2083)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1997,7 +1997,7 @@ LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_attach_dictionary`](../archive.lm2#L2185):**
+**Форма вызова [`LZ4_attach_dictionary`](../archive.lm2#L2184):**
 
 ```lm2
 archive.lz4\attach_dictionary(input_workingStream input_dictionaryStream)
@@ -2028,7 +2028,7 @@ stream (и исходный buffer) должен оставаться на ме�
 
 **Реализация C:** [lz4.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1790)
 
-Источник: [lz4.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-391) · [LMX adapter: archive.lm2:2177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2177) · [lz4.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-424) · [LMX adapter: archive.lm2:2177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2177)
+Источник: [lz4.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-391) · [LMX adapter: archive.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2176) · [lz4.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-424) · [LMX adapter: archive.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2176)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2060,7 +2060,7 @@ archive.lz4\compressBound(0)
 
 Ожидаемый результат — `16`.
 
-**Форма вызова [`LZ4_compressBound`](../archive.lm2#L1243):**
+**Форма вызова [`LZ4_compressBound`](../archive.lm2#L1242):**
 
 ```lm2
 archive.lz4\compressBound(input_inputSize)
@@ -2068,7 +2068,7 @@ archive.lz4\compressBound(input_inputSize)
 
 **Реализация C:** [lz4.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-779)
 
-Источник: [lz4.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-224) · [LMX adapter: archive.lm2:1233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1233) · [lz4.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-233) · [LMX adapter: archive.lm2:1233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1233)
+Источник: [lz4.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-224) · [LMX adapter: archive.lm2:1232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1232) · [lz4.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-233) · [LMX adapter: archive.lm2:1232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1232)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2096,7 +2096,7 @@ LZ4LIB_API int LZ4_compress_HC ( const char * src , char * dst , int srcSize , i
 
 **Результат:** : количество byte, записанных в 'dst' или 0 в случае сбоя сжатия.
 
-**Форма вызова [`LZ4_compress_HC`](../archive.lm2#L1411):**
+**Форма вызова [`LZ4_compress_HC`](../archive.lm2#L1410):**
 
 ```lm2
 archive.lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -2115,7 +2115,7 @@ archive.lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity inpu
 
 **Реализация C:** [lz4hc.c:1619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1619)
 
-Источник: [lz4hc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-55) · [LMX adapter: archive.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1396) · [lz4hc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-69) · [LMX adapter: archive.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1396)
+Источник: [lz4hc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-55) · [LMX adapter: archive.lm2:1395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1395) · [lz4hc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-69) · [LMX adapter: archive.lm2:1395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1395)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2145,13 +2145,13 @@ Lz4HighCompression:
             return: 1
         if: archive.decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
             return: 1
-        if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
+        if: standard.memcmp(@input[0] @restored[0] 4096) != 0
             return: 1
         if: archive.decompress_safe(@fast[0] @restored[0] fastSize 4096) != 4096
             return: 1
-        if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
+        if: standard.memcmp(@input[0] @restored[0] 4096) != 0
             return: 1
-        Standard\puts("lz4-high-compression: ok")
+        standard.puts("lz4-high-compression: ok")
         return: 0
 ```
 
@@ -2181,7 +2181,7 @@ LZ4LIB_API int LZ4_compress_HC_continue ( LZ4_streamHC_t * streamHCPtr , const c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_HC_continue`](../archive.lm2#L1991):**
+**Форма вызова [`LZ4_compress_HC_continue`](../archive.lm2#L1990):**
 
 ```lm2
 archive.lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_srcSize input_maxDstSize)
@@ -2189,7 +2189,7 @@ archive.lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_src
 
 **Реализация C:** [lz4hc.c:1836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1836)
 
-Источник: [lz4hc.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-163) · [LMX adapter: archive.lm2:1978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1978)
+Источник: [lz4hc.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-163) · [LMX adapter: archive.lm2:1977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1977)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2219,7 +2219,7 @@ LZ4LIB_API int LZ4_compress_HC_continue_destSize ( LZ4_streamHC_t * LZ4_streamHC
 `srcSizePtr` : в случае успеха *srcSizePtr будет обновлено, чтобы указать, сколько byte было прочитано из `src`.
 Обратите внимание, что эта function может не использовать весь ввод.
 
-**Форма вызова [`LZ4_compress_HC_continue_destSize`](../archive.lm2#L2016):**
+**Форма вызова [`LZ4_compress_HC_continue_destSize`](../archive.lm2#L2015):**
 
 ```lm2
 archive.lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -2227,7 +2227,7 @@ archive.lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_
 
 **Реализация C:** [lz4hc.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1845)
 
-Источник: [lz4hc.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-167) · [LMX adapter: archive.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1996) · [lz4hc.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-177) · [LMX adapter: archive.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1996)
+Источник: [lz4hc.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-167) · [LMX adapter: archive.lm2:1995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1995) · [lz4hc.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-177) · [LMX adapter: archive.lm2:1995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1995)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2257,7 +2257,7 @@ LZ4LIB_API int LZ4_compress_HC_destSize ( void * stateHC , const char * src , ch
 **Результат:** : количество byte, записанных в 'dst' (обязательно <= targetDstSize) или 0, если сжатие не удалось.
 `srcSizePtr` : в случае успеха *srcSizePtr обновляется, чтобы указать, сколько byte было прочитано из `src`.
 
-**Форма вызова [`LZ4_compress_HC_destSize`](../archive.lm2#L2395):**
+**Форма вызова [`LZ4_compress_HC_destSize`](../archive.lm2#L2394):**
 
 ```lm2
 archive.lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
@@ -2272,7 +2272,7 @@ archive.lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSize
 
 **Реализация C:** [lz4hc.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1639)
 
-Источник: [lz4hc.c:1638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1638) · [lz4hc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-86) · [LMX adapter: archive.lm2:2375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2375) · [lz4hc.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-94) · [LMX adapter: archive.lm2:2375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2375)
+Источник: [lz4hc.c:1638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1638) · [lz4hc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-86) · [LMX adapter: archive.lm2:2374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2374) · [lz4hc.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-94) · [LMX adapter: archive.lm2:2374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2374)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2299,7 +2299,7 @@ LZ4LIB_API int LZ4_compress_HC_extStateHC ( void * stateHC , const char * src , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_HC_extStateHC`](../archive.lm2#L2321):**
+**Форма вызова [`LZ4_compress_HC_extStateHC`](../archive.lm2#L2320):**
 
 ```lm2
 archive.lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSize input_maxDstSize input_compressionLevel)
@@ -2307,7 +2307,7 @@ archive.lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSi
 
 **Реализация C:** [lz4hc.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1612)
 
-Источник: [lz4hc.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-83) · [LMX adapter: archive.lm2:2307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2307)
+Источник: [lz4hc.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-83) · [LMX adapter: archive.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2306)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2336,7 +2336,7 @@ LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset ( void * state , cons
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L2370):**
+**Форма вызова [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L2369):**
 
 ```lm2
 archive.lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -2353,7 +2353,7 @@ archive.lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst inp
 
 **Реализация C:** [lz4hc.c:1600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1600)
 
-Источник: [lz4hc.c:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1598) · [lz4hc.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-380) · [LMX adapter: archive.lm2:2355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2355) · [lz4hc.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-391) · [LMX adapter: archive.lm2:2355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2355)
+Источник: [lz4hc.c:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1598) · [lz4hc.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-380) · [LMX adapter: archive.lm2:2354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2354) · [lz4hc.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-391) · [LMX adapter: archive.lm2:2354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2354)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2380,7 +2380,7 @@ LZ4LIB_API int LZ4_compress_default ( const char * src , char * dst , int srcSiz
 
 **Результат:** : количество byte, записанных в buffer 'dst' (обязательно <= dstCapacity) или 0 в случае сбоя сжатия. Примечание. Эта function защищена от сценариев переполнения buffer (никогда не записывает за пределы buffer 'dst' и не читает вне buffer 'source').
 
-**Форма вызова [`LZ4_compress_default`](../archive.lm2#L1349):**
+**Форма вызова [`LZ4_compress_default`](../archive.lm2#L1348):**
 
 ```lm2
 archive.lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity)
@@ -2388,7 +2388,7 @@ archive.lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity
 
 **Реализация C:** [lz4.c:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1602)
 
-Источник: [lz4.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-181) · [LMX adapter: archive.lm2:1332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1332) · [lz4.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-195) · [LMX adapter: archive.lm2:1332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1332)
+Источник: [lz4.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-181) · [LMX adapter: archive.lm2:1331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1331) · [lz4.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-195) · [LMX adapter: archive.lm2:1331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1331)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2414,11 +2414,11 @@ Lz4BlockRoundtrip:
         if: count <= 0
             return: 1
         decoded :int archive.decompress_safe(@compressed[0] @restored[0] count 48)
-        if: decoded != 48 || Standard\memcmp(@input[0] @restored[0] 48) != 0
+        if: decoded != 48 || standard.memcmp(@input[0] @restored[0] 48) != 0
             return: 1
         if: archive.decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
             return: 1
-        Standard\puts("lz4-block-roundtrip: ok")
+        standard.puts("lz4-block-roundtrip: ok")
         return: 0
 ```
 
@@ -2457,7 +2457,7 @@ LZ4LIB_API int LZ4_compress_destSize ( const char * src , char * dst , int * src
 Если это невозможно сделать или гарантировать, принимающая function декомпрессии должна предоставить dstCapacity, который > decompressedSize, по крайней мере, на 1 byte.
 Подробности см. в https://github.com/lz4/lz4/issues/859.
 
-**Форма вызова [`LZ4_compress_destSize`](../archive.lm2#L1491):**
+**Форма вызова [`LZ4_compress_destSize`](../archive.lm2#L1490):**
 
 ```lm2
 archive.lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -2474,7 +2474,7 @@ archive.lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetD
 
 **Реализация C:** [lz4.c:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1636)
 
-Источник: [lz4.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-255) · [LMX adapter: archive.lm2:1468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1468) · [lz4.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-281) · [LMX adapter: archive.lm2:1468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1468)
+Источник: [lz4.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-255) · [LMX adapter: archive.lm2:1467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1467) · [lz4.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-281) · [LMX adapter: archive.lm2:1467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1467)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2503,7 +2503,7 @@ int LZ4_compress_destSize_extState ( void * state , const char * src , char * ds
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_destSize_extState`](../archive.lm2#L2417):**
+**Форма вызова [`LZ4_compress_destSize_extState`](../archive.lm2#L2416):**
 
 ```lm2
 archive.lz4\compress_destSize_extState(input_state input_src input_dst input_srcSizePtr input_targetDstSize input_acceleration)
@@ -2511,7 +2511,7 @@ archive.lz4\compress_destSize_extState(input_state input_src input_dst input_src
 
 **Реализация C:** [lz4.c:1627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1627)
 
-Источник: [lz4.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-630) · [LMX adapter: archive.lm2:2399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2399) · [lz4.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-634) · [LMX adapter: archive.lm2:2399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2399)
+Источник: [lz4.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-630) · [LMX adapter: archive.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2398) · [lz4.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-634) · [LMX adapter: archive.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2398)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2539,7 +2539,7 @@ LZ4LIB_API int LZ4_compress_fast ( const char * src , char * dst , int srcSize ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_fast`](../archive.lm2#L1392):**
+**Форма вызова [`LZ4_compress_fast`](../archive.lm2#L1391):**
 
 ```lm2
 archive.lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2554,7 +2554,7 @@ archive.lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity in
 
 **Реализация C:** [lz4.c:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1583)
 
-Источник: [lz4.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-235) · [LMX adapter: archive.lm2:1377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1377) · [lz4.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-243) · [LMX adapter: archive.lm2:1377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1377)
+Источник: [lz4.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-235) · [LMX adapter: archive.lm2:1376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1376) · [lz4.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-243) · [LMX adapter: archive.lm2:1376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1376)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2598,7 +2598,7 @@ LZ4LIB_API int LZ4_compress_fast_continue ( LZ4_stream_t * streamPtr , const cha
 
 . Примечание 5: После ошибки статус stream не определен (недействителен), его можно только сбросить или освободить.
 
-**Форма вызова [`LZ4_compress_fast_continue`](../archive.lm2#L2153):**
+**Форма вызова [`LZ4_compress_fast_continue`](../archive.lm2#L2152):**
 
 ```lm2
 archive.lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2615,7 +2615,7 @@ archive.lz4\compress_fast_continue(input_streamPtr input_src input_dst input_src
 
 **Реализация C:** [lz4.c:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1854)
 
-Источник: [lz4.c:1848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1848) · [lz4.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-427) · [LMX adapter: archive.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2128) · [lz4.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-450) · [LMX adapter: archive.lm2:2128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2128)
+Источник: [lz4.c:1848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1848) · [lz4.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-427) · [LMX adapter: archive.lm2:2127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2127) · [lz4.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-450) · [LMX adapter: archive.lm2:2127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2127)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2642,7 +2642,7 @@ LZ4LIB_API int LZ4_compress_fast_extState ( void * state , const char * src , ch
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_fast_extState`](../archive.lm2#L2339):**
+**Форма вызова [`LZ4_compress_fast_extState`](../archive.lm2#L2338):**
 
 ```lm2
 archive.lz4\compress_fast_extState(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2650,7 +2650,7 @@ archive.lz4\compress_fast_extState(input_state input_src input_dst input_srcSize
 
 **Реализация C:** [lz4.c:1552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1552)
 
-Источник: [lz4.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-253) · [LMX adapter: archive.lm2:2325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2325)
+Источник: [lz4.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-253) · [LMX adapter: archive.lm2:2324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2324)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2679,7 +2679,7 @@ LZ4LIB_STATIC_API int LZ4_compress_fast_extState_fastReset ( void * state , cons
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L2351):**
+**Форма вызова [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L2350):**
 
 ```lm2
 archive.lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2701,7 +2701,7 @@ A варианта LZ4_compress_fast_extState().
 
 **Реализация C:** [lz4.c:1569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1569)
 
-Источник: [lz4.c:1560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1560) · [lz4.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-618) · [LMX adapter: archive.lm2:2325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2325) · [lz4.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-628) · [LMX adapter: archive.lm2:2325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2325)
+Источник: [lz4.c:1560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1560) · [lz4.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-618) · [LMX adapter: archive.lm2:2324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2324) · [lz4.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-628) · [LMX adapter: archive.lm2:2324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2324)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2723,7 +2723,7 @@ LZ4LIB_API LZ4_stream_t * LZ4_createStream ( void )
 
 **Нативный результат:** `LZ4_stream_t *`.
 
-**Форма вызова [`LZ4_createStream`](../archive.lm2#L2683):**
+**Форма вызова [`LZ4_createStream`](../archive.lm2#L2682):**
 
 ```lm2
 archive.lz4\createStream()
@@ -2743,7 +2743,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [lz4.c:1661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1661)
 
-Источник: [lz4.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1656) · [lz4.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-340) · [LMX adapter: archive.lm2:2677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2677)
+Источник: [lz4.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1656) · [lz4.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-340) · [LMX adapter: archive.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2676)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2765,7 +2765,7 @@ LZ4LIB_API LZ4_streamDecode_t * LZ4_createStreamDecode ( void )
 
 **Нативный результат:** `LZ4_streamDecode_t *`.
 
-**Форма вызова [`LZ4_createStreamDecode`](../archive.lm2#L2663):**
+**Форма вызова [`LZ4_createStreamDecode`](../archive.lm2#L2662):**
 
 ```lm2
 archive.lz4\createStreamDecode()
@@ -2785,7 +2785,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [lz4.c:2687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2687)
 
-Источник: [lz4.c:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2684) · [lz4.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-474) · [LMX adapter: archive.lm2:2657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2657)
+Источник: [lz4.c:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2684) · [lz4.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-474) · [LMX adapter: archive.lm2:2656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2656)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2807,7 +2807,7 @@ LZ4LIB_API LZ4_streamHC_t * LZ4_createStreamHC ( void )
 
 **Нативный результат:** `LZ4_streamHC_t *`.
 
-**Форма вызова [`LZ4_createStreamHC`](../archive.lm2#L2674):**
+**Форма вызова [`LZ4_createStreamHC`](../archive.lm2#L2673):**
 
 ```lm2
 archive.lz4\createStreamHC()
@@ -2822,7 +2822,7 @@ archive.lz4\createStreamHC()
 
 **Реализация C:** [lz4hc.c:1655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1655)
 
-Источник: [lz4hc.c:1653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1653) · [lz4hc.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-106) · [LMX adapter: archive.lm2:2666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2666) · [lz4hc.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-112) · [LMX adapter: archive.lm2:2666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2666)
+Источник: [lz4hc.c:1653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1653) · [lz4hc.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-106) · [LMX adapter: archive.lm2:2665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2665) · [lz4hc.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-112) · [LMX adapter: archive.lm2:2665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2665)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2846,7 +2846,7 @@ LZ4LIB_API int LZ4_decoderRingBufferSize ( int maxBlockSize )
 
 **Результат:** : минимальный размер ring buffer или 0 в случае ошибки (недопустимый maxBlockSize).
 
-**Форма вызова [`LZ4_decoderRingBufferSize`](../archive.lm2#L1257):**
+**Форма вызова [`LZ4_decoderRingBufferSize`](../archive.lm2#L1256):**
 
 ```lm2
 archive.lz4\decoderRingBufferSize(input_maxBlockSize)
@@ -2887,7 +2887,7 @@ decoding продолжается с начала ring buffer.
 
 **Реализация C:** [lz4.c:2734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2734)
 
-Источник: [lz4.c:2723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2723) · [lz4.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-488) · [LMX adapter: archive.lm2:1247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1247) · [lz4.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-499) · [LMX adapter: archive.lm2:1247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1247)
+Источник: [lz4.c:2723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2723) · [lz4.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-488) · [LMX adapter: archive.lm2:1246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1246) · [lz4.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-499) · [LMX adapter: archive.lm2:1246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1246)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3001,7 +3001,7 @@ LZ4LIB_API int LZ4_decompress_safe ( const char * src , char * dst , int compres
 
 В function должны быть указаны 2 : compressedSize  и dstCapacity, сжатый блок их не содержит. Реализация может свободно отправлять/хранить/извлекать эту информацию любым наиболее выгодным способом. Если вам нужен другой format, объединяющий как сжатые данные, так и их метаданные, рассмотрите возможность использования lz4frame.h.
 
-**Форма вызова [`LZ4_decompress_safe`](../archive.lm2#L1328):**
+**Форма вызова [`LZ4_decompress_safe`](../archive.lm2#L1327):**
 
 ```lm2
 archive.lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
@@ -3016,7 +3016,7 @@ archive.lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCa
 
 **Реализация C:** [lz4.c:2569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2569)
 
-Источник: [lz4.c:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2566) · [lz4.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-197) · [LMX adapter: archive.lm2:1305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1305) · [lz4.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-215) · [LMX adapter: archive.lm2:1305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1305)
+Источник: [lz4.c:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2566) · [lz4.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-197) · [LMX adapter: archive.lm2:1304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1304) · [lz4.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-215) · [LMX adapter: archive.lm2:1304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1304)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3059,7 +3059,7 @@ maxBlockSize  — это максимальный размер любого от
 
 ). Если эти условия невозможны, сохраните последние 64 КБ декодированных данных в безопасный buffer, где они не могут быть изменены во время распаковки, а затем укажите, где эти данные сохраняются с помощью LZ4_setStreamDecode(), перед распаковкой следующего блока.
 
-**Форма вызова [`LZ4_decompress_safe_continue`](../archive.lm2#L1957):**
+**Форма вызова [`LZ4_decompress_safe_continue`](../archive.lm2#L1956):**
 
 ```lm2
 archive.lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
@@ -3080,7 +3080,7 @@ _продолжить():
 
 **Реализация C:** [lz4.c:2754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2754)
 
-Источник: [lz4.c:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2746) · [lz4.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-502) · [LMX adapter: archive.lm2:1924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1924) · [lz4.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-541) · [LMX adapter: archive.lm2:1924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1924)
+Источник: [lz4.c:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2746) · [lz4.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-502) · [LMX adapter: archive.lm2:1923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1923) · [lz4.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-541) · [LMX adapter: archive.lm2:1923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1923)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3127,7 +3127,7 @@ function в лучшем случае сгенерирует распакова�
 Примечание 5: если srcSize равен _larger_, чем сжатый размер блока, то targetOutputSize **должен** быть <= распакованный размер блока.
 В противном случае *произойдет тихое повреждение*.
 
-**Форма вызова [`LZ4_decompress_safe_partial`](../archive.lm2#L1441):**
+**Форма вызова [`LZ4_decompress_safe_partial`](../archive.lm2#L1440):**
 
 ```lm2
 archive.lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
@@ -3135,7 +3135,7 @@ archive.lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targ
 
 **Реализация C:** [lz4.c:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2577)
 
-Источник: [lz4.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-283) · [LMX adapter: archive.lm2:1415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1415) · [lz4.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-317) · [LMX adapter: archive.lm2:1415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1415)
+Источник: [lz4.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-283) · [LMX adapter: archive.lm2:1414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1414) · [lz4.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-317) · [LMX adapter: archive.lm2:1414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1414)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3165,7 +3165,7 @@ LZ4LIB_API int LZ4_decompress_safe_partial_usingDict ( const char * src , char *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_decompress_safe_partial_usingDict`](../archive.lm2#L1463):**
+**Форма вызова [`LZ4_decompress_safe_partial_usingDict`](../archive.lm2#L1462):**
 
 ```lm2
 archive.lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
@@ -3173,7 +3173,7 @@ archive.lz4\decompress_safe_partial_usingDict(input_src input_dst input_compress
 
 **Реализация C:** [lz4.c:2858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2858)
 
-Источник: [lz4.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-559) · [LMX adapter: archive.lm2:1446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1446) · [lz4.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-566) · [LMX adapter: archive.lm2:1446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1446)
+Источник: [lz4.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-559) · [LMX adapter: archive.lm2:1445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1445) · [lz4.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-566) · [LMX adapter: archive.lm2:1445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1445)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3202,7 +3202,7 @@ LZ4LIB_API int LZ4_decompress_safe_usingDict ( const char * src , char * dst , i
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1372):**
+**Форма вызова [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1371):**
 
 ```lm2
 archive.lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
@@ -3219,7 +3219,7 @@ _usingDict():
 
 **Реализация C:** [lz4.c:2842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2842)
 
-Источник: [lz4.c:2835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2835) · [lz4.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-546) · [LMX adapter: archive.lm2:1354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1354) · [lz4.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-555) · [LMX adapter: archive.lm2:1354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1354)
+Источник: [lz4.c:2835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2835) · [lz4.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-546) · [LMX adapter: archive.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1353) · [lz4.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-555) · [LMX adapter: archive.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1353)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3242,7 +3242,7 @@ LZ4LIB_STATIC_API void LZ4_favorDecompressionSpeed ( LZ4_streamHC_t * LZ4_stream
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_favorDecompressionSpeed`](../archive.lm2#L2045):**
+**Форма вызова [`LZ4_favorDecompressionSpeed`](../archive.lm2#L2044):**
 
 ```lm2
 archive.lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
@@ -3250,7 +3250,7 @@ archive.lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
 
 **Реализация C:** [lz4hc.c:1725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1725)
 
-Источник: [lz4hc.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-341) · [LMX adapter: archive.lm2:2034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2034) · [lz4hc.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-347) · [LMX adapter: archive.lm2:2034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2034)
+Источник: [lz4hc.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-341) · [LMX adapter: archive.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2033) · [lz4hc.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-347) · [LMX adapter: archive.lm2:2033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2033)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3272,7 +3272,7 @@ LZ4LIB_API int LZ4_freeStream ( LZ4_stream_t * streamPtr )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_freeStream`](../archive.lm2#L2810):**
+**Форма вызова [`LZ4_freeStream`](../archive.lm2#L2809):**
 
 ```lm2
 archive.lz4\freeStream(input_streamPtr)
@@ -3280,7 +3280,7 @@ archive.lz4\freeStream(input_streamPtr)
 
 **Реализация C:** [lz4.c:1705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1705)
 
-Источник: [lz4.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-341) · [LMX adapter: archive.lm2:2805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2805)
+Источник: [lz4.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-341) · [LMX adapter: archive.lm2:2804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2804)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3302,7 +3302,7 @@ LZ4LIB_API int LZ4_freeStreamDecode ( LZ4_streamDecode_t * LZ4_stream )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_freeStreamDecode`](../archive.lm2#L2789):**
+**Форма вызова [`LZ4_freeStreamDecode`](../archive.lm2#L2788):**
 
 ```lm2
 archive.lz4\freeStreamDecode(input_LZ4_stream)
@@ -3310,7 +3310,7 @@ archive.lz4\freeStreamDecode(input_LZ4_stream)
 
 **Реализация C:** [lz4.c:2693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2693)
 
-Источник: [lz4.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-475) · [LMX adapter: archive.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2783)
+Источник: [lz4.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-475) · [LMX adapter: archive.lm2:2782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2782)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3332,7 +3332,7 @@ LZ4LIB_API int LZ4_freeStreamHC ( LZ4_streamHC_t * streamHCPtr )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_freeStreamHC`](../archive.lm2#L2800):**
+**Форма вызова [`LZ4_freeStreamHC`](../archive.lm2#L2799):**
 
 ```lm2
 archive.lz4\freeStreamHC(input_streamHCPtr)
@@ -3340,7 +3340,7 @@ archive.lz4\freeStreamHC(input_streamHCPtr)
 
 **Реализация C:** [lz4hc.c:1665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1665)
 
-Источник: [lz4hc.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-113) · [LMX adapter: archive.lm2:2794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2794)
+Источник: [lz4hc.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-113) · [LMX adapter: archive.lm2:2793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2793)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3365,7 +3365,7 @@ LZ4LIB_API LZ4_stream_t * LZ4_initStream ( void * stateBuffer , size_t size )
 
 **Нативный результат:** `LZ4_stream_t *`.
 
-**Форма вызова [`LZ4_initStream`](../archive.lm2#L2444):**
+**Форма вызова [`LZ4_initStream`](../archive.lm2#L2443):**
 
 ```lm2
 archive.lz4\initStream(input_stateBuffer input_size)
@@ -3386,7 +3386,7 @@ archive.lz4\initStream(input_stateBuffer input_size)
 
 **Реализация C:** [lz4.c:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1682)
 
-Источник: [lz4.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-752) · [LMX adapter: archive.lm2:2435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2435) · [lz4.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-766) · [LMX adapter: archive.lm2:2435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2435)
+Источник: [lz4.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-752) · [LMX adapter: archive.lm2:2434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2434) · [lz4.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-766) · [LMX adapter: archive.lm2:2434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2434)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3411,7 +3411,7 @@ LZ4LIB_API LZ4_streamHC_t * LZ4_initStreamHC ( void * buffer , size_t size )
 
 **Нативный результат:** `LZ4_streamHC_t *`.
 
-**Форма вызова [`LZ4_initStreamHC`](../archive.lm2#L2431):**
+**Форма вызова [`LZ4_initStreamHC`](../archive.lm2#L2430):**
 
 ```lm2
 archive.lz4\initStreamHC(input_buffer input_size)
@@ -3419,7 +3419,7 @@ archive.lz4\initStreamHC(input_buffer input_size)
 
 **Реализация C:** [lz4hc.c:1675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1675)
 
-Источник: [lz4hc.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-281) · [LMX adapter: archive.lm2:2422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2422) · [lz4hc.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-285) · [LMX adapter: archive.lm2:2422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2422)
+Источник: [lz4hc.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-281) · [LMX adapter: archive.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2421) · [lz4hc.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-285) · [LMX adapter: archive.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2421)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3445,7 +3445,7 @@ LZ4LIB_API int LZ4_loadDict ( LZ4_stream_t * streamPtr , const char * dictionary
 
 **Результат:** : размер загруженного словаря в byte (примечание: загружается только последний 64 KB a)
 
-**Форма вызова [`LZ4_loadDict`](../archive.lm2#L2112):**
+**Форма вызова [`LZ4_loadDict`](../archive.lm2#L2111):**
 
 ```lm2
 archive.lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
@@ -3460,7 +3460,7 @@ archive.lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
 
 **Реализация C:** [lz4.c:1780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1780)
 
-Источник: [lz4.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-369) · [LMX adapter: archive.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2098) · [lz4.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-380) · [LMX adapter: archive.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2098)
+Источник: [lz4.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-369) · [LMX adapter: archive.lm2:2097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2097) · [lz4.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-380) · [LMX adapter: archive.lm2:2097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2097)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3486,7 +3486,7 @@ LZ4LIB_API int LZ4_loadDictHC ( LZ4_streamHC_t * streamHCPtr , const char * dict
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_loadDictHC`](../archive.lm2#L1973):**
+**Форма вызова [`LZ4_loadDictHC`](../archive.lm2#L1972):**
 
 ```lm2
 archive.lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
@@ -3494,7 +3494,7 @@ archive.lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
 
 **Реализация C:** [lz4hc.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1732)
 
-Источник: [lz4hc.c:1730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1730) · [lz4hc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-161) · [LMX adapter: archive.lm2:1962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1962)
+Источник: [lz4hc.c:1730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1730) · [lz4hc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-161) · [LMX adapter: archive.lm2:1961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1961)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3520,7 +3520,7 @@ LZ4LIB_API int LZ4_loadDictSlow ( LZ4_stream_t * streamPtr , const char * dictio
 
 **Результат:** : размер загруженного словаря в byte (примечание: загружается только последний 64 KB a)
 
-**Форма вызова [`LZ4_loadDictSlow`](../archive.lm2#L2123):**
+**Форма вызова [`LZ4_loadDictSlow`](../archive.lm2#L2122):**
 
 ```lm2
 archive.lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
@@ -3528,7 +3528,7 @@ archive.lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
 
 **Реализация C:** [lz4.c:1785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1785)
 
-Источник: [lz4.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-382) · [LMX adapter: archive.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2098) · [lz4.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-389) · [LMX adapter: archive.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2098)
+Источник: [lz4.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-382) · [LMX adapter: archive.lm2:2097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2097) · [lz4.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-389) · [LMX adapter: archive.lm2:2097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2097)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3618,7 +3618,7 @@ LZ4LIB_API void LZ4_resetStreamHC_fast ( LZ4_streamHC_t * streamHCPtr , int comp
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_resetStreamHC_fast`](../archive.lm2#L2060):**
+**Форма вызова [`LZ4_resetStreamHC_fast`](../archive.lm2#L2059):**
 
 ```lm2
 archive.lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
@@ -3655,7 +3655,7 @@ return value LZ4_saveDictHC() — это размер словаря, факти
 
 **Реализация C:** [lz4hc.c:1704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1704)
 
-Источник: [lz4hc.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-115) · [LMX adapter: archive.lm2:2049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2049) · [lz4hc.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-160) · [LMX adapter: archive.lm2:2049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2049)
+Источник: [lz4hc.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-115) · [LMX adapter: archive.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2048) · [lz4hc.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-160) · [LMX adapter: archive.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2048)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3677,7 +3677,7 @@ LZ4LIB_API void LZ4_resetStream_fast ( LZ4_stream_t * streamPtr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_resetStream_fast`](../archive.lm2#L2820):**
+**Форма вызова [`LZ4_resetStream_fast`](../archive.lm2#L2819):**
 
 ```lm2
 archive.lz4\resetStream_fast(input_streamPtr)
@@ -3703,7 +3703,7 @@ function *extState* выполняют собственный сброс.
 
 **Реализация C:** [lz4.c:1700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1700)
 
-Источник: [lz4.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-345) · [LMX adapter: archive.lm2:2814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2814) · [lz4.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-367) · [LMX adapter: archive.lm2:2814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2814)
+Источник: [lz4.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-345) · [LMX adapter: archive.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2813) · [lz4.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-367) · [LMX adapter: archive.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2813)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3731,7 +3731,7 @@ LZ4LIB_API int LZ4_saveDict ( LZ4_stream_t * streamPtr , char * safeBuffer , int
 
 : размер сохраненного словаря в byte (обязательно <= dictSize) или 0 в случае ошибки.
 
-**Форма вызова [`LZ4_saveDict`](../archive.lm2#L2172):**
+**Форма вызова [`LZ4_saveDict`](../archive.lm2#L2171):**
 
 ```lm2
 archive.lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
@@ -3751,7 +3751,7 @@ LZ4_saveDict() :
 
 **Реализация C:** [lz4.c:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1965)
 
-Источник: [lz4.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1958) · [lz4.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-452) · [LMX adapter: archive.lm2:2158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2158) · [lz4.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-459) · [LMX adapter: archive.lm2:2158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2158)
+Источник: [lz4.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1958) · [lz4.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-452) · [LMX adapter: archive.lm2:2157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2157) · [lz4.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-459) · [LMX adapter: archive.lm2:2157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2157)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3779,7 +3779,7 @@ LZ4LIB_API int LZ4_saveDictHC ( LZ4_streamHC_t * streamHCPtr , char * safeBuffer
 Эта function всегда успешна и ожидает, что ее argument будут действительными.
 С этой целью напомним, что (NULL,0)  допустим, а (NULL,!0) нет, и это приведет к сбою сегмента (или Assert() в зависимости от режима компиляции).
 
-**Форма вызова [`LZ4_saveDictHC`](../archive.lm2#L2079):**
+**Форма вызова [`LZ4_saveDictHC`](../archive.lm2#L2078):**
 
 ```lm2
 archive.lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
@@ -3797,7 +3797,7 @@ LZ4_saveDictHC :
 
 **Реализация C:** [lz4hc.c:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1856)
 
-Источник: [lz4hc.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1851) · [lz4hc.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-181) · [LMX adapter: archive.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2065) · [lz4hc.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-188) · [LMX adapter: archive.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2065)
+Источник: [lz4hc.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1851) · [lz4hc.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-181) · [LMX adapter: archive.lm2:2064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2064) · [lz4hc.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-188) · [LMX adapter: archive.lm2:2064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2064)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3820,7 +3820,7 @@ LZ4LIB_STATIC_API void LZ4_setCompressionLevel ( LZ4_streamHC_t * LZ4_streamHCPt
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`LZ4_setCompressionLevel`](../archive.lm2#L2030):**
+**Форма вызова [`LZ4_setCompressionLevel`](../archive.lm2#L2029):**
 
 ```lm2
 archive.lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
@@ -3828,7 +3828,7 @@ archive.lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
 
 **Реализация C:** [lz4hc.c:1717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1717)
 
-Источник: [lz4hc.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-333) · [LMX adapter: archive.lm2:2021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2021) · [lz4hc.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-338) · [LMX adapter: archive.lm2:2021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2021)
+Источник: [lz4hc.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-333) · [LMX adapter: archive.lm2:2020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2020) · [lz4hc.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-338) · [LMX adapter: archive.lm2:2020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2020)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3854,7 +3854,7 @@ LZ4LIB_API int LZ4_setStreamDecode ( LZ4_streamDecode_t * LZ4_streamDecode , con
 
 **Результат:** : 1, если ошибка OK, 0 .
 
-**Форма вызова [`LZ4_setStreamDecode`](../archive.lm2#L1919):**
+**Форма вызова [`LZ4_setStreamDecode`](../archive.lm2#L1918):**
 
 ```lm2
 archive.lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
@@ -3872,7 +3872,7 @@ LZ4_setStreamDecode() :
 
 **Реализация C:** [lz4.c:2707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2707)
 
-Источник: [lz4.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2701) · [lz4.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-479) · [LMX adapter: archive.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1905) · [lz4.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-486) · [LMX adapter: archive.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1905)
+Источник: [lz4.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2701) · [lz4.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-479) · [LMX adapter: archive.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1904) · [lz4.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-486) · [LMX adapter: archive.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1904)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3894,7 +3894,7 @@ LZ4LIB_API int LZ4_sizeofState ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_sizeofState`](../archive.lm2#L2640):**
+**Форма вызова [`LZ4_sizeofState`](../archive.lm2#L2639):**
 
 ```lm2
 archive.lz4\sizeofState()
@@ -3902,7 +3902,7 @@ archive.lz4\sizeofState()
 
 **Реализация C:** [lz4.c:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-780)
 
-Источник: [lz4.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-246) · [LMX adapter: archive.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2626) · [lz4.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-252) · [LMX adapter: archive.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2626)
+Источник: [lz4.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-246) · [LMX adapter: archive.lm2:2625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2625) · [lz4.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-252) · [LMX adapter: archive.lm2:2625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2625)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3924,7 +3924,7 @@ LZ4LIB_API int LZ4_sizeofStateHC ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_sizeofStateHC`](../archive.lm2#L2648):**
+**Форма вызова [`LZ4_sizeofStateHC`](../archive.lm2#L2647):**
 
 ```lm2
 archive.lz4\sizeofStateHC()
@@ -3932,7 +3932,7 @@ archive.lz4\sizeofStateHC()
 
 **Реализация C:** [lz4hc.c:1586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1586)
 
-Источник: [lz4hc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-77) · [LMX adapter: archive.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2626) · [lz4hc.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-82) · [LMX adapter: archive.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2626)
+Источник: [lz4hc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-77) · [LMX adapter: archive.lm2:2625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2625) · [lz4hc.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-82) · [LMX adapter: archive.lm2:2625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2625)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3954,7 +3954,7 @@ LZ4LIB_API int LZ4_versionNumber ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`LZ4_versionNumber`](../archive.lm2#L2654):**
+**Форма вызова [`LZ4_versionNumber`](../archive.lm2#L2653):**
 
 ```lm2
 archive.lz4\versionNumber()
@@ -3970,7 +3970,7 @@ archive.lz4\versionNumber()
 
 **Реализация C:** [lz4.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-777)
 
-Источник: [lz4.c:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-774) · [lz4.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-146) · [LMX adapter: archive.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2626)
+Источник: [lz4.c:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-774) · [lz4.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-146) · [LMX adapter: archive.lm2:2625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2625)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3992,7 +3992,7 @@ LZ4LIB_API const char * LZ4_versionString ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`LZ4_versionString`](../archive.lm2#L2623):**
+**Форма вызова [`LZ4_versionString`](../archive.lm2#L2622):**
 
 ```lm2
 archive.lz4\versionString()
@@ -4000,7 +4000,7 @@ archive.lz4\versionString()
 
 **Реализация C:** [lz4.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-778)
 
-Источник: [lz4.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-147) · [LMX adapter: archive.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2617)
+Источник: [lz4.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-147) · [LMX adapter: archive.lm2:2616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2616)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4026,7 +4026,7 @@ XXH_PUBLIC_API XXH32_hash_t XXH32 ( const void * input , size_t length , unsigne
 
 **Нативный результат:** `XXH32_hash_t`.
 
-**Форма вызова [`XXH32`](../archive.lm2#L1541):**
+**Форма вызова [`XXH32`](../archive.lm2#L1540):**
 
 ```lm2
 archive.lz4\XXH32(input_input input_length input_seed)
@@ -4034,7 +4034,7 @@ archive.lz4\XXH32(input_input input_length input_seed)
 
 **Реализация C:** [xxhash.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-392)
 
-Источник: [xxhash.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-164) · [LMX adapter: archive.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1529) · [xxhash.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-169) · [LMX adapter: archive.lm2:1529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1529)
+Источник: [xxhash.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-164) · [LMX adapter: archive.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1528) · [xxhash.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-169) · [LMX adapter: archive.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1528)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4057,7 +4057,7 @@ XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_ha
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XXH32_canonicalFromHash`](../archive.lm2#L2216):**
+**Форма вызова [`XXH32_canonicalFromHash`](../archive.lm2#L2215):**
 
 ```lm2
 archive.lz4\XXH32_canonicalFromHash(input_dst input_hash)
@@ -4065,7 +4065,7 @@ archive.lz4\XXH32_canonicalFromHash(input_dst input_hash)
 
 **Реализация C:** [xxhash.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-565)
 
-Источник: [xxhash.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-559) · [xxhash.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-205) · [LMX adapter: archive.lm2:2206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2206)
+Источник: [xxhash.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-559) · [xxhash.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-205) · [LMX adapter: archive.lm2:2205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2205)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4086,7 +4086,7 @@ XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_st
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XXH32_copyState`](../archive.lm2#L2241):**
+**Форма вызова [`XXH32_copyState`](../archive.lm2#L2240):**
 
 ```lm2
 archive.lz4\XXH32_copyState(input_dst_state input_src_state)
@@ -4094,7 +4094,7 @@ archive.lz4\XXH32_copyState(input_dst_state input_src_state)
 
 **Реализация C:** [xxhash.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-432)
 
-Источник: [xxhash.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-175) · [LMX adapter: archive.lm2:2235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2235)
+Источник: [xxhash.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-175) · [LMX adapter: archive.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2234)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4116,7 +4116,7 @@ XXH_PUBLIC_API XXH32_state_t * XXH32_createState ( void )
 
 **Нативный результат:** `XXH32_state_t *`.
 
-**Форма вызова [`XXH32_createState`](../archive.lm2#L2692):**
+**Форма вызова [`XXH32_createState`](../archive.lm2#L2691):**
 
 ```lm2
 archive.lz4\XXH32_createState()
@@ -4124,7 +4124,7 @@ archive.lz4\XXH32_createState()
 
 **Реализация C:** [xxhash.c:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-422)
 
-Источник: [xxhash.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-420) · [xxhash.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-173) · [LMX adapter: archive.lm2:2686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2686)
+Источник: [xxhash.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-420) · [xxhash.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-173) · [LMX adapter: archive.lm2:2685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2685)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4146,7 +4146,7 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
 
 **Нативный результат:** `XXH32_hash_t`.
 
-**Форма вызова [`XXH32_digest`](../archive.lm2#L2910):**
+**Форма вызова [`XXH32_digest`](../archive.lm2#L2909):**
 
 ```lm2
 archive.lz4\XXH32_digest(input_statePtr)
@@ -4154,7 +4154,7 @@ archive.lz4\XXH32_digest(input_statePtr)
 
 **Реализация C:** [xxhash.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-546)
 
-Источник: [xxhash.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-179) · [LMX adapter: archive.lm2:2904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2904)
+Источник: [xxhash.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-179) · [LMX adapter: archive.lm2:2903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2903)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4176,7 +4176,7 @@ XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
 
 **Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH32_freeState`](../archive.lm2#L2843):**
+**Форма вызова [`XXH32_freeState`](../archive.lm2#L2842):**
 
 ```lm2
 archive.lz4\XXH32_freeState(input_statePtr)
@@ -4184,7 +4184,7 @@ archive.lz4\XXH32_freeState(input_statePtr)
 
 **Реализация C:** [xxhash.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-426)
 
-Источник: [xxhash.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-174) · [LMX adapter: archive.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2838)
+Источник: [xxhash.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-174) · [LMX adapter: archive.lm2:2837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2837)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4206,7 +4206,7 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * 
 
 **Нативный результат:** `XXH32_hash_t`.
 
-**Форма вызова [`XXH32_hashFromCanonical`](../archive.lm2#L2899):**
+**Форма вызова [`XXH32_hashFromCanonical`](../archive.lm2#L2898):**
 
 ```lm2
 archive.lz4\XXH32_hashFromCanonical(input_src)
@@ -4214,7 +4214,7 @@ archive.lz4\XXH32_hashFromCanonical(input_src)
 
 **Реализация C:** [xxhash.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-572)
 
-Источник: [xxhash.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-206) · [LMX adapter: archive.lm2:2894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2894)
+Источник: [xxhash.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-206) · [LMX adapter: archive.lm2:2893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2893)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4237,7 +4237,7 @@ XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , unsigned i
 
 **Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH32_reset`](../archive.lm2#L2253):**
+**Форма вызова [`XXH32_reset`](../archive.lm2#L2252):**
 
 ```lm2
 archive.lz4\XXH32_reset(input_statePtr input_seed)
@@ -4245,7 +4245,7 @@ archive.lz4\XXH32_reset(input_statePtr input_seed)
 
 **Реализация C:** [xxhash.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-437)
 
-Источник: [xxhash.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-177) · [LMX adapter: archive.lm2:2246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2246)
+Источник: [xxhash.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-177) · [LMX adapter: archive.lm2:2245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2245)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4269,7 +4269,7 @@ XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const voi
 
 **Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH32_update`](../archive.lm2#L2230):**
+**Форма вызова [`XXH32_update`](../archive.lm2#L2229):**
 
 ```lm2
 archive.lz4\XXH32_update(input_statePtr input_input input_length)
@@ -4277,7 +4277,7 @@ archive.lz4\XXH32_update(input_statePtr input_input input_length)
 
 **Реализация C:** [xxhash.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-515)
 
-Источник: [xxhash.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-178) · [LMX adapter: archive.lm2:2221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2221)
+Источник: [xxhash.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-178) · [LMX adapter: archive.lm2:2220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2220)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4303,7 +4303,7 @@ XXH_PUBLIC_API XXH64_hash_t XXH64 ( const void * input , size_t length , unsigne
 
 **Нативный результат:** `XXH64_hash_t`.
 
-**Форма вызова [`XXH64`](../archive.lm2#L1558):**
+**Форма вызова [`XXH64`](../archive.lm2#L1557):**
 
 ```lm2
 archive.lz4\XXH64(input_input input_length input_seed)
@@ -4311,7 +4311,7 @@ archive.lz4\XXH64(input_input input_length input_seed)
 
 **Реализация C:** [xxhash.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-855)
 
-Источник: [xxhash.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-221) · [LMX adapter: archive.lm2:1546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1546) · [xxhash.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-226) · [LMX adapter: archive.lm2:1546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1546)
+Источник: [xxhash.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-221) · [LMX adapter: archive.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1545) · [xxhash.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-226) · [LMX adapter: archive.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1545)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4334,7 +4334,7 @@ XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_ha
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XXH64_canonicalFromHash`](../archive.lm2#L2265):**
+**Форма вызова [`XXH64_canonicalFromHash`](../archive.lm2#L2264):**
 
 ```lm2
 archive.lz4\XXH64_canonicalFromHash(input_dst input_hash)
@@ -4342,7 +4342,7 @@ archive.lz4\XXH64_canonicalFromHash(input_dst input_hash)
 
 **Реализация C:** [xxhash.c:1018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-1018)
 
-Источник: [xxhash.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-1016) · [xxhash.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-240) · [LMX adapter: archive.lm2:2258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2258)
+Источник: [xxhash.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-1016) · [xxhash.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-240) · [LMX adapter: archive.lm2:2257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2257)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4363,7 +4363,7 @@ XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_st
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XXH64_copyState`](../archive.lm2#L2290):**
+**Форма вызова [`XXH64_copyState`](../archive.lm2#L2289):**
 
 ```lm2
 archive.lz4\XXH64_copyState(input_dst_state input_src_state)
@@ -4371,7 +4371,7 @@ archive.lz4\XXH64_copyState(input_dst_state input_src_state)
 
 **Реализация C:** [xxhash.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-893)
 
-Источник: [xxhash.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-232) · [LMX adapter: archive.lm2:2284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2284)
+Источник: [xxhash.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-232) · [LMX adapter: archive.lm2:2283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2283)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4393,7 +4393,7 @@ XXH_PUBLIC_API XXH64_state_t * XXH64_createState ( void )
 
 **Нативный результат:** `XXH64_state_t *`.
 
-**Форма вызова [`XXH64_createState`](../archive.lm2#L2701):**
+**Форма вызова [`XXH64_createState`](../archive.lm2#L2700):**
 
 ```lm2
 archive.lz4\XXH64_createState()
@@ -4401,7 +4401,7 @@ archive.lz4\XXH64_createState()
 
 **Реализация C:** [xxhash.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-883)
 
-Источник: [xxhash.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-881) · [xxhash.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-230) · [LMX adapter: archive.lm2:2695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2695)
+Источник: [xxhash.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-881) · [xxhash.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-230) · [LMX adapter: archive.lm2:2694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2694)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4423,7 +4423,7 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_digest ( const XXH64_state_t * statePtr )
 
 **Нативный результат:** `XXH64_hash_t`.
 
-**Форма вызова [`XXH64_digest`](../archive.lm2#L2931):**
+**Форма вызова [`XXH64_digest`](../archive.lm2#L2930):**
 
 ```lm2
 archive.lz4\XXH64_digest(input_statePtr)
@@ -4431,7 +4431,7 @@ archive.lz4\XXH64_digest(input_statePtr)
 
 **Реализация C:** [xxhash.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-1005)
 
-Источник: [xxhash.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-236) · [LMX adapter: archive.lm2:2925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2925)
+Источник: [xxhash.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-236) · [LMX adapter: archive.lm2:2924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2924)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4453,7 +4453,7 @@ XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
 
 **Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH64_freeState`](../archive.lm2#L2853):**
+**Форма вызова [`XXH64_freeState`](../archive.lm2#L2852):**
 
 ```lm2
 archive.lz4\XXH64_freeState(input_statePtr)
@@ -4461,7 +4461,7 @@ archive.lz4\XXH64_freeState(input_statePtr)
 
 **Реализация C:** [xxhash.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-887)
 
-Источник: [xxhash.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-231) · [LMX adapter: archive.lm2:2848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2848)
+Источник: [xxhash.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-231) · [LMX adapter: archive.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2847)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4483,7 +4483,7 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical ( const XXH64_canonical_t * 
 
 **Нативный результат:** `XXH64_hash_t`.
 
-**Форма вызова [`XXH64_hashFromCanonical`](../archive.lm2#L2920):**
+**Форма вызова [`XXH64_hashFromCanonical`](../archive.lm2#L2919):**
 
 ```lm2
 archive.lz4\XXH64_hashFromCanonical(input_src)
@@ -4491,7 +4491,7 @@ archive.lz4\XXH64_hashFromCanonical(input_src)
 
 **Реализация C:** [xxhash.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-1025)
 
-Источник: [xxhash.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-241) · [LMX adapter: archive.lm2:2915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2915)
+Источник: [xxhash.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-241) · [LMX adapter: archive.lm2:2914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2914)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4514,7 +4514,7 @@ XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH64_state_t * statePtr , unsigned l
 
 **Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH64_reset`](../archive.lm2#L2302):**
+**Форма вызова [`XXH64_reset`](../archive.lm2#L2301):**
 
 ```lm2
 archive.lz4\XXH64_reset(input_statePtr input_seed)
@@ -4522,7 +4522,7 @@ archive.lz4\XXH64_reset(input_statePtr input_seed)
 
 **Реализация C:** [xxhash.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-898)
 
-Источник: [xxhash.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-234) · [LMX adapter: archive.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2295)
+Источник: [xxhash.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-234) · [LMX adapter: archive.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2294)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4546,7 +4546,7 @@ XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH64_state_t * statePtr , const voi
 
 **Нативный результат:** `XXH_errorcode`.
 
-**Форма вызова [`XXH64_update`](../archive.lm2#L2279):**
+**Форма вызова [`XXH64_update`](../archive.lm2#L2278):**
 
 ```lm2
 archive.lz4\XXH64_update(input_statePtr input_input input_length)
@@ -4554,7 +4554,7 @@ archive.lz4\XXH64_update(input_statePtr input_input input_length)
 
 **Реализация C:** [xxhash.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-971)
 
-Источник: [xxhash.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-235) · [LMX adapter: archive.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2270)
+Источник: [xxhash.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-235) · [LMX adapter: archive.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2269)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4576,7 +4576,7 @@ XXH_PUBLIC_API unsigned XXH_versionNumber ( void )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`XXH_versionNumber`](../archive.lm2#L2724):**
+**Форма вызова [`XXH_versionNumber`](../archive.lm2#L2723):**
 
 ```lm2
 archive.lz4\XXH_versionNumber()
@@ -4596,6 +4596,6 @@ sameVersion :int (versionCode = expectedVersion)
 
 **Реализация C:** [xxhash.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=ru#line-257)
 
-Источник: [xxhash.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-149) · [LMX adapter: archive.lm2:2704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2704) · [xxhash.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-156) · [LMX adapter: archive.lm2:2704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2704)
+Источник: [xxhash.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-149) · [LMX adapter: archive.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2703) · [xxhash.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=ru#line-156) · [LMX adapter: archive.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2703)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)

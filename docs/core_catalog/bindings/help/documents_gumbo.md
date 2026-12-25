@@ -69,7 +69,7 @@ void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output 
 
 Supply an HTML file. Example license — Apache-2.0.
 
-**Call shape [`gumbo_destroy_output`](../document.lm2#L67970):**
+**Call shape [`gumbo_destroy_output`](../document.lm2#L67969):**
 
 ```lm2
 document.markup\gumbo\gumbo_destroy_output(input_options input_output)
@@ -77,7 +77,7 @@ document.markup\gumbo\gumbo_destroy_output(input_options input_output)
 
 **C implementation:** [parser.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4177)
 
-Source: [gumbo.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-664) · [LMX adapter: document.lm2:67962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67962) · [gumbo.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-665) · [LMX adapter: document.lm2:67962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67962) · [get_title.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=en#line-91)
+Source: [gumbo.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-664) · [LMX adapter: document.lm2:67961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67961) · [gumbo.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-665) · [LMX adapter: document.lm2:67961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67961) · [get_title.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=en#line-91)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -102,7 +102,7 @@ GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * 
 
 **Native result:** `GumboAttribute *`.
 
-**Call shape [`gumbo_get_attribute`](../document.lm2#L67984):**
+**Call shape [`gumbo_get_attribute`](../document.lm2#L67983):**
 
 ```lm2
 document.markup\gumbo\gumbo_get_attribute(input_attrs input_name)
@@ -110,7 +110,7 @@ document.markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 
 **C implementation:** [attribute.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=en#line-28)
 
-Source: [gumbo.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-280) · [LMX adapter: document.lm2:67975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67975) · [gumbo.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-285) · [LMX adapter: document.lm2:67975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67975)
+Source: [gumbo.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-280) · [LMX adapter: document.lm2:67974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67974) · [gumbo.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-285) · [LMX adapter: document.lm2:67974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67974)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -134,7 +134,7 @@ const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
 
 **Native result:** `const char *`.
 
-**Call shape [`gumbo_normalize_svg_tagname`](../document.lm2#L68030):**
+**Call shape [`gumbo_normalize_svg_tagname`](../document.lm2#L68029):**
 
 ```lm2
 document.markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
@@ -149,7 +149,7 @@ Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org
 
 **C implementation:** [parser.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-1671)
 
-Source: [gumbo.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-186) · [LMX adapter: document.lm2:68020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68020) · [gumbo.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-198) · [LMX adapter: document.lm2:68020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68020)
+Source: [gumbo.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-186) · [LMX adapter: document.lm2:68019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68019) · [gumbo.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-198) · [LMX adapter: document.lm2:68019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68019)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -173,7 +173,7 @@ const char * gumbo_normalized_tagname ( GumboTag tag )
 
 **Native result:** `const char *`.
 
-**Call shape [`gumbo_normalized_tagname`](../document.lm2#L67892):**
+**Call shape [`gumbo_normalized_tagname`](../document.lm2#L67891):**
 
 ```lm2
 document.markup\gumbo\gumbo_normalized_tagname(input_tag)
@@ -181,7 +181,7 @@ document.markup\gumbo\gumbo_normalized_tagname(input_tag)
 
 **C implementation:** [tag.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-35)
 
-Source: [gumbo.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-167) · [LMX adapter: document.lm2:67885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67885) · [gumbo.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-172) · [LMX adapter: document.lm2:67885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67885)
+Source: [gumbo.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-167) · [LMX adapter: document.lm2:67884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67884) · [gumbo.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-172) · [LMX adapter: document.lm2:67884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67884)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -205,7 +205,7 @@ GumboOutput * gumbo_parse ( const char * buffer )
 
 **Native result:** `GumboOutput *`.
 
-**Call shape [`gumbo_parse`](../document.lm2#L67904):**
+**Call shape [`gumbo_parse`](../document.lm2#L67903):**
 
 ```lm2
 document.markup\gumbo\gumbo_parse(input_buffer)
@@ -220,7 +220,7 @@ This doesn't support buffers longer than 4 gigabytes.
 
 **C implementation:** [parser.c:4066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4066)
 
-Source: [gumbo.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-648) · [LMX adapter: document.lm2:67897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67897) · [gumbo.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-655) · [LMX adapter: document.lm2:67897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67897)
+Source: [gumbo.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-648) · [LMX adapter: document.lm2:67896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67896) · [gumbo.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-655) · [LMX adapter: document.lm2:67896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67896)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -238,17 +238,17 @@ GumboHtml:
     return: int
     run:
         output :@document.markup\gumbo\GumboOutput document.markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
-        Standard\assert(output != 0 && output\root\v\element\tag = GumboNative.GUMBO_TAG_HTML())
-        @GumboNative.Node:
-            body := (cast: (@(GumboNative.Node)) output\root\v\element\children\data[1])
-            paragraph := (cast: (@(GumboNative.Node)) body\v\element\children\data[0])
-            text := (cast: (@(GumboNative.Node)) paragraph\v\element\children\data[0])
-        Standard\assert(body\v\element\tag = GumboNative.GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative.GUMBO_TAG_P())
+        standard.assert(output != 0 && output\root\v\element\tag = documents_gumbo.GUMBO_TAG_HTML())
+        @documents_gumbo.Node:
+            body := (cast: (@(documents_gumbo.Node)) output\root\v\element\children\data[1])
+            paragraph := (cast: (@(documents_gumbo.Node)) body\v\element\children\data[0])
+            text := (cast: (@(documents_gumbo.Node)) paragraph\v\element\children\data[0])
+        standard.assert(body\v\element\tag = documents_gumbo.GUMBO_TAG_BODY() && paragraph\v\element\tag = documents_gumbo.GUMBO_TAG_P())
         id :@document.markup\gumbo\GumboAttribute document.markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
-        Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
-        Standard\assert(text\type = GumboNative.GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
-        document.markup\gumbo_destroy_output(GumboNative.defaultOptions(), output)
-        Standard\puts("paragraph notice: A&B")
+        standard.assert(id != 0 && standard.strcmp(id\value, "notice") = 0)
+        standard.assert(text\type = documents_gumbo.GUMBO_NODE_TEXT() && standard.strcmp(text\v\text\text, "A&B") = 0)
+        document.markup\gumbo_destroy_output(documents_gumbo.defaultOptions(), output)
+        standard.puts("paragraph notice: A&B")
         return: 0
 ```
 
@@ -297,7 +297,7 @@ GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const ch
 
 Supply an HTML file. Example license — Apache-2.0.
 
-**Call shape [`gumbo_parse_with_options`](../document.lm2#L67957):**
+**Call shape [`gumbo_parse_with_options`](../document.lm2#L67956):**
 
 ```lm2
 document.markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
@@ -305,7 +305,7 @@ document.markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_
 
 **C implementation:** [parser.c:4071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4071)
 
-Source: [gumbo.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-657) · [LMX adapter: document.lm2:67946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67946) · [gumbo.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-661) · [LMX adapter: document.lm2:67946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67946) · [get_title.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=en#line-87)
+Source: [gumbo.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-657) · [LMX adapter: document.lm2:67945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67945) · [gumbo.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-661) · [LMX adapter: document.lm2:67945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67945) · [get_title.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=en#line-87)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -330,7 +330,7 @@ bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiec
 
 **Native result:** `bool`.
 
-**Call shape [`gumbo_string_equals`](../document.lm2#L68009):**
+**Call shape [`gumbo_string_equals`](../document.lm2#L68008):**
 
 ```lm2
 document.markup\gumbo\gumbo_string_equals(input_str1 input_str2)
@@ -338,7 +338,7 @@ document.markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 
 **C implementation:** [string_piece.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-30)
 
-Source: [gumbo.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-99) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002) · [gumbo.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-103) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002)
+Source: [gumbo.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-99) · [LMX adapter: document.lm2:68001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68001) · [gumbo.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-103) · [LMX adapter: document.lm2:68001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68001)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -363,7 +363,7 @@ bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const Gum
 
 **Native result:** `bool`.
 
-**Call shape [`gumbo_string_equals_ignore_case`](../document.lm2#L68016):**
+**Call shape [`gumbo_string_equals_ignore_case`](../document.lm2#L68015):**
 
 ```lm2
 document.markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
@@ -371,7 +371,7 @@ document.markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 
 **C implementation:** [string_piece.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-36)
 
-Source: [gumbo.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-106) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002) · [gumbo.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-110) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002)
+Source: [gumbo.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-106) · [LMX adapter: document.lm2:68001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68001) · [gumbo.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-110) · [LMX adapter: document.lm2:68001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68001)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -395,7 +395,7 @@ GumboTag gumbo_tag_enum ( const char * tagname )
 
 **Native result:** `GumboTag`.
 
-**Call shape [`gumbo_tag_enum`](../document.lm2#L67915):**
+**Call shape [`gumbo_tag_enum`](../document.lm2#L67914):**
 
 ```lm2
 document.markup\gumbo\gumbo_tag_enum(input_tagname)
@@ -415,7 +415,7 @@ The result is an enum, a named code for an HTML tag. It recognizes the name with
 
 **C implementation:** [tag.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-93)
 
-Source: [gumbo.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-200) · [LMX adapter: document.lm2:67908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67908) · [gumbo.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-204) · [LMX adapter: document.lm2:67908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67908)
+Source: [gumbo.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-200) · [LMX adapter: document.lm2:67907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67907) · [gumbo.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-204) · [LMX adapter: document.lm2:67907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67907)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -437,7 +437,7 @@ void gumbo_tag_from_original_text ( GumboStringPiece * text )
 
 **Native result:** `void`.
 
-**Call shape [`gumbo_tag_from_original_text`](../document.lm2#L67997):**
+**Call shape [`gumbo_tag_from_original_text`](../document.lm2#L67996):**
 
 ```lm2
 document.markup\gumbo\gumbo_tag_from_original_text(input_text)
@@ -445,7 +445,7 @@ document.markup\gumbo\gumbo_tag_from_original_text(input_text)
 
 **C implementation:** [tag.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-40)
 
-Source: [gumbo.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-174) · [LMX adapter: document.lm2:67989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67989) · [gumbo.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-184) · [LMX adapter: document.lm2:67989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67989)
+Source: [gumbo.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-174) · [LMX adapter: document.lm2:67988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67988) · [gumbo.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-184) · [LMX adapter: document.lm2:67988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67988)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -468,7 +468,7 @@ GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )
 
 **Native result:** `GumboTag`.
 
-**Call shape [`gumbo_tagn_enum`](../document.lm2#L67927):**
+**Call shape [`gumbo_tagn_enum`](../document.lm2#L67926):**
 
 ```lm2
 document.markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
@@ -476,7 +476,7 @@ document.markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 
 **C implementation:** [tag.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-80)
 
-Source: [gumbo.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-205) · [LMX adapter: document.lm2:67920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67920)
+Source: [gumbo.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-205) · [LMX adapter: document.lm2:67919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67919)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
@@ -501,7 +501,7 @@ int gumbo_vector_index_of ( GumboVector * vector , const void * element )
 
 **Native result:** `int`.
 
-**Call shape [`gumbo_vector_index_of`](../document.lm2#L67941):**
+**Call shape [`gumbo_vector_index_of`](../document.lm2#L67940):**
 
 ```lm2
 document.markup\gumbo\gumbo_vector_index_of(input_vector input_element)
@@ -509,6 +509,6 @@ document.markup\gumbo\gumbo_vector_index_of(input_vector input_element)
 
 **C implementation:** [vector.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=en#line-85)
 
-Source: [gumbo.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-138) · [LMX adapter: document.lm2:67932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67932) · [gumbo.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-142) · [LMX adapter: document.lm2:67932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67932)
+Source: [gumbo.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-138) · [LMX adapter: document.lm2:67931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67931) · [gumbo.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-142) · [LMX adapter: document.lm2:67931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67931)
 
 [Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)

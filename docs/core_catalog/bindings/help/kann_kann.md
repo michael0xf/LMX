@@ -56,7 +56,7 @@ kad_node_t * kad_1minus ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_1minus`](../ml.lm2#L1519):**
+**Call shape [`kad_1minus`](../ml.lm2#L1518):**
 
 ```lm2
 ml.kann\kad_1minus(input_x)
@@ -64,7 +64,7 @@ ml.kann\kad_1minus(input_x)
 
 **Macro-generated implementation:** [kautodiff.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-121) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
 
-Source: [kautodiff.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-180) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-180) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -89,7 +89,7 @@ kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_add`](../ml.lm2#L1601):**
+**Call shape [`kad_add`](../ml.lm2#L1600):**
 
 ```lm2
 ml.kann\kad_add(input_x input_y)
@@ -97,7 +97,7 @@ ml.kann\kad_add(input_x input_y)
 
 **Macro-generated implementation:** [kautodiff.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-102) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
 
-Source: [kautodiff.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-147) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594) · [kautodiff.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-148) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594)
+Source: [kautodiff.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-147) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593) · [kautodiff.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-148) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -122,7 +122,7 @@ kad_node_t * kad_avg ( int n , kad_node_t * * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_avg`](../ml.lm2#L682):**
+**Call shape [`kad_avg`](../ml.lm2#L681):**
 
 ```lm2
 ml.kann\kad_avg(input_n input_x)
@@ -130,7 +130,7 @@ ml.kann\kad_avg(input_n input_x)
 
 **C implementation:** [kautodiff.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-240)
 
-Source: [kautodiff.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-187) · [LMX adapter: ml.lm2:674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-674) · [kautodiff.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-188) · [LMX adapter: ml.lm2:674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-674)
+Source: [kautodiff.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-187) · [LMX adapter: ml.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-673) · [kautodiff.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-188) · [LMX adapter: ml.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-673)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -157,7 +157,7 @@ kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_avg1d`](../ml.lm2#L1101):**
+**Call shape [`kad_avg1d`](../ml.lm2#L1100):**
 
 ```lm2
 ml.kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
@@ -165,7 +165,7 @@ ml.kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
 
 **C implementation:** [kautodiff.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-216)
 
-Source: [kautodiff.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-169) · [LMX adapter: ml.lm2:1090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1090)
+Source: [kautodiff.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-169) · [LMX adapter: ml.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1089)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -190,7 +190,7 @@ kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_ce_bin`](../ml.lm2#L1608):**
+**Call shape [`kad_ce_bin`](../ml.lm2#L1607):**
 
 ```lm2
 ml.kann\kad_ce_bin(input_x input_y)
@@ -198,7 +198,7 @@ ml.kann\kad_ce_bin(input_x input_y)
 
 **Macro-generated implementation:** [kautodiff.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-108) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
 
-Source: [kautodiff.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-158) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594)
+Source: [kautodiff.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-158) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -223,7 +223,7 @@ kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_ce_bin_neg`](../ml.lm2#L1615):**
+**Call shape [`kad_ce_bin_neg`](../ml.lm2#L1614):**
 
 ```lm2
 ml.kann\kad_ce_bin_neg(input_x input_y)
@@ -231,7 +231,7 @@ ml.kann\kad_ce_bin_neg(input_x input_y)
 
 **Macro-generated implementation:** [kautodiff.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-109) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
 
-Source: [kautodiff.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-159) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594)
+Source: [kautodiff.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-159) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -256,7 +256,7 @@ kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_ce_multi`](../ml.lm2#L1622):**
+**Call shape [`kad_ce_multi`](../ml.lm2#L1621):**
 
 ```lm2
 ml.kann\kad_ce_multi(input_x input_y)
@@ -264,7 +264,7 @@ ml.kann\kad_ce_multi(input_x input_y)
 
 **Macro-generated implementation:** [kautodiff.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-107) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
 
-Source: [kautodiff.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-157) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594)
+Source: [kautodiff.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-157) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -288,7 +288,7 @@ kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , ka
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_ce_multi_weighted`](../ml.lm2#L1509):**
+**Call shape [`kad_ce_multi_weighted`](../ml.lm2#L1508):**
 
 ```lm2
 ml.kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
@@ -296,7 +296,7 @@ ml.kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
 
 **C implementation:** [kautodiff.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-125)
 
-Source: [kautodiff.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-160) · [LMX adapter: ml.lm2:1502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1502)
+Source: [kautodiff.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-160) · [LMX adapter: ml.lm2:1501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1501)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -318,7 +318,7 @@ void kad_check_grad ( int n , kad_node_t * * a , int from )
 
 **Native result:** `void`.
 
-**Call shape [`kad_check_grad`](../ml.lm2#L724):**
+**Call shape [`kad_check_grad`](../ml.lm2#L723):**
 
 ```lm2
 ml.kann\kad_check_grad(input_n input_a input_from)
@@ -326,7 +326,7 @@ ml.kann\kad_check_grad(input_n input_a input_from)
 
 **C implementation:** [kautodiff.c:2407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-2407)
 
-Source: [kautodiff.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-224) · [LMX adapter: ml.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-716)
+Source: [kautodiff.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-224) · [LMX adapter: ml.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-715)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -350,7 +350,7 @@ kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )
 
 **Native result:** `kad_node_t * *`.
 
-**Call shape [`kad_clone`](../ml.lm2#L760):**
+**Call shape [`kad_clone`](../ml.lm2#L759):**
 
 ```lm2
 ml.kann\kad_clone(input_n input_v input_batch_size)
@@ -358,7 +358,7 @@ ml.kann\kad_clone(input_n input_v input_batch_size)
 
 **C implementation:** [kautodiff.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-698)
 
-Source: [kautodiff.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-140) · [LMX adapter: ml.lm2:750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-750)
+Source: [kautodiff.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-140) · [LMX adapter: ml.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-749)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -383,7 +383,7 @@ kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_cmul`](../ml.lm2#L1629):**
+**Call shape [`kad_cmul`](../ml.lm2#L1628):**
 
 ```lm2
 ml.kann\kad_cmul(input_x input_y)
@@ -391,7 +391,7 @@ ml.kann\kad_cmul(input_x input_y)
 
 **Macro-generated implementation:** [kautodiff.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-105) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
 
-Source: [kautodiff.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-153) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594)
+Source: [kautodiff.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-153) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -449,7 +449,7 @@ kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * r
 
 **Result:** list of nodes, of size *n_node
 
-**Call shape [`kad_compile_array`](../ml.lm2#L906):**
+**Call shape [`kad_compile_array`](../ml.lm2#L905):**
 
 ```lm2
 ml.kann\kad_compile_array(input_n_node input_n_roots input_roots)
@@ -464,7 +464,7 @@ IMPORTANT: kad_node_t::tmp MUST BE set to zero before calling this function
 
 **C implementation:** [kautodiff.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-432)
 
-Source: [kautodiff.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-431) · [kautodiff.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-89) · [LMX adapter: ml.lm2:895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-895) · [kautodiff.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-98) · [LMX adapter: ml.lm2:895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-895)
+Source: [kautodiff.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-431) · [kautodiff.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-89) · [LMX adapter: ml.lm2:894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-894) · [kautodiff.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-98) · [LMX adapter: ml.lm2:894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-894)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -522,7 +522,7 @@ kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_concat_array`](../ml.lm2#L598):**
+**Call shape [`kad_concat_array`](../ml.lm2#L597):**
 
 ```lm2
 ml.kann\kad_concat_array(input_axis input_n input_p)
@@ -542,7 +542,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [kautodiff.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-306)
 
-Source: [kautodiff.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-200) · [LMX adapter: ml.lm2:589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-589)
+Source: [kautodiff.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-200) · [LMX adapter: ml.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-588)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -601,7 +601,7 @@ kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_conv1d`](../ml.lm2#L1198):**
+**Call shape [`kad_conv1d`](../ml.lm2#L1197):**
 
 ```lm2
 ml.kann\kad_conv1d(input_x input_w input_stride input_pad)
@@ -609,7 +609,7 @@ ml.kann\kad_conv1d(input_x input_w input_stride input_pad)
 
 **C implementation:** [kautodiff.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-194)
 
-Source: [kautodiff.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-167) · [LMX adapter: ml.lm2:1187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1187)
+Source: [kautodiff.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-167) · [LMX adapter: ml.lm2:1186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1186)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -638,7 +638,7 @@ kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_conv2d`](../ml.lm2#L1217):**
+**Call shape [`kad_conv2d`](../ml.lm2#L1216):**
 
 ```lm2
 ml.kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
@@ -646,7 +646,7 @@ ml.kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad inp
 
 **C implementation:** [kautodiff.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-163)
 
-Source: [kautodiff.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-165) · [LMX adapter: ml.lm2:1203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1203)
+Source: [kautodiff.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-165) · [LMX adapter: ml.lm2:1202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1202)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -669,7 +669,7 @@ void kad_delete ( int n , kad_node_t * * a )
 
 **Native result:** `void`.
 
-**Call shape [`kad_delete`](../ml.lm2#L652):**
+**Call shape [`kad_delete`](../ml.lm2#L651):**
 
 ```lm2
 ml.kann\kad_delete(input_n input_a)
@@ -686,7 +686,7 @@ Miscellaneous on compiled graphs *
 
 **C implementation:** [kautodiff.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-500)
 
-Source: [kautodiff.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-496) · [kautodiff.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-101) · [LMX adapter: ml.lm2:645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-645)
+Source: [kautodiff.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-496) · [kautodiff.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-101) · [LMX adapter: ml.lm2:644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-644)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -708,7 +708,7 @@ double kad_drand ( void * d )
 
 **Native result:** `double`.
 
-**Call shape [`kad_drand`](../ml.lm2#L1454):**
+**Call shape [`kad_drand`](../ml.lm2#L1453):**
 
 ```lm2
 ml.kann\kad_drand(input_d)
@@ -716,7 +716,7 @@ ml.kann\kad_drand(input_d)
 
 **C implementation:** [kautodiff.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-1036)
 
-Source: [kautodiff.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-217) · [LMX adapter: ml.lm2:1449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1449)
+Source: [kautodiff.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-217) · [LMX adapter: ml.lm2:1448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1448)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -738,7 +738,7 @@ double kad_drand_normal ( void * d )
 
 **Native result:** `double`.
 
-**Call shape [`kad_drand_normal`](../ml.lm2#L1459):**
+**Call shape [`kad_drand_normal`](../ml.lm2#L1458):**
 
 ```lm2
 ml.kann\kad_drand_normal(input_d)
@@ -746,7 +746,7 @@ ml.kann\kad_drand_normal(input_d)
 
 **C implementation:** [kautodiff.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-1043)
 
-Source: [kautodiff.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-218) · [LMX adapter: ml.lm2:1449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1449)
+Source: [kautodiff.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-218) · [LMX adapter: ml.lm2:1448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1448)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -771,7 +771,7 @@ kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_dropout`](../ml.lm2#L1590):**
+**Call shape [`kad_dropout`](../ml.lm2#L1589):**
 
 ```lm2
 ml.kann\kad_dropout(input_x input_r)
@@ -786,7 +786,7 @@ ml.kann\kad_dropout(input_x input_r)
 
 **C implementation:** [kautodiff.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-275)
 
-Source: [kautodiff.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-273) · [kautodiff.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-171) · [LMX adapter: ml.lm2:1583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1583)
+Source: [kautodiff.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-273) · [kautodiff.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-171) · [LMX adapter: ml.lm2:1582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1582)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -813,7 +813,7 @@ const float * kad_eval_at ( int n , kad_node_t * * a , int from )
 **Result:** a pointer to the value (pointing to kad_node_t::x, so don't call
 free() on it!)
 
-**Call shape [`kad_eval_at`](../ml.lm2#L712):**
+**Call shape [`kad_eval_at`](../ml.lm2#L711):**
 
 ```lm2
 ml.kann\kad_eval_at(input_n input_a input_from)
@@ -821,7 +821,7 @@ ml.kann\kad_eval_at(input_n input_a input_from)
 
 **C implementation:** [kautodiff.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-564)
 
-Source: [kautodiff.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-103) · [LMX adapter: ml.lm2:701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-701) · [kautodiff.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-113) · [LMX adapter: ml.lm2:701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-701)
+Source: [kautodiff.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-103) · [LMX adapter: ml.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-700) · [kautodiff.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-113) · [LMX adapter: ml.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-700)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -842,7 +842,7 @@ void kad_eval_marked ( int n , kad_node_t * * a )
 
 **Native result:** `void`.
 
-**Call shape [`kad_eval_marked`](../ml.lm2#L658):**
+**Call shape [`kad_eval_marked`](../ml.lm2#L657):**
 
 ```lm2
 ml.kann\kad_eval_marked(input_n input_a)
@@ -850,7 +850,7 @@ ml.kann\kad_eval_marked(input_n input_a)
 
 **C implementation:** [kautodiff.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-554)
 
-Source: [kautodiff.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-115) · [LMX adapter: ml.lm2:645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-645)
+Source: [kautodiff.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-115) · [LMX adapter: ml.lm2:644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-644)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -874,7 +874,7 @@ kad_node_t * kad_exp ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_exp`](../ml.lm2#L1525):**
+**Call shape [`kad_exp`](../ml.lm2#L1524):**
 
 ```lm2
 ml.kann\kad_exp(input_x)
@@ -882,7 +882,7 @@ ml.kann\kad_exp(input_x)
 
 **Macro-generated implementation:** [kautodiff.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-115) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
 
-Source: [kautodiff.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-181) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-181) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -937,7 +937,7 @@ void kad_grad ( int n , kad_node_t * * a , int from )
 
 **Native result:** `void`.
 
-**Call shape [`kad_grad`](../ml.lm2#L732):**
+**Call shape [`kad_grad`](../ml.lm2#L731):**
 
 ```lm2
 ml.kann\kad_grad(input_n input_a input_from)
@@ -945,7 +945,7 @@ ml.kann\kad_grad(input_n input_a input_from)
 
 **C implementation:** [kautodiff.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-573)
 
-Source: [kautodiff.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-118) · [LMX adapter: ml.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-716) · [kautodiff.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-125) · [LMX adapter: ml.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-716)
+Source: [kautodiff.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-118) · [LMX adapter: ml.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-715) · [kautodiff.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-125) · [LMX adapter: ml.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-715)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -961,22 +961,22 @@ include: "../bindings/extensions/kann_kann.lm2"
 SquareGradient:
     return: int
     run:
-        x :@ml.kann\kad_node_t ml.kann_new_scalar(KannNative.variableFlag() 3)
-        Standard\assert(x != 0)
+        x :@ml.kann\kad_node_t ml.kann_new_scalar(kann_kann.variableFlag() 3)
+        standard.assert(x != 0)
         gradient :float 0
         x\g := @gradient
         y :@ml.kann\kad_node_t ml.kad_mul(x x)
         roots :[1]@ml.kann\kad_node_t [y]
         count :int
         graph :@@ml.kann\kad_node_t ml.kad_compile_array(@count 1 @roots[0])
-        Standard\assert(graph != 0)
+        standard.assert(graph != 0)
         const: value :@float ml.kad_eval_at(count graph count - 1)
-        Standard\assert(value[0] = 9)
+        standard.assert(value[0] = 9)
         ml.kad_grad(count graph count - 1)
-        Standard\assert(x\g[0] = 6)
-        Standard\free(x\x)
+        standard.assert(x\g[0] = 6)
+        standard.free(x\x)
         ml.kad_delete(count graph)
-        Standard\puts("y = 9; dy/dx = 6")
+        standard.puts("y = 9; dy/dx = 6")
         return: 0
 ```
 
@@ -1002,15 +1002,15 @@ static int kad_len ( const kad_node_t * p )
 
 **Native result:** `int`.
 
-**Call shape [`kad_len`](../ml.lm2#L1488):**
+**Call shape [`kad_len`](../ml.lm2#L1487):**
 
 ```lm2
 ml.kann\kad_len(input_p)
 ```
 
-**Implementation in header:** [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-239) · [LMX adapter: ml.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1483)
+**Implementation in header:** [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-239) · [LMX adapter: ml.lm2:1482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1482)
 
-Source: [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-239) · [LMX adapter: ml.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1483)
+Source: [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-239) · [LMX adapter: ml.lm2:1482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1482)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1033,7 +1033,7 @@ kad_node_t * * kad_load ( FILE * fp , int * _n_node )
 
 **Native result:** `kad_node_t * *`.
 
-**Call shape [`kad_load`](../ml.lm2#L830):**
+**Call shape [`kad_load`](../ml.lm2#L829):**
 
 ```lm2
 ml.kann\kad_load(input_fp input__n_node)
@@ -1041,7 +1041,7 @@ ml.kann\kad_load(input_fp input__n_node)
 
 **C implementation:** [kautodiff.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-654)
 
-Source: [kautodiff.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-211) · [LMX adapter: ml.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-823)
+Source: [kautodiff.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-211) · [LMX adapter: ml.lm2:822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-822)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1065,7 +1065,7 @@ kad_node_t * kad_log ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_log`](../ml.lm2#L1531):**
+**Call shape [`kad_log`](../ml.lm2#L1530):**
 
 ```lm2
 ml.kann\kad_log(input_x)
@@ -1073,7 +1073,7 @@ ml.kann\kad_log(input_x)
 
 **Macro-generated implementation:** [kautodiff.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-114) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
 
-Source: [kautodiff.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-182) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-182) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1098,7 +1098,7 @@ kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_matmul`](../ml.lm2#L1636):**
+**Call shape [`kad_matmul`](../ml.lm2#L1635):**
 
 ```lm2
 ml.kann\kad_matmul(input_x input_y)
@@ -1118,7 +1118,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **Macro-generated implementation:** [kautodiff.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-106) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
 
-Source: [kautodiff.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-152) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594)
+Source: [kautodiff.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-152) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1143,7 +1143,7 @@ kad_node_t * kad_max ( int n , kad_node_t * * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_max`](../ml.lm2#L689):**
+**Call shape [`kad_max`](../ml.lm2#L688):**
 
 ```lm2
 ml.kann\kad_max(input_n input_x)
@@ -1163,7 +1163,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [kautodiff.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-241)
 
-Source: [kautodiff.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-189) · [LMX adapter: ml.lm2:674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-674)
+Source: [kautodiff.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-189) · [LMX adapter: ml.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-673)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1190,7 +1190,7 @@ kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_max1d`](../ml.lm2#L1111):**
+**Call shape [`kad_max1d`](../ml.lm2#L1110):**
 
 ```lm2
 ml.kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
@@ -1198,7 +1198,7 @@ ml.kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
 
 **C implementation:** [kautodiff.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-205)
 
-Source: [kautodiff.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-168) · [LMX adapter: ml.lm2:1090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1090)
+Source: [kautodiff.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-168) · [LMX adapter: ml.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1089)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1228,7 +1228,7 @@ kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_st
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_max2d`](../ml.lm2#L1147):**
+**Call shape [`kad_max2d`](../ml.lm2#L1146):**
 
 ```lm2
 ml.kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
@@ -1236,7 +1236,7 @@ ml.kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_s
 
 **C implementation:** [kautodiff.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-174)
 
-Source: [kautodiff.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-166) · [LMX adapter: ml.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1132)
+Source: [kautodiff.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-166) · [LMX adapter: ml.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1131)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1261,7 +1261,7 @@ kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_mse`](../ml.lm2#L1643):**
+**Call shape [`kad_mse`](../ml.lm2#L1642):**
 
 ```lm2
 ml.kann\kad_mse(input_x input_y)
@@ -1269,7 +1269,7 @@ ml.kann\kad_mse(input_x input_y)
 
 **Macro-generated implementation:** [kautodiff.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-110) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
 
-Source: [kautodiff.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-155) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594) · [kautodiff.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-156) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594)
+Source: [kautodiff.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-155) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593) · [kautodiff.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-156) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1294,7 +1294,7 @@ kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_mul`](../ml.lm2#L1650):**
+**Call shape [`kad_mul`](../ml.lm2#L1649):**
 
 ```lm2
 ml.kann\kad_mul(input_x input_y)
@@ -1302,7 +1302,7 @@ ml.kann\kad_mul(input_x input_y)
 
 **Macro-generated implementation:** [kautodiff.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-104) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
 
-Source: [kautodiff.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-150) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594)
+Source: [kautodiff.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-150) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1325,7 +1325,7 @@ int kad_n_pivots ( int n_v , kad_node_t * * v )
 
 **Native result:** `int`.
 
-**Call shape [`kad_n_pivots`](../ml.lm2#L641):**
+**Call shape [`kad_n_pivots`](../ml.lm2#L640):**
 
 ```lm2
 ml.kann\kad_n_pivots(input_n_v input_v)
@@ -1333,7 +1333,7 @@ ml.kann\kad_n_pivots(input_n_v input_v)
 
 **C implementation:** [kautodiff.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-785)
 
-Source: [kautodiff.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-138) · [LMX adapter: ml.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-634)
+Source: [kautodiff.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-138) · [LMX adapter: ml.lm2:633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-633)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1355,7 +1355,7 @@ void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )
 
 **Native result:** `void`.
 
-**Call shape [`kad_print_graph`](../ml.lm2#L818):**
+**Call shape [`kad_print_graph`](../ml.lm2#L817):**
 
 ```lm2
 ml.kann\kad_print_graph(input_fp input_n input_v)
@@ -1363,7 +1363,7 @@ ml.kann\kad_print_graph(input_fp input_n input_v)
 
 **C implementation:** [kautodiff.c:2369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-2369)
 
-Source: [kautodiff.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-223) · [LMX adapter: ml.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-810)
+Source: [kautodiff.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-223) · [LMX adapter: ml.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-809)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1385,7 +1385,7 @@ uint64_t kad_rand ( void * d )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`kad_rand`](../ml.lm2#L1468):**
+**Call shape [`kad_rand`](../ml.lm2#L1467):**
 
 ```lm2
 ml.kann\kad_rand(input_d)
@@ -1393,7 +1393,7 @@ ml.kann\kad_rand(input_d)
 
 **C implementation:** [kautodiff.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-1034)
 
-Source: [kautodiff.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-216) · [LMX adapter: ml.lm2:1463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1463)
+Source: [kautodiff.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-216) · [LMX adapter: ml.lm2:1462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1462)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1418,7 +1418,7 @@ kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_reduce_mean`](../ml.lm2#L1019):**
+**Call shape [`kad_reduce_mean`](../ml.lm2#L1018):**
 
 ```lm2
 ml.kann\kad_reduce_mean(input_x input_axis)
@@ -1426,7 +1426,7 @@ ml.kann\kad_reduce_mean(input_x input_axis)
 
 **C implementation:** [kautodiff.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-271)
 
-Source: [kautodiff.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-195) · [LMX adapter: ml.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1011)
+Source: [kautodiff.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-195) · [LMX adapter: ml.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1010)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1451,7 +1451,7 @@ kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_reduce_sum`](../ml.lm2#L1026):**
+**Call shape [`kad_reduce_sum`](../ml.lm2#L1025):**
 
 ```lm2
 ml.kann\kad_reduce_sum(input_x input_axis)
@@ -1459,7 +1459,7 @@ ml.kann\kad_reduce_sum(input_x input_axis)
 
 **C implementation:** [kautodiff.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-270)
 
-Source: [kautodiff.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-193) · [LMX adapter: ml.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1011) · [kautodiff.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-194) · [LMX adapter: ml.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1011)
+Source: [kautodiff.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-193) · [LMX adapter: ml.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1010) · [kautodiff.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-194) · [LMX adapter: ml.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1010)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1483,7 +1483,7 @@ kad_node_t * kad_relu ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_relu`](../ml.lm2#L1537):**
+**Call shape [`kad_relu`](../ml.lm2#L1536):**
 
 ```lm2
 ml.kann\kad_relu(input_x)
@@ -1491,7 +1491,7 @@ ml.kann\kad_relu(input_x)
 
 **Macro-generated implementation:** [kautodiff.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-120) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
 
-Source: [kautodiff.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-178) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-178) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1517,7 +1517,7 @@ kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_reshape`](../ml.lm2#L1182):**
+**Call shape [`kad_reshape`](../ml.lm2#L1181):**
 
 ```lm2
 ml.kann\kad_reshape(input_x input_n_d input_d)
@@ -1525,7 +1525,7 @@ ml.kann\kad_reshape(input_x input_n_d input_d)
 
 **C implementation:** [kautodiff.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-333)
 
-Source: [kautodiff.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-201) · [LMX adapter: ml.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1172)
+Source: [kautodiff.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-201) · [LMX adapter: ml.lm2:1171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1171)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1548,7 +1548,7 @@ kad_node_t * kad_reverse ( kad_node_t * x , int axis )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_reverse`](../ml.lm2#L1032):**
+**Call shape [`kad_reverse`](../ml.lm2#L1031):**
 
 ```lm2
 ml.kann\kad_reverse(input_x input_axis)
@@ -1556,7 +1556,7 @@ ml.kann\kad_reverse(input_x input_axis)
 
 **C implementation:** [kautodiff.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-346)
 
-Source: [kautodiff.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-202) · [LMX adapter: ml.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1011)
+Source: [kautodiff.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-202) · [LMX adapter: ml.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1010)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1578,7 +1578,7 @@ void * kad_rng ( void )
 
 **Native result:** `void *`.
 
-**Call shape [`kad_rng`](../ml.lm2#L1436):**
+**Call shape [`kad_rng`](../ml.lm2#L1435):**
 
 ```lm2
 ml.kann\kad_rng()
@@ -1586,7 +1586,7 @@ ml.kann\kad_rng()
 
 **C implementation:** [kautodiff.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-1025)
 
-Source: [kautodiff.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-213) · [LMX adapter: ml.lm2:1430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1430) · [kautodiff.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-214) · [LMX adapter: ml.lm2:1430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1430)
+Source: [kautodiff.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-213) · [LMX adapter: ml.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1429) · [kautodiff.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-214) · [LMX adapter: ml.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1429)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1610,7 +1610,7 @@ kad_node_t * kad_sample_normal ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_sample_normal`](../ml.lm2#L1543):**
+**Call shape [`kad_sample_normal`](../ml.lm2#L1542):**
 
 ```lm2
 ml.kann\kad_sample_normal(input_x)
@@ -1618,7 +1618,7 @@ ml.kann\kad_sample_normal(input_x)
 
 **C implementation:** [kautodiff.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-283)
 
-Source: [kautodiff.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-172) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-172) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1644,7 +1644,7 @@ int kad_save ( FILE * fp , int n_node , kad_node_t * * node )
 
 **Native result:** `int`.
 
-**Call shape [`kad_save`](../ml.lm2#L806):**
+**Call shape [`kad_save`](../ml.lm2#L805):**
 
 ```lm2
 ml.kann\kad_save(input_fp input_n_node input_node)
@@ -1652,7 +1652,7 @@ ml.kann\kad_save(input_fp input_n_node input_node)
 
 **C implementation:** [kautodiff.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-644)
 
-Source: [kautodiff.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-209) · [LMX adapter: ml.lm2:796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-796) · [kautodiff.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-210) · [LMX adapter: ml.lm2:796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-796)
+Source: [kautodiff.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-209) · [LMX adapter: ml.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-795) · [kautodiff.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-210) · [LMX adapter: ml.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-795)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1675,7 +1675,7 @@ void kad_saxpy ( int n , float a , const float * x , float * y )
 
 **Native result:** `void`.
 
-**Call shape [`kad_saxpy`](../ml.lm2#L584):**
+**Call shape [`kad_saxpy`](../ml.lm2#L583):**
 
 ```lm2
 ml.kann\kad_saxpy(input_n input_a input_x input_y)
@@ -1683,7 +1683,7 @@ ml.kann\kad_saxpy(input_n input_a input_x input_y)
 
 **C implementation:** [kautodiff.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-941)
 
-Source: [kautodiff.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-219) · [LMX adapter: ml.lm2:574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-574)
+Source: [kautodiff.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-219) · [LMX adapter: ml.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-573)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1709,7 +1709,7 @@ kad_node_t * kad_select ( int n , kad_node_t * * x , int which )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_select`](../ml.lm2#L774):**
+**Call shape [`kad_select`](../ml.lm2#L773):**
 
 ```lm2
 ml.kann\kad_select(input_n input_x input_which)
@@ -1717,7 +1717,7 @@ ml.kann\kad_select(input_n input_x input_which)
 
 **C implementation:** [kautodiff.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-244)
 
-Source: [kautodiff.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-191) · [LMX adapter: ml.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-764)
+Source: [kautodiff.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-191) · [LMX adapter: ml.lm2:763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-763)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1741,7 +1741,7 @@ kad_node_t * kad_sigm ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_sigm`](../ml.lm2#L1549):**
+**Call shape [`kad_sigm`](../ml.lm2#L1548):**
 
 ```lm2
 ml.kann\kad_sigm(input_x)
@@ -1749,7 +1749,7 @@ ml.kann\kad_sigm(input_x)
 
 **Macro-generated implementation:** [kautodiff.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-118) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
 
-Source: [kautodiff.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-176) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-176) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1773,7 +1773,7 @@ kad_node_t * kad_sin ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_sin`](../ml.lm2#L1555):**
+**Call shape [`kad_sin`](../ml.lm2#L1554):**
 
 ```lm2
 ml.kann\kad_sin(input_x)
@@ -1781,7 +1781,7 @@ ml.kann\kad_sin(input_x)
 
 **Macro-generated implementation:** [kautodiff.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-116) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
 
-Source: [kautodiff.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-183) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-183) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1806,7 +1806,7 @@ int kad_size_const ( int n , kad_node_t * const * v )
 
 **Native result:** `int`.
 
-**Call shape [`kad_size_const`](../ml.lm2#L622):**
+**Call shape [`kad_size_const`](../ml.lm2#L621):**
 
 ```lm2
 ml.kann\kad_size_const(input_n input_v)
@@ -1814,7 +1814,7 @@ ml.kann\kad_size_const(input_n input_v)
 
 **C implementation:** [kautodiff.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-522)
 
-Source: [kautodiff.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-207) · [LMX adapter: ml.lm2:614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-614)
+Source: [kautodiff.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-207) · [LMX adapter: ml.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-613)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1839,7 +1839,7 @@ int kad_size_var ( int n , kad_node_t * const * v )
 
 **Native result:** `int`.
 
-**Call shape [`kad_size_var`](../ml.lm2#L629):**
+**Call shape [`kad_size_var`](../ml.lm2#L628):**
 
 ```lm2
 ml.kann\kad_size_var(input_n input_v)
@@ -1858,7 +1858,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [kautodiff.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-513)
 
-Source: [kautodiff.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-205) · [LMX adapter: ml.lm2:614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-614) · [kautodiff.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-206) · [LMX adapter: ml.lm2:614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-614)
+Source: [kautodiff.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-205) · [LMX adapter: ml.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-613) · [kautodiff.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-206) · [LMX adapter: ml.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-613)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1885,7 +1885,7 @@ kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_slice`](../ml.lm2#L1086):**
+**Call shape [`kad_slice`](../ml.lm2#L1085):**
 
 ```lm2
 ml.kann\kad_slice(input_x input_axis input_start input_end)
@@ -1900,7 +1900,7 @@ ml.kann\kad_slice(input_x input_axis input_start input_end)
 
 **C implementation:** [kautodiff.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-293)
 
-Source: [kautodiff.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-291) · [kautodiff.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-197) · [LMX adapter: ml.lm2:1076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1076) · [kautodiff.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-198) · [LMX adapter: ml.lm2:1076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1076)
+Source: [kautodiff.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-291) · [kautodiff.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-197) · [LMX adapter: ml.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1075) · [kautodiff.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-198) · [LMX adapter: ml.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1075)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1924,7 +1924,7 @@ kad_node_t * kad_softmax ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_softmax`](../ml.lm2#L1561):**
+**Call shape [`kad_softmax`](../ml.lm2#L1560):**
 
 ```lm2
 ml.kann\kad_softmax(input_x)
@@ -1944,7 +1944,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **Macro-generated implementation:** [kautodiff.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-122) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
 
-Source: [kautodiff.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-179) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-179) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1968,7 +1968,7 @@ kad_node_t * kad_square ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_square`](../ml.lm2#L1567):**
+**Call shape [`kad_square`](../ml.lm2#L1566):**
 
 ```lm2
 ml.kann\kad_square(input_x)
@@ -1976,7 +1976,7 @@ ml.kann\kad_square(input_x)
 
 **Macro-generated implementation:** [kautodiff.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-117) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
 
-Source: [kautodiff.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-174) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513) · [kautodiff.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-175) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-174) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512) · [kautodiff.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-175) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -1997,7 +1997,7 @@ void kad_srand ( void * d , uint64_t seed )
 
 **Native result:** `void`.
 
-**Call shape [`kad_srand`](../ml.lm2#L853):**
+**Call shape [`kad_srand`](../ml.lm2#L852):**
 
 ```lm2
 ml.kann\kad_srand(input_d input_seed)
@@ -2005,7 +2005,7 @@ ml.kann\kad_srand(input_d input_seed)
 
 **C implementation:** [kautodiff.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-1017)
 
-Source: [kautodiff.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-215) · [LMX adapter: ml.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-847)
+Source: [kautodiff.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-215) · [LMX adapter: ml.lm2:846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-846)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2030,7 +2030,7 @@ kad_node_t * kad_stack ( int n , kad_node_t * * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_stack`](../ml.lm2#L696):**
+**Call shape [`kad_stack`](../ml.lm2#L695):**
 
 ```lm2
 ml.kann\kad_stack(input_n input_x)
@@ -2038,7 +2038,7 @@ ml.kann\kad_stack(input_n input_x)
 
 **C implementation:** [kautodiff.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-242)
 
-Source: [kautodiff.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-190) · [LMX adapter: ml.lm2:674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-674)
+Source: [kautodiff.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-190) · [LMX adapter: ml.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-673)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2062,7 +2062,7 @@ kad_node_t * kad_stdnorm ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_stdnorm`](../ml.lm2#L1573):**
+**Call shape [`kad_stdnorm`](../ml.lm2#L1572):**
 
 ```lm2
 ml.kann\kad_stdnorm(input_x)
@@ -2070,7 +2070,7 @@ ml.kann\kad_stdnorm(input_x)
 
 **Macro-generated implementation:** [kautodiff.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-123) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
 
-Source: [kautodiff.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-185) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-185) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2095,7 +2095,7 @@ kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_sub`](../ml.lm2#L1657):**
+**Call shape [`kad_sub`](../ml.lm2#L1656):**
 
 ```lm2
 ml.kann\kad_sub(input_x input_y)
@@ -2103,7 +2103,7 @@ ml.kann\kad_sub(input_x input_y)
 
 **Macro-generated implementation:** [kautodiff.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-103) · [macro body: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-100)
 
-Source: [kautodiff.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-149) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1594)
+Source: [kautodiff.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-149) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1593)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2128,7 +2128,7 @@ kad_node_t * kad_switch ( int n , kad_node_t * * p )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_switch`](../ml.lm2#L670):**
+**Call shape [`kad_switch`](../ml.lm2#L669):**
 
 ```lm2
 ml.kann\kad_switch(input_n input_p)
@@ -2136,7 +2136,7 @@ ml.kann\kad_switch(input_n input_p)
 
 **C implementation:** [kautodiff.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-357)
 
-Source: [kautodiff.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-203) · [LMX adapter: ml.lm2:662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-662)
+Source: [kautodiff.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-203) · [LMX adapter: ml.lm2:661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-661)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2160,7 +2160,7 @@ int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )
 
 **Native result:** `int`.
 
-**Call shape [`kad_sync_dim`](../ml.lm2#L746):**
+**Call shape [`kad_sync_dim`](../ml.lm2#L745):**
 
 ```lm2
 ml.kann\kad_sync_dim(input_n input_v input_batch_size)
@@ -2168,7 +2168,7 @@ ml.kann\kad_sync_dim(input_n input_v input_batch_size)
 
 **C implementation:** [kautodiff.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-401)
 
-Source: [kautodiff.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-116) · [LMX adapter: ml.lm2:736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-736)
+Source: [kautodiff.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-116) · [LMX adapter: ml.lm2:735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-735)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2192,7 +2192,7 @@ kad_node_t * kad_tanh ( kad_node_t * x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kad_tanh`](../ml.lm2#L1579):**
+**Call shape [`kad_tanh`](../ml.lm2#L1578):**
 
 ```lm2
 ml.kann\kad_tanh(input_x)
@@ -2200,7 +2200,7 @@ ml.kann\kad_tanh(input_x)
 
 **Macro-generated implementation:** [kautodiff.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-119) · [macro body: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-112)
 
-Source: [kautodiff.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-177) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1513)
+Source: [kautodiff.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-177) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1512)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2220,7 +2220,7 @@ void kad_trap_fe ( void )
 
 **Native result:** `void`.
 
-**Call shape [`kad_trap_fe`](../ml.lm2#L1444):**
+**Call shape [`kad_trap_fe`](../ml.lm2#L1443):**
 
 ```lm2
 ml.kann\kad_trap_fe()
@@ -2237,7 +2237,7 @@ ml.kann\kad_trap_fe()
 
 **C implementation:** [kautodiff.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-2362)
 
-Source: [kautodiff.c:2358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-2358) · [kautodiff.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-221) · [LMX adapter: ml.lm2:1439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1439) · [kautodiff.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-222) · [LMX adapter: ml.lm2:1439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1439)
+Source: [kautodiff.c:2358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-2358) · [kautodiff.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-221) · [LMX adapter: ml.lm2:1438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1438) · [kautodiff.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-222) · [LMX adapter: ml.lm2:1438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1438)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2264,7 +2264,7 @@ kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len
 
 **Result:** list of nodes in the unrolled graph
 
-**Call shape [`kad_unroll`](../ml.lm2#L791):**
+**Call shape [`kad_unroll`](../ml.lm2#L790):**
 
 ```lm2
 ml.kann\kad_unroll(input_n_v input_v input_new_n input_len)
@@ -2272,7 +2272,7 @@ ml.kann\kad_unroll(input_n_v input_v input_new_n input_len)
 
 **C implementation:** [kautodiff.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-793)
 
-Source: [kautodiff.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-127) · [LMX adapter: ml.lm2:779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-779) · [kautodiff.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-137) · [LMX adapter: ml.lm2:779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-779)
+Source: [kautodiff.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-127) · [LMX adapter: ml.lm2:778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-778) · [kautodiff.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-137) · [LMX adapter: ml.lm2:778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-778)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2333,7 +2333,7 @@ void kann_RMSprop ( int n , float h0 , const float * h , float decay , const flo
 
 **Native result:** `void`.
 
-**Call shape [`kann_RMSprop`](../ml.lm2#L569):**
+**Call shape [`kann_RMSprop`](../ml.lm2#L568):**
 
 ```lm2
 ml.kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
@@ -2350,7 +2350,7 @@ ml.kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_
 
 **C implementation — source variants:** [kann.c:802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-802) · [kann.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-826)
 
-Source: [kann.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-795) · [kann.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-190) · [LMX adapter: ml.lm2:553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-553) · [kann.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-201) · [LMX adapter: ml.lm2:553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-553)
+Source: [kann.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-795) · [kann.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-190) · [LMX adapter: ml.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-552) · [kann.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-201) · [LMX adapter: ml.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-552)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2373,7 +2373,7 @@ const float * kann_apply1 ( kann_t * a , float * x )
 
 **Native result:** `const float *`.
 
-**Call shape [`kann_apply1`](../ml.lm2#L1355):**
+**Call shape [`kann_apply1`](../ml.lm2#L1354):**
 
 ```lm2
 ml.kann\kann_apply1(input_a input_x)
@@ -2381,7 +2381,7 @@ ml.kann\kann_apply1(input_a input_x)
 
 **C implementation:** [kann.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-989)
 
-Source: [kann.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-237) · [LMX adapter: ml.lm2:1348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1348)
+Source: [kann.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-237) · [LMX adapter: ml.lm2:1347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1347)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2406,7 +2406,7 @@ const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_l
 
 **Native result:** `const float *`.
 
-**Call shape [`kann_apply1_to`](../ml.lm2#L1370):**
+**Call shape [`kann_apply1_to`](../ml.lm2#L1369):**
 
 ```lm2
 ml.kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
@@ -2414,7 +2414,7 @@ ml.kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
 
 **C implementation:** [kann.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-978)
 
-Source: [kann.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-236) · [LMX adapter: ml.lm2:1360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1360)
+Source: [kann.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-236) · [LMX adapter: ml.lm2:1359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1359)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2437,7 +2437,7 @@ int kann_class_error ( const kann_t * ann , int * base )
 
 **Native result:** `int`.
 
-**Call shape [`kann_class_error`](../ml.lm2#L865):**
+**Call shape [`kann_class_error`](../ml.lm2#L864):**
 
 ```lm2
 ml.kann\kann_class_error(input_ann input_base)
@@ -2445,7 +2445,7 @@ ml.kann\kann_class_error(input_ann input_base)
 
 **C implementation — source variants:** [kann.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-442) · [kann.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-469)
 
-Source: [kann.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-137) · [LMX adapter: ml.lm2:858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-858)
+Source: [kann.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-137) · [LMX adapter: ml.lm2:857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-857)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2468,7 +2468,7 @@ kann_t * kann_clone ( kann_t * a , int batch_size )
 
 **Native result:** `kann_t *`.
 
-**Call shape [`kann_clone`](../ml.lm2#L1278):**
+**Call shape [`kann_clone`](../ml.lm2#L1277):**
 
 ```lm2
 ml.kann\kann_clone(input_a input_batch_size)
@@ -2476,7 +2476,7 @@ ml.kann\kann_clone(input_a input_batch_size)
 
 **C implementation:** [kann.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-94)
 
-Source: [kann.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-95) · [LMX adapter: ml.lm2:1270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1270)
+Source: [kann.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-95) · [LMX adapter: ml.lm2:1269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1269)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2500,7 +2500,7 @@ void kann_copy_mt ( kann_t * a , int mbs , int i )
 
 **Native result:** `void`.
 
-**Call shape [`kann_copy_mt`](../ml.lm2#L1316):**
+**Call shape [`kann_copy_mt`](../ml.lm2#L1315):**
 
 ```lm2
 ml.kann\kann_copy_mt(input_a input_mbs input_i)
@@ -2516,7 +2516,7 @@ each node. This function copies values back to a specified node.
 
 **C implementation:** [kann.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-409)
 
-Source: [kann.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-139) · [LMX adapter: ml.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1308) · [kann.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-149) · [LMX adapter: ml.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1308)
+Source: [kann.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-139) · [LMX adapter: ml.lm2:1307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1307) · [kann.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-149) · [LMX adapter: ml.lm2:1307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1307)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2542,7 +2542,7 @@ float kann_cost ( kann_t * a , int cost_label , int cal_grad )
 
 **Result:** cost
 
-**Call shape [`kann_cost`](../ml.lm2#L1304):**
+**Call shape [`kann_cost`](../ml.lm2#L1303):**
 
 ```lm2
 ml.kann\kann_cost(input_a input_cost_label input_cal_grad)
@@ -2563,7 +2563,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation — source variants:** [kann.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-375) · [kann.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-467)
 
-Source: [kann.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-124) · [LMX adapter: ml.lm2:1294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1294) · [kann.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-133) · [LMX adapter: ml.lm2:1294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1294)
+Source: [kann.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-124) · [LMX adapter: ml.lm2:1293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1293) · [kann.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-133) · [LMX adapter: ml.lm2:1293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1293)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2588,7 +2588,7 @@ float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )
 
 **Native result:** `float`.
 
-**Call shape [`kann_cost_fnn1`](../ml.lm2#L1343):**
+**Call shape [`kann_cost_fnn1`](../ml.lm2#L1342):**
 
 ```lm2
 ml.kann\kann_cost_fnn1(input_a input_n input_x input_y)
@@ -2596,7 +2596,7 @@ ml.kann\kann_cost_fnn1(input_a input_n input_x input_y)
 
 **C implementation:** [kann.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-949)
 
-Source: [kann.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-235) · [LMX adapter: ml.lm2:1333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1333)
+Source: [kann.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-235) · [LMX adapter: ml.lm2:1332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1332)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2616,7 +2616,7 @@ void kann_data_free ( kann_data_t * d )
 
 **Native result:** `void`.
 
-**Call shape [`kann_data_free`](../ml.lm2#L1666):**
+**Call shape [`kann_data_free`](../ml.lm2#L1665):**
 
 ```lm2
 ml.kann\kann_data_free(input_d)
@@ -2624,7 +2624,7 @@ ml.kann\kann_data_free(input_d)
 
 **C implementation:** [kann_data.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=en#line-100)
 
-Source: [kann_data.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=en#line-16) · [LMX adapter: ml.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1662)
+Source: [kann_data.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=en#line-16) · [LMX adapter: ml.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1661)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2646,7 +2646,7 @@ kann_data_t * kann_data_read ( const char * fn )
 
 **Native result:** `kann_data_t *`.
 
-**Call shape [`kann_data_read`](../ml.lm2#L461):**
+**Call shape [`kann_data_read`](../ml.lm2#L460):**
 
 ```lm2
 ml.kann\kann_data_read(input_fn)
@@ -2654,7 +2654,7 @@ ml.kann\kann_data_read(input_fn)
 
 **C implementation:** [kann_data.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=en#line-15)
 
-Source: [kann_data.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=en#line-15) · [LMX adapter: ml.lm2:456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-456)
+Source: [kann_data.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=en#line-15) · [LMX adapter: ml.lm2:455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-455)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2676,7 +2676,7 @@ void kann_delete ( kann_t * a )
 
 **Native result:** `void`.
 
-**Call shape [`kann_delete`](../ml.lm2#L1685):**
+**Call shape [`kann_delete`](../ml.lm2#L1684):**
 
 ```lm2
 ml.kann\kann_delete(input_a)
@@ -2684,7 +2684,7 @@ ml.kann\kann_delete(input_a)
 
 **C implementation:** [kann.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-135)
 
-Source: [kann.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-96) · [LMX adapter: ml.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1680)
+Source: [kann.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-96) · [LMX adapter: ml.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1679)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2706,7 +2706,7 @@ void kann_delete_unrolled ( kann_t * a )
 
 **Native result:** `void`.
 
-**Call shape [`kann_delete_unrolled`](../ml.lm2#L1691):**
+**Call shape [`kann_delete_unrolled`](../ml.lm2#L1690):**
 
 ```lm2
 ml.kann\kann_delete_unrolled(input_a)
@@ -2714,7 +2714,7 @@ ml.kann\kann_delete_unrolled(input_a)
 
 **C implementation:** [kann.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-128)
 
-Source: [kann.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-97) · [LMX adapter: ml.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1680)
+Source: [kann.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-97) · [LMX adapter: ml.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1679)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2738,7 +2738,7 @@ int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )
 
 **Native result:** `int`.
 
-**Call shape [`kann_eval`](../ml.lm2#L1396):**
+**Call shape [`kann_eval`](../ml.lm2#L1395):**
 
 ```lm2
 ml.kann\kann_eval(input_a input_ext_flag input_ext_label)
@@ -2746,7 +2746,7 @@ ml.kann\kann_eval(input_a input_ext_flag input_ext_label)
 
 **C implementation:** [kann.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-192)
 
-Source: [kann.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-135) · [LMX adapter: ml.lm2:1387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1387)
+Source: [kann.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-135) · [LMX adapter: ml.lm2:1386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1386)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2768,7 +2768,7 @@ int kann_eval_out ( kann_t * a )
 
 **Native result:** `int`.
 
-**Call shape [`kann_eval_out`](../ml.lm2#L1676):**
+**Call shape [`kann_eval_out`](../ml.lm2#L1675):**
 
 ```lm2
 ml.kann\kann_eval_out(input_a)
@@ -2776,7 +2776,7 @@ ml.kann\kann_eval_out(input_a)
 
 **C implementation — source variants:** [kann.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-427) · [kann.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-468)
 
-Source: [kann.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-136) · [LMX adapter: ml.lm2:1671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1671)
+Source: [kann.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-136) · [LMX adapter: ml.lm2:1670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1670)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2803,7 +2803,7 @@ int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float 
 
 **Result:** number of matching feed nodes
 
-**Call shape [`kann_feed_bind`](../ml.lm2#L1414):**
+**Call shape [`kann_feed_bind`](../ml.lm2#L1413):**
 
 ```lm2
 ml.kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
@@ -2811,7 +2811,7 @@ ml.kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
 
 **C implementation:** [kann.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-162)
 
-Source: [kann.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-112) · [LMX adapter: ml.lm2:1401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1401) · [kann.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-122) · [LMX adapter: ml.lm2:1401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1401)
+Source: [kann.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-112) · [LMX adapter: ml.lm2:1400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1400) · [kann.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-122) · [LMX adapter: ml.lm2:1400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1400)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2837,7 +2837,7 @@ int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 
 **Result:** size>=0; -1 if not found; -2 if found multiple
 
-**Call shape [`kann_feed_dim`](../ml.lm2#L881):**
+**Call shape [`kann_feed_dim`](../ml.lm2#L880):**
 
 ```lm2
 ml.kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
@@ -2845,7 +2845,7 @@ ml.kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
 
 **C implementation:** [kann.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-172)
 
-Source: [kann.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-162) · [LMX adapter: ml.lm2:870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-870) · [kann.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-171) · [LMX adapter: ml.lm2:870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-870)
+Source: [kann.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-162) · [LMX adapter: ml.lm2:869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-869) · [kann.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-171) · [LMX adapter: ml.lm2:869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-869)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2871,7 +2871,7 @@ int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 
 **Result:** >=0 if found; -1 if not found; -2 if found multiple
 
-**Call shape [`kann_find`](../ml.lm2#L890):**
+**Call shape [`kann_find`](../ml.lm2#L889):**
 
 ```lm2
 ml.kann\kann_find(input_a input_ext_flag input_ext_label)
@@ -2879,7 +2879,7 @@ ml.kann\kann_find(input_a input_ext_flag input_ext_label)
 
 **C implementation:** [kann.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-153)
 
-Source: [kann.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-151) · [LMX adapter: ml.lm2:870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-870) · [kann.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-160) · [LMX adapter: ml.lm2:870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-870)
+Source: [kann.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-151) · [LMX adapter: ml.lm2:869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-869) · [kann.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-160) · [LMX adapter: ml.lm2:869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-869)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2903,7 +2903,7 @@ float kann_grad_clip ( float thres , int n , float * g )
 
 **Native result:** `float`.
 
-**Call shape [`kann_grad_clip`](../ml.lm2#L548):**
+**Call shape [`kann_grad_clip`](../ml.lm2#L547):**
 
 ```lm2
 ml.kann\kann_grad_clip(input_thres input_n input_g)
@@ -2911,7 +2911,7 @@ ml.kann\kann_grad_clip(input_thres input_n input_g)
 
 **C implementation:** [kann.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-837)
 
-Source: [kann.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-204) · [LMX adapter: ml.lm2:539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-539) · [kann.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-837)
+Source: [kann.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-204) · [LMX adapter: ml.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-538) · [kann.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-837)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2937,7 +2937,7 @@ kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_conv1d`](../ml.lm2#L1127):**
+**Call shape [`kann_layer_conv1d`](../ml.lm2#L1126):**
 
 ```lm2
 ml.kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
@@ -2945,7 +2945,7 @@ ml.kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_p
 
 **C implementation:** [kann.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-756)
 
-Source: [kann.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-215) · [LMX adapter: ml.lm2:1116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1116)
+Source: [kann.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-215) · [LMX adapter: ml.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1115)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -2974,7 +2974,7 @@ kad_node_t * kann_layer_conv2d ( kad_node_t * in , int n_flt , int k_rows , int 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_conv2d`](../ml.lm2#L1167):**
+**Call shape [`kann_layer_conv2d`](../ml.lm2#L1166):**
 
 ```lm2
 ml.kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
@@ -2982,7 +2982,7 @@ ml.kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_s
 
 **C implementation:** [kann.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-749)
 
-Source: [kann.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-214) · [LMX adapter: ml.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1152)
+Source: [kann.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-214) · [LMX adapter: ml.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1151)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3006,7 +3006,7 @@ kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_cost`](../ml.lm2#L1071):**
+**Call shape [`kann_layer_cost`](../ml.lm2#L1070):**
 
 ```lm2
 ml.kann\kann_layer_cost(input_t input_n_out input_cost_type)
@@ -3026,7 +3026,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [kann.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-763)
 
-Source: [kann.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-216) · [LMX adapter: ml.lm2:1063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1063)
+Source: [kann.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-216) · [LMX adapter: ml.lm2:1062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1062)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3049,7 +3049,7 @@ kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_dense`](../ml.lm2#L1007):**
+**Call shape [`kann_layer_dense`](../ml.lm2#L1006):**
 
 ```lm2
 ml.kann\kann_layer_dense(input_in input_n1)
@@ -3057,7 +3057,7 @@ ml.kann\kann_layer_dense(input_in input_n1)
 
 **C implementation:** [kann.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-682)
 
-Source: [kann.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-208) · [LMX adapter: ml.lm2:1000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1000)
+Source: [kann.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-208) · [LMX adapter: ml.lm2:999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-999)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3082,7 +3082,7 @@ kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_dense2`](../ml.lm2#L940):**
+**Call shape [`kann_layer_dense2`](../ml.lm2#L939):**
 
 ```lm2
 ml.kann\kann_layer_dense2(input_offset input_par input_in input_n1)
@@ -3090,7 +3090,7 @@ ml.kann\kann_layer_dense2(input_offset input_par input_in input_n1)
 
 **C implementation:** [kann.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-568)
 
-Source: [kann.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-226) · [LMX adapter: ml.lm2:928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-928)
+Source: [kann.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-226) · [LMX adapter: ml.lm2:927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-927)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3113,7 +3113,7 @@ kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_dropout`](../ml.lm2#L995):**
+**Call shape [`kann_layer_dropout`](../ml.lm2#L994):**
 
 ```lm2
 ml.kann\kann_layer_dropout(input_t input_r)
@@ -3121,7 +3121,7 @@ ml.kann\kann_layer_dropout(input_t input_r)
 
 **C implementation:** [kann.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-683)
 
-Source: [kann.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-209) · [LMX adapter: ml.lm2:988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-988)
+Source: [kann.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-209) · [LMX adapter: ml.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-987)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3146,7 +3146,7 @@ kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_dropout2`](../ml.lm2#L923):**
+**Call shape [`kann_layer_dropout2`](../ml.lm2#L922):**
 
 ```lm2
 ml.kann\kann_layer_dropout2(input_offset input_par input_t input_r)
@@ -3154,7 +3154,7 @@ ml.kann\kann_layer_dropout2(input_offset input_par input_t input_r)
 
 **C implementation:** [kann.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-578)
 
-Source: [kann.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-227) · [LMX adapter: ml.lm2:911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-911)
+Source: [kann.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-227) · [LMX adapter: ml.lm2:910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-910)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3178,7 +3178,7 @@ kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_gru`](../ml.lm2#L1045):**
+**Call shape [`kann_layer_gru`](../ml.lm2#L1044):**
 
 ```lm2
 ml.kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
@@ -3186,7 +3186,7 @@ ml.kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
 
 **C implementation:** [kann.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-694)
 
-Source: [kann.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-213) · [LMX adapter: ml.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1037)
+Source: [kann.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-213) · [LMX adapter: ml.lm2:1036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1036)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3212,7 +3212,7 @@ kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_gru2`](../ml.lm2#L973):**
+**Call shape [`kann_layer_gru2`](../ml.lm2#L972):**
 
 ```lm2
 ml.kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
@@ -3220,7 +3220,7 @@ ml.kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
 
 **C implementation:** [kann.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-619)
 
-Source: [kann.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-230) · [LMX adapter: ml.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-960)
+Source: [kann.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-230) · [LMX adapter: ml.lm2:959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-959)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3244,7 +3244,7 @@ kad_node_t * kann_layer_input ( int n1 )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_input`](../ml.lm2#L481):**
+**Call shape [`kann_layer_input`](../ml.lm2#L480):**
 
 ```lm2
 ml.kann\kann_layer_input(input_n1)
@@ -3252,7 +3252,7 @@ ml.kann\kann_layer_input(input_n1)
 
 **C implementation:** [kann.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-675)
 
-Source: [kann.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-206) · [LMX adapter: ml.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-475) · [kann.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-207) · [LMX adapter: ml.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-475)
+Source: [kann.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-206) · [LMX adapter: ml.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-474) · [kann.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-207) · [LMX adapter: ml.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-474)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3274,7 +3274,7 @@ kad_node_t * kann_layer_layernorm ( kad_node_t * in )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_layernorm`](../ml.lm2#L1498):**
+**Call shape [`kann_layer_layernorm`](../ml.lm2#L1497):**
 
 ```lm2
 ml.kann\kann_layer_layernorm(input_in)
@@ -3282,7 +3282,7 @@ ml.kann\kann_layer_layernorm(input_in)
 
 **C implementation:** [kann.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-684)
 
-Source: [kann.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-210) · [LMX adapter: ml.lm2:1493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1493)
+Source: [kann.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-210) · [LMX adapter: ml.lm2:1492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1492)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3306,7 +3306,7 @@ kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_nod
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_layernorm2`](../ml.lm2#L955):**
+**Call shape [`kann_layer_layernorm2`](../ml.lm2#L954):**
 
 ```lm2
 ml.kann\kann_layer_layernorm2(input_offset input_par input_in)
@@ -3314,7 +3314,7 @@ ml.kann\kann_layer_layernorm2(input_offset input_par input_in)
 
 **C implementation:** [kann.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-586)
 
-Source: [kann.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-228) · [LMX adapter: ml.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-945)
+Source: [kann.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-228) · [LMX adapter: ml.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-944)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3338,7 +3338,7 @@ kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_lstm`](../ml.lm2#L1052):**
+**Call shape [`kann_layer_lstm`](../ml.lm2#L1051):**
 
 ```lm2
 ml.kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
@@ -3346,7 +3346,7 @@ ml.kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
 
 **C implementation:** [kann.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-707)
 
-Source: [kann.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-212) · [LMX adapter: ml.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1037)
+Source: [kann.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-212) · [LMX adapter: ml.lm2:1036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1036)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3370,7 +3370,7 @@ kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_rnn`](../ml.lm2#L1059):**
+**Call shape [`kann_layer_rnn`](../ml.lm2#L1058):**
 
 ```lm2
 ml.kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
@@ -3378,7 +3378,7 @@ ml.kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
 
 **C implementation:** [kann.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-686)
 
-Source: [kann.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-211) · [LMX adapter: ml.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1037)
+Source: [kann.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-211) · [LMX adapter: ml.lm2:1036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1036)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3404,7 +3404,7 @@ kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * 
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_layer_rnn2`](../ml.lm2#L983):**
+**Call shape [`kann_layer_rnn2`](../ml.lm2#L982):**
 
 ```lm2
 ml.kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
@@ -3412,7 +3412,7 @@ ml.kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
 
 **C implementation:** [kann.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-601)
 
-Source: [kann.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-229) · [LMX adapter: ml.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-960)
+Source: [kann.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-229) · [LMX adapter: ml.lm2:959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-959)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3434,7 +3434,7 @@ kann_t * kann_load ( const char * fn )
 
 **Native result:** `kann_t *`.
 
-**Call shape [`kann_load`](../ml.lm2#L470):**
+**Call shape [`kann_load`](../ml.lm2#L469):**
 
 ```lm2
 ml.kann\kann_load(input_fn)
@@ -3442,7 +3442,7 @@ ml.kann\kann_load(input_fn)
 
 **C implementation:** [kann.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-520)
 
-Source: [kann.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-243) · [LMX adapter: ml.lm2:465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-465)
+Source: [kann.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-243) · [LMX adapter: ml.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-464)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3464,7 +3464,7 @@ kann_t * kann_load_fp ( FILE * fp )
 
 **Native result:** `kann_t *`.
 
-**Call shape [`kann_load_fp`](../ml.lm2#L1478):**
+**Call shape [`kann_load_fp`](../ml.lm2#L1477):**
 
 ```lm2
 ml.kann\kann_load_fp(input_fp)
@@ -3472,7 +3472,7 @@ ml.kann\kann_load_fp(input_fp)
 
 **C implementation:** [kann.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-496)
 
-Source: [kann.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-242) · [LMX adapter: ml.lm2:1473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1473)
+Source: [kann.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-242) · [LMX adapter: ml.lm2:1472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1472)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3496,7 +3496,7 @@ void kann_mt ( kann_t * ann , int n_threads , int max_batch_size )
 
 **Native result:** `void`.
 
-**Call shape [`kann_mt`](../ml.lm2#L1328):**
+**Call shape [`kann_mt`](../ml.lm2#L1327):**
 
 ```lm2
 ml.kann\kann_mt(input_ann input_n_threads input_max_batch_size)
@@ -3513,7 +3513,7 @@ multi-threading.
 
 **C implementation — source variants:** [kann.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-319) · [kann.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-466)
 
-Source: [kann.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-99) · [LMX adapter: ml.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1320) · [kann.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-110) · [LMX adapter: ml.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1320)
+Source: [kann.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-99) · [LMX adapter: ml.lm2:1319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1319) · [kann.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-110) · [LMX adapter: ml.lm2:1319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1319)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3578,7 +3578,7 @@ kad_node_t * kann_new_bias ( int n )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_new_bias`](../ml.lm2#L523):**
+**Call shape [`kann_new_bias`](../ml.lm2#L522):**
 
 ```lm2
 ml.kann\kann_new_bias(input_n)
@@ -3586,7 +3586,7 @@ ml.kann\kann_new_bias(input_n)
 
 **C implementation:** [kann.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-671)
 
-Source: [kann.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-221) · [LMX adapter: ml.lm2:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-518)
+Source: [kann.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-221) · [LMX adapter: ml.lm2:517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-517)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3675,7 +3675,7 @@ kad_node_t * kann_new_scalar ( uint8_t flag , float x )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_new_scalar`](../ml.lm2#L1426):**
+**Call shape [`kann_new_scalar`](../ml.lm2#L1425):**
 
 ```lm2
 ml.kann\kann_new_scalar(input_flag input_x)
@@ -3683,7 +3683,7 @@ ml.kann\kann_new_scalar(input_flag input_x)
 
 **C implementation:** [kann.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-668)
 
-Source: [kann.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-219) · [LMX adapter: ml.lm2:1419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1419)
+Source: [kann.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-219) · [LMX adapter: ml.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1418)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3706,7 +3706,7 @@ kad_node_t * kann_new_weight ( int n_row , int n_col )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_new_weight`](../ml.lm2#L514):**
+**Call shape [`kann_new_weight`](../ml.lm2#L513):**
 
 ```lm2
 ml.kann\kann_new_weight(input_n_row input_n_col)
@@ -3714,7 +3714,7 @@ ml.kann\kann_new_weight(input_n_row input_n_col)
 
 **C implementation:** [kann.c:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-669)
 
-Source: [kann.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-220) · [LMX adapter: ml.lm2:508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-508)
+Source: [kann.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-220) · [LMX adapter: ml.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-507)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3738,7 +3738,7 @@ kad_node_t * kann_new_weight_conv1d ( int n_out , int n_in , int kernel_len )
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_new_weight_conv1d`](../ml.lm2#L504):**
+**Call shape [`kann_new_weight_conv1d`](../ml.lm2#L503):**
 
 ```lm2
 ml.kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
@@ -3746,7 +3746,7 @@ ml.kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
 
 **C implementation:** [kann.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-673)
 
-Source: [kann.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-223) · [LMX adapter: ml.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-497)
+Source: [kann.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-223) · [LMX adapter: ml.lm2:496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-496)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3771,7 +3771,7 @@ kad_node_t * kann_new_weight_conv2d ( int n_out , int n_in , int k_row , int k_c
 
 **Native result:** `kad_node_t *`.
 
-**Call shape [`kann_new_weight_conv2d`](../ml.lm2#L493):**
+**Call shape [`kann_new_weight_conv2d`](../ml.lm2#L492):**
 
 ```lm2
 ml.kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
@@ -3779,7 +3779,7 @@ ml.kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
 
 **C implementation:** [kann.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-672)
 
-Source: [kann.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-222) · [LMX adapter: ml.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-485)
+Source: [kann.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-222) · [LMX adapter: ml.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-484)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3799,7 +3799,7 @@ void kann_rnn_end ( kann_t * a )
 
 **Native result:** `void`.
 
-**Call shape [`kann_rnn_end`](../ml.lm2#L1696):**
+**Call shape [`kann_rnn_end`](../ml.lm2#L1695):**
 
 ```lm2
 ml.kann\kann_rnn_end(input_a)
@@ -3807,7 +3807,7 @@ ml.kann\kann_rnn_end(input_a)
 
 **C implementation:** [kann.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-218)
 
-Source: [kann.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-180) · [LMX adapter: ml.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1680)
+Source: [kann.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-180) · [LMX adapter: ml.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1679)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3829,7 +3829,7 @@ void kann_rnn_start ( kann_t * a )
 
 **Native result:** `void`.
 
-**Call shape [`kann_rnn_start`](../ml.lm2#L1702):**
+**Call shape [`kann_rnn_start`](../ml.lm2#L1701):**
 
 ```lm2
 ml.kann\kann_rnn_start(input_a)
@@ -3837,7 +3837,7 @@ ml.kann\kann_rnn_start(input_a)
 
 **C implementation:** [kann.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-202)
 
-Source: [kann.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-173) · [LMX adapter: ml.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1680) · [kann.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-178) · [LMX adapter: ml.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1680)
+Source: [kann.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-173) · [LMX adapter: ml.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1679) · [kann.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-178) · [LMX adapter: ml.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1679)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3858,7 +3858,7 @@ void kann_save ( const char * fn , kann_t * ann )
 
 **Native result:** `void`.
 
-**Call shape [`kann_save`](../ml.lm2#L534):**
+**Call shape [`kann_save`](../ml.lm2#L533):**
 
 ```lm2
 ml.kann\kann_save(input_fn input_ann)
@@ -3866,7 +3866,7 @@ ml.kann\kann_save(input_fn input_ann)
 
 **C implementation:** [kann.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-488)
 
-Source: [kann.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-241) · [LMX adapter: ml.lm2:528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-528)
+Source: [kann.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-241) · [LMX adapter: ml.lm2:527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-527)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3889,7 +3889,7 @@ void kann_save_fp ( FILE * fp , kann_t * ann )
 
 **Native result:** `void`.
 
-**Call shape [`kann_save_fp`](../ml.lm2#L842):**
+**Call shape [`kann_save_fp`](../ml.lm2#L841):**
 
 ```lm2
 ml.kann\kann_save_fp(input_fp input_ann)
@@ -3906,7 +3906,7 @@ ml.kann\kann_save_fp(input_fp input_ann)
 
 **C implementation:** [kann.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-479)
 
-Source: [kann.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-473) · [kann.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-239) · [LMX adapter: ml.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-835) · [kann.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-240) · [LMX adapter: ml.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-835)
+Source: [kann.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-473) · [kann.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-239) · [LMX adapter: ml.lm2:834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-834) · [kann.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-240) · [LMX adapter: ml.lm2:834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-834)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3927,7 +3927,7 @@ void kann_shuffle ( int n , int * s )
 
 **Native result:** `void`.
 
-**Call shape [`kann_shuffle`](../ml.lm2#L609):**
+**Call shape [`kann_shuffle`](../ml.lm2#L608):**
 
 ```lm2
 ml.kann\kann_shuffle(input_n input_s)
@@ -3935,7 +3935,7 @@ ml.kann\kann_shuffle(input_n input_s)
 
 **C implementation:** [kann.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-785)
 
-Source: [kann.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-203) · [LMX adapter: ml.lm2:603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-603)
+Source: [kann.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-203) · [LMX adapter: ml.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-602)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3958,7 +3958,7 @@ void kann_switch ( kann_t * a , int is_train )
 
 **Native result:** `void`.
 
-**Call shape [`kann_switch`](../ml.lm2#L1289):**
+**Call shape [`kann_switch`](../ml.lm2#L1288):**
 
 ```lm2
 ml.kann\kann_switch(input_a input_is_train)
@@ -3966,7 +3966,7 @@ ml.kann\kann_switch(input_a input_is_train)
 
 **C implementation — source variants:** [kann.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-454) · [kann.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-470)
 
-Source: [kann.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-182) · [LMX adapter: ml.lm2:1282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1282) · [kann.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-188) · [LMX adapter: ml.lm2:1282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1282)
+Source: [kann.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-182) · [LMX adapter: ml.lm2:1281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1281) · [kann.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-188) · [LMX adapter: ml.lm2:1281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1281)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -3996,7 +3996,7 @@ int kann_train_fnn1 ( kann_t * ann , float lr , int mini_size , int max_epoch , 
 
 **Native result:** `int`.
 
-**Call shape [`kann_train_fnn1`](../ml.lm2#L1240):**
+**Call shape [`kann_train_fnn1`](../ml.lm2#L1239):**
 
 ```lm2
 ml.kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
@@ -4004,7 +4004,7 @@ ml.kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input
 
 **C implementation:** [kann.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-944)
 
-Source: [kann.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-234) · [LMX adapter: ml.lm2:1222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1222)
+Source: [kann.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-234) · [LMX adapter: ml.lm2:1221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1221)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -4037,7 +4037,7 @@ int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch ,
 
 **Native result:** `int`.
 
-**Call shape [`kann_train_fnn1b`](../ml.lm2#L1265):**
+**Call shape [`kann_train_fnn1b`](../ml.lm2#L1264):**
 
 ```lm2
 ml.kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
@@ -4054,7 +4054,7 @@ ml.kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch inpu
 
 **C implementation:** [kann.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-854)
 
-Source: [kann.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-850) · [kann.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-232) · [LMX adapter: ml.lm2:1245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1245) · [kann.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-233) · [LMX adapter: ml.lm2:1245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1245)
+Source: [kann.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-850) · [kann.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-232) · [LMX adapter: ml.lm2:1244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1244) · [kann.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-233) · [LMX adapter: ml.lm2:1244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1244)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -4108,7 +4108,7 @@ kann_t * kann_unroll_array ( kann_t * a , int * len )
 
 **Native result:** `kann_t *`.
 
-**Call shape [`kann_unroll_array`](../ml.lm2#L1382):**
+**Call shape [`kann_unroll_array`](../ml.lm2#L1381):**
 
 ```lm2
 ml.kann\kann_unroll_array(input_a input_len)
@@ -4116,6 +4116,6 @@ ml.kann\kann_unroll_array(input_a input_len)
 
 **C implementation:** [kann.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-104)
 
-Source: [kann.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-94) · [LMX adapter: ml.lm2:1375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1375)
+Source: [kann.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=en#line-94) · [LMX adapter: ml.lm2:1374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1374)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)

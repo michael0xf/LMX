@@ -139,15 +139,15 @@ Default:
 ScaleBy:
     return: int
     run:
-        return: Default.multiply(7) + Default.multiply(factor := 0, value := 7)
+        return: Default\multiply(7) + Default\multiply(factor := 0, value := 7)
 ```
 
-- В `Default.multiply(7)` пропущен второй аргумент. Результат равен 14.
-- В `Default.multiply(factor := 0, value := 7)` ноль задан явно. Результат равен 0. Входы перечислены в обратном порядке, поэтому [оба названы](../LMX_semantics.ru.md#named-actuals).
+- В `Default\multiply(7)` пропущен второй аргумент. Результат равен 14.
+- В `Default\multiply(factor := 0, value := 7)` ноль задан явно. Результат равен 0. Входы перечислены в обратном порядке, поэтому [оба названы](../LMX_semantics.ru.md#named-actuals).
 
 ![По умолчанию 7 умножается на 2. Явный нуль даёт нуль.](../figures/call-multiply.ru.svg)
 
-Сумма обоих результатов в `ScaleBy.run()` равна 14. Если во втором вызове тоже опустить `factor`, сумма станет равной 28.
+Сумма обоих результатов в `ScaleBy\run()` равна 14. Если во втором вызове тоже опустить `factor`, сумма станет равной 28.
 
 Вместо константы `2` в объявлении `factor` можно указать вызов метода. Тогда в первом случае `multiply` выполнит [сохранённый вызов](../LMX_semantics.ru.md#selection-examples), когда для умножения понадобится значение `factor`. Во втором случае `factor` уже получил ноль, поэтому вызов будет пропущен.
 

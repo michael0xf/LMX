@@ -54,15 +54,15 @@ CUTE_C2_API int c2AABBtoAABB ( c2AABB A , c2AABB B )
 
 **Native result:** `int`.
 
-**Call shape [`c2AABBtoAABB`](../geo.lm2#L173):**
+**Call shape [`c2AABBtoAABB`](../geo.lm2#L172):**
 
 ```lm2
 geo.collision\cute_c2\c2AABBtoAABB(input_A input_B)
 ```
 
-**Implementation in header:** [cute_c2.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1376) · [LMX adapter: geo.lm2:166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-166)
+**Implementation in header:** [cute_c2.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1376) · [LMX adapter: geo.lm2:165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-165)
 
-Source: [cute_c2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-289) · [LMX adapter: geo.lm2:166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-166)
+Source: [cute_c2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-289) · [LMX adapter: geo.lm2:165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-165)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -84,15 +84,15 @@ CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )
 
 **Native result:** `void`.
 
-**Call shape [`c2AABBtoAABBManifold`](../geo.lm2#L430):**
+**Call shape [`c2AABBtoAABBManifold`](../geo.lm2#L429):**
 
 ```lm2
 geo.collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1784) · [LMX adapter: geo.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-422)
+**Implementation in header:** [cute_c2.h:1784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1784) · [LMX adapter: geo.lm2:421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-421)
 
-Source: [cute_c2.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-314) · [LMX adapter: geo.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-422)
+Source: [cute_c2.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-314) · [LMX adapter: geo.lm2:421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-421)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -115,15 +115,15 @@ CUTE_C2_API int c2AABBtoCapsule ( c2AABB A , c2Capsule B )
 
 **Native result:** `int`.
 
-**Call shape [`c2AABBtoCapsule`](../geo.lm2#L443):**
+**Call shape [`c2AABBtoCapsule`](../geo.lm2#L442):**
 
 ```lm2
 geo.collision\cute_c2\c2AABBtoCapsule(input_A input_B)
 ```
 
-**Implementation in header:** [cute_c2.h:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1429) · [LMX adapter: geo.lm2:435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-435)
+**Implementation in header:** [cute_c2.h:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1429) · [LMX adapter: geo.lm2:434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-434)
 
-Source: [cute_c2.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-290) · [LMX adapter: geo.lm2:435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-435)
+Source: [cute_c2.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-290) · [LMX adapter: geo.lm2:434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-434)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -145,15 +145,15 @@ CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold *
 
 **Native result:** `void`.
 
-**Call shape [`c2AABBtoCapsuleManifold`](../geo.lm2#L457):**
+**Call shape [`c2AABBtoCapsuleManifold`](../geo.lm2#L456):**
 
 ```lm2
 geo.collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1841) · [LMX adapter: geo.lm2:448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-448)
+**Implementation in header:** [cute_c2.h:1841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1841) · [LMX adapter: geo.lm2:447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-447)
 
-Source: [cute_c2.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-315) · [LMX adapter: geo.lm2:448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-448)
+Source: [cute_c2.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-315) · [LMX adapter: geo.lm2:447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-447)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -177,15 +177,15 @@ CUTE_C2_API int c2AABBtoPoly ( c2AABB A , const c2Poly * B , const c2x * bx )
 
 **Native result:** `int`.
 
-**Call shape [`c2AABBtoPoly`](../geo.lm2#L474):**
+**Call shape [`c2AABBtoPoly`](../geo.lm2#L473):**
 
 ```lm2
 geo.collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
 ```
 
-**Implementation in header:** [cute_c2.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1447) · [LMX adapter: geo.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-462)
+**Implementation in header:** [cute_c2.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1447) · [LMX adapter: geo.lm2:461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-461)
 
-Source: [cute_c2.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-293) · [LMX adapter: geo.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-462)
+Source: [cute_c2.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-293) · [LMX adapter: geo.lm2:461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-461)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -210,15 +210,15 @@ CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x 
 
 **Native result:** `void`.
 
-**Call shape [`c2AABBtoPolyManifold`](../geo.lm2#L493):**
+**Call shape [`c2AABBtoPolyManifold`](../geo.lm2#L492):**
 
 ```lm2
 geo.collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1932) · [LMX adapter: geo.lm2:479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-479)
+**Implementation in header:** [cute_c2.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1932) · [LMX adapter: geo.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-478)
 
-Source: [cute_c2.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1931) · [LMX adapter: geo.lm2:479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-479) · [cute_c2.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-318) · [LMX adapter: geo.lm2:479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-479)
+Source: [cute_c2.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1931) · [LMX adapter: geo.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-478) · [cute_c2.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-318) · [LMX adapter: geo.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-478)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -240,15 +240,15 @@ C2_INLINE c2v c2Absv ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Absv`](../geo.lm2#L269):**
+**Call shape [`c2Absv`](../geo.lm2#L268):**
 
 ```lm2
 geo.collision\cute_c2\c2Absv(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+**Implementation in header:** [cute_c2.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
-Source: [cute_c2.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+Source: [cute_c2.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -271,15 +271,15 @@ C2_INLINE c2v c2Add ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Add`](../geo.lm2#L334):**
+**Call shape [`c2Add`](../geo.lm2#L333):**
 
 ```lm2
 geo.collision\cute_c2\c2Add(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
+**Implementation in header:** [cute_c2.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-327)
 
-Source: [cute_c2.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
+Source: [cute_c2.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-327)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -300,15 +300,15 @@ C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )
 
 **Native result:** `C2_INLINE void`.
 
-**Call shape [`c2BBVerts`](../geo.lm2#L1065):**
+**Call shape [`c2BBVerts`](../geo.lm2#L1064):**
 
 ```lm2
 geo.collision\cute_c2\c2BBVerts(input_out input_bb)
 ```
 
-**Implementation in header:** [cute_c2.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1059)
+**Implementation in header:** [cute_c2.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1058)
 
-Source: [cute_c2.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1059)
+Source: [cute_c2.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1058)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -330,15 +330,15 @@ C2_INLINE c2v c2CCW90 ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2CCW90`](../geo.lm2#L274):**
+**Call shape [`c2CCW90`](../geo.lm2#L273):**
 
 ```lm2
 geo.collision\cute_c2\c2CCW90(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+**Implementation in header:** [cute_c2.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
-Source: [cute_c2.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+Source: [cute_c2.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -361,15 +361,15 @@ CUTE_C2_API int c2CapsuletoCapsule ( c2Capsule A , c2Capsule B )
 
 **Native result:** `int`.
 
-**Call shape [`c2CapsuletoCapsule`](../geo.lm2#L185):**
+**Call shape [`c2CapsuletoCapsule`](../geo.lm2#L184):**
 
 ```lm2
 geo.collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
 ```
 
-**Implementation in header:** [cute_c2.h:1435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1435) · [LMX adapter: geo.lm2:178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-178)
+**Implementation in header:** [cute_c2.h:1435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1435) · [LMX adapter: geo.lm2:177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-177)
 
-Source: [cute_c2.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-291) · [LMX adapter: geo.lm2:178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-178)
+Source: [cute_c2.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-291) · [LMX adapter: geo.lm2:177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-177)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -391,15 +391,15 @@ CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Mani
 
 **Native result:** `void`.
 
-**Call shape [`c2CapsuletoCapsuleManifold`](../geo.lm2#L506):**
+**Call shape [`c2CapsuletoCapsuleManifold`](../geo.lm2#L505):**
 
 ```lm2
 geo.collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1852) · [LMX adapter: geo.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-498)
+**Implementation in header:** [cute_c2.h:1852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1852) · [LMX adapter: geo.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-497)
 
-Source: [cute_c2.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-316) · [LMX adapter: geo.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-498)
+Source: [cute_c2.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-316) · [LMX adapter: geo.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-497)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -423,15 +423,15 @@ CUTE_C2_API int c2CapsuletoPoly ( c2Capsule A , const c2Poly * B , const c2x * b
 
 **Native result:** `int`.
 
-**Call shape [`c2CapsuletoPoly`](../geo.lm2#L523):**
+**Call shape [`c2CapsuletoPoly`](../geo.lm2#L522):**
 
 ```lm2
 geo.collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
 ```
 
-**Implementation in header:** [cute_c2.h:1453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1453) · [LMX adapter: geo.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-511)
+**Implementation in header:** [cute_c2.h:1453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1453) · [LMX adapter: geo.lm2:510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-510)
 
-Source: [cute_c2.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-294) · [LMX adapter: geo.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-511)
+Source: [cute_c2.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-294) · [LMX adapter: geo.lm2:510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-510)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -454,15 +454,15 @@ CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , cons
 
 **Native result:** `void`.
 
-**Call shape [`c2CapsuletoPolyManifold`](../geo.lm2#L541):**
+**Call shape [`c2CapsuletoPolyManifold`](../geo.lm2#L540):**
 
 ```lm2
 geo.collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:2052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2052) · [LMX adapter: geo.lm2:528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-528)
+**Implementation in header:** [cute_c2.h:2052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2052) · [LMX adapter: geo.lm2:527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-527)
 
-Source: [cute_c2.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-319) · [LMX adapter: geo.lm2:528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-528)
+Source: [cute_c2.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-319) · [LMX adapter: geo.lm2:527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-527)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -488,15 +488,15 @@ CUTE_C2_API int c2CastRay ( c2Ray A , const void * B , const c2x * bx , C2_TYPE 
 
 **Native result:** `int`.
 
-**Call shape [`c2CastRay`](../geo.lm2#L710):**
+**Call shape [`c2CastRay`](../geo.lm2#L709):**
 
 ```lm2
 geo.collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
 ```
 
-**Implementation in header:** [cute_c2.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-637) · [LMX adapter: geo.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-696)
+**Implementation in header:** [cute_c2.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-637) · [LMX adapter: geo.lm2:695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-695)
 
-Source: [cute_c2.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-429) · [LMX adapter: geo.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-696)
+Source: [cute_c2.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-429) · [LMX adapter: geo.lm2:695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-695)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -519,15 +519,15 @@ CUTE_C2_API int c2CircletoAABB ( c2Circle A , c2AABB B )
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoAABB`](../geo.lm2#L554):**
+**Call shape [`c2CircletoAABB`](../geo.lm2#L553):**
 
 ```lm2
 geo.collision\cute_c2\c2CircletoAABB(input_A input_B)
 ```
 
-**Implementation in header:** [cute_c2.h:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1367) · [LMX adapter: geo.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-546)
+**Implementation in header:** [cute_c2.h:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1367) · [LMX adapter: geo.lm2:545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-545)
 
-Source: [cute_c2.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-287) · [LMX adapter: geo.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-546)
+Source: [cute_c2.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-287) · [LMX adapter: geo.lm2:545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-545)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -549,15 +549,15 @@ CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoAABBManifold`](../geo.lm2#L568):**
+**Call shape [`c2CircletoAABBManifold`](../geo.lm2#L567):**
 
 ```lm2
 geo.collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1708) · [LMX adapter: geo.lm2:559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-559)
+**Implementation in header:** [cute_c2.h:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1708) · [LMX adapter: geo.lm2:558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-558)
 
-Source: [cute_c2.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-312) · [LMX adapter: geo.lm2:559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-559)
+Source: [cute_c2.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-312) · [LMX adapter: geo.lm2:558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-558)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -582,7 +582,7 @@ CUTE_C2_API int c2CircletoCapsule ( c2Circle A , c2Capsule B )
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoCapsule`](../geo.lm2#L582):**
+**Call shape [`c2CircletoCapsule`](../geo.lm2#L581):**
 
 ```lm2
 geo.collision\cute_c2\c2CircletoCapsule(input_A input_B)
@@ -601,9 +601,9 @@ int:
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
-**Implementation in header:** [cute_c2.h:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1402) · [LMX adapter: geo.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-573)
+**Implementation in header:** [cute_c2.h:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1402) · [LMX adapter: geo.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-572)
 
-Source: [cute_c2.h:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1401) · [LMX adapter: geo.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-573) · [cute_c2.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-288) · [LMX adapter: geo.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-573)
+Source: [cute_c2.h:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1401) · [LMX adapter: geo.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-572) · [cute_c2.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-288) · [LMX adapter: geo.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-572)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -625,15 +625,15 @@ CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifo
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoCapsuleManifold`](../geo.lm2#L596):**
+**Call shape [`c2CircletoCapsuleManifold`](../geo.lm2#L595):**
 
 ```lm2
 geo.collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1765) · [LMX adapter: geo.lm2:587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-587)
+**Implementation in header:** [cute_c2.h:1765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1765) · [LMX adapter: geo.lm2:586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-586)
 
-Source: [cute_c2.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-313) · [LMX adapter: geo.lm2:587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-587)
+Source: [cute_c2.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-313) · [LMX adapter: geo.lm2:586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-586)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -658,15 +658,15 @@ CUTE_C2_API int c2CircletoCircle ( c2Circle A , c2Circle B )
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoCircle`](../geo.lm2#L198):**
+**Call shape [`c2CircletoCircle`](../geo.lm2#L197):**
 
 ```lm2
 geo.collision\cute_c2\c2CircletoCircle(input_A input_B)
 ```
 
-**Implementation in header:** [cute_c2.h:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1358) · [LMX adapter: geo.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-190)
+**Implementation in header:** [cute_c2.h:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1358) · [LMX adapter: geo.lm2:189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-189)
 
-Source: [cute_c2.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-284) · [LMX adapter: geo.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-190) · [cute_c2.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-286) · [LMX adapter: geo.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-190)
+Source: [cute_c2.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-284) · [LMX adapter: geo.lm2:189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-189) · [cute_c2.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-286) · [LMX adapter: geo.lm2:189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-189)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -690,13 +690,13 @@ MoreSystemsCircleContact:
         b\p\x := 1.5
         b\p\y := 0
         b\r := 1
-        Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b))
+        standard.assert(geo.collision\cute_c2\c2CircletoCircle(a b))
         geo.collision\cute_c2\c2CircletoCircleManifold(a b @contact)
-        Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
-        Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
+        standard.assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
+        standard.assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
         b\p\x := 3
-        Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
-        Standard\puts("circle penetration = 0.5; moved circles are disjoint")
+        standard.assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
+        standard.puts("circle penetration = 0.5; moved circles are disjoint")
         return: 0
 ```
 
@@ -724,15 +724,15 @@ CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoCircleManifold`](../geo.lm2#L612):**
+**Call shape [`c2CircletoCircleManifold`](../geo.lm2#L611):**
 
 ```lm2
 geo.collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1691) · [LMX adapter: geo.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-601)
+**Implementation in header:** [cute_c2.h:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1691) · [LMX adapter: geo.lm2:600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-600)
 
-Source: [cute_c2.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-306) · [LMX adapter: geo.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-601) · [cute_c2.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-311) · [LMX adapter: geo.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-601)
+Source: [cute_c2.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-306) · [LMX adapter: geo.lm2:600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-600) · [cute_c2.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-311) · [LMX adapter: geo.lm2:600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-600)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -756,15 +756,15 @@ CUTE_C2_API int c2CircletoPoly ( c2Circle A , const c2Poly * B , const c2x * bx 
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoPoly`](../geo.lm2#L629):**
+**Call shape [`c2CircletoPoly`](../geo.lm2#L628):**
 
 ```lm2
 geo.collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
 ```
 
-**Implementation in header:** [cute_c2.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1441) · [LMX adapter: geo.lm2:617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-617)
+**Implementation in header:** [cute_c2.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1441) · [LMX adapter: geo.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-616)
 
-Source: [cute_c2.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-292) · [LMX adapter: geo.lm2:617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-617)
+Source: [cute_c2.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-292) · [LMX adapter: geo.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-616)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -787,15 +787,15 @@ CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const 
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoPolyManifold`](../geo.lm2#L647):**
+**Call shape [`c2CircletoPolyManifold`](../geo.lm2#L646):**
 
 ```lm2
 geo.collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1879) · [LMX adapter: geo.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-634)
+**Implementation in header:** [cute_c2.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1879) · [LMX adapter: geo.lm2:633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-633)
 
-Source: [cute_c2.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-317) · [LMX adapter: geo.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-634)
+Source: [cute_c2.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-317) · [LMX adapter: geo.lm2:633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-633)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -819,15 +819,15 @@ C2_INLINE c2v c2Clampv ( c2v a , c2v lo , c2v hi )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Clampv`](../geo.lm2#L305):**
+**Call shape [`c2Clampv`](../geo.lm2#L304):**
 
 ```lm2
 geo.collision\cute_c2\c2Clampv(input_a input_lo input_hi)
 ```
 
-**Implementation in header:** [cute_c2.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-298)
+**Implementation in header:** [cute_c2.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-297)
 
-Source: [cute_c2.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-298)
+Source: [cute_c2.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-297)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -853,15 +853,15 @@ CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , c
 
 **Native result:** `void`.
 
-**Call shape [`c2Collide`](../geo.lm2#L987):**
+**Call shape [`c2Collide`](../geo.lm2#L986):**
 
 ```lm2
 geo.collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-589) · [LMX adapter: geo.lm2:968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-968)
+**Implementation in header:** [cute_c2.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-589) · [LMX adapter: geo.lm2:967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-967)
 
-Source: [cute_c2.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-428) · [LMX adapter: geo.lm2:968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-968)
+Source: [cute_c2.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-428) · [LMX adapter: geo.lm2:967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-967)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -890,15 +890,15 @@ CUTE_C2_API int c2Collided ( const void * A , const c2x * ax , C2_TYPE typeA , c
 
 **Native result:** `int`.
 
-**Call shape [`c2Collided`](../geo.lm2#L1014):**
+**Call shape [`c2Collided`](../geo.lm2#L1013):**
 
 ```lm2
 geo.collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
 ```
 
-**Implementation in header:** [cute_c2.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-536) · [LMX adapter: geo.lm2:992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-992)
+**Implementation in header:** [cute_c2.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-536) · [LMX adapter: geo.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-991)
 
-Source: [cute_c2.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-423) · [LMX adapter: geo.lm2:992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-992) · [cute_c2.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-427) · [LMX adapter: geo.lm2:992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-992)
+Source: [cute_c2.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-423) · [LMX adapter: geo.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-991) · [cute_c2.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-427) · [LMX adapter: geo.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-991)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -921,15 +921,15 @@ C2_INLINE float c2Det2 ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Det2`](../geo.lm2#L368):**
+**Call shape [`c2Det2`](../geo.lm2#L367):**
 
 ```lm2
 geo.collision\cute_c2\c2Det2(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-362)
+**Implementation in header:** [cute_c2.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-361)
 
-Source: [cute_c2.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-362)
+Source: [cute_c2.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-361)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -952,15 +952,15 @@ C2_INLINE float c2Dist ( c2h h , c2v p )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Dist`](../geo.lm2#L751):**
+**Call shape [`c2Dist`](../geo.lm2#L750):**
 
 ```lm2
 geo.collision\cute_c2\c2Dist(input_h input_p)
 ```
 
-**Implementation in header:** [cute_c2.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-744)
+**Implementation in header:** [cute_c2.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-743)
 
-Source: [cute_c2.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-744)
+Source: [cute_c2.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-743)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -983,15 +983,15 @@ C2_INLINE c2v c2Div ( c2v a , float b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Div`](../geo.lm2#L840):**
+**Call shape [`c2Div`](../geo.lm2#L839):**
 
 ```lm2
 geo.collision\cute_c2\c2Div(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-833)
+**Implementation in header:** [cute_c2.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-832)
 
-Source: [cute_c2.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-833)
+Source: [cute_c2.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-832)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1014,7 +1014,7 @@ C2_INLINE float c2Dot ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Dot`](../geo.lm2#L374):**
+**Call shape [`c2Dot`](../geo.lm2#L373):**
 
 ```lm2
 geo.collision\cute_c2\c2Dot(input_a input_b)
@@ -1031,9 +1031,9 @@ float: observed := geo.collision\cute_c2\c2Dot(a b), difference := observed - re
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
-**Implementation in header:** [cute_c2.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-464) · [LMX adapter: geo.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-362)
+**Implementation in header:** [cute_c2.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-464) · [LMX adapter: geo.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-361)
 
-Source: [cute_c2.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-464) · [LMX adapter: geo.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-362)
+Source: [cute_c2.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-464) · [LMX adapter: geo.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-361)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1067,7 +1067,7 @@ CUTE_C2_API float c2GJK ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , 
 
 **Native result:** `float`.
 
-**Call shape [`c2GJK`](../geo.lm2#L963):**
+**Call shape [`c2GJK`](../geo.lm2#L962):**
 
 ```lm2
 geo.collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
@@ -1093,9 +1093,9 @@ cute c2 function, and simply render the geometry larger on-screen by scaling it 
 
 </details>
 
-**Implementation in header:** [cute_c2.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-901) · [LMX adapter: geo.lm2:933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-933)
+**Implementation in header:** [cute_c2.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-901) · [LMX adapter: geo.lm2:932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-932)
 
-Source: [cute_c2.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-342) · [LMX adapter: geo.lm2:933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-933) · [cute_c2.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-358) · [LMX adapter: geo.lm2:933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-933)
+Source: [cute_c2.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-342) · [LMX adapter: geo.lm2:932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-932) · [cute_c2.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-358) · [LMX adapter: geo.lm2:932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-932)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1117,15 +1117,15 @@ C2_INLINE float c2Hmax ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Hmax`](../geo.lm2#L314):**
+**Call shape [`c2Hmax`](../geo.lm2#L313):**
 
 ```lm2
 geo.collision\cute_c2\c2Hmax(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
+**Implementation in header:** [cute_c2.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-308)
 
-Source: [cute_c2.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
+Source: [cute_c2.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-308)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1147,15 +1147,15 @@ C2_INLINE float c2Hmin ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Hmin`](../geo.lm2#L319):**
+**Call shape [`c2Hmin`](../geo.lm2#L318):**
 
 ```lm2
 geo.collision\cute_c2\c2Hmin(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
+**Implementation in header:** [cute_c2.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-308)
 
-Source: [cute_c2.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
+Source: [cute_c2.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-308)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1180,15 +1180,15 @@ CUTE_C2_API int c2Hull ( c2v * verts , int count )
 
 **Native result:** `int`.
 
-**Call shape [`c2Hull`](../geo.lm2#L1054):**
+**Call shape [`c2Hull`](../geo.lm2#L1053):**
 
 ```lm2
 geo.collision\cute_c2\c2Hull(input_verts input_count)
 ```
 
-**Implementation in header:** [cute_c2.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1195) · [LMX adapter: geo.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1045)
+**Implementation in header:** [cute_c2.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1195) · [LMX adapter: geo.lm2:1044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1044)
 
-Source: [cute_c2.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-415) · [LMX adapter: geo.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1045) · [cute_c2.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-417) · [LMX adapter: geo.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1045)
+Source: [cute_c2.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-415) · [LMX adapter: geo.lm2:1044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1044) · [cute_c2.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-417) · [LMX adapter: geo.lm2:1044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1044)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1212,7 +1212,7 @@ CUTE_C2_API void c2Inflate ( void * shape , C2_TYPE type , float skin_factor )
 
 **Native result:** `void`.
 
-**Call shape [`c2Inflate`](../geo.lm2#L1040):**
+**Call shape [`c2Inflate`](../geo.lm2#L1039):**
 
 ```lm2
 geo.collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
@@ -1234,9 +1234,9 @@ appropriately small skin factor, for example 1.0e-6f.
 
 </details>
 
-**Implementation in header:** [cute_c2.h:1326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1326) · [LMX adapter: geo.lm2:1031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1031)
+**Implementation in header:** [cute_c2.h:1326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1326) · [LMX adapter: geo.lm2:1030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1030)
 
-Source: [cute_c2.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-401) · [LMX adapter: geo.lm2:1031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1031) · [cute_c2.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-413) · [LMX adapter: geo.lm2:1031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1031)
+Source: [cute_c2.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-401) · [LMX adapter: geo.lm2:1030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1030) · [cute_c2.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-413) · [LMX adapter: geo.lm2:1030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1030)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1261,15 +1261,15 @@ C2_INLINE c2v c2Intersect ( c2v a , c2v b , float da , float db )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Intersect`](../geo.lm2#L828):**
+**Call shape [`c2Intersect`](../geo.lm2#L827):**
 
 ```lm2
 geo.collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
 ```
 
-**Implementation in header:** [cute_c2.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-819)
+**Implementation in header:** [cute_c2.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-818)
 
-Source: [cute_c2.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-819)
+Source: [cute_c2.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-818)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1291,15 +1291,15 @@ C2_INLINE float c2Len ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Len`](../geo.lm2#L324):**
+**Call shape [`c2Len`](../geo.lm2#L323):**
 
 ```lm2
 geo.collision\cute_c2\c2Len(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
+**Implementation in header:** [cute_c2.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-308)
 
-Source: [cute_c2.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
+Source: [cute_c2.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-308)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1323,15 +1323,15 @@ C2_INLINE c2v c2Lerp ( c2v a , c2v b , float t )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Lerp`](../geo.lm2#L814):**
+**Call shape [`c2Lerp`](../geo.lm2#L813):**
 
 ```lm2
 geo.collision\cute_c2\c2Lerp(input_a input_b input_t)
 ```
 
-**Implementation in header:** [cute_c2.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-806)
+**Implementation in header:** [cute_c2.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-805)
 
-Source: [cute_c2.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-806)
+Source: [cute_c2.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-805)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1353,15 +1353,15 @@ CUTE_C2_API void c2MakePoly ( c2Poly * p )
 
 **Native result:** `void`.
 
-**Call shape [`c2MakePoly`](../geo.lm2#L1150):**
+**Call shape [`c2MakePoly`](../geo.lm2#L1149):**
 
 ```lm2
 geo.collision\cute_c2\c2MakePoly(input_p)
 ```
 
-**Implementation in header:** [cute_c2.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1261) · [LMX adapter: geo.lm2:1145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1145)
+**Implementation in header:** [cute_c2.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1261) · [LMX adapter: geo.lm2:1144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1144)
 
-Source: [cute_c2.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-420) · [LMX adapter: geo.lm2:1145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1145) · [cute_c2.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-421) · [LMX adapter: geo.lm2:1145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1145)
+Source: [cute_c2.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-420) · [LMX adapter: geo.lm2:1144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1144) · [cute_c2.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-421) · [LMX adapter: geo.lm2:1144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1144)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1384,15 +1384,15 @@ C2_INLINE c2v c2Maxv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Maxv`](../geo.lm2#L340):**
+**Call shape [`c2Maxv`](../geo.lm2#L339):**
 
 ```lm2
 geo.collision\cute_c2\c2Maxv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
+**Implementation in header:** [cute_c2.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-327)
 
-Source: [cute_c2.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
+Source: [cute_c2.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-327)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1415,15 +1415,15 @@ C2_INLINE c2v c2Minv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Minv`](../geo.lm2#L346):**
+**Call shape [`c2Minv`](../geo.lm2#L345):**
 
 ```lm2
 geo.collision\cute_c2\c2Minv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
+**Implementation in header:** [cute_c2.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-327)
 
-Source: [cute_c2.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
+Source: [cute_c2.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-327)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1446,15 +1446,15 @@ C2_INLINE c2m c2Mulmm ( c2m a , c2m b )
 
 **Native result:** `C2_INLINE c2m`.
 
-**Call shape [`c2Mulmm`](../geo.lm2#L220):**
+**Call shape [`c2Mulmm`](../geo.lm2#L219):**
 
 ```lm2
 geo.collision\cute_c2\c2Mulmm(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
+**Implementation in header:** [cute_c2.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-213)
 
-Source: [cute_c2.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
+Source: [cute_c2.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-213)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1477,15 +1477,15 @@ C2_INLINE c2m c2MulmmT ( c2m a , c2m b )
 
 **Native result:** `C2_INLINE c2m`.
 
-**Call shape [`c2MulmmT`](../geo.lm2#L226):**
+**Call shape [`c2MulmmT`](../geo.lm2#L225):**
 
 ```lm2
 geo.collision\cute_c2\c2MulmmT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
+**Implementation in header:** [cute_c2.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-213)
 
-Source: [cute_c2.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
+Source: [cute_c2.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-213)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1508,15 +1508,15 @@ C2_INLINE c2v c2Mulmv ( c2m a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulmv`](../geo.lm2#L763):**
+**Call shape [`c2Mulmv`](../geo.lm2#L762):**
 
 ```lm2
 geo.collision\cute_c2\c2Mulmv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-756)
+**Implementation in header:** [cute_c2.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-755)
 
-Source: [cute_c2.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-756)
+Source: [cute_c2.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-755)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1539,15 +1539,15 @@ C2_INLINE c2v c2MulmvT ( c2m a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2MulmvT`](../geo.lm2#L769):**
+**Call shape [`c2MulmvT`](../geo.lm2#L768):**
 
 ```lm2
 geo.collision\cute_c2\c2MulmvT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-756)
+**Implementation in header:** [cute_c2.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-755)
 
-Source: [cute_c2.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-756)
+Source: [cute_c2.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-755)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1570,15 +1570,15 @@ C2_INLINE c2r c2Mulrr ( c2r a , c2r b )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2Mulrr`](../geo.lm2#L238):**
+**Call shape [`c2Mulrr`](../geo.lm2#L237):**
 
 ```lm2
 geo.collision\cute_c2\c2Mulrr(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-231)
+**Implementation in header:** [cute_c2.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-230)
 
-Source: [cute_c2.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-231)
+Source: [cute_c2.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-230)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1601,15 +1601,15 @@ C2_INLINE c2r c2MulrrT ( c2r a , c2r b )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2MulrrT`](../geo.lm2#L245):**
+**Call shape [`c2MulrrT`](../geo.lm2#L244):**
 
 ```lm2
 geo.collision\cute_c2\c2MulrrT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-231)
+**Implementation in header:** [cute_c2.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-230)
 
-Source: [cute_c2.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-231)
+Source: [cute_c2.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-230)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1632,15 +1632,15 @@ C2_INLINE c2v c2Mulrv ( c2r a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulrv`](../geo.lm2#L782):**
+**Call shape [`c2Mulrv`](../geo.lm2#L781):**
 
 ```lm2
 geo.collision\cute_c2\c2Mulrv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-774)
+**Implementation in header:** [cute_c2.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-773)
 
-Source: [cute_c2.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-774)
+Source: [cute_c2.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-773)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1663,15 +1663,15 @@ C2_INLINE c2v c2MulrvT ( c2r a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2MulrvT`](../geo.lm2#L789):**
+**Call shape [`c2MulrvT`](../geo.lm2#L788):**
 
 ```lm2
 geo.collision\cute_c2\c2MulrvT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-774)
+**Implementation in header:** [cute_c2.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-773)
 
-Source: [cute_c2.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-774)
+Source: [cute_c2.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-773)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1694,15 +1694,15 @@ C2_INLINE c2v c2Mulvs ( c2v a , float b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulvs`](../geo.lm2#L846):**
+**Call shape [`c2Mulvs`](../geo.lm2#L845):**
 
 ```lm2
 geo.collision\cute_c2\c2Mulvs(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-833)
+**Implementation in header:** [cute_c2.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-832)
 
-Source: [cute_c2.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-833)
+Source: [cute_c2.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-832)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1725,15 +1725,15 @@ C2_INLINE c2v c2Mulvv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulvv`](../geo.lm2#L352):**
+**Call shape [`c2Mulvv`](../geo.lm2#L351):**
 
 ```lm2
 geo.collision\cute_c2\c2Mulvv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
+**Implementation in header:** [cute_c2.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-327)
 
-Source: [cute_c2.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
+Source: [cute_c2.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-327)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1756,15 +1756,15 @@ C2_INLINE c2h c2Mulxh ( c2x a , c2h b )
 
 **Native result:** `C2_INLINE c2h`.
 
-**Call shape [`c2Mulxh`](../geo.lm2#L870):**
+**Call shape [`c2Mulxh`](../geo.lm2#L869):**
 
 ```lm2
 geo.collision\cute_c2\c2Mulxh(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
+**Implementation in header:** [cute_c2.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-861)
 
-Source: [cute_c2.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
+Source: [cute_c2.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-861)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1787,15 +1787,15 @@ C2_INLINE c2h c2MulxhT ( c2x a , c2h b )
 
 **Native result:** `C2_INLINE c2h`.
 
-**Call shape [`c2MulxhT`](../geo.lm2#L877):**
+**Call shape [`c2MulxhT`](../geo.lm2#L876):**
 
 ```lm2
 geo.collision\cute_c2\c2MulxhT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
+**Implementation in header:** [cute_c2.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-861)
 
-Source: [cute_c2.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
+Source: [cute_c2.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-861)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1818,15 +1818,15 @@ C2_INLINE c2v c2Mulxv ( c2x a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulxv`](../geo.lm2#L890):**
+**Call shape [`c2Mulxv`](../geo.lm2#L889):**
 
 ```lm2
 geo.collision\cute_c2\c2Mulxv(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-882)
+**Implementation in header:** [cute_c2.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-881)
 
-Source: [cute_c2.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-882)
+Source: [cute_c2.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-881)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1849,15 +1849,15 @@ C2_INLINE c2v c2MulxvT ( c2x a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2MulxvT`](../geo.lm2#L897):**
+**Call shape [`c2MulxvT`](../geo.lm2#L896):**
 
 ```lm2
 geo.collision\cute_c2\c2MulxvT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-882)
+**Implementation in header:** [cute_c2.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-881)
 
-Source: [cute_c2.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-882)
+Source: [cute_c2.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-881)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1880,15 +1880,15 @@ C2_INLINE c2x c2Mulxx ( c2x a , c2x b )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2Mulxx`](../geo.lm2#L386):**
+**Call shape [`c2Mulxx`](../geo.lm2#L385):**
 
 ```lm2
 geo.collision\cute_c2\c2Mulxx(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
+**Implementation in header:** [cute_c2.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-378)
 
-Source: [cute_c2.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
+Source: [cute_c2.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-378)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1911,15 +1911,15 @@ C2_INLINE c2x c2MulxxT ( c2x a , c2x b )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2MulxxT`](../geo.lm2#L393):**
+**Call shape [`c2MulxxT`](../geo.lm2#L392):**
 
 ```lm2
 geo.collision\cute_c2\c2MulxxT(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
+**Implementation in header:** [cute_c2.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-378)
 
-Source: [cute_c2.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
+Source: [cute_c2.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-378)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1941,15 +1941,15 @@ C2_INLINE c2v c2Neg ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Neg`](../geo.lm2#L279):**
+**Call shape [`c2Neg`](../geo.lm2#L278):**
 
 ```lm2
 geo.collision\cute_c2\c2Neg(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+**Implementation in header:** [cute_c2.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
-Source: [cute_c2.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+Source: [cute_c2.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -1971,15 +1971,15 @@ C2_INLINE c2v c2Norm ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Norm`](../geo.lm2#L284):**
+**Call shape [`c2Norm`](../geo.lm2#L283):**
 
 ```lm2
 geo.collision\cute_c2\c2Norm(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+**Implementation in header:** [cute_c2.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
-Source: [cute_c2.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+Source: [cute_c2.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2001,15 +2001,15 @@ CUTE_C2_API void c2Norms ( c2v * verts , c2v * norms , int count )
 
 **Native result:** `void`.
 
-**Call shape [`c2Norms`](../geo.lm2#L1077):**
+**Call shape [`c2Norms`](../geo.lm2#L1076):**
 
 ```lm2
 geo.collision\cute_c2\c2Norms(input_verts input_norms input_count)
 ```
 
-**Implementation in header:** [cute_c2.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1250) · [LMX adapter: geo.lm2:1070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1070)
+**Implementation in header:** [cute_c2.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1250) · [LMX adapter: geo.lm2:1069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1069)
 
-Source: [cute_c2.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-418) · [LMX adapter: geo.lm2:1070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1070)
+Source: [cute_c2.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-418) · [LMX adapter: geo.lm2:1069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1069)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2033,15 +2033,15 @@ C2_INLINE c2v c2Origin ( c2h h )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Origin`](../geo.lm2#L209):**
+**Call shape [`c2Origin`](../geo.lm2#L208):**
 
 ```lm2
 geo.collision\cute_c2\c2Origin(input_h)
 ```
 
-**Implementation in header:** [cute_c2.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-203)
+**Implementation in header:** [cute_c2.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-202)
 
-Source: [cute_c2.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-513) · [LMX adapter: geo.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-203) · [cute_c2.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-203)
+Source: [cute_c2.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-513) · [LMX adapter: geo.lm2:202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-202) · [cute_c2.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-202)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2065,15 +2065,15 @@ C2_INLINE int c2Parallel ( c2v a , c2v b , float kTol )
 
 **Native result:** `C2_INLINE int`.
 
-**Call shape [`c2Parallel`](../geo.lm2#L802):**
+**Call shape [`c2Parallel`](../geo.lm2#L801):**
 
 ```lm2
 geo.collision\cute_c2\c2Parallel(input_a input_b input_kTol)
 ```
 
-**Implementation in header:** [cute_c2.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-794)
+**Implementation in header:** [cute_c2.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-793)
 
-Source: [cute_c2.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-794)
+Source: [cute_c2.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-793)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2098,15 +2098,15 @@ CUTE_C2_API int c2PolytoPoly ( const c2Poly * A , const c2x * ax , const c2Poly 
 
 **Native result:** `int`.
 
-**Call shape [`c2PolytoPoly`](../geo.lm2#L1097):**
+**Call shape [`c2PolytoPoly`](../geo.lm2#L1096):**
 
 ```lm2
 geo.collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
 ```
 
-**Implementation in header:** [cute_c2.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1459) · [LMX adapter: geo.lm2:1082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1082)
+**Implementation in header:** [cute_c2.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1459) · [LMX adapter: geo.lm2:1081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1081)
 
-Source: [cute_c2.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-295) · [LMX adapter: geo.lm2:1082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1082)
+Source: [cute_c2.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-295) · [LMX adapter: geo.lm2:1081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1081)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2132,15 +2132,15 @@ CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , cons
 
 **Native result:** `void`.
 
-**Call shape [`c2PolytoPolyManifold`](../geo.lm2#L1122):**
+**Call shape [`c2PolytoPolyManifold`](../geo.lm2#L1121):**
 
 ```lm2
 geo.collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
 ```
 
-**Implementation in header:** [cute_c2.h:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2195) · [LMX adapter: geo.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1102)
+**Implementation in header:** [cute_c2.h:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2195) · [LMX adapter: geo.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1101)
 
-Source: [cute_c2.h:2187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2187) · [LMX adapter: geo.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1102) · [cute_c2.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-320) · [LMX adapter: geo.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1102)
+Source: [cute_c2.h:2187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2187) · [LMX adapter: geo.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1101) · [cute_c2.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-320) · [LMX adapter: geo.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1101)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2163,7 +2163,7 @@ C2_INLINE c2v c2Project ( c2h h , c2v p )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Project`](../geo.lm2#L740):**
+**Call shape [`c2Project`](../geo.lm2#L739):**
 
 ```lm2
 geo.collision\cute_c2\c2Project(input_h input_p)
@@ -2185,9 +2185,9 @@ ReadC2Project:
 
 Calling `run` yields a `c2v` value that another method of the same input type can receive.
 
-**Implementation in header:** [cute_c2.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-516) · [LMX adapter: geo.lm2:733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-733)
+**Implementation in header:** [cute_c2.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-516) · [LMX adapter: geo.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-732)
 
-Source: [cute_c2.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-516) · [LMX adapter: geo.lm2:733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-733)
+Source: [cute_c2.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-516) · [LMX adapter: geo.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-732)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2211,15 +2211,15 @@ CUTE_C2_API int c2RaytoAABB ( c2Ray A , c2AABB B , c2Raycast * out )
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoAABB`](../geo.lm2#L661):**
+**Call shape [`c2RaytoAABB`](../geo.lm2#L660):**
 
 ```lm2
 geo.collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
 ```
 
-**Implementation in header:** [cute_c2.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1502) · [LMX adapter: geo.lm2:652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-652)
+**Implementation in header:** [cute_c2.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1502) · [LMX adapter: geo.lm2:651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-651)
 
-Source: [cute_c2.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-302) · [LMX adapter: geo.lm2:652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-652)
+Source: [cute_c2.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-302) · [LMX adapter: geo.lm2:651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-651)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2243,15 +2243,15 @@ CUTE_C2_API int c2RaytoCapsule ( c2Ray A , c2Capsule B , c2Raycast * out )
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoCapsule`](../geo.lm2#L675):**
+**Call shape [`c2RaytoCapsule`](../geo.lm2#L674):**
 
 ```lm2
 geo.collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
 ```
 
-**Implementation in header:** [cute_c2.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1581) · [LMX adapter: geo.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-666)
+**Implementation in header:** [cute_c2.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1581) · [LMX adapter: geo.lm2:665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-665)
 
-Source: [cute_c2.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-303) · [LMX adapter: geo.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-666)
+Source: [cute_c2.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-303) · [LMX adapter: geo.lm2:665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-665)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2277,15 +2277,15 @@ CUTE_C2_API int c2RaytoCircle ( c2Ray A , c2Circle B , c2Raycast * out )
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoCircle`](../geo.lm2#L691):**
+**Call shape [`c2RaytoCircle`](../geo.lm2#L690):**
 
 ```lm2
 geo.collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
 ```
 
-**Implementation in header:** [cute_c2.h:1465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1465) · [LMX adapter: geo.lm2:680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-680)
+**Implementation in header:** [cute_c2.h:1465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1465) · [LMX adapter: geo.lm2:679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-679)
 
-Source: [cute_c2.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-297) · [LMX adapter: geo.lm2:680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-680) · [cute_c2.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-301) · [LMX adapter: geo.lm2:680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-680)
+Source: [cute_c2.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-297) · [LMX adapter: geo.lm2:679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-679) · [cute_c2.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-301) · [LMX adapter: geo.lm2:679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-679)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2310,15 +2310,15 @@ CUTE_C2_API int c2RaytoPoly ( c2Ray A , const c2Poly * B , const c2x * bx_ptr , 
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoPoly`](../geo.lm2#L728):**
+**Call shape [`c2RaytoPoly`](../geo.lm2#L727):**
 
 ```lm2
 geo.collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
 ```
 
-**Implementation in header:** [cute_c2.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1654) · [LMX adapter: geo.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-715)
+**Implementation in header:** [cute_c2.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1654) · [LMX adapter: geo.lm2:714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-714)
 
-Source: [cute_c2.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-304) · [LMX adapter: geo.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-715)
+Source: [cute_c2.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-304) · [LMX adapter: geo.lm2:714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-714)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2342,15 +2342,15 @@ C2_INLINE c2r c2Rot ( float radians )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2Rot`](../geo.lm2#L404):**
+**Call shape [`c2Rot`](../geo.lm2#L403):**
 
 ```lm2
 geo.collision\cute_c2\c2Rot(input_radians)
 ```
 
-**Implementation in header:** [cute_c2.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-398)
+**Implementation in header:** [cute_c2.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-397)
 
-Source: [cute_c2.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-490) · [LMX adapter: geo.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-398) · [cute_c2.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-398)
+Source: [cute_c2.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-490) · [LMX adapter: geo.lm2:397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-397) · [cute_c2.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-397)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2370,15 +2370,15 @@ C2_INLINE c2r c2RotIdentity ( void )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2RotIdentity`](../geo.lm2#L1131):**
+**Call shape [`c2RotIdentity`](../geo.lm2#L1130):**
 
 ```lm2
 geo.collision\cute_c2\c2RotIdentity()
 ```
 
-**Implementation in header:** [cute_c2.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1126)
+**Implementation in header:** [cute_c2.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1125)
 
-Source: [cute_c2.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1126)
+Source: [cute_c2.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1125)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2400,15 +2400,15 @@ C2_INLINE c2v c2RotX ( c2r r )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2RotX`](../geo.lm2#L254):**
+**Call shape [`c2RotX`](../geo.lm2#L253):**
 
 ```lm2
 geo.collision\cute_c2\c2RotX(input_r)
 ```
 
-**Implementation in header:** [cute_c2.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-249)
+**Implementation in header:** [cute_c2.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-248)
 
-Source: [cute_c2.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-249)
+Source: [cute_c2.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-248)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2430,15 +2430,15 @@ C2_INLINE c2v c2RotY ( c2r r )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2RotY`](../geo.lm2#L259):**
+**Call shape [`c2RotY`](../geo.lm2#L258):**
 
 ```lm2
 geo.collision\cute_c2\c2RotY(input_r)
 ```
 
-**Implementation in header:** [cute_c2.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-249)
+**Implementation in header:** [cute_c2.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-248)
 
-Source: [cute_c2.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-249)
+Source: [cute_c2.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-248)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2460,15 +2460,15 @@ C2_INLINE c2v c2SafeNorm ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2SafeNorm`](../geo.lm2#L289):**
+**Call shape [`c2SafeNorm`](../geo.lm2#L288):**
 
 ```lm2
 geo.collision\cute_c2\c2SafeNorm(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+**Implementation in header:** [cute_c2.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
-Source: [cute_c2.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+Source: [cute_c2.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2490,15 +2490,15 @@ C2_INLINE void c2SinCos ( float radians , float * s , float * c )
 
 **Native result:** `C2_INLINE void`.
 
-**Call shape [`c2SinCos`](../geo.lm2#L1026):**
+**Call shape [`c2SinCos`](../geo.lm2#L1025):**
 
 ```lm2
 geo.collision\cute_c2\c2SinCos(input_radians input_s input_c)
 ```
 
-**Implementation in header:** [cute_c2.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1019)
+**Implementation in header:** [cute_c2.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1018)
 
-Source: [cute_c2.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1019)
+Source: [cute_c2.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1018)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2520,15 +2520,15 @@ C2_INLINE c2v c2Skew ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Skew`](../geo.lm2#L294):**
+**Call shape [`c2Skew`](../geo.lm2#L293):**
 
 ```lm2
 geo.collision\cute_c2\c2Skew(input_a)
 ```
 
-**Implementation in header:** [cute_c2.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+**Implementation in header:** [cute_c2.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
-Source: [cute_c2.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
+Source: [cute_c2.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-263)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2551,15 +2551,15 @@ C2_INLINE c2v c2Sub ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Sub`](../geo.lm2#L358):**
+**Call shape [`c2Sub`](../geo.lm2#L357):**
 
 ```lm2
 geo.collision\cute_c2\c2Sub(input_a input_b)
 ```
 
-**Implementation in header:** [cute_c2.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
+**Implementation in header:** [cute_c2.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-327)
 
-Source: [cute_c2.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
+Source: [cute_c2.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-327)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2591,7 +2591,7 @@ CUTE_C2_API c2TOIResult c2TOI ( const void * A , C2_TYPE typeA , const c2x * ax_
 
 **Native result:** `c2TOIResult`.
 
-**Call shape [`c2TOI`](../geo.lm2#L928):**
+**Call shape [`c2TOI`](../geo.lm2#L927):**
 
 ```lm2
 geo.collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
@@ -2634,9 +2634,9 @@ See the function `c2Inflate` for some more details.
 
 </details>
 
-**Implementation in header:** [cute_c2.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1088) · [LMX adapter: geo.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-902)
+**Implementation in header:** [cute_c2.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1088) · [LMX adapter: geo.lm2:901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-901)
 
-Source: [cute_c2.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-370) · [LMX adapter: geo.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-902) · [cute_c2.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-399) · [LMX adapter: geo.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-902)
+Source: [cute_c2.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-370) · [LMX adapter: geo.lm2:901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-901) · [cute_c2.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-399) · [LMX adapter: geo.lm2:901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-901)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2659,15 +2659,15 @@ C2_INLINE c2x c2Transform ( c2v p , float radians )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2Transform`](../geo.lm2#L857):**
+**Call shape [`c2Transform`](../geo.lm2#L856):**
 
 ```lm2
 geo.collision\cute_c2\c2Transform(input_p input_radians)
 ```
 
-**Implementation in header:** [cute_c2.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-850)
+**Implementation in header:** [cute_c2.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-849)
 
-Source: [cute_c2.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-850)
+Source: [cute_c2.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-849)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2692,7 +2692,7 @@ C2_INLINE c2v c2V ( float x , float y )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2V`](../geo.lm2#L417):**
+**Call shape [`c2V`](../geo.lm2#L416):**
 
 ```lm2
 geo.collision\cute_c2\c2V(input_x input_y)
@@ -2710,9 +2710,9 @@ vector ops
 
 </details>
 
-**Implementation in header:** [cute_c2.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-461) · [LMX adapter: geo.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-408)
+**Implementation in header:** [cute_c2.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-461) · [LMX adapter: geo.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-407)
 
-Source: [cute_c2.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-450) · [LMX adapter: geo.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-408) · [cute_c2.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-461) · [LMX adapter: geo.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-408)
+Source: [cute_c2.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-450) · [LMX adapter: geo.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-407) · [cute_c2.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-461) · [LMX adapter: geo.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-407)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
@@ -2734,14 +2734,14 @@ C2_INLINE c2x c2xIdentity ( void )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2xIdentity`](../geo.lm2#L1140):**
+**Call shape [`c2xIdentity`](../geo.lm2#L1139):**
 
 ```lm2
 geo.collision\cute_c2\c2xIdentity()
 ```
 
-**Implementation in header:** [cute_c2.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1134)
+**Implementation in header:** [cute_c2.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1133)
 
-Source: [cute_c2.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-505) · [LMX adapter: geo.lm2:1134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1134) · [cute_c2.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1134)
+Source: [cute_c2.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-505) · [LMX adapter: geo.lm2:1133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1133) · [cute_c2.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1133)
 
 [Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)

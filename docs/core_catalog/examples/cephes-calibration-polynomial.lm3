@@ -6,6 +6,6 @@ CalibrationPolynomial:
     run:
         coefficients :[3]double [2.0, -3.0, 5.0]
         measurement :double math.polevl(3.0 @coefficients[0] 2)
-        Standard\assert(measurement = 14.0)
-        Standard\puts("calibrated = 14")
+        standard.assert(measurement = 14.0)
+        standard.puts("calibrated = 14")
         return: 0

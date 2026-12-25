@@ -12,7 +12,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4720) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4719) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="purpose-resampling"></a>
 ## Изменение частоты дискретизации
@@ -28,11 +28,11 @@ Resampling меняет частоту дискретизации. Интерп�
 | `_q` | Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние. |
 | `_x`, `_y` | DDS-decimator принимает `2^num_stages` входных отсчётов и записывает один; interpolator принимает один и записывает `2^num_stages`. |
 
-- [`audio.dsp\dds_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L10985)
+- [`audio.dsp\dds_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L10984)
 
   Запустите object DDS как дециматор.
 
-  **Форма вызова [`dds_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L10985):**
+  **Форма вызова [`dds_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L10984):**
 
   ```lm2
   audio.dsp\liquid_dsp\dds_cccf_decim_execute(input__q input__x input__y)
@@ -40,7 +40,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [dds.proto.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-288)
 
-  Источник: [liquid.h:5421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5421) · [LMX adapter: audio.lm2:10976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10976) · [liquid.h:5437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5437) · [LMX adapter: audio.lm2:10976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10976)
+  Источник: [liquid.h:5421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5421) · [LMX adapter: audio.lm2:10975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10975) · [liquid.h:5437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5437) · [LMX adapter: audio.lm2:10975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10975)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_093a72c8e80d8d4d).
 
@@ -48,11 +48,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\dds_cccf_get_delay_decim`](../../docs/core_catalog/bindings/audio.lm2#L6110)
+- [`audio.dsp\dds_cccf_get_delay_decim`](../../docs/core_catalog/bindings/audio.lm2#L6109)
 
   Получить задержку (выборки) при работе в качестве дециматора
 
-  **Форма вызова [`dds_cccf_get_delay_decim`](../../docs/core_catalog/bindings/audio.lm2#L6110):**
+  **Форма вызова [`dds_cccf_get_delay_decim`](../../docs/core_catalog/bindings/audio.lm2#L6109):**
 
   ```lm2
   audio.dsp\liquid_dsp\dds_cccf_get_delay_decim(input__q)
@@ -73,7 +73,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [dds.proto.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-273)
 
-  Источник: [liquid.h:5418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5418) · [LMX adapter: audio.lm2:6104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6104) · [liquid.h:5437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5437) · [LMX adapter: audio.lm2:6104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6104)
+  Источник: [liquid.h:5418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5418) · [LMX adapter: audio.lm2:6103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6103) · [liquid.h:5437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5437) · [LMX adapter: audio.lm2:6103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2fcd4745ff27e16c).
 
@@ -81,11 +81,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\dds_cccf_get_delay_interp`](../../docs/core_catalog/bindings/audio.lm2#L6142)
+- [`audio.dsp\dds_cccf_get_delay_interp`](../../docs/core_catalog/bindings/audio.lm2#L6141)
 
   Получить задержку (выборки) при работе в качестве интерполятора
 
-  **Форма вызова [`dds_cccf_get_delay_interp`](../../docs/core_catalog/bindings/audio.lm2#L6142):**
+  **Форма вызова [`dds_cccf_get_delay_interp`](../../docs/core_catalog/bindings/audio.lm2#L6141):**
 
   ```lm2
   audio.dsp\liquid_dsp\dds_cccf_get_delay_interp(input__q)
@@ -93,7 +93,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [dds.proto.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-262)
 
-  Источник: [liquid.h:5415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5415) · [LMX adapter: audio.lm2:6136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6136) · [liquid.h:5437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5437) · [LMX adapter: audio.lm2:6136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6136)
+  Источник: [liquid.h:5415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5415) · [LMX adapter: audio.lm2:6135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6135) · [liquid.h:5437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5437) · [LMX adapter: audio.lm2:6135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6135)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1b83471513bfbbde).
 
@@ -101,11 +101,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\dds_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L10958)
+- [`audio.dsp\dds_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L10957)
 
   Запустите object DDS в качестве интерполятора.
 
-  **Форма вызова [`dds_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L10958):**
+  **Форма вызова [`dds_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L10957):**
 
   ```lm2
   audio.dsp\liquid_dsp\dds_cccf_interp_execute(input__q input__x input__y)
@@ -113,7 +113,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [dds.proto.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-333)
 
-  Источник: [liquid.h:5429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5429) · [LMX adapter: audio.lm2:10948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10948) · [liquid.h:5437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5437) · [LMX adapter: audio.lm2:10948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10948)
+  Источник: [liquid.h:5429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5429) · [LMX adapter: audio.lm2:10947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10947) · [liquid.h:5437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5437) · [LMX adapter: audio.lm2:10947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10947)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_af1c32c83d3c1d74).
 
@@ -129,11 +129,11 @@ Resampling меняет частоту дискретизации. Интерп�
 | `_q` | Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние. |
 | `_x`, `_y`, `_k` | Эквалайзер принимает `_k` входных отсчётов, сдвигает историю и записывает один выходной `_y`. |
 
-- [`audio.dsp\eqlms_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11500)
+- [`audio.dsp\eqlms_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11499)
 
   Выполнить эквалайзер как дециматор
 
-  **Форма вызова [`eqlms_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11500):**
+  **Форма вызова [`eqlms_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11499):**
 
   ```lm2
   audio.dsp\liquid_dsp\eqlms_cccf_decim_execute(input__q input__x input__y input__k)
@@ -154,7 +154,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [eqlms.proto.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fequalization%2Fsrc%2Feqlms.proto.c&lang=ru#line-354)
 
-  Источник: [liquid.h:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1544) · [LMX adapter: audio.lm2:11489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11489) · [liquid.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1597) · [LMX adapter: audio.lm2:11489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11489)
+  Источник: [liquid.h:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1544) · [LMX adapter: audio.lm2:11488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11488) · [liquid.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1597) · [LMX adapter: audio.lm2:11488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11488)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0f4a7b6c6528289d).
 
@@ -162,11 +162,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\eqlms_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11667)
+- [`audio.dsp\eqlms_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11666)
 
   Выполнить эквалайзер как дециматор
 
-  **Форма вызова [`eqlms_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11667):**
+  **Форма вызова [`eqlms_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11666):**
 
   ```lm2
   audio.dsp\liquid_dsp\eqlms_rrrf_decim_execute(input__q input__x input__y input__k)
@@ -174,7 +174,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [eqlms.proto.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fequalization%2Fsrc%2Feqlms.proto.c&lang=ru#line-354)
 
-  Источник: [liquid.h:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1544) · [LMX adapter: audio.lm2:11656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11656) · [liquid.h:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1596) · [LMX adapter: audio.lm2:11656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11656)
+  Источник: [liquid.h:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1544) · [LMX adapter: audio.lm2:11655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11655) · [liquid.h:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1596) · [LMX adapter: audio.lm2:11655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11655)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_04d8e8c463176d7c).
 
@@ -193,11 +193,11 @@ Resampling меняет частоту дискретизации. Интерп�
 | `_num_input` | Число будущих входных отсчётов для расчёта требуемой вместимости выхода. |
 | `_fc`, `_f0`, `_as` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 
-- [`audio.dsp\msresamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26999)
+- [`audio.dsp\msresamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26998)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`msresamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26999):**
+  **Форма вызова [`msresamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26998):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_cccf_copy(input__q)
@@ -205,7 +205,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-166)
 
-  Источник: [liquid.h:5241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5241) · [LMX adapter: audio.lm2:26993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26993) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:26993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26993)
+  Источник: [liquid.h:5241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5241) · [LMX adapter: audio.lm2:26992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26992) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:26992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26992)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4b89e5379183ad62).
 
@@ -213,11 +213,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L15689)
+- [`audio.dsp\msresamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L15688)
 
   Создайте многоэтапный полуполосный передискретизатор как дециматор или интерполятор.
 
-  **Форма вызова [`msresamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L15689):**
+  **Форма вызова [`msresamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L15688):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_cccf_create(input__type input__num_stages input__fc input__f0 input__as)
@@ -225,7 +225,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-83)
 
-  Источник: [liquid.h:5228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5228) · [LMX adapter: audio.lm2:15677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15677) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:15677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15677)
+  Источник: [liquid.h:5228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5228) · [LMX adapter: audio.lm2:15676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15676) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:15676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1d7abb291a9a3de9).
 
@@ -233,11 +233,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27025)
+- [`audio.dsp\msresamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27024)
 
   Уничтожить многоступенчатый полуполосный ресемплер, освободив всю внутреннюю memory.
 
-  **Форма вызова [`msresamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27025):**
+  **Форма вызова [`msresamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27024):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_cccf_destroy(input__q)
@@ -245,7 +245,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-203)
 
-  Источник: [liquid.h:5244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5244) · [LMX adapter: audio.lm2:27019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27019) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27019)
+  Источник: [liquid.h:5244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5244) · [LMX adapter: audio.lm2:27018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27018) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c451cf72d68c8cca).
 
@@ -253,11 +253,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17110)
+- [`audio.dsp\msresamp2_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17109)
 
   Выполнить многоэтапный ресемплер, M = 2^num_stages LIQUID_RESAMP_INTERP: вход: 1, выход: M LIQUID_RESAMP_DECIM: вход: M, выход: 1
 
-  **Форма вызова [`msresamp2_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17110):**
+  **Форма вызова [`msresamp2_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17109):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_cccf_execute(input__q input__x input__y)
@@ -265,7 +265,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-327)
 
-  Источник: [liquid.h:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5265) · [LMX adapter: audio.lm2:17100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17100) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:17100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17100)
+  Источник: [liquid.h:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5265) · [LMX adapter: audio.lm2:17099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17099) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:17099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_169b100389d97e4a).
 
@@ -273,11 +273,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27009)
+- [`audio.dsp\msresamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27008)
 
   Получить групповую задержку (количество выходных выборок)
 
-  **Форма вызова [`msresamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27009):**
+  **Форма вызова [`msresamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27008):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_cccf_get_delay(input__q)
@@ -285,7 +285,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-293)
 
-  Источник: [liquid.h:5262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5262) · [LMX adapter: audio.lm2:27003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27003) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27003)
+  Источник: [liquid.h:5262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5262) · [LMX adapter: audio.lm2:27002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27002) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_67d40e5282a593b2).
 
@@ -293,11 +293,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27053)
+- [`audio.dsp\msresamp2_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27052)
 
   Получить количество этапов полуполосной передискретизации в object
 
-  **Форма вызова [`msresamp2_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27053):**
+  **Форма вызова [`msresamp2_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27052):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_cccf_get_num_stages(input__q)
@@ -305,7 +305,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-281)
 
-  Источник: [liquid.h:5256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5256) · [LMX adapter: audio.lm2:27047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27047) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27047)
+  Источник: [liquid.h:5256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5256) · [LMX adapter: audio.lm2:27046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27046) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27046)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bba7c46a01ce509e).
 
@@ -313,11 +313,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27015)
+- [`audio.dsp\msresamp2_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27014)
 
   Получите многоступенчатую частоту полуполосной передискретизации
 
-  **Форма вызова [`msresamp2_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27015):**
+  **Форма вызова [`msresamp2_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27014):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_cccf_get_rate(input__q)
@@ -325,7 +325,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-275)
 
-  Источник: [liquid.h:5253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5253) · [LMX adapter: audio.lm2:27003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27003) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27003)
+  Источник: [liquid.h:5253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5253) · [LMX adapter: audio.lm2:27002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27002) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b4a60785aab4c26d).
 
@@ -333,11 +333,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_cccf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27031)
+- [`audio.dsp\msresamp2_cccf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27030)
 
   Получить type повторной выборки (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
 
-  **Форма вызова [`msresamp2_cccf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27031):**
+  **Форма вызова [`msresamp2_cccf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27030):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_cccf_get_type(input__q)
@@ -345,7 +345,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-287)
 
-  Источник: [liquid.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5259) · [LMX adapter: audio.lm2:27019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27019) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27019)
+  Источник: [liquid.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5259) · [LMX adapter: audio.lm2:27018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27018) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_89cacec65e633c15).
 
@@ -353,11 +353,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27037)
+- [`audio.dsp\msresamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27036)
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова [`msresamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27037):**
+  **Форма вызова [`msresamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27036):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_cccf_print(input__q)
@@ -365,7 +365,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-229)
 
-  Источник: [liquid.h:5247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5247) · [LMX adapter: audio.lm2:27019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27019) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27019)
+  Источник: [liquid.h:5247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5247) · [LMX adapter: audio.lm2:27018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27018) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5224dfcb1270c652).
 
@@ -373,11 +373,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27043)
+- [`audio.dsp\msresamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27042)
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова [`msresamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27043):**
+  **Форма вызова [`msresamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27042):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_cccf_reset(input__q)
@@ -385,7 +385,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-260)
 
-  Источник: [liquid.h:5250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5250) · [LMX adapter: audio.lm2:27019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27019) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27019)
+  Источник: [liquid.h:5250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5250) · [LMX adapter: audio.lm2:27018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27018) · [liquid.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5285) · [LMX adapter: audio.lm2:27018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b4e74262ead2e052).
 
@@ -393,11 +393,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27064)
+- [`audio.dsp\msresamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27063)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`msresamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27064):**
+  **Форма вызова [`msresamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27063):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_crcf_copy(input__q)
@@ -405,7 +405,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-166)
 
-  Источник: [liquid.h:5241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5241) · [LMX adapter: audio.lm2:27058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27058) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27058)
+  Источник: [liquid.h:5241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5241) · [LMX adapter: audio.lm2:27057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27057) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27057)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b6f651786145334d).
 
@@ -413,11 +413,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L15705)
+- [`audio.dsp\msresamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L15704)
 
   Создайте многоэтапный полуполосный передискретизатор как дециматор или интерполятор.
 
-  **Форма вызова [`msresamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L15705):**
+  **Форма вызова [`msresamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L15704):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_crcf_create(input__type input__num_stages input__fc input__f0 input__as)
@@ -425,7 +425,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-83)
 
-  Источник: [liquid.h:5228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5228) · [LMX adapter: audio.lm2:15693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15693) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:15693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15693)
+  Источник: [liquid.h:5228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5228) · [LMX adapter: audio.lm2:15692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15692) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:15692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15692)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_18d18b289af24553).
 
@@ -433,11 +433,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27090)
+- [`audio.dsp\msresamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27089)
 
   Уничтожить многоступенчатый полуполосный ресемплер, освободив всю внутреннюю memory.
 
-  **Форма вызова [`msresamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27090):**
+  **Форма вызова [`msresamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27089):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_crcf_destroy(input__q)
@@ -445,7 +445,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-203)
 
-  Источник: [liquid.h:5244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5244) · [LMX adapter: audio.lm2:27084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27084) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27084)
+  Источник: [liquid.h:5244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5244) · [LMX adapter: audio.lm2:27083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27083) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0e43df49cbdcf504).
 
@@ -453,11 +453,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17125)
+- [`audio.dsp\msresamp2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17124)
 
   Выполнить многоэтапный ресемплер, M = 2^num_stages LIQUID_RESAMP_INTERP: вход: 1, выход: M LIQUID_RESAMP_DECIM: вход: M, выход: 1
 
-  **Форма вызова [`msresamp2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17125):**
+  **Форма вызова [`msresamp2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17124):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_crcf_execute(input__q input__x input__y)
@@ -465,7 +465,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-327)
 
-  Источник: [liquid.h:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5265) · [LMX adapter: audio.lm2:17115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17115) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:17115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17115)
+  Источник: [liquid.h:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5265) · [LMX adapter: audio.lm2:17114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17114) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:17114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2856e364806d25c4).
 
@@ -473,11 +473,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27074)
+- [`audio.dsp\msresamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27073)
 
   Получить групповую задержку (количество выходных выборок)
 
-  **Форма вызова [`msresamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27074):**
+  **Форма вызова [`msresamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27073):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_crcf_get_delay(input__q)
@@ -485,7 +485,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-293)
 
-  Источник: [liquid.h:5262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5262) · [LMX adapter: audio.lm2:27068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27068) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27068)
+  Источник: [liquid.h:5262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5262) · [LMX adapter: audio.lm2:27067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27067) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27067)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ace094bbffe8ce7b).
 
@@ -493,11 +493,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_crcf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27118)
+- [`audio.dsp\msresamp2_crcf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27117)
 
   Получить количество этапов полуполосной передискретизации в object
 
-  **Форма вызова [`msresamp2_crcf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27118):**
+  **Форма вызова [`msresamp2_crcf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27117):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_crcf_get_num_stages(input__q)
@@ -505,7 +505,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-281)
 
-  Источник: [liquid.h:5256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5256) · [LMX adapter: audio.lm2:27112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27112) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27112)
+  Источник: [liquid.h:5256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5256) · [LMX adapter: audio.lm2:27111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27111) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27111)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_440292606a324f00).
 
@@ -513,11 +513,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27080)
+- [`audio.dsp\msresamp2_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27079)
 
   Получите многоступенчатую частоту полуполосной передискретизации
 
-  **Форма вызова [`msresamp2_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27080):**
+  **Форма вызова [`msresamp2_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27079):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_crcf_get_rate(input__q)
@@ -525,7 +525,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-275)
 
-  Источник: [liquid.h:5253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5253) · [LMX adapter: audio.lm2:27068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27068) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27068)
+  Источник: [liquid.h:5253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5253) · [LMX adapter: audio.lm2:27067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27067) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27067)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_397bcb415fb25fcd).
 
@@ -533,11 +533,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27096)
+- [`audio.dsp\msresamp2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27095)
 
   Получить type повторной выборки (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
 
-  **Форма вызова [`msresamp2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27096):**
+  **Форма вызова [`msresamp2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27095):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_crcf_get_type(input__q)
@@ -545,7 +545,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-287)
 
-  Источник: [liquid.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5259) · [LMX adapter: audio.lm2:27084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27084) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27084)
+  Источник: [liquid.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5259) · [LMX adapter: audio.lm2:27083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27083) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d8c0593a000ce20f).
 
@@ -553,11 +553,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27102)
+- [`audio.dsp\msresamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27101)
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова [`msresamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27102):**
+  **Форма вызова [`msresamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27101):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_crcf_print(input__q)
@@ -565,7 +565,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-229)
 
-  Источник: [liquid.h:5247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5247) · [LMX adapter: audio.lm2:27084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27084) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27084)
+  Источник: [liquid.h:5247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5247) · [LMX adapter: audio.lm2:27083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27083) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e1bc20cd6113a874).
 
@@ -573,11 +573,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27108)
+- [`audio.dsp\msresamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27107)
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова [`msresamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27108):**
+  **Форма вызова [`msresamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27107):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_crcf_reset(input__q)
@@ -585,7 +585,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-260)
 
-  Источник: [liquid.h:5250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5250) · [LMX adapter: audio.lm2:27084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27084) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27084)
+  Источник: [liquid.h:5250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5250) · [LMX adapter: audio.lm2:27083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27083) · [liquid.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5280) · [LMX adapter: audio.lm2:27083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4e9af44b37bbbbf5).
 
@@ -593,11 +593,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27129)
+- [`audio.dsp\msresamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27128)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`msresamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27129):**
+  **Форма вызова [`msresamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27128):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_rrrf_copy(input__q)
@@ -605,7 +605,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-166)
 
-  Источник: [liquid.h:5241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5241) · [LMX adapter: audio.lm2:27123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27123) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27123)
+  Источник: [liquid.h:5241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5241) · [LMX adapter: audio.lm2:27122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27122) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27122)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_52ba4f7682233ace).
 
@@ -613,11 +613,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L15721)
+- [`audio.dsp\msresamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L15720)
 
   Создайте многоэтапный полуполосный передискретизатор как дециматор или интерполятор.
 
-  **Форма вызова [`msresamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L15721):**
+  **Форма вызова [`msresamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L15720):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_rrrf_create(input__type input__num_stages input__fc input__f0 input__as)
@@ -625,7 +625,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-83)
 
-  Источник: [liquid.h:5228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5228) · [LMX adapter: audio.lm2:15709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15709) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:15709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15709)
+  Источник: [liquid.h:5228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5228) · [LMX adapter: audio.lm2:15708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15708) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:15708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-15708)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dee35009e32a16a4).
 
@@ -633,11 +633,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27155)
+- [`audio.dsp\msresamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27154)
 
   Уничтожить многоступенчатый полуполосный ресемплер, освободив всю внутреннюю memory.
 
-  **Форма вызова [`msresamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27155):**
+  **Форма вызова [`msresamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27154):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_rrrf_destroy(input__q)
@@ -645,7 +645,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-203)
 
-  Источник: [liquid.h:5244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5244) · [LMX adapter: audio.lm2:27149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27149) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27149)
+  Источник: [liquid.h:5244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5244) · [LMX adapter: audio.lm2:27148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27148) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8f3f6f0507cb2d14).
 
@@ -653,11 +653,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17140)
+- [`audio.dsp\msresamp2_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17139)
 
   Выполнить многоэтапный ресемплер, M = 2^num_stages LIQUID_RESAMP_INTERP: вход: 1, выход: M LIQUID_RESAMP_DECIM: вход: M, выход: 1
 
-  **Форма вызова [`msresamp2_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17140):**
+  **Форма вызова [`msresamp2_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17139):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_rrrf_execute(input__q input__x input__y)
@@ -665,7 +665,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-327)
 
-  Источник: [liquid.h:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5265) · [LMX adapter: audio.lm2:17130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17130) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:17130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17130)
+  Источник: [liquid.h:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5265) · [LMX adapter: audio.lm2:17129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17129) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:17129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17129)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8d6659e474892377).
 
@@ -673,11 +673,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27139)
+- [`audio.dsp\msresamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27138)
 
   Получить групповую задержку (количество выходных выборок)
 
-  **Форма вызова [`msresamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27139):**
+  **Форма вызова [`msresamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27138):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_rrrf_get_delay(input__q)
@@ -685,7 +685,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-293)
 
-  Источник: [liquid.h:5262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5262) · [LMX adapter: audio.lm2:27133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27133) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27133)
+  Источник: [liquid.h:5262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5262) · [LMX adapter: audio.lm2:27132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27132) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b0070a2ef334e8d9).
 
@@ -693,11 +693,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_rrrf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27183)
+- [`audio.dsp\msresamp2_rrrf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27182)
 
   Получить количество этапов полуполосной передискретизации в object
 
-  **Форма вызова [`msresamp2_rrrf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27183):**
+  **Форма вызова [`msresamp2_rrrf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27182):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_rrrf_get_num_stages(input__q)
@@ -705,7 +705,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-281)
 
-  Источник: [liquid.h:5256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5256) · [LMX adapter: audio.lm2:27177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27177) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27177)
+  Источник: [liquid.h:5256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5256) · [LMX adapter: audio.lm2:27176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27176) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27176)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_37e25009dfabb742).
 
@@ -713,11 +713,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27145)
+- [`audio.dsp\msresamp2_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27144)
 
   Получите многоступенчатую частоту полуполосной передискретизации
 
-  **Форма вызова [`msresamp2_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27145):**
+  **Форма вызова [`msresamp2_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27144):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_rrrf_get_rate(input__q)
@@ -725,7 +725,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-275)
 
-  Источник: [liquid.h:5253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5253) · [LMX adapter: audio.lm2:27133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27133) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27133)
+  Источник: [liquid.h:5253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5253) · [LMX adapter: audio.lm2:27132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27132) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_61302de29d75c0ec).
 
@@ -733,11 +733,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_rrrf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27161)
+- [`audio.dsp\msresamp2_rrrf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27160)
 
   Получить type повторной выборки (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
 
-  **Форма вызова [`msresamp2_rrrf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27161):**
+  **Форма вызова [`msresamp2_rrrf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27160):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_rrrf_get_type(input__q)
@@ -745,7 +745,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-287)
 
-  Источник: [liquid.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5259) · [LMX adapter: audio.lm2:27149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27149) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27149)
+  Источник: [liquid.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5259) · [LMX adapter: audio.lm2:27148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27148) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2b8a5b4c2183df7e).
 
@@ -753,11 +753,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27167)
+- [`audio.dsp\msresamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27166)
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова [`msresamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27167):**
+  **Форма вызова [`msresamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27166):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_rrrf_print(input__q)
@@ -765,7 +765,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-229)
 
-  Источник: [liquid.h:5247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5247) · [LMX adapter: audio.lm2:27149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27149) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27149)
+  Источник: [liquid.h:5247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5247) · [LMX adapter: audio.lm2:27148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27148) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4b88605b65b8ff78).
 
@@ -773,11 +773,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27173)
+- [`audio.dsp\msresamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27172)
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова [`msresamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27173):**
+  **Форма вызова [`msresamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27172):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp2_rrrf_reset(input__q)
@@ -785,7 +785,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp2.proto.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=ru#line-260)
 
-  Источник: [liquid.h:5250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5250) · [LMX adapter: audio.lm2:27149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27149) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27149)
+  Источник: [liquid.h:5250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5250) · [LMX adapter: audio.lm2:27148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27148) · [liquid.h:5275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5275) · [LMX adapter: audio.lm2:27148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_35bcf0525c0c7227).
 
@@ -793,11 +793,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27194)
+- [`audio.dsp\msresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27193)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`msresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27194):**
+  **Форма вызова [`msresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27193):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_cccf_copy(input__q)
@@ -805,7 +805,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-148)
 
-  Источник: [liquid.h:5311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5311) · [LMX adapter: audio.lm2:27188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27188) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27188)
+  Источник: [liquid.h:5311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5311) · [LMX adapter: audio.lm2:27187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27187) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27187)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e9acb43e2dad0c17).
 
@@ -813,11 +813,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L8104)
+- [`audio.dsp\msresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L8103)
 
   Создайте многоэтапный произвольный передискретизатор
 
-  **Форма вызова [`msresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L8104):**
+  **Форма вызова [`msresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L8103):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_cccf_create(input__r input__as)
@@ -825,7 +825,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-83)
 
-  Источник: [liquid.h:5305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5305) · [LMX adapter: audio.lm2:8097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8097) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:8097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8097)
+  Источник: [liquid.h:5305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5305) · [LMX adapter: audio.lm2:8096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8096) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:8096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_df1e391e1dbbd765).
 
@@ -833,11 +833,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27220)
+- [`audio.dsp\msresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27219)
 
   Уничтожить многоступенчатый произвольный ресемплер
 
-  **Форма вызова [`msresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27220):**
+  **Форма вызова [`msresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27219):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_cccf_destroy(input__q)
@@ -845,7 +845,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-171)
 
-  Источник: [liquid.h:5314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5314) · [LMX adapter: audio.lm2:27214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27214) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27214)
+  Источник: [liquid.h:5314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5314) · [LMX adapter: audio.lm2:27213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27213) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_500ccf5f3061c64a).
 
@@ -853,11 +853,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17161)
+- [`audio.dsp\msresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17160)
 
   Выполните многоэтапный ресэмплер на одном или нескольких входных сэмплах. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок. В общем, хорошей практикой является выделение как минимум \( \lceil{ 1 + 2 r n_x \rceil} \) выборок в выходном array во избежание переполнения.
 
-  **Форма вызова [`msresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17161):**
+  **Форма вызова [`msresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17160):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_cccf_execute(input__q input__x input__nx input__y input__ny)
@@ -865,7 +865,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-314)
 
-  Источник: [liquid.h:5336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5336) · [LMX adapter: audio.lm2:17145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17145) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:17145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17145)
+  Источник: [liquid.h:5336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5336) · [LMX adapter: audio.lm2:17144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17144) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:17144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17144)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_eb4b4b28c0333f2c).
 
@@ -873,11 +873,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27204)
+- [`audio.dsp\msresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27203)
 
   Получить задержку фильтра (выходные образцы)
 
-  **Форма вызова [`msresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27204):**
+  **Форма вызова [`msresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27203):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_cccf_get_delay(input__q)
@@ -885,7 +885,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-257)
 
-  Источник: [liquid.h:5323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5323) · [LMX adapter: audio.lm2:27198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27198) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27198)
+  Источник: [liquid.h:5323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5323) · [LMX adapter: audio.lm2:27197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27197) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27197)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4e5f230fb32c2cbf).
 
@@ -893,11 +893,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17174)
+- [`audio.dsp\msresamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17173)
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова [`msresamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17174):**
+  **Форма вызова [`msresamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17173):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_cccf_get_num_output(input__q input__num_input)
@@ -905,7 +905,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-290)
 
-  Источник: [liquid.h:5329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5329) · [LMX adapter: audio.lm2:17166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17166) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:17166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17166)
+  Источник: [liquid.h:5329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5329) · [LMX adapter: audio.lm2:17165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17165) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:17165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17165)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_90fefe9c533b6757).
 
@@ -913,11 +913,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27210)
+- [`audio.dsp\msresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27209)
 
   получить общую частоту дискретизации
 
-  **Форма вызова [`msresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27210):**
+  **Форма вызова [`msresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27209):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_cccf_get_rate(input__q)
@@ -938,7 +938,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-284)
 
-  Источник: [liquid.h:5326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5326) · [LMX adapter: audio.lm2:27198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27198) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27198)
+  Источник: [liquid.h:5326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5326) · [LMX adapter: audio.lm2:27197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27197) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27197)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_559d985c101e9381).
 
@@ -946,11 +946,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27226)
+- [`audio.dsp\msresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27225)
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова [`msresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27226):**
+  **Форма вызова [`msresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27225):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_cccf_print(input__q)
@@ -958,7 +958,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-188)
 
-  Источник: [liquid.h:5317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5317) · [LMX adapter: audio.lm2:27214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27214) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27214)
+  Источник: [liquid.h:5317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5317) · [LMX adapter: audio.lm2:27213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27213) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a0738ec3c3cf080c).
 
@@ -966,11 +966,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27232)
+- [`audio.dsp\msresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27231)
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова [`msresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27232):**
+  **Форма вызова [`msresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27231):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_cccf_reset(input__q)
@@ -978,7 +978,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-241)
 
-  Источник: [liquid.h:5320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5320) · [LMX adapter: audio.lm2:27214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27214) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27214)
+  Источник: [liquid.h:5320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5320) · [LMX adapter: audio.lm2:27213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27213) · [liquid.h:5362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5362) · [LMX adapter: audio.lm2:27213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3d688b4bad8f353d).
 
@@ -986,11 +986,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27243)
+- [`audio.dsp\msresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27242)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`msresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27243):**
+  **Форма вызова [`msresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27242):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_crcf_copy(input__q)
@@ -998,7 +998,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-148)
 
-  Источник: [liquid.h:5311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5311) · [LMX adapter: audio.lm2:27237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27237) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27237)
+  Источник: [liquid.h:5311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5311) · [LMX adapter: audio.lm2:27236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27236) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_19c109e3ebc0c2b7).
 
@@ -1006,11 +1006,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8115)
+- [`audio.dsp\msresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8114)
 
   Создайте многоэтапный произвольный передискретизатор
 
-  **Форма вызова [`msresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8115):**
+  **Форма вызова [`msresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8114):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_crcf_create(input__r input__as)
@@ -1018,7 +1018,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-83)
 
-  Источник: [liquid.h:5305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5305) · [LMX adapter: audio.lm2:8108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8108) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:8108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8108)
+  Источник: [liquid.h:5305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5305) · [LMX adapter: audio.lm2:8107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8107) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:8107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8107)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_22e86fb5cf970e09).
 
@@ -1026,11 +1026,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27269)
+- [`audio.dsp\msresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27268)
 
   Уничтожить многоступенчатый произвольный ресемплер
 
-  **Форма вызова [`msresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27269):**
+  **Форма вызова [`msresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27268):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_crcf_destroy(input__q)
@@ -1038,7 +1038,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-171)
 
-  Источник: [liquid.h:5314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5314) · [LMX adapter: audio.lm2:27263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27263) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27263)
+  Источник: [liquid.h:5314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5314) · [LMX adapter: audio.lm2:27262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27262) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2e62c70848a5382d).
 
@@ -1046,11 +1046,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17195)
+- [`audio.dsp\msresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17194)
 
   Выполните многоэтапный ресэмплер на одном или нескольких входных сэмплах. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок. В общем, хорошей практикой является выделение как минимум \( \lceil{ 1 + 2 r n_x \rceil} \) выборок в выходном array во избежание переполнения.
 
-  **Форма вызова [`msresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17195):**
+  **Форма вызова [`msresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17194):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_crcf_execute(input__q input__x input__nx input__y input__ny)
@@ -1058,7 +1058,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-314)
 
-  Источник: [liquid.h:5336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5336) · [LMX adapter: audio.lm2:17179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17179) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:17179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17179)
+  Источник: [liquid.h:5336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5336) · [LMX adapter: audio.lm2:17178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17178) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:17178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17178)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3de7b102a89ab3b9).
 
@@ -1066,11 +1066,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27253)
+- [`audio.dsp\msresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27252)
 
   Получить задержку фильтра (выходные образцы)
 
-  **Форма вызова [`msresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27253):**
+  **Форма вызова [`msresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27252):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_crcf_get_delay(input__q)
@@ -1078,7 +1078,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-257)
 
-  Источник: [liquid.h:5323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5323) · [LMX adapter: audio.lm2:27247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27247) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27247)
+  Источник: [liquid.h:5323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5323) · [LMX adapter: audio.lm2:27246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27246) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27246)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d9df9a8353faea6f).
 
@@ -1086,11 +1086,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17208)
+- [`audio.dsp\msresamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17207)
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова [`msresamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17208):**
+  **Форма вызова [`msresamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17207):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_crcf_get_num_output(input__q input__num_input)
@@ -1098,7 +1098,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-290)
 
-  Источник: [liquid.h:5329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5329) · [LMX adapter: audio.lm2:17200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17200) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:17200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17200)
+  Источник: [liquid.h:5329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5329) · [LMX adapter: audio.lm2:17199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17199) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:17199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dde53d5271d4182e).
 
@@ -1106,11 +1106,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27259)
+- [`audio.dsp\msresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27258)
 
   получить общую частоту дискретизации
 
-  **Форма вызова [`msresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27259):**
+  **Форма вызова [`msresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27258):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_crcf_get_rate(input__q)
@@ -1118,7 +1118,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-284)
 
-  Источник: [liquid.h:5326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5326) · [LMX adapter: audio.lm2:27247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27247) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27247)
+  Источник: [liquid.h:5326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5326) · [LMX adapter: audio.lm2:27246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27246) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27246)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f69fb1111f2430fd).
 
@@ -1126,11 +1126,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27275)
+- [`audio.dsp\msresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27274)
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова [`msresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27275):**
+  **Форма вызова [`msresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27274):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_crcf_print(input__q)
@@ -1138,7 +1138,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-188)
 
-  Источник: [liquid.h:5317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5317) · [LMX adapter: audio.lm2:27263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27263) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27263)
+  Источник: [liquid.h:5317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5317) · [LMX adapter: audio.lm2:27262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27262) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0b16ffc979f9f4d6).
 
@@ -1146,11 +1146,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27281)
+- [`audio.dsp\msresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27280)
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова [`msresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27281):**
+  **Форма вызова [`msresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27280):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_crcf_reset(input__q)
@@ -1158,7 +1158,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-241)
 
-  Источник: [liquid.h:5320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5320) · [LMX adapter: audio.lm2:27263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27263) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27263)
+  Источник: [liquid.h:5320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5320) · [LMX adapter: audio.lm2:27262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27262) · [liquid.h:5357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5357) · [LMX adapter: audio.lm2:27262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f83cbf38f17fbc69).
 
@@ -1166,11 +1166,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27292)
+- [`audio.dsp\msresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27291)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`msresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27292):**
+  **Форма вызова [`msresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27291):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_rrrf_copy(input__q)
@@ -1178,7 +1178,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-148)
 
-  Источник: [liquid.h:5311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5311) · [LMX adapter: audio.lm2:27286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27286) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27286)
+  Источник: [liquid.h:5311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5311) · [LMX adapter: audio.lm2:27285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27285) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_afd74ccfd4b2b777).
 
@@ -1186,11 +1186,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L8126)
+- [`audio.dsp\msresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L8125)
 
   Создайте многоэтапный произвольный передискретизатор
 
-  **Форма вызова [`msresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L8126):**
+  **Форма вызова [`msresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L8125):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_rrrf_create(input__r input__as)
@@ -1198,7 +1198,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-83)
 
-  Источник: [liquid.h:5305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5305) · [LMX adapter: audio.lm2:8119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8119) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:8119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8119)
+  Источник: [liquid.h:5305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5305) · [LMX adapter: audio.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8118) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2d9cd7d8c5a1a028).
 
@@ -1206,11 +1206,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27318)
+- [`audio.dsp\msresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27317)
 
   Уничтожить многоступенчатый произвольный ресемплер
 
-  **Форма вызова [`msresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27318):**
+  **Форма вызова [`msresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27317):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_rrrf_destroy(input__q)
@@ -1218,7 +1218,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-171)
 
-  Источник: [liquid.h:5314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5314) · [LMX adapter: audio.lm2:27312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27312) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27312)
+  Источник: [liquid.h:5314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5314) · [LMX adapter: audio.lm2:27311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27311) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a1ef4d9d03025b38).
 
@@ -1226,11 +1226,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17229)
+- [`audio.dsp\msresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17228)
 
   Выполните многоэтапный ресэмплер на одном или нескольких входных сэмплах. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок. В общем, хорошей практикой является выделение как минимум \( \lceil{ 1 + 2 r n_x \rceil} \) выборок в выходном array во избежание переполнения.
 
-  **Форма вызова [`msresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17229):**
+  **Форма вызова [`msresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17228):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_rrrf_execute(input__q input__x input__nx input__y input__ny)
@@ -1238,7 +1238,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-314)
 
-  Источник: [liquid.h:5336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5336) · [LMX adapter: audio.lm2:17213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17213) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:17213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17213)
+  Источник: [liquid.h:5336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5336) · [LMX adapter: audio.lm2:17212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17212) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:17212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17212)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bf651961a6b3c789).
 
@@ -1246,11 +1246,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27302)
+- [`audio.dsp\msresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27301)
 
   Получить задержку фильтра (выходные образцы)
 
-  **Форма вызова [`msresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27302):**
+  **Форма вызова [`msresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27301):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_rrrf_get_delay(input__q)
@@ -1258,7 +1258,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-257)
 
-  Источник: [liquid.h:5323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5323) · [LMX adapter: audio.lm2:27296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27296) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27296)
+  Источник: [liquid.h:5323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5323) · [LMX adapter: audio.lm2:27295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27295) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27295)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a631543fb778bd53).
 
@@ -1266,11 +1266,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17242)
+- [`audio.dsp\msresamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17241)
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова [`msresamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17242):**
+  **Форма вызова [`msresamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17241):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_rrrf_get_num_output(input__q input__num_input)
@@ -1278,7 +1278,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-290)
 
-  Источник: [liquid.h:5329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5329) · [LMX adapter: audio.lm2:17234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17234) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:17234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17234)
+  Источник: [liquid.h:5329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5329) · [LMX adapter: audio.lm2:17233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17233) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:17233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17233)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bdfc9e6c73c140b2).
 
@@ -1286,11 +1286,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27308)
+- [`audio.dsp\msresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27307)
 
   получить общую частоту дискретизации
 
-  **Форма вызова [`msresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27308):**
+  **Форма вызова [`msresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27307):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_rrrf_get_rate(input__q)
@@ -1298,7 +1298,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-284)
 
-  Источник: [liquid.h:5326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5326) · [LMX adapter: audio.lm2:27296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27296) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27296)
+  Источник: [liquid.h:5326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5326) · [LMX adapter: audio.lm2:27295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27295) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27295)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3d557417d79764c0).
 
@@ -1306,11 +1306,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27324)
+- [`audio.dsp\msresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27323)
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова [`msresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27324):**
+  **Форма вызова [`msresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27323):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_rrrf_print(input__q)
@@ -1318,7 +1318,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-188)
 
-  Источник: [liquid.h:5317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5317) · [LMX adapter: audio.lm2:27312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27312) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27312)
+  Источник: [liquid.h:5317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5317) · [LMX adapter: audio.lm2:27311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27311) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e936cab6e126db3c).
 
@@ -1326,11 +1326,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\msresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27330)
+- [`audio.dsp\msresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27329)
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова [`msresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27330):**
+  **Форма вызова [`msresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27329):**
 
   ```lm2
   audio.dsp\liquid_dsp\msresamp_rrrf_reset(input__q)
@@ -1338,7 +1338,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [msresamp.proto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=ru#line-241)
 
-  Источник: [liquid.h:5320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5320) · [LMX adapter: audio.lm2:27312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27312) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27312)
+  Источник: [liquid.h:5320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5320) · [LMX adapter: audio.lm2:27311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27311) · [liquid.h:5352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5352) · [LMX adapter: audio.lm2:27311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b18f80c892a67dd0).
 
@@ -1354,11 +1354,11 @@ Resampling меняет частоту дискретизации. Интерп�
 | `_x`, `_y`, `_n` | Координаты и значения `_n` известных точек интерполяции. |
 | `_x0` | Координата, в которой вычисляется интерполированное значение. |
 
-- [`audio.dsp\poly_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18516)
+- [`audio.dsp\poly_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18515)
 
   Выполните интерполяцию полиномом Лагранжа на dataset без вычисления коэффициентов в качестве промежуточного шага.
 
-  **Форма вызова [`poly_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18516):**
+  **Форма вызова [`poly_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18515):**
 
   ```lm2
   audio.dsp\liquid_dsp\poly_interp_lagrange(input__x input__y input__n input__x0)
@@ -1379,7 +1379,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [poly.lagrange.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-83)
 
-  Источник: [liquid.h:8033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8033) · [LMX adapter: audio.lm2:18505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-18505) · [liquid.h:8156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8156) · [LMX adapter: audio.lm2:18505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-18505)
+  Источник: [liquid.h:8033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8033) · [LMX adapter: audio.lm2:18504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-18504) · [liquid.h:8156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8156) · [LMX adapter: audio.lm2:18504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-18504)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f651f985e9bd97c8).
 
@@ -1387,11 +1387,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\polyc_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20224)
+- [`audio.dsp\polyc_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20223)
 
   Выполните интерполяцию полиномом Лагранжа на dataset без вычисления коэффициентов в качестве промежуточного шага.
 
-  **Форма вызова [`polyc_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20224):**
+  **Форма вызова [`polyc_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20223):**
 
   ```lm2
   audio.dsp\liquid_dsp\polyc_interp_lagrange(input__x input__y input__n input__x0)
@@ -1399,7 +1399,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [poly.lagrange.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-83)
 
-  Источник: [liquid.h:8033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8033) · [LMX adapter: audio.lm2:20213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-20213) · [liquid.h:8164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8164) · [LMX adapter: audio.lm2:20213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-20213)
+  Источник: [liquid.h:8033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8033) · [LMX adapter: audio.lm2:20212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-20212) · [liquid.h:8164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8164) · [LMX adapter: audio.lm2:20212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-20212)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_749736a916f253b9).
 
@@ -1407,11 +1407,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\polycf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20858)
+- [`audio.dsp\polycf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20857)
 
   Выполните интерполяцию полиномом Лагранжа на dataset без вычисления коэффициентов в качестве промежуточного шага.
 
-  **Форма вызова [`polycf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20858):**
+  **Форма вызова [`polycf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20857):**
 
   ```lm2
   audio.dsp\liquid_dsp\polycf_interp_lagrange(input__x input__y input__n input__x0)
@@ -1419,7 +1419,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [poly.lagrange.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-83)
 
-  Источник: [liquid.h:8033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8033) · [LMX adapter: audio.lm2:20847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-20847) · [liquid.h:8168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8168) · [LMX adapter: audio.lm2:20847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-20847)
+  Источник: [liquid.h:8033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8033) · [LMX adapter: audio.lm2:20846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-20846) · [liquid.h:8168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8168) · [LMX adapter: audio.lm2:20846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-20846)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a239127074da03ef).
 
@@ -1427,11 +1427,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\polyf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19127)
+- [`audio.dsp\polyf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19126)
 
   Выполните интерполяцию полиномом Лагранжа на dataset без вычисления коэффициентов в качестве промежуточного шага.
 
-  **Форма вызова [`polyf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19127):**
+  **Форма вызова [`polyf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19126):**
 
   ```lm2
   audio.dsp\liquid_dsp\polyf_interp_lagrange(input__x input__y input__n input__x0)
@@ -1439,7 +1439,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [poly.lagrange.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-83)
 
-  Источник: [liquid.h:8033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8033) · [LMX adapter: audio.lm2:19116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-19116) · [liquid.h:8160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8160) · [LMX adapter: audio.lm2:19116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-19116)
+  Источник: [liquid.h:8033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8033) · [LMX adapter: audio.lm2:19115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-19115) · [liquid.h:8160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-8160) · [LMX adapter: audio.lm2:19115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-19115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6df5f7617dd485e7).
 
@@ -1457,11 +1457,11 @@ Resampling меняет частоту дискретизации. Интерп�
 | `_m`, `_f0`, `_as` | Полудлина фильтра, нормированная центральная частота и подавление в dB. |
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 
-- [`audio.dsp\resamp2_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22184)
+- [`audio.dsp\resamp2_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22183)
 
   Выполните ресэмплер как набор фильтров полуполосного анализа на паре последовательных входных выборок во временной области. Прореженные выходные данные эквивалентных фильтров нижних и верхних частот сохраняются в \(y_0\) и \(y_1\) соответственно.
 
-  **Форма вызова [`resamp2_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22184):**
+  **Форма вызова [`resamp2_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22183):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_analyzer_execute(input__q input__x input__y)
@@ -1469,7 +1469,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-294)
 
-  Источник: [liquid.h:4827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4827) · [LMX adapter: audio.lm2:22174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22174) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22174)
+  Источник: [liquid.h:4827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4827) · [LMX adapter: audio.lm2:22173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22173) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f0b83f5578102730).
 
@@ -1477,11 +1477,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28614)
+- [`audio.dsp\resamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28613)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`resamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28614):**
+  **Форма вызова [`resamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28613):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_copy(input__q)
@@ -1489,7 +1489,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-159)
 
-  Источник: [liquid.h:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4788) · [LMX adapter: audio.lm2:28608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28608) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:28608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28608)
+  Источник: [liquid.h:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4788) · [LMX adapter: audio.lm2:28607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28607) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:28607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2998741503718b43).
 
@@ -1497,11 +1497,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24468)
+- [`audio.dsp\resamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24467)
 
   Создайте полуполосный ресэмплер из проектного прототипа.
 
-  **Форма вызова [`resamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24468):**
+  **Форма вызова [`resamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24467):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_create(input__m input__f0 input__as)
@@ -1509,7 +1509,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-55)
 
-  Источник: [liquid.h:4770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4770) · [LMX adapter: audio.lm2:24459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24459) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:24459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24459)
+  Источник: [liquid.h:4770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4770) · [LMX adapter: audio.lm2:24458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24458) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:24458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b8737011b19e37c5).
 
@@ -1517,11 +1517,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22192)
+- [`audio.dsp\resamp2_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22191)
 
   Выполните передискретизатор как полуполосный дециматор на паре последовательных входных выборок во временной области.
 
-  **Форма вызова [`resamp2_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22192):**
+  **Форма вызова [`resamp2_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22191):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_decim_execute(input__q input__x input__y)
@@ -1529,7 +1529,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-349)
 
-  Источник: [liquid.h:4849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4849) · [LMX adapter: audio.lm2:22174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22174) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22174)
+  Источник: [liquid.h:4849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4849) · [LMX adapter: audio.lm2:22173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22173) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b462776be3faf857).
 
@@ -1537,11 +1537,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28624)
+- [`audio.dsp\resamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28623)
 
   Уничтожить ресэмплер, освободив всю внутренне выделенную memory.
 
-  **Форма вызова [`resamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28624):**
+  **Форма вызова [`resamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28623):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_destroy(input__q)
@@ -1549,7 +1549,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-187)
 
-  Источник: [liquid.h:4791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4791) · [LMX adapter: audio.lm2:28618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28618) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:28618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28618)
+  Источник: [liquid.h:4791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4791) · [LMX adapter: audio.lm2:28617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28617) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:28617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_eb22d9b2de63c7ee).
 
@@ -1557,11 +1557,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28646)
+- [`audio.dsp\resamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28645)
 
   Получить задержку фильтра передискретизации (полудлина м)
 
-  **Форма вызова [`resamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28646):**
+  **Форма вызова [`resamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28645):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_get_delay(input__q)
@@ -1581,7 +1581,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-224)
 
-  Источник: [liquid.h:4800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4800) · [LMX adapter: audio.lm2:28640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28640) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:28640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28640)
+  Источник: [liquid.h:4800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4800) · [LMX adapter: audio.lm2:28639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28639) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:28639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28639)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7a81a8da9d7ceec9).
 
@@ -1589,11 +1589,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22169)
+- [`audio.dsp\resamp2_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22168)
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp2_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22169):**
+  **Форма вызова [`resamp2_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22168):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_get_scale(input__q input__scale)
@@ -1601,7 +1601,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-238)
 
-  Источник: [liquid.h:4809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4809) · [LMX adapter: audio.lm2:22161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22161) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22161)
+  Источник: [liquid.h:4809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4809) · [LMX adapter: audio.lm2:22160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22160) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5a2ec737b28a6942).
 
@@ -1609,11 +1609,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22139)
+- [`audio.dsp\resamp2_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22138)
 
   Выполните ресэмплер как полуполосный интерполятор на одной входной выборке.
 
-  **Форма вызова [`resamp2_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22139):**
+  **Форма вызова [`resamp2_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22138):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_interp_execute(input__q input__x input__y)
@@ -1621,7 +1621,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-375)
 
-  Источник: [liquid.h:4858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4858) · [LMX adapter: audio.lm2:22129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22129) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22129)
+  Источник: [liquid.h:4858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4858) · [LMX adapter: audio.lm2:22128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22128) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_25bef7d1ae8a2eb5).
 
@@ -1629,11 +1629,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28630)
+- [`audio.dsp\resamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28629)
 
   вывести внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова [`resamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28630):**
+  **Форма вызова [`resamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28629):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_print(input__q)
@@ -1641,7 +1641,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-206)
 
-  Источник: [liquid.h:4794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4794) · [LMX adapter: audio.lm2:28618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28618) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:28618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28618)
+  Источник: [liquid.h:4794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4794) · [LMX adapter: audio.lm2:28617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28617) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:28617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1f55aa41312e01dd).
 
@@ -1649,11 +1649,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22218)
+- [`audio.dsp\resamp2_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22217)
 
   Воссоздать полуполосный ресэмплер с новыми свойствами.
 
-  **Форма вызова [`resamp2_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22218):**
+  **Форма вызова [`resamp2_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22217):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_recreate(input__q input__m input__f0 input__as)
@@ -1661,7 +1661,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-118)
 
-  Источник: [liquid.h:4778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4778) · [LMX adapter: audio.lm2:22207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22207) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22207)
+  Источник: [liquid.h:4778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4778) · [LMX adapter: audio.lm2:22206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22206) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a63f1719c1b6d7e0).
 
@@ -1669,11 +1669,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28636)
+- [`audio.dsp\resamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28635)
 
   Сбросить внутренний buffer
 
-  **Форма вызова [`resamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28636):**
+  **Форма вызова [`resamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28635):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_reset(input__q)
@@ -1681,7 +1681,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-214)
 
-  Источник: [liquid.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4797) · [LMX adapter: audio.lm2:28618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28618) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:28618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28618)
+  Источник: [liquid.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4797) · [LMX adapter: audio.lm2:28617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28617) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:28617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a852942bf6405d41).
 
@@ -1689,11 +1689,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22124)
+- [`audio.dsp\resamp2_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22123)
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp2_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22124):**
+  **Форма вызова [`resamp2_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22123):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_set_scale(input__q input__scale)
@@ -1701,7 +1701,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-230)
 
-  Источник: [liquid.h:4803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4803) · [LMX adapter: audio.lm2:22116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22116) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22116)
+  Источник: [liquid.h:4803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4803) · [LMX adapter: audio.lm2:22115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22115) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7a131dafaee373ee).
 
@@ -1709,11 +1709,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22202)
+- [`audio.dsp\resamp2_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22201)
 
   Выполните ресэмплер как набор фильтров полуполосного синтеза на паре входных выборок. Входные выборки нижних и верхних частот представлены \(x_0\) и \(x_1\) соответственно. Последовательные выходные выборки во временной области хранятся в \(y_0\) и \(y_1\).
 
-  **Форма вызова [`resamp2_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22202):**
+  **Форма вызова [`resamp2_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22201):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_cccf_synthesizer_execute(input__q input__x input__y)
@@ -1721,7 +1721,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-321)
 
-  Источник: [liquid.h:4838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4838) · [LMX adapter: audio.lm2:22174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22174) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22174)
+  Источник: [liquid.h:4838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4838) · [LMX adapter: audio.lm2:22173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22173) · [liquid.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4876) · [LMX adapter: audio.lm2:22173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1e2edc7452c07c64).
 
@@ -1729,11 +1729,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22291)
+- [`audio.dsp\resamp2_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22290)
 
   Выполните ресэмплер как набор фильтров полуполосного анализа на паре последовательных входных выборок во временной области. Прореженные выходные данные эквивалентных фильтров нижних и верхних частот сохраняются в \(y_0\) и \(y_1\) соответственно.
 
-  **Форма вызова [`resamp2_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22291):**
+  **Форма вызова [`resamp2_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22290):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_analyzer_execute(input__q input__x input__y)
@@ -1741,7 +1741,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-294)
 
-  Источник: [liquid.h:4827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4827) · [LMX adapter: audio.lm2:22281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22281) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22281)
+  Источник: [liquid.h:4827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4827) · [LMX adapter: audio.lm2:22280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22280) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d82c4d1fc3d50886).
 
@@ -1749,11 +1749,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28657)
+- [`audio.dsp\resamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28656)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`resamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28657):**
+  **Форма вызова [`resamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28656):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_copy(input__q)
@@ -1761,7 +1761,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-159)
 
-  Источник: [liquid.h:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4788) · [LMX adapter: audio.lm2:28651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28651) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:28651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28651)
+  Источник: [liquid.h:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4788) · [LMX adapter: audio.lm2:28650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28650) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:28650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2acb7d66bab1c5a9).
 
@@ -1769,11 +1769,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24481)
+- [`audio.dsp\resamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24480)
 
   Создайте полуполосный ресэмплер из проектного прототипа.
 
-  **Форма вызова [`resamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24481):**
+  **Форма вызова [`resamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24480):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_create(input__m input__f0 input__as)
@@ -1781,7 +1781,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-55)
 
-  Источник: [liquid.h:4770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4770) · [LMX adapter: audio.lm2:24472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24472) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:24472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24472)
+  Источник: [liquid.h:4770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4770) · [LMX adapter: audio.lm2:24471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24471) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:24471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bd41345359e8d04a).
 
@@ -1789,11 +1789,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22299)
+- [`audio.dsp\resamp2_crcf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22298)
 
   Выполните передискретизатор как полуполосный дециматор на паре последовательных входных выборок во временной области.
 
-  **Форма вызова [`resamp2_crcf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22299):**
+  **Форма вызова [`resamp2_crcf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22298):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_decim_execute(input__q input__x input__y)
@@ -1801,7 +1801,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-349)
 
-  Источник: [liquid.h:4849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4849) · [LMX adapter: audio.lm2:22281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22281) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22281)
+  Источник: [liquid.h:4849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4849) · [LMX adapter: audio.lm2:22280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22280) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d9eb7064732106d7).
 
@@ -1809,11 +1809,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28667)
+- [`audio.dsp\resamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28666)
 
   Уничтожить ресэмплер, освободив всю внутренне выделенную memory.
 
-  **Форма вызова [`resamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28667):**
+  **Форма вызова [`resamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28666):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_destroy(input__q)
@@ -1821,7 +1821,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-187)
 
-  Источник: [liquid.h:4791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4791) · [LMX adapter: audio.lm2:28661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28661) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:28661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28661)
+  Источник: [liquid.h:4791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4791) · [LMX adapter: audio.lm2:28660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28660) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:28660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c115b946f48eb2f7).
 
@@ -1829,11 +1829,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28689)
+- [`audio.dsp\resamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28688)
 
   Получить задержку фильтра передискретизации (полудлина м)
 
-  **Форма вызова [`resamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28689):**
+  **Форма вызова [`resamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28688):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_get_delay(input__q)
@@ -1841,7 +1841,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-224)
 
-  Источник: [liquid.h:4800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4800) · [LMX adapter: audio.lm2:28683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28683) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:28683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28683)
+  Источник: [liquid.h:4800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4800) · [LMX adapter: audio.lm2:28682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28682) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:28682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b821de392818e1a7).
 
@@ -1849,11 +1849,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22276)
+- [`audio.dsp\resamp2_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22275)
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp2_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22276):**
+  **Форма вызова [`resamp2_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22275):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_get_scale(input__q input__scale)
@@ -1861,7 +1861,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-238)
 
-  Источник: [liquid.h:4809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4809) · [LMX adapter: audio.lm2:22268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22268) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22268)
+  Источник: [liquid.h:4809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4809) · [LMX adapter: audio.lm2:22267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22267) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22267)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1a8039be679c461c).
 
@@ -1869,11 +1869,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22246)
+- [`audio.dsp\resamp2_crcf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22245)
 
   Выполните ресэмплер как полуполосный интерполятор на одной входной выборке.
 
-  **Форма вызова [`resamp2_crcf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22246):**
+  **Форма вызова [`resamp2_crcf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22245):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_interp_execute(input__q input__x input__y)
@@ -1881,7 +1881,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-375)
 
-  Источник: [liquid.h:4858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4858) · [LMX adapter: audio.lm2:22236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22236) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22236)
+  Источник: [liquid.h:4858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4858) · [LMX adapter: audio.lm2:22235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22235) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_35697b245136ea04).
 
@@ -1889,11 +1889,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28673)
+- [`audio.dsp\resamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28672)
 
   вывести внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова [`resamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28673):**
+  **Форма вызова [`resamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28672):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_print(input__q)
@@ -1901,7 +1901,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-206)
 
-  Источник: [liquid.h:4794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4794) · [LMX adapter: audio.lm2:28661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28661) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:28661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28661)
+  Источник: [liquid.h:4794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4794) · [LMX adapter: audio.lm2:28660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28660) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:28660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8d1e5d18f2e8d297).
 
@@ -1909,11 +1909,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22325)
+- [`audio.dsp\resamp2_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22324)
 
   Воссоздать полуполосный ресэмплер с новыми свойствами.
 
-  **Форма вызова [`resamp2_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22325):**
+  **Форма вызова [`resamp2_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22324):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_recreate(input__q input__m input__f0 input__as)
@@ -1921,7 +1921,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-118)
 
-  Источник: [liquid.h:4778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4778) · [LMX adapter: audio.lm2:22314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22314) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22314)
+  Источник: [liquid.h:4778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4778) · [LMX adapter: audio.lm2:22313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22313) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22313)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8663b97c338ea14b).
 
@@ -1929,11 +1929,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28679)
+- [`audio.dsp\resamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28678)
 
   Сбросить внутренний buffer
 
-  **Форма вызова [`resamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28679):**
+  **Форма вызова [`resamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28678):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_reset(input__q)
@@ -1941,7 +1941,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-214)
 
-  Источник: [liquid.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4797) · [LMX adapter: audio.lm2:28661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28661) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:28661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28661)
+  Источник: [liquid.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4797) · [LMX adapter: audio.lm2:28660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28660) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:28660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e057246e639919f3).
 
@@ -1949,11 +1949,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22231)
+- [`audio.dsp\resamp2_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22230)
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp2_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22231):**
+  **Форма вызова [`resamp2_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22230):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_set_scale(input__q input__scale)
@@ -1961,7 +1961,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-230)
 
-  Источник: [liquid.h:4803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4803) · [LMX adapter: audio.lm2:22223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22223) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22223)
+  Источник: [liquid.h:4803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4803) · [LMX adapter: audio.lm2:22222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22222) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22222)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f0df0ead8004a1ed).
 
@@ -1969,11 +1969,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22309)
+- [`audio.dsp\resamp2_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22308)
 
   Выполните ресэмплер как набор фильтров полуполосного синтеза на паре входных выборок. Входные выборки нижних и верхних частот представлены \(x_0\) и \(x_1\) соответственно. Последовательные выходные выборки во временной области хранятся в \(y_0\) и \(y_1\).
 
-  **Форма вызова [`resamp2_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22309):**
+  **Форма вызова [`resamp2_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22308):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_crcf_synthesizer_execute(input__q input__x input__y)
@@ -1981,7 +1981,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-321)
 
-  Источник: [liquid.h:4838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4838) · [LMX adapter: audio.lm2:22281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22281) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22281)
+  Источник: [liquid.h:4838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4838) · [LMX adapter: audio.lm2:22280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22280) · [liquid.h:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4871) · [LMX adapter: audio.lm2:22280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7c41b5e64b0a471a).
 
@@ -1989,11 +1989,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22398)
+- [`audio.dsp\resamp2_rrrf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22397)
 
   Выполните ресэмплер как набор фильтров полуполосного анализа на паре последовательных входных выборок во временной области. Прореженные выходные данные эквивалентных фильтров нижних и верхних частот сохраняются в \(y_0\) и \(y_1\) соответственно.
 
-  **Форма вызова [`resamp2_rrrf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22398):**
+  **Форма вызова [`resamp2_rrrf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22397):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_analyzer_execute(input__q input__x input__y)
@@ -2001,7 +2001,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-294)
 
-  Источник: [liquid.h:4827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4827) · [LMX adapter: audio.lm2:22388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22388) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22388)
+  Источник: [liquid.h:4827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4827) · [LMX adapter: audio.lm2:22387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22387) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4eeef646169da3a5).
 
@@ -2009,11 +2009,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28700)
+- [`audio.dsp\resamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28699)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`resamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28700):**
+  **Форма вызова [`resamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28699):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_copy(input__q)
@@ -2021,7 +2021,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-159)
 
-  Источник: [liquid.h:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4788) · [LMX adapter: audio.lm2:28694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28694) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:28694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28694)
+  Источник: [liquid.h:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4788) · [LMX adapter: audio.lm2:28693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28693) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:28693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28693)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2089434fd5cadb57).
 
@@ -2029,11 +2029,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L24494)
+- [`audio.dsp\resamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L24493)
 
   Создайте полуполосный ресэмплер из проектного прототипа.
 
-  **Форма вызова [`resamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L24494):**
+  **Форма вызова [`resamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L24493):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_create(input__m input__f0 input__as)
@@ -2041,7 +2041,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-55)
 
-  Источник: [liquid.h:4770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4770) · [LMX adapter: audio.lm2:24485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24485) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:24485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24485)
+  Источник: [liquid.h:4770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4770) · [LMX adapter: audio.lm2:24484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24484) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:24484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_66459b230b87072e).
 
@@ -2049,11 +2049,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22406)
+- [`audio.dsp\resamp2_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22405)
 
   Выполните передискретизатор как полуполосный дециматор на паре последовательных входных выборок во временной области.
 
-  **Форма вызова [`resamp2_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22406):**
+  **Форма вызова [`resamp2_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22405):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_decim_execute(input__q input__x input__y)
@@ -2061,7 +2061,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-349)
 
-  Источник: [liquid.h:4849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4849) · [LMX adapter: audio.lm2:22388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22388) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22388)
+  Источник: [liquid.h:4849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4849) · [LMX adapter: audio.lm2:22387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22387) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_82d98aff075d4910).
 
@@ -2069,11 +2069,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28710)
+- [`audio.dsp\resamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28709)
 
   Уничтожить ресэмплер, освободив всю внутренне выделенную memory.
 
-  **Форма вызова [`resamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28710):**
+  **Форма вызова [`resamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28709):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_destroy(input__q)
@@ -2081,7 +2081,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-187)
 
-  Источник: [liquid.h:4791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4791) · [LMX adapter: audio.lm2:28704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28704) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:28704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28704)
+  Источник: [liquid.h:4791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4791) · [LMX adapter: audio.lm2:28703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28703) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:28703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28703)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ab6233c324f8816d).
 
@@ -2089,11 +2089,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28732)
+- [`audio.dsp\resamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28731)
 
   Получить задержку фильтра передискретизации (полудлина м)
 
-  **Форма вызова [`resamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28732):**
+  **Форма вызова [`resamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28731):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_get_delay(input__q)
@@ -2101,7 +2101,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-224)
 
-  Источник: [liquid.h:4800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4800) · [LMX adapter: audio.lm2:28726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28726) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:28726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28726)
+  Источник: [liquid.h:4800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4800) · [LMX adapter: audio.lm2:28725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28725) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:28725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28725)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_42ed6e4bb798cd6c).
 
@@ -2109,11 +2109,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22383)
+- [`audio.dsp\resamp2_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22382)
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp2_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22383):**
+  **Форма вызова [`resamp2_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22382):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_get_scale(input__q input__scale)
@@ -2121,7 +2121,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-238)
 
-  Источник: [liquid.h:4809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4809) · [LMX adapter: audio.lm2:22375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22375) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22375)
+  Источник: [liquid.h:4809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4809) · [LMX adapter: audio.lm2:22374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22374) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b5506b295954b91f).
 
@@ -2129,11 +2129,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22353)
+- [`audio.dsp\resamp2_rrrf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22352)
 
   Выполните ресэмплер как полуполосный интерполятор на одной входной выборке.
 
-  **Форма вызова [`resamp2_rrrf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22353):**
+  **Форма вызова [`resamp2_rrrf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22352):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_interp_execute(input__q input__x input__y)
@@ -2141,7 +2141,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-375)
 
-  Источник: [liquid.h:4858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4858) · [LMX adapter: audio.lm2:22343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22343) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22343)
+  Источник: [liquid.h:4858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4858) · [LMX adapter: audio.lm2:22342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22342) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f8a8b0c5383a4824).
 
@@ -2149,11 +2149,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28716)
+- [`audio.dsp\resamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28715)
 
   вывести внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова [`resamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28716):**
+  **Форма вызова [`resamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28715):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_print(input__q)
@@ -2161,7 +2161,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-206)
 
-  Источник: [liquid.h:4794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4794) · [LMX adapter: audio.lm2:28704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28704) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:28704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28704)
+  Источник: [liquid.h:4794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4794) · [LMX adapter: audio.lm2:28703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28703) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:28703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28703)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a689c3edd5fca994).
 
@@ -2169,11 +2169,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22432)
+- [`audio.dsp\resamp2_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22431)
 
   Воссоздать полуполосный ресэмплер с новыми свойствами.
 
-  **Форма вызова [`resamp2_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22432):**
+  **Форма вызова [`resamp2_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22431):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_recreate(input__q input__m input__f0 input__as)
@@ -2181,7 +2181,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-118)
 
-  Источник: [liquid.h:4778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4778) · [LMX adapter: audio.lm2:22421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22421) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22421)
+  Источник: [liquid.h:4778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4778) · [LMX adapter: audio.lm2:22420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22420) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22420)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f8913475d05c59cc).
 
@@ -2189,11 +2189,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28722)
+- [`audio.dsp\resamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28721)
 
   Сбросить внутренний buffer
 
-  **Форма вызова [`resamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28722):**
+  **Форма вызова [`resamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28721):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_reset(input__q)
@@ -2201,7 +2201,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-214)
 
-  Источник: [liquid.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4797) · [LMX adapter: audio.lm2:28704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28704) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:28704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28704)
+  Источник: [liquid.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4797) · [LMX adapter: audio.lm2:28703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28703) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:28703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28703)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0cdb89ebeb8323d9).
 
@@ -2209,11 +2209,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22338)
+- [`audio.dsp\resamp2_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22337)
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp2_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22338):**
+  **Форма вызова [`resamp2_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22337):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_set_scale(input__q input__scale)
@@ -2221,7 +2221,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-230)
 
-  Источник: [liquid.h:4803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4803) · [LMX adapter: audio.lm2:22330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22330) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22330)
+  Источник: [liquid.h:4803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4803) · [LMX adapter: audio.lm2:22329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22329) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22329)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a843513ceed63fbd).
 
@@ -2229,11 +2229,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp2_rrrf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22416)
+- [`audio.dsp\resamp2_rrrf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22415)
 
   Выполните ресэмплер как набор фильтров полуполосного синтеза на паре входных выборок. Входные выборки нижних и верхних частот представлены \(x_0\) и \(x_1\) соответственно. Последовательные выходные выборки во временной области хранятся в \(y_0\) и \(y_1\).
 
-  **Форма вызова [`resamp2_rrrf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22416):**
+  **Форма вызова [`resamp2_rrrf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22415):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp2_rrrf_synthesizer_execute(input__q input__x input__y)
@@ -2241,7 +2241,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp2.proto.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-321)
 
-  Источник: [liquid.h:4838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4838) · [LMX adapter: audio.lm2:22388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22388) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22388)
+  Источник: [liquid.h:4838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4838) · [LMX adapter: audio.lm2:22387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22387) · [liquid.h:4866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4866) · [LMX adapter: audio.lm2:22387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5185827f50c4ba21).
 
@@ -2262,11 +2262,11 @@ Resampling меняет частоту дискретизации. Интерп�
 | `_fc`, `_as` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 
-- [`audio.dsp\resamp_cccf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22457)
+- [`audio.dsp\resamp_cccf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22456)
 
   настроить скорость произвольного ресемплера
 
-  **Форма вызова [`resamp_cccf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22457):**
+  **Форма вызова [`resamp_cccf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22456):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_adjust_rate(input__q input__gamma)
@@ -2274,7 +2274,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-221)
 
-  Источник: [liquid.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5139) · [LMX adapter: audio.lm2:22449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22449) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22449)
+  Источник: [liquid.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5139) · [LMX adapter: audio.lm2:22448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22448) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4c5fc36f63227700).
 
@@ -2282,11 +2282,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22445)
+- [`audio.dsp\resamp_cccf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22444)
 
   Отрегулируйте фазу синхронизации передискретизации
 
-  **Форма вызова [`resamp_cccf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22445):**
+  **Форма вызова [`resamp_cccf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22444):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_adjust_timing_phase(input__q input__delta)
@@ -2294,7 +2294,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-252)
 
-  Источник: [liquid.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5151) · [LMX adapter: audio.lm2:22437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22437) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22437)
+  Источник: [liquid.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5151) · [LMX adapter: audio.lm2:22436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22436) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22436)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5976ded1c9291fe2).
 
@@ -2302,11 +2302,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28744)
+- [`audio.dsp\resamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28743)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`resamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28744):**
+  **Форма вызова [`resamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28743):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_copy(input__q)
@@ -2314,7 +2314,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-139)
 
-  Источник: [liquid.h:5103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5103) · [LMX adapter: audio.lm2:28737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28737) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28737)
+  Источник: [liquid.h:5103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5103) · [LMX adapter: audio.lm2:28736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28736) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a88bac2c04b2b17a).
 
@@ -2322,11 +2322,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L14153)
+- [`audio.dsp\resamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L14152)
 
   Создайте произвольный object передискретизации из прототипа фильтра.
 
-  **Форма вызова [`resamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L14153):**
+  **Форма вызова [`resamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L14152):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_create(input__rate input__m input__fc input__as input__npfb)
@@ -2334,7 +2334,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-54)
 
-  Источник: [liquid.h:5079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5079) · [LMX adapter: audio.lm2:14140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14140) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:14140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14140)
+  Источник: [liquid.h:5079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5079) · [LMX adapter: audio.lm2:14139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14139) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:14139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14139)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1e0b4d2d8a0788c6).
 
@@ -2342,11 +2342,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8139)
+- [`audio.dsp\resamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8138)
 
   Создайте произвольный object передискретизации с заданной входной частотой передискретизации и parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 7 (полудлина фильтра), fc = min(0.49,_rate/2) (частота среза фильтра), as = 60 dB ( затухание в полосе задерживания фильтра) и npfb = 64 (количество фильтров в банке).
 
-  **Форма вызова [`resamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8139):**
+  **Форма вызова [`resamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8138):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_create_default(input__rate)
@@ -2354,7 +2354,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-122)
 
-  Источник: [liquid.h:5091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5091) · [LMX adapter: audio.lm2:8130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8130) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:8130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8130)
+  Источник: [liquid.h:5091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5091) · [LMX adapter: audio.lm2:8129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8129) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:8129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8129)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9b5cba5a27075ff2).
 
@@ -2362,11 +2362,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28766)
+- [`audio.dsp\resamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28765)
 
   Уничтожить произвольный object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова [`resamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28766):**
+  **Форма вызова [`resamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28765):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_destroy(input__q)
@@ -2374,7 +2374,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-157)
 
-  Источник: [liquid.h:5106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5106) · [LMX adapter: audio.lm2:28759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28759) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28759)
+  Источник: [liquid.h:5106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5106) · [LMX adapter: audio.lm2:28758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28758) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28758)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_009ca1361c7cc9a2).
 
@@ -2382,11 +2382,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22512)
+- [`audio.dsp\resamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22511)
 
   Выполните произвольный ресэмплер на одной входной выборке и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации, но не может превышать \( \lceil{ r \rceil} \) выборок.
 
-  **Форма вызова [`resamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22512):**
+  **Форма вызова [`resamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22511):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_execute(input__q input__x input__y input__num_written)
@@ -2394,7 +2394,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-287)
 
-  Источник: [liquid.h:5164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5164) · [LMX adapter: audio.lm2:22499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22499) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22499)
+  Источник: [liquid.h:5164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5164) · [LMX adapter: audio.lm2:22498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22498) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22498)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_582b3b81d0fee0ca).
 
@@ -2402,11 +2402,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22546)
+- [`audio.dsp\resamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22545)
 
   Выполните произвольный ресэмплер на блоке входных выборок и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок, но не может превышать \( \lceil{ r n_x \rceil} \) выборок.
 
-  **Форма вызова [`resamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22546):**
+  **Форма вызова [`resamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22545):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_execute_block(input__q input__x input__nx input__y input__ny)
@@ -2414,7 +2414,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-318)
 
-  Источник: [liquid.h:5177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5177) · [LMX adapter: audio.lm2:22530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22530) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22530)
+  Источник: [liquid.h:5177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5177) · [LMX adapter: audio.lm2:22529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22529) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22529)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_673bd2eb30a2c598).
 
@@ -2422,11 +2422,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28791)
+- [`audio.dsp\resamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28790)
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова [`resamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28791):**
+  **Форма вызова [`resamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28790):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_get_delay(input__q)
@@ -2434,7 +2434,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-187)
 
-  Источник: [liquid.h:5115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5115) · [LMX adapter: audio.lm2:28784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28784) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28784)
+  Источник: [liquid.h:5115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5115) · [LMX adapter: audio.lm2:28783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28783) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28783)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_de37b32a1fd8bda6).
 
@@ -2442,11 +2442,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22559)
+- [`audio.dsp\resamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22558)
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова [`resamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22559):**
+  **Форма вызова [`resamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22558):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_get_num_output(input__q input__num_input)
@@ -2454,7 +2454,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-266)
 
-  Источник: [liquid.h:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5157) · [LMX adapter: audio.lm2:22551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22551) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22551)
+  Источник: [liquid.h:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5157) · [LMX adapter: audio.lm2:22550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22550) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22550)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a0b33956dc1e9aff).
 
@@ -2462,11 +2462,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28755)
+- [`audio.dsp\resamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28754)
 
   Получить скорость произвольного ресемплера
 
-  **Форма вызова [`resamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28755):**
+  **Форма вызова [`resamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28754):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_get_rate(input__q)
@@ -2487,7 +2487,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-215)
 
-  Источник: [liquid.h:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5136) · [LMX adapter: audio.lm2:28748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28748) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28748)
+  Источник: [liquid.h:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5136) · [LMX adapter: audio.lm2:28747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28747) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ae45ddcc29bdf093).
 
@@ -2495,17 +2495,17 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22525)
+- [`audio.dsp\resamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22524)
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22525):**
+  **Форма вызова [`resamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22524):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_get_scale(input__q input__scale)
   ```
 
-  Источник: [liquid.h:5124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5124) · [LMX adapter: audio.lm2:22517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22517) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22517)
+  Источник: [liquid.h:5124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5124) · [LMX adapter: audio.lm2:22516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22516) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22516)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d91f8fe106895be7).
 
@@ -2513,11 +2513,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28773)
+- [`audio.dsp\resamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28772)
 
   Распечатать внутренние данные object resamp на стандартный вывод
 
-  **Форма вызова [`resamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28773):**
+  **Форма вызова [`resamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28772):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_print(input__q)
@@ -2525,7 +2525,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-169)
 
-  Источник: [liquid.h:5109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5109) · [LMX adapter: audio.lm2:28759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28759) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28759)
+  Источник: [liquid.h:5109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5109) · [LMX adapter: audio.lm2:28758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28758) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28758)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a3f1f1fe52e1a7f3).
 
@@ -2533,11 +2533,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28780)
+- [`audio.dsp\resamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28779)
 
   Сбросить внутренние параметры object повторной настройки
 
-  **Форма вызова [`resamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28780):**
+  **Форма вызова [`resamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28779):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_reset(input__q)
@@ -2545,7 +2545,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-177)
 
-  Источник: [liquid.h:5112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5112) · [LMX adapter: audio.lm2:28759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28759) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28759)
+  Источник: [liquid.h:5112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5112) · [LMX adapter: audio.lm2:28758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28758) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:28758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28758)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_069887abf984c516).
 
@@ -2553,11 +2553,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22469)
+- [`audio.dsp\resamp_cccf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22468)
 
   Установить скорость произвольного ресемплера
 
-  **Форма вызова [`resamp_cccf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22469):**
+  **Форма вызова [`resamp_cccf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22468):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_set_rate(input__q input__rate)
@@ -2565,7 +2565,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-195)
 
-  Источник: [liquid.h:5130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5130) · [LMX adapter: audio.lm2:22461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22461) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22461)
+  Источник: [liquid.h:5130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5130) · [LMX adapter: audio.lm2:22460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22460) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22460)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4c5321d30fef0706).
 
@@ -2573,17 +2573,17 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22494)
+- [`audio.dsp\resamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22493)
 
   Установите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22494):**
+  **Форма вызова [`resamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22493):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_set_scale(input__q input__scale)
   ```
 
-  Источник: [liquid.h:5118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5118) · [LMX adapter: audio.lm2:22486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22486) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22486)
+  Источник: [liquid.h:5118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5118) · [LMX adapter: audio.lm2:22485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22485) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0d6381a2b45ac2f5).
 
@@ -2591,11 +2591,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_cccf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22481)
+- [`audio.dsp\resamp_cccf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22480)
 
   Установить фазу синхронизации передискретизации
 
-  **Форма вызова [`resamp_cccf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22481):**
+  **Форма вызова [`resamp_cccf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22480):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_cccf_set_timing_phase(input__q input__tau)
@@ -2603,7 +2603,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-235)
 
-  Источник: [liquid.h:5145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5145) · [LMX adapter: audio.lm2:22473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22473) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22473)
+  Источник: [liquid.h:5145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5145) · [LMX adapter: audio.lm2:22472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22472) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5202) · [LMX adapter: audio.lm2:22472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_937f67eb7381a399).
 
@@ -2611,11 +2611,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22584)
+- [`audio.dsp\resamp_crcf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22583)
 
   настроить скорость произвольного ресемплера
 
-  **Форма вызова [`resamp_crcf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22584):**
+  **Форма вызова [`resamp_crcf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22583):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_adjust_rate(input__q input__gamma)
@@ -2623,7 +2623,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-221)
 
-  Источник: [liquid.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5139) · [LMX adapter: audio.lm2:22576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22576) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22576)
+  Источник: [liquid.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5139) · [LMX adapter: audio.lm2:22575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22575) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22575)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_10cf3a05a8a29fe9).
 
@@ -2631,11 +2631,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22572)
+- [`audio.dsp\resamp_crcf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22571)
 
   Отрегулируйте фазу синхронизации передискретизации
 
-  **Форма вызова [`resamp_crcf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22572):**
+  **Форма вызова [`resamp_crcf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22571):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_adjust_timing_phase(input__q input__delta)
@@ -2643,7 +2643,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-252)
 
-  Источник: [liquid.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5151) · [LMX adapter: audio.lm2:22564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22564) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22564)
+  Источник: [liquid.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5151) · [LMX adapter: audio.lm2:22563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22563) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cd9aff2d1424a582).
 
@@ -2651,11 +2651,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28803)
+- [`audio.dsp\resamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28802)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`resamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28803):**
+  **Форма вызова [`resamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28802):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_copy(input__q)
@@ -2663,7 +2663,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-139)
 
-  Источник: [liquid.h:5103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5103) · [LMX adapter: audio.lm2:28796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28796) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28796)
+  Источник: [liquid.h:5103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5103) · [LMX adapter: audio.lm2:28795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28795) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28795)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a3be3ac248f79a50).
 
@@ -2671,11 +2671,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L14170)
+- [`audio.dsp\resamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L14169)
 
   Создайте произвольный object передискретизации из прототипа фильтра.
 
-  **Форма вызова [`resamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L14170):**
+  **Форма вызова [`resamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L14169):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_create(input__rate input__m input__fc input__as input__npfb)
@@ -2683,7 +2683,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-54)
 
-  Источник: [liquid.h:5079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5079) · [LMX adapter: audio.lm2:14157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14157) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:14157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14157)
+  Источник: [liquid.h:5079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5079) · [LMX adapter: audio.lm2:14156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14156) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:14156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14156)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5f2f17dc819108ce).
 
@@ -2691,11 +2691,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8152)
+- [`audio.dsp\resamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8151)
 
   Создайте произвольный object передискретизации с заданной входной частотой передискретизации и parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 7 (полудлина фильтра), fc = min(0.49,_rate/2) (частота среза фильтра), as = 60 dB ( затухание в полосе задерживания фильтра) и npfb = 64 (количество фильтров в банке).
 
-  **Форма вызова [`resamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8152):**
+  **Форма вызова [`resamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8151):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_create_default(input__rate)
@@ -2703,7 +2703,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-122)
 
-  Источник: [liquid.h:5091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5091) · [LMX adapter: audio.lm2:8143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8143) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:8143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8143)
+  Источник: [liquid.h:5091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5091) · [LMX adapter: audio.lm2:8142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8142) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:8142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_67480e6a7e73e5e9).
 
@@ -2711,11 +2711,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28825)
+- [`audio.dsp\resamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28824)
 
   Уничтожить произвольный object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова [`resamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28825):**
+  **Форма вызова [`resamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28824):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_destroy(input__q)
@@ -2723,7 +2723,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-157)
 
-  Источник: [liquid.h:5106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5106) · [LMX adapter: audio.lm2:28818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28818) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28818)
+  Источник: [liquid.h:5106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5106) · [LMX adapter: audio.lm2:28817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28817) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28817)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3d4d0826147c3597).
 
@@ -2731,11 +2731,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22638)
+- [`audio.dsp\resamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22637)
 
   Выполните произвольный ресэмплер на одной входной выборке и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации, но не может превышать \( \lceil{ r \rceil} \) выборок.
 
-  **Форма вызова [`resamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22638):**
+  **Форма вызова [`resamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22637):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_execute(input__q input__x input__y input__num_written)
@@ -2743,7 +2743,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-287)
 
-  Источник: [liquid.h:5164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5164) · [LMX adapter: audio.lm2:22625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22625) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22625)
+  Источник: [liquid.h:5164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5164) · [LMX adapter: audio.lm2:22624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22624) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22624)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0c22abdace9f5a67).
 
@@ -2751,11 +2751,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22672)
+- [`audio.dsp\resamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22671)
 
   Выполните произвольный ресэмплер на блоке входных выборок и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок, но не может превышать \( \lceil{ r n_x \rceil} \) выборок.
 
-  **Форма вызова [`resamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22672):**
+  **Форма вызова [`resamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22671):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_execute_block(input__q input__x input__nx input__y input__ny)
@@ -2763,7 +2763,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-318)
 
-  Источник: [liquid.h:5177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5177) · [LMX adapter: audio.lm2:22656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22656) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22656)
+  Источник: [liquid.h:5177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5177) · [LMX adapter: audio.lm2:22655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22655) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22655)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0bb0343e563f0e9e).
 
@@ -2771,11 +2771,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28850)
+- [`audio.dsp\resamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28849)
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова [`resamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28850):**
+  **Форма вызова [`resamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28849):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_get_delay(input__q)
@@ -2783,7 +2783,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-187)
 
-  Источник: [liquid.h:5115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5115) · [LMX adapter: audio.lm2:28843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28843) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28843)
+  Источник: [liquid.h:5115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5115) · [LMX adapter: audio.lm2:28842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28842) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28842)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c6f624ac8bd76dc5).
 
@@ -2791,11 +2791,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22685)
+- [`audio.dsp\resamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22684)
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова [`resamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22685):**
+  **Форма вызова [`resamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22684):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_get_num_output(input__q input__num_input)
@@ -2803,7 +2803,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-266)
 
-  Источник: [liquid.h:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5157) · [LMX adapter: audio.lm2:22677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22677) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22677)
+  Источник: [liquid.h:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5157) · [LMX adapter: audio.lm2:22676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22676) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e404025ac65f63df).
 
@@ -2811,11 +2811,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28814)
+- [`audio.dsp\resamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28813)
 
   Получить скорость произвольного ресемплера
 
-  **Форма вызова [`resamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28814):**
+  **Форма вызова [`resamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28813):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_get_rate(input__q)
@@ -2823,7 +2823,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-215)
 
-  Источник: [liquid.h:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5136) · [LMX adapter: audio.lm2:28807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28807) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28807)
+  Источник: [liquid.h:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5136) · [LMX adapter: audio.lm2:28806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28806) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9273b8216ed0bf85).
 
@@ -2831,17 +2831,17 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22651)
+- [`audio.dsp\resamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22650)
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22651):**
+  **Форма вызова [`resamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22650):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_get_scale(input__q input__scale)
   ```
 
-  Источник: [liquid.h:5124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5124) · [LMX adapter: audio.lm2:22643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22643) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22643)
+  Источник: [liquid.h:5124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5124) · [LMX adapter: audio.lm2:22642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22642) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_56529b48446f92e8).
 
@@ -2849,11 +2849,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28832)
+- [`audio.dsp\resamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28831)
 
   Распечатать внутренние данные object resamp на стандартный вывод
 
-  **Форма вызова [`resamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28832):**
+  **Форма вызова [`resamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28831):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_print(input__q)
@@ -2861,7 +2861,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-169)
 
-  Источник: [liquid.h:5109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5109) · [LMX adapter: audio.lm2:28818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28818) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28818)
+  Источник: [liquid.h:5109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5109) · [LMX adapter: audio.lm2:28817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28817) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28817)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9be639d15d9aa312).
 
@@ -2869,11 +2869,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28839)
+- [`audio.dsp\resamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28838)
 
   Сбросить внутренние параметры object повторной настройки
 
-  **Форма вызова [`resamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28839):**
+  **Форма вызова [`resamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28838):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_reset(input__q)
@@ -2881,7 +2881,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-177)
 
-  Источник: [liquid.h:5112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5112) · [LMX adapter: audio.lm2:28818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28818) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28818)
+  Источник: [liquid.h:5112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5112) · [LMX adapter: audio.lm2:28817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28817) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:28817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28817)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9e6a33a61b23d8df).
 
@@ -2889,11 +2889,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22596)
+- [`audio.dsp\resamp_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22595)
 
   Установить скорость произвольного ресемплера
 
-  **Форма вызова [`resamp_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22596):**
+  **Форма вызова [`resamp_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22595):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_set_rate(input__q input__rate)
@@ -2901,7 +2901,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-195)
 
-  Источник: [liquid.h:5130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5130) · [LMX adapter: audio.lm2:22588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22588) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22588)
+  Источник: [liquid.h:5130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5130) · [LMX adapter: audio.lm2:22587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22587) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22587)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fc5793545dbf8719).
 
@@ -2909,17 +2909,17 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22608)
+- [`audio.dsp\resamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22607)
 
   Установите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22608):**
+  **Форма вызова [`resamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22607):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_set_scale(input__q input__scale)
   ```
 
-  Источник: [liquid.h:5118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5118) · [LMX adapter: audio.lm2:22600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22600) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22600)
+  Источник: [liquid.h:5118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5118) · [LMX adapter: audio.lm2:22599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22599) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22599)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6d84e3a845a89c85).
 
@@ -2927,11 +2927,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_crcf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22620)
+- [`audio.dsp\resamp_crcf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22619)
 
   Установить фазу синхронизации передискретизации
 
-  **Форма вызова [`resamp_crcf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22620):**
+  **Форма вызова [`resamp_crcf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22619):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_crcf_set_timing_phase(input__q input__tau)
@@ -2939,7 +2939,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-235)
 
-  Источник: [liquid.h:5145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5145) · [LMX adapter: audio.lm2:22612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22612) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22612)
+  Источник: [liquid.h:5145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5145) · [LMX adapter: audio.lm2:22611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22611) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5197) · [LMX adapter: audio.lm2:22611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22611)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f7cfe1e2b69f98dc).
 
@@ -2947,11 +2947,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22710)
+- [`audio.dsp\resamp_rrrf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22709)
 
   настроить скорость произвольного ресемплера
 
-  **Форма вызова [`resamp_rrrf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22710):**
+  **Форма вызова [`resamp_rrrf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22709):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_adjust_rate(input__q input__gamma)
@@ -2959,7 +2959,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-221)
 
-  Источник: [liquid.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5139) · [LMX adapter: audio.lm2:22702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22702) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22702)
+  Источник: [liquid.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5139) · [LMX adapter: audio.lm2:22701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22701) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22701)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9d7da12e14e9e22f).
 
@@ -2967,11 +2967,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22698)
+- [`audio.dsp\resamp_rrrf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22697)
 
   Отрегулируйте фазу синхронизации передискретизации
 
-  **Форма вызова [`resamp_rrrf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22698):**
+  **Форма вызова [`resamp_rrrf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22697):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_adjust_timing_phase(input__q input__delta)
@@ -2979,7 +2979,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-252)
 
-  Источник: [liquid.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5151) · [LMX adapter: audio.lm2:22690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22690) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22690)
+  Источник: [liquid.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5151) · [LMX adapter: audio.lm2:22689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22689) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22689)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7175414c678754db).
 
@@ -2987,11 +2987,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28862)
+- [`audio.dsp\resamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28861)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`resamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28862):**
+  **Форма вызова [`resamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28861):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_copy(input__q)
@@ -2999,7 +2999,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-139)
 
-  Источник: [liquid.h:5103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5103) · [LMX adapter: audio.lm2:28855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28855) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28855)
+  Источник: [liquid.h:5103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5103) · [LMX adapter: audio.lm2:28854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28854) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_be6a2aed445b72a8).
 
@@ -3007,11 +3007,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L14187)
+- [`audio.dsp\resamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L14186)
 
   Создайте произвольный object передискретизации из прототипа фильтра.
 
-  **Форма вызова [`resamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L14187):**
+  **Форма вызова [`resamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L14186):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_create(input__rate input__m input__fc input__as input__npfb)
@@ -3019,7 +3019,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-54)
 
-  Источник: [liquid.h:5079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5079) · [LMX adapter: audio.lm2:14174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14174) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:14174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14174)
+  Источник: [liquid.h:5079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5079) · [LMX adapter: audio.lm2:14173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14173) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:14173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_20b62bcbd36668ac).
 
@@ -3027,11 +3027,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8165)
+- [`audio.dsp\resamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8164)
 
   Создайте произвольный object передискретизации с заданной входной частотой передискретизации и parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 7 (полудлина фильтра), fc = min(0.49,_rate/2) (частота среза фильтра), as = 60 dB ( затухание в полосе задерживания фильтра) и npfb = 64 (количество фильтров в банке).
 
-  **Форма вызова [`resamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8165):**
+  **Форма вызова [`resamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8164):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_create_default(input__rate)
@@ -3039,7 +3039,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-122)
 
-  Источник: [liquid.h:5091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5091) · [LMX adapter: audio.lm2:8156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8156) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:8156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8156)
+  Источник: [liquid.h:5091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5091) · [LMX adapter: audio.lm2:8155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8155) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:8155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8155)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d49a402293178ff7).
 
@@ -3047,11 +3047,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28884)
+- [`audio.dsp\resamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28883)
 
   Уничтожить произвольный object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова [`resamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28884):**
+  **Форма вызова [`resamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28883):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_destroy(input__q)
@@ -3059,7 +3059,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-157)
 
-  Источник: [liquid.h:5106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5106) · [LMX adapter: audio.lm2:28877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28877) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28877)
+  Источник: [liquid.h:5106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5106) · [LMX adapter: audio.lm2:28876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28876) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6337e23185cdf1ea).
 
@@ -3067,11 +3067,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22764)
+- [`audio.dsp\resamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22763)
 
   Выполните произвольный ресэмплер на одной входной выборке и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации, но не может превышать \( \lceil{ r \rceil} \) выборок.
 
-  **Форма вызова [`resamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22764):**
+  **Форма вызова [`resamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22763):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_execute(input__q input__x input__y input__num_written)
@@ -3079,7 +3079,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-287)
 
-  Источник: [liquid.h:5164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5164) · [LMX adapter: audio.lm2:22751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22751) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22751)
+  Источник: [liquid.h:5164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5164) · [LMX adapter: audio.lm2:22750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22750) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f3022c6cef289d72).
 
@@ -3087,11 +3087,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22798)
+- [`audio.dsp\resamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22797)
 
   Выполните произвольный ресэмплер на блоке входных выборок и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок, но не может превышать \( \lceil{ r n_x \rceil} \) выборок.
 
-  **Форма вызова [`resamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22798):**
+  **Форма вызова [`resamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22797):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_execute_block(input__q input__x input__nx input__y input__ny)
@@ -3099,7 +3099,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-318)
 
-  Источник: [liquid.h:5177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5177) · [LMX adapter: audio.lm2:22782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22782) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22782)
+  Источник: [liquid.h:5177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5177) · [LMX adapter: audio.lm2:22781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22781) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22781)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a35bc2f4937db49c).
 
@@ -3107,11 +3107,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28909)
+- [`audio.dsp\resamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28908)
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова [`resamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28909):**
+  **Форма вызова [`resamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28908):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_get_delay(input__q)
@@ -3119,7 +3119,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-187)
 
-  Источник: [liquid.h:5115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5115) · [LMX adapter: audio.lm2:28902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28902) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28902)
+  Источник: [liquid.h:5115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5115) · [LMX adapter: audio.lm2:28901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28901) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28901)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fa6d63b4c32369a8).
 
@@ -3127,11 +3127,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22811)
+- [`audio.dsp\resamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22810)
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова [`resamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22811):**
+  **Форма вызова [`resamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22810):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_get_num_output(input__q input__num_input)
@@ -3139,7 +3139,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-266)
 
-  Источник: [liquid.h:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5157) · [LMX adapter: audio.lm2:22803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22803) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22803)
+  Источник: [liquid.h:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5157) · [LMX adapter: audio.lm2:22802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22802) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22802)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5a0081615ff43819).
 
@@ -3147,11 +3147,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28873)
+- [`audio.dsp\resamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28872)
 
   Получить скорость произвольного ресемплера
 
-  **Форма вызова [`resamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28873):**
+  **Форма вызова [`resamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28872):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_get_rate(input__q)
@@ -3159,7 +3159,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-215)
 
-  Источник: [liquid.h:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5136) · [LMX adapter: audio.lm2:28866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28866) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28866)
+  Источник: [liquid.h:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5136) · [LMX adapter: audio.lm2:28865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28865) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28865)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_df32dbadb8c99c1f).
 
@@ -3167,17 +3167,17 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22777)
+- [`audio.dsp\resamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22776)
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22777):**
+  **Форма вызова [`resamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22776):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_get_scale(input__q input__scale)
   ```
 
-  Источник: [liquid.h:5124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5124) · [LMX adapter: audio.lm2:22769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22769) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22769)
+  Источник: [liquid.h:5124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5124) · [LMX adapter: audio.lm2:22768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22768) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22768)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f4078595de5d3916).
 
@@ -3185,11 +3185,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28891)
+- [`audio.dsp\resamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28890)
 
   Распечатать внутренние данные object resamp на стандартный вывод
 
-  **Форма вызова [`resamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28891):**
+  **Форма вызова [`resamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28890):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_print(input__q)
@@ -3197,7 +3197,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-169)
 
-  Источник: [liquid.h:5109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5109) · [LMX adapter: audio.lm2:28877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28877) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28877)
+  Источник: [liquid.h:5109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5109) · [LMX adapter: audio.lm2:28876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28876) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_57dd1946a51f8d35).
 
@@ -3205,11 +3205,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28898)
+- [`audio.dsp\resamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28897)
 
   Сбросить внутренние параметры object повторной настройки
 
-  **Форма вызова [`resamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28898):**
+  **Форма вызова [`resamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28897):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_reset(input__q)
@@ -3217,7 +3217,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-177)
 
-  Источник: [liquid.h:5112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5112) · [LMX adapter: audio.lm2:28877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28877) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28877)
+  Источник: [liquid.h:5112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5112) · [LMX adapter: audio.lm2:28876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28876) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:28876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d57ddb1b95085aa8).
 
@@ -3225,11 +3225,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22722)
+- [`audio.dsp\resamp_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22721)
 
   Установить скорость произвольного ресемплера
 
-  **Форма вызова [`resamp_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22722):**
+  **Форма вызова [`resamp_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22721):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_set_rate(input__q input__rate)
@@ -3237,7 +3237,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-195)
 
-  Источник: [liquid.h:5130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5130) · [LMX adapter: audio.lm2:22714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22714) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22714)
+  Источник: [liquid.h:5130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5130) · [LMX adapter: audio.lm2:22713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22713) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22713)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4b4212de6300ac2d).
 
@@ -3245,17 +3245,17 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22734)
+- [`audio.dsp\resamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22733)
 
   Установите выходное масштабирование для ресемплера
 
-  **Форма вызова [`resamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22734):**
+  **Форма вызова [`resamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22733):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_set_scale(input__q input__scale)
   ```
 
-  Источник: [liquid.h:5118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5118) · [LMX adapter: audio.lm2:22726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22726) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22726)
+  Источник: [liquid.h:5118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5118) · [LMX adapter: audio.lm2:22725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22725) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22725)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4b9cc68419a514f8).
 
@@ -3263,11 +3263,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\resamp_rrrf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22746)
+- [`audio.dsp\resamp_rrrf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22745)
 
   Установить фазу синхронизации передискретизации
 
-  **Форма вызова [`resamp_rrrf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22746):**
+  **Форма вызова [`resamp_rrrf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22745):**
 
   ```lm2
   audio.dsp\liquid_dsp\resamp_rrrf_set_timing_phase(input__q input__tau)
@@ -3275,7 +3275,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [resamp.fixed.proto.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=ru#line-235)
 
-  Источник: [liquid.h:5145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5145) · [LMX adapter: audio.lm2:22738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22738) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22738)
+  Источник: [liquid.h:5145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5145) · [LMX adapter: audio.lm2:22737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22737) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5192) · [LMX adapter: audio.lm2:22737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22737)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c279993f615c7f0c).
 
@@ -3296,11 +3296,11 @@ Resampling меняет частоту дискретизации. Интерп�
 | `_bw`, `_as`, `_beta`, `_type` | Нормированная полоса, подавление в dB, roll-off и тип прототипа. |
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 
-- [`audio.dsp\rresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28921)
+- [`audio.dsp\rresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28920)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`rresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28921):**
+  **Форма вызова [`rresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28920):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_copy(input__q)
@@ -3308,7 +3308,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-190)
 
-  Источник: [liquid.h:4961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4961) · [LMX adapter: audio.lm2:28914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28914) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28914)
+  Источник: [liquid.h:4961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4961) · [LMX adapter: audio.lm2:28913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28913) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28913)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1b0ef4915d4a719b).
 
@@ -3316,11 +3316,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26365)
+- [`audio.dsp\rresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26364)
 
   Создайте object передискретизации с рациональной скоростью из внешних коэффициентов, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание, что для сохранения коэффициентов входного фильтра наибольший общий делитель (НОД) не удаляется внутри из interp и decim при вызове этого method.
 
-  **Форма вызова [`rresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26365):**
+  **Форма вызова [`rresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26364):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_create(input__interp input__decim input__m input__h)
@@ -3328,7 +3328,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-50)
 
-  Источник: [liquid.h:4894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4894) · [LMX adapter: audio.lm2:26353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26353) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:26353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26353)
+  Источник: [liquid.h:4894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4894) · [LMX adapter: audio.lm2:26352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26352) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:26352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26352)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_99db3d72da60c3f6).
 
@@ -3336,11 +3336,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30625)
+- [`audio.dsp\rresamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30624)
 
   Создайте рациональный object повторной выборки с заданной частотой повторной выборки, равной точно interp/decim, с parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 12 (полудлина фильтра), bw = 0.5 (полоса пропускания фильтра) и as = 60 dB ( затухание в полосе задерживания фильтра).
 
-  **Форма вызова [`rresamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30625):**
+  **Форма вызова [`rresamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30624):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_create_default(input__interp input__decim)
@@ -3348,7 +3348,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-177)
 
-  Источник: [liquid.h:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4947) · [LMX adapter: audio.lm2:30615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30615) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:30615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30615)
+  Источник: [liquid.h:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4947) · [LMX adapter: audio.lm2:30614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30614) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:30614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f3ba1caee7659e07).
 
@@ -3356,11 +3356,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26267)
+- [`audio.dsp\rresamp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26266)
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim.
 
-  **Форма вызова [`rresamp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26267):**
+  **Форма вызова [`rresamp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26266):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_create_kaiser(input__interp input__decim input__m input__bw input__as)
@@ -3375,7 +3375,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-86)
 
-  Источник: [liquid.h:4908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4908) · [LMX adapter: audio.lm2:26254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26254) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:26254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26254)
+  Источник: [liquid.h:4908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4908) · [LMX adapter: audio.lm2:26253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26253) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:26253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fa325486585037f6).
 
@@ -3383,11 +3383,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16139)
+- [`audio.dsp\rresamp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16138)
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание: поскольку коэффициенты фильтра здесь вычисляются внутри, наибольший общий делитель (НОД) из _interp и _decim удаляется внутри для повышения скорости.
 
-  **Форма вызова [`rresamp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16139):**
+  **Форма вызова [`rresamp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16138):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_create_prototype(input__type input__interp input__decim input__m input__beta)
@@ -3395,7 +3395,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-135)
 
-  Источник: [liquid.h:4931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4931) · [LMX adapter: audio.lm2:16125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16125) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:16125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16125)
+  Источник: [liquid.h:4931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4931) · [LMX adapter: audio.lm2:16124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16124) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:16124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16124)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_90b4a7599fe071bf).
 
@@ -3403,11 +3403,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28943)
+- [`audio.dsp\rresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28942)
 
   Уничтожить object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова [`rresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28943):**
+  **Форма вызова [`rresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28942):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_destroy(input__q)
@@ -3415,7 +3415,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-206)
 
-  Источник: [liquid.h:4964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4964) · [LMX adapter: audio.lm2:28936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28936) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28936)
+  Источник: [liquid.h:4964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4964) · [LMX adapter: audio.lm2:28935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28935) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_49d501fe74413008).
 
@@ -3423,11 +3423,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22867)
+- [`audio.dsp\rresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22866)
 
   Выполните передискретизацию с рациональной скоростью на блоке входных выборок и сохраните полученные выборки в выходном array. Обратите внимание, что размер входного и output buffer соответствует значениям скоростей интерполяции и прореживания (\(P\) и \(Q\) соответственно), переданных при создании object, даже если они имеют общий делитель. Внутри рациональный ресэмплер уменьшает \(P\) и \(Q\) на их наибольший общий знаменатель, чтобы сократить обработку; однако иногда удобно создать object на основе ожидаемых размеров выходного/входного блока.
 
-  **Форма вызова [`rresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22867):**
+  **Форма вызова [`rresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22866):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_execute(input__q input__x input__y)
@@ -3444,7 +3444,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-307)
 
-  Источник: [liquid.h:5019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5019) · [LMX adapter: audio.lm2:22855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22855) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:22855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22855)
+  Источник: [liquid.h:5019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5019) · [LMX adapter: audio.lm2:22854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22854) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:22854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b2dcd80890ea562b).
 
@@ -3452,11 +3452,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22884)
+- [`audio.dsp\rresamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22883)
 
   Выполнить на блоке образцов
 
-  **Форма вызова [`rresamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22884):**
+  **Форма вызова [`rresamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22883):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_execute_block(input__q input__x input__n input__y)
@@ -3464,7 +3464,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-329)
 
-  Источник: [liquid.h:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5041) · [LMX adapter: audio.lm2:22872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22872) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:22872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22872)
+  Источник: [liquid.h:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5041) · [LMX adapter: audio.lm2:22871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22871) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:22871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22871)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d8a537a3bed55453).
 
@@ -3472,11 +3472,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L28968)
+- [`audio.dsp\rresamp_cccf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L28967)
 
   Получите исходный коэффициент интерполяции при создании object, прежде чем удалять наибольший общий делитель.
 
-  **Форма вызова [`rresamp_cccf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L28968):**
+  **Форма вызова [`rresamp_cccf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L28967):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_get_P(input__q)
@@ -3484,7 +3484,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-268)
 
-  Источник: [liquid.h:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4988) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961)
+  Источник: [liquid.h:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4988) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e5df59ead0d9acdd).
 
@@ -3492,11 +3492,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L28975)
+- [`audio.dsp\rresamp_cccf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L28974)
 
   Получите исходный коэффициент децимации \(Q\), когда object был создан до удаления наибольшего общего делителя.
 
-  **Форма вызова [`rresamp_cccf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L28975):**
+  **Форма вызова [`rresamp_cccf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L28974):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_get_Q(input__q)
@@ -3504,7 +3504,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-280)
 
-  Источник: [liquid.h:4996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4996) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961)
+  Источник: [liquid.h:4996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4996) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d8553f2a50de95ae).
 
@@ -3512,11 +3512,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L28983)
+- [`audio.dsp\rresamp_cccf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L28982)
 
   Получите длину блока (например, наибольший общий делитель) между исходными значениями скорости интерполяции \(P\) и скорости прореживания \(Q\).
 
-  **Форма вызова [`rresamp_cccf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L28983):**
+  **Форма вызова [`rresamp_cccf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L28982):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_get_block_len(input__q)
@@ -3524,7 +3524,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-256)
 
-  Источник: [liquid.h:5004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5004) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961)
+  Источник: [liquid.h:5004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5004) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_424dcf73dadb035d).
 
@@ -3532,11 +3532,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L28990)
+- [`audio.dsp\rresamp_cccf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L28989)
 
   Получите внутренний коэффициент децимации передискретизатора \(Q\) после удаления наибольшего общего делителя.
 
-  **Форма вызова [`rresamp_cccf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L28990):**
+  **Форма вызова [`rresamp_cccf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L28989):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_get_decim(input__q)
@@ -3544,7 +3544,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-286)
 
-  Источник: [liquid.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5000) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961)
+  Источник: [liquid.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5000) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3dc45252da98728f).
 
@@ -3552,11 +3552,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28997)
+- [`audio.dsp\rresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28996)
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова [`rresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28997):**
+  **Форма вызова [`rresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28996):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_get_delay(input__q)
@@ -3564,7 +3564,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-250)
 
-  Источник: [liquid.h:4985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4985) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961)
+  Источник: [liquid.h:4985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4985) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2fd5b344ef20bd08).
 
@@ -3572,11 +3572,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29004)
+- [`audio.dsp\rresamp_cccf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29003)
 
   Получите внутренний коэффициент интерполяции передискретизатора \(P\) после удаления наибольшего общего делителя.
 
-  **Форма вызова [`rresamp_cccf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29004):**
+  **Форма вызова [`rresamp_cccf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29003):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_get_interp(input__q)
@@ -3584,7 +3584,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-274)
 
-  Источник: [liquid.h:4992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4992) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28961)
+  Источник: [liquid.h:4992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4992) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_03871d04a9be81ed).
 
@@ -3592,11 +3592,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28932)
+- [`audio.dsp\rresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28931)
 
   Получить скорость повторной выборки, \(r = P/Q\) = interp/decim
 
-  **Форма вызова [`rresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28932):**
+  **Форма вызова [`rresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28931):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_get_rate(input__q)
@@ -3617,7 +3617,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-262)
 
-  Источник: [liquid.h:5008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5008) · [LMX adapter: audio.lm2:28925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28925) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28925)
+  Источник: [liquid.h:5008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5008) · [LMX adapter: audio.lm2:28924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28924) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28924)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e444deeb6fa5f4a7).
 
@@ -3625,11 +3625,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22850)
+- [`audio.dsp\rresamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22849)
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова [`rresamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22850):**
+  **Форма вызова [`rresamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22849):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_get_scale(input__q input__scale)
@@ -3637,7 +3637,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-243)
 
-  Источник: [liquid.h:4979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4979) · [LMX adapter: audio.lm2:22842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22842) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:22842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22842)
+  Источник: [liquid.h:4979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4979) · [LMX adapter: audio.lm2:22841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22841) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:22841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4f95f210b79c8ead).
 
@@ -3645,11 +3645,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28950)
+- [`audio.dsp\rresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28949)
 
   Распечатать внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова [`rresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28950):**
+  **Форма вызова [`rresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28949):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_print(input__q)
@@ -3657,7 +3657,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-217)
 
-  Источник: [liquid.h:4967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4967) · [LMX adapter: audio.lm2:28936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28936) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28936)
+  Источник: [liquid.h:4967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4967) · [LMX adapter: audio.lm2:28935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28935) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c5bd053029834794).
 
@@ -3665,11 +3665,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28957)
+- [`audio.dsp\rresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28956)
 
   Сбросить внутренние параметры object ресемплера
 
-  **Форма вызова [`rresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28957):**
+  **Форма вызова [`rresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28956):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_reset(input__q)
@@ -3677,7 +3677,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-225)
 
-  Источник: [liquid.h:4970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4970) · [LMX adapter: audio.lm2:28936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28936) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28936)
+  Источник: [liquid.h:4970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4970) · [LMX adapter: audio.lm2:28935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28935) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:28935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6daac952aa266035).
 
@@ -3685,11 +3685,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22824)
+- [`audio.dsp\rresamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22823)
 
   Установить выходное масштабирование для фильтра, по умолчанию: \( 2 w \sqrt{P/Q} \)
 
-  **Форма вызова [`rresamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22824):**
+  **Форма вызова [`rresamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22823):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_set_scale(input__q input__scale)
@@ -3697,7 +3697,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-234)
 
-  Источник: [liquid.h:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4973) · [LMX adapter: audio.lm2:22816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22816) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:22816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22816)
+  Источник: [liquid.h:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4973) · [LMX adapter: audio.lm2:22815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22815) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:22815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_16cbfa80912b7b95).
 
@@ -3705,11 +3705,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L22838)
+- [`audio.dsp\rresamp_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L22837)
 
   Запишите входные выборки \(Q\) (после удаления наибольшего общего делителя) в buffer, но не вычисляйте выходные данные. Это эффективно обновляет внутреннее состояние ресэмплера.
 
-  **Форма вызова [`rresamp_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L22838):**
+  **Форма вызова [`rresamp_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L22837):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_cccf_write(input__q input__buf)
@@ -3717,7 +3717,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-296)
 
-  Источник: [liquid.h:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5011) · [LMX adapter: audio.lm2:22829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22829) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:22829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22829)
+  Источник: [liquid.h:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5011) · [LMX adapter: audio.lm2:22828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22828) · [liquid.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5061) · [LMX adapter: audio.lm2:22828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22828)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6f30ee2583c99193).
 
@@ -3725,11 +3725,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29016)
+- [`audio.dsp\rresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29015)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`rresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29016):**
+  **Форма вызова [`rresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29015):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_copy(input__q)
@@ -3737,7 +3737,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-190)
 
-  Источник: [liquid.h:4961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4961) · [LMX adapter: audio.lm2:29009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29009) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29009)
+  Источник: [liquid.h:4961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4961) · [LMX adapter: audio.lm2:29008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29008) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29008)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2cd8520efdec585e).
 
@@ -3745,11 +3745,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26332)
+- [`audio.dsp\rresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26331)
 
   Создайте object передискретизации с рациональной скоростью из внешних коэффициентов, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание, что для сохранения коэффициентов входного фильтра наибольший общий делитель (НОД) не удаляется внутри из interp и decim при вызове этого method.
 
-  **Форма вызова [`rresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26332):**
+  **Форма вызова [`rresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26331):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_create(input__interp input__decim input__m input__h)
@@ -3757,7 +3757,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-50)
 
-  Источник: [liquid.h:4894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4894) · [LMX adapter: audio.lm2:26320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26320) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:26320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26320)
+  Источник: [liquid.h:4894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4894) · [LMX adapter: audio.lm2:26319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26319) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:26319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26319)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2b40abe2fb118dc3).
 
@@ -3765,11 +3765,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30639)
+- [`audio.dsp\rresamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30638)
 
   Создайте рациональный object повторной выборки с заданной частотой повторной выборки, равной точно interp/decim, с parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 12 (полудлина фильтра), bw = 0.5 (полоса пропускания фильтра) и as = 60 dB ( затухание в полосе задерживания фильтра).
 
-  **Форма вызова [`rresamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30639):**
+  **Форма вызова [`rresamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30638):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_create_default(input__interp input__decim)
@@ -3777,7 +3777,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-177)
 
-  Источник: [liquid.h:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4947) · [LMX adapter: audio.lm2:30629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30629) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:30629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30629)
+  Источник: [liquid.h:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4947) · [LMX adapter: audio.lm2:30628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30628) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:30628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30628)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1ddfa74e1248befc).
 
@@ -3785,11 +3785,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26284)
+- [`audio.dsp\rresamp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26283)
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim.
 
-  **Форма вызова [`rresamp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26284):**
+  **Форма вызова [`rresamp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26283):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_create_kaiser(input__interp input__decim input__m input__bw input__as)
@@ -3804,7 +3804,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-86)
 
-  Источник: [liquid.h:4908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4908) · [LMX adapter: audio.lm2:26271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26271) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:26271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26271)
+  Источник: [liquid.h:4908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4908) · [LMX adapter: audio.lm2:26270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26270) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:26270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2844b6f54dab6965).
 
@@ -3812,11 +3812,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16157)
+- [`audio.dsp\rresamp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16156)
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание: поскольку коэффициенты фильтра здесь вычисляются внутри, наибольший общий делитель (НОД) из _interp и _decim удаляется внутри для повышения скорости.
 
-  **Форма вызова [`rresamp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16157):**
+  **Форма вызова [`rresamp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16156):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_create_prototype(input__type input__interp input__decim input__m input__beta)
@@ -3824,7 +3824,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-135)
 
-  Источник: [liquid.h:4931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4931) · [LMX adapter: audio.lm2:16143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16143) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:16143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16143)
+  Источник: [liquid.h:4931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4931) · [LMX adapter: audio.lm2:16142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16142) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:16142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5631912ddda7f604).
 
@@ -3832,11 +3832,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29038)
+- [`audio.dsp\rresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29037)
 
   Уничтожить object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова [`rresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29038):**
+  **Форма вызова [`rresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29037):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_destroy(input__q)
@@ -3844,7 +3844,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-206)
 
-  Источник: [liquid.h:4964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4964) · [LMX adapter: audio.lm2:29031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29031) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29031)
+  Источник: [liquid.h:4964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4964) · [LMX adapter: audio.lm2:29030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29030) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29030)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_45e784357f67f5ae).
 
@@ -3852,11 +3852,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22941)
+- [`audio.dsp\rresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22940)
 
   Выполните передискретизацию с рациональной скоростью на блоке входных выборок и сохраните полученные выборки в выходном array. Обратите внимание, что размер входного и output buffer соответствует значениям скоростей интерполяции и прореживания (\(P\) и \(Q\) соответственно), переданных при создании object, даже если они имеют общий делитель. Внутри рациональный ресэмплер уменьшает \(P\) и \(Q\) на их наибольший общий знаменатель, чтобы сократить обработку; однако иногда удобно создать object на основе ожидаемых размеров выходного/входного блока.
 
-  **Форма вызова [`rresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22941):**
+  **Форма вызова [`rresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22940):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_execute(input__q input__x input__y)
@@ -3873,7 +3873,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-307)
 
-  Источник: [liquid.h:5019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5019) · [LMX adapter: audio.lm2:22929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22929) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:22929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22929)
+  Источник: [liquid.h:5019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5019) · [LMX adapter: audio.lm2:22928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22928) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:22928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ec2662f8f121addc).
 
@@ -3881,11 +3881,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22958)
+- [`audio.dsp\rresamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22957)
 
   Выполнить на блоке образцов
 
-  **Форма вызова [`rresamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22958):**
+  **Форма вызова [`rresamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22957):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_execute_block(input__q input__x input__n input__y)
@@ -3893,7 +3893,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-329)
 
-  Источник: [liquid.h:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5041) · [LMX adapter: audio.lm2:22946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22946) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:22946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22946)
+  Источник: [liquid.h:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5041) · [LMX adapter: audio.lm2:22945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22945) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:22945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b49dca1afcefb3fd).
 
@@ -3901,11 +3901,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29063)
+- [`audio.dsp\rresamp_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29062)
 
   Получите исходный коэффициент интерполяции при создании object, прежде чем удалять наибольший общий делитель.
 
-  **Форма вызова [`rresamp_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29063):**
+  **Форма вызова [`rresamp_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29062):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_get_P(input__q)
@@ -3913,7 +3913,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-268)
 
-  Источник: [liquid.h:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4988) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056)
+  Источник: [liquid.h:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4988) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9c7d48f559558089).
 
@@ -3921,11 +3921,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29070)
+- [`audio.dsp\rresamp_crcf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29069)
 
   Получите исходный коэффициент децимации \(Q\), когда object был создан до удаления наибольшего общего делителя.
 
-  **Форма вызова [`rresamp_crcf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29070):**
+  **Форма вызова [`rresamp_crcf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29069):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_get_Q(input__q)
@@ -3933,7 +3933,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-280)
 
-  Источник: [liquid.h:4996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4996) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056)
+  Источник: [liquid.h:4996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4996) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1a3d051f08f9dfa3).
 
@@ -3941,11 +3941,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29078)
+- [`audio.dsp\rresamp_crcf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29077)
 
   Получите длину блока (например, наибольший общий делитель) между исходными значениями скорости интерполяции \(P\) и скорости прореживания \(Q\).
 
-  **Форма вызова [`rresamp_crcf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29078):**
+  **Форма вызова [`rresamp_crcf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29077):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_get_block_len(input__q)
@@ -3953,7 +3953,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-256)
 
-  Источник: [liquid.h:5004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5004) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056)
+  Источник: [liquid.h:5004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5004) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0ba3eee49c07751d).
 
@@ -3961,11 +3961,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29085)
+- [`audio.dsp\rresamp_crcf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29084)
 
   Получите внутренний коэффициент децимации передискретизатора \(Q\) после удаления наибольшего общего делителя.
 
-  **Форма вызова [`rresamp_crcf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29085):**
+  **Форма вызова [`rresamp_crcf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29084):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_get_decim(input__q)
@@ -3973,7 +3973,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-286)
 
-  Источник: [liquid.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5000) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056)
+  Источник: [liquid.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5000) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c8b860460062a3c5).
 
@@ -3981,11 +3981,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29092)
+- [`audio.dsp\rresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29091)
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова [`rresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29092):**
+  **Форма вызова [`rresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29091):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_get_delay(input__q)
@@ -3993,7 +3993,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-250)
 
-  Источник: [liquid.h:4985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4985) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056)
+  Источник: [liquid.h:4985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4985) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fbdd41ab50e2ee6e).
 
@@ -4001,11 +4001,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29099)
+- [`audio.dsp\rresamp_crcf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29098)
 
   Получите внутренний коэффициент интерполяции передискретизатора \(P\) после удаления наибольшего общего делителя.
 
-  **Форма вызова [`rresamp_crcf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29099):**
+  **Форма вызова [`rresamp_crcf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29098):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_get_interp(input__q)
@@ -4013,7 +4013,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-274)
 
-  Источник: [liquid.h:4992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4992) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29056)
+  Источник: [liquid.h:4992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4992) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b1558c41981983e9).
 
@@ -4021,11 +4021,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29027)
+- [`audio.dsp\rresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29026)
 
   Получить скорость повторной выборки, \(r = P/Q\) = interp/decim
 
-  **Форма вызова [`rresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29027):**
+  **Форма вызова [`rresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29026):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_get_rate(input__q)
@@ -4033,7 +4033,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-262)
 
-  Источник: [liquid.h:5008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5008) · [LMX adapter: audio.lm2:29020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29020) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29020)
+  Источник: [liquid.h:5008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5008) · [LMX adapter: audio.lm2:29019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29019) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29019)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2718894cb2e7d58e).
 
@@ -4041,11 +4041,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22910)
+- [`audio.dsp\rresamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22909)
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова [`rresamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22910):**
+  **Форма вызова [`rresamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22909):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_get_scale(input__q input__scale)
@@ -4053,7 +4053,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-243)
 
-  Источник: [liquid.h:4979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4979) · [LMX adapter: audio.lm2:22902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22902) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:22902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22902)
+  Источник: [liquid.h:4979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4979) · [LMX adapter: audio.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22901) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:22901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22901)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_42495804164d3e5c).
 
@@ -4061,11 +4061,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29045)
+- [`audio.dsp\rresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29044)
 
   Распечатать внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова [`rresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29045):**
+  **Форма вызова [`rresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29044):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_print(input__q)
@@ -4073,7 +4073,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-217)
 
-  Источник: [liquid.h:4967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4967) · [LMX adapter: audio.lm2:29031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29031) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29031)
+  Источник: [liquid.h:4967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4967) · [LMX adapter: audio.lm2:29030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29030) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29030)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6114fe9a65f4c3d0).
 
@@ -4081,11 +4081,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29052)
+- [`audio.dsp\rresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29051)
 
   Сбросить внутренние параметры object ресемплера
 
-  **Форма вызова [`rresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29052):**
+  **Форма вызова [`rresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29051):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_reset(input__q)
@@ -4093,7 +4093,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-225)
 
-  Источник: [liquid.h:4970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4970) · [LMX adapter: audio.lm2:29031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29031) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29031)
+  Источник: [liquid.h:4970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4970) · [LMX adapter: audio.lm2:29030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29030) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:29030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29030)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b4db84657fc13b6b).
 
@@ -4101,11 +4101,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22897)
+- [`audio.dsp\rresamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22896)
 
   Установить выходное масштабирование для фильтра, по умолчанию: \( 2 w \sqrt{P/Q} \)
 
-  **Форма вызова [`rresamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22897):**
+  **Форма вызова [`rresamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22896):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_set_scale(input__q input__scale)
@@ -4113,7 +4113,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-234)
 
-  Источник: [liquid.h:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4973) · [LMX adapter: audio.lm2:22889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22889) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:22889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22889)
+  Источник: [liquid.h:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4973) · [LMX adapter: audio.lm2:22888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22888) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:22888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22888)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_15b8a0bdc6287d9a).
 
@@ -4121,11 +4121,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22924)
+- [`audio.dsp\rresamp_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22923)
 
   Запишите входные выборки \(Q\) (после удаления наибольшего общего делителя) в buffer, но не вычисляйте выходные данные. Это эффективно обновляет внутреннее состояние ресэмплера.
 
-  **Форма вызова [`rresamp_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22924):**
+  **Форма вызова [`rresamp_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22923):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_crcf_write(input__q input__buf)
@@ -4133,7 +4133,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-296)
 
-  Источник: [liquid.h:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5011) · [LMX adapter: audio.lm2:22915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22915) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:22915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22915)
+  Источник: [liquid.h:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5011) · [LMX adapter: audio.lm2:22914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22914) · [liquid.h:5056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5056) · [LMX adapter: audio.lm2:22914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22914)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fbee1878a83cc17c).
 
@@ -4141,11 +4141,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29111)
+- [`audio.dsp\rresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29110)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`rresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29111):**
+  **Форма вызова [`rresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29110):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_copy(input__q)
@@ -4153,7 +4153,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-190)
 
-  Источник: [liquid.h:4961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4961) · [LMX adapter: audio.lm2:29104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29104) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29104)
+  Источник: [liquid.h:4961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4961) · [LMX adapter: audio.lm2:29103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29103) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9d444744228ba1b9).
 
@@ -4161,11 +4161,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26348)
+- [`audio.dsp\rresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26347)
 
   Создайте object передискретизации с рациональной скоростью из внешних коэффициентов, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание, что для сохранения коэффициентов входного фильтра наибольший общий делитель (НОД) не удаляется внутри из interp и decim при вызове этого method.
 
-  **Форма вызова [`rresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26348):**
+  **Форма вызова [`rresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26347):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_create(input__interp input__decim input__m input__h)
@@ -4173,7 +4173,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-50)
 
-  Источник: [liquid.h:4894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4894) · [LMX adapter: audio.lm2:26336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26336) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:26336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26336)
+  Источник: [liquid.h:4894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4894) · [LMX adapter: audio.lm2:26335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26335) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:26335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_75ff3a875062fbad).
 
@@ -4181,11 +4181,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30653)
+- [`audio.dsp\rresamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30652)
 
   Создайте рациональный object повторной выборки с заданной частотой повторной выборки, равной точно interp/decim, с parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 12 (полудлина фильтра), bw = 0.5 (полоса пропускания фильтра) и as = 60 dB ( затухание в полосе задерживания фильтра).
 
-  **Форма вызова [`rresamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30653):**
+  **Форма вызова [`rresamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30652):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_create_default(input__interp input__decim)
@@ -4193,7 +4193,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-177)
 
-  Источник: [liquid.h:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4947) · [LMX adapter: audio.lm2:30643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30643) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:30643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30643)
+  Источник: [liquid.h:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4947) · [LMX adapter: audio.lm2:30642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30642) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:30642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-30642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_401e1e0a21367f33).
 
@@ -4201,11 +4201,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26301)
+- [`audio.dsp\rresamp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26300)
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim.
 
-  **Форма вызова [`rresamp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26301):**
+  **Форма вызова [`rresamp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26300):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_create_kaiser(input__interp input__decim input__m input__bw input__as)
@@ -4220,7 +4220,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-86)
 
-  Источник: [liquid.h:4908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4908) · [LMX adapter: audio.lm2:26288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26288) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:26288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26288)
+  Источник: [liquid.h:4908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4908) · [LMX adapter: audio.lm2:26287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26287) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:26287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26287)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_79b6647595da3117).
 
@@ -4228,11 +4228,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16175)
+- [`audio.dsp\rresamp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16174)
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание: поскольку коэффициенты фильтра здесь вычисляются внутри, наибольший общий делитель (НОД) из _interp и _decim удаляется внутри для повышения скорости.
 
-  **Форма вызова [`rresamp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16175):**
+  **Форма вызова [`rresamp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16174):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_create_prototype(input__type input__interp input__decim input__m input__beta)
@@ -4240,7 +4240,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-135)
 
-  Источник: [liquid.h:4931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4931) · [LMX adapter: audio.lm2:16161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16161) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:16161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16161)
+  Источник: [liquid.h:4931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4931) · [LMX adapter: audio.lm2:16160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16160) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:16160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-16160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dbb04469f8536402).
 
@@ -4248,11 +4248,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29133)
+- [`audio.dsp\rresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29132)
 
   Уничтожить object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова [`rresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29133):**
+  **Форма вызова [`rresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29132):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_destroy(input__q)
@@ -4260,7 +4260,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-206)
 
-  Источник: [liquid.h:4964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4964) · [LMX adapter: audio.lm2:29126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29126) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29126)
+  Источник: [liquid.h:4964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4964) · [LMX adapter: audio.lm2:29125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29125) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a49cea896d8bcbe2).
 
@@ -4268,11 +4268,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L23014)
+- [`audio.dsp\rresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L23013)
 
   Выполните передискретизацию с рациональной скоростью на блоке входных выборок и сохраните полученные выборки в выходном array. Обратите внимание, что размер входного и output buffer соответствует значениям скоростей интерполяции и прореживания (\(P\) и \(Q\) соответственно), переданных при создании object, даже если они имеют общий делитель. Внутри рациональный ресэмплер уменьшает \(P\) и \(Q\) на их наибольший общий знаменатель, чтобы сократить обработку; однако иногда удобно создать object на основе ожидаемых размеров выходного/входного блока.
 
-  **Форма вызова [`rresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L23014):**
+  **Форма вызова [`rresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L23013):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_execute(input__q input__x input__y)
@@ -4289,7 +4289,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-307)
 
-  Источник: [liquid.h:5019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5019) · [LMX adapter: audio.lm2:23002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-23002) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:23002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-23002)
+  Источник: [liquid.h:5019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5019) · [LMX adapter: audio.lm2:23001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-23001) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:23001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-23001)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a02e06ef19e1e40c).
 
@@ -4297,11 +4297,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L23031)
+- [`audio.dsp\rresamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L23030)
 
   Выполнить на блоке образцов
 
-  **Форма вызова [`rresamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L23031):**
+  **Форма вызова [`rresamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L23030):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_execute_block(input__q input__x input__n input__y)
@@ -4309,7 +4309,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-329)
 
-  Источник: [liquid.h:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5041) · [LMX adapter: audio.lm2:23019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-23019) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:23019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-23019)
+  Источник: [liquid.h:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5041) · [LMX adapter: audio.lm2:23018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-23018) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:23018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-23018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_edc61766b50f3425).
 
@@ -4317,11 +4317,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29158)
+- [`audio.dsp\rresamp_rrrf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29157)
 
   Получите исходный коэффициент интерполяции при создании object, прежде чем удалять наибольший общий делитель.
 
-  **Форма вызова [`rresamp_rrrf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29158):**
+  **Форма вызова [`rresamp_rrrf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29157):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_get_P(input__q)
@@ -4329,7 +4329,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-268)
 
-  Источник: [liquid.h:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4988) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151)
+  Источник: [liquid.h:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4988) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_11edf9e53330ec5b).
 
@@ -4337,11 +4337,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29165)
+- [`audio.dsp\rresamp_rrrf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29164)
 
   Получите исходный коэффициент децимации \(Q\), когда object был создан до удаления наибольшего общего делителя.
 
-  **Форма вызова [`rresamp_rrrf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29165):**
+  **Форма вызова [`rresamp_rrrf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29164):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_get_Q(input__q)
@@ -4349,7 +4349,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-280)
 
-  Источник: [liquid.h:4996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4996) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151)
+  Источник: [liquid.h:4996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4996) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_20131e3c7c5d886e).
 
@@ -4357,11 +4357,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29173)
+- [`audio.dsp\rresamp_rrrf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29172)
 
   Получите длину блока (например, наибольший общий делитель) между исходными значениями скорости интерполяции \(P\) и скорости прореживания \(Q\).
 
-  **Форма вызова [`rresamp_rrrf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29173):**
+  **Форма вызова [`rresamp_rrrf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29172):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_get_block_len(input__q)
@@ -4369,7 +4369,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-256)
 
-  Источник: [liquid.h:5004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5004) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151)
+  Источник: [liquid.h:5004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5004) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_548979685d7e0b97).
 
@@ -4377,11 +4377,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29180)
+- [`audio.dsp\rresamp_rrrf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29179)
 
   Получите внутренний коэффициент децимации передискретизатора \(Q\) после удаления наибольшего общего делителя.
 
-  **Форма вызова [`rresamp_rrrf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29180):**
+  **Форма вызова [`rresamp_rrrf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29179):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_get_decim(input__q)
@@ -4389,7 +4389,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-286)
 
-  Источник: [liquid.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5000) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151)
+  Источник: [liquid.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5000) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b824d4fea8696001).
 
@@ -4397,11 +4397,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29187)
+- [`audio.dsp\rresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29186)
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова [`rresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29187):**
+  **Форма вызова [`rresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29186):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_get_delay(input__q)
@@ -4409,7 +4409,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-250)
 
-  Источник: [liquid.h:4985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4985) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151)
+  Источник: [liquid.h:4985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4985) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f607334ffabee4fb).
 
@@ -4417,11 +4417,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29194)
+- [`audio.dsp\rresamp_rrrf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29193)
 
   Получите внутренний коэффициент интерполяции передискретизатора \(P\) после удаления наибольшего общего делителя.
 
-  **Форма вызова [`rresamp_rrrf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29194):**
+  **Форма вызова [`rresamp_rrrf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29193):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_get_interp(input__q)
@@ -4429,7 +4429,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-274)
 
-  Источник: [liquid.h:4992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4992) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29151)
+  Источник: [liquid.h:4992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4992) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b8c69fb469849d50).
 
@@ -4437,11 +4437,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29122)
+- [`audio.dsp\rresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29121)
 
   Получить скорость повторной выборки, \(r = P/Q\) = interp/decim
 
-  **Форма вызова [`rresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29122):**
+  **Форма вызова [`rresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29121):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_get_rate(input__q)
@@ -4449,7 +4449,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-262)
 
-  Источник: [liquid.h:5008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5008) · [LMX adapter: audio.lm2:29115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29115) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29115)
+  Источник: [liquid.h:5008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5008) · [LMX adapter: audio.lm2:29114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29114) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4e27a3d8baed6580).
 
@@ -4457,11 +4457,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22997)
+- [`audio.dsp\rresamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22996)
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова [`rresamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22997):**
+  **Форма вызова [`rresamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22996):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_get_scale(input__q input__scale)
@@ -4469,7 +4469,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-243)
 
-  Источник: [liquid.h:4979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4979) · [LMX adapter: audio.lm2:22989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22989) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:22989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22989)
+  Источник: [liquid.h:4979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4979) · [LMX adapter: audio.lm2:22988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22988) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:22988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6a8348fd4285e178).
 
@@ -4477,11 +4477,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L29140)
+- [`audio.dsp\rresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L29139)
 
   Распечатать внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова [`rresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L29140):**
+  **Форма вызова [`rresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L29139):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_print(input__q)
@@ -4489,7 +4489,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-217)
 
-  Источник: [liquid.h:4967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4967) · [LMX adapter: audio.lm2:29126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29126) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29126)
+  Источник: [liquid.h:4967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4967) · [LMX adapter: audio.lm2:29125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29125) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3759a0c677a84b01).
 
@@ -4497,11 +4497,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29147)
+- [`audio.dsp\rresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29146)
 
   Сбросить внутренние параметры object ресемплера
 
-  **Форма вызова [`rresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29147):**
+  **Форма вызова [`rresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29146):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_reset(input__q)
@@ -4509,7 +4509,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-225)
 
-  Источник: [liquid.h:4970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4970) · [LMX adapter: audio.lm2:29126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29126) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29126)
+  Источник: [liquid.h:4970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4970) · [LMX adapter: audio.lm2:29125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29125) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:29125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-29125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_98a01bd46cb04fab).
 
@@ -4517,11 +4517,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22971)
+- [`audio.dsp\rresamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22970)
 
   Установить выходное масштабирование для фильтра, по умолчанию: \( 2 w \sqrt{P/Q} \)
 
-  **Форма вызова [`rresamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22971):**
+  **Форма вызова [`rresamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22970):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_set_scale(input__q input__scale)
@@ -4529,7 +4529,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-234)
 
-  Источник: [liquid.h:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4973) · [LMX adapter: audio.lm2:22963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22963) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:22963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22963)
+  Источник: [liquid.h:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-4973) · [LMX adapter: audio.lm2:22962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22962) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:22962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fe2111aa7f9566d8).
 
@@ -4537,11 +4537,11 @@ Resampling меняет частоту дискретизации. Интерп�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio.dsp\rresamp_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L22985)
+- [`audio.dsp\rresamp_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L22984)
 
   Запишите входные выборки \(Q\) (после удаления наибольшего общего делителя) в buffer, но не вычисляйте выходные данные. Это эффективно обновляет внутреннее состояние ресэмплера.
 
-  **Форма вызова [`rresamp_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L22985):**
+  **Форма вызова [`rresamp_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L22984):**
 
   ```lm2
   audio.dsp\liquid_dsp\rresamp_rrrf_write(input__q input__buf)
@@ -4549,7 +4549,7 @@ Resampling меняет частоту дискретизации. Интерп�
 
   **Реализация C:** [rresamp.proto.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=ru#line-296)
 
-  Источник: [liquid.h:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5011) · [LMX adapter: audio.lm2:22976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22976) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:22976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22976)
+  Источник: [liquid.h:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5011) · [LMX adapter: audio.lm2:22975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22975) · [liquid.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5051) · [LMX adapter: audio.lm2:22975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-22975)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_862bfba08ea95a0c).
 

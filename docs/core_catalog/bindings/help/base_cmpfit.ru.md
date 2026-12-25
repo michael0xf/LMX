@@ -63,7 +63,7 @@ extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * p
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mpfit`](../math.lm2#L2784):**
+**Форма вызова [`mpfit`](../math.lm2#L2783):**
 
 ```lm2
 math.fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
@@ -189,7 +189,7 @@ wa4 — рабочий array длиной m.
 
 **Реализация C:** [mpfit.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-272)
 
-Источник: [mpfit.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-62) · [mpfit.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=ru#line-171) · [LMX adapter: math.lm2:2761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2761) · [mpfit.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=ru#line-172) · [LMX adapter: math.lm2:2761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2761)
+Источник: [mpfit.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-62) · [mpfit.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=ru#line-171) · [LMX adapter: math.lm2:2760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2760) · [mpfit.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=ru#line-172) · [LMX adapter: math.lm2:2760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2760)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -207,12 +207,12 @@ FitCalibrationLine:
     run:
         parameters :[2]double [0, 0]
         result :math.fit\cmpfit\mp_result
-        Standard\memset(@result 0 sizeof(result))
-        status :int math.fit\mpfit(CmpfitNative.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
-        Standard\assert(status >= CmpfitNative.chiConverged() && status <= CmpfitNative.directionConverged())
-        Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
-        Standard\assert(result\bestnorm < 1e-18)
-        Standard\puts("fitted calibration: y = 1 + 2*x")
+        standard.memset(@result 0 sizeof(result))
+        status :int math.fit\mpfit(base_cmpfit.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+        standard.assert(status >= base_cmpfit.chiConverged() && status <= base_cmpfit.directionConverged())
+        standard.assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
+        standard.assert(result\bestnorm < 1e-18)
+        standard.puts("fitted calibration: y = 1 + 2*x")
         return: 0
 ```
 

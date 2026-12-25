@@ -117,11 +117,11 @@ Thin lines mark cells, thick boundaries mark chunks, and the inner frame marks t
 The JSON defines a 2 × 1 map with layer [1,2] and 16 × 16 pixel cells. Tilesets is empty, exposing structure independently of image loading.
 
 ```lmx
-map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
-Standard\assert(map != 0 && map\width = 2 && map\height = 1)
-Standard\assert(map\tilewidth = 16 && map\tileheight = 16)
-Standard\assert(map\layers != 0 && map\layers\data_count = 2)
-Standard\assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
+map :@document.map\cute_tiled\cute_tiled_map_t document.map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] standard.strlen(@json[0]) 0)
+standard.assert(map != 0 && map\width = 2 && map\height = 1)
+standard.assert(map\tilewidth = 16 && map\tileheight = 16)
+standard.assert(map\layers != 0 && map\layers\data_count = 2)
+standard.assert(map\layers\data[0] = 1 && map\layers\data[1] = 2)
 document.map\cute_tiled\cute_tiled_free_map(map)
 ```
 
@@ -183,11 +183,11 @@ The remaining task is choosing the visible portion. Clipping restricts drawing t
 first = (0,0,10,8) and second = (6,3,10,10) define two rectangles. The declared overlap receives their shared region.
 
 ```lmx
-Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap))
-Standard\assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
+standard.assert(image.sdl\GetRectIntersection(@first @second @overlap))
+standard.assert(overlap\x = 6 && overlap\y = 3 && overlap\w = 4 && overlap\h = 5)
 second\x := 20
-Standard\assert(image.sdl\HasRectIntersection(@first @second) = 0)
-Standard\assert(image.sdl\GetRectIntersection(@first @second @overlap) = 0)
+standard.assert(image.sdl\HasRectIntersection(@first @second) = 0)
+standard.assert(image.sdl\GetRectIntersection(@first @second @overlap) = 0)
 ```
 
 Rectangle intersection helps clip a map to its viewport.

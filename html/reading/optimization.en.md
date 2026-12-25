@@ -151,10 +151,10 @@ x is created with lbfgs_malloc(2) and starts at (0, 0). The callback, a function
 ```lmx
 parameters :math.optimize\liblbfgs\lbfgs_parameter_t
 math.optimize\lbfgs_parameter_init(@parameters)
-status :int math.optimize\lbfgs(2 x @value LbfgsNative.quadraticObjective() 0 0 @parameters)
-Standard\assert(status = LbfgsNative.success())
-Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
-Standard\assert(value < 1e-12)
+status :int math.optimize\lbfgs(2 x @value knowledge_extra_liblbfgs.quadraticObjective() 0 0 @parameters)
+standard.assert(status = knowledge_extra_liblbfgs.success())
+standard.assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
+standard.assert(value < 1e-12)
 math.optimize\lbfgs_free(x)
 ```
 
@@ -204,11 +204,11 @@ calibrationResidual computes four discrepancies for the full program’s observa
 ```lmx
 parameters :[2]double [0, 0]
 result :math.fit\cmpfit\mp_result
-Standard\memset(@result 0 sizeof(result))
-status :int math.fit\mpfit(CmpfitNative.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
-Standard\assert(status >= CmpfitNative.chiConverged() && status <= CmpfitNative.directionConverged())
-Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
-Standard\assert(result\bestnorm < 1e-18)
+standard.memset(@result 0 sizeof(result))
+status :int math.fit\mpfit(base_cmpfit.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+standard.assert(status >= base_cmpfit.chiConverged() && status <= base_cmpfit.directionConverged())
+standard.assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
+standard.assert(result\bestnorm < 1e-18)
 ```
 
 The result [1, 2] means y = 1 + 2x. bestnorm also checks the remaining sum of squares.
@@ -238,10 +238,10 @@ The squareRootResidual callback supplies x² − 2; starting at x = 1 selects th
     x := [1]
     residual
 work :[8]double
-status :int math.fit\hybrd1(CminpackNative.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
-Standard\assert(status = 1)
-Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
-Standard\assert(math.fabs(residual[0]) < 1e-12)
+status :int math.fit\hybrd1(numeric_extra_cminpack.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+standard.assert(status = 1)
+standard.assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
+standard.assert(math.fabs(residual[0]) < 1e-12)
 ```
 
 The answer is compared with √2, and the nearly zero residual checks the original equation.

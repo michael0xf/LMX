@@ -439,7 +439,8 @@ def lower_native_type_declarations(text, records, *, adapter_file=None):
                and (adapter_file is None or r.get("adapter_file") == adapter_file)]
     if adapter_file is None and len({r["adapter_file"] for r in records}) > 1:
         raise TypeTableError("Choose one adapter_file for a compatibility projection")
-    locations = source_locations(text)
+    source_file = adapter_file or (records[0]["adapter_file"] if records else None)
+    locations = source_locations(text, source_file)
     lines = text.splitlines(keepends=True)
     # The older consumer needs one formal per line. Expand only the
     # registered DATA prefix, before assigning native types per argument.
@@ -464,7 +465,7 @@ def lower_native_type_declarations(text, records, *, adapter_file=None):
                 expansions[pos] = [" " * indent + head + ": " + name + "\n" for name in fields]
     if expansions:
         lines = [item for i, line in enumerate(lines) for item in expansions.get(i, [line])]
-        locations = source_locations("".join(lines))
+        locations = source_locations("".join(lines), source_file)
     replacements = {}
     for record in records:
         registration = record["native_types"]

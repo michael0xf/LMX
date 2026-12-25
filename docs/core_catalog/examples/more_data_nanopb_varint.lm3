@@ -12,13 +12,13 @@ NanopbVarint:
         field :uint32_t
         value :uint64_t
         eof :native_bool
-        Standard\assert(document.binary\pb_encode_tag(@output, NanopbNative.PB_WT_VARINT(), 1))
-        Standard\assert(document.binary\pb_encode_varint(@output, 150))
-        Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
+        standard.assert(document.binary\pb_encode_tag(@output, archives_nanopb.PB_WT_VARINT(), 1))
+        standard.assert(document.binary\pb_encode_varint(@output, 150))
+        standard.assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
         input := document.binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
-        Standard\assert(document.binary\pb_decode_tag(@input, @wire, @field, @eof))
-        Standard\assert(!eof && wire = NanopbNative.PB_WT_VARINT() && field = 1)
-        Standard\assert(document.binary\pb_decode_varint(@input, @value))
-        Standard\assert(value = 150 && input\bytes_left = 0)
-        Standard\puts("field 1: 150; encoded bytes: 3")
+        standard.assert(document.binary\pb_decode_tag(@input, @wire, @field, @eof))
+        standard.assert(!eof && wire = archives_nanopb.PB_WT_VARINT() && field = 1)
+        standard.assert(document.binary\pb_decode_varint(@input, @value))
+        standard.assert(value = 150 && input\bytes_left = 0)
+        standard.puts("field 1: 150; encoded bytes: 3")
         return: 0

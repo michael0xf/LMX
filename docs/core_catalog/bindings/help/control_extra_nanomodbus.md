@@ -54,7 +54,7 @@ void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_callbacks_create`](../net.lm2#L26865):**
+**Call shape [`nmbs_callbacks_create`](../net.lm2#L26864):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
@@ -62,7 +62,7 @@ net.modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
 
 **C implementation:** [nanomodbus.c:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1895)
 
-Source: [nanomodbus.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-305) · [LMX adapter: net.lm2:26860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26860) · [nanomodbus.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-308) · [LMX adapter: net.lm2:26860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26860)
+Source: [nanomodbus.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-305) · [LMX adapter: net.lm2:26859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26859) · [nanomodbus.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-308) · [LMX adapter: net.lm2:26859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26859)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -87,7 +87,7 @@ nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platf
 
 **Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
 
-**Call shape [`nmbs_client_create`](../net.lm2#L26547):**
+**Call shape [`nmbs_client_create`](../net.lm2#L26546):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
@@ -95,7 +95,7 @@ net.modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
 
 **C implementation:** [nanomodbus.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1961)
 
-Source: [nanomodbus.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-338) · [LMX adapter: net.lm2:26537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26537) · [nanomodbus.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-344) · [LMX adapter: net.lm2:26537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26537)
+Source: [nanomodbus.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-338) · [LMX adapter: net.lm2:26536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26536) · [nanomodbus.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-344) · [LMX adapter: net.lm2:26536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26536)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -121,7 +121,7 @@ uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
 
 **Native result:** `uint16_t`.
 
-**Call shape [`nmbs_crc_calc`](../net.lm2#L26453):**
+**Call shape [`nmbs_crc_calc`](../net.lm2#L26452):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
@@ -129,7 +129,7 @@ net.modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
 
 **C implementation:** [nanomodbus.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-281)
 
-Source: [nanomodbus.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-541) · [LMX adapter: net.lm2:26443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26443) · [nanomodbus.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-546) · [LMX adapter: net.lm2:26443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26443)
+Source: [nanomodbus.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-541) · [LMX adapter: net.lm2:26442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26442) · [nanomodbus.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-546) · [LMX adapter: net.lm2:26442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26442)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -147,10 +147,10 @@ MoreSystemsModbusCrc:
     run:
         request :[]uchar [1 3 0 0 0 10]
         crc :ushort net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
-        Standard\assert(crc = 0xc5cd)
+        standard.assert(crc = 0xc5cd)
         request[5] := 11
-        Standard\assert(net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
-        Standard\puts("Modbus request CRC = C5 CD")
+        standard.assert(net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
+        standard.puts("Modbus request CRC = C5 CD")
         return: 0
 ```
 
@@ -176,7 +176,7 @@ void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_platform_conf_create`](../net.lm2#L26875):**
+**Call shape [`nmbs_platform_conf_create`](../net.lm2#L26874):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
@@ -184,7 +184,7 @@ net.modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
 
 **C implementation:** [nanomodbus.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-262)
 
-Source: [nanomodbus.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-293) · [LMX adapter: net.lm2:26870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26870) · [nanomodbus.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-296) · [LMX adapter: net.lm2:26870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26870)
+Source: [nanomodbus.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-293) · [LMX adapter: net.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26869) · [nanomodbus.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-296) · [LMX adapter: net.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26869)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -211,7 +211,7 @@ nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantit
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_coils`](../net.lm2#L26665):**
+**Call shape [`nmbs_read_coils`](../net.lm2#L26664):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
@@ -219,7 +219,7 @@ net.modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity in
 
 **C implementation:** [nanomodbus.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1989)
 
-Source: [nanomodbus.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-352) · [LMX adapter: net.lm2:26653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26653) · [nanomodbus.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-360) · [LMX adapter: net.lm2:26653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26653)
+Source: [nanomodbus.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-352) · [LMX adapter: net.lm2:26652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26652) · [nanomodbus.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-360) · [LMX adapter: net.lm2:26652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26652)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -246,7 +246,7 @@ nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id ,
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_device_identification`](../net.lm2#L26798):**
+**Call shape [`nmbs_read_device_identification`](../net.lm2#L26797):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
@@ -254,7 +254,7 @@ net.modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id
 
 **C implementation:** [nanomodbus.c:2357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2357)
 
-Source: [nanomodbus.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-510) · [LMX adapter: net.lm2:26784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26784) · [nanomodbus.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-518) · [LMX adapter: net.lm2:26784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26784)
+Source: [nanomodbus.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-510) · [LMX adapter: net.lm2:26783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26783) · [nanomodbus.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-518) · [LMX adapter: net.lm2:26783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26783)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -282,7 +282,7 @@ nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_device_identification_basic`](../net.lm2#L26532):**
+**Call shape [`nmbs_read_device_identification_basic`](../net.lm2#L26531):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
@@ -290,7 +290,7 @@ net.modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_ven
 
 **C implementation:** [nanomodbus.c:2249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2249)
 
-Source: [nanomodbus.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-469) · [LMX adapter: net.lm2:26518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26518) · [nanomodbus.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-478) · [LMX adapter: net.lm2:26518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26518)
+Source: [nanomodbus.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-469) · [LMX adapter: net.lm2:26517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26517) · [nanomodbus.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-478) · [LMX adapter: net.lm2:26517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26517)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -321,7 +321,7 @@ nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t ob
 **Result:** NMBS_ERROR_NONE if successful, NMBS_INVALID_ARGUMENT if buffers_count is less than retrieved Object Ids count,
 other errors otherwise.
 
-**Call shape [`nmbs_read_device_identification_extended`](../net.lm2#L26843):**
+**Call shape [`nmbs_read_device_identification_extended`](../net.lm2#L26842):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
@@ -329,7 +329,7 @@ net.modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_
 
 **C implementation:** [nanomodbus.c:2321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2321)
 
-Source: [nanomodbus.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-494) · [LMX adapter: net.lm2:26823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26823) · [nanomodbus.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-506) · [LMX adapter: net.lm2:26823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26823)
+Source: [nanomodbus.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-494) · [LMX adapter: net.lm2:26822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26822) · [nanomodbus.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-506) · [LMX adapter: net.lm2:26822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26822)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -358,7 +358,7 @@ nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vend
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_device_identification_regular`](../net.lm2#L26513):**
+**Call shape [`nmbs_read_device_identification_regular`](../net.lm2#L26512):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
@@ -366,7 +366,7 @@ net.modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_v
 
 **C implementation:** [nanomodbus.c:2285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2285)
 
-Source: [nanomodbus.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-481) · [LMX adapter: net.lm2:26498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26498) · [nanomodbus.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-491) · [LMX adapter: net.lm2:26498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26498)
+Source: [nanomodbus.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-481) · [LMX adapter: net.lm2:26497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26497) · [nanomodbus.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-491) · [LMX adapter: net.lm2:26497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26497)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -393,7 +393,7 @@ nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_discrete_inputs`](../net.lm2#L26681):**
+**Call shape [`nmbs_read_discrete_inputs`](../net.lm2#L26680):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
@@ -401,7 +401,7 @@ net.modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_q
 
 **C implementation:** [nanomodbus.c:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1994)
 
-Source: [nanomodbus.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-362) · [LMX adapter: net.lm2:26669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26669) · [nanomodbus.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-370) · [LMX adapter: net.lm2:26669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26669)
+Source: [nanomodbus.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-362) · [LMX adapter: net.lm2:26668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26668) · [nanomodbus.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-370) · [LMX adapter: net.lm2:26668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26668)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -429,7 +429,7 @@ nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_file_record`](../net.lm2#L26727):**
+**Call shape [`nmbs_read_file_record`](../net.lm2#L26726):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -437,7 +437,7 @@ net.modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_r
 
 **C implementation:** [nanomodbus.c:2141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2141)
 
-Source: [nanomodbus.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-430) · [LMX adapter: net.lm2:26713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26713) · [nanomodbus.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-439) · [LMX adapter: net.lm2:26713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26713)
+Source: [nanomodbus.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-430) · [LMX adapter: net.lm2:26712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26712) · [nanomodbus.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-439) · [LMX adapter: net.lm2:26712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26712)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -464,7 +464,7 @@ nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_holding_registers`](../net.lm2#L26698):**
+**Call shape [`nmbs_read_holding_registers`](../net.lm2#L26697):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -485,7 +485,7 @@ Check the result before reading the array. In this example’s contract, the fir
 
 **C implementation:** [nanomodbus.c:2021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2021)
 
-Source: [nanomodbus.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-372) · [LMX adapter: net.lm2:26686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26686) · [nanomodbus.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-380) · [LMX adapter: net.lm2:26686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26686)
+Source: [nanomodbus.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-372) · [LMX adapter: net.lm2:26685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26685) · [nanomodbus.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-380) · [LMX adapter: net.lm2:26685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26685)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -512,7 +512,7 @@ nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_input_registers`](../net.lm2#L26708):**
+**Call shape [`nmbs_read_input_registers`](../net.lm2#L26707):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -520,7 +520,7 @@ net.modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_q
 
 **C implementation:** [nanomodbus.c:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2026)
 
-Source: [nanomodbus.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-382) · [LMX adapter: net.lm2:26686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26686) · [nanomodbus.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-390) · [LMX adapter: net.lm2:26686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26686)
+Source: [nanomodbus.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-382) · [LMX adapter: net.lm2:26685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26685) · [nanomodbus.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-390) · [LMX adapter: net.lm2:26685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26685)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -550,7 +550,7 @@ nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , u
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_read_write_registers`](../net.lm2#L26749):**
+**Call shape [`nmbs_read_write_registers`](../net.lm2#L26748):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
@@ -558,7 +558,7 @@ net.modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address in
 
 **C implementation:** [nanomodbus.c:2206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2206)
 
-Source: [nanomodbus.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-454) · [LMX adapter: net.lm2:26732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26732) · [nanomodbus.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-465) · [LMX adapter: net.lm2:26732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26732)
+Source: [nanomodbus.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-454) · [LMX adapter: net.lm2:26731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26731) · [nanomodbus.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-465) · [LMX adapter: net.lm2:26731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26731)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -584,7 +584,7 @@ nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , 
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_receive_raw_pdu_response`](../net.lm2#L26564):**
+**Call shape [`nmbs_receive_raw_pdu_response`](../net.lm2#L26563):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
@@ -609,7 +609,7 @@ Calling `run` yields a `nmbs_error` value that another method of the same input 
 
 **C implementation:** [nanomodbus.c:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2390)
 
-Source: [nanomodbus.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-531) · [LMX adapter: net.lm2:26552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26552) · [nanomodbus.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-538) · [LMX adapter: net.lm2:26552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26552)
+Source: [nanomodbus.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-531) · [LMX adapter: net.lm2:26551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26551) · [nanomodbus.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-538) · [LMX adapter: net.lm2:26551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26551)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -636,7 +636,7 @@ nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_send_raw_pdu`](../net.lm2#L26779):**
+**Call shape [`nmbs_send_raw_pdu`](../net.lm2#L26778):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
@@ -644,7 +644,7 @@ net.modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_dat
 
 **C implementation:** [nanomodbus.c:2376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2376)
 
-Source: [nanomodbus.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-520) · [LMX adapter: net.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26766) · [nanomodbus.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-529) · [LMX adapter: net.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26766)
+Source: [nanomodbus.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-520) · [LMX adapter: net.lm2:26765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26765) · [nanomodbus.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-529) · [LMX adapter: net.lm2:26765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26765)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -671,7 +671,7 @@ nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs
 
 **Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
 
-**Call shape [`nmbs_server_create`](../net.lm2#L26818):**
+**Call shape [`nmbs_server_create`](../net.lm2#L26817):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
@@ -679,7 +679,7 @@ net.modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_plat
 
 **C implementation:** [nanomodbus.c:1901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1901)
 
-Source: [nanomodbus.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-310) · [LMX adapter: net.lm2:26803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26803) · [nanomodbus.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-318) · [LMX adapter: net.lm2:26803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26803)
+Source: [nanomodbus.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-310) · [LMX adapter: net.lm2:26802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26802) · [nanomodbus.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-318) · [LMX adapter: net.lm2:26802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26802)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -703,7 +703,7 @@ nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_server_poll`](../net.lm2#L26889):**
+**Call shape [`nmbs_server_poll`](../net.lm2#L26888):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_server_poll(input_nmbs)
@@ -711,7 +711,7 @@ net.modbus\nanomodbus\nmbs_server_poll(input_nmbs)
 
 **C implementation:** [nanomodbus.c:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1920)
 
-Source: [nanomodbus.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-321) · [LMX adapter: net.lm2:26880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26880) · [nanomodbus.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-328) · [LMX adapter: net.lm2:26880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26880)
+Source: [nanomodbus.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-321) · [LMX adapter: net.lm2:26879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26879) · [nanomodbus.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-328) · [LMX adapter: net.lm2:26879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26879)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -734,7 +734,7 @@ void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_set_byte_timeout`](../net.lm2#L26465):**
+**Call shape [`nmbs_set_byte_timeout`](../net.lm2#L26464):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
@@ -742,7 +742,7 @@ net.modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
 
 **C implementation:** [nanomodbus.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-257)
 
-Source: [nanomodbus.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-287) · [LMX adapter: net.lm2:26458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26458) · [nanomodbus.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-291) · [LMX adapter: net.lm2:26458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26458)
+Source: [nanomodbus.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-287) · [LMX adapter: net.lm2:26457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26457) · [nanomodbus.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-291) · [LMX adapter: net.lm2:26457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26457)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -765,7 +765,7 @@ void nmbs_set_callbacks_arg ( nmbs_t * nmbs , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_set_callbacks_arg`](../net.lm2#L26486):**
+**Call shape [`nmbs_set_callbacks_arg`](../net.lm2#L26485):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
@@ -773,7 +773,7 @@ net.modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
 
 **C implementation:** [nanomodbus.c:1954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-1954)
 
-Source: [nanomodbus.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-330) · [LMX adapter: net.lm2:26479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26479) · [nanomodbus.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-334) · [LMX adapter: net.lm2:26479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26479)
+Source: [nanomodbus.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-330) · [LMX adapter: net.lm2:26478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26478) · [nanomodbus.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-334) · [LMX adapter: net.lm2:26478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26478)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -796,7 +796,7 @@ void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_set_destination_rtu_address`](../net.lm2#L26761):**
+**Call shape [`nmbs_set_destination_rtu_address`](../net.lm2#L26760):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
@@ -804,7 +804,7 @@ net.modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
 
 **C implementation:** [nanomodbus.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-271)
 
-Source: [nanomodbus.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-346) · [LMX adapter: net.lm2:26754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26754) · [nanomodbus.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-350) · [LMX adapter: net.lm2:26754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26754)
+Source: [nanomodbus.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-346) · [LMX adapter: net.lm2:26753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26753) · [nanomodbus.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-350) · [LMX adapter: net.lm2:26753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26753)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -827,7 +827,7 @@ void nmbs_set_platform_arg ( nmbs_t * nmbs , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_set_platform_arg`](../net.lm2#L26493):**
+**Call shape [`nmbs_set_platform_arg`](../net.lm2#L26492):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
@@ -835,7 +835,7 @@ net.modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
 
 **C implementation:** [nanomodbus.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-276)
 
-Source: [nanomodbus.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-298) · [LMX adapter: net.lm2:26479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26479) · [nanomodbus.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-302) · [LMX adapter: net.lm2:26479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26479)
+Source: [nanomodbus.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-298) · [LMX adapter: net.lm2:26478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26478) · [nanomodbus.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-302) · [LMX adapter: net.lm2:26478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26478)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -858,7 +858,7 @@ void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 
 **Native result:** `void`.
 
-**Call shape [`nmbs_set_read_timeout`](../net.lm2#L26474):**
+**Call shape [`nmbs_set_read_timeout`](../net.lm2#L26473):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
@@ -878,7 +878,7 @@ net.modbus\nanomodbus\nmbs_set_read_timeout(@device 1000)
 
 **C implementation:** [nanomodbus.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-252)
 
-Source: [nanomodbus.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-278) · [LMX adapter: net.lm2:26458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26458) · [nanomodbus.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-285) · [LMX adapter: net.lm2:26458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26458)
+Source: [nanomodbus.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-278) · [LMX adapter: net.lm2:26457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26457) · [nanomodbus.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-285) · [LMX adapter: net.lm2:26457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26457)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -902,7 +902,7 @@ const char * nmbs_strerror ( nmbs_error error )
 
 **Result:** string representation of the error
 
-**Call shape [`nmbs_strerror`](../net.lm2#L26855):**
+**Call shape [`nmbs_strerror`](../net.lm2#L26854):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_strerror(input_error)
@@ -922,7 +922,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [nanomodbus.c:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2418)
 
-Source: [nanomodbus.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-549) · [LMX adapter: net.lm2:26848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26848) · [nanomodbus.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-554) · [LMX adapter: net.lm2:26848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26848)
+Source: [nanomodbus.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-549) · [LMX adapter: net.lm2:26847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26847) · [nanomodbus.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-554) · [LMX adapter: net.lm2:26847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26847)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -950,7 +950,7 @@ nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint1
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_write_file_record`](../net.lm2#L26648):**
+**Call shape [`nmbs_write_file_record`](../net.lm2#L26647):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -958,7 +958,7 @@ net.modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_
 
 **C implementation:** [nanomodbus.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2171)
 
-Source: [nanomodbus.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-442) · [LMX adapter: net.lm2:26634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26634) · [nanomodbus.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-451) · [LMX adapter: net.lm2:26634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26634)
+Source: [nanomodbus.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-442) · [LMX adapter: net.lm2:26633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26633) · [nanomodbus.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-451) · [LMX adapter: net.lm2:26633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26633)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -985,7 +985,7 @@ nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_write_multiple_coils`](../net.lm2#L26612):**
+**Call shape [`nmbs_write_multiple_coils`](../net.lm2#L26611):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
@@ -993,7 +993,7 @@ net.modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_q
 
 **C implementation:** [nanomodbus.c:2073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2073)
 
-Source: [nanomodbus.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-410) · [LMX adapter: net.lm2:26600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26600) · [nanomodbus.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-418) · [LMX adapter: net.lm2:26600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26600)
+Source: [nanomodbus.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-410) · [LMX adapter: net.lm2:26599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26599) · [nanomodbus.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-418) · [LMX adapter: net.lm2:26599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26599)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -1020,7 +1020,7 @@ nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , ui
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_write_multiple_registers`](../net.lm2#L26629):**
+**Call shape [`nmbs_write_multiple_registers`](../net.lm2#L26628):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
@@ -1028,7 +1028,7 @@ net.modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address inp
 
 **C implementation:** [nanomodbus.c:2107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2107)
 
-Source: [nanomodbus.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-420) · [LMX adapter: net.lm2:26617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26617) · [nanomodbus.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-428) · [LMX adapter: net.lm2:26617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26617)
+Source: [nanomodbus.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-420) · [LMX adapter: net.lm2:26616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26616) · [nanomodbus.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-428) · [LMX adapter: net.lm2:26616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26616)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -1054,7 +1054,7 @@ nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool valu
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_write_single_coil`](../net.lm2#L26580):**
+**Call shape [`nmbs_write_single_coil`](../net.lm2#L26579):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
@@ -1079,7 +1079,7 @@ Calling `run` yields a `nmbs_error` value that another method of the same input 
 
 **C implementation:** [nanomodbus.c:2031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2031)
 
-Source: [nanomodbus.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-392) · [LMX adapter: net.lm2:26569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26569) · [nanomodbus.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-399) · [LMX adapter: net.lm2:26569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26569)
+Source: [nanomodbus.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-392) · [LMX adapter: net.lm2:26568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26568) · [nanomodbus.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-399) · [LMX adapter: net.lm2:26568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26568)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
@@ -1105,7 +1105,7 @@ nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint1
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-**Call shape [`nmbs_write_single_register`](../net.lm2#L26595):**
+**Call shape [`nmbs_write_single_register`](../net.lm2#L26594):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
@@ -1125,6 +1125,6 @@ Success concerns the Modbus operation. The physical meaning of 8 and whether the
 
 **C implementation:** [nanomodbus.c:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-2053)
 
-Source: [nanomodbus.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-401) · [LMX adapter: net.lm2:26585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26585) · [nanomodbus.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-408) · [LMX adapter: net.lm2:26585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26585)
+Source: [nanomodbus.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-401) · [LMX adapter: net.lm2:26584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26584) · [nanomodbus.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=en#line-408) · [LMX adapter: net.lm2:26584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26584)
 
 [Explore: How controllers exchange compact messages over a shared bus](../../../../html/read.html?doc=html/reading/fieldbus.en.md&lang=en)

@@ -57,7 +57,7 @@ bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
 
 **Result:** BMP_OK on success or error code on faliure.
 
-**Call shape [`bmp_analyse`](../image.lm2#L64257):**
+**Call shape [`bmp_analyse`](../image.lm2#L64256):**
 
 ```lm2
 image.libnsbmp\bmp_analyse(input_bmp input_size input_data)
@@ -95,7 +95,7 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1239)
 
-Source: [libnsbmp.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1238) · [libnsbmp.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-161) · [LMX adapter: image.lm2:64246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64246) · [libnsbmp.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-175) · [LMX adapter: image.lm2:64246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64246)
+Source: [libnsbmp.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1238) · [libnsbmp.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-161) · [LMX adapter: image.lm2:64245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64245) · [libnsbmp.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-175) · [LMX adapter: image.lm2:64245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64245)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -120,7 +120,7 @@ bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
 
 **Result:** BMP_OK on success or appropriate error code.
 
-**Call shape [`bmp_create`](../image.lm2#L64241):**
+**Call shape [`bmp_create`](../image.lm2#L64240):**
 
 ```lm2
 image.libnsbmp\bmp_create(input_bmp input_callbacks)
@@ -135,7 +135,7 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1215)
 
-Source: [libnsbmp.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1213) · [libnsbmp.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-142) · [LMX adapter: image.lm2:64232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64232) · [libnsbmp.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-149) · [LMX adapter: image.lm2:64232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64232)
+Source: [libnsbmp.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1213) · [libnsbmp.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-142) · [LMX adapter: image.lm2:64231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64231) · [libnsbmp.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-149) · [LMX adapter: image.lm2:64231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64231)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -159,7 +159,7 @@ bmp_result bmp_decode ( bmp_image * bmp )
 
 **Result:** BMP_OK on success
 
-**Call shape [`bmp_decode`](../image.lm2#L64328):**
+**Call shape [`bmp_decode`](../image.lm2#L64327):**
 
 ```lm2
 image.libnsbmp\bmp_decode(input_bmp)
@@ -178,7 +178,7 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1276)
 
-Source: [libnsbmp.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1275) · [libnsbmp.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-192) · [LMX adapter: image.lm2:64321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64321) · [libnsbmp.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-202) · [LMX adapter: image.lm2:64321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64321)
+Source: [libnsbmp.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1275) · [libnsbmp.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-192) · [LMX adapter: image.lm2:64320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64320) · [libnsbmp.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-202) · [LMX adapter: image.lm2:64320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64320)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -196,16 +196,16 @@ include: "fixtures/more_data_nsbmp_pixel.lm3"
 NsbmpPixel:
     return: int
     run:
-        callbacks :image.libnsbmp\bmp_bitmap_callback_vt NsBmpNative.bitmapCallbacks()
+        callbacks :image.libnsbmp\bmp_bitmap_callback_vt netsurf_extra_libnsbmp.bitmapCallbacks()
         bitmapImage :image.libnsbmp\bmp_image
-        Standard\assert(image.bmp_create(@bitmapImage, @callbacks) = NsBmpNative.BMP_OK())
-        Standard\assert(image.bmp_analyse(@bitmapImage, 58, @(BmpPixelFixture\bytes[0])) = NsBmpNative.BMP_OK())
-        Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
-        Standard\assert(image.bmp_decode(@bitmapImage) = NsBmpNative.BMP_OK())
-        pixel :@uint8_t NsBmpNative.pixelBuffer(bitmapImage\bitmap)
-        Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+        standard.assert(image.bmp_create(@bitmapImage, @callbacks) = netsurf_extra_libnsbmp.BMP_OK())
+        standard.assert(image.bmp_analyse(@bitmapImage, 58, @(more_data_nsbmp_pixel.BmpPixelFixture\bytes[0])) = netsurf_extra_libnsbmp.BMP_OK())
+        standard.assert(bitmapImage\width = 1 && bitmapImage\height = 1)
+        standard.assert(image.bmp_decode(@bitmapImage) = netsurf_extra_libnsbmp.BMP_OK())
+        pixel :@uint8_t netsurf_extra_libnsbmp.pixelBuffer(bitmapImage\bitmap)
+        standard.assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
         image.bmp_finalise(@bitmapImage)
-        Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
+        standard.puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
         return: 0
 ```
 
@@ -234,7 +234,7 @@ bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
 
 **Result:** BMP_OK on success
 
-**Call shape [`bmp_decode_trans`](../image.lm2#L64272):**
+**Call shape [`bmp_decode_trans`](../image.lm2#L64271):**
 
 ```lm2
 image.libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
@@ -258,7 +258,7 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1343)
 
-Source: [libnsbmp.c:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1342) · [libnsbmp.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-204) · [LMX adapter: image.lm2:64262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64262) · [libnsbmp.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-220) · [LMX adapter: image.lm2:64262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64262) · [libnsbmp.c:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1342) · [libnsbmp.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-204) · [LMX adapter: image.lm2:64262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64262)
+Source: [libnsbmp.c:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1342) · [libnsbmp.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-204) · [LMX adapter: image.lm2:64261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64261) · [libnsbmp.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-220) · [LMX adapter: image.lm2:64261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64261) · [libnsbmp.c:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1342) · [libnsbmp.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-204) · [LMX adapter: image.lm2:64261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64261)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -280,7 +280,7 @@ void bmp_finalise ( bmp_image * bmp )
 
 **Native result:** `void`.
 
-**Call shape [`bmp_finalise`](../image.lm2#L64337):**
+**Call shape [`bmp_finalise`](../image.lm2#L64336):**
 
 ```lm2
 image.libnsbmp\bmp_finalise(input_bmp)
@@ -295,7 +295,7 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1378)
 
-Source: [libnsbmp.c:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1377) · [libnsbmp.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-234) · [LMX adapter: image.lm2:64332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64332) · [libnsbmp.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-239) · [LMX adapter: image.lm2:64332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64332)
+Source: [libnsbmp.c:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1377) · [libnsbmp.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-234) · [LMX adapter: image.lm2:64331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64331) · [libnsbmp.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-239) · [LMX adapter: image.lm2:64331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64331)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -321,7 +321,7 @@ bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
 
 **Result:** BMP_OK on success
 
-**Call shape [`ico_analyse`](../image.lm2#L64302):**
+**Call shape [`ico_analyse`](../image.lm2#L64301):**
 
 ```lm2
 image.libnsbmp\ico_analyse(input_ico input_size input_data)
@@ -341,7 +341,7 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1261)
 
-Source: [libnsbmp.c:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1260) · [libnsbmp.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-177) · [LMX adapter: image.lm2:64291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64291) · [libnsbmp.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-190) · [LMX adapter: image.lm2:64291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64291)
+Source: [libnsbmp.c:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1260) · [libnsbmp.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-177) · [LMX adapter: image.lm2:64290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64290) · [libnsbmp.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-190) · [LMX adapter: image.lm2:64290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64290)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -366,7 +366,7 @@ bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt
 
 **Result:** BMP_OK on success or appropriate error code.
 
-**Call shape [`ico_collection_create`](../image.lm2#L64286):**
+**Call shape [`ico_collection_create`](../image.lm2#L64285):**
 
 ```lm2
 image.libnsbmp\ico_collection_create(input_ico input_callbacks)
@@ -381,7 +381,7 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1227)
 
-Source: [libnsbmp.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1225) · [libnsbmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-151) · [LMX adapter: image.lm2:64277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64277) · [libnsbmp.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-158) · [LMX adapter: image.lm2:64277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64277) · [libnsbmp.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1225) · [libnsbmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-151) · [LMX adapter: image.lm2:64277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64277)
+Source: [libnsbmp.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1225) · [libnsbmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-151) · [LMX adapter: image.lm2:64276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64276) · [libnsbmp.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-158) · [LMX adapter: image.lm2:64276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64276) · [libnsbmp.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1225) · [libnsbmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-151) · [LMX adapter: image.lm2:64276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64276)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -403,7 +403,7 @@ void ico_finalise ( ico_collection * ico )
 
 **Native result:** `void`.
 
-**Call shape [`ico_finalise`](../image.lm2#L64347):**
+**Call shape [`ico_finalise`](../image.lm2#L64346):**
 
 ```lm2
 image.libnsbmp\ico_finalise(input_ico)
@@ -418,7 +418,7 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1390)
 
-Source: [libnsbmp.c:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1389) · [libnsbmp.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-241) · [LMX adapter: image.lm2:64342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64342) · [libnsbmp.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-246) · [LMX adapter: image.lm2:64342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64342)
+Source: [libnsbmp.c:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1389) · [libnsbmp.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-241) · [LMX adapter: image.lm2:64341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64341) · [libnsbmp.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-246) · [LMX adapter: image.lm2:64341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64341)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -444,7 +444,7 @@ bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
 
 **Native result:** `bmp_image *`.
 
-**Call shape [`ico_find`](../image.lm2#L64316):**
+**Call shape [`ico_find`](../image.lm2#L64315):**
 
 ```lm2
 image.libnsbmp\ico_find(input_ico input_width input_height)
@@ -462,6 +462,6 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1352)
 
-Source: [libnsbmp.c:1351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1351) · [libnsbmp.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-222) · [LMX adapter: image.lm2:64307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64307) · [libnsbmp.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-232) · [LMX adapter: image.lm2:64307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64307)
+Source: [libnsbmp.c:1351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1351) · [libnsbmp.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-222) · [LMX adapter: image.lm2:64306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64306) · [libnsbmp.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-232) · [LMX adapter: image.lm2:64306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64306)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)

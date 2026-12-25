@@ -66,7 +66,7 @@ int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evalu
 minimization process terminates without an error. A
 non-zero value indicates an error.
 
-**Call shape [`lbfgs`](../math.lm2#L36547):**
+**Call shape [`lbfgs`](../math.lm2#L36546):**
 
 ```lm2
 math.optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
@@ -74,7 +74,7 @@ math.optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate in
 
 **C implementation:** [lbfgs.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-249)
 
-Source: [lbfgs.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-440) · [LMX adapter: math.lm2:36516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36516) · [lbfgs.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-477) · [LMX adapter: math.lm2:36516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36516)
+Source: [lbfgs.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-440) · [LMX adapter: math.lm2:36515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36515) · [lbfgs.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-477) · [LMX adapter: math.lm2:36515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36515)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -92,17 +92,17 @@ QuadraticMinimum:
     run:
         x :@math.optimize\liblbfgs\lbfgsfloatval_t math.optimize\lbfgs_malloc(2)
         value :math.optimize\liblbfgs\lbfgsfloatval_t
-        Standard\assert(x != 0)
+        standard.assert(x != 0)
         x[0] := 0
         x[1] := 0
         parameters :math.optimize\liblbfgs\lbfgs_parameter_t
         math.optimize\lbfgs_parameter_init(@parameters)
-        status :int math.optimize\lbfgs(2 x @value LbfgsNative.quadraticObjective() 0 0 @parameters)
-        Standard\assert(status = LbfgsNative.success())
-        Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
-        Standard\assert(value < 1e-12)
+        status :int math.optimize\lbfgs(2 x @value knowledge_extra_liblbfgs.quadraticObjective() 0 0 @parameters)
+        standard.assert(status = knowledge_extra_liblbfgs.success())
+        standard.assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
+        standard.assert(value < 1e-12)
         math.optimize\lbfgs_free(x)
-        Standard\puts("minimum = (3, -2); objective < 1e-12")
+        standard.puts("minimum = (3, -2); objective < 1e-12")
         return: 0
 ```
 
@@ -128,7 +128,7 @@ void lbfgs_free ( lbfgsfloatval_t * x )
 
 **Native result:** `void`.
 
-**Call shape [`lbfgs_free`](../math.lm2#L36567):**
+**Call shape [`lbfgs_free`](../math.lm2#L36566):**
 
 ```lm2
 math.optimize\liblbfgs\lbfgs_free(input_x)
@@ -136,7 +136,7 @@ math.optimize\liblbfgs\lbfgs_free(input_x)
 
 **C implementation:** [lbfgs.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-239)
 
-Source: [lbfgs.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-510) · [LMX adapter: math.lm2:36562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36562) · [lbfgs.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-516) · [LMX adapter: math.lm2:36562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36562)
+Source: [lbfgs.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-510) · [LMX adapter: math.lm2:36561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36561) · [lbfgs.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-516) · [LMX adapter: math.lm2:36561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36561)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -160,7 +160,7 @@ lbfgsfloatval_t * lbfgs_malloc ( int n )
 
 **Native result:** `lbfgsfloatval_t *`.
 
-**Call shape [`lbfgs_malloc`](../math.lm2#L36511):**
+**Call shape [`lbfgs_malloc`](../math.lm2#L36510):**
 
 ```lm2
 math.optimize\liblbfgs\lbfgs_malloc(input_n)
@@ -191,7 +191,7 @@ optimization.
 
 **C implementation:** [lbfgs.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-227)
 
-Source: [lbfgs.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-497) · [LMX adapter: math.lm2:36505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36505) · [lbfgs.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-508) · [LMX adapter: math.lm2:36505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36505)
+Source: [lbfgs.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-497) · [LMX adapter: math.lm2:36504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36504) · [lbfgs.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-508) · [LMX adapter: math.lm2:36504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36504)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -213,7 +213,7 @@ void lbfgs_parameter_init ( lbfgs_parameter_t * param )
 
 **Native result:** `void`.
 
-**Call shape [`lbfgs_parameter_init`](../math.lm2#L36557):**
+**Call shape [`lbfgs_parameter_init`](../math.lm2#L36556):**
 
 ```lm2
 math.optimize\liblbfgs\lbfgs_parameter_init(input_param)
@@ -229,7 +229,7 @@ and overwrite parameter values if necessary.
 
 **C implementation:** [lbfgs.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-244)
 
-Source: [lbfgs.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-487) · [LMX adapter: math.lm2:36552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36552) · [lbfgs.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-495) · [LMX adapter: math.lm2:36552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36552)
+Source: [lbfgs.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-487) · [LMX adapter: math.lm2:36551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36551) · [lbfgs.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-495) · [LMX adapter: math.lm2:36551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36551)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
@@ -253,7 +253,7 @@ const char * lbfgs_strerror ( int err )
 
 **Native result:** `const char *`.
 
-**Call shape [`lbfgs_strerror`](../math.lm2#L36501):**
+**Call shape [`lbfgs_strerror`](../math.lm2#L36500):**
 
 ```lm2
 math.optimize\liblbfgs\lbfgs_strerror(input_err)
@@ -261,6 +261,6 @@ math.optimize\liblbfgs\lbfgs_strerror(input_err)
 
 **C implementation:** [lbfgs.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-647)
 
-Source: [lbfgs.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-518) · [LMX adapter: math.lm2:36495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36495) · [lbfgs.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-523) · [LMX adapter: math.lm2:36495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36495)
+Source: [lbfgs.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-518) · [LMX adapter: math.lm2:36494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36494) · [lbfgs.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-523) · [LMX adapter: math.lm2:36494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36494)
 
 [Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)

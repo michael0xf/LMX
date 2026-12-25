@@ -93,7 +93,7 @@ ZDICTLIB_API size_t ZDICT_finalizeDictionary ( void * dstDictBuffer , size_t max
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_finalizeDictionary`](../archive.lm2#L15523):**
+**Форма вызова [`ZDICT_finalizeDictionary`](../archive.lm2#L15522):**
 
 ```lm2
 archive.zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -116,7 +116,7 @@ dstDictBuffer и dictContent могут перекрываться, и соде�
 
 **Реализация C:** [zstd.c:53586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-53586)
 
-Источник: [zdict.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-227) · [LMX adapter: archive.lm2:15499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15499) · [zdict.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-262) · [LMX adapter: archive.lm2:15499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15499)
+Источник: [zdict.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-227) · [LMX adapter: archive.lm2:15498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15498) · [zdict.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-262) · [LMX adapter: archive.lm2:15498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15498)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -141,7 +141,7 @@ ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t d
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_getDictHeaderSize`](../archive.lm2#L13992):**
+**Форма вызова [`ZDICT_getDictHeaderSize`](../archive.lm2#L13991):**
 
 ```lm2
 archive.zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
@@ -163,7 +163,7 @@ if: failed = 0
 
 **Реализация C:** [zstd.c:52833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52833)
 
-Источник: [zdict.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-270) · [LMX adapter: archive.lm2:13984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13984)
+Источник: [zdict.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-270) · [LMX adapter: archive.lm2:13983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13983)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -188,7 +188,7 @@ ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSiz
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZDICT_getDictID`](../archive.lm2#L14004):**
+**Форма вызова [`ZDICT_getDictID`](../archive.lm2#L14003):**
 
 ```lm2
 archive.zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
@@ -196,7 +196,7 @@ archive.zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
 
 **Реализация C:** [zstd.c:52826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52826)
 
-Источник: [zdict.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-269) · [LMX adapter: archive.lm2:13996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13996)
+Источник: [zdict.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-269) · [LMX adapter: archive.lm2:13995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13995)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -218,7 +218,7 @@ ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ZDICT_getErrorName`](../archive.lm2#L16051):**
+**Форма вызова [`ZDICT_getErrorName`](../archive.lm2#L16050):**
 
 ```lm2
 archive.zstd\ZDICT_getErrorName(input_errorCode)
@@ -226,7 +226,7 @@ archive.zstd\ZDICT_getErrorName(input_errorCode)
 
 **Реализация C:** [zstd.c:52824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52824)
 
-Источник: [zdict.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-272) · [LMX adapter: archive.lm2:16046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16046)
+Источник: [zdict.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-272) · [LMX adapter: archive.lm2:16045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16045)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -248,7 +248,7 @@ ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZDICT_isError`](../archive.lm2#L16060):**
+**Форма вызова [`ZDICT_isError`](../archive.lm2#L16059):**
 
 ```lm2
 archive.zstd\ZDICT_isError(input_errorCode)
@@ -256,7 +256,7 @@ archive.zstd\ZDICT_isError(input_errorCode)
 
 **Реализация C:** [zstd.c:52822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52822)
 
-Источник: [zdict.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-271) · [LMX adapter: archive.lm2:16055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16055)
+Источник: [zdict.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-271) · [LMX adapter: archive.lm2:16054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16054)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -285,7 +285,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuff
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L15398):**
+**Форма вызова [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L15397):**
 
 ```lm2
 archive.zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -303,7 +303,7 @@ archive.zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBuff
 
 **Реализация C:** [zstd.c:49839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-49839)
 
-Источник: [zdict.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-357) · [LMX adapter: archive.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15378) · [zdict.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-374) · [LMX adapter: archive.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15378)
+Источник: [zdict.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-357) · [LMX adapter: archive.lm2:15377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15377) · [zdict.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-374) · [LMX adapter: archive.lm2:15377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15377)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -332,7 +332,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dict
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L15424):**
+**Форма вызова [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L15423):**
 
 ```lm2
 archive.zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -351,7 +351,7 @@ archive.zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dict
 
 **Реализация C:** [zstd.c:52573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52573)
 
-Источник: [zdict.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-400) · [LMX adapter: archive.lm2:15403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15403) · [zdict.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-418) · [LMX adapter: archive.lm2:15403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15403)
+Источник: [zdict.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-400) · [LMX adapter: archive.lm2:15402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15402) · [zdict.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-418) · [LMX adapter: archive.lm2:15402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15402)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -379,7 +379,7 @@ ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBuffe
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer`](../archive.lm2#L15297):**
+**Форма вызова [`ZDICT_trainFromBuffer`](../archive.lm2#L15296):**
 
 ```lm2
 archive.zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
@@ -387,7 +387,7 @@ archive.zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity inp
 
 **Реализация C:** [zstd.c:53835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-53835)
 
-Источник: [zdict.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-190) · [LMX adapter: archive.lm2:15279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15279) · [zdict.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-210) · [LMX adapter: archive.lm2:15279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15279)
+Источник: [zdict.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-190) · [LMX adapter: archive.lm2:15278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15278) · [zdict.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-210) · [LMX adapter: archive.lm2:15278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15278)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -416,7 +416,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , siz
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L15322):**
+**Форма вызова [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L15321):**
 
 ```lm2
 archive.zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -424,7 +424,7 @@ archive.zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapaci
 
 **Реализация C:** [zstd.c:49452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-49452)
 
-Источник: [zdict.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-338) · [LMX adapter: archive.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15302) · [zdict.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-352) · [LMX adapter: archive.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15302)
+Источник: [zdict.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-338) · [LMX adapter: archive.lm2:15301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15301) · [zdict.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-352) · [LMX adapter: archive.lm2:15301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15301)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -453,7 +453,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer ,
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L15347):**
+**Форма вызова [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L15346):**
 
 ```lm2
 archive.zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -461,7 +461,7 @@ archive.zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCa
 
 **Реализация C:** [zstd.c:52505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52505)
 
-Источник: [zdict.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-379) · [LMX adapter: archive.lm2:15327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15327) · [zdict.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-395) · [LMX adapter: archive.lm2:15327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15327)
+Источник: [zdict.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-379) · [LMX adapter: archive.lm2:15326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15326) · [zdict.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-395) · [LMX adapter: archive.lm2:15326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15326)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -490,7 +490,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , si
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L15373):**
+**Форма вызова [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L15372):**
 
 ```lm2
 archive.zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -498,7 +498,7 @@ archive.zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapac
 
 **Реализация C:** [zstd.c:53812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-53812)
 
-Источник: [zdict.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-428) · [LMX adapter: archive.lm2:15352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15352) · [zdict.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-443) · [LMX adapter: archive.lm2:15352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15352)
+Источник: [zdict.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-428) · [LMX adapter: archive.lm2:15351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15351) · [zdict.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-443) · [LMX adapter: archive.lm2:15351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15351)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -524,7 +524,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params 
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L15621):**
+**Форма вызова [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L15620):**
 
 ```lm2
 archive.zstd\CCtxParams_getParameter(input_params input_param input_value)
@@ -532,7 +532,7 @@ archive.zstd\CCtxParams_getParameter(input_params input_param input_value)
 
 **Реализация C:** [zstd.c:24611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24611)
 
-Источник: [zstd.h:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2484) · [LMX adapter: archive.lm2:15609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15609) · [zstd.h:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2489) · [LMX adapter: archive.lm2:15609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15609)
+Источник: [zstd.h:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2484) · [LMX adapter: archive.lm2:15608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15608) · [zstd.h:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2489) · [LMX adapter: archive.lm2:15608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15608)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -557,7 +557,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams ,
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtxParams_init`](../archive.lm2#L14482):**
+**Форма вызова [`ZSTD_CCtxParams_init`](../archive.lm2#L14481):**
 
 ```lm2
 archive.zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
@@ -565,7 +565,7 @@ archive.zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
 
 **Реализация C:** [zstd.c:23941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23941)
 
-Источник: [zstd.h:2462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2462) · [LMX adapter: archive.lm2:14473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14473) · [zstd.h:2466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2466) · [LMX adapter: archive.lm2:14473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14473)
+Источник: [zstd.h:2462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2462) · [LMX adapter: archive.lm2:14472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14472) · [zstd.h:2466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2466) · [LMX adapter: archive.lm2:14472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14472)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -607,7 +607,7 @@ Example:
 
 Подключите расширенный интерфейс Zstandard. Метод создаёт набор параметров, проверяет код состояния и освобождает набор. Сами данные при этом не сжимаются.
 
-**Форма вызова [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L14468):**
+**Форма вызова [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L14467):**
 
 ```lm2
 archive.zstd\CCtxParams_init_advanced(input_cctxParams input_params)
@@ -622,7 +622,7 @@ archive.zstd\CCtxParams_init_advanced(input_cctxParams input_params)
 
 **Реализация C:** [zstd.c:23978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23978)
 
-Источник: [zstd.c:23978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23978) · [zstd.h:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2468) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14454) · [zstd.h:2438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2438) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14454) · [zstd.h:2472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2472) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14454)
+Источник: [zstd.c:23978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23978) · [zstd.h:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2468) · [LMX adapter: archive.lm2:14453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14453) · [zstd.h:2438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2438) · [LMX adapter: archive.lm2:14453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14453) · [zstd.h:2472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2472) · [LMX adapter: archive.lm2:14453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14453)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -646,7 +646,7 @@ ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_par
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L14499):**
+**Форма вызова [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L14498):**
 
 ```lm2
 archive.zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
@@ -663,7 +663,7 @@ archive.zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProd
 
 **Реализация C:** [zstd.c:32088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-32088)
 
-Источник: [zstd.h:3038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3038) · [LMX adapter: archive.lm2:14487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14487) · [zstd.h:3048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3048) · [LMX adapter: archive.lm2:14487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14487)
+Источник: [zstd.h:3038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3038) · [LMX adapter: archive.lm2:14486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14486) · [zstd.h:3048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3048) · [LMX adapter: archive.lm2:14486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14486)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -687,7 +687,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtxParams_reset`](../archive.lm2#L15827):**
+**Форма вызова [`ZSTD_CCtxParams_reset`](../archive.lm2#L15826):**
 
 ```lm2
 archive.zstd\CCtxParams_reset(input_params)
@@ -695,7 +695,7 @@ archive.zstd\CCtxParams_reset(input_params)
 
 **Реализация C:** [zstd.c:23936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23936)
 
-Источник: [zstd.h:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2457) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15821) · [zstd.h:2460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2460) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15821)
+Источник: [zstd.h:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2457) · [LMX adapter: archive.lm2:15820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15820) · [zstd.h:2460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2460) · [LMX adapter: archive.lm2:15820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15820)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -721,7 +721,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * para
 
 **Результат:** : код, обозначающий успех или неудачу (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L14449):**
+**Форма вызова [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L14448):**
 
 ```lm2
 archive.zstd\CCtxParams_setParameter(input_params input_param input_value)
@@ -729,7 +729,7 @@ archive.zstd\CCtxParams_setParameter(input_params input_param input_value)
 
 **Реализация C:** [zstd.c:24353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24353)
 
-Источник: [zstd.h:2474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2474) · [LMX adapter: archive.lm2:14437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14437) · [zstd.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2482) · [LMX adapter: archive.lm2:14437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14437)
+Источник: [zstd.h:2474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2474) · [LMX adapter: archive.lm2:14436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14436) · [zstd.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2482) · [LMX adapter: archive.lm2:14436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14436)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -755,7 +755,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtx_getParameter`](../archive.lm2#L15604):**
+**Форма вызова [`ZSTD_CCtx_getParameter`](../archive.lm2#L15603):**
 
 ```lm2
 archive.zstd\CCtx_getParameter(input_cctx input_param input_value)
@@ -763,7 +763,7 @@ archive.zstd\CCtx_getParameter(input_cctx input_param input_value)
 
 **Реализация C:** [zstd.c:24606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24606)
 
-Источник: [zstd.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2429) · [LMX adapter: archive.lm2:15593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15593) · [zstd.h:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2434) · [LMX adapter: archive.lm2:15593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15593)
+Источник: [zstd.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2429) · [LMX adapter: archive.lm2:15592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15592) · [zstd.h:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2434) · [LMX adapter: archive.lm2:15592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15592)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -797,7 +797,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary ( ZSTD_CCtx * cctx , const void * di
 
 Если вы хотите использовать LDM для большого содержимого словаря, предпочитайте использовать ZSTD_CCtx_refPrefix(), описанный ниже.
 
-**Форма вызова [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L14357):**
+**Форма вызова [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L14356):**
 
 ```lm2
 archive.zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
@@ -805,7 +805,7 @@ archive.zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
 
 **Реализация C:** [zstd.c:24911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24911)
 
-Источник: [zstd.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1131) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14336) · [zstd.h:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1153) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14336)
+Источник: [zstd.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1131) · [LMX adapter: archive.lm2:14335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14335) · [zstd.h:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1153) · [LMX adapter: archive.lm2:14335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14335)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -833,7 +833,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L14432):**
+**Форма вызова [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L14431):**
 
 ```lm2
 archive.zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -841,7 +841,7 @@ archive.zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize i
 
 **Реализация C:** [zstd.c:24873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24873)
 
-Источник: [zstd.h:1166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1166) · [LMX adapter: archive.lm2:14415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14415) · [zstd.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1170) · [LMX adapter: archive.lm2:14415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14415)
+Источник: [zstd.h:1166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1166) · [LMX adapter: archive.lm2:14414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14414) · [zstd.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1170) · [LMX adapter: archive.lm2:14414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14414)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -867,7 +867,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cct
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L14366):**
+**Форма вызова [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L14365):**
 
 ```lm2
 archive.zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
@@ -875,7 +875,7 @@ archive.zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSiz
 
 **Реализация C:** [zstd.c:24904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24904)
 
-Источник: [zstd.h:2086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2086) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14336) · [zstd.h:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2089) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14336)
+Источник: [zstd.h:2086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2086) · [LMX adapter: archive.lm2:14335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14335) · [zstd.h:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2089) · [LMX adapter: archive.lm2:14335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14335)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -904,7 +904,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_refCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cd
 Ссылка на новый словарь эффективно "discards" на любой предыдущий.
 Примечание 2: CDict просто упоминается, срок его службы должен пережить его использование в CCtx.
 
-**Форма вызова [`ZSTD_CCtx_refCDict`](../archive.lm2#L14762):**
+**Форма вызова [`ZSTD_CCtx_refCDict`](../archive.lm2#L14761):**
 
 ```lm2
 archive.zstd\CCtx_refCDict(input_cctx input_cdict)
@@ -912,7 +912,7 @@ archive.zstd\CCtx_refCDict(input_cctx input_cdict)
 
 **Реализация C:** [zstd.c:24918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24918)
 
-Источник: [zstd.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1172) · [LMX adapter: archive.lm2:14747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14747) · [zstd.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1184) · [LMX adapter: archive.lm2:14747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14747)
+Источник: [zstd.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1172) · [LMX adapter: archive.lm2:14746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14746) · [zstd.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1184) · [LMX adapter: archive.lm2:14746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14746)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -946,7 +946,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_refPrefix ( ZSTD_CCtx * cctx , const void * prefix 
 
 Используйте экспериментальную функцию ZSTD_CCtx_refPrefix_advanced(), чтобы изменить интерпретацию словаря.
 
-**Форма вызова [`ZSTD_CCtx_refPrefix`](../archive.lm2#L14391):**
+**Форма вызова [`ZSTD_CCtx_refPrefix`](../archive.lm2#L14390):**
 
 ```lm2
 archive.zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
@@ -954,7 +954,7 @@ archive.zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
 
 **Реализация C:** [zstd.c:24945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24945)
 
-Источник: [zstd.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1186) · [LMX adapter: archive.lm2:14370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14370) · [zstd.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1205) · [LMX adapter: archive.lm2:14370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14370)
+Источник: [zstd.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1186) · [LMX adapter: archive.lm2:14369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14369) · [zstd.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1205) · [LMX adapter: archive.lm2:14369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14369)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -981,7 +981,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , cons
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L14410):**
+**Форма вызова [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L14409):**
 
 ```lm2
 archive.zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
@@ -989,7 +989,7 @@ archive.zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize in
 
 **Реализация C:** [zstd.c:24950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24950)
 
-Источник: [zstd.h:2091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2091) · [LMX adapter: archive.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14396) · [zstd.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2094) · [LMX adapter: archive.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14396)
+Источник: [zstd.h:2091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2091) · [LMX adapter: archive.lm2:14395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14395) · [zstd.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2094) · [LMX adapter: archive.lm2:14395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14395)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1012,7 +1012,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_thre
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L14531):**
+**Форма вызова [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L14530):**
 
 ```lm2
 archive.zstd\CCtx_refThreadPool(input_cctx input_pool)
@@ -1020,7 +1020,7 @@ archive.zstd\CCtx_refThreadPool(input_cctx input_pool)
 
 **Реализация C:** [zstd.c:24928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24928)
 
-Источник: [zstd.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1985) · [LMX adapter: archive.lm2:14524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14524)
+Источник: [zstd.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1985) · [LMX adapter: archive.lm2:14523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14523)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1045,7 +1045,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective rese
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_reset`](../archive.lm2#L14268):**
+**Форма вызова [`ZSTD_CCtx_reset`](../archive.lm2#L14267):**
 
 ```lm2
 archive.zstd\CCtx_reset(input_cctx input_reset)
@@ -1064,7 +1064,7 @@ archive.zstd\CCtx_reset(input_cctx input_reset)
 
 **Реализация C:** [zstd.c:24966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24966)
 
-Источник: [zstd.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-620) · [LMX adapter: archive.lm2:14257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14257) · [zstd.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-635) · [LMX adapter: archive.lm2:14257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14257)
+Источник: [zstd.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-620) · [LMX adapter: archive.lm2:14256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14256) · [zstd.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-635) · [LMX adapter: archive.lm2:14256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14256)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1090,7 +1090,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compres
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 В случае сбоя никакие parameter не обновляются.
 
-**Форма вызова [`ZSTD_CCtx_setCParams`](../archive.lm2#L14302):**
+**Форма вызова [`ZSTD_CCtx_setCParams`](../archive.lm2#L14301):**
 
 ```lm2
 archive.zstd\CCtx_setCParams(input_cctx input_cparams)
@@ -1098,7 +1098,7 @@ archive.zstd\CCtx_setCParams(input_cctx input_cparams)
 
 **Реализация C:** [zstd.c:24775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24775)
 
-Источник: [zstd.h:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2040) · [LMX adapter: archive.lm2:14291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14291) · [zstd.h:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2047) · [LMX adapter: archive.lm2:14291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14291)
+Источник: [zstd.h:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2040) · [LMX adapter: archive.lm2:14290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14290) · [zstd.h:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2047) · [LMX adapter: archive.lm2:14290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14290)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1123,7 +1123,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_framePa
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtx_setFParams`](../archive.lm2#L14317):**
+**Форма вызова [`ZSTD_CCtx_setFParams`](../archive.lm2#L14316):**
 
 ```lm2
 archive.zstd\CCtx_setFParams(input_cctx input_fparams)
@@ -1131,7 +1131,7 @@ archive.zstd\CCtx_setFParams(input_cctx input_fparams)
 
 **Реализация C:** [zstd.c:24791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24791)
 
-Источник: [zstd.h:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2049) · [LMX adapter: archive.lm2:14307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14307) · [zstd.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2053) · [LMX adapter: archive.lm2:14307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14307)
+Источник: [zstd.h:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2049) · [LMX adapter: archive.lm2:14306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14306) · [zstd.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2053) · [LMX adapter: archive.lm2:14306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14306)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1177,7 +1177,7 @@ if (nbThreads > 1) {
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_CCtx_setParameter`](../archive.lm2#L14286):**
+**Форма вызова [`ZSTD_CCtx_setParameter`](../archive.lm2#L14285):**
 
 ```lm2
 archive.zstd\CCtx_setParameter(input_cctx input_param input_value)
@@ -1194,7 +1194,7 @@ archive.zstd\CCtx_setParameter(input_cctx input_param input_value)
 
 **Реализация C:** [zstd.c:24291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24291)
 
-Источник: [zstd.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-584) · [LMX adapter: archive.lm2:14273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14273) · [zstd.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-595) · [LMX adapter: archive.lm2:14273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14273) · [streaming_compression.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-43)
+Источник: [zstd.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-584) · [LMX adapter: archive.lm2:14272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14272) · [zstd.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-595) · [LMX adapter: archive.lm2:14272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14272) · [streaming_compression.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-43)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1219,7 +1219,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * c
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L14742):**
+**Форма вызова [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L14741):**
 
 ```lm2
 archive.zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
@@ -1227,7 +1227,7 @@ archive.zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
 
 **Реализация C:** [zstd.c:24761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24761)
 
-Источник: [zstd.h:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2491) · [LMX adapter: archive.lm2:14732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14732) · [zstd.h:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2498) · [LMX adapter: archive.lm2:14732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14732)
+Источник: [zstd.h:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2491) · [LMX adapter: archive.lm2:14731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14731) · [zstd.h:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2498) · [LMX adapter: archive.lm2:14731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14731)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1252,7 +1252,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_paramete
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtx_setParams`](../archive.lm2#L14331):**
+**Форма вызова [`ZSTD_CCtx_setParams`](../archive.lm2#L14330):**
 
 ```lm2
 archive.zstd\CCtx_setParams(input_cctx input_params)
@@ -1260,7 +1260,7 @@ archive.zstd\CCtx_setParams(input_cctx input_params)
 
 **Реализация C:** [zstd.c:24801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24801)
 
-Источник: [zstd.h:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2055) · [LMX adapter: archive.lm2:14322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14322) · [zstd.h:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2059) · [LMX adapter: archive.lm2:14322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14322)
+Источник: [zstd.h:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2055) · [LMX adapter: archive.lm2:14321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14321) · [zstd.h:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2059) · [LMX adapter: archive.lm2:14321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14321)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1290,7 +1290,7 @@ ZSTD_CONTENTSIZE_UNKNOWN  — значение по умолчанию для л
 Примечание 3: всякий раз, когда все входные данные предоставляются и используются в одном раунде, например, с помощью ZSTD_compress2() или немедленного вызова ZSTD_compressStream2(,,,ZSTD_e_end),
 , вместо этого это значение автоматически переопределяется srcSize.
 
-**Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L14784):**
+**Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L14783):**
 
 ```lm2
 archive.zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
@@ -1298,7 +1298,7 @@ archive.zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
 
 **Реализация C:** [zstd.c:24813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24813)
 
-Источник: [zstd.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-597) · [LMX adapter: archive.lm2:14767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14767) · [zstd.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-612) · [LMX adapter: archive.lm2:14767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14767)
+Источник: [zstd.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-597) · [LMX adapter: archive.lm2:14766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14766) · [zstd.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-612) · [LMX adapter: archive.lm2:14766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14766)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1340,7 +1340,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_CStreamInSize`](../archive.lm2#L15761):**
+**Форма вызова [`ZSTD_CStreamInSize`](../archive.lm2#L15760):**
 
 ```lm2
 archive.zstd\CStreamInSize()
@@ -1358,7 +1358,7 @@ archive.zstd\CStreamInSize()
 
 **Реализация C:** [zstd.c:29544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29544)
 
-Источник: [zstd.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-859) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15752) · [zstd.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-872) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15752) · [streaming_compression.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-31)
+Источник: [zstd.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-859) · [LMX adapter: archive.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15751) · [zstd.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-872) · [LMX adapter: archive.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15751) · [streaming_compression.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-31)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1400,7 +1400,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_CStreamOutSize`](../archive.lm2#L15767):**
+**Форма вызова [`ZSTD_CStreamOutSize`](../archive.lm2#L15766):**
 
 ```lm2
 archive.zstd\CStreamOutSize()
@@ -1408,7 +1408,7 @@ archive.zstd\CStreamOutSize()
 
 **Реализация C:** [zstd.c:29546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29546)
 
-Источник: [zstd.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-873) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15752) · [streaming_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-33)
+Источник: [zstd.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-873) · [LMX adapter: archive.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15751) · [streaming_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-33)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1434,7 +1434,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dPara
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_DCtx_getParameter`](../archive.lm2#L14885):**
+**Форма вызова [`ZSTD_DCtx_getParameter`](../archive.lm2#L14884):**
 
 ```lm2
 archive.zstd\DCtx_getParameter(input_dctx input_param input_value)
@@ -1442,7 +1442,7 @@ archive.zstd\DCtx_getParameter(input_dctx input_param input_value)
 
 **Реализация C:** [zstd.c:45079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45079)
 
-Источник: [zstd.h:2548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2548) · [LMX adapter: archive.lm2:14874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14874) · [zstd.h:2553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2553) · [LMX adapter: archive.lm2:14874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14874)
+Источник: [zstd.h:2548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2548) · [LMX adapter: archive.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14873) · [zstd.h:2553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2553) · [LMX adapter: archive.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14873)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1472,7 +1472,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary ( ZSTD_DCtx * dctx , const void * di
 
 Содержимое 2 :`dict`  будет скопировано внутри системы, поэтому `dict` можно будет освободить после загрузки. Вместо этого используйте ZSTD_DCtx_loadDictionary_byReference() для ссылки на содержимое словаря. Примечание 3: используйте ZSTD_DCtx_loadDictionary_advanced(), чтобы контролировать загрузку и интерпретацию содержимого словаря.
 
-**Форма вызова [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L14909):**
+**Форма вызова [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L14908):**
 
 ```lm2
 archive.zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
@@ -1480,7 +1480,7 @@ archive.zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
 
 **Реализация C:** [zstd.c:44918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44918)
 
-Источник: [zstd.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1208) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14890) · [zstd.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1225) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14890)
+Источник: [zstd.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1208) · [LMX adapter: archive.lm2:14889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14889) · [zstd.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1225) · [LMX adapter: archive.lm2:14889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14889)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1508,7 +1508,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L14993):**
+**Форма вызова [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L14992):**
 
 ```lm2
 archive.zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -1516,7 +1516,7 @@ archive.zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize i
 
 **Реализация C:** [zstd.c:44894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44894)
 
-Источник: [zstd.h:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1227) · [LMX adapter: archive.lm2:14976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14976) · [zstd.h:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1232) · [LMX adapter: archive.lm2:14976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14976)
+Источник: [zstd.h:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1227) · [LMX adapter: archive.lm2:14975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14975) · [zstd.h:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1232) · [LMX adapter: archive.lm2:14975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14975)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1542,7 +1542,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dct
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L14919):**
+**Форма вызова [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L14918):**
 
 ```lm2
 archive.zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
@@ -1550,7 +1550,7 @@ archive.zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSiz
 
 **Реализация C:** [zstd.c:44913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44913)
 
-Источник: [zstd.h:2525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2525) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14890) · [zstd.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2530) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14890)
+Источник: [zstd.h:2525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2525) · [LMX adapter: archive.lm2:14889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14889) · [zstd.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2530) · [LMX adapter: archive.lm2:14889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14889)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1577,7 +1577,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_refDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * dd
 Специально: ссылка на NULL DDict означает "return to no-dictionary mode".
 Примечание. 2: DDict только что упоминается, срок его службы должен пережить его использование из DCtx.
 
-**Форма вызова [`ZSTD_DCtx_refDDict`](../archive.lm2#L15115):**
+**Форма вызова [`ZSTD_DCtx_refDDict`](../archive.lm2#L15114):**
 
 ```lm2
 archive.zstd\DCtx_refDDict(input_dctx input_ddict)
@@ -1597,7 +1597,7 @@ memory для таблицы выделяется при первом вызов
 
 **Реализация C:** [zstd.c:44978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44978)
 
-Источник: [zstd.h:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1234) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15103) · [zstd.h:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1258) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15103)
+Источник: [zstd.h:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1234) · [LMX adapter: archive.lm2:15102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15102) · [zstd.h:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1258) · [LMX adapter: archive.lm2:15102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15102)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1629,7 +1629,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_refPrefix ( ZSTD_DCtx * dctx , const void * prefix 
 
 Полный словарь обходится дороже, так как требует построения таблиц.
 
-**Форма вызова [`ZSTD_DCtx_refPrefix`](../archive.lm2#L14951):**
+**Форма вызова [`ZSTD_DCtx_refPrefix`](../archive.lm2#L14950):**
 
 ```lm2
 archive.zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
@@ -1652,7 +1652,7 @@ ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only) сохраняет неиспол
 
 **Реализация C:** [zstd.c:44930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44930)
 
-Источник: [zstd.h:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1260) · [LMX adapter: archive.lm2:14930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14930) · [zstd.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1298) · [LMX adapter: archive.lm2:14930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14930)
+Источник: [zstd.h:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1260) · [LMX adapter: archive.lm2:14929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14929) · [zstd.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1298) · [LMX adapter: archive.lm2:14929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14929)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1679,7 +1679,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , cons
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L14971):**
+**Форма вызова [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L14970):**
 
 ```lm2
 archive.zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
@@ -1687,7 +1687,7 @@ archive.zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize in
 
 **Реализация C:** [zstd.c:44923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44923)
 
-Источник: [zstd.h:2532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2532) · [LMX adapter: archive.lm2:14956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14956) · [zstd.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2537) · [LMX adapter: archive.lm2:14956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14956)
+Источник: [zstd.h:2532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2532) · [LMX adapter: archive.lm2:14955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14955) · [zstd.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2537) · [LMX adapter: archive.lm2:14955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14955)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1712,7 +1712,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective rese
 
 **Результат:** : 0 или error code, который можно проверить с помощью ZSTD_isError().
 
-**Форма вызова [`ZSTD_DCtx_reset`](../archive.lm2#L14851):**
+**Форма вызова [`ZSTD_DCtx_reset`](../archive.lm2#L14850):**
 
 ```lm2
 archive.zstd\DCtx_reset(input_dctx input_reset)
@@ -1720,7 +1720,7 @@ archive.zstd\DCtx_reset(input_dctx input_reset)
 
 **Реализация C:** [zstd.c:45155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45155)
 
-Источник: [zstd.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-714) · [LMX adapter: archive.lm2:14839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14839) · [zstd.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-724) · [LMX adapter: archive.lm2:14839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14839)
+Источник: [zstd.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-714) · [LMX adapter: archive.lm2:14838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14838) · [zstd.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-724) · [LMX adapter: archive.lm2:14838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14838)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1770,7 +1770,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L15137):**
+**Форма вызова [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L15136):**
 
 ```lm2
 archive.zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
@@ -1778,7 +1778,7 @@ archive.zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
 
 **Реализация C:** [zstd.c:45006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45006)
 
-Источник: [zstd.h:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2539) · [LMX adapter: archive.lm2:15126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15126) · [zstd.h:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2546) · [LMX adapter: archive.lm2:15126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15126)
+Источник: [zstd.h:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2539) · [LMX adapter: archive.lm2:15125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15125) · [zstd.h:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2546) · [LMX adapter: archive.lm2:15125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15125)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1804,7 +1804,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter p
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_DCtx_setParameter`](../archive.lm2#L14869):**
+**Форма вызова [`ZSTD_DCtx_setParameter`](../archive.lm2#L14868):**
 
 ```lm2
 archive.zstd\DCtx_setParameter(input_dctx input_param input_value)
@@ -1812,7 +1812,7 @@ archive.zstd\DCtx_setParameter(input_dctx input_param input_value)
 
 **Реализация C:** [zstd.c:45108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45108)
 
-Источник: [zstd.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-705) · [LMX adapter: archive.lm2:14856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14856) · [zstd.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-712) · [LMX adapter: archive.lm2:14856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14856)
+Источник: [zstd.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-705) · [LMX adapter: archive.lm2:14855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14855) · [zstd.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-712) · [LMX adapter: archive.lm2:14855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14855)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1854,7 +1854,7 @@ static void decompressFile_orDie(const char* fname)
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_DStreamInSize`](../archive.lm2#L15773):**
+**Форма вызова [`ZSTD_DStreamInSize`](../archive.lm2#L15772):**
 
 ```lm2
 archive.zstd\DStreamInSize()
@@ -1874,7 +1874,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [zstd.c:44891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44891)
 
-Источник: [zstd.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-983) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15752) · [streaming_decompression.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=ru#line-20)
+Источник: [zstd.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-983) · [LMX adapter: archive.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15751) · [streaming_decompression.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=ru#line-20)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1916,7 +1916,7 @@ ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_DStreamOutSize`](../archive.lm2#L15780):**
+**Форма вызова [`ZSTD_DStreamOutSize`](../archive.lm2#L15779):**
 
 ```lm2
 archive.zstd\DStreamOutSize()
@@ -1924,7 +1924,7 @@ archive.zstd\DStreamOutSize()
 
 **Реализация C:** [zstd.c:44892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44892)
 
-Источник: [zstd.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-984) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15752) · [streaming_decompression.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=ru#line-23)
+Источник: [zstd.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-984) · [LMX adapter: archive.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15751) · [streaming_decompression.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=ru#line-23)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1950,7 +1950,7 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compress
 
 **Нативный результат:** `ZSTD_compressionParameters`.
 
-**Форма вызова [`ZSTD_adjustCParams`](../archive.lm2#L13936):**
+**Форма вызова [`ZSTD_adjustCParams`](../archive.lm2#L13935):**
 
 ```lm2
 archive.zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
@@ -1958,7 +1958,7 @@ archive.zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
 
 **Реализация C:** [zstd.c:25216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25216)
 
-Источник: [zstd.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2032) · [LMX adapter: archive.lm2:13923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13923) · [zstd.h:2038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2038) · [LMX adapter: archive.lm2:13923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13923)
+Источник: [zstd.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2032) · [LMX adapter: archive.lm2:13922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13922) · [zstd.h:2038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2038) · [LMX adapter: archive.lm2:13922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13922)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -1984,7 +1984,7 @@ ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
 - field статуса ошибки, которое необходимо проверить с помощью ZSTD_isError().
 - нижняя и верхняя границы, оба включительно
 
-**Форма вызова [`ZSTD_cParam_getBounds`](../archive.lm2#L13819):**
+**Форма вызова [`ZSTD_cParam_getBounds`](../archive.lm2#L13818):**
 
 ```lm2
 archive.zstd\cParam_getBounds(input_cParam)
@@ -1992,7 +1992,7 @@ archive.zstd\cParam_getBounds(input_cParam)
 
 **Реализация C:** [zstd.c:24002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24002)
 
-Источник: [zstd.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-575) · [LMX adapter: archive.lm2:13810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13810) · [zstd.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-582) · [LMX adapter: archive.lm2:13810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13810)
+Источник: [zstd.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-575) · [LMX adapter: archive.lm2:13809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13809) · [zstd.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-582) · [LMX adapter: archive.lm2:13809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13809)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2016,7 +2016,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params 
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError())
 
-**Форма вызова [`ZSTD_checkCParams`](../archive.lm2#L13845):**
+**Форма вызова [`ZSTD_checkCParams`](../archive.lm2#L13844):**
 
 ```lm2
 archive.zstd\checkCParams(input_params)
@@ -2024,7 +2024,7 @@ archive.zstd\checkCParams(input_params)
 
 **Реализация C:** [zstd.c:24992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24992)
 
-Источник: [zstd.h:2027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2027) · [LMX adapter: archive.lm2:13838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13838) · [zstd.h:2030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2030) · [LMX adapter: archive.lm2:13838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13838)
+Источник: [zstd.h:2027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2027) · [LMX adapter: archive.lm2:13837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13837) · [zstd.h:2030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2030) · [LMX adapter: archive.lm2:13837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13837)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2072,7 +2072,7 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_compress`](../archive.lm2#L15546):**
+**Форма вызова [`ZSTD_compress`](../archive.lm2#L15545):**
 
 ```lm2
 archive.zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -2080,7 +2080,7 @@ archive.zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_
 
 **Реализация C:** [zstd.c:29049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29049)
 
-Источник: [zstd.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-154) · [LMX adapter: archive.lm2:15528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15528) · [zstd.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-160) · [LMX adapter: archive.lm2:15528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15528) · [simple_compression.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=ru#line-28)
+Источник: [zstd.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-154) · [LMX adapter: archive.lm2:15527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15527) · [zstd.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-160) · [LMX adapter: archive.lm2:15527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15527) · [simple_compression.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=ru#line-28)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2108,7 +2108,7 @@ ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCa
 
 **Результат:** : сжатый размер, записанный в `dst` (<= `dstCapacity), или error code в случае сбоя (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_compress2`](../archive.lm2#L14569):**
+**Форма вызова [`ZSTD_compress2`](../archive.lm2#L14568):**
 
 ```lm2
 archive.zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
@@ -2123,7 +2123,7 @@ archive.zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_sr
 
 **Реализация C:** [zstd.c:30179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-30179)
 
-Источник: [zstd.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-637) · [LMX adapter: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14551) · [zstd.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-649) · [LMX adapter: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14551)
+Источник: [zstd.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-637) · [LMX adapter: archive.lm2:14550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14550) · [zstd.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-649) · [LMX adapter: archive.lm2:14550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14550)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2333,7 +2333,7 @@ static void compress_orDie(const char* fname, const char* oname)
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_compressBound`](../archive.lm2#L16119):**
+**Форма вызова [`ZSTD_compressBound`](../archive.lm2#L16118):**
 
 ```lm2
 archive.zstd\compressBound(input_srcSize)
@@ -2341,7 +2341,7 @@ archive.zstd\compressBound(input_srcSize)
 
 **Реализация C:** [zstd.c:23641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23641)
 
-Источник: [zstd.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-272) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16113) · [simple_compression.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=ru#line-21)
+Источник: [zstd.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-272) · [LMX adapter: archive.lm2:16112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16112) · [simple_compression.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=ru#line-21)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2370,7 +2370,7 @@ ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t ds
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compressCCtx`](../archive.lm2#L14620):**
+**Форма вызова [`ZSTD_compressCCtx`](../archive.lm2#L14619):**
 
 ```lm2
 archive.zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -2378,7 +2378,7 @@ archive.zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input
 
 **Реализация C:** [zstd.c:29039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29039)
 
-Источник: [zstd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-306) · [LMX adapter: archive.lm2:14602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14602) · [zstd.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-314) · [LMX adapter: archive.lm2:14602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14602)
+Источник: [zstd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-306) · [LMX adapter: archive.lm2:14601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14601) · [zstd.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-314) · [LMX adapter: archive.lm2:14601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14601)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2419,13 +2419,13 @@ ZstdReuseContext:
             if: archive.isError(decoded) != 0 || decoded != messageSize
                 failed := 1
                 break
-            if: Standard\memcmp(@restored[0] message messageSize) != 0
+            if: standard.memcmp(@restored[0] message messageSize) != 0
                 failed := 1
                 break
             i += 1
         if: archive.isError(archive.freeCCtx(context)) != 0 || failed != 0
             return: 1
-        Standard\puts("zstd-reuse-context: ok")
+        standard.puts("zstd-reuse-context: ok")
         return: 0
 ```
 
@@ -2515,7 +2515,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressSequences ( ZSTD_CCtx * cctx , void * dst
 
 **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-**Форма вызова [`ZSTD_compressSequences`](../archive.lm2#L14701):**
+**Форма вызова [`ZSTD_compressSequences`](../archive.lm2#L14700):**
 
 ```lm2
 archive.zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
@@ -2547,7 +2547,7 @@ ZSTD_c_repcodeResolution , что позволяет напрямую управ
 
 **Реализация C:** [zstd.c:30679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-30679)
 
-Источник: [zstd.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1712) · [LMX adapter: archive.lm2:14678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14678) · [zstd.h:1749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1749) · [LMX adapter: archive.lm2:14678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14678)
+Источник: [zstd.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1712) · [LMX adapter: archive.lm2:14677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14677) · [zstd.h:1749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1749) · [LMX adapter: archive.lm2:14677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14677)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2579,7 +2579,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx ,
 
 **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-**Форма вызова [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L14673):**
+**Форма вызова [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L14672):**
 
 ```lm2
 archive.zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
@@ -2598,7 +2598,7 @@ archive.zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity
 
 **Реализация C:** [zstd.c:31706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31706)
 
-Источник: [zstd.h:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1755) · [LMX adapter: archive.lm2:14648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14648) · [zstd.h:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1776) · [LMX adapter: archive.lm2:14648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14648)
+Источник: [zstd.h:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1755) · [LMX adapter: archive.lm2:14647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14647) · [zstd.h:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1776) · [LMX adapter: archive.lm2:14647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14647)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2624,7 +2624,7 @@ ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * o
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compressStream`](../archive.lm2#L14834):**
+**Форма вызова [`ZSTD_compressStream`](../archive.lm2#L14833):**
 
 ```lm2
 archive.zstd\compressStream(input_zcs input_output input_input)
@@ -2632,7 +2632,7 @@ archive.zstd\compressStream(input_zcs input_output input_input)
 
 **Реализация C:** [zstd.c:29893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29893)
 
-Источник: [zstd.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-893) · [LMX adapter: archive.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14822) · [zstd.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-899) · [LMX adapter: archive.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14822)
+Источник: [zstd.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-893) · [LMX adapter: archive.lm2:14821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14821) · [zstd.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-899) · [LMX adapter: archive.lm2:14821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14821)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2679,7 +2679,7 @@ do {
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_compressStream2`](../archive.lm2#L14519):**
+**Форма вызова [`ZSTD_compressStream2`](../archive.lm2#L14518):**
 
 ```lm2
 archive.zstd\compressStream2(input_cctx input_output input_input input_endOp)
@@ -2702,7 +2702,7 @@ archive.zstd\compressStream2(input_cctx input_output input_input input_endOp)
 
 **Реализация C:** [zstd.c:30039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-30039)
 
-Источник: [zstd.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-826) · [LMX adapter: archive.lm2:14504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14504) · [zstd.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-853) · [LMX adapter: archive.lm2:14504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14504) · [streaming_compression.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-78)
+Источник: [zstd.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-826) · [LMX adapter: archive.lm2:14503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14503) · [zstd.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-853) · [LMX adapter: archive.lm2:14503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14503) · [streaming_compression.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-78)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2733,7 +2733,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , v
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L14727):**
+**Форма вызова [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L14726):**
 
 ```lm2
 archive.zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
@@ -2741,7 +2741,7 @@ archive.zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity i
 
 **Реализация C:** [zstd.c:30157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-30157)
 
-Источник: [zstd.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2501) · [LMX adapter: archive.lm2:14706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14706) · [zstd.h:2507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2507) · [LMX adapter: archive.lm2:14706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14706)
+Источник: [zstd.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2501) · [LMX adapter: archive.lm2:14705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14705) · [zstd.h:2507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2507) · [LMX adapter: archive.lm2:14705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14705)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2821,7 +2821,7 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_compress_usingCDict`](../archive.lm2#L14643):**
+**Форма вызова [`ZSTD_compress_usingCDict`](../archive.lm2#L14642):**
 
 ```lm2
 archive.zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
@@ -2829,7 +2829,7 @@ archive.zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_sr
 
 **Реализация C:** [zstd.c:29504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29504)
 
-Источник: [zstd.h:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1042) · [LMX adapter: archive.lm2:14625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14625) · [zstd.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1047) · [LMX adapter: archive.lm2:14625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14625) · [dictionary_compression.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-55)
+Источник: [zstd.h:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1042) · [LMX adapter: archive.lm2:14624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14624) · [zstd.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1047) · [LMX adapter: archive.lm2:14624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14624) · [dictionary_compression.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-55)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2890,7 +2890,7 @@ ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compress_usingDict`](../archive.lm2#L14597):**
+**Форма вызова [`ZSTD_compress_usingDict`](../archive.lm2#L14596):**
 
 ```lm2
 archive.zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
@@ -2898,7 +2898,7 @@ archive.zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src 
 
 **Реализация C:** [zstd.c:29024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29024)
 
-Источник: [zstd.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-990) · [LMX adapter: archive.lm2:14574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14574) · [zstd.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-997) · [LMX adapter: archive.lm2:14574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14574)
+Источник: [zstd.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-990) · [LMX adapter: archive.lm2:14573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14573) · [zstd.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-997) · [LMX adapter: archive.lm2:14573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14573)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2938,7 +2938,7 @@ saveFile_orDie(oname, cBuff, cSize);
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_createCCtx`](../archive.lm2#L15713):**
+**Форма вызова [`ZSTD_createCCtx`](../archive.lm2#L15712):**
 
 ```lm2
 archive.zstd\createCCtx()
@@ -2946,7 +2946,7 @@ archive.zstd\createCCtx()
 
 **Реализация C:** [zstd.c:23668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23668)
 
-Источник: [zstd.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-303) · [LMX adapter: archive.lm2:15708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15708) · [dictionary_compression.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-53)
+Источник: [zstd.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-303) · [LMX adapter: archive.lm2:15707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15707) · [dictionary_compression.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-53)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -2968,7 +2968,7 @@ ZSTDLIB_STATIC_API ZSTD_CCtx_params * ZSTD_createCCtxParams ( void )
 
 **Нативный результат:** `ZSTD_CCtx_params *`.
 
-**Форма вызова [`ZSTD_createCCtxParams`](../archive.lm2#L15725):**
+**Форма вызова [`ZSTD_createCCtxParams`](../archive.lm2#L15724):**
 
 ```lm2
 archive.zstd\createCCtxParams()
@@ -2983,7 +2983,7 @@ archive.zstd\createCCtxParams()
 
 **Реализация C:** [zstd.c:23924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23924)
 
-Источник: [zstd.h:2437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2437) · [LMX adapter: archive.lm2:15716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15716) · [zstd.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2454) · [LMX adapter: archive.lm2:15716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15716)
+Источник: [zstd.h:2437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2437) · [LMX adapter: archive.lm2:15715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15715) · [zstd.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2454) · [LMX adapter: archive.lm2:15715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15715)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3005,7 +3005,7 @@ ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customM
 
 **Нативный результат:** `ZSTD_CCtx *`.
 
-**Форма вызова [`ZSTD_createCCtx_advanced`](../archive.lm2#L13855):**
+**Форма вызова [`ZSTD_createCCtx_advanced`](../archive.lm2#L13854):**
 
 ```lm2
 archive.zstd\createCCtx_advanced(input_customMem)
@@ -3013,7 +3013,7 @@ archive.zstd\createCCtx_advanced(input_customMem)
 
 **Реализация C:** [zstd.c:23687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23687)
 
-Источник: [zstd.h:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1960) · [LMX adapter: archive.lm2:13850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13850)
+Источник: [zstd.h:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1960) · [LMX adapter: archive.lm2:13849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13849)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3059,7 +3059,7 @@ static void compress(const char* fname, const char* oname, const ZSTD_CDict* cdi
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_createCDict`](../archive.lm2#L14208):**
+**Форма вызова [`ZSTD_createCDict`](../archive.lm2#L14207):**
 
 ```lm2
 archive.zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
@@ -3078,7 +3078,7 @@ ZSTD_CDict может быть создан один раз и использо�
 
 **Реализация C:** [zstd.c:29307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29307)
 
-Источник: [zstd.h:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1022) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14195) · [zstd.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1034) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14195) · [dictionary_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-33)
+Источник: [zstd.h:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1022) · [LMX adapter: archive.lm2:14194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14194) · [zstd.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1034) · [LMX adapter: archive.lm2:14194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14194) · [dictionary_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-33)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3105,7 +3105,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , 
 
 **Нативный результат:** `ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_createCDict_advanced`](../archive.lm2#L14170):**
+**Форма вызова [`ZSTD_createCDict_advanced`](../archive.lm2#L14169):**
 
 ```lm2
 archive.zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
@@ -3113,7 +3113,7 @@ archive.zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 **Реализация C:** [zstd.c:29215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29215)
 
-Источник: [zstd.h:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1965) · [LMX adapter: archive.lm2:14153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14153)
+Источник: [zstd.h:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1965) · [LMX adapter: archive.lm2:14152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14152)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3142,7 +3142,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict ,
 
 **Нативный результат:** `ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_createCDict_advanced2`](../archive.lm2#L14148):**
+**Форма вызова [`ZSTD_createCDict_advanced2`](../archive.lm2#L14147):**
 
 ```lm2
 archive.zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
@@ -3150,7 +3150,7 @@ archive.zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMetho
 
 **Реализация C:** [zstd.c:29292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29292)
 
-Источник: [zstd.h:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1988) · [LMX adapter: archive.lm2:14130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14130) · [zstd.h:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1991) · [LMX adapter: archive.lm2:14130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14130)
+Источник: [zstd.h:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1988) · [LMX adapter: archive.lm2:14129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14129) · [zstd.h:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1991) · [LMX adapter: archive.lm2:14129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14129)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3176,7 +3176,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dict
 
 **Нативный результат:** `ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_createCDict_byReference`](../archive.lm2#L14218):**
+**Форма вызова [`ZSTD_createCDict_byReference`](../archive.lm2#L14217):**
 
 ```lm2
 archive.zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
@@ -3184,7 +3184,7 @@ archive.zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compr
 
 **Реализация C:** [zstd.c:29318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29318)
 
-Источник: [zstd.h:2009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2009) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14195) · [zstd.h:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2015) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14195)
+Источник: [zstd.h:2009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2009) · [LMX adapter: archive.lm2:14194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14194) · [zstd.h:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2015) · [LMX adapter: archive.lm2:14194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14194)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3204,7 +3204,7 @@ ZSTDLIB_API ZSTD_CStream * ZSTD_createCStream ( void )
 
 **Нативный результат:** `ZSTD_CStream *`.
 
-**Форма вызова [`ZSTD_createCStream`](../archive.lm2#L15733):**
+**Форма вызова [`ZSTD_createCStream`](../archive.lm2#L15732):**
 
 ```lm2
 archive.zstd\createCStream()
@@ -3212,7 +3212,7 @@ archive.zstd\createCStream()
 
 **Реализация C:** [zstd.c:29519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29519)
 
-Источник: [zstd.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-809) · [LMX adapter: archive.lm2:15728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15728)
+Источник: [zstd.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-809) · [LMX adapter: archive.lm2:15727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15727)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3234,7 +3234,7 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem c
 
 **Нативный результат:** `ZSTD_CStream *`.
 
-**Форма вызова [`ZSTD_createCStream_advanced`](../archive.lm2#L13864):**
+**Форма вызова [`ZSTD_createCStream_advanced`](../archive.lm2#L13863):**
 
 ```lm2
 archive.zstd\createCStream_advanced(input_customMem)
@@ -3242,7 +3242,7 @@ archive.zstd\createCStream_advanced(input_customMem)
 
 **Реализация C:** [zstd.c:29530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29530)
 
-Источник: [zstd.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1961) · [LMX adapter: archive.lm2:13859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13859)
+Источник: [zstd.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1961) · [LMX adapter: archive.lm2:13858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13858)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3282,7 +3282,7 @@ CHECK(dSize == rSize, "Impossible because zstd will check this condition!");
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_createDCtx`](../archive.lm2#L15741):**
+**Форма вызова [`ZSTD_createDCtx`](../archive.lm2#L15740):**
 
 ```lm2
 archive.zstd\createDCtx()
@@ -3290,7 +3290,7 @@ archive.zstd\createDCtx()
 
 **Реализация C:** [zstd.c:43436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43436)
 
-Источник: [zstd.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-326) · [LMX adapter: archive.lm2:15736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15736) · [dictionary_decompression.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-62)
+Источник: [zstd.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-326) · [LMX adapter: archive.lm2:15735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15735) · [dictionary_decompression.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-62)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3312,7 +3312,7 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customM
 
 **Нативный результат:** `ZSTD_DCtx *`.
 
-**Форма вызова [`ZSTD_createDCtx_advanced`](../archive.lm2#L13873):**
+**Форма вызова [`ZSTD_createDCtx_advanced`](../archive.lm2#L13872):**
 
 ```lm2
 archive.zstd\createDCtx_advanced(input_customMem)
@@ -3320,7 +3320,7 @@ archive.zstd\createDCtx_advanced(input_customMem)
 
 **Реализация C:** [zstd.c:43431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43431)
 
-Источник: [zstd.h:1962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1962) · [LMX adapter: archive.lm2:13868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13868)
+Источник: [zstd.h:1962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1962) · [LMX adapter: archive.lm2:13867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13867)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3365,7 +3365,7 @@ static void decompress(const char* fname, const ZSTD_DDict* ddict)
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_createDDict`](../archive.lm2#L13971):**
+**Форма вызова [`ZSTD_createDDict`](../archive.lm2#L13970):**
 
 ```lm2
 archive.zstd\createDDict(input_dictBuffer input_dictSize)
@@ -3373,7 +3373,7 @@ archive.zstd\createDDict(input_dictBuffer input_dictSize)
 
 **Реализация C:** [zstd.c:42976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42976)
 
-Источник: [zstd.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1055) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13962) · [zstd.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1058) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13962) · [dictionary_decompression.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-24)
+Источник: [zstd.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1055) · [LMX adapter: archive.lm2:13961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13961) · [zstd.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1058) · [LMX adapter: archive.lm2:13961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13961) · [dictionary_decompression.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-24)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3399,7 +3399,7 @@ ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , 
 
 **Нативный результат:** `ZSTD_DDict *`.
 
-**Форма вызова [`ZSTD_createDDict_advanced`](../archive.lm2#L14190):**
+**Форма вызова [`ZSTD_createDDict_advanced`](../archive.lm2#L14189):**
 
 ```lm2
 archive.zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
@@ -3407,7 +3407,7 @@ archive.zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 **Реализация C:** [zstd.c:42960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42960)
 
-Источник: [zstd.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1998) · [LMX adapter: archive.lm2:14175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14175)
+Источник: [zstd.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1998) · [LMX adapter: archive.lm2:14174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14174)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3432,7 +3432,7 @@ ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer 
 
 **Нативный результат:** `ZSTD_DDict *`.
 
-**Форма вызова [`ZSTD_createDDict_byReference`](../archive.lm2#L13980):**
+**Форма вызова [`ZSTD_createDDict_byReference`](../archive.lm2#L13979):**
 
 ```lm2
 archive.zstd\createDDict_byReference(input_dictBuffer input_dictSize)
@@ -3440,7 +3440,7 @@ archive.zstd\createDDict_byReference(input_dictBuffer input_dictSize)
 
 **Реализация C:** [zstd.c:42986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42986)
 
-Источник: [zstd.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1060) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13962) · [zstd.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1065) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13962)
+Источник: [zstd.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1060) · [LMX adapter: archive.lm2:13961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13961) · [zstd.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1065) · [LMX adapter: archive.lm2:13961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13961)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3460,7 +3460,7 @@ ZSTDLIB_API ZSTD_DStream * ZSTD_createDStream ( void )
 
 **Нативный результат:** `ZSTD_DStream *`.
 
-**Форма вызова [`ZSTD_createDStream`](../archive.lm2#L15749):**
+**Форма вызова [`ZSTD_createDStream`](../archive.lm2#L15748):**
 
 ```lm2
 archive.zstd\createDStream()
@@ -3468,7 +3468,7 @@ archive.zstd\createDStream()
 
 **Реализация C:** [zstd.c:44867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44867)
 
-Источник: [zstd.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-941) · [LMX adapter: archive.lm2:15744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15744)
+Источник: [zstd.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-941) · [LMX adapter: archive.lm2:15743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15743)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3490,7 +3490,7 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem c
 
 **Нативный результат:** `ZSTD_DStream *`.
 
-**Форма вызова [`ZSTD_createDStream_advanced`](../archive.lm2#L13882):**
+**Форма вызова [`ZSTD_createDStream_advanced`](../archive.lm2#L13881):**
 
 ```lm2
 archive.zstd\createDStream_advanced(input_customMem)
@@ -3498,7 +3498,7 @@ archive.zstd\createDStream_advanced(input_customMem)
 
 **Реализация C:** [zstd.c:44878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44878)
 
-Источник: [zstd.h:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1963) · [LMX adapter: archive.lm2:13877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13877)
+Источник: [zstd.h:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1963) · [LMX adapter: archive.lm2:13876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13876)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3520,7 +3520,7 @@ ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )
 
 **Нативный результат:** `ZSTD_threadPool *`.
 
-**Форма вызова [`ZSTD_createThreadPool`](../archive.lm2#L16088):**
+**Форма вызова [`ZSTD_createThreadPool`](../archive.lm2#L16087):**
 
 ```lm2
 archive.zstd\createThreadPool(input_numThreads)
@@ -3528,7 +3528,7 @@ archive.zstd\createThreadPool(input_numThreads)
 
 **Реализация C:** [zstd.c:7925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-7925)
 
-Источник: [zstd.h:1983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1983) · [LMX adapter: archive.lm2:16083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16083)
+Источник: [zstd.h:1983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1983) · [LMX adapter: archive.lm2:16082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16082)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3554,7 +3554,7 @@ ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
 - field статуса ошибки, которое необходимо проверить с помощью ZSTD_isError().
 - как нижняя, так и верхняя границы включительно
 
-**Форма вызова [`ZSTD_dParam_getBounds`](../archive.lm2#L13896):**
+**Форма вызова [`ZSTD_dParam_getBounds`](../archive.lm2#L13895):**
 
 ```lm2
 archive.zstd\dParam_getBounds(input_dParam)
@@ -3562,7 +3562,7 @@ archive.zstd\dParam_getBounds(input_dParam)
 
 **Реализация C:** [zstd.c:45023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45023)
 
-Источник: [zstd.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-696) · [LMX adapter: archive.lm2:13887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13887) · [zstd.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-703) · [LMX adapter: archive.lm2:13887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13887)
+Источник: [zstd.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-696) · [LMX adapter: archive.lm2:13886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13886) · [zstd.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-703) · [LMX adapter: archive.lm2:13886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13886)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3587,7 +3587,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windo
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decodingBufferSize_min`](../archive.lm2#L16140):**
+**Форма вызова [`ZSTD_decodingBufferSize_min`](../archive.lm2#L16139):**
 
 ```lm2
 archive.zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
@@ -3595,7 +3595,7 @@ archive.zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
 
 **Реализация C:** [zstd.c:45195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45195)
 
-Источник: [zstd.h:3197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3197) · [LMX adapter: archive.lm2:16132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16132)
+Источник: [zstd.h:3197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3197) · [LMX adapter: archive.lm2:16131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16131)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3643,7 +3643,7 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_decompress`](../archive.lm2#L15446):**
+**Форма вызова [`ZSTD_decompress`](../archive.lm2#L15445):**
 
 ```lm2
 archive.zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
@@ -3651,7 +3651,7 @@ archive.zstd\decompress(input_dst input_dstCapacity input_src input_compressedSi
 
 **Реализация C:** [zstd.c:44373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44373)
 
-Источник: [zstd.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-164) · [LMX adapter: archive.lm2:15429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15429) · [zstd.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-173) · [LMX adapter: archive.lm2:15429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15429) · [simple_decompression.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=ru#line-37)
+Источник: [zstd.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-164) · [LMX adapter: archive.lm2:15428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15428) · [zstd.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-173) · [LMX adapter: archive.lm2:15428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15428) · [simple_decompression.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=ru#line-37)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3675,7 +3675,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressBegin`](../archive.lm2#L15878):**
+**Форма вызова [`ZSTD_decompressBegin`](../archive.lm2#L15877):**
 
 ```lm2
 archive.zstd\decompressBegin(input_dctx)
@@ -3683,7 +3683,7 @@ archive.zstd\decompressBegin(input_dctx)
 
 **Реализация C:** [zstd.c:44747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44747)
 
-Источник: [zstd.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3199) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15869) · [zstd.h:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3206) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15869)
+Источник: [zstd.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3199) · [LMX adapter: archive.lm2:15868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15868) · [zstd.h:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3206) · [LMX adapter: archive.lm2:15868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15868)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3706,7 +3706,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , c
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L15121):**
+**Форма вызова [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L15120):**
 
 ```lm2
 archive.zstd\decompressBegin_usingDDict(input_dctx input_ddict)
@@ -3714,7 +3714,7 @@ archive.zstd\decompressBegin_usingDDict(input_dctx input_ddict)
 
 **Реализация C:** [zstd.c:44792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44792)
 
-Источник: [zstd.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3208) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15103)
+Источник: [zstd.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3208) · [LMX adapter: archive.lm2:15102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15102)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3738,7 +3738,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , co
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L14926):**
+**Форма вызова [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L14925):**
 
 ```lm2
 archive.zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
@@ -3746,7 +3746,7 @@ archive.zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
 
 **Реализация C:** [zstd.c:44776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44776)
 
-Источник: [zstd.h:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3207) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14890)
+Источник: [zstd.h:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3207) · [LMX adapter: archive.lm2:14889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14889)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3806,7 +3806,7 @@ note 2 : верхняя граница является точной, когда
 примечание 3: если field размера в распакованном виде недоступно, верхняя граница для этого frame рассчитывается по формуле:
 верхняя граница = # блоков * мин(128 KB, Window_Size)
 
-**Форма вызова [`ZSTD_decompressBound`](../archive.lm2#L14094):**
+**Форма вызова [`ZSTD_decompressBound`](../archive.lm2#L14093):**
 
 ```lm2
 archive.zstd\decompressBound(input_src input_srcSize)
@@ -3814,7 +3814,7 @@ archive.zstd\decompressBound(input_src input_srcSize)
 
 **Реализация C:** [zstd.c:43957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43957)
 
-Источник: [zstd.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1578) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078) · [zstd.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1592) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078)
+Источник: [zstd.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1578) · [LMX adapter: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077) · [zstd.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1592) · [LMX adapter: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3842,7 +3842,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * ds
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressContinue`](../archive.lm2#L15014):**
+**Форма вызова [`ZSTD_decompressContinue`](../archive.lm2#L15013):**
 
 ```lm2
 archive.zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3850,7 +3850,7 @@ archive.zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src
 
 **Реализация C:** [zstd.c:44447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44447)
 
-Источник: [zstd.h:3212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3212) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998) · [zstd.h:3218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3218) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998) · [zstd.c:44444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44444)
+Источник: [zstd.h:3212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3212) · [LMX adapter: archive.lm2:14997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14997) · [zstd.h:3218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3218) · [LMX adapter: archive.lm2:14997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14997) · [zstd.c:44444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44444)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3878,7 +3878,7 @@ ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressDCtx`](../archive.lm2#L15026):**
+**Форма вызова [`ZSTD_decompressDCtx`](../archive.lm2#L15025):**
 
 ```lm2
 archive.zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3886,7 +3886,7 @@ archive.zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src inp
 
 **Реализация C:** [zstd.c:44358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44358)
 
-Источник: [zstd.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-329) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998) · [zstd.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-337) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998)
+Источник: [zstd.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-329) · [LMX adapter: archive.lm2:14997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14997) · [zstd.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-337) · [LMX adapter: archive.lm2:14997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14997)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3938,7 +3938,7 @@ if (isEmpty) {
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_decompressStream`](../archive.lm2#L15163):**
+**Форма вызова [`ZSTD_decompressStream`](../archive.lm2#L15162):**
 
 ```lm2
 archive.zstd\decompressStream(input_zds input_output input_input)
@@ -3957,7 +3957,7 @@ function потоковой декомпрессии.
 
 **Реализация C:** [zstd.c:45293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45293)
 
-Источник: [zstd.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-956) · [LMX adapter: archive.lm2:15142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15142) · [zstd.h:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-981) · [LMX adapter: archive.lm2:15142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15142) · [streaming_decompression.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=ru#line-56)
+Источник: [zstd.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-956) · [LMX adapter: archive.lm2:15141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15141) · [zstd.h:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-981) · [LMX adapter: archive.lm2:15141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15141) · [streaming_decompression.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=ru#line-56)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -3987,7 +3987,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L15098):**
+**Форма вызова [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L15097):**
 
 ```lm2
 archive.zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
@@ -3995,7 +3995,7 @@ archive.zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity 
 
 **Реализация C:** [zstd.c:45621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45621)
 
-Источник: [zstd.h:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2679) · [LMX adapter: archive.lm2:15079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15079) · [zstd.h:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2685) · [LMX adapter: archive.lm2:15079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15079)
+Источник: [zstd.h:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2679) · [LMX adapter: archive.lm2:15078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15078) · [zstd.h:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2685) · [LMX adapter: archive.lm2:15078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15078)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4044,7 +4044,7 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_decompress_usingDDict`](../archive.lm2#L15074):**
+**Форма вызова [`ZSTD_decompress_usingDDict`](../archive.lm2#L15073):**
 
 ```lm2
 archive.zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
@@ -4052,7 +4052,7 @@ archive.zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_
 
 **Реализация C:** [zstd.c:44851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44851)
 
-Источник: [zstd.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1072) · [LMX adapter: archive.lm2:15056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15056) · [zstd.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1078) · [LMX adapter: archive.lm2:15056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15056) · [dictionary_decompression.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-64)
+Источник: [zstd.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1072) · [LMX adapter: archive.lm2:15055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15055) · [zstd.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1078) · [LMX adapter: archive.lm2:15055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15055) · [dictionary_decompression.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-64)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4082,7 +4082,7 @@ ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , s
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompress_usingDict`](../archive.lm2#L15051):**
+**Форма вызова [`ZSTD_decompress_usingDict`](../archive.lm2#L15050):**
 
 ```lm2
 archive.zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
@@ -4090,7 +4090,7 @@ archive.zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_s
 
 **Реализация C:** [zstd.c:44330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44330)
 
-Источник: [zstd.h:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1003) · [LMX adapter: archive.lm2:15031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15031) · [zstd.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1011) · [LMX adapter: archive.lm2:15031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15031)
+Источник: [zstd.h:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1003) · [LMX adapter: archive.lm2:15030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15030) · [zstd.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1011) · [LMX adapter: archive.lm2:15030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15030)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4115,7 +4115,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressionMargin ( const void * src , size_t s
 
 **Результат:** Запас декомпрессии или ошибка, которую можно проверить с помощью ZSTD_isError().
 
-**Форма вызова [`ZSTD_decompressionMargin`](../archive.lm2#L14032):**
+**Форма вызова [`ZSTD_decompressionMargin`](../archive.lm2#L14031):**
 
 ```lm2
 archive.zstd\decompressionMargin(input_src input_srcSize)
@@ -4139,7 +4139,7 @@ v v v
 
 </details>
 
-Источник: [zstd.h:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1605) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021) · [zstd.h:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1628) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021)
+Источник: [zstd.h:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1605) · [LMX adapter: archive.lm2:14020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14020) · [zstd.h:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1628) · [LMX adapter: archive.lm2:14020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14020)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4161,7 +4161,7 @@ ZSTDLIB_API int ZSTD_defaultCLevel ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_defaultCLevel`](../archive.lm2#L15684):**
+**Форма вызова [`ZSTD_defaultCLevel`](../archive.lm2#L15683):**
 
 ```lm2
 archive.zstd\defaultCLevel()
@@ -4169,7 +4169,7 @@ archive.zstd\defaultCLevel()
 
 **Реализация C:** [zstd.c:31933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31933)
 
-Источник: [zstd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-286) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15678)
+Источник: [zstd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-286) · [LMX adapter: archive.lm2:15677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15677)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4194,7 +4194,7 @@ ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_endStream`](../archive.lm2#L14810):**
+**Форма вызова [`ZSTD_endStream`](../archive.lm2#L14809):**
 
 ```lm2
 archive.zstd\endStream(input_zcs input_output)
@@ -4202,7 +4202,7 @@ archive.zstd\endStream(input_zcs input_output)
 
 **Реализация C:** [zstd.c:31777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31777)
 
-Источник: [zstd.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-902) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14802) · [zstd.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-903) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14802)
+Источник: [zstd.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-902) · [LMX adapter: archive.lm2:14801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14801) · [zstd.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-903) · [LMX adapter: archive.lm2:14801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14801)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4226,7 +4226,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize ( int maxCompressionLevel )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCCtxSize`](../archive.lm2#L13909):**
+**Форма вызова [`ZSTD_estimateCCtxSize`](../archive.lm2#L13908):**
 
 ```lm2
 archive.zstd\estimateCCtxSize(input_maxCompressionLevel)
@@ -4251,7 +4251,7 @@ ZSTD_estimateCCtxSize_usingCCtxParams() вернет error code, если ZSTD_c
 
 **Реализация C:** [zstd.c:25407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25407)
 
-Источник: [zstd.h:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1826) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13901) · [zstd.h:1853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1853) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13901)
+Источник: [zstd.h:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1826) · [LMX adapter: archive.lm2:13900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13900) · [zstd.h:1853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1853) · [LMX adapter: archive.lm2:13900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13900)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4273,7 +4273,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCt
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L15962):**
+**Форма вызова [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L15961):**
 
 ```lm2
 archive.zstd\estimateCCtxSize_usingCCtxParams(input_params)
@@ -4281,7 +4281,7 @@ archive.zstd\estimateCCtxSize_usingCCtxParams(input_params)
 
 **Реализация C:** [zstd.c:25358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25358)
 
-Источник: [zstd.h:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1855) · [LMX adapter: archive.lm2:15957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15957)
+Источник: [zstd.h:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1855) · [LMX adapter: archive.lm2:15956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15956)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4303,7 +4303,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionP
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L13829):**
+**Форма вызова [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L13828):**
 
 ```lm2
 archive.zstd\estimateCCtxSize_usingCParams(input_cParams)
@@ -4311,7 +4311,7 @@ archive.zstd\estimateCCtxSize_usingCParams(input_cParams)
 
 **Реализация C:** [zstd.c:25377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25377)
 
-Источник: [zstd.h:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1854) · [LMX adapter: archive.lm2:13824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13824)
+Источник: [zstd.h:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1854) · [LMX adapter: archive.lm2:13823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13823)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4336,7 +4336,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize ( size_t dictSize , int compres
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCDictSize`](../archive.lm2#L15665):**
+**Форма вызова [`ZSTD_estimateCDictSize`](../archive.lm2#L15664):**
 
 ```lm2
 archive.zstd\estimateCDictSize(input_dictSize input_compressionLevel)
@@ -4344,7 +4344,7 @@ archive.zstd\estimateCDictSize(input_dictSize input_compressionLevel)
 
 **Реализация C:** [zstd.c:29109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29109)
 
-Источник: [zstd.h:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1884) · [LMX adapter: archive.lm2:15654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15654) · [zstd.h:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1891) · [LMX adapter: archive.lm2:15654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15654)
+Источник: [zstd.h:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1884) · [LMX adapter: archive.lm2:15653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15653) · [zstd.h:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1891) · [LMX adapter: archive.lm2:15653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15653)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4368,7 +4368,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZS
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L15636):**
+**Форма вызова [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L15635):**
 
 ```lm2
 archive.zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
@@ -4376,7 +4376,7 @@ archive.zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictL
 
 **Реализация C:** [zstd.c:29096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29096)
 
-Источник: [zstd.h:1892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1892) · [LMX adapter: archive.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15626)
+Источник: [zstd.h:1892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1892) · [LMX adapter: archive.lm2:15625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15625)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4400,7 +4400,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize ( int maxCompressionLevel )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCStreamSize`](../archive.lm2#L13918):**
+**Форма вызова [`ZSTD_estimateCStreamSize`](../archive.lm2#L13917):**
 
 ```lm2
 archive.zstd\estimateCStreamSize(input_maxCompressionLevel)
@@ -4427,7 +4427,7 @@ ZSTD_estimateCStreamSize_usingCCtxParams() вернет error code, если ZST
 
 **Реализация C:** [zstd.c:25466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25466)
 
-Источник: [zstd.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1858) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13901) · [zstd.h:1878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1878) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13901)
+Источник: [zstd.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1858) · [LMX adapter: archive.lm2:13900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13900) · [zstd.h:1878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1878) · [LMX adapter: archive.lm2:13900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13900)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4449,7 +4449,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L15967):**
+**Форма вызова [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L15966):**
 
 ```lm2
 archive.zstd\estimateCStreamSize_usingCCtxParams(input_params)
@@ -4457,7 +4457,7 @@ archive.zstd\estimateCStreamSize_usingCCtxParams(input_params)
 
 **Реализация C:** [zstd.c:25419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25419)
 
-Источник: [zstd.h:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1880) · [LMX adapter: archive.lm2:15957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15957)
+Источник: [zstd.h:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1880) · [LMX adapter: archive.lm2:15956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15956)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4479,7 +4479,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressi
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L13834):**
+**Форма вызова [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L13833):**
 
 ```lm2
 archive.zstd\estimateCStreamSize_usingCParams(input_cParams)
@@ -4487,7 +4487,7 @@ archive.zstd\estimateCStreamSize_usingCParams(input_cParams)
 
 **Реализация C:** [zstd.c:25443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25443)
 
-Источник: [zstd.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1879) · [LMX adapter: archive.lm2:13824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13824)
+Источник: [zstd.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1879) · [LMX adapter: archive.lm2:13823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13823)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4507,7 +4507,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDCtxSize ( void )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDCtxSize`](../archive.lm2#L15785):**
+**Форма вызова [`ZSTD_estimateDCtxSize`](../archive.lm2#L15784):**
 
 ```lm2
 archive.zstd\estimateDCtxSize()
@@ -4515,7 +4515,7 @@ archive.zstd\estimateDCtxSize()
 
 **Реализация C:** [zstd.c:43353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43353)
 
-Источник: [zstd.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1856) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15752)
+Источник: [zstd.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1856) · [LMX adapter: archive.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15751)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4538,7 +4538,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLo
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDDictSize`](../archive.lm2#L15649):**
+**Форма вызова [`ZSTD_estimateDDictSize`](../archive.lm2#L15648):**
 
 ```lm2
 archive.zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
@@ -4546,7 +4546,7 @@ archive.zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
 
 **Реализация C:** [zstd.c:43030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43030)
 
-Источник: [zstd.h:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1893) · [LMX adapter: archive.lm2:15641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15641)
+Источник: [zstd.h:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1893) · [LMX adapter: archive.lm2:15640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15640)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4568,7 +4568,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDStreamSize`](../archive.lm2#L16079):**
+**Форма вызова [`ZSTD_estimateDStreamSize`](../archive.lm2#L16078):**
 
 ```lm2
 archive.zstd\estimateDStreamSize(input_maxWindowSize)
@@ -4576,7 +4576,7 @@ archive.zstd\estimateDStreamSize(input_maxWindowSize)
 
 **Реализация C:** [zstd.c:45200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45200)
 
-Источник: [zstd.h:1881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1881) · [LMX adapter: archive.lm2:16074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16074)
+Источник: [zstd.h:1881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1881) · [LMX adapter: archive.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16073)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4599,7 +4599,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L14038):**
+**Форма вызова [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L14037):**
 
 ```lm2
 archive.zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
@@ -4607,7 +4607,7 @@ archive.zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
 
 **Реализация C:** [zstd.c:45208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45208)
 
-Источник: [zstd.h:1882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1882) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021)
+Источник: [zstd.h:1882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1882) · [LMX adapter: archive.lm2:14020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14020)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4642,7 +4642,7 @@ note 2 : распакованный размер всегда присутств
 
 Каждое приложение может устанавливать свои собственные ограничения. Примечание. 5 : ZSTD_findDecompressedSize  обрабатывает несколько frame, поэтому он должен пройти через вход, чтобы прочитать каждый содержащийся заголовок frame. Это быстро, поскольку большая часть данных пропускается, однако это означает, что все данные frame должны присутствовать и действительны.
 
-**Форма вызова [`ZSTD_findDecompressedSize`](../archive.lm2#L14114):**
+**Форма вызова [`ZSTD_findDecompressedSize`](../archive.lm2#L14113):**
 
 ```lm2
 archive.zstd\findDecompressedSize(input_src input_srcSize)
@@ -4650,7 +4650,7 @@ archive.zstd\findDecompressedSize(input_src input_srcSize)
 
 **Реализация C:** [zstd.c:43786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43786)
 
-Источник: [zstd.h:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1555) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078) · [zstd.h:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1576) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078)
+Источник: [zstd.h:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1555) · [LMX adapter: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077) · [zstd.h:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1576) · [LMX adapter: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4676,7 +4676,7 @@ ZSTDLIB_API size_t ZSTD_findFrameCompressedSize ( const void * src , size_t srcS
 **Результат:** : сжатый размер первого frame, начиная с `src`, подходящий для передачи от `srcSize` до `ZSTD_decompress` или аналогичного, или error code, если введенные данные недействительны. Примечание 1: этот method называется _find*(), потому что недостаточно прочитать заголовок, возможно, ему придется сканировать содержимое frame, чтобы достичь его конца.
 Примечание 2: этот method также работает с пропускаемыми frame. В этом случае он возвращает размер всего пропускаемого frame, который всегда равен размеру его содержимого + 8 byte для заголовков.
 
-**Форма вызова [`ZSTD_findFrameCompressedSize`](../archive.lm2#L14051):**
+**Форма вызова [`ZSTD_findFrameCompressedSize`](../archive.lm2#L14050):**
 
 ```lm2
 archive.zstd\findFrameCompressedSize(input_src input_srcSize)
@@ -4696,7 +4696,7 @@ matches :int (observed = expected)
 
 **Реализация C:** [zstd.c:43946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43946)
 
-Источник: [zstd.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-216) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021) · [zstd.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-227) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021)
+Источник: [zstd.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-216) · [LMX adapter: archive.lm2:14020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14020) · [zstd.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-227) · [LMX adapter: archive.lm2:14020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14020)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4721,7 +4721,7 @@ ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * outp
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_flushStream`](../archive.lm2#L14817):**
+**Форма вызова [`ZSTD_flushStream`](../archive.lm2#L14816):**
 
 ```lm2
 archive.zstd\flushStream(input_zcs input_output)
@@ -4729,7 +4729,7 @@ archive.zstd\flushStream(input_zcs input_output)
 
 **Реализация C:** [zstd.c:31770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31770)
 
-Источник: [zstd.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-900) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14802) · [zstd.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-901) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14802)
+Источник: [zstd.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-900) · [LMX adapter: archive.lm2:14801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14801) · [zstd.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-901) · [LMX adapter: archive.lm2:14801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14801)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4754,7 +4754,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_frameHeaderSize ( const void * src , size_t srcSi
 
 **Результат:** : размер заголовка frame или error code (если srcSize слишком мал)
 
-**Форма вызова [`ZSTD_frameHeaderSize`](../archive.lm2#L14059):**
+**Форма вызова [`ZSTD_frameHeaderSize`](../archive.lm2#L14058):**
 
 ```lm2
 archive.zstd\frameHeaderSize(input_src input_srcSize)
@@ -4776,7 +4776,7 @@ if: failed = 0
 
 **Реализация C:** [zstd.c:43578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43578)
 
-Источник: [zstd.h:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1594) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021) · [zstd.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1598) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021)
+Источник: [zstd.h:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1594) · [LMX adapter: archive.lm2:14020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14020) · [zstd.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1598) · [LMX adapter: archive.lm2:14020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14020)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4820,7 +4820,7 @@ static char* createOutFilename_orDie(const char* filename)
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_freeCCtx`](../archive.lm2#L15805):**
+**Форма вызова [`ZSTD_freeCCtx`](../archive.lm2#L15804):**
 
 ```lm2
 archive.zstd\freeCCtx(input_cctx)
@@ -4828,7 +4828,7 @@ archive.zstd\freeCCtx(input_cctx)
 
 **Реализация C:** [zstd.c:23756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23756)
 
-Источник: [zstd.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-304) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15799) · [dictionary_compression.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-63)
+Источник: [zstd.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-304) · [LMX adapter: archive.lm2:15798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15798) · [dictionary_compression.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-63)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4852,7 +4852,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_freeCCtxParams`](../archive.lm2#L15833):**
+**Форма вызова [`ZSTD_freeCCtxParams`](../archive.lm2#L15832):**
 
 ```lm2
 archive.zstd\freeCCtxParams(input_params)
@@ -4860,7 +4860,7 @@ archive.zstd\freeCCtxParams(input_params)
 
 **Реализация C:** [zstd.c:23929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23929)
 
-Источник: [zstd.h:2455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2455) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15821)
+Источник: [zstd.h:2455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2455) · [LMX adapter: archive.lm2:15820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15820)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4900,7 +4900,7 @@ ZSTDLIB_API size_t ZSTD_freeCDict ( ZSTD_CDict * CDict )
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_freeCDict`](../archive.lm2#L15844):**
+**Форма вызова [`ZSTD_freeCDict`](../archive.lm2#L15843):**
 
 ```lm2
 archive.zstd\freeCDict(input_CDict)
@@ -4908,7 +4908,7 @@ archive.zstd\freeCDict(input_CDict)
 
 **Реализация C:** [zstd.c:29329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29329)
 
-Источник: [zstd.h:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1037) · [LMX adapter: archive.lm2:15838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15838) · [zstd.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1040) · [LMX adapter: archive.lm2:15838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15838) · [dictionary_compression.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-104)
+Источник: [zstd.h:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1037) · [LMX adapter: archive.lm2:15837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15837) · [zstd.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1040) · [LMX adapter: archive.lm2:15837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15837) · [dictionary_compression.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-104)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4932,7 +4932,7 @@ ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_freeCStream`](../archive.lm2#L15855):**
+**Форма вызова [`ZSTD_freeCStream`](../archive.lm2#L15854):**
 
 ```lm2
 archive.zstd\freeCStream(input_zcs)
@@ -4940,7 +4940,7 @@ archive.zstd\freeCStream(input_zcs)
 
 **Реализация C:** [zstd.c:29535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29535)
 
-Источник: [zstd.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-810) · [LMX adapter: archive.lm2:15849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15849)
+Источник: [zstd.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-810) · [LMX adapter: archive.lm2:15848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15848)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -4984,7 +4984,7 @@ int main(int argc, const char** argv)
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_freeDCtx`](../archive.lm2#L15884):**
+**Форма вызова [`ZSTD_freeDCtx`](../archive.lm2#L15883):**
 
 ```lm2
 archive.zstd\freeDCtx(input_dctx)
@@ -4992,7 +4992,7 @@ archive.zstd\freeDCtx(input_dctx)
 
 **Реализация C:** [zstd.c:43476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43476)
 
-Источник: [zstd.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-327) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15869) · [dictionary_decompression.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-72)
+Источник: [zstd.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-327) · [LMX adapter: archive.lm2:15868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15868) · [dictionary_decompression.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-72)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5032,7 +5032,7 @@ ZSTDLIB_API size_t ZSTD_freeDDict ( ZSTD_DDict * ddict )
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_freeDDict`](../archive.lm2#L15900):**
+**Форма вызова [`ZSTD_freeDDict`](../archive.lm2#L15899):**
 
 ```lm2
 archive.zstd\freeDDict(input_ddict)
@@ -5040,7 +5040,7 @@ archive.zstd\freeDDict(input_ddict)
 
 **Реализация C:** [zstd.c:43017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43017)
 
-Источник: [zstd.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1067) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15894) · [zstd.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1070) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15894) · [dictionary_decompression.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-96)
+Источник: [zstd.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1067) · [LMX adapter: archive.lm2:15893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15893) · [zstd.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1070) · [LMX adapter: archive.lm2:15893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15893) · [dictionary_decompression.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-96)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5064,7 +5064,7 @@ ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_freeDStream`](../archive.lm2#L15911):**
+**Форма вызова [`ZSTD_freeDStream`](../archive.lm2#L15910):**
 
 ```lm2
 archive.zstd\freeDStream(input_zds)
@@ -5072,7 +5072,7 @@ archive.zstd\freeDStream(input_zds)
 
 **Реализация C:** [zstd.c:44883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44883)
 
-Источник: [zstd.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-942) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15905)
+Источник: [zstd.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-942) · [LMX adapter: archive.lm2:15904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15904)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5094,7 +5094,7 @@ ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ZSTD_freeThreadPool`](../archive.lm2#L15928):**
+**Форма вызова [`ZSTD_freeThreadPool`](../archive.lm2#L15927):**
 
 ```lm2
 archive.zstd\freeThreadPool(input_pool)
@@ -5102,7 +5102,7 @@ archive.zstd\freeThreadPool(input_pool)
 
 **Реализация C:** [zstd.c:8018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-8018)
 
-Источник: [zstd.h:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1984) · [LMX adapter: archive.lm2:15923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15923)
+Источник: [zstd.h:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1984) · [LMX adapter: archive.lm2:15922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15922)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5179,7 +5179,7 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionL
 **Результат:** structure ZSTD_compressionParameters для выбранного уровня сжатия и расчетное значение srcSize.
 `estimatedSrcSize`  не являются обязательными, выберите 0, если неизвестно.
 
-**Форма вызова [`ZSTD_getCParams`](../archive.lm2#L14235):**
+**Форма вызова [`ZSTD_getCParams`](../archive.lm2#L14234):**
 
 ```lm2
 archive.zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -5187,7 +5187,7 @@ archive.zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dict
 
 **Реализация C:** [zstd.c:32045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-32045)
 
-Источник: [zstd.h:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2017) · [LMX adapter: archive.lm2:14223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14223) · [zstd.h:2020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2020) · [LMX adapter: archive.lm2:14223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14223)
+Источник: [zstd.h:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2017) · [LMX adapter: archive.lm2:14222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14222) · [zstd.h:2020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2020) · [LMX adapter: archive.lm2:14222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14222)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5236,7 +5236,7 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_getDictID_fromCDict`](../archive.lm2#L15989):**
+**Форма вызова [`ZSTD_getDictID_fromCDict`](../archive.lm2#L15988):**
 
 ```lm2
 archive.zstd\getDictID_fromCDict(input_cdict)
@@ -5244,7 +5244,7 @@ archive.zstd\getDictID_fromCDict(input_cdict)
 
 **Реализация C:** [zstd.c:29406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29406)
 
-Источник: [zstd.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1094) · [LMX adapter: archive.lm2:15981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15981) · [zstd.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1098) · [LMX adapter: archive.lm2:15981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15981)
+Источник: [zstd.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1094) · [LMX adapter: archive.lm2:15980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15980) · [zstd.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1098) · [LMX adapter: archive.lm2:15980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15980)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5288,7 +5288,7 @@ CHECK(actualDictID == expectedDictID,
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_getDictID_fromDDict`](../archive.lm2#L16031):**
+**Форма вызова [`ZSTD_getDictID_fromDDict`](../archive.lm2#L16030):**
 
 ```lm2
 archive.zstd\getDictID_fromDDict(input_ddict)
@@ -5296,7 +5296,7 @@ archive.zstd\getDictID_fromDDict(input_ddict)
 
 **Реализация C:** [zstd.c:43048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43048)
 
-Источник: [zstd.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1100) · [LMX adapter: archive.lm2:16023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16023) · [zstd.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1104) · [LMX adapter: archive.lm2:16023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16023) · [dictionary_decompression.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-50)
+Источник: [zstd.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1100) · [LMX adapter: archive.lm2:16022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16022) · [zstd.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1104) · [LMX adapter: archive.lm2:16022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16022) · [dictionary_decompression.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-50)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5321,7 +5321,7 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSi
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_getDictID_fromDict`](../archive.lm2#L14017):**
+**Форма вызова [`ZSTD_getDictID_fromDict`](../archive.lm2#L14016):**
 
 ```lm2
 archive.zstd\getDictID_fromDict(input_dict input_dictSize)
@@ -5329,7 +5329,7 @@ archive.zstd\getDictID_fromDict(input_dict input_dictSize)
 
 **Реализация C:** [zstd.c:44819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44819)
 
-Источник: [zstd.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1088) · [LMX adapter: archive.lm2:14008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14008) · [zstd.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1092) · [LMX adapter: archive.lm2:14008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14008)
+Источник: [zstd.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1088) · [LMX adapter: archive.lm2:14007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14007) · [zstd.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1092) · [LMX adapter: archive.lm2:14007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14007)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5374,7 +5374,7 @@ CHECK(actualDictID == expectedDictID,
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_getDictID_fromFrame`](../archive.lm2#L14074):**
+**Форма вызова [`ZSTD_getDictID_fromFrame`](../archive.lm2#L14073):**
 
 ```lm2
 archive.zstd\getDictID_fromFrame(input_src input_srcSize)
@@ -5393,7 +5393,7 @@ archive.zstd\getDictID_fromFrame(input_src input_srcSize)
 
 **Реализация C:** [zstd.c:44839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44839)
 
-Источник: [zstd.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1106) · [LMX adapter: archive.lm2:14063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14063) · [zstd.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1116) · [LMX adapter: archive.lm2:14063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14063) · [dictionary_decompression.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-51)
+Источник: [zstd.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1106) · [LMX adapter: archive.lm2:14062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14062) · [zstd.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1116) · [LMX adapter: archive.lm2:14062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14062) · [dictionary_decompression.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-51)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5417,7 +5417,7 @@ ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )
 
 **Нативный результат:** `ZSTD_ErrorCode`.
 
-**Форма вызова [`ZSTD_getErrorCode`](../archive.lm2#L16070):**
+**Форма вызова [`ZSTD_getErrorCode`](../archive.lm2#L16069):**
 
 ```lm2
 archive.zstd\getErrorCode(input_functionResult)
@@ -5425,7 +5425,7 @@ archive.zstd\getErrorCode(input_functionResult)
 
 **Реализация C:** [zstd.c:16061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16061)
 
-Источник: [zstd.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-282) · [LMX adapter: archive.lm2:16064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16064)
+Источник: [zstd.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-282) · [LMX adapter: archive.lm2:16063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16063)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5449,7 +5449,7 @@ ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ZSTD_getErrorName`](../archive.lm2#L16098):**
+**Форма вызова [`ZSTD_getErrorName`](../archive.lm2#L16097):**
 
 ```lm2
 archive.zstd\getErrorName(input_result)
@@ -5457,7 +5457,7 @@ archive.zstd\getErrorName(input_result)
 
 **Реализация C:** [zstd.c:16057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16057)
 
-Источник: [zstd.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-283) · [LMX adapter: archive.lm2:16092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16092)
+Источник: [zstd.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-283) · [LMX adapter: archive.lm2:16091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16091)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5481,7 +5481,7 @@ ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ZSTD_getErrorString`](../archive.lm2#L13805):**
+**Форма вызова [`ZSTD_getErrorString`](../archive.lm2#L13804):**
 
 ```lm2
 archive.zstd\getErrorString(input_code)
@@ -5489,7 +5489,7 @@ archive.zstd\getErrorString(input_code)
 
 **Реализация C:** [zstd.c:16065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16065)
 
-Источник: [zstd_errors.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=ru#line-100) · [LMX adapter: archive.lm2:13799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13799)
+Источник: [zstd_errors.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=ru#line-100) · [LMX adapter: archive.lm2:13798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13798)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5536,7 +5536,7 @@ void* const rBuff = malloc_orDie((size_t)rSize);
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_getFrameContentSize`](../archive.lm2#L14125):**
+**Форма вызова [`ZSTD_getFrameContentSize`](../archive.lm2#L14124):**
 
 ```lm2
 archive.zstd\getFrameContentSize(input_src input_srcSize)
@@ -5560,7 +5560,7 @@ archive.zstd\getFrameContentSize(input_src input_srcSize)
 
 **Реализация C:** [zstd.c:43712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43712)
 
-Источник: [zstd.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-179) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078) · [zstd.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-205) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078) · [simple_decompression.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=ru#line-26)
+Источник: [zstd.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-179) · [LMX adapter: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077) · [zstd.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-205) · [LMX adapter: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077) · [simple_decompression.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=ru#line-26)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5589,14 +5589,14 @@ ZstdFrameSize:
             return: 1
         if: archive.getFrameContentSize(@packed[0] count) != 512
             return: 1
-        if: archive.getFrameContentSize(@packed[0] 3) != ZstdNative.ZSTD_CONTENTSIZE_ERROR()
+        if: archive.getFrameContentSize(@packed[0] 3) != zstd.ZSTD_CONTENTSIZE_ERROR()
             return: 1
         decoded :size_t archive.decompress(@restored[0] 512 @packed[0] count)
         if: archive.isError(decoded) != 0 || decoded != 512
             return: 1
-        if: Standard\memcmp(@input[0] @restored[0] 512) != 0
+        if: standard.memcmp(@input[0] @restored[0] 512) != 0
             return: 1
-        Standard\puts("zstd-frame-size: ok")
+        standard.puts("zstd-frame-size: ok")
         return: 0
 ```
 
@@ -5627,7 +5627,7 @@ ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void 
 **Результат:** : 0 => заголовок заполнен, `zfhPtr` заполнен правильно,
 >0 => `srcSize`  слишком мал, @return value — это желаемая сумма `srcSize`, `zfhPtr` не заполнен или error code, который можно проверить с помощью ZSTD_isError().
 
-**Форма вызова [`ZSTD_getFrameHeader`](../archive.lm2#L15181):**
+**Форма вызова [`ZSTD_getFrameHeader`](../archive.lm2#L15180):**
 
 ```lm2
 archive.zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
@@ -5635,7 +5635,7 @@ archive.zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
 
 **Реализация C:** [zstd.c:43702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43702)
 
-Источник: [zstd.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-244) · [LMX adapter: archive.lm2:15168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15168) · [zstd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-249) · [LMX adapter: archive.lm2:15168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15168)
+Источник: [zstd.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-244) · [LMX adapter: archive.lm2:15167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15167) · [zstd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-249) · [LMX adapter: archive.lm2:15167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15167)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5662,7 +5662,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhP
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L15199):**
+**Форма вызова [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L15198):**
 
 ```lm2
 archive.zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
@@ -5670,7 +5670,7 @@ archive.zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_
 
 **Реализация C:** [zstd.c:43590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43590)
 
-Источник: [zstd.h:1600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1600) · [LMX adapter: archive.lm2:15186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15186) · [zstd.h:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1603) · [LMX adapter: archive.lm2:15186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15186)
+Источник: [zstd.h:1600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1600) · [LMX adapter: archive.lm2:15185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15185) · [zstd.h:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1603) · [LMX adapter: archive.lm2:15185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15185)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5694,7 +5694,7 @@ ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_C
 
 **Нативный результат:** `ZSTD_frameProgression`.
 
-**Форма вызова [`ZSTD_getFrameProgression`](../archive.lm2#L15941):**
+**Форма вызова [`ZSTD_getFrameProgression`](../archive.lm2#L15940):**
 
 ```lm2
 archive.zstd\getFrameProgression(input_cctx)
@@ -5702,7 +5702,7 @@ archive.zstd\getFrameProgression(input_cctx)
 
 **Реализация C:** [zstd.c:25481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25481)
 
-Источник: [zstd.h:2818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2818) · [LMX adapter: archive.lm2:15933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15933) · [zstd.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2824) · [LMX adapter: archive.lm2:15933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15933)
+Источник: [zstd.h:2818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2818) · [LMX adapter: archive.lm2:15932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15932) · [zstd.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2824) · [LMX adapter: archive.lm2:15932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15932)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5728,7 +5728,7 @@ ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsig
 
 **Нативный результат:** `ZSTD_parameters`.
 
-**Форма вызова [`ZSTD_getParams`](../archive.lm2#L14252):**
+**Форма вызова [`ZSTD_getParams`](../archive.lm2#L14251):**
 
 ```lm2
 archive.zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -5736,7 +5736,7 @@ archive.zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictS
 
 **Реализация C:** [zstd.c:32071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-32071)
 
-Источник: [zstd.h:2022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2022) · [LMX adapter: archive.lm2:14239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14239) · [zstd.h:2025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2025) · [LMX adapter: archive.lm2:14239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14239)
+Источник: [zstd.h:2022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2022) · [LMX adapter: archive.lm2:14238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14238) · [zstd.h:2025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2025) · [LMX adapter: archive.lm2:14238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14238)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5761,7 +5761,7 @@ ZSTDLIB_API size_t ZSTD_initCStream ( ZSTD_CStream * zcs , int compressionLevel 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_initCStream`](../archive.lm2#L14797):**
+**Форма вызова [`ZSTD_initCStream`](../archive.lm2#L14796):**
 
 ```lm2
 archive.zstd\initCStream(input_zcs input_compressionLevel)
@@ -5779,7 +5779,7 @@ ZSTD_CCtx_refCDict(zcs, NULL); // очищаем словарь (если ест
 
 **Реализация C:** [zstd.c:29669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29669)
 
-Источник: [zstd.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-882) · [LMX adapter: archive.lm2:14789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14789) · [zstd.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-892) · [LMX adapter: archive.lm2:14789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14789)
+Источник: [zstd.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-882) · [LMX adapter: archive.lm2:14788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14788) · [zstd.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-892) · [LMX adapter: archive.lm2:14788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14788)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -5936,7 +5936,7 @@ ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_initDStream`](../archive.lm2#L15918):**
+**Форма вызова [`ZSTD_initDStream`](../archive.lm2#L15917):**
 
 ```lm2
 archive.zstd\initDStream(input_zds)
@@ -5953,7 +5953,7 @@ ZSTD_DCtx_refDDict(zds, NULL);
 
 **Реализация C:** [zstd.c:44948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44948)
 
-Источник: [zstd.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-946) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15905) · [zstd.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-954) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15905)
+Источник: [zstd.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-946) · [LMX adapter: archive.lm2:15904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15904) · [zstd.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-954) · [LMX adapter: archive.lm2:15904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15904)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6038,7 +6038,7 @@ ZSTD_initCStream_usingDict()  или ZSTD_initDStream_usingDict(). Для одн
 
 Ограничение 2: статический cctx в настоящее время несовместим с многопоточностью. Ограничение 3: статический dctx несовместим с устаревшей поддержкой.
 
-**Форма вызова [`ZSTD_initStaticCCtx`](../archive.lm2#L15239):**
+**Форма вызова [`ZSTD_initStaticCCtx`](../archive.lm2#L15238):**
 
 ```lm2
 archive.zstd\initStaticCCtx(input_workspace input_workspaceSize)
@@ -6046,7 +6046,7 @@ archive.zstd\initStaticCCtx(input_workspace input_workspaceSize)
 
 **Реализация C:** [zstd.c:23699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23699)
 
-Источник: [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1895) · [LMX adapter: archive.lm2:15220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15220) · [zstd.h:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1919) · [LMX adapter: archive.lm2:15220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15220)
+Источник: [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1895) · [LMX adapter: archive.lm2:15219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15219) · [zstd.h:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1919) · [LMX adapter: archive.lm2:15219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15219)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6074,7 +6074,7 @@ ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , 
 
 **Нативный результат:** `const ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_initStaticCDict`](../archive.lm2#L15472):**
+**Форма вызова [`ZSTD_initStaticCDict`](../archive.lm2#L15471):**
 
 ```lm2
 archive.zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
@@ -6082,7 +6082,7 @@ archive.zstd\initStaticCDict(input_workspace input_workspaceSize input_dict inpu
 
 **Реализация C:** [zstd.c:29355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29355)
 
-Источник: [zstd.h:1925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1925) · [LMX adapter: archive.lm2:15451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15451) · [zstd.c:29349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29349) · [zstd.c:29344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29344) · [zstd.c:29347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29347)
+Источник: [zstd.h:1925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1925) · [LMX adapter: archive.lm2:15450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15450) · [zstd.c:29349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29349) · [zstd.c:29344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29344) · [zstd.c:29347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29347)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6107,7 +6107,7 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , si
 
 **Нативный результат:** `ZSTD_CStream *`.
 
-**Форма вызова [`ZSTD_initStaticCStream`](../archive.lm2#L15251):**
+**Форма вызова [`ZSTD_initStaticCStream`](../archive.lm2#L15250):**
 
 ```lm2
 archive.zstd\initStaticCStream(input_workspace input_workspaceSize)
@@ -6115,7 +6115,7 @@ archive.zstd\initStaticCStream(input_workspace input_workspaceSize)
 
 **Реализация C:** [zstd.c:29525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29525)
 
-Источник: [zstd.h:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1920) · [LMX adapter: archive.lm2:15243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15243) · [zstd.c:29525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29525) · [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1895) · [LMX adapter: archive.lm2:15243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15243)
+Источник: [zstd.h:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1920) · [LMX adapter: archive.lm2:15242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15242) · [zstd.c:29525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29525) · [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1895) · [LMX adapter: archive.lm2:15242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15242)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6138,7 +6138,7 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t w
 
 **Нативный результат:** `ZSTD_DCtx *`.
 
-**Форма вызова [`ZSTD_initStaticDCtx`](../archive.lm2#L15262):**
+**Форма вызова [`ZSTD_initStaticDCtx`](../archive.lm2#L15261):**
 
 ```lm2
 archive.zstd\initStaticDCtx(input_workspace input_workspaceSize)
@@ -6146,7 +6146,7 @@ archive.zstd\initStaticDCtx(input_workspace input_workspaceSize)
 
 **Реализация C:** [zstd.c:43408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43408)
 
-Источник: [zstd.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1922) · [LMX adapter: archive.lm2:15255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15255)
+Источник: [zstd.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1922) · [LMX adapter: archive.lm2:15254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15254)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6173,7 +6173,7 @@ ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , 
 
 **Нативный результат:** `const ZSTD_DDict *`.
 
-**Форма вызова [`ZSTD_initStaticDDict`](../archive.lm2#L15494):**
+**Форма вызова [`ZSTD_initStaticDDict`](../archive.lm2#L15493):**
 
 ```lm2
 archive.zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -6181,7 +6181,7 @@ archive.zstd\initStaticDDict(input_workspace input_workspaceSize input_dict inpu
 
 **Реализация C:** [zstd.c:42993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42993)
 
-Источник: [zstd.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1932) · [LMX adapter: archive.lm2:15477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15477)
+Источник: [zstd.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1932) · [LMX adapter: archive.lm2:15476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15476)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6206,7 +6206,7 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , si
 
 **Нативный результат:** `ZSTD_DStream *`.
 
-**Форма вызова [`ZSTD_initStaticDStream`](../archive.lm2#L15274):**
+**Форма вызова [`ZSTD_initStaticDStream`](../archive.lm2#L15273):**
 
 ```lm2
 archive.zstd\initStaticDStream(input_workspace input_workspaceSize)
@@ -6214,7 +6214,7 @@ archive.zstd\initStaticDStream(input_workspace input_workspaceSize)
 
 **Реализация C:** [zstd.c:44873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44873)
 
-Источник: [zstd.h:1923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1923) · [LMX adapter: archive.lm2:15266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15266)
+Источник: [zstd.h:1923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1923) · [LMX adapter: archive.lm2:15265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15265)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6264,7 +6264,7 @@ ZSTDLIB_API int ZSTD_isDeterministicBuild ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_isDeterministicBuild`](../archive.lm2#L15693):**
+**Форма вызова [`ZSTD_isDeterministicBuild`](../archive.lm2#L15692):**
 
 ```lm2
 archive.zstd\isDeterministicBuild()
@@ -6272,7 +6272,7 @@ archive.zstd\isDeterministicBuild()
 
 **Реализация C:** [zstd.c:16067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16067)
 
-Источник: [zstd.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3226) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15678) · [zstd.h:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3236) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15678)
+Источник: [zstd.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3226) · [LMX adapter: archive.lm2:15677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15677) · [zstd.h:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3236) · [LMX adapter: archive.lm2:15677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15677)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6316,7 +6316,7 @@ if (nbThreads > 1) {
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_isError`](../archive.lm2#L16109):**
+**Форма вызова [`ZSTD_isError`](../archive.lm2#L16108):**
 
 ```lm2
 archive.zstd\isError(input_result)
@@ -6324,7 +6324,7 @@ archive.zstd\isError(input_result)
 
 **Реализация C:** [zstd.c:16053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16053)
 
-Источник: [zstd.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-276) · [LMX adapter: archive.lm2:16102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16102) · [zstd.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-281) · [LMX adapter: archive.lm2:16102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16102) · [streaming_compression.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-47)
+Источник: [zstd.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-276) · [LMX adapter: archive.lm2:16101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16101) · [zstd.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-281) · [LMX adapter: archive.lm2:16101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16101) · [streaming_compression.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-47)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6349,7 +6349,7 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_isFrame`](../archive.lm2#L13951):**
+**Форма вызова [`ZSTD_isFrame`](../archive.lm2#L13950):**
 
 ```lm2
 archive.zstd\isFrame(input_buffer input_size)
@@ -6357,7 +6357,7 @@ archive.zstd\isFrame(input_buffer input_size)
 
 **Реализация C:** [zstd.c:43528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43528)
 
-Источник: [zstd.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2518) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13941) · [zstd.h:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2523) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13941)
+Источник: [zstd.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2518) · [LMX adapter: archive.lm2:13940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13940) · [zstd.h:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2523) · [LMX adapter: archive.lm2:13940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13940)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6382,7 +6382,7 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_isSkippableFrame`](../archive.lm2#L13958):**
+**Форма вызова [`ZSTD_isSkippableFrame`](../archive.lm2#L13957):**
 
 ```lm2
 archive.zstd\isSkippableFrame(input_buffer input_size)
@@ -6390,7 +6390,7 @@ archive.zstd\isSkippableFrame(input_buffer input_size)
 
 **Реализация C:** [zstd.c:43545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43545)
 
-Источник: [zstd.h:1815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1815) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13941) · [zstd.h:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1818) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13941)
+Источник: [zstd.h:1815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1815) · [LMX adapter: archive.lm2:13940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13940) · [zstd.h:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1818) · [LMX adapter: archive.lm2:13940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13940)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6412,7 +6412,7 @@ ZSTDLIB_API int ZSTD_maxCLevel ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_maxCLevel`](../archive.lm2#L15699):**
+**Форма вызова [`ZSTD_maxCLevel`](../archive.lm2#L15698):**
 
 ```lm2
 archive.zstd\maxCLevel()
@@ -6420,7 +6420,7 @@ archive.zstd\maxCLevel()
 
 **Реализация C:** [zstd.c:31931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31931)
 
-Источник: [zstd.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-285) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15678)
+Источник: [zstd.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-285) · [LMX adapter: archive.lm2:15677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15677)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6445,7 +6445,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences 
 
 **Результат:** : количество последовательностей, оставшихся после слияния
 
-**Форма вызова [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L15215):**
+**Форма вызова [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L15214):**
 
 ```lm2
 archive.zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
@@ -6462,7 +6462,7 @@ archive.zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
 
 **Реализация C:** [zstd.c:27085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-27085)
 
-Источник: [zstd.h:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1699) · [LMX adapter: archive.lm2:15204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15204) · [zstd.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1710) · [LMX adapter: archive.lm2:15204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15204)
+Источник: [zstd.h:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1699) · [LMX adapter: archive.lm2:15203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15203) · [zstd.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1710) · [LMX adapter: archive.lm2:15203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15203)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6484,7 +6484,7 @@ ZSTDLIB_API int ZSTD_minCLevel ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_minCLevel`](../archive.lm2#L15705):**
+**Форма вызова [`ZSTD_minCLevel`](../archive.lm2#L15704):**
 
 ```lm2
 archive.zstd\minCLevel()
@@ -6492,7 +6492,7 @@ archive.zstd\minCLevel()
 
 **Реализация C:** [zstd.c:31932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31932)
 
-Источник: [zstd.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-284) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15678)
+Источник: [zstd.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-284) · [LMX adapter: archive.lm2:15677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15677)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6514,7 +6514,7 @@ ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
 
 **Нативный результат:** `ZSTD_nextInputType_e`.
 
-**Форма вызова [`ZSTD_nextInputType`](../archive.lm2#L15865):**
+**Форма вызова [`ZSTD_nextInputType`](../archive.lm2#L15864):**
 
 ```lm2
 archive.zstd\nextInputType(input_dctx)
@@ -6522,7 +6522,7 @@ archive.zstd\nextInputType(input_dctx)
 
 **Реализация C:** [zstd.c:44414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44414)
 
-Источник: [zstd.h:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3222) · [LMX adapter: archive.lm2:15860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15860)
+Источник: [zstd.h:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3222) · [LMX adapter: archive.lm2:15859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15859)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6544,7 +6544,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L15889):**
+**Форма вызова [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L15888):**
 
 ```lm2
 archive.zstd\nextSrcSizeToDecompress(input_dctx)
@@ -6552,7 +6552,7 @@ archive.zstd\nextSrcSizeToDecompress(input_dctx)
 
 **Реализация C:** [zstd.c:44394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44394)
 
-Источник: [zstd.h:3210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3210) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15869)
+Источник: [zstd.h:3210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3210) · [LMX adapter: archive.lm2:15868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15868)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6580,7 +6580,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_readSkippableFrame ( void * dst , size_t dstCapac
 
 **Результат:** : количество записанных byte или ошибка ZSTD.
 
-**Форма вызова [`ZSTD_readSkippableFrame`](../archive.lm2#L15588):**
+**Форма вызова [`ZSTD_readSkippableFrame`](../archive.lm2#L15587):**
 
 ```lm2
 archive.zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
@@ -6598,7 +6598,7 @@ parameter @magicVariant получит magicVariant, который был пр�
 
 **Реализация C:** [zstd.c:43757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43757)
 
-Источник: [zstd.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1800) · [LMX adapter: archive.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15571) · [zstd.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1811) · [LMX adapter: archive.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15571) · [zstd.c:43749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43749)
+Источник: [zstd.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1800) · [LMX adapter: archive.lm2:15570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15570) · [zstd.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1811) · [LMX adapter: archive.lm2:15570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15570) · [zstd.c:43749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43749)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6622,7 +6622,7 @@ ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ZSTD_registerSequenceProducer`](../archive.lm2#L14546):**
+**Форма вызова [`ZSTD_registerSequenceProducer`](../archive.lm2#L14545):**
 
 ```lm2
 archive.zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
@@ -6644,7 +6644,7 @@ sequenceProducerState должен быть инициализирован вы�
 
 **Реализация C:** [zstd.c:32077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-32077)
 
-Источник: [zstd.h:3012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3012) · [LMX adapter: archive.lm2:14536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14536) · [zstd.h:3032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3032) · [LMX adapter: archive.lm2:14536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14536)
+Источник: [zstd.h:3012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3012) · [LMX adapter: archive.lm2:14535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14535) · [zstd.h:3032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3032) · [LMX adapter: archive.lm2:14535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14535)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6719,7 +6719,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_sequenceBound ( size_t srcSize )
 
 примечание: возвращает количество последовательностей — чтобы получить byte, умножьте на sizeof(ZSTD_Sequence).
 
-**Форма вызова [`ZSTD_sequenceBound`](../archive.lm2#L16127):**
+**Форма вызова [`ZSTD_sequenceBound`](../archive.lm2#L16126):**
 
 ```lm2
 archive.zstd\sequenceBound(input_srcSize)
@@ -6727,7 +6727,7 @@ archive.zstd\sequenceBound(input_srcSize)
 
 **Реализация C:** [zstd.c:27044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-27044)
 
-Источник: [zstd.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1656) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16113) · [zstd.h:1663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1663) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16113)
+Источник: [zstd.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1656) · [LMX adapter: archive.lm2:16112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16112) · [zstd.h:1663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1663) · [LMX adapter: archive.lm2:16112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16112)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6751,7 +6751,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_CCtx`](../archive.lm2#L15952):**
+**Форма вызова [`ZSTD_sizeof_CCtx`](../archive.lm2#L15951):**
 
 ```lm2
 archive.zstd\sizeof_CCtx(input_cctx)
@@ -6759,7 +6759,7 @@ archive.zstd\sizeof_CCtx(input_cctx)
 
 **Реализация C:** [zstd.c:23781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23781)
 
-Источник: [zstd.h:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1303) · [LMX adapter: archive.lm2:15945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15945) · [zstd.h:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1306) · [LMX adapter: archive.lm2:15945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15945)
+Источник: [zstd.h:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1303) · [LMX adapter: archive.lm2:15944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15944) · [zstd.h:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1306) · [LMX adapter: archive.lm2:15944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15944)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6781,7 +6781,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_CDict`](../archive.lm2#L15977):**
+**Форма вызова [`ZSTD_sizeof_CDict`](../archive.lm2#L15976):**
 
 ```lm2
 archive.zstd\sizeof_CDict(input_cdict)
@@ -6801,7 +6801,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [zstd.c:29115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29115)
 
-Источник: [zstd.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1310) · [LMX adapter: archive.lm2:15972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15972)
+Источник: [zstd.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1310) · [LMX adapter: archive.lm2:15971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15971)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6823,7 +6823,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_CStream`](../archive.lm2#L15999):**
+**Форма вызова [`ZSTD_sizeof_CStream`](../archive.lm2#L15998):**
 
 ```lm2
 archive.zstd\sizeof_CStream(input_zcs)
@@ -6831,7 +6831,7 @@ archive.zstd\sizeof_CStream(input_zcs)
 
 **Реализация C:** [zstd.c:23791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23791)
 
-Источник: [zstd.h:1308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1308) · [LMX adapter: archive.lm2:15994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15994)
+Источник: [zstd.h:1308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1308) · [LMX adapter: archive.lm2:15993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15993)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6853,7 +6853,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_DCtx`](../archive.lm2#L16009):**
+**Форма вызова [`ZSTD_sizeof_DCtx`](../archive.lm2#L16008):**
 
 ```lm2
 archive.zstd\sizeof_DCtx(input_dctx)
@@ -6861,7 +6861,7 @@ archive.zstd\sizeof_DCtx(input_dctx)
 
 **Реализация C:** [zstd.c:43345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43345)
 
-Источник: [zstd.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1307) · [LMX adapter: archive.lm2:16004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16004)
+Источник: [zstd.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1307) · [LMX adapter: archive.lm2:16003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16003)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6883,7 +6883,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_DDict`](../archive.lm2#L16019):**
+**Форма вызова [`ZSTD_sizeof_DDict`](../archive.lm2#L16018):**
 
 ```lm2
 archive.zstd\sizeof_DDict(input_ddict)
@@ -6891,7 +6891,7 @@ archive.zstd\sizeof_DDict(input_ddict)
 
 **Реализация C:** [zstd.c:43038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43038)
 
-Источник: [zstd.h:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1311) · [LMX adapter: archive.lm2:16014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16014)
+Источник: [zstd.h:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1311) · [LMX adapter: archive.lm2:16013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16013)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6913,7 +6913,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_DStream`](../archive.lm2#L16041):**
+**Форма вызова [`ZSTD_sizeof_DStream`](../archive.lm2#L16040):**
 
 ```lm2
 archive.zstd\sizeof_DStream(input_zds)
@@ -6921,7 +6921,7 @@ archive.zstd\sizeof_DStream(input_zds)
 
 **Реализация C:** [zstd.c:45172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45172)
 
-Источник: [zstd.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1309) · [LMX adapter: archive.lm2:16036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16036)
+Источник: [zstd.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1309) · [LMX adapter: archive.lm2:16035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16035)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6947,7 +6947,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_toFlushNow ( ZSTD_CCtx * cctx )
 если @return == 0, это означает либо:
 + нет активного задания (можно проверить с помощью ZSTD_frameProgression()), или + самое старое задание все еще активно сжимает данные, но все, что оно создало, также было сброшено, поэтому скорость очистки ограничена скоростью производства самого старого задания, независимо от скорости параллельных (и более новых) заданий.
 
-**Форма вызова [`ZSTD_toFlushNow`](../archive.lm2#L15816):**
+**Форма вызова [`ZSTD_toFlushNow`](../archive.lm2#L15815):**
 
 ```lm2
 archive.zstd\toFlushNow(input_cctx)
@@ -6955,7 +6955,7 @@ archive.zstd\toFlushNow(input_cctx)
 
 **Реализация C:** [zstd.c:25505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25505)
 
-Источник: [zstd.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2826) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15799) · [zstd.h:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2839) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15799)
+Источник: [zstd.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2826) · [LMX adapter: archive.lm2:15798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15798) · [zstd.h:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2839) · [LMX adapter: archive.lm2:15798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15798)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -6985,7 +6985,7 @@ archive.zstd\versionNumber()
 
 Ожидаемый результат — `10600`.
 
-**Форма вызова [`ZSTD_versionNumber`](../archive.lm2#L15794):**
+**Форма вызова [`ZSTD_versionNumber`](../archive.lm2#L15793):**
 
 ```lm2
 archive.zstd\versionNumber()
@@ -6993,7 +6993,7 @@ archive.zstd\versionNumber()
 
 **Реализация C:** [zstd.c:16041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16041)
 
-Источник: [zstd.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-117) · [LMX adapter: archive.lm2:15788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15788) · [zstd.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-119) · [LMX adapter: archive.lm2:15788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15788)
+Источник: [zstd.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-117) · [LMX adapter: archive.lm2:15787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15787) · [zstd.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-119) · [LMX adapter: archive.lm2:15787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15787)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -7015,7 +7015,7 @@ ZSTDLIB_API const char * ZSTD_versionString ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ZSTD_versionString`](../archive.lm2#L15675):**
+**Форма вызова [`ZSTD_versionString`](../archive.lm2#L15674):**
 
 ```lm2
 archive.zstd\versionString()
@@ -7023,7 +7023,7 @@ archive.zstd\versionString()
 
 **Реализация C:** [zstd.c:16043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16043)
 
-Источник: [zstd.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-126) · [LMX adapter: archive.lm2:15669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15669) · [zstd.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-128) · [LMX adapter: archive.lm2:15669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15669)
+Источник: [zstd.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-126) · [LMX adapter: archive.lm2:15668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15668) · [zstd.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-128) · [LMX adapter: archive.lm2:15668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15668)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)
 
@@ -7051,7 +7051,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapa
 
 **Результат:** : количество записанных byte или ошибка ZSTD.
 
-**Форма вызова [`ZSTD_writeSkippableFrame`](../archive.lm2#L15566):**
+**Форма вызова [`ZSTD_writeSkippableFrame`](../archive.lm2#L15565):**
 
 ```lm2
 archive.zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
@@ -7069,6 +7069,6 @@ archive.zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_src
 
 **Реализация C:** [zstd.c:28284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-28284)
 
-Источник: [zstd.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1783) · [LMX adapter: archive.lm2:15551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15551) · [zstd.h:1796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1796) · [LMX adapter: archive.lm2:15551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15551)
+Источник: [zstd.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1783) · [LMX adapter: archive.lm2:15550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15550) · [zstd.h:1796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1796) · [LMX adapter: archive.lm2:15550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15550)
 
 [По теме: Как lossless и lossy compression уменьшают данные](../../../../html/read.html?doc=html/reading/compression.ru.md&lang=ru)

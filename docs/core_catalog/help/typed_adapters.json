@@ -269,7 +269,7 @@
   },
   "capi_71867c21a4060fd2": {
     "path": "net\\curl\\curl_easy_getinfo_certinfo",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_getinfo",
     "ru": "Записывает указатель на сведения о сертификатах сервера. Сбор этих сведений включают до передачи с помощью CURLOPT_CERTINFO.",
     "en": "Stores a pointer to the server certificate details. Enable CURLOPT_CERTINFO before the transfer to collect them.",
@@ -289,7 +289,7 @@
   },
   "capi_46f10466f2814998": {
     "path": "net\\curl\\curl_easy_getinfo_size_download_t",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_getinfo",
     "ru": "Записывает размер загруженных данных в байтах без заголовков.",
     "en": "Stores the size of the downloaded data in bytes, excluding headers.",
@@ -309,7 +309,7 @@
   },
   "capi_5bd8bd198bc578b7": {
     "path": "net\\curl\\curl_easy_getinfo_cookielist",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_getinfo",
     "ru": "Возвращает через cookies список известных файлов cookie. Получатель освобождает список вызовом curl_slist_free_all.",
     "en": "Writes the list of known cookies to cookies. The caller releases the list with curl_slist_free_all.",
@@ -329,7 +329,7 @@
   },
   "capi_041bb469d3981de5": {
     "path": "net\\curl\\curl_easy_getinfo_activesocket",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_getinfo",
     "ru": "Записывает активный сокет соединения или CURL_SOCKET_BAD, если сокета нет.",
     "en": "Stores the active connection socket or CURL_SOCKET_BAD if no socket is available.",
@@ -349,7 +349,7 @@
   },
   "capi_1c543750085015d0": {
     "path": "net\\curl\\curl_easy_getinfo_tls_ssl_ptr",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_getinfo",
     "ru": "Даёт приложению доступ к сведениям о текущем сеансе TLS. Указатель принадлежит libcurl.",
     "en": "Provides details of the current TLS session through a pointer owned by libcurl.",
@@ -369,7 +369,7 @@
   },
   "capi_24ad6ec9182dd704": {
     "path": "net\\curl\\curl_easy_getinfo_total_time",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_getinfo",
     "ru": "Записывает общую длительность последней передачи в секундах, включая установление соединения.",
     "en": "Stores the total duration of the last transfer in seconds, including connection setup.",
@@ -389,7 +389,7 @@
   },
   "capi_cf6f10ba3fefb776": {
     "path": "net\\curl\\curl_easy_getinfo_response_code",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_getinfo",
     "ru": "Записывает последний код ответа сервера. Если ответа ещё не было, в поле будет 0.",
     "en": "Stores the last server response code. The field is zero if no response has arrived.",
@@ -409,7 +409,7 @@
   },
   "capi_7b203014f78d8912": {
     "path": "net\\curl\\curl_easy_getinfo_effective_url",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_getinfo",
     "ru": "Записывает указатель на адрес последнего запроса с учётом перенаправлений. Строка принадлежит libcurl.",
     "en": "Stores a pointer to the last requested URL after redirects. The string belongs to libcurl.",
@@ -429,7 +429,7 @@
   },
   "capi_02e8c04c6270368e": {
     "path": "net\\curl\\curl_easy_setopt_share",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Подключает общие данные к передаче. Один объект CURLSH может обслуживать несколько передач.",
     "en": "Attaches a shared data handle to a transfer. Several transfers can use the same CURLSH.",
@@ -449,7 +449,7 @@
   },
   "capi_a73dcead24380559": {
     "path": "net\\curl\\curl_easy_setopt_stderr",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Направляет диагностические сообщения libcurl в открытый поток.",
     "en": "Directs libcurl diagnostics to an open stream.",
@@ -469,7 +469,7 @@
   },
   "capi_39d6a2a49c67622e": {
     "path": "net\\curl\\curl_easy_setopt_writedata",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Передаёт обработчику записи данные приложения. Контекст должен существовать, пока возможен вызов обработчика.",
     "en": "Supplies application data to the write callback. Keep the context alive while the callback can run.",
@@ -489,7 +489,7 @@
   },
   "capi_2586e6260bf390c4": {
     "path": "net\\curl\\curl_easy_setopt_chunk_bgn_function",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Назначает обработчик начала передачи отдельного файла при выборе файлов по шаблону.",
     "en": "Installs a callback for the start of each file in a wildcard transfer.",
@@ -509,7 +509,7 @@
   },
   "capi_62f13ac2eff6708f": {
     "path": "net\\curl\\curl_easy_setopt_chunk_end_function",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Назначает обработчик завершения передачи отдельного файла при выборе файлов по шаблону.",
     "en": "Installs a callback for the end of each file in a wildcard transfer.",
@@ -529,7 +529,7 @@
   },
   "capi_e42afc6b152f409e": {
     "path": "net\\curl\\curl_easy_setopt_closesocketfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Поручает приложению закрывать сокеты, которые больше не нужны libcurl.",
     "en": "Asks the application to close sockets that libcurl no longer needs.",
@@ -549,7 +549,7 @@
   },
   "capi_92b588d04ba30ab4": {
     "path": "net\\curl\\curl_easy_setopt_conv_from_network_function",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Передаёт старый обработчик преобразования сетевой кодировки. Эта версия libcurl возвращает CURLE_UNKNOWN_OPTION для данного параметра.",
     "en": "Passes the legacy network character conversion callback. This libcurl version returns CURLE_UNKNOWN_OPTION for this option.",
@@ -569,7 +569,7 @@
   },
   "capi_4abbf7a853f41760": {
     "path": "net\\curl\\curl_easy_setopt_stream_depends",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Передаёт прежнюю зависимость потока от другой передачи. В этой версии libcurl параметр принимается без изменения приоритета.",
     "en": "Passes the former dependency on another transfer. This version accepts the option without changing priorities.",
@@ -589,7 +589,7 @@
   },
   "capi_ad73eb4bd142e7b3": {
     "path": "net\\curl\\curl_easy_setopt_httppost",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Задаёт составную HTTP-форму старого формата. Для формы curl_mime служит CURLOPT_MIMEPOST.",
     "en": "Sets a multipart HTTP form in the legacy format. Use CURLOPT_MIMEPOST for a curl_mime form.",
@@ -609,7 +609,7 @@
   },
   "capi_7c8e58db67765ab8": {
     "path": "net\\curl\\curl_easy_setopt_mimepost",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Задаёт части MIME-сообщения для отправки. Форма должна существовать до конца передачи.",
     "en": "Sets the MIME parts to send. Keep the form alive until the transfer ends.",
@@ -629,7 +629,7 @@
   },
   "capi_cb22c5eb1211a1a3": {
     "path": "net\\curl\\curl_easy_setopt_infilesize_large",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Сообщает размер отправляемого файла в байтах. Тип curl_off_t позволяет задавать размер большого файла.",
     "en": "Specifies the upload file size in bytes. The curl_off_t type accommodates large files.",
@@ -649,7 +649,7 @@
   },
   "capi_cd8c5be376c57fe5": {
     "path": "net\\curl\\curl_easy_setopt_httpheader",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Задаёт список HTTP-заголовков запроса. Список должен существовать, пока он используется для передачи.",
     "en": "Supplies HTTP request headers. Keep the list alive while a transfer uses it.",
@@ -669,7 +669,7 @@
   },
   "capi_1faa1ea1b41eda07": {
     "path": "net\\curl\\curl_easy_setopt_curlu",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Задаёт адрес запроса в виде заранее заполненного объекта CURLU.",
     "en": "Sets the request address from an existing CURLU handle.",
@@ -689,7 +689,7 @@
   },
   "capi_dddcfdf81bdd6edd": {
     "path": "net\\curl\\curl_easy_setopt_debugfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Направляет подробные диагностические сообщения обработчику приложения при включённом режиме CURLOPT_VERBOSE.",
     "en": "Routes detailed diagnostics to the application callback when CURLOPT_VERBOSE is enabled.",
@@ -709,7 +709,7 @@
   },
   "capi_2c770dc064774799": {
     "path": "net\\curl\\curl_easy_setopt_errorbuffer",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Задаёт буфер для текста ошибки. Выделите не меньше CURL_ERROR_SIZE байт и сохраняйте буфер до отключения или очистки дескриптора.",
     "en": "Supplies a writable error buffer of at least CURL_ERROR_SIZE bytes. Keep it valid until detached or until the handle is cleaned up.",
@@ -729,7 +729,7 @@
   },
   "capi_d1a8d3c433beab28": {
     "path": "net\\curl\\curl_easy_setopt_fnmatch_function",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Задаёт правило сравнения имени файла с шаблоном при выборе файлов для передачи.",
     "en": "Supplies the filename matcher for wildcard transfers.",
@@ -749,7 +749,7 @@
   },
   "capi_e183e38a563c16a1": {
     "path": "net\\curl\\curl_easy_setopt_hstsreadfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Сообщает libcurl, как читать по одной записи из сохранённых правил обязательного использования HTTPS.",
     "en": "Tells libcurl how to read stored HTTP Strict Transport Security rules one entry at a time.",
@@ -769,7 +769,7 @@
   },
   "capi_42f6fb76f9a66ed1": {
     "path": "net\\curl\\curl_easy_setopt_hstswritefunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Назначает обработчик для сохранения правил обязательного использования HTTPS из кеша libcurl.",
     "en": "Installs a callback to save HTTP Strict Transport Security rules from the libcurl cache.",
@@ -789,7 +789,7 @@
   },
   "capi_b62388d25c4691ec": {
     "path": "net\\curl\\curl_easy_setopt_interleavefunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Передаёт приложению блоки RTP, которые приходят по тому же соединению, что и команды RTSP.",
     "en": "Delivers RTP data interleaved with RTSP commands on the same connection.",
@@ -809,7 +809,7 @@
   },
   "capi_eb3aaa15c7b77d2b": {
     "path": "net\\curl\\curl_easy_setopt_ioctlfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Назначает обработчик старых команд управления вводом и выводом. Для перемотки источника служит CURLOPT_SEEKFUNCTION.",
     "en": "Sets the legacy I/O control callback. To rewind a source, use CURLOPT_SEEKFUNCTION.",
@@ -829,7 +829,7 @@
   },
   "capi_4917216838ac4ff3": {
     "path": "net\\curl\\curl_easy_setopt_timeout_ms",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Ограничивает общую длительность передачи в миллисекундах. Ноль снимает это ограничение.",
     "en": "Sets the time limit for the entire transfer in milliseconds. Zero removes this limit.",
@@ -849,7 +849,7 @@
   },
   "capi_b9f3ab5aa48bb728": {
     "path": "net\\curl\\curl_easy_setopt_opensocketfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Поручает приложению создать сокет для соединения с указанным адресом.",
     "en": "Asks the application to create a socket for a connection to the given address.",
@@ -869,7 +869,7 @@
   },
   "capi_df65aac35b6dd71d": {
     "path": "net\\curl\\curl_easy_setopt_postfields",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Передаёт тело POST-запроса без копирования. Буфер хранится до конца передачи. Для двоичных данных длина задаётся отдельно.",
     "en": "Supplies a POST body without copying it. Keep the buffer alive through the transfer and specify a length separately for binary data.",
@@ -889,7 +889,7 @@
   },
   "capi_851ec29a8dbf6da2": {
     "path": "net\\curl\\curl_easy_setopt_prereqfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Вызывает обработчик после установления соединения, перед отправкой запроса.",
     "en": "Installs a callback that runs after connection setup and before the request is sent.",
@@ -909,7 +909,7 @@
   },
   "capi_f8c099c40fe319ba": {
     "path": "net\\curl\\curl_easy_setopt_progressfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Подключает прежний обработчик хода передачи с числами double. Для целых счётчиков служит CURLOPT_XFERINFOFUNCTION.",
     "en": "Installs the legacy progress callback with double counters. Use CURLOPT_XFERINFOFUNCTION for integer counters.",
@@ -929,7 +929,7 @@
   },
   "capi_a84a3d416eff9faa": {
     "path": "net\\curl\\curl_easy_setopt_readfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Назначает обработчик, который заполняет буфер данными для отправки.",
     "en": "Installs a callback to fill the upload buffer with data to send.",
@@ -949,7 +949,7 @@
   },
   "capi_bb21757badaa54e4": {
     "path": "net\\curl\\curl_easy_setopt_resolver_start_function",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Назначает обработчик, который вызывается перед разрешением имени узла в сетевой адрес.",
     "en": "Sets the callback that runs before a host name is resolved to a network address.",
@@ -969,7 +969,7 @@
   },
   "capi_f66d72a3126c2e4c": {
     "path": "net\\curl\\curl_easy_setopt_seekfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Позволяет libcurl перемещаться по источнику данных при повторной отправке.",
     "en": "Allows libcurl to reposition the upload source when it needs to resend data.",
@@ -989,7 +989,7 @@
   },
   "capi_fff172a9e68896d7": {
     "path": "net\\curl\\curl_easy_setopt_sockoptfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Вызывает обработчик настройки сокета после его создания, до установления соединения.",
     "en": "Installs a socket setup callback that runs after socket creation and before connection.",
@@ -1009,7 +1009,7 @@
   },
   "capi_1655242d77493420": {
     "path": "net\\curl\\curl_easy_setopt_ssh_hostkeyfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Поручает приложению проверить ключ сервера SSH перед продолжением соединения.",
     "en": "Asks the application to check an SSH server key before the connection proceeds.",
@@ -1029,7 +1029,7 @@
   },
   "capi_cba389d5d1d9133d": {
     "path": "net\\curl\\curl_easy_setopt_ssh_keyfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Назначает обработчик для сопоставления полученного ключа SSH с записью известного сервера.",
     "en": "Installs a callback to compare an SSH server key against the known-host record.",
@@ -1049,7 +1049,7 @@
   },
   "capi_20bddeea57719574": {
     "path": "net\\curl\\curl_easy_setopt_ssl_ctx_function",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Позволяет приложению настроить контекст TLS перед согласованием параметров соединения.",
     "en": "Allows the application to configure the TLS context before the handshake.",
@@ -1069,7 +1069,7 @@
   },
   "capi_979a7bf098201461": {
     "path": "net\\curl\\curl_easy_setopt_url",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Задаёт адрес для следующей передачи. libcurl сохраняет копию строки с завершающим нулём.",
     "en": "Sets the URL for the next transfer. Libcurl copies the null-terminated string.",
@@ -1089,7 +1089,7 @@
   },
   "capi_fc270ae18b6eaf82": {
     "path": "net\\curl\\curl_easy_setopt_trailerfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Позволяет сформировать дополнительные заголовки, отправляемые после тела запроса.",
     "en": "Supplies a callback to build trailing headers sent after the request body.",
@@ -1109,7 +1109,7 @@
   },
   "capi_f3bffa7b9a42dd97": {
     "path": "net\\curl\\curl_easy_setopt_writefunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Назначает обработчик, который принимает очередной блок загруженных данных.",
     "en": "Installs the callback that receives each block of downloaded data.",
@@ -1129,7 +1129,7 @@
   },
   "capi_7dc95a54224e822a": {
     "path": "net\\curl\\curl_easy_setopt_xferinfofunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_easy_setopt",
     "ru": "Назначает обработчик хода передачи с целыми счётчиками байтов. Для уведомлений отключите CURLOPT_NOPROGRESS.",
     "en": "Sets a progress callback with integer byte counts. Disable CURLOPT_NOPROGRESS to receive notifications.",
@@ -1149,7 +1149,7 @@
   },
   "capi_6d10a95f27f1aaf7": {
     "path": "net\\curl\\curl_multi_setopt_socketdata",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_multi_setopt",
     "ru": "Передаёт обработчику событий сокетов контекст приложения, общий для группы передач.",
     "en": "Supplies the socket callback with application data shared by the transfer group.",
@@ -1169,7 +1169,7 @@
   },
   "capi_64fb6b4273df88e3": {
     "path": "net\\curl\\curl_multi_setopt_pipelining_site_bl",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_multi_setopt",
     "ru": "Передаёт прежний список сайтов с отключённой конвейерной обработкой HTTP. Эта версия libcurl принимает список без изменения поведения.",
     "en": "Passes the former HTTP pipelining exclusion list. This version accepts the list without changing its behaviour.",
@@ -1189,7 +1189,7 @@
   },
   "capi_190857a67dbf4492": {
     "path": "net\\curl\\curl_multi_setopt_content_length_penalty_size",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_multi_setopt",
     "ru": "Передаёт прежний порог размера ответа для конвейерной обработки HTTP. В этой версии параметр не влияет на планирование.",
     "en": "Passes the former HTTP pipelining response size threshold. This option has no scheduling effect in this version.",
@@ -1209,7 +1209,7 @@
   },
   "capi_0df37b342782d84a": {
     "path": "net\\curl\\curl_multi_setopt_max_total_connections",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_multi_setopt",
     "ru": "Ограничивает общее число одновременно открытых соединений для группы передач. Ноль снимает ограничение.",
     "en": "Limits the total number of simultaneous connections for a transfer group. Zero removes the limit.",
@@ -1229,7 +1229,7 @@
   },
   "capi_ff9b392e35f0d885": {
     "path": "net\\curl\\curl_multi_setopt_notifyfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_multi_setopt",
     "ru": "Назначает обработчик уведомлений о событиях группы передач. Нужные события выбираются отдельно.",
     "en": "Registers a notification callback for the transfer group. Select the events of interest separately.",
@@ -1249,7 +1249,7 @@
   },
   "capi_c0d61211967ca896": {
     "path": "net\\curl\\curl_multi_setopt_pushfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_multi_setopt",
     "ru": "Позволяет приложению принять или отклонить передачу, предложенную сервером HTTP/2.",
     "en": "Lets the application accept or decline a transfer offered by an HTTP/2 server.",
@@ -1269,7 +1269,7 @@
   },
   "capi_ee648cfb5e74f23a": {
     "path": "net\\curl\\curl_multi_setopt_socketfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_multi_setopt",
     "ru": "Сообщает циклу событий, когда нужно начать или прекратить наблюдение за сокетом.",
     "en": "Tells the event loop when to start or stop monitoring a socket.",
@@ -1289,7 +1289,7 @@
   },
   "capi_43d9c9c1dd3b5942": {
     "path": "net\\curl\\curl_multi_setopt_timerfunction",
-    "file": "curl.lm2",
+    "file": "net.lm2",
     "target": "curl_multi_setopt",
     "ru": "Сообщает циклу событий, на какой срок поставить таймер для очередного вызова libcurl.",
     "en": "Tells the event loop when to schedule the timer for its next call to libcurl.",
@@ -1309,7 +1309,7 @@
   },
   "capi_217fa96c0d098830": {
     "path": "crypto\\mbedtls\\session_id_bytes",
-    "file": "session.lm2",
+    "file": "crypto.lm2",
     "target": "lmx_session_id_bytes",
     "ru": "Возвращает адрес первого байта идентификатора сеанса TLS. Буфер принадлежит сеансу. Копируйте только байты в пределах длины, которую вернул `mbedtls_ssl_session_get_id_len`.",
     "en": "Returns the first byte address of the TLS session identifier. The session owns the buffer. Copy only as many bytes as `mbedtls_ssl_session_get_id_len` reports.",
@@ -1324,7 +1324,7 @@
   },
   "capi_171fdad98ae31e9c": {
     "path": "audio\\dsp\\liquid_dsp\\poly_findroots_durandkerner",
-    "file": "polynomial.lm2",
+    "file": "audio.lm2",
     "target": "lmx_poly_findroots_durandkerner",
     "ru": "Находит комплексные корни методом Дюрана — Кернера. Для вещественных коэффициентов типа `double` подготовьте результат типа `double_complex`. При нулевом коде можно читать корни.",
     "en": "Finds complex roots by the Durand–Kerner method. For real coefficients of type `double`, supply `double_complex` output storage. Read the roots on a zero status.",
@@ -1347,7 +1347,7 @@
   },
   "capi_7f4dcfac3dc36578": {
     "path": "audio\\dsp\\liquid_dsp\\polyf_findroots_durandkerner",
-    "file": "polynomial.lm2",
+    "file": "audio.lm2",
     "target": "lmx_polyf_findroots_durandkerner",
     "ru": "Находит комплексные корни методом Дюрана — Кернера. Для вещественных коэффициентов типа `float` подготовьте результат типа `float_complex`. При нулевом коде можно читать корни.",
     "en": "Finds complex roots by the Durand–Kerner method. For real coefficients of type `float`, supply `float_complex` output storage. Read the roots on a zero status.",
@@ -1370,7 +1370,7 @@
   },
   "capi_0f32d2228a61ca86": {
     "path": "audio\\dsp\\liquid_dsp\\polyc_findroots_durandkerner",
-    "file": "polynomial.lm2",
+    "file": "audio.lm2",
     "target": "lmx_polyc_findroots_durandkerner",
     "ru": "Находит комплексные корни методом Дюрана — Кернера. Для комплексных коэффициентов типа `double_complex` подготовьте результат типа `double_complex`. При нулевом коде можно читать корни.",
     "en": "Finds complex roots by the Durand–Kerner method. For complex coefficients of type `double_complex`, supply `double_complex` output storage. Read the roots on a zero status.",
@@ -1393,7 +1393,7 @@
   },
   "capi_c58b131823cdf0ca": {
     "path": "audio\\dsp\\liquid_dsp\\polycf_findroots_durandkerner",
-    "file": "polynomial.lm2",
+    "file": "audio.lm2",
     "target": "lmx_polycf_findroots_durandkerner",
     "ru": "Находит комплексные корни методом Дюрана — Кернера. Для комплексных коэффициентов типа `float_complex` подготовьте результат типа `float_complex`. При нулевом коде можно читать корни.",
     "en": "Finds complex roots by the Durand–Kerner method. For complex coefficients of type `float_complex`, supply `float_complex` output storage. Read the roots on a zero status.",

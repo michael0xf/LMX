@@ -457,7 +457,7 @@
     "code": [
       "socket :net.curl\\curl_socket_t",
       "status :net.curl\\CURLcode net.curl\\curl_easy_getinfo_activesocket(easy, @socket)",
-      "connected :int (status = 0 && socket != CurlNative\\CURL_SOCKET_BAD())"
+      "connected :int (status = 0 && socket != base_curl.CURL_SOCKET_BAD())"
     ]
   },
   "capi_0425f146f2569bbb": {
@@ -7120,8 +7120,8 @@
     ],
     "code": [
       "compiler :@code.jit\\sljit\\struct_sljit_compiler code.jit\\sljit\\sljit_create_compiler(0)",
-      "code.jit\\sljit\\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)",
-      "code.jit\\sljit\\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)",
+      "code.jit\\sljit\\sljit_emit_enter(compiler 0 base_sljit.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)",
+      "code.jit\\sljit\\sljit_emit_return(compiler base_sljit.SLJIT_MOV() base_sljit.SLJIT_R0() 0)",
       "code.jit\\sljit\\sljit_generate_code(compiler 0 0)",
       "code.jit\\sljit\\sljit_get_generated_code_size(compiler)"
     ]
@@ -15556,7 +15556,7 @@
     ],
     "code": [
       "status :net.curl\\CURLcode net.curl\\curl_easy_setopt_conv_from_network_function(easy convert)",
-      "unsupported :int (status = CurlNative\\CURLE_UNKNOWN_OPTION())"
+      "unsupported :int (status = base_curl.CURLE_UNKNOWN_OPTION())"
     ]
   },
   "capi_92c9b5f64733519e": {
@@ -27249,7 +27249,7 @@
     "code": [
       "pdf :@document.pdf\\pdfgen\\struct_pdf_doc document.pdf\\pdfgen\\pdf_create(200 100 0)",
       "page :@document.pdf\\pdfgen\\struct_pdf_object document.pdf\\pdfgen\\pdf_append_page(pdf)",
-      "document.pdf\\pdfgen\\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())"
+      "document.pdf\\pdfgen\\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 documents_pdfgen.PDF_BLACK())"
     ]
   },
   "capi_eb75225f4319609c": {
@@ -27391,7 +27391,7 @@
     ],
     "code": [
       "file_id :int",
-      "document.netcdf\\netcdf\\nc_open(\"readings.nc\" NetcdfNative.NC_NOWRITE() @file_id)",
+      "document.netcdf\\netcdf\\nc_open(\"readings.nc\" scientific_formats_netcdf.NC_NOWRITE() @file_id)",
       "name :[]char \"temperature\\0\"",
       "variable_id :int",
       "document.netcdf\\netcdf\\nc_inq_varid(file_id @name[0] @variable_id)",

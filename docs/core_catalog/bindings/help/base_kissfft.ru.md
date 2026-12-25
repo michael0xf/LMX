@@ -50,7 +50,7 @@ void KISS_FFT_API kfc_cleanup ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kfc_cleanup`](../math.lm2#L39210):**
+**Форма вызова [`kfc_cleanup`](../math.lm2#L39209):**
 
 ```lm2
 math.transform\kissfft\kfc_cleanup()
@@ -58,7 +58,7 @@ math.transform\kissfft\kfc_cleanup()
 
 **Реализация C:** [kfc.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-63)
 
-Источник: [kfc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-47) · [LMX adapter: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39205) · [kfc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-48) · [LMX adapter: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39205)
+Источник: [kfc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-47) · [LMX adapter: math.lm2:39204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39204) · [kfc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-48) · [LMX adapter: math.lm2:39204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39204)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -82,7 +82,7 @@ void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx *
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kfc_fft`](../math.lm2#L39085):**
+**Форма вызова [`kfc_fft`](../math.lm2#L39084):**
 
 ```lm2
 math.transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
@@ -90,7 +90,7 @@ math.transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
 
 **Реализация C:** [kfc.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-75)
 
-Источник: [kfc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-42) · [LMX adapter: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39076) · [kfc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-43) · [LMX adapter: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39076)
+Источник: [kfc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-42) · [LMX adapter: math.lm2:39075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39075) · [kfc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-43) · [LMX adapter: math.lm2:39075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39075)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -114,7 +114,7 @@ void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kfc_ifft`](../math.lm2#L39093):**
+**Форма вызова [`kfc_ifft`](../math.lm2#L39092):**
 
 ```lm2
 math.transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
@@ -122,7 +122,7 @@ math.transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
 
 **Реализация C:** [kfc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-80)
 
-Источник: [kfc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-44) · [LMX adapter: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39076) · [kfc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-45) · [LMX adapter: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39076)
+Источник: [kfc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-44) · [LMX adapter: math.lm2:39075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39075) · [kfc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-45) · [LMX adapter: math.lm2:39075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39075)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -146,7 +146,7 @@ void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fft`](../math.lm2#L39108):**
+**Форма вызова [`kiss_fft`](../math.lm2#L39107):**
 
 ```lm2
 math.transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
@@ -162,7 +162,7 @@ math.transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 
 **Реализация C:** [kiss_fft.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-397)
 
-Источник: [kiss_fft.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-119) · [LMX adapter: math.lm2:39098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39098) · [kiss_fft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-129) · [LMX adapter: math.lm2:39098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39098)
+Источник: [kiss_fft.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-119) · [LMX adapter: math.lm2:39097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39097) · [kiss_fft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-129) · [LMX adapter: math.lm2:39097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39097)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -193,8 +193,8 @@ KissfftLinearConvolution:
         math.transform\kissfft\kiss_fft_cfg:
             forward := math.transform\kiss_fft_alloc(4 0 0 0)
             inverse := math.transform\kiss_fft_alloc(4 1 0 0)
-        Standard\assert(forward != 0)
-        Standard\assert(inverse != 0)
+        standard.assert(forward != 0)
+        standard.assert(inverse != 0)
         math.transform\kiss_fft(forward @input[0] @a[0])
         math.transform\kiss_fft(forward @filter[0] @b[0])
         i := 0
@@ -205,12 +205,12 @@ KissfftLinearConvolution:
         math.transform\kiss_fft(inverse @product[0] @output[0])
         i := 0
         while: i < 4
-            Standard\assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-            Standard\assert(math.fabs(output[i]\i) < 1e-5)
+            standard.assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+            standard.assert(math.fabs(output[i]\i) < 1e-5)
             i := i + 1
-        Standard\free(inverse)
-        Standard\free(forward)
-        Standard\puts("filtered samples = [1, 1, 1, -3]")
+        standard.free(inverse)
+        standard.free(forward)
+        standard.puts("filtered samples = [1, 1, 1, -3]")
         return: 0
 ```
 
@@ -241,7 +241,7 @@ kiss_fft_cfg KISS_FFT_API kiss_fft_alloc ( int nfft , int inverse_fft , void * m
 
 **Нативный результат:** `kiss_fft_cfg`.
 
-**Форма вызова [`kiss_fft_alloc`](../math.lm2#L39056):**
+**Форма вызова [`kiss_fft_alloc`](../math.lm2#L39055):**
 
 ```lm2
 math.transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
@@ -272,7 +272,7 @@ return value — это непрерывный блок memory, выделенн
 
 **Реализация C:** [kiss_fft.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-337)
 
-Источник: [kiss_fft.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-330) · [kiss_fft.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-94) · [LMX adapter: math.lm2:39044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39044) · [kiss_fft.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-117) · [LMX adapter: math.lm2:39044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39044)
+Источник: [kiss_fft.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-330) · [kiss_fft.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-94) · [LMX adapter: math.lm2:39043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39043) · [kiss_fft.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-117) · [LMX adapter: math.lm2:39043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39043)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -292,7 +292,7 @@ void KISS_FFT_API kiss_fft_cleanup ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fft_cleanup`](../math.lm2#L39217):**
+**Форма вызова [`kiss_fft_cleanup`](../math.lm2#L39216):**
 
 ```lm2
 math.transform\kissfft\kiss_fft_cleanup()
@@ -300,7 +300,7 @@ math.transform\kissfft\kiss_fft_cleanup()
 
 **Реализация C:** [kiss_fft.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-403)
 
-Источник: [kiss_fft.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-140) · [LMX adapter: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39205) · [kiss_fft.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-144) · [LMX adapter: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39205)
+Источник: [kiss_fft.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-140) · [LMX adapter: math.lm2:39204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39204) · [kiss_fft.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-144) · [LMX adapter: math.lm2:39204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39204)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -332,7 +332,7 @@ math.transform\kissfft\kiss_fft_next_fast_size(17)
 
 Ожидаемый результат — `18`.
 
-**Форма вызова [`kiss_fft_next_fast_size`](../math.lm2#L39004):**
+**Форма вызова [`kiss_fft_next_fast_size`](../math.lm2#L39003):**
 
 ```lm2
 math.transform\kissfft\kiss_fft_next_fast_size(input_n)
@@ -340,7 +340,7 @@ math.transform\kissfft\kiss_fft_next_fast_size(input_n)
 
 **Реализация C:** [kiss_fft.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-408)
 
-Источник: [kiss_fft.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-147) · [LMX adapter: math.lm2:38998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38998) · [kiss_fft.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-150) · [LMX adapter: math.lm2:38998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38998)
+Источник: [kiss_fft.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-147) · [LMX adapter: math.lm2:38997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38997) · [kiss_fft.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-150) · [LMX adapter: math.lm2:38997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38997)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -365,7 +365,7 @@ void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fft_stride`](../math.lm2#L39125):**
+**Форма вызова [`kiss_fft_stride`](../math.lm2#L39124):**
 
 ```lm2
 math.transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
@@ -373,7 +373,7 @@ math.transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_
 
 **Реализация C:** [kiss_fft.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-371)
 
-Источник: [kiss_fft.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-131) · [LMX adapter: math.lm2:39113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39113) · [kiss_fft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-134) · [LMX adapter: math.lm2:39113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39113)
+Источник: [kiss_fft.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-131) · [LMX adapter: math.lm2:39112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39112) · [kiss_fft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-134) · [LMX adapter: math.lm2:39112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39112)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -398,19 +398,19 @@ KissfftInterleavedChannels:
             interleaved[i]\i := 0.0
             i := i + 1
         plan :math.transform\kissfft\kiss_fft_cfg math.transform\kiss_fft_alloc(4 0 0 0)
-        Standard\assert(plan != 0)
+        standard.assert(plan != 0)
         math.transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
         math.transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
-        Standard\assert(math.fabs(left[0]\r) < 1e-5)
-        Standard\assert(math.fabs(left[1]\r - 2.0) < 1e-5)
-        Standard\assert(math.fabs(right[0]\r - 8.0) < 1e-5)
+        standard.assert(math.fabs(left[0]\r) < 1e-5)
+        standard.assert(math.fabs(left[1]\r - 2.0) < 1e-5)
+        standard.assert(math.fabs(right[0]\r - 8.0) < 1e-5)
         i := 1
         while: i < 4
-            Standard\assert(math.fabs(right[i]\r) < 1e-5)
-            Standard\assert(math.fabs(right[i]\i) < 1e-5)
+            standard.assert(math.fabs(right[i]\r) < 1e-5)
+            standard.assert(math.fabs(right[i]\i) < 1e-5)
             i := i + 1
-        Standard\free(plan)
-        Standard\puts("left bin 1 = 2; right DC = 8")
+        standard.free(plan)
+        standard.puts("left bin 1 = 2; right DC = 8")
         return: 0
 ```
 
@@ -438,7 +438,7 @@ void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , k
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fftnd`](../math.lm2#L39140):**
+**Форма вызова [`kiss_fftnd`](../math.lm2#L39139):**
 
 ```lm2
 math.transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
@@ -482,7 +482,7 @@ FFT каждый столбец размером 2.
 
 **Реализация C:** [kiss_fftnd.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-156)
 
-Источник: [kiss_fftnd.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-94) · [kiss_fftnd.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-21) · [LMX adapter: math.lm2:39130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39130)
+Источник: [kiss_fftnd.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-94) · [kiss_fftnd.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-21) · [LMX adapter: math.lm2:39129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39129)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -508,7 +508,7 @@ kiss_fftnd_cfg KISS_FFT_API kiss_fftnd_alloc ( const int * dims , int ndims , in
 
 **Нативный результат:** `kiss_fftnd_cfg`.
 
-**Форма вызова [`kiss_fftnd_alloc`](../math.lm2#L39022):**
+**Форма вызова [`kiss_fftnd_alloc`](../math.lm2#L39021):**
 
 ```lm2
 math.transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
@@ -516,7 +516,7 @@ math.transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft
 
 **Реализация C:** [kiss_fftnd.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-20)
 
-Источник: [kiss_fftnd.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-20) · [LMX adapter: math.lm2:39009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39009)
+Источник: [kiss_fftnd.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-20) · [LMX adapter: math.lm2:39008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39008)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -540,7 +540,7 @@ void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * ti
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fftndr`](../math.lm2#L39171):**
+**Форма вызова [`kiss_fftndr`](../math.lm2#L39170):**
 
 ```lm2
 math.transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
@@ -555,7 +555,7 @@ math.transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
 
 **Реализация C:** [kiss_fftndr.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-74)
 
-Источник: [kiss_fftndr.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-24) · [LMX adapter: math.lm2:39161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39161) · [kiss_fftndr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-31) · [LMX adapter: math.lm2:39161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39161)
+Источник: [kiss_fftndr.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-24) · [LMX adapter: math.lm2:39160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39160) · [kiss_fftndr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-31) · [LMX adapter: math.lm2:39160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39160)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -581,7 +581,7 @@ kiss_fftndr_cfg KISS_FFT_API kiss_fftndr_alloc ( const int * dims , int ndims , 
 
 **Нативный результат:** `kiss_fftndr_cfg`.
 
-**Форма вызова [`kiss_fftndr_alloc`](../math.lm2#L39039):**
+**Форма вызова [`kiss_fftndr_alloc`](../math.lm2#L39038):**
 
 ```lm2
 math.transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
@@ -589,7 +589,7 @@ math.transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_ff
 
 **Реализация C:** [kiss_fftndr.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-30)
 
-Источник: [kiss_fftndr.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-23) · [LMX adapter: math.lm2:39026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39026)
+Источник: [kiss_fftndr.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-23) · [LMX adapter: math.lm2:39025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39025)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -613,7 +613,7 @@ void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freq
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fftndri`](../math.lm2#L39156):**
+**Форма вызова [`kiss_fftndri`](../math.lm2#L39155):**
 
 ```lm2
 math.transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
@@ -621,7 +621,7 @@ math.transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
 
 **Реализация C:** [kiss_fftndr.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-100)
 
-Источник: [kiss_fftndr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-35) · [LMX adapter: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39145) · [kiss_fftndr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-40) · [LMX adapter: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39145)
+Источник: [kiss_fftndr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-35) · [LMX adapter: math.lm2:39144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39144) · [kiss_fftndr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-40) · [LMX adapter: math.lm2:39144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39144)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -645,7 +645,7 @@ void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timeda
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fftr`](../math.lm2#L39201):**
+**Форма вызова [`kiss_fftr`](../math.lm2#L39200):**
 
 ```lm2
 math.transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
@@ -660,7 +660,7 @@ math.transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
 
 **Реализация C:** [kiss_fftr.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-63)
 
-Источник: [kiss_fftr.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-30) · [LMX adapter: math.lm2:39191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39191) · [kiss_fftr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-37) · [LMX adapter: math.lm2:39191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39191)
+Источник: [kiss_fftr.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-30) · [LMX adapter: math.lm2:39190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39190) · [kiss_fftr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-37) · [LMX adapter: math.lm2:39190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39190)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -683,25 +683,25 @@ KissfftRealTone:
         math.transform\kissfft\kiss_fftr_cfg:
             forward := math.transform\kiss_fftr_alloc(8 0 0 0)
             inverse := math.transform\kiss_fftr_alloc(8 1 0 0)
-        Standard\assert(forward != 0)
-        Standard\assert(inverse != 0)
+        standard.assert(forward != 0)
+        standard.assert(inverse != 0)
         math.transform\kiss_fftr(forward @input[0] @spectrum[0])
         k :int 0
         while: k < 5
             expected :float 0.0
             if: k = 2
                 expected := 4.0
-            Standard\assert(math.fabs(spectrum[k]\r - expected) < 1e-5)
-            Standard\assert(math.fabs(spectrum[k]\i) < 1e-5)
+            standard.assert(math.fabs(spectrum[k]\r - expected) < 1e-5)
+            standard.assert(math.fabs(spectrum[k]\i) < 1e-5)
             k := k + 1
         math.transform\kiss_fftri(inverse @spectrum[0] @restored[0])
         i :int 0
         while: i < 8
-            Standard\assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+            standard.assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
             i := i + 1
-        Standard\free(inverse)
-        Standard\free(forward)
-        Standard\puts("bin 2 = 4; eight samples restored")
+        standard.free(inverse)
+        standard.free(forward)
+        standard.puts("bin 2 = 4; eight samples restored")
         return: 0
 ```
 
@@ -730,7 +730,7 @@ kiss_fftr_cfg KISS_FFT_API kiss_fftr_alloc ( int nfft , int inverse_fft , void *
 
 **Нативный результат:** `kiss_fftr_cfg`.
 
-**Форма вызова [`kiss_fftr_alloc`](../math.lm2#L39071):**
+**Форма вызова [`kiss_fftr_alloc`](../math.lm2#L39070):**
 
 ```lm2
 math.transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
@@ -738,7 +738,7 @@ math.transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem in
 
 **Реализация C:** [kiss_fftr.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-21)
 
-Источник: [kiss_fftr.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-29) · [LMX adapter: math.lm2:39060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39060)
+Источник: [kiss_fftr.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-29) · [LMX adapter: math.lm2:39059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39059)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -762,7 +762,7 @@ void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fftri`](../math.lm2#L39186):**
+**Форма вызова [`kiss_fftri`](../math.lm2#L39185):**
 
 ```lm2
 math.transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
@@ -770,6 +770,6 @@ math.transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
 
 **Реализация C:** [kiss_fftr.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-119)
 
-Источник: [kiss_fftr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-38) · [LMX adapter: math.lm2:39176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39176) · [kiss_fftr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-43) · [LMX adapter: math.lm2:39176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39176)
+Источник: [kiss_fftr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-38) · [LMX adapter: math.lm2:39175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39175) · [kiss_fftr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-43) · [LMX adapter: math.lm2:39175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39175)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)

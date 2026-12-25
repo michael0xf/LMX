@@ -1,10 +1,9 @@
 include: "jsmn.h"
 
-JsmnNative:
-    JSMN_ERROR_PARTValue:
-        return: int
-        get:
-            return: c.JSMN_ERROR_PART
-    ---
-    JSMN_ERROR_PARTValueSignature :: JSMN_ERROR_PARTValue
-    JSMN_ERROR_PART :@JSMN_ERROR_PARTValueSignature @(JSMN_ERROR_PARTValue\get)
+JSMN_ERROR_PARTValue:
+    return: int
+    get:
+        return: c.JSMN_ERROR_PART
+---
+JSMN_ERROR_PARTValueSignature :: JSMN_ERROR_PARTValue
+JSMN_ERROR_PART :@JSMN_ERROR_PARTValueSignature @(JSMN_ERROR_PARTValue\get)

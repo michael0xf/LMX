@@ -60,7 +60,7 @@ DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekP
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_bind_seek_table`](../audio.lm2#L2523):**
+**Call shape [`drmp3_bind_seek_table`](../audio.lm2#L2522):**
 
 ```lm2
 audio.dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
@@ -76,9 +76,9 @@ Use drmp3_calculate_seek_points() to calculate the seek points.
 
 </details>
 
-**Implementation in header:** [dr_mp3.h:4927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4927) · [LMX adapter: audio.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2512)
+**Implementation in header:** [dr_mp3.h:4927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4927) · [LMX adapter: audio.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2511)
 
-Source: [dr_mp3.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-544) · [LMX adapter: audio.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2512) · [dr_mp3.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-552) · [LMX adapter: audio.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2512)
+Source: [dr_mp3.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-544) · [LMX adapter: audio.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2511) · [dr_mp3.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-552) · [LMX adapter: audio.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2511)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -104,7 +104,7 @@ DRMP3_API drmp3_bool32 drmp3_calculate_seek_points ( drmp3 * pMP3 , drmp3_uint32
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_calculate_seek_points`](../audio.lm2#L2586):**
+**Call shape [`drmp3_calculate_seek_points`](../audio.lm2#L2585):**
 
 ```lm2
 audio.dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
@@ -121,9 +121,9 @@ Note that seektable seeking is not quite sample exact when the MP3 stream contai
 
 </details>
 
-**Implementation in header:** [dr_mp3.h:4817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4817) · [LMX adapter: audio.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2574)
+**Implementation in header:** [dr_mp3.h:4817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4817) · [LMX adapter: audio.lm2:2573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2573)
 
-Source: [dr_mp3.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-533) · [LMX adapter: audio.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2574) · [dr_mp3.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-542) · [LMX adapter: audio.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2574)
+Source: [dr_mp3.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-533) · [LMX adapter: audio.lm2:2573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2573) · [dr_mp3.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-542) · [LMX adapter: audio.lm2:2573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2573)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -146,15 +146,15 @@ DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAlloc
 
 **Native result:** `void`.
 
-**Call shape [`drmp3_free`](../audio.lm2#L2375):**
+**Call shape [`drmp3_free`](../audio.lm2#L2374):**
 
 ```lm2
 audio.dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:5159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5159) · [LMX adapter: audio.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2367)
+**Implementation in header:** [dr_mp3.h:5159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5159) · [LMX adapter: audio.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2366)
 
-Source: [dr_mp3.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-578) · [LMX adapter: audio.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2367) · [dr_mp3.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-581) · [LMX adapter: audio.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2367)
+Source: [dr_mp3.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-578) · [LMX adapter: audio.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2366) · [dr_mp3.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-581) · [LMX adapter: audio.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2366)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -180,7 +180,7 @@ DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2601):**
+**Call shape [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2600):**
 
 ```lm2
 audio.dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
@@ -193,9 +193,9 @@ This is equivalent to calling drmp3_get_mp3_frame_count() and drmp3_get_pcm_fram
 
 </details>
 
-**Implementation in header:** [dr_mp3.h:4690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4690) · [LMX adapter: audio.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2591)
+**Implementation in header:** [dr_mp3.h:4690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4690) · [LMX adapter: audio.lm2:2590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2590)
 
-Source: [dr_mp3.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-525) · [LMX adapter: audio.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2591) · [dr_mp3.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-531) · [LMX adapter: audio.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2591)
+Source: [dr_mp3.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-525) · [LMX adapter: audio.lm2:2590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2590) · [dr_mp3.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-531) · [LMX adapter: audio.lm2:2590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2590)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -219,7 +219,7 @@ DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape [`drmp3_get_mp3_frame_count`](../audio.lm2#L2656):**
+**Call shape [`drmp3_get_mp3_frame_count`](../audio.lm2#L2655):**
 
 ```lm2
 audio.dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
@@ -240,9 +240,9 @@ ReadDrmp3GetMp3FrameCount:
 
 Calling `run` yields a `drmp3_uint64` value that another method of the same input type can receive.
 
-**Implementation in header:** [dr_mp3.h:4785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4785) · [LMX adapter: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649)
+**Implementation in header:** [dr_mp3.h:4785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4785) · [LMX adapter: audio.lm2:2648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2648)
 
-Source: [dr_mp3.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-519) · [LMX adapter: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649) · [dr_mp3.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-523) · [LMX adapter: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649)
+Source: [dr_mp3.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-519) · [LMX adapter: audio.lm2:2648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2648) · [dr_mp3.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-523) · [LMX adapter: audio.lm2:2648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2648)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -266,15 +266,15 @@ DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape [`drmp3_get_pcm_frame_count`](../audio.lm2#L2664):**
+**Call shape [`drmp3_get_pcm_frame_count`](../audio.lm2#L2663):**
 
 ```lm2
 audio.dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 ```
 
-**Implementation in header:** [dr_mp3.h:4751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4751) · [LMX adapter: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649)
+**Implementation in header:** [dr_mp3.h:4751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4751) · [LMX adapter: audio.lm2:2648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2648)
 
-Source: [dr_mp3.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-513) · [LMX adapter: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649) · [dr_mp3.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-517) · [LMX adapter: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649)
+Source: [dr_mp3.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-513) · [LMX adapter: audio.lm2:2648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2648) · [dr_mp3.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-517) · [LMX adapter: audio.lm2:2648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2648)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -304,7 +304,7 @@ DRMP3_API drmp3_bool32 drmp3_init ( drmp3 * pMP3 , drmp3_read_proc onRead , drmp
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init`](../audio.lm2#L2507):**
+**Call shape [`drmp3_init`](../audio.lm2#L2506):**
 
 ```lm2
 audio.dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -326,9 +326,9 @@ See also: drmp3_init_file(), drmp3_init_memory(), drmp3_uninit()
 
 </details>
 
-**Implementation in header:** [dr_mp3.h:3463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3463) · [LMX adapter: audio.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2488)
+**Implementation in header:** [dr_mp3.h:3463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3463) · [LMX adapter: audio.lm2:2487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2487)
 
-Source: [dr_mp3.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-445) · [LMX adapter: audio.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2488) · [dr_mp3.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-459) · [LMX adapter: audio.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2488)
+Source: [dr_mp3.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-445) · [LMX adapter: audio.lm2:2487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2487) · [dr_mp3.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-459) · [LMX adapter: audio.lm2:2487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2487)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -352,15 +352,15 @@ DRMP3_API drmp3_bool32 drmp3_init_file ( drmp3 * pMP3 , const char * pFilePath ,
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_file`](../audio.lm2#L2410):**
+**Call shape [`drmp3_init_file`](../audio.lm2#L2409):**
 
 ```lm2
 audio.dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:4237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4237) · [LMX adapter: audio.lm2:2400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2400)
+**Implementation in header:** [dr_mp3.h:4237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4237) · [LMX adapter: audio.lm2:2399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2399)
 
-Source: [dr_mp3.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-483) · [LMX adapter: audio.lm2:2400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2400)
+Source: [dr_mp3.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-483) · [LMX adapter: audio.lm2:2399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2399)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -384,15 +384,15 @@ DRMP3_API drmp3_bool32 drmp3_init_file_w ( drmp3 * pMP3 , const wchar_t * pFileP
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_file_w`](../audio.lm2#L2483):**
+**Call shape [`drmp3_init_file_w`](../audio.lm2#L2482):**
 
 ```lm2
 audio.dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:4242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4242) · [LMX adapter: audio.lm2:2473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2473)
+**Implementation in header:** [dr_mp3.h:4242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4242) · [LMX adapter: audio.lm2:2472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2472)
 
-Source: [dr_mp3.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-484) · [LMX adapter: audio.lm2:2473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2473)
+Source: [dr_mp3.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-484) · [LMX adapter: audio.lm2:2472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2472)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -420,7 +420,7 @@ DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_file_with_metadata`](../audio.lm2#L2395):**
+**Call shape [`drmp3_init_file_with_metadata`](../audio.lm2#L2394):**
 
 ```lm2
 audio.dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -435,9 +435,9 @@ any given time.
 
 </details>
 
-**Implementation in header:** [dr_mp3.h:4189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4189) · [LMX adapter: audio.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2380)
+**Implementation in header:** [dr_mp3.h:4189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4189) · [LMX adapter: audio.lm2:2379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2379)
 
-Source: [dr_mp3.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-473) · [LMX adapter: audio.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2380) · [dr_mp3.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-480) · [LMX adapter: audio.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2380)
+Source: [dr_mp3.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-473) · [LMX adapter: audio.lm2:2379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2379) · [dr_mp3.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-480) · [LMX adapter: audio.lm2:2379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2379)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -463,15 +463,15 @@ DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata_w ( drmp3 * pMP3 , const wc
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_file_with_metadata_w`](../audio.lm2#L2468):**
+**Call shape [`drmp3_init_file_with_metadata_w`](../audio.lm2#L2467):**
 
 ```lm2
 audio.dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:4213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4213) · [LMX adapter: audio.lm2:2454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2454)
+**Implementation in header:** [dr_mp3.h:4213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4213) · [LMX adapter: audio.lm2:2453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2453)
 
-Source: [dr_mp3.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-481) · [LMX adapter: audio.lm2:2454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2454)
+Source: [dr_mp3.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-481) · [LMX adapter: audio.lm2:2453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2453)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -496,15 +496,15 @@ DRMP3_API drmp3_bool32 drmp3_init_memory ( drmp3 * pMP3 , const void * pData , s
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_memory`](../audio.lm2#L2449):**
+**Call shape [`drmp3_init_memory`](../audio.lm2#L2448):**
 
 ```lm2
 audio.dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:3573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3573) · [LMX adapter: audio.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2437)
+**Implementation in header:** [dr_mp3.h:3573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3573) · [LMX adapter: audio.lm2:2436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2436)
 
-Source: [dr_mp3.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-470) · [LMX adapter: audio.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2437)
+Source: [dr_mp3.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-470) · [LMX adapter: audio.lm2:2436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2436)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -533,7 +533,7 @@ DRMP3_API drmp3_bool32 drmp3_init_memory_with_metadata ( drmp3 * pMP3 , const vo
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_memory_with_metadata`](../audio.lm2#L2432):**
+**Call shape [`drmp3_init_memory_with_metadata`](../audio.lm2#L2431):**
 
 ```lm2
 audio.dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -549,9 +549,9 @@ The buffer should contain the contents of the entire MP3 file.
 
 </details>
 
-**Implementation in header:** [dr_mp3.h:3538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3538) · [LMX adapter: audio.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2415)
+**Implementation in header:** [dr_mp3.h:3538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3538) · [LMX adapter: audio.lm2:2414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2414)
 
-Source: [dr_mp3.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-461) · [LMX adapter: audio.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2415) · [dr_mp3.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-469) · [LMX adapter: audio.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2415)
+Source: [dr_mp3.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-461) · [LMX adapter: audio.lm2:2414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2414) · [dr_mp3.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-469) · [LMX adapter: audio.lm2:2414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2414)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -576,15 +576,15 @@ DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * p
 
 **Native result:** `void *`.
 
-**Call shape [`drmp3_malloc`](../audio.lm2#L2635):**
+**Call shape [`drmp3_malloc`](../audio.lm2#L2634):**
 
 ```lm2
 audio.dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:5150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5150) · [LMX adapter: audio.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2626)
+**Implementation in header:** [dr_mp3.h:5150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5150) · [LMX adapter: audio.lm2:2625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2625)
 
-Source: [dr_mp3.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-573) · [LMX adapter: audio.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2626) · [dr_mp3.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-576) · [LMX adapter: audio.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2626)
+Source: [dr_mp3.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-573) · [LMX adapter: audio.lm2:2625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2625) · [dr_mp3.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-576) · [LMX adapter: audio.lm2:2625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2625)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -614,7 +614,7 @@ DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , 
 
 **Native result:** `float *`.
 
-**Call shape [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L2362):**
+**Call shape [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L2361):**
 
 ```lm2
 audio.dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -629,9 +629,9 @@ Free the returned pointer with drmp3_free().
 
 </details>
 
-**Implementation in header:** [dr_mp3.h:5086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5086) · [LMX adapter: audio.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2343)
+**Implementation in header:** [dr_mp3.h:5086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5086) · [LMX adapter: audio.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2342)
 
-Source: [dr_mp3.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-555) · [LMX adapter: audio.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2343) · [dr_mp3.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-562) · [LMX adapter: audio.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2343)
+Source: [dr_mp3.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-555) · [LMX adapter: audio.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2342) · [dr_mp3.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-562) · [LMX adapter: audio.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2342)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -659,15 +659,15 @@ DRMP3_API drmp3_int16 * drmp3_open_and_read_pcm_frames_s16 ( drmp3_read_proc onR
 
 **Native result:** `drmp3_int16 *`.
 
-**Call shape [`drmp3_open_and_read_pcm_frames_s16`](../audio.lm2#L2339):**
+**Call shape [`drmp3_open_and_read_pcm_frames_s16`](../audio.lm2#L2338):**
 
 ```lm2
 audio.dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:5096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5096) · [LMX adapter: audio.lm2:2321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2321)
+**Implementation in header:** [dr_mp3.h:5096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5096) · [LMX adapter: audio.lm2:2320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2320)
 
-Source: [dr_mp3.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-563) · [LMX adapter: audio.lm2:2321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2321)
+Source: [dr_mp3.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-563) · [LMX adapter: audio.lm2:2320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2320)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -692,15 +692,15 @@ DRMP3_API float * drmp3_open_file_and_read_pcm_frames_f32 ( const char * filePat
 
 **Native result:** `float *`.
 
-**Call shape [`drmp3_open_file_and_read_pcm_frames_f32`](../audio.lm2#L2265):**
+**Call shape [`drmp3_open_file_and_read_pcm_frames_f32`](../audio.lm2#L2264):**
 
 ```lm2
 audio.dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:5129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5129) · [LMX adapter: audio.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2253)
+**Implementation in header:** [dr_mp3.h:5129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5129) · [LMX adapter: audio.lm2:2252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2252)
 
-Source: [dr_mp3.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-569) · [LMX adapter: audio.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2253)
+Source: [dr_mp3.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-569) · [LMX adapter: audio.lm2:2252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2252)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -725,15 +725,15 @@ DRMP3_API drmp3_int16 * drmp3_open_file_and_read_pcm_frames_s16 ( const char * f
 
 **Native result:** `drmp3_int16 *`.
 
-**Call shape [`drmp3_open_file_and_read_pcm_frames_s16`](../audio.lm2#L2249):**
+**Call shape [`drmp3_open_file_and_read_pcm_frames_s16`](../audio.lm2#L2248):**
 
 ```lm2
 audio.dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:5139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5139) · [LMX adapter: audio.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2237)
+**Implementation in header:** [dr_mp3.h:5139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5139) · [LMX adapter: audio.lm2:2236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2236)
 
-Source: [dr_mp3.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-570) · [LMX adapter: audio.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2237)
+Source: [dr_mp3.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-570) · [LMX adapter: audio.lm2:2236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2236)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -759,15 +759,15 @@ DRMP3_API float * drmp3_open_memory_and_read_pcm_frames_f32 ( const void * pData
 
 **Native result:** `float *`.
 
-**Call shape [`drmp3_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L2316):**
+**Call shape [`drmp3_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L2315):**
 
 ```lm2
 audio.dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:5107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5107) · [LMX adapter: audio.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2302)
+**Implementation in header:** [dr_mp3.h:5107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5107) · [LMX adapter: audio.lm2:2301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2301)
 
-Source: [dr_mp3.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-565) · [LMX adapter: audio.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2302)
+Source: [dr_mp3.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-565) · [LMX adapter: audio.lm2:2301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2301)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -793,15 +793,15 @@ DRMP3_API drmp3_int16 * drmp3_open_memory_and_read_pcm_frames_s16 ( const void *
 
 **Native result:** `drmp3_int16 *`.
 
-**Call shape [`drmp3_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L2298):**
+**Call shape [`drmp3_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L2297):**
 
 ```lm2
 audio.dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_mp3.h:5117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5117) · [LMX adapter: audio.lm2:2284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2284)
+**Implementation in header:** [dr_mp3.h:5117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5117) · [LMX adapter: audio.lm2:2283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2283)
 
-Source: [dr_mp3.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-566) · [LMX adapter: audio.lm2:2284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2284)
+Source: [dr_mp3.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-566) · [LMX adapter: audio.lm2:2283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2283)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -827,7 +827,7 @@ DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 f
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2569):**
+**Call shape [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2568):**
 
 ```lm2
 audio.dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
@@ -840,9 +840,9 @@ Note that framesToRead specifies the number of PCM frames to read, _not_ the num
 
 </details>
 
-**Implementation in header:** [dr_mp3.h:4404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4404) · [LMX adapter: audio.lm2:2558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2558)
+**Implementation in header:** [dr_mp3.h:4404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4404) · [LMX adapter: audio.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2557)
 
-Source: [dr_mp3.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-492) · [LMX adapter: audio.lm2:2558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2558) · [dr_mp3.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-497) · [LMX adapter: audio.lm2:2558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2558)
+Source: [dr_mp3.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-492) · [LMX adapter: audio.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2557) · [dr_mp3.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-497) · [LMX adapter: audio.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2557)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -868,7 +868,7 @@ DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 f
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2553):**
+**Call shape [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2552):**
 
 ```lm2
 audio.dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
@@ -881,9 +881,9 @@ Note that framesToRead specifies the number of PCM frames to read, _not_ the num
 
 </details>
 
-**Implementation in header:** [dr_mp3.h:4441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4441) · [LMX adapter: audio.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2542)
+**Implementation in header:** [dr_mp3.h:4441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4441) · [LMX adapter: audio.lm2:2541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2541)
 
-Source: [dr_mp3.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-499) · [LMX adapter: audio.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2542) · [dr_mp3.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-504) · [LMX adapter: audio.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2542)
+Source: [dr_mp3.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-499) · [LMX adapter: audio.lm2:2541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2541) · [dr_mp3.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-504) · [LMX adapter: audio.lm2:2541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2541)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -908,7 +908,7 @@ DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 fra
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2537):**
+**Call shape [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2536):**
 
 ```lm2
 audio.dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
@@ -921,9 +921,9 @@ Note that this is _not_ an MP3 frame, but rather a PCM frame.
 
 </details>
 
-**Implementation in header:** [dr_mp3.h:4672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4672) · [LMX adapter: audio.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2528)
+**Implementation in header:** [dr_mp3.h:4672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4672) · [LMX adapter: audio.lm2:2527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2527)
 
-Source: [dr_mp3.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-506) · [LMX adapter: audio.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2528) · [dr_mp3.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-511) · [LMX adapter: audio.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2528)
+Source: [dr_mp3.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-506) · [LMX adapter: audio.lm2:2527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2527) · [dr_mp3.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-511) · [LMX adapter: audio.lm2:2527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2527)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -945,15 +945,15 @@ DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
 
 **Native result:** `void`.
 
-**Call shape [`drmp3_uninit`](../audio.lm2#L2673):**
+**Call shape [`drmp3_uninit`](../audio.lm2#L2672):**
 
 ```lm2
 audio.dr_mp3\drmp3_uninit(input_pMP3)
 ```
 
-**Implementation in header:** [dr_mp3.h:4248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4248) · [LMX adapter: audio.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2668)
+**Implementation in header:** [dr_mp3.h:4248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4248) · [LMX adapter: audio.lm2:2667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2667)
 
-Source: [dr_mp3.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-487) · [LMX adapter: audio.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2668) · [dr_mp3.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-490) · [LMX adapter: audio.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2668)
+Source: [dr_mp3.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-487) · [LMX adapter: audio.lm2:2667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2667) · [dr_mp3.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-490) · [LMX adapter: audio.lm2:2667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2667)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -977,15 +977,15 @@ DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , d
 
 **Native result:** `void`.
 
-**Call shape [`drmp3_version`](../audio.lm2#L2685):**
+**Call shape [`drmp3_version`](../audio.lm2#L2684):**
 
 ```lm2
 audio.dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
 ```
 
-**Implementation in header:** [dr_mp3.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-604) · [LMX adapter: audio.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2678)
+**Implementation in header:** [dr_mp3.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-604) · [LMX adapter: audio.lm2:2677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2677)
 
-Source: [dr_mp3.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-238) · [LMX adapter: audio.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2678) · [dr_mp3.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-241) · [LMX adapter: audio.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2678)
+Source: [dr_mp3.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-238) · [LMX adapter: audio.lm2:2677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2677) · [dr_mp3.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-241) · [LMX adapter: audio.lm2:2677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2677)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -1005,15 +1005,15 @@ DRMP3_API const char * drmp3_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`drmp3_version_string`](../audio.lm2#L2644):**
+**Call shape [`drmp3_version_string`](../audio.lm2#L2643):**
 
 ```lm2
 audio.dr_mp3\drmp3_version_string()
 ```
 
-**Implementation in header:** [dr_mp3.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-619) · [LMX adapter: audio.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2639)
+**Implementation in header:** [dr_mp3.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-619) · [LMX adapter: audio.lm2:2638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2638)
 
-Source: [dr_mp3.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-242) · [LMX adapter: audio.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2639)
+Source: [dr_mp3.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-242) · [LMX adapter: audio.lm2:2638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2638)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -1041,15 +1041,15 @@ DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 ,
 
 **Native result:** `int`.
 
-**Call shape [`drmp3dec_decode_frame`](../audio.lm2#L2621):**
+**Call shape [`drmp3dec_decode_frame`](../audio.lm2#L2620):**
 
 ```lm2
 audio.dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
 ```
 
-**Implementation in header:** [dr_mp3.h:2342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2342) · [LMX adapter: audio.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2606)
+**Implementation in header:** [dr_mp3.h:2342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2342) · [LMX adapter: audio.lm2:2605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2605)
 
-Source: [dr_mp3.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-308) · [LMX adapter: audio.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2606) · [dr_mp3.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-309) · [LMX adapter: audio.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2606)
+Source: [dr_mp3.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-308) · [LMX adapter: audio.lm2:2605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2605) · [dr_mp3.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-309) · [LMX adapter: audio.lm2:2605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2605)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
@@ -1073,15 +1073,15 @@ DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size
 
 **Native result:** `void`.
 
-**Call shape [`drmp3dec_f32_to_s16`](../audio.lm2#L2279):**
+**Call shape [`drmp3dec_f32_to_s16`](../audio.lm2#L2278):**
 
 ```lm2
 audio.dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 ```
 
-**Implementation in header:** [dr_mp3.h:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2440) · [LMX adapter: audio.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2270)
+**Implementation in header:** [dr_mp3.h:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2440) · [LMX adapter: audio.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2269)
 
-Source: [dr_mp3.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-311) · [LMX adapter: audio.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2270) · [dr_mp3.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-312) · [LMX adapter: audio.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2270)
+Source: [dr_mp3.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-311) · [LMX adapter: audio.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2269) · [dr_mp3.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-312) · [LMX adapter: audio.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2269)
 
 [Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
@@ -1100,9 +1100,9 @@ MoreSystemsMp3PcmQuantize:
         samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
         pcm :[5]short
         audio.dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
-        Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
-        Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
-        Standard\puts("PCM16 = -32768, -16384, 0, 16384, 32767")
+        standard.assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+        standard.assert(pcm[3] = 16384 && pcm[4] = 32767)
+        standard.puts("PCM16 = -32768, -16384, 0, 16384, 32767")
         return: 0
 ```
 
@@ -1128,14 +1128,14 @@ DRMP3_API void drmp3dec_init ( drmp3dec * dec )
 
 **Native result:** `void`.
 
-**Call shape [`drmp3dec_init`](../audio.lm2#L2695):**
+**Call shape [`drmp3dec_init`](../audio.lm2#L2694):**
 
 ```lm2
 audio.dr_mp3\drmp3dec_init(input_dec)
 ```
 
-**Implementation in header:** [dr_mp3.h:2337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2337) · [LMX adapter: audio.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2690)
+**Implementation in header:** [dr_mp3.h:2337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2337) · [LMX adapter: audio.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2689)
 
-Source: [dr_mp3.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-305) · [LMX adapter: audio.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2690) · [dr_mp3.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-306) · [LMX adapter: audio.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2690)
+Source: [dr_mp3.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-305) · [LMX adapter: audio.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2689) · [dr_mp3.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-306) · [LMX adapter: audio.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2689)
 
 [Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)

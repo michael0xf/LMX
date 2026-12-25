@@ -12,16 +12,16 @@ MintMatrixProduct:
         @tensor.mint\mt_tensor:
             a := tensor.mt_tensor_alloc_values(@shape[0] 2 @av[0])
             b := tensor.mt_tensor_alloc_values(@shape[0] 2 @bv[0])
-        Standard\assert(a != 0 && b != 0)
+        standard.assert(a != 0 && b != 0)
         out :@tensor.mint\mt_tensor tensor.mt_matmul(a b)
-        Standard\assert(out != 0)
-        Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
+        standard.assert(out != 0)
+        standard.assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
         i :int 0
         while: i < 4
-            Standard\assert(out\data[i] = expected[i])
+            standard.assert(out\data[i] = expected[i])
             i := i + 1
         tensor.mt_tensor_free(out)
         tensor.mt_tensor_free(b)
         tensor.mt_tensor_free(a)
-        Standard\puts("matrix product = [[4, 4], [10, 8]]")
+        standard.puts("matrix product = [[4, 4], [10, 8]]")
         return: 0

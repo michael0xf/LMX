@@ -12,8 +12,8 @@ A widget receives its current state and reports interaction. Place it in an acti
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_microui.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L9) | Build immediate-mode UI command lists with explicit context and rectangle state. |
-| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_nuklear.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L900) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
+| microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_microui.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L8) | Build immediate-mode UI command lists with explicit context and rectangle state. |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_nuklear.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L899) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
 
 <a id="purpose-widgets"></a>
 ## Controls and widgets
@@ -29,9 +29,9 @@ A tree node or header expands a nested widget region.
 | `initial_state`, `selected`, `state` | Initial_state supplies initial collapse state. State and selected are pointers: the widget reads and updates expansion and selection. |
 | `hash`, `len`, `seed`, `seed` (`line`) | The len input hash bytes and seed form a stable node ID independent of the displayed title. |
 
-- [`ui.mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L112)
+- [`ui.mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L111)
 
-  **Call shape [`mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L112):**
+  **Call shape [`mu_begin_treenode_ex`](../../docs/core_catalog/bindings/ui.lm2#L111):**
 
   ```lm2
   ui.microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
@@ -39,7 +39,7 @@ A tree node or header expands a nested widget region.
 
   **C implementation:** [microui.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-972)
 
-  Source: [microui.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-286) · [LMX adapter: ui.lm2:103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-103) · [microui.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-286) · [LMX adapter: ui.lm2:103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-103)
+  Source: [microui.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-286) · [LMX adapter: ui.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-102) · [microui.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-286) · [LMX adapter: ui.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_0a37f6f91a932946).
 
@@ -47,9 +47,9 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L661)
+- [`ui.mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L660)
 
-  **Call shape [`mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L661):**
+  **Call shape [`mu_end_treenode`](../../docs/core_catalog/bindings/ui.lm2#L660):**
 
   ```lm2
   ui.microui\mu_end_treenode(input_ctx)
@@ -57,7 +57,7 @@ A tree node or header expands a nested widget region.
 
   **C implementation:** [microui.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-982)
 
-  Source: [microui.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-287) · [LMX adapter: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-637)
+  Source: [microui.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-287) · [LMX adapter: ui.lm2:636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-636)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d8c8b7ec74853b0a).
 
@@ -65,9 +65,9 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L119)
+- [`ui.mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L118)
 
-  **Call shape [`mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L119):**
+  **Call shape [`mu_header_ex`](../../docs/core_catalog/bindings/ui.lm2#L118):**
 
   ```lm2
   ui.microui\mu_header_ex(input_ctx input_label input_opt)
@@ -75,7 +75,7 @@ A tree node or header expands a nested widget region.
 
   **C implementation:** [microui.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-967)
 
-  Source: [microui.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-285) · [LMX adapter: ui.lm2:103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-103) · [microui.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-285) · [LMX adapter: ui.lm2:103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-103)
+  Source: [microui.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-285) · [LMX adapter: ui.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-102) · [microui.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-285) · [LMX adapter: ui.lm2:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_db951bd3d78f0130).
 
@@ -83,7 +83,7 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L8133)
+- [`ui.nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L8132)
 
   **Upstream usage excerpt:**
 
@@ -105,15 +105,15 @@ A tree node or header expands a nested widget region.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L8133):**
+  **Call shape [`nk_tree_element_pop`](../../docs/core_catalog/bindings/ui.lm2#L8132):**
 
   ```lm2
   ui.nuklear\nk_tree_element_pop(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:23364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23364) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:23364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23364) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3286) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [overview.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-1123)
+  Source: [nuklear.h:3286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3286) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [overview.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-1123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1e7d4b45c273d94c).
 
@@ -121,17 +121,17 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4961)
+- [`ui.nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4960)
 
-  **Call shape [`nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4961):**
+  **Call shape [`nk_tree_element_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4960):**
 
   ```lm2
   ui.nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_selected input_hash input_len input_seed)
   ```
 
-  **Implementation in header:** [nuklear.h:23350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23350) · [LMX adapter: ui.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4942)
+  **Implementation in header:** [nuklear.h:23350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23350) · [LMX adapter: ui.lm2:4941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4941)
 
-  Source: [nuklear.h:3284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3284) · [LMX adapter: ui.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4942) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4942)
+  Source: [nuklear.h:3284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3284) · [LMX adapter: ui.lm2:4941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4941) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4941)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ccecac541ae04e23).
 
@@ -139,7 +139,7 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L8140)
+- [`ui.nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L8139)
 
   # # nk_tree_pop Ends a collapsabale UI section ```c void nk_tree_pop(struct nk_context*); ```
 
@@ -163,7 +163,7 @@ A tree node or header expands a nested widget region.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L8140):**
+  **Call shape [`nk_tree_pop`](../../docs/core_catalog/bindings/ui.lm2#L8139):**
 
   ```lm2
   ui.nuklear\nk_tree_pop(input_arg1)
@@ -190,9 +190,9 @@ A tree node or header expands a nested widget region.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:23207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23207) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:23207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23207) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3219) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [nuklear.h:3230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3230) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  Source: [nuklear.h:3219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3219) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [nuklear.h:3230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3230) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_32608a5b40f2167e).
 
@@ -200,13 +200,13 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4937)
+- [`ui.nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4936)
 
   # # nk_tree_push_hashed Start a collapsible UI section with internal state management with full control over internal unique ID used to store state ```c nk_bool nk_tree_push_hashed(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape [`nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4937):**
+  **Call shape [`nk_tree_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L4936):**
 
   ```lm2
   ui.nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
@@ -220,9 +220,9 @@ A tree node or header expands a nested widget region.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:23193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23193) · [LMX adapter: ui.lm2:4915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4915)
+  **Implementation in header:** [nuklear.h:23193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23193) · [LMX adapter: ui.lm2:4914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4914)
 
-  Source: [nuklear.h:3129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3129) · [LMX adapter: ui.lm2:4915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4915) · [nuklear.h:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3149) · [LMX adapter: ui.lm2:4915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4915)
+  Source: [nuklear.h:3129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3129) · [LMX adapter: ui.lm2:4914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4914) · [nuklear.h:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3149) · [LMX adapter: ui.lm2:4914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4914)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_efd02c6a1e819926).
 
@@ -230,11 +230,11 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L8147)
+- [`ui.nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L8146)
 
   # # nk_tree_state_pop Ends a collapsabale UI section ```c void nk_tree_state_pop(struct nk_context*); ```
 
-  **Call shape [`nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L8147):**
+  **Call shape [`nk_tree_state_pop`](../../docs/core_catalog/bindings/ui.lm2#L8146):**
 
   ```lm2
   ui.nuklear\nk_tree_state_pop(input_arg1)
@@ -248,9 +248,9 @@ A tree node or header expands a nested widget region.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:23174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23174) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:23174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23174) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3269) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [nuklear.h:3280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3280) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  Source: [nuklear.h:3269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3269) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [nuklear.h:3280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3280) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ba3a825a2699b783).
 
@@ -258,7 +258,7 @@ A tree node or header expands a nested widget region.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L4983)
+- [`ui.nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L4982)
 
   # # nk_tree_state_push Start a collapsible UI section with external state management ```c nk_bool nk_tree_state_push(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states *state); ```
 
@@ -284,7 +284,7 @@ A tree node or header expands a nested widget region.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L4983):**
+  **Call shape [`nk_tree_state_push`](../../docs/core_catalog/bindings/ui.lm2#L4982):**
 
   ```lm2
   ui.nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
@@ -298,9 +298,9 @@ A tree node or header expands a nested widget region.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:23162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23162) · [LMX adapter: ui.lm2:4966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4966)
+  **Implementation in header:** [nuklear.h:23162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23162) · [LMX adapter: ui.lm2:4965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4965)
 
-  Source: [nuklear.h:3232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3232) · [LMX adapter: ui.lm2:4966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4966) · [nuklear.h:3248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3248) · [LMX adapter: ui.lm2:4966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4966)
+  Source: [nuklear.h:3232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3232) · [LMX adapter: ui.lm2:4965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4965) · [nuklear.h:3248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3248) · [LMX adapter: ui.lm2:4965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4965)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2ab42c87768c7937).
 
@@ -319,9 +319,9 @@ A button reports activation, while a toggle edits selection state.
 | `arg2` (`behavior`) | The NK_BUTTON_DEFAULT or NK_BUTTON_REPEATER response mode; push/pop changes it temporarily. |
 | `arg2` (`id`), `x`, `y`, `down` | Input_button takes a mouse-button ID, coordinates and the new down state. |
 
-- [`ui.mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L146)
+- [`ui.mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L145)
 
-  **Call shape [`mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L146):**
+  **Call shape [`mu_button_ex`](../../docs/core_catalog/bindings/ui.lm2#L145):**
 
   ```lm2
   ui.microui\mu_button_ex(input_ctx input_label input_icon input_opt)
@@ -329,7 +329,7 @@ A button reports activation, while a toggle edits selection state.
 
   **C implementation:** [microui.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-732)
 
-  Source: [microui.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-279) · [LMX adapter: ui.lm2:136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-136) · [microui.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-279) · [LMX adapter: ui.lm2:136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-136)
+  Source: [microui.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-279) · [LMX adapter: ui.lm2:135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-135) · [microui.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-279) · [LMX adapter: ui.lm2:135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_bb254a3d1f6ce65d).
 
@@ -337,9 +337,9 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.mu_checkbox`](../../docs/core_catalog/bindings/ui.lm2#L192)
+- [`ui.mu_checkbox`](../../docs/core_catalog/bindings/ui.lm2#L191)
 
-  **Call shape [`mu_checkbox`](../../docs/core_catalog/bindings/ui.lm2#L192):**
+  **Call shape [`mu_checkbox`](../../docs/core_catalog/bindings/ui.lm2#L191):**
 
   ```lm2
   ui.microui\mu_checkbox(input_ctx input_label input_state)
@@ -347,7 +347,7 @@ A button reports activation, while a toggle edits selection state.
 
   **C implementation:** [microui.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-750)
 
-  Source: [microui.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-280) · [LMX adapter: ui.lm2:183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-183) · [microui.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-280) · [LMX adapter: ui.lm2:183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-183)
+  Source: [microui.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-280) · [LMX adapter: ui.lm2:182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-182) · [microui.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-280) · [LMX adapter: ui.lm2:182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_45100e8e7c3ae024).
 
@@ -355,7 +355,7 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L6146)
+- [`ui.nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L6145)
 
   **Upstream usage excerpt:**
 
@@ -377,15 +377,15 @@ A button reports activation, while a toggle edits selection state.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L6146):**
+  **Call shape [`nk_button_color`](../../docs/core_catalog/bindings/ui.lm2#L6145):**
 
   ```lm2
   ui.nuklear\nk_button_color(input_arg1 input_arg2)
   ```
 
-  **Implementation in header:** [nuklear.h:25420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25420) · [LMX adapter: ui.lm2:6138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6138)
+  **Implementation in header:** [nuklear.h:25420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25420) · [LMX adapter: ui.lm2:6137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6137)
 
-  Source: [nuklear.h:3407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3407) · [LMX adapter: ui.lm2:6138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6138) · [node_editor.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=en#line-207)
+  Source: [nuklear.h:3407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3407) · [LMX adapter: ui.lm2:6137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6137) · [node_editor.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=en#line-207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b2aadb8d339da16d).
 
@@ -393,9 +393,9 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L7900)
+- [`ui.nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L7899)
 
-  **Call shape [`nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L7900):**
+  **Call shape [`nk_button_pop_behavior`](../../docs/core_catalog/bindings/ui.lm2#L7899):**
 
   ```lm2
   ui.nuklear\nk_button_pop_behavior(input_arg1)
@@ -415,9 +415,9 @@ A button reports activation, while a toggle edits selection state.
 
   After this call the count is 1 for true and 0 for false.
 
-  **Implementation in header:** [nuklear.h:25359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25359) · [LMX adapter: ui.lm2:7894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894)
+  **Implementation in header:** [nuklear.h:25359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25359) · [LMX adapter: ui.lm2:7893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7893)
 
-  Source: [nuklear.h:3424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3424) · [LMX adapter: ui.lm2:7894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894)
+  Source: [nuklear.h:3424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3424) · [LMX adapter: ui.lm2:7893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7893) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7893)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d2e8a8b76dcd5aee).
 
@@ -425,17 +425,17 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4464)
+- [`ui.nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4463)
 
-  **Call shape [`nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4464):**
+  **Call shape [`nk_button_push_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4463):**
 
   ```lm2
   ui.nuklear\nk_button_push_behavior(input_arg1 input_arg2)
   ```
 
-  **Implementation in header:** [nuklear.h:25339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25339) · [LMX adapter: ui.lm2:4456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4456)
+  **Implementation in header:** [nuklear.h:25339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25339) · [LMX adapter: ui.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4455)
 
-  Source: [nuklear.h:3423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3423) · [LMX adapter: ui.lm2:4456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4456) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4456)
+  Source: [nuklear.h:3423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3423) · [LMX adapter: ui.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4455) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_29170fb70026f651).
 
@@ -443,7 +443,7 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4475)
+- [`ui.nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4474)
 
   **Upstream usage excerpt:**
 
@@ -465,15 +465,15 @@ A button reports activation, while a toggle edits selection state.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4475):**
+  **Call shape [`nk_button_set_behavior`](../../docs/core_catalog/bindings/ui.lm2#L4474):**
 
   ```lm2
   ui.nuklear\nk_button_set_behavior(input_arg1 input_arg2)
   ```
 
-  **Implementation in header:** [nuklear.h:25332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25332) · [LMX adapter: ui.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4468)
+  **Implementation in header:** [nuklear.h:25332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-25332) · [LMX adapter: ui.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4467)
 
-  Source: [nuklear.h:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3422) · [LMX adapter: ui.lm2:4468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4468) · [overview.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-222)
+  Source: [nuklear.h:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3422) · [LMX adapter: ui.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4467) · [overview.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_42dd631e3aa3ca11).
 
@@ -481,11 +481,11 @@ A button reports activation, while a toggle edits selection state.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L4492)
+- [`ui.nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L4491)
 
   Mirrors the state of a specific mouse button to nuklear
 
-  **Call shape [`nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L4492):**
+  **Call shape [`nk_input_button`](../../docs/core_catalog/bindings/ui.lm2#L4491):**
 
   ```lm2
   ui.nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
@@ -500,9 +500,9 @@ A button reports activation, while a toggle edits selection state.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:18352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18352) · [LMX adapter: ui.lm2:4480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4480)
+  **Implementation in header:** [nuklear.h:18352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18352) · [LMX adapter: ui.lm2:4479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4479)
 
-  Source: [nuklear.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-876) · [LMX adapter: ui.lm2:4480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4480) · [nuklear.h:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-890) · [LMX adapter: ui.lm2:4480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4480)
+  Source: [nuklear.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-876) · [LMX adapter: ui.lm2:4479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4479) · [nuklear.h:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-890) · [LMX adapter: ui.lm2:4479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4479)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b4630e8e1da6baa5).
 
@@ -524,9 +524,9 @@ A widget defines the range and step for editing a value.
 | `arg2` (`color`) | Color_picker takes a color by value and returns the selected color; color_pick reads and updates it through a pointer. Nk_colorf components range from 0 to 1. |
 | `modifyable`, `modifyable` (`is_modifyable`) | Permits user changes to the progress value. |
 
-- [`ui.mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L577)
+- [`ui.mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L576)
 
-  **Call shape [`mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L577):**
+  **Call shape [`mu_number_ex`](../../docs/core_catalog/bindings/ui.lm2#L576):**
 
   ```lm2
   ui.microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
@@ -546,7 +546,7 @@ A widget defines the range and step for editing a value.
 
   **C implementation:** [microui.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-894)
 
-  Source: [microui.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-284) · [LMX adapter: ui.lm2:564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-564) · [microui.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-284) · [LMX adapter: ui.lm2:564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-564)
+  Source: [microui.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-284) · [LMX adapter: ui.lm2:563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-563) · [microui.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-284) · [LMX adapter: ui.lm2:563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_583ebf2abbe13ba1).
 
@@ -554,9 +554,9 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L597)
+- [`ui.mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L596)
 
-  **Call shape [`mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L597):**
+  **Call shape [`mu_slider_ex`](../../docs/core_catalog/bindings/ui.lm2#L596):**
 
   ```lm2
   ui.microui\mu_slider_ex(input_ctx input_value input_low input_high input_step input_fmt input_opt)
@@ -564,7 +564,7 @@ A widget defines the range and step for editing a value.
 
   **C implementation:** [microui.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-852)
 
-  Source: [microui.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-283) · [LMX adapter: ui.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-582) · [microui.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-283) · [LMX adapter: ui.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-582)
+  Source: [microui.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-283) · [LMX adapter: ui.lm2:581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-581) · [microui.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-283) · [LMX adapter: ui.lm2:581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-581)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_f31ff2ffb4c9cfce).
 
@@ -572,17 +572,17 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L6062)
+- [`ui.nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L6061)
 
-  **Call shape [`nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L6062):**
+  **Call shape [`nk_color_pick`](../../docs/core_catalog/bindings/ui.lm2#L6061):**
 
   ```lm2
   ui.nuklear\nk_color_pick(input_arg1 input_arg2 input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:30284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30284) · [LMX adapter: ui.lm2:6052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6052)
+  **Implementation in header:** [nuklear.h:30284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30284) · [LMX adapter: ui.lm2:6051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6051)
 
-  Source: [nuklear.h:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3505) · [LMX adapter: ui.lm2:6052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6052) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:6052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6052)
+  Source: [nuklear.h:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3505) · [LMX adapter: ui.lm2:6051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6051) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:6051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6051)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_72a025a7ef8ba719).
 
@@ -590,7 +590,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L6207)
+- [`ui.nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L6206)
 
   **Upstream usage excerpt:**
 
@@ -612,15 +612,15 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L6207):**
+  **Call shape [`nk_color_picker`](../../docs/core_catalog/bindings/ui.lm2#L6206):**
 
   ```lm2
   ui.nuklear\nk_color_picker(input_arg1 input_arg2 input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:30312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30312) · [LMX adapter: ui.lm2:6197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6197)
+  **Implementation in header:** [nuklear.h:30312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30312) · [LMX adapter: ui.lm2:6196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6196)
 
-  Source: [nuklear.h:3504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3504) · [LMX adapter: ui.lm2:6197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6197) · [overview.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-452)
+  Source: [nuklear.h:3504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3504) · [LMX adapter: ui.lm2:6196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6196) · [overview.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-452)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bf1da5449abed81a).
 
@@ -628,7 +628,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L5273)
+- [`ui.nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L5272)
 
   **Upstream usage excerpt:**
 
@@ -650,15 +650,15 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L5273):**
+  **Call shape [`nk_knob_float`](../../docs/core_catalog/bindings/ui.lm2#L5272):**
 
   ```lm2
   ui.nuklear\nk_knob_float(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
   ```
 
-  **Implementation in header:** [nuklear.h:26852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26852) · [LMX adapter: ui.lm2:5256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5256)
+  **Implementation in header:** [nuklear.h:26852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26852) · [LMX adapter: ui.lm2:5255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5255)
 
-  Source: [nuklear.h:3488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3488) · [LMX adapter: ui.lm2:5256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5256) · [overview.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-308)
+  Source: [nuklear.h:3488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3488) · [LMX adapter: ui.lm2:5255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5255) · [overview.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-308)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d1a5123aba165859).
 
@@ -666,7 +666,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L5354)
+- [`ui.nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L5353)
 
   **Upstream usage excerpt:**
 
@@ -688,15 +688,15 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L5354):**
+  **Call shape [`nk_knob_int`](../../docs/core_catalog/bindings/ui.lm2#L5353):**
 
   ```lm2
   ui.nuklear\nk_knob_int(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
   ```
 
-  **Implementation in header:** [nuklear.h:26888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26888) · [LMX adapter: ui.lm2:5337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5337)
+  **Implementation in header:** [nuklear.h:26888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26888) · [LMX adapter: ui.lm2:5336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5336)
 
-  Source: [nuklear.h:3489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3489) · [LMX adapter: ui.lm2:5337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5337) · [overview.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-306)
+  Source: [nuklear.h:3489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3489) · [LMX adapter: ui.lm2:5336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5336) · [overview.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3a1adb3d0c8396ac).
 
@@ -704,17 +704,17 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L5560)
+- [`ui.nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L5559)
 
-  **Call shape [`nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L5560):**
+  **Call shape [`nk_prog`](../../docs/core_catalog/bindings/ui.lm2#L5559):**
 
   ```lm2
   ui.nuklear\nk_prog(input_arg1 input_cur input_max input_modifyable)
   ```
 
-  **Implementation in header:** [nuklear.h:27050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27050) · [LMX adapter: ui.lm2:5549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5549)
+  **Implementation in header:** [nuklear.h:27050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27050) · [LMX adapter: ui.lm2:5548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5548)
 
-  Source: [nuklear.h:3497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3497) · [LMX adapter: ui.lm2:5549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5549) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5549)
+  Source: [nuklear.h:3497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3497) · [LMX adapter: ui.lm2:5548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5548) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5548)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ba299f9dd1b55b4a).
 
@@ -722,7 +722,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L5960)
+- [`ui.nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L5959)
 
   **Upstream usage excerpt:**
 
@@ -744,15 +744,15 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L5960):**
+  **Call shape [`nk_progress`](../../docs/core_catalog/bindings/ui.lm2#L5959):**
 
   ```lm2
   ui.nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
   ```
 
-  **Implementation in header:** [nuklear.h:27019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27019) · [LMX adapter: ui.lm2:5948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5948)
+  **Implementation in header:** [nuklear.h:27019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-27019) · [LMX adapter: ui.lm2:5947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5947)
 
-  Source: [nuklear.h:3496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3496) · [LMX adapter: ui.lm2:5948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5948) · [overview.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-56)
+  Source: [nuklear.h:3496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3496) · [LMX adapter: ui.lm2:5947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5947) · [overview.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-56)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a3f157ba6e1ee000).
 
@@ -760,13 +760,13 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L2970)
+- [`ui.nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L2969)
 
   # # nk_property_double Double property directly modifying a passed in value
 
   **Result:** `true(1)` if the value changed
 
-  **Call shape [`nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L2970):**
+  **Call shape [`nk_property_double`](../../docs/core_catalog/bindings/ui.lm2#L2969):**
 
   ```lm2
   ui.nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -787,9 +787,9 @@ A widget defines the range and step for editing a value.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:29722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29722) · [LMX adapter: ui.lm2:2951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2951)
+  **Implementation in header:** [nuklear.h:29722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29722) · [LMX adapter: ui.lm2:2950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2950)
 
-  Source: [nuklear.h:3630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3630) · [LMX adapter: ui.lm2:2951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2951) · [nuklear.h:3652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3652) · [LMX adapter: ui.lm2:2951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2951)
+  Source: [nuklear.h:3630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3630) · [LMX adapter: ui.lm2:2950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2950) · [nuklear.h:3652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3652) · [LMX adapter: ui.lm2:2950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0ba32387f8b34bce).
 
@@ -797,7 +797,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L3140)
+- [`ui.nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L3139)
 
   # # nk_property_float Float property directly modifying a passed in value
 
@@ -823,7 +823,7 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L3140):**
+  **Call shape [`nk_property_float`](../../docs/core_catalog/bindings/ui.lm2#L3139):**
 
   ```lm2
   ui.nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -844,9 +844,9 @@ A widget defines the range and step for editing a value.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:29705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29705) · [LMX adapter: ui.lm2:3122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3122)
+  **Implementation in header:** [nuklear.h:29705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29705) · [LMX adapter: ui.lm2:3121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3121)
 
-  Source: [nuklear.h:3606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3606) · [LMX adapter: ui.lm2:3122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3122) · [nuklear.h:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3628) · [LMX adapter: ui.lm2:3122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3122)
+  Source: [nuklear.h:3606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3606) · [LMX adapter: ui.lm2:3121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3121) · [nuklear.h:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3628) · [LMX adapter: ui.lm2:3121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_388c0dbb79f3c57b).
 
@@ -854,7 +854,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L3604)
+- [`ui.nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L3603)
 
   Properties Properties are the main value modification widgets in Nuklear. Changing a value can be achieved by dragging, adding/removing incremental steps on button click or by directly typing a number.
 
@@ -880,7 +880,7 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L3604):**
+  **Call shape [`nk_property_int`](../../docs/core_catalog/bindings/ui.lm2#L3603):**
 
   ```lm2
   ui.nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -969,9 +969,9 @@ A widget defines the range and step for editing a value.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:29688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29688) · [LMX adapter: ui.lm2:3584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3584)
+  **Implementation in header:** [nuklear.h:29688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29688) · [LMX adapter: ui.lm2:3583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3583)
 
-  Source: [nuklear.h:3511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3511) · [LMX adapter: ui.lm2:3584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3584) · [nuklear.h:3604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3604) · [LMX adapter: ui.lm2:3584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3584)
+  Source: [nuklear.h:3511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3511) · [LMX adapter: ui.lm2:3583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3583) · [nuklear.h:3604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3604) · [LMX adapter: ui.lm2:3583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ab3d76a2782a8fc3).
 
@@ -979,13 +979,13 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L2946)
+- [`ui.nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L2945)
 
   # # nk_propertyd Float property modifying a passed in value and returning the new value
 
   **Result:** the new modified double value
 
-  **Call shape [`nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L2946):**
+  **Call shape [`nk_propertyd`](../../docs/core_catalog/bindings/ui.lm2#L2945):**
 
   ```lm2
   ui.nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -1003,9 +1003,9 @@ A widget defines the range and step for editing a value.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:29767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29767) · [LMX adapter: ui.lm2:2929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2929)
+  **Implementation in header:** [nuklear.h:29767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29767) · [LMX adapter: ui.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2928)
 
-  Source: [nuklear.h:3698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3698) · [LMX adapter: ui.lm2:2929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2929) · [nuklear.h:3718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3718) · [LMX adapter: ui.lm2:2929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2929)
+  Source: [nuklear.h:3698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3698) · [LMX adapter: ui.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2928) · [nuklear.h:3718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3718) · [LMX adapter: ui.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2928)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_55bed1b9610e37be).
 
@@ -1013,7 +1013,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3117)
+- [`ui.nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3116)
 
   # # nk_propertyf Float property modifying a passed in value and returning the new value
 
@@ -1039,7 +1039,7 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3117):**
+  **Call shape [`nk_propertyf`](../../docs/core_catalog/bindings/ui.lm2#L3116):**
 
   ```lm2
   ui.nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -1057,9 +1057,9 @@ A widget defines the range and step for editing a value.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:29753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29753) · [LMX adapter: ui.lm2:3101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3101)
+  **Implementation in header:** [nuklear.h:29753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29753) · [LMX adapter: ui.lm2:3100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3100)
 
-  Source: [nuklear.h:3676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3676) · [LMX adapter: ui.lm2:3101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3101) · [nuklear.h:3696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3696) · [LMX adapter: ui.lm2:3101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3101)
+  Source: [nuklear.h:3676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3676) · [LMX adapter: ui.lm2:3100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3100) · [nuklear.h:3696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3696) · [LMX adapter: ui.lm2:3100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_659ec75029032d58).
 
@@ -1067,7 +1067,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3230)
+- [`ui.nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3229)
 
   # # nk_propertyi Integer property modifying a passed in value and returning the new value
 
@@ -1093,7 +1093,7 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3230):**
+  **Call shape [`nk_propertyi`](../../docs/core_catalog/bindings/ui.lm2#L3229):**
 
   ```lm2
   ui.nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
@@ -1111,9 +1111,9 @@ A widget defines the range and step for editing a value.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:29739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29739) · [LMX adapter: ui.lm2:3213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3213)
+  **Implementation in header:** [nuklear.h:29739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29739) · [LMX adapter: ui.lm2:3212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3212)
 
-  Source: [nuklear.h:3654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3654) · [LMX adapter: ui.lm2:3213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3213) · [nuklear.h:3674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3674) · [LMX adapter: ui.lm2:3213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3213)
+  Source: [nuklear.h:3654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3654) · [LMX adapter: ui.lm2:3212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3212) · [nuklear.h:3674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3674) · [LMX adapter: ui.lm2:3212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_82aec9f2ce36c76b).
 
@@ -1121,17 +1121,17 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L5186)
+- [`ui.nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L5185)
 
-  **Call shape [`nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L5186):**
+  **Call shape [`nk_slide_float`](../../docs/core_catalog/bindings/ui.lm2#L5185):**
 
   ```lm2
   ui.nuklear\nk_slide_float(input_arg1 input_min input_val input_max input_step)
   ```
 
-  **Implementation in header:** [nuklear.h:26623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26623) · [LMX adapter: ui.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5175)
+  **Implementation in header:** [nuklear.h:26623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26623) · [LMX adapter: ui.lm2:5174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5174)
 
-  Source: [nuklear.h:3478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3478) · [LMX adapter: ui.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5175) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5175)
+  Source: [nuklear.h:3478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3478) · [LMX adapter: ui.lm2:5174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5174) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5327ff951976f18c).
 
@@ -1139,7 +1139,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L5314)
+- [`ui.nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L5313)
 
   **Upstream usage excerpt:**
 
@@ -1161,15 +1161,15 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L5314):**
+  **Call shape [`nk_slide_int`](../../docs/core_catalog/bindings/ui.lm2#L5313):**
 
   ```lm2
   ui.nuklear\nk_slide_int(input_arg1 input_min input_val input_max input_step)
   ```
 
-  **Implementation in header:** [nuklear.h:26628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26628) · [LMX adapter: ui.lm2:5303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5303)
+  **Implementation in header:** [nuklear.h:26628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26628) · [LMX adapter: ui.lm2:5302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5302)
 
-  Source: [nuklear.h:3479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3479) · [LMX adapter: ui.lm2:5303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5303) · [overview.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-437)
+  Source: [nuklear.h:3479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3479) · [LMX adapter: ui.lm2:5302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5302) · [overview.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-437)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8e4737d20d182237).
 
@@ -1177,7 +1177,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L5251)
+- [`ui.nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L5250)
 
   **Upstream usage excerpt:**
 
@@ -1199,15 +1199,15 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L5251):**
+  **Call shape [`nk_slider_float`](../../docs/core_catalog/bindings/ui.lm2#L5250):**
 
   ```lm2
   ui.nuklear\nk_slider_float(input_arg1 input_min input_val input_max input_step)
   ```
 
-  **Implementation in header:** [nuklear.h:26589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26589) · [LMX adapter: ui.lm2:5238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5238)
+  **Implementation in header:** [nuklear.h:26589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26589) · [LMX adapter: ui.lm2:5237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5237)
 
-  Source: [nuklear.h:3480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3480) · [LMX adapter: ui.lm2:5238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5238) · [overview.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-300)
+  Source: [nuklear.h:3480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3480) · [LMX adapter: ui.lm2:5237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5237) · [overview.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cc48ebd6850611ef).
 
@@ -1215,7 +1215,7 @@ A widget defines the range and step for editing a value.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L5332)
+- [`ui.nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L5331)
 
   **Upstream usage excerpt:**
 
@@ -1237,15 +1237,15 @@ A widget defines the range and step for editing a value.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L5332):**
+  **Call shape [`nk_slider_int`](../../docs/core_catalog/bindings/ui.lm2#L5331):**
 
   ```lm2
   ui.nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
   ```
 
-  **Implementation in header:** [nuklear.h:26635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26635) · [LMX adapter: ui.lm2:5319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5319)
+  **Implementation in header:** [nuklear.h:26635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-26635) · [LMX adapter: ui.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5318)
 
-  Source: [nuklear.h:3481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3481) · [LMX adapter: ui.lm2:5319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5319) · [overview.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-57)
+  Source: [nuklear.h:3481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3481) · [LMX adapter: ui.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5318) · [overview.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-57)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f0dc553455fd9bfe).
 
@@ -1264,9 +1264,9 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 | `arg1` (`bounds`) | Nk_widget writes the allocated widget rectangle to output bounds. |
 | `arg2` (`btn`), `down` | The selected mouse button and press state to test. |
 
-- [`ui.mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L386)
+- [`ui.mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L385)
 
-  **Call shape [`mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L386):**
+  **Call shape [`mu_update_control`](../../docs/core_catalog/bindings/ui.lm2#L385):**
 
   ```lm2
   ui.microui\mu_update_control(input_ctx input_id input_rect input_opt)
@@ -1274,7 +1274,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   **C implementation:** [microui.c:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-679)
 
-  Source: [microui.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-266) · [LMX adapter: ui.lm2:376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-376) · [microui.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-266) · [LMX adapter: ui.lm2:376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-376)
+  Source: [microui.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-266) · [LMX adapter: ui.lm2:375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-375) · [microui.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-266) · [LMX adapter: ui.lm2:375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d89900f84e1126cc).
 
@@ -1282,7 +1282,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7072)
+- [`ui.nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7071)
 
   **Upstream usage excerpt:**
 
@@ -1304,15 +1304,15 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7072):**
+  **Call shape [`nk_widget`](../../docs/core_catalog/bindings/ui.lm2#L7071):**
 
   ```lm2
   ui.nuklear\nk_widget(input_arg1 input_arg2)
   ```
 
-  **Implementation in header:** [nuklear.h:23846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23846) · [LMX adapter: ui.lm2:7064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7064)
+  **Implementation in header:** [nuklear.h:23846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23846) · [LMX adapter: ui.lm2:7063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7063)
 
-  Source: [nuklear.h:3325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3325) · [LMX adapter: ui.lm2:7064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7064) · [canvas.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=en#line-32)
+  Source: [nuklear.h:3325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3325) · [LMX adapter: ui.lm2:7063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7063) · [canvas.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=en#line-32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7137042199abccbc).
 
@@ -1320,7 +1320,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L8170)
+- [`ui.nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L8169)
 
   **Upstream usage excerpt:**
 
@@ -1342,15 +1342,15 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L8170):**
+  **Call shape [`nk_widget_disable_begin`](../../docs/core_catalog/bindings/ui.lm2#L8169):**
 
   ```lm2
   ui.nuklear\nk_widget_disable_begin(input_ctx)
   ```
 
-  **Implementation in header:** [nuklear.h:23927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23927) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151)
+  **Implementation in header:** [nuklear.h:23927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23927) · [LMX adapter: ui.lm2:8150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8150)
 
-  Source: [nuklear.h:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3336) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151) · [overview.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-165)
+  Source: [nuklear.h:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3336) · [LMX adapter: ui.lm2:8150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8150) · [overview.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7e593afa9f63654c).
 
@@ -1358,7 +1358,7 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L8175)
+- [`ui.nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L8174)
 
   **Upstream usage excerpt:**
 
@@ -1380,15 +1380,15 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L8175):**
+  **Call shape [`nk_widget_disable_end`](../../docs/core_catalog/bindings/ui.lm2#L8174):**
 
   ```lm2
   ui.nuklear\nk_widget_disable_end(input_ctx)
   ```
 
-  **Implementation in header:** [nuklear.h:23991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23991) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151)
+  **Implementation in header:** [nuklear.h:23991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23991) · [LMX adapter: ui.lm2:8150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8150)
 
-  Source: [nuklear.h:3337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3337) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151) · [overview.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-212)
+  Source: [nuklear.h:3337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3337) · [LMX adapter: ui.lm2:8150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8150) · [overview.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1e227fafbaafc8ad).
 
@@ -1396,17 +1396,17 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L1663)
+- [`ui.nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L1662)
 
-  **Call shape [`nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L1663):**
+  **Call shape [`nk_widget_has_mouse_click_down`](../../docs/core_catalog/bindings/ui.lm2#L1662):**
 
   ```lm2
   ui.nuklear\nk_widget_has_mouse_click_down(input_arg1 input_arg2 input_down)
   ```
 
-  **Implementation in header:** [nuklear.h:23823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23823) · [LMX adapter: ui.lm2:1653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1653)
+  **Implementation in header:** [nuklear.h:23823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23823) · [LMX adapter: ui.lm2:1652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1652)
 
-  Source: [nuklear.h:3334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3334) · [LMX adapter: ui.lm2:1653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1653) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:1653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1653)
+  Source: [nuklear.h:3334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3334) · [LMX adapter: ui.lm2:1652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1652) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:1652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1652)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6257222150e73413).
 
@@ -1414,17 +1414,17 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L7591)
+- [`ui.nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L7590)
 
-  **Call shape [`nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L7591):**
+  **Call shape [`nk_widget_height`](../../docs/core_catalog/bindings/ui.lm2#L7590):**
 
   ```lm2
   ui.nuklear\nk_widget_height(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:23765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23765) · [LMX adapter: ui.lm2:7585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7585)
+  **Implementation in header:** [nuklear.h:23765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23765) · [LMX adapter: ui.lm2:7584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7584)
 
-  Source: [nuklear.h:3331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3331) · [LMX adapter: ui.lm2:7585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7585) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7585)
+  Source: [nuklear.h:3331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3331) · [LMX adapter: ui.lm2:7584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7584) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7584)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e1a3889ec7cf8385).
 
@@ -1432,17 +1432,17 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7607)
+- [`ui.nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7606)
 
-  **Call shape [`nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7607):**
+  **Call shape [`nk_widget_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7606):**
 
   ```lm2
   ui.nuklear\nk_widget_is_hovered(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:23777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23777) · [LMX adapter: ui.lm2:7601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7601)
+  **Implementation in header:** [nuklear.h:23777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23777) · [LMX adapter: ui.lm2:7600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7600)
 
-  Source: [nuklear.h:3332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3332) · [LMX adapter: ui.lm2:7601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7601) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7601)
+  Source: [nuklear.h:3332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3332) · [LMX adapter: ui.lm2:7600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7600) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7600)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7ea49e098da3ca97).
 
@@ -1450,17 +1450,17 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L1648)
+- [`ui.nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L1647)
 
-  **Call shape [`nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L1648):**
+  **Call shape [`nk_widget_is_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L1647):**
 
   ```lm2
   ui.nuklear\nk_widget_is_mouse_clicked(input_arg1 input_arg2)
   ```
 
-  **Implementation in header:** [nuklear.h:23800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23800) · [LMX adapter: ui.lm2:1640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1640)
+  **Implementation in header:** [nuklear.h:23800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23800) · [LMX adapter: ui.lm2:1639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1639)
 
-  Source: [nuklear.h:3333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3333) · [LMX adapter: ui.lm2:1640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1640) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:1640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1640)
+  Source: [nuklear.h:3333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3333) · [LMX adapter: ui.lm2:1639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1639) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:1639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1639)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_10b6a923c4fc0907).
 
@@ -1468,9 +1468,9 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L7597)
+- [`ui.nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L7596)
 
-  **Call shape [`nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L7597):**
+  **Call shape [`nk_widget_width`](../../docs/core_catalog/bindings/ui.lm2#L7596):**
 
   ```lm2
   ui.nuklear\nk_widget_width(input_arg1)
@@ -1489,9 +1489,9 @@ Queries read widget bounds and interaction; settings control whether it is enabl
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
-  **Implementation in header:** [nuklear.h:23753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23753) · [LMX adapter: ui.lm2:7585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7585)
+  **Implementation in header:** [nuklear.h:23753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23753) · [LMX adapter: ui.lm2:7584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7584)
 
-  Source: [nuklear.h:3330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3330) · [LMX adapter: ui.lm2:7585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7585) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7585)
+  Source: [nuklear.h:3330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3330) · [LMX adapter: ui.lm2:7584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7584) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7584)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a690eca7f174f7ec).
 
@@ -1512,7 +1512,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 | `userdata`, `value_getter` | Plot_function calls value_getter with userdata and a point index instead of reading an array. |
 | `prefix`, `prefix` (`p`) | The text preceding the displayed value. |
 
-- [`ui.nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L4420)
+- [`ui.nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L4419)
 
   **Upstream usage excerpt:**
 
@@ -1534,15 +1534,15 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L4420):**
+  **Call shape [`nk_chart_add_slot`](../../docs/core_catalog/bindings/ui.lm2#L4419):**
 
   ```lm2
   ui.nuklear\nk_chart_add_slot(input_ctx input_arg2 input_count input_min_value input_max_value)
   ```
 
-  **Implementation in header:** [nuklear.h:29893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29893) · [LMX adapter: ui.lm2:4409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4409)
+  **Implementation in header:** [nuklear.h:29893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29893) · [LMX adapter: ui.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4408)
 
-  Source: [nuklear.h:3768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3768) · [LMX adapter: ui.lm2:4409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4409) · [overview.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-769)
+  Source: [nuklear.h:3768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3768) · [LMX adapter: ui.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4408) · [overview.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_27bd45722d95311d).
 
@@ -1550,7 +1550,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L4439)
+- [`ui.nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L4438)
 
   **Upstream usage excerpt:**
 
@@ -1572,15 +1572,15 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L4439):**
+  **Call shape [`nk_chart_add_slot_colored`](../../docs/core_catalog/bindings/ui.lm2#L4438):**
 
   ```lm2
   ui.nuklear\nk_chart_add_slot_colored(input_ctx input_arg2 input_arg3 input_active input_count input_min_value input_max_value)
   ```
 
-  **Implementation in header:** [nuklear.h:29865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29865) · [LMX adapter: ui.lm2:4425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4425)
+  **Implementation in header:** [nuklear.h:29865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29865) · [LMX adapter: ui.lm2:4424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4424)
 
-  Source: [nuklear.h:3769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3769) · [LMX adapter: ui.lm2:4425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4425) · [overview.c:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-783)
+  Source: [nuklear.h:3769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3769) · [LMX adapter: ui.lm2:4424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4424) · [overview.c:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-783)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9b3316e9131ee8ee).
 
@@ -1588,7 +1588,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L4527)
+- [`ui.nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L4526)
 
   **Upstream usage excerpt:**
 
@@ -1610,15 +1610,15 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L4527):**
+  **Call shape [`nk_chart_begin`](../../docs/core_catalog/bindings/ui.lm2#L4526):**
 
   ```lm2
   ui.nuklear\nk_chart_begin(input_arg1 input_arg2 input_num input_min input_max)
   ```
 
-  **Implementation in header:** [nuklear.h:29858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29858) · [LMX adapter: ui.lm2:4514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4514)
+  **Implementation in header:** [nuklear.h:29858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29858) · [LMX adapter: ui.lm2:4513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4513)
 
-  Source: [nuklear.h:3766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3766) · [LMX adapter: ui.lm2:4514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4514) · [overview.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-105)
+  Source: [nuklear.h:3766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3766) · [LMX adapter: ui.lm2:4513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4513) · [overview.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_865053a488ca5a0b).
 
@@ -1626,7 +1626,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L4567)
+- [`ui.nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L4566)
 
   **Upstream usage excerpt:**
 
@@ -1648,15 +1648,15 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L4567):**
+  **Call shape [`nk_chart_begin_colored`](../../docs/core_catalog/bindings/ui.lm2#L4566):**
 
   ```lm2
   ui.nuklear\nk_chart_begin_colored(input_arg1 input_arg2 input_arg3 input_active input_num input_min input_max)
   ```
 
-  **Implementation in header:** [nuklear.h:29791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29791) · [LMX adapter: ui.lm2:4551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4551)
+  **Implementation in header:** [nuklear.h:29791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29791) · [LMX adapter: ui.lm2:4550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4550)
 
-  Source: [nuklear.h:3767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3767) · [LMX adapter: ui.lm2:4551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4551) · [overview.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-782)
+  Source: [nuklear.h:3767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3767) · [LMX adapter: ui.lm2:4550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4550) · [overview.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bed8b4f8030e3121).
 
@@ -1664,7 +1664,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L7957)
+- [`ui.nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L7956)
 
   **Upstream usage excerpt:**
 
@@ -1686,7 +1686,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L7957):**
+  **Call shape [`nk_chart_end`](../../docs/core_catalog/bindings/ui.lm2#L7956):**
 
   ```lm2
   ui.nuklear\nk_chart_end(input_arg1)
@@ -1705,9 +1705,9 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  **Implementation in header:** [nuklear.h:30051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30051) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:30051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30051) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3772) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [overview.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-108)
+  Source: [nuklear.h:3772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3772) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [overview.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4b2713901acb3abe).
 
@@ -1715,7 +1715,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L5077)
+- [`ui.nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L5076)
 
   **Upstream usage excerpt:**
 
@@ -1737,15 +1737,15 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L5077):**
+  **Call shape [`nk_chart_push`](../../docs/core_catalog/bindings/ui.lm2#L5076):**
 
   ```lm2
   ui.nuklear\nk_chart_push(input_arg1 input_arg2)
   ```
 
-  **Implementation in header:** [nuklear.h:30046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30046) · [LMX adapter: ui.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5069)
+  **Implementation in header:** [nuklear.h:30046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30046) · [LMX adapter: ui.lm2:5068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5068)
 
-  Source: [nuklear.h:3770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3770) · [LMX adapter: ui.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5069) · [overview.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-107)
+  Source: [nuklear.h:3770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3770) · [LMX adapter: ui.lm2:5068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5068) · [overview.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_53730b20aa755b1a).
 
@@ -1753,7 +1753,7 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L5201)
+- [`ui.nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L5200)
 
   **Upstream usage excerpt:**
 
@@ -1775,15 +1775,15 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L5201):**
+  **Call shape [`nk_chart_push_slot`](../../docs/core_catalog/bindings/ui.lm2#L5200):**
 
   ```lm2
   ui.nuklear\nk_chart_push_slot(input_arg1 input_arg2 input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:30020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30020) · [LMX adapter: ui.lm2:5191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5191)
+  **Implementation in header:** [nuklear.h:30020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30020) · [LMX adapter: ui.lm2:5190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5190)
 
-  Source: [nuklear.h:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3771) · [LMX adapter: ui.lm2:5191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5191) · [overview.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-772)
+  Source: [nuklear.h:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3771) · [LMX adapter: ui.lm2:5190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5190) · [overview.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-772)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_15f8311bae7e4048).
 
@@ -1791,17 +1791,17 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L4509)
+- [`ui.nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L4508)
 
-  **Call shape [`nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L4509):**
+  **Call shape [`nk_plot`](../../docs/core_catalog/bindings/ui.lm2#L4508):**
 
   ```lm2
   ui.nuklear\nk_plot(input_arg1 input_arg2 input_values input_count input_offset)
   ```
 
-  **Implementation in header:** [nuklear.h:30067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30067) · [LMX adapter: ui.lm2:4497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4497)
+  **Implementation in header:** [nuklear.h:30067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30067) · [LMX adapter: ui.lm2:4496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4496)
 
-  Source: [nuklear.h:3773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3773) · [LMX adapter: ui.lm2:4497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4497) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4497)
+  Source: [nuklear.h:3773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3773) · [LMX adapter: ui.lm2:4496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4496) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_484044f824c0bad6).
 
@@ -1809,17 +1809,17 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L4546)
+- [`ui.nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L4545)
 
-  **Call shape [`nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L4546):**
+  **Call shape [`nk_plot_function`](../../docs/core_catalog/bindings/ui.lm2#L4545):**
 
   ```lm2
   ui.nuklear\nk_plot_function(input_arg1 input_arg2 input_userdata input_value_getter input_count input_offset)
   ```
 
-  **Implementation in header:** [nuklear.h:30092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30092) · [LMX adapter: ui.lm2:4532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4532)
+  **Implementation in header:** [nuklear.h:30092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30092) · [LMX adapter: ui.lm2:4531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4531)
 
-  Source: [nuklear.h:3774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3774) · [LMX adapter: ui.lm2:4532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4532) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4532)
+  Source: [nuklear.h:3774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3774) · [LMX adapter: ui.lm2:4531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4531) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_40482db08a3d1a60).
 
@@ -1827,17 +1827,17 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L3167)
+- [`ui.nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L3166)
 
-  **Call shape [`nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L3167):**
+  **Call shape [`nk_value_bool`](../../docs/core_catalog/bindings/ui.lm2#L3166):**
 
   ```lm2
   ui.nuklear\nk_value_bool(input_arg1 input_prefix input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:24278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24278) · [LMX adapter: ui.lm2:3158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3158)
+  **Implementation in header:** [nuklear.h:24278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24278) · [LMX adapter: ui.lm2:3157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3157)
 
-  Source: [nuklear.h:3375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3375) · [LMX adapter: ui.lm2:3158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3158) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:3158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3158)
+  Source: [nuklear.h:3375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3375) · [LMX adapter: ui.lm2:3157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3157) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:3157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2924798567e57118).
 
@@ -1845,17 +1845,17 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4195)
+- [`ui.nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4194)
 
-  **Call shape [`nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4195):**
+  **Call shape [`nk_value_color_byte`](../../docs/core_catalog/bindings/ui.lm2#L4194):**
 
   ```lm2
   ui.nuklear\nk_value_color_byte(input_arg1 input_prefix input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:24299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24299) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
+  **Implementation in header:** [nuklear.h:24299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24299) · [LMX adapter: ui.lm2:4185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4185)
 
-  Source: [nuklear.h:3379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3379) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
+  Source: [nuklear.h:3379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3379) · [LMX adapter: ui.lm2:4185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4185) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3f65388a67432577).
 
@@ -1863,17 +1863,17 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4203)
+- [`ui.nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4202)
 
-  **Call shape [`nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4203):**
+  **Call shape [`nk_value_color_float`](../../docs/core_catalog/bindings/ui.lm2#L4202):**
 
   ```lm2
   ui.nuklear\nk_value_color_float(input_arg1 input_prefix input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:24304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24304) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
+  **Implementation in header:** [nuklear.h:24304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24304) · [LMX adapter: ui.lm2:4185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4185)
 
-  Source: [nuklear.h:3380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3380) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
+  Source: [nuklear.h:3380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3380) · [LMX adapter: ui.lm2:4185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4185) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fb87ab334baf4aea).
 
@@ -1881,17 +1881,17 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4211)
+- [`ui.nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4210)
 
-  **Call shape [`nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4211):**
+  **Call shape [`nk_value_color_hex`](../../docs/core_catalog/bindings/ui.lm2#L4210):**
 
   ```lm2
   ui.nuklear\nk_value_color_hex(input_arg1 input_prefix input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:24311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24311) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
+  **Implementation in header:** [nuklear.h:24311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24311) · [LMX adapter: ui.lm2:4185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4185)
 
-  Source: [nuklear.h:3381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3381) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4186)
+  Source: [nuklear.h:3381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3381) · [LMX adapter: ui.lm2:4185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4185) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b6fcbc01b4a3a433).
 
@@ -1899,17 +1899,17 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L3096)
+- [`ui.nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L3095)
 
-  **Call shape [`nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L3096):**
+  **Call shape [`nk_value_float`](../../docs/core_catalog/bindings/ui.lm2#L3095):**
 
   ```lm2
   ui.nuklear\nk_value_float(input_arg1 input_prefix input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:24293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24293) · [LMX adapter: ui.lm2:3087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3087)
+  **Implementation in header:** [nuklear.h:24293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24293) · [LMX adapter: ui.lm2:3086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3086)
 
-  Source: [nuklear.h:3378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3378) · [LMX adapter: ui.lm2:3087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3087) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:3087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3087)
+  Source: [nuklear.h:3378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3378) · [LMX adapter: ui.lm2:3086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3086) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:3086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4e5e2dadefae1841).
 
@@ -1917,17 +1917,17 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L3175)
+- [`ui.nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L3174)
 
-  **Call shape [`nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L3175):**
+  **Call shape [`nk_value_int`](../../docs/core_catalog/bindings/ui.lm2#L3174):**
 
   ```lm2
   ui.nuklear\nk_value_int(input_arg1 input_prefix input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:24283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24283) · [LMX adapter: ui.lm2:3158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3158)
+  **Implementation in header:** [nuklear.h:24283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24283) · [LMX adapter: ui.lm2:3157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3157)
 
-  Source: [nuklear.h:3376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3376) · [LMX adapter: ui.lm2:3158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3158) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:3158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3158)
+  Source: [nuklear.h:3376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3376) · [LMX adapter: ui.lm2:3157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3157) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:3157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a93ded5c6fc6d38c).
 
@@ -1935,17 +1935,17 @@ A plot accepts a sequence of values, while an indicator displays a current value
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L4388)
+- [`ui.nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L4387)
 
-  **Call shape [`nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L4388):**
+  **Call shape [`nk_value_uint`](../../docs/core_catalog/bindings/ui.lm2#L4387):**
 
   ```lm2
   ui.nuklear\nk_value_uint(input_arg1 input_prefix input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:24288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24288) · [LMX adapter: ui.lm2:4379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4379)
+  **Implementation in header:** [nuklear.h:24288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-24288) · [LMX adapter: ui.lm2:4378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4378)
 
-  Source: [nuklear.h:3377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3377) · [LMX adapter: ui.lm2:4379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4379) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4379)
+  Source: [nuklear.h:3377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3377) · [LMX adapter: ui.lm2:4378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4378) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4378)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0c820a467410a3b2).
 
@@ -1970,7 +1970,7 @@ A container opens a selection region and associates it with the current interfac
 | `arg1`, `arg2`, `varargs` | Tooltipf: arg1 is the context, arg2 the format, and varargs its values. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `varargs` | Tooltipf_offset: arg1 is the context, arg2 position, arg3 offset, arg4 the format, and varargs its values. |
 
-- [`ui.nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L2903)
+- [`ui.nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L2902)
 
   **Upstream usage excerpt:**
 
@@ -1992,15 +1992,15 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L2903):**
+  **Call shape [`nk_combo`](../../docs/core_catalog/bindings/ui.lm2#L2902):**
 
   ```lm2
   ui.nuklear\nk_combo(input_arg1 input_items input_count input_selected input_item_height input_size)
   ```
 
-  **Implementation in header:** [nuklear.h:31040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31040) · [LMX adapter: ui.lm2:2889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2889)
+  **Implementation in header:** [nuklear.h:31040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31040) · [LMX adapter: ui.lm2:2888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2888)
 
-  Source: [nuklear.h:3790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3790) · [LMX adapter: ui.lm2:2889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2889) · [overview.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-141)
+  Source: [nuklear.h:3790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3790) · [LMX adapter: ui.lm2:2888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2888) · [overview.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ca90941e8e168346).
 
@@ -2008,7 +2008,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L6192)
+- [`ui.nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L6191)
 
   **Upstream usage excerpt:**
 
@@ -2030,15 +2030,15 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L6192):**
+  **Call shape [`nk_combo_begin_color`](../../docs/core_catalog/bindings/ui.lm2#L6191):**
 
   ```lm2
   ui.nuklear\nk_combo_begin_color(input_arg1 input_color input_size)
   ```
 
-  **Implementation in header:** [nuklear.h:30492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30492) · [LMX adapter: ui.lm2:6182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6182)
+  **Implementation in header:** [nuklear.h:30492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-30492) · [LMX adapter: ui.lm2:6181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6181)
 
-  Source: [nuklear.h:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3805) · [LMX adapter: ui.lm2:6182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6182) · [overview.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-433)
+  Source: [nuklear.h:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3805) · [LMX adapter: ui.lm2:6181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6181) · [overview.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a69e5af71ed344d4).
 
@@ -2046,17 +2046,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L5375)
+- [`ui.nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L5374)
 
-  **Call shape [`nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L5375):**
+  **Call shape [`nk_combo_callback`](../../docs/core_catalog/bindings/ui.lm2#L5374):**
 
   ```lm2
   ui.nuklear\nk_combo_callback(input_arg1 input_item_getter input_userdata input_selected input_count input_item_height input_size)
   ```
 
-  **Implementation in header:** [nuklear.h:31114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31114) · [LMX adapter: ui.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5359)
+  **Implementation in header:** [nuklear.h:31114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31114) · [LMX adapter: ui.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5358)
 
-  Source: [nuklear.h:3793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3793) · [LMX adapter: ui.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5359) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5359)
+  Source: [nuklear.h:3793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3793) · [LMX adapter: ui.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5358) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_42f621e299bda0b9).
 
@@ -2064,7 +2064,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L7969)
+- [`ui.nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L7968)
 
   **Upstream usage excerpt:**
 
@@ -2086,15 +2086,15 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L7969):**
+  **Call shape [`nk_combo_close`](../../docs/core_catalog/bindings/ui.lm2#L7968):**
 
   ```lm2
   ui.nuklear\nk_combo_close(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:31035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31035) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:31035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31035) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3818) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [overview.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-521)
+  Source: [nuklear.h:3818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3818) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [overview.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d30abf6929b573d7).
 
@@ -2102,7 +2102,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L7975)
+- [`ui.nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L7974)
 
   **Upstream usage excerpt:**
 
@@ -2124,15 +2124,15 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L7975):**
+  **Call shape [`nk_combo_end`](../../docs/core_catalog/bindings/ui.lm2#L7974):**
 
   ```lm2
   ui.nuklear\nk_combo_end(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:31031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31031) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:31031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31031) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3819) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [overview.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-444)
+  Source: [nuklear.h:3819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3819) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [overview.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a35b8ffd64cc5f2c).
 
@@ -2140,17 +2140,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L3250)
+- [`ui.nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L3249)
 
-  **Call shape [`nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L3250):**
+  **Call shape [`nk_combo_separator`](../../docs/core_catalog/bindings/ui.lm2#L3249):**
 
   ```lm2
   ui.nuklear\nk_combo_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
   ```
 
-  **Implementation in header:** [nuklear.h:31065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31065) · [LMX adapter: ui.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3235)
+  **Implementation in header:** [nuklear.h:31065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31065) · [LMX adapter: ui.lm2:3234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3234)
 
-  Source: [nuklear.h:3791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3791) · [LMX adapter: ui.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3235) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3235)
+  Source: [nuklear.h:3791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3791) · [LMX adapter: ui.lm2:3234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3234) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:3234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d8e484dd41f90981).
 
@@ -2158,17 +2158,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L2924)
+- [`ui.nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L2923)
 
-  **Call shape [`nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L2924):**
+  **Call shape [`nk_combobox`](../../docs/core_catalog/bindings/ui.lm2#L2923):**
 
   ```lm2
   ui.nuklear\nk_combobox(input_arg1 input_items input_count input_selected input_item_height input_size)
   ```
 
-  **Implementation in header:** [nuklear.h:31141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31141) · [LMX adapter: ui.lm2:2908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2908)
+  **Implementation in header:** [nuklear.h:31141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31141) · [LMX adapter: ui.lm2:2907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2907)
 
-  Source: [nuklear.h:3794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3794) · [LMX adapter: ui.lm2:2908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2908) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:2908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2908)
+  Source: [nuklear.h:3794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3794) · [LMX adapter: ui.lm2:2907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2907) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:2907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_35209b56bf1d7a93).
 
@@ -2176,17 +2176,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L5397)
+- [`ui.nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L5396)
 
-  **Call shape [`nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L5397):**
+  **Call shape [`nk_combobox_callback`](../../docs/core_catalog/bindings/ui.lm2#L5396):**
 
   ```lm2
   ui.nuklear\nk_combobox_callback(input_arg1 input_item_getter input_arg3 input_selected input_count input_item_height input_size)
   ```
 
-  **Implementation in header:** [nuklear.h:31166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31166) · [LMX adapter: ui.lm2:5380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5380)
+  **Implementation in header:** [nuklear.h:31166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31166) · [LMX adapter: ui.lm2:5379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5379)
 
-  Source: [nuklear.h:3797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3797) · [LMX adapter: ui.lm2:5380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5380) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5380)
+  Source: [nuklear.h:3797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3797) · [LMX adapter: ui.lm2:5379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5379) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8557bd3d43426aec).
 
@@ -2194,17 +2194,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L3626)
+- [`ui.nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L3625)
 
-  **Call shape [`nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L3626):**
+  **Call shape [`nk_combobox_separator`](../../docs/core_catalog/bindings/ui.lm2#L3625):**
 
   ```lm2
   ui.nuklear\nk_combobox_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
   ```
 
-  **Implementation in header:** [nuklear.h:31157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31157) · [LMX adapter: ui.lm2:3609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3609)
+  **Implementation in header:** [nuklear.h:31157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31157) · [LMX adapter: ui.lm2:3608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3608)
 
-  Source: [nuklear.h:3796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3796) · [LMX adapter: ui.lm2:3609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3609) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:3609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3609)
+  Source: [nuklear.h:3796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3796) · [LMX adapter: ui.lm2:3608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3608) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:3608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3608)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cbea3c5b0d43875b).
 
@@ -2212,17 +2212,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L4260)
+- [`ui.nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L4259)
 
-  **Call shape [`nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L4260):**
+  **Call shape [`nk_do_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L4259):**
 
   ```lm2
   ui.nuklear\nk_do_tooltip(input_arg1 input_arg2 input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:31285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31285) · [LMX adapter: ui.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4251)
+  **Implementation in header:** [nuklear.h:31285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31285) · [LMX adapter: ui.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4250)
 
-  Source: [nuklear.h:3841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3841) · [LMX adapter: ui.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4251) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4251)
+  Source: [nuklear.h:3841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3841) · [LMX adapter: ui.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4250) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c33651fc4f5b146f).
 
@@ -2230,7 +2230,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4313)
+- [`ui.nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4312)
 
   **Upstream usage excerpt:**
 
@@ -2252,15 +2252,15 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4313):**
+  **Call shape [`nk_do_tooltip_delay`](../../docs/core_catalog/bindings/ui.lm2#L4312):**
 
   ```lm2
   ui.nuklear\nk_do_tooltip_delay(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
-  **Implementation in header:** [nuklear.h:31298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31298) · [LMX adapter: ui.lm2:4302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4302)
+  **Implementation in header:** [nuklear.h:31298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31298) · [LMX adapter: ui.lm2:4301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4301)
 
-  Source: [nuklear.h:3842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3842) · [LMX adapter: ui.lm2:4302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4302) · [overview.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-887)
+  Source: [nuklear.h:3842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3842) · [LMX adapter: ui.lm2:4301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4301) · [overview.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-887)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_03820609ff2f353d).
 
@@ -2268,7 +2268,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L4331)
+- [`ui.nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L4330)
 
   **Upstream usage excerpt:**
 
@@ -2290,15 +2290,15 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L4331):**
+  **Call shape [`nk_do_tooltip_delay_clicked`](../../docs/core_catalog/bindings/ui.lm2#L4330):**
 
   ```lm2
   ui.nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_timer input_arg5)
   ```
 
-  **Implementation in header:** [nuklear.h:31312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31312) · [LMX adapter: ui.lm2:4318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4318)
+  **Implementation in header:** [nuklear.h:31312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31312) · [LMX adapter: ui.lm2:4317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4317)
 
-  Source: [nuklear.h:3843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3843) · [LMX adapter: ui.lm2:4318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4318) · [overview.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-899)
+  Source: [nuklear.h:3843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3843) · [LMX adapter: ui.lm2:4317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4317) · [overview.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-899)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_31de100e81900ee8).
 
@@ -2306,17 +2306,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L8073)
+- [`ui.nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L8072)
 
-  **Call shape [`nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L8073):**
+  **Call shape [`nk_menu_close`](../../docs/core_catalog/bindings/ui.lm2#L8072):**
 
   ```lm2
   ui.nuklear\nk_menu_close(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:22238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22238) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:22238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22238) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3874) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  Source: [nuklear.h:3874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3874) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3df82973286b0ac0).
 
@@ -2324,7 +2324,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L8079)
+- [`ui.nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L8078)
 
   **Upstream usage excerpt:**
 
@@ -2346,7 +2346,7 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L8079):**
+  **Call shape [`nk_menu_end`](../../docs/core_catalog/bindings/ui.lm2#L8078):**
 
   ```lm2
   ui.nuklear\nk_menu_end(input_arg1)
@@ -2365,9 +2365,9 @@ A container opens a selection region and associates it with the current interfac
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  **Implementation in header:** [nuklear.h:22243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22243) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:22243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22243) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3875) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [overview.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-59)
+  Source: [nuklear.h:3875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3875) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [overview.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3009e3ae6440a38c).
 
@@ -2375,7 +2375,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L8085)
+- [`ui.nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L8084)
 
   **Upstream usage excerpt:**
 
@@ -2397,15 +2397,15 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L8085):**
+  **Call shape [`nk_menubar_begin`](../../docs/core_catalog/bindings/ui.lm2#L8084):**
 
   ```lm2
   ui.nuklear\nk_menubar_begin(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:21960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21960) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:21960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21960) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3858) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [overview.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-41)
+  Source: [nuklear.h:3858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3858) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [overview.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-41)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3baf14e597a549af).
 
@@ -2413,7 +2413,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L8091)
+- [`ui.nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L8090)
 
   **Upstream usage excerpt:**
 
@@ -2435,15 +2435,15 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L8091):**
+  **Call shape [`nk_menubar_end`](../../docs/core_catalog/bindings/ui.lm2#L8090):**
 
   ```lm2
   ui.nuklear\nk_menubar_end(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:21997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21997) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:21997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21997) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3859) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [overview.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-118)
+  Source: [nuklear.h:3859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3859) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [overview.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2b6f6c2b1ebb6941).
 
@@ -2451,7 +2451,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L2809)
+- [`ui.nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L2808)
 
   **Upstream usage excerpt:**
 
@@ -2473,15 +2473,15 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L2809):**
+  **Call shape [`nk_tooltip`](../../docs/core_catalog/bindings/ui.lm2#L2808):**
 
   ```lm2
   ui.nuklear\nk_tooltip(input_arg1 input_arg2)
   ```
 
-  **Implementation in header:** [nuklear.h:31359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31359) · [LMX adapter: ui.lm2:2795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2795)
+  **Implementation in header:** [nuklear.h:31359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31359) · [LMX adapter: ui.lm2:2794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2794)
 
-  Source: [nuklear.h:3839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3839) · [LMX adapter: ui.lm2:2795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2795) · [overview.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-882)
+  Source: [nuklear.h:3839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3839) · [LMX adapter: ui.lm2:2794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2794) · [overview.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-882)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_050a942ddf9b75c0).
 
@@ -2489,17 +2489,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L5140)
+- [`ui.nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L5139)
 
-  **Call shape [`nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L5140):**
+  **Call shape [`nk_tooltip_begin`](../../docs/core_catalog/bindings/ui.lm2#L5139):**
 
   ```lm2
   ui.nuklear\nk_tooltip_begin(input_arg1 input_width)
   ```
 
-  **Implementation in header:** [nuklear.h:31184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31184) · [LMX adapter: ui.lm2:5132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5132)
+  **Implementation in header:** [nuklear.h:31184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31184) · [LMX adapter: ui.lm2:5131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5131)
 
-  Source: [nuklear.h:3850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3850) · [LMX adapter: ui.lm2:5132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5132) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5132)
+  Source: [nuklear.h:3850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3850) · [LMX adapter: ui.lm2:5131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5131) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_24b33a5b77607f00).
 
@@ -2507,17 +2507,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L5170)
+- [`ui.nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L5169)
 
-  **Call shape [`nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L5170):**
+  **Call shape [`nk_tooltip_begin_offset`](../../docs/core_catalog/bindings/ui.lm2#L5169):**
 
   ```lm2
   ui.nuklear\nk_tooltip_begin_offset(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
-  **Implementation in header:** [nuklear.h:31191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31191) · [LMX adapter: ui.lm2:5158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5158)
+  **Implementation in header:** [nuklear.h:31191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31191) · [LMX adapter: ui.lm2:5157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5157)
 
-  Source: [nuklear.h:3851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3851) · [LMX adapter: ui.lm2:5158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5158) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5158)
+  Source: [nuklear.h:3851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3851) · [LMX adapter: ui.lm2:5157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5157) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6c42ef2bcd1775c5).
 
@@ -2525,17 +2525,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L8127)
+- [`ui.nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L8126)
 
-  **Call shape [`nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L8127):**
+  **Call shape [`nk_tooltip_end`](../../docs/core_catalog/bindings/ui.lm2#L8126):**
 
   ```lm2
   ui.nuklear\nk_tooltip_end(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:31271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31271) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  **Implementation in header:** [nuklear.h:31271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31271) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
-  Source: [nuklear.h:3852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3852) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
+  Source: [nuklear.h:3852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3852) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5c1dfa34906a8fb).
 
@@ -2543,7 +2543,7 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L3082)
+- [`ui.nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L3081)
 
   **Upstream usage excerpt:**
 
@@ -2565,15 +2565,15 @@ A container opens a selection region and associates it with the current interfac
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L3082):**
+  **Call shape [`nk_tooltip_offset`](../../docs/core_catalog/bindings/ui.lm2#L3081):**
 
   ```lm2
   ui.nuklear\nk_tooltip_offset(input_ctx input_text input_position input_offset)
   ```
 
-  **Implementation in header:** [nuklear.h:31321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31321) · [LMX adapter: ui.lm2:3072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3072)
+  **Implementation in header:** [nuklear.h:31321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31321) · [LMX adapter: ui.lm2:3071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3071)
 
-  Source: [nuklear.h:3840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3840) · [LMX adapter: ui.lm2:3072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3072) · [overview.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-906)
+  Source: [nuklear.h:3840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3840) · [LMX adapter: ui.lm2:3071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-3071) · [overview.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-906)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6c0a3b5f6601844a).
 
@@ -2629,17 +2629,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L5607)
+- [`ui.nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L5606)
 
-  **Call shape [`nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L5607):**
+  **Call shape [`nk_tooltipfv`](../../docs/core_catalog/bindings/ui.lm2#L5606):**
 
   ```lm2
   ui.nuklear\nk_tooltipfv(input_arg1 input_arg2 input_arg3)
   ```
 
-  **Implementation in header:** [nuklear.h:31389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31389) · [LMX adapter: ui.lm2:5590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5590)
+  **Implementation in header:** [nuklear.h:31389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31389) · [LMX adapter: ui.lm2:5589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5589)
 
-  Source: [nuklear.h:3846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3846) · [LMX adapter: ui.lm2:5590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5590) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5590)
+  Source: [nuklear.h:3846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3846) · [LMX adapter: ui.lm2:5589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5589) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a08c719a748a7a68).
 
@@ -2647,17 +2647,17 @@ A container opens a selection region and associates it with the current interfac
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui.nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L4910)
+- [`ui.nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L4909)
 
-  **Call shape [`nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L4910):**
+  **Call shape [`nk_tooltipfv_offset`](../../docs/core_catalog/bindings/ui.lm2#L4909):**
 
   ```lm2
   ui.nuklear\nk_tooltipfv_offset(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
-  **Implementation in header:** [nuklear.h:31382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31382) · [LMX adapter: ui.lm2:4897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4897)
+  **Implementation in header:** [nuklear.h:31382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-31382) · [LMX adapter: ui.lm2:4896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4896)
 
-  Source: [nuklear.h:3848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3848) · [LMX adapter: ui.lm2:4897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4897) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4897)
+  Source: [nuklear.h:3848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3848) · [LMX adapter: ui.lm2:4896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4896) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:4896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4896)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4d756c1bd6accc83).
 

@@ -53,7 +53,7 @@ nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_f
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`nsgif_create`](../image.lm2#L64405):**
+**Форма вызова [`nsgif_create`](../image.lm2#L64404):**
 
 ```lm2
 image.libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
@@ -68,7 +68,7 @@ image.libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
 
 **Реализация C:** [gif.c:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1492)
 
-Источник: [gif.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1491) · [nsgif.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-251) · [LMX adapter: image.lm2:64394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64394) · [nsgif.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-260) · [LMX adapter: image.lm2:64394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64394)
+Источник: [gif.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1491) · [nsgif.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-251) · [LMX adapter: image.lm2:64393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64393) · [nsgif.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-260) · [LMX adapter: image.lm2:64393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64393)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -90,7 +90,7 @@ void nsgif_data_complete ( nsgif_t * gif )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nsgif_data_complete`](../image.lm2#L64559):**
+**Форма вызова [`nsgif_data_complete`](../image.lm2#L64558):**
 
 ```lm2
 image.libnsgif\nsgif_data_complete(input_gif)
@@ -109,7 +109,7 @@ image.libnsgif\nsgif_data_complete(input_gif)
 
 **Реализация C:** [gif.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1767)
 
-Источник: [gif.c:1766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1766) · [nsgif.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-306) · [LMX adapter: image.lm2:64554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64554) · [nsgif.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-321) · [LMX adapter: image.lm2:64554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64554)
+Источник: [gif.c:1766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1766) · [nsgif.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-306) · [LMX adapter: image.lm2:64553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64553) · [nsgif.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-321) · [LMX adapter: image.lm2:64553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64553)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -135,7 +135,7 @@ nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`nsgif_data_scan`](../image.lm2#L64484):**
+**Форма вызова [`nsgif_data_scan`](../image.lm2#L64483):**
 
 ```lm2
 image.libnsgif\nsgif_data_scan(input_gif input_size input_data)
@@ -164,7 +164,7 @@ image.libnsgif\nsgif_data_scan(input_gif input_size input_data)
 
 **Реализация C:** [gif.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1612)
 
-Источник: [gif.c:1611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1611) · [nsgif.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-272) · [LMX adapter: image.lm2:64473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64473) · [nsgif.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-301) · [LMX adapter: image.lm2:64473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64473)
+Источник: [gif.c:1611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1611) · [nsgif.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-272) · [LMX adapter: image.lm2:64472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64472) · [nsgif.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-301) · [LMX adapter: image.lm2:64472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64472)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -186,7 +186,7 @@ void nsgif_destroy ( nsgif_t * gif )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nsgif_destroy`](../image.lm2#L64565):**
+**Форма вызова [`nsgif_destroy`](../image.lm2#L64564):**
 
 ```lm2
 image.libnsgif\nsgif_destroy(input_gif)
@@ -201,7 +201,7 @@ image.libnsgif\nsgif_destroy(input_gif)
 
 **Реализация C:** [gif.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1387)
 
-Источник: [gif.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1386) · [nsgif.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-265) · [LMX adapter: image.lm2:64554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64554) · [nsgif.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-270) · [LMX adapter: image.lm2:64554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64554)
+Источник: [gif.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1386) · [nsgif.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-265) · [LMX adapter: image.lm2:64553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64553) · [nsgif.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-270) · [LMX adapter: image.lm2:64553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64553)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -227,7 +227,7 @@ nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`nsgif_frame_decode`](../image.lm2#L64514):**
+**Форма вызова [`nsgif_frame_decode`](../image.lm2#L64513):**
 
 ```lm2
 image.libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
@@ -242,7 +242,7 @@ image.libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
 
 **Реализация C:** [gif.c:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1951)
 
-Источник: [gif.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1950) · [nsgif.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-348) · [LMX adapter: image.lm2:64502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64502) · [nsgif.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-358) · [LMX adapter: image.lm2:64502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64502)
+Источник: [gif.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1950) · [nsgif.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-348) · [LMX adapter: image.lm2:64501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64501) · [nsgif.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-358) · [LMX adapter: image.lm2:64501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64501)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -260,19 +260,19 @@ include: "fixtures/more_data_nsgif_frame.lm3"
 NsgifFrame:
     return: int
     run:
-        NsGifNative\BitmapCallbacks: callbacks := NsGifNative.bitmapCallbacks()
+        netsurf_extra_libnsgif.BitmapCallbacks: callbacks := netsurf_extra_libnsgif.bitmapCallbacks()
         decoder :@image.libnsgif\nsgif_t
         bitmap :@image.libnsgif\nsgif_bitmap_t
-        Standard\assert(image.nsgif_create(@callbacks, NsGifNative.NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative.NSGIF_OK())
-        Standard\assert(image.nsgif_data_scan(decoder, 35, @(GifFrameFixture\bytes[0])) = NsGifNative.NSGIF_OK())
+        standard.assert(image.nsgif_create(@callbacks, netsurf_extra_libnsgif.NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = netsurf_extra_libnsgif.NSGIF_OK())
+        standard.assert(image.nsgif_data_scan(decoder, 35, @(more_data_nsgif_frame.GifFrameFixture\bytes[0])) = netsurf_extra_libnsgif.NSGIF_OK())
         image.nsgif_data_complete(decoder)
         const: info :@image.libnsgif\nsgif_info_t image.nsgif_get_info(decoder)
-        Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
-        Standard\assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative.NSGIF_OK())
-        pixel :@uint8_t NsGifNative.pixelBuffer(bitmap)
-        Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+        standard.assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
+        standard.assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = netsurf_extra_libnsgif.NSGIF_OK())
+        pixel :@uint8_t netsurf_extra_libnsgif.pixelBuffer(bitmap)
+        standard.assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
         image.nsgif_destroy(decoder)
-        Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
+        standard.puts("GIF frame 0: RGBA 255, 0, 0, 255")
         return: 0
 ```
 
@@ -303,7 +303,7 @@ nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`nsgif_frame_prepare`](../image.lm2#L64468):**
+**Форма вызова [`nsgif_frame_prepare`](../image.lm2#L64467):**
 
 ```lm2
 image.libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
@@ -322,7 +322,7 @@ image.libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_fra
 
 **Реализация C:** [gif.c:1877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1877)
 
-Источник: [gif.c:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1876) · [nsgif.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-324) · [LMX adapter: image.lm2:64456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64456) · [nsgif.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-342) · [LMX adapter: image.lm2:64456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64456)
+Источник: [gif.c:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1876) · [nsgif.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-324) · [LMX adapter: image.lm2:64455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64455) · [nsgif.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-342) · [LMX adapter: image.lm2:64455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64455)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -347,7 +347,7 @@ const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t
 
 **Результат:** Информация о frame gif или NULL в случае ошибки.
 
-**Форма вызова [`nsgif_get_frame_info`](../image.lm2#L64419):**
+**Форма вызова [`nsgif_get_frame_info`](../image.lm2#L64418):**
 
 ```lm2
 image.libnsgif\nsgif_get_frame_info(input_gif input_frame)
@@ -362,7 +362,7 @@ image.libnsgif\nsgif_get_frame_info(input_gif input_frame)
 
 **Реализация C:** [gif.c:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1994)
 
-Источник: [gif.c:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1993) · [nsgif.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-452) · [LMX adapter: image.lm2:64410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64410) · [nsgif.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-460) · [LMX adapter: image.lm2:64410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64410)
+Источник: [gif.c:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1993) · [nsgif.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-452) · [LMX adapter: image.lm2:64409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64409) · [nsgif.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-460) · [LMX adapter: image.lm2:64409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64409)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -386,7 +386,7 @@ const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
 
 **Результат:** Информация о gif или NULL в случае ошибки.
 
-**Форма вызова [`nsgif_get_info`](../image.lm2#L64538):**
+**Форма вызова [`nsgif_get_info`](../image.lm2#L64537):**
 
 ```lm2
 image.libnsgif\nsgif_get_info(input_gif)
@@ -401,7 +401,7 @@ image.libnsgif\nsgif_get_info(input_gif)
 
 **Реализация C:** [gif.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1988)
 
-Источник: [gif.c:1987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1987) · [nsgif.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-443) · [LMX adapter: image.lm2:64531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64531) · [nsgif.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-450) · [LMX adapter: image.lm2:64531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64531)
+Источник: [gif.c:1987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1987) · [nsgif.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-443) · [LMX adapter: image.lm2:64530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64530) · [nsgif.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-450) · [LMX adapter: image.lm2:64530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64530)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -425,7 +425,7 @@ void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COL
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nsgif_global_palette`](../image.lm2#L64433):**
+**Форма вызова [`nsgif_global_palette`](../image.lm2#L64432):**
 
 ```lm2
 image.libnsgif\nsgif_global_palette(input_gif input_table input_entries)
@@ -444,7 +444,7 @@ image.libnsgif\nsgif_global_palette(input_gif input_table input_entries)
 
 **Реализация C:** [gif.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2006)
 
-Источник: [gif.c:2005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2005) · [nsgif.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-464) · [LMX adapter: image.lm2:64424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64424) · [nsgif.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-476) · [LMX adapter: image.lm2:64424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64424)
+Источник: [gif.c:2005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2005) · [nsgif.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-464) · [LMX adapter: image.lm2:64423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64423) · [nsgif.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-476) · [LMX adapter: image.lm2:64423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64423)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -471,7 +471,7 @@ bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table
 
 **Результат:** true, если возвращается палитра, в противном случае — false.
 
-**Форма вызова [`nsgif_local_palette`](../image.lm2#L64451):**
+**Форма вызова [`nsgif_local_palette`](../image.lm2#L64450):**
 
 ```lm2
 image.libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
@@ -491,7 +491,7 @@ image.libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entri
 
 **Реализация C:** [gif.c:2018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2018)
 
-Источник: [gif.c:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2017) · [nsgif.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-481) · [LMX adapter: image.lm2:64438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64438) · [nsgif.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-495) · [LMX adapter: image.lm2:64438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64438)
+Источник: [gif.c:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2017) · [nsgif.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-481) · [LMX adapter: image.lm2:64437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64437) · [nsgif.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-495) · [LMX adapter: image.lm2:64437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64437)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -515,7 +515,7 @@ nsgif_error nsgif_reset ( nsgif_t * gif )
 
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`nsgif_reset`](../image.lm2#L64550):**
+**Форма вызова [`nsgif_reset`](../image.lm2#L64549):**
 
 ```lm2
 image.libnsgif\nsgif_reset(input_gif)
@@ -530,7 +530,7 @@ image.libnsgif\nsgif_reset(input_gif)
 
 **Реализация C:** [gif.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1867)
 
-Источник: [nsgif.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-363) · [LMX adapter: image.lm2:64543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64543) · [nsgif.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-375) · [LMX adapter: image.lm2:64543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64543)
+Источник: [nsgif.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-363) · [LMX adapter: image.lm2:64542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64542) · [nsgif.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-375) · [LMX adapter: image.lm2:64542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64542)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -554,7 +554,7 @@ void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nsgif_set_frame_delay_behaviour`](../image.lm2#L64497):**
+**Форма вызова [`nsgif_set_frame_delay_behaviour`](../image.lm2#L64496):**
 
 ```lm2
 image.libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
@@ -577,7 +577,7 @@ image.libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_d
 
 **Реализация C:** [gif.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1518)
 
-Источник: [gif.c:1517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1517) · [nsgif.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-501) · [LMX adapter: image.lm2:64489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64489) · [nsgif.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-527) · [LMX adapter: image.lm2:64489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64489)
+Источник: [gif.c:1517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1517) · [nsgif.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-501) · [LMX adapter: image.lm2:64488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64488) · [nsgif.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-527) · [LMX adapter: image.lm2:64488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64488)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -601,7 +601,7 @@ const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
 
 **Результат:** Строковое представление данного method утилизации.
 
-**Форма вызова [`nsgif_str_disposal`](../image.lm2#L64389):**
+**Форма вызова [`nsgif_str_disposal`](../image.lm2#L64388):**
 
 ```lm2
 image.libnsgif\nsgif_str_disposal(input_disposal)
@@ -616,7 +616,7 @@ image.libnsgif\nsgif_str_disposal(input_disposal)
 
 **Реализация C:** [gif.c:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2065)
 
-Источник: [gif.c:2064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2064) · [nsgif.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-414) · [LMX adapter: image.lm2:64382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64382) · [nsgif.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-420) · [LMX adapter: image.lm2:64382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64382)
+Источник: [gif.c:2064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2064) · [nsgif.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-414) · [LMX adapter: image.lm2:64381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64381) · [nsgif.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-420) · [LMX adapter: image.lm2:64381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64381)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -640,7 +640,7 @@ const char * nsgif_strerror ( nsgif_error err )
 
 **Результат:** Строковое представление данного error code.
 
-**Форма вызова [`nsgif_strerror`](../image.lm2#L64526):**
+**Форма вызова [`nsgif_strerror`](../image.lm2#L64525):**
 
 ```lm2
 image.libnsgif\nsgif_strerror(input_err)
@@ -655,6 +655,6 @@ image.libnsgif\nsgif_strerror(input_err)
 
 **Реализация C:** [gif.c:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2043)
 
-Источник: [gif.c:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2042) · [nsgif.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-243) · [LMX adapter: image.lm2:64519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64519) · [nsgif.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-249) · [LMX adapter: image.lm2:64519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64519)
+Источник: [gif.c:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2042) · [nsgif.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-243) · [LMX adapter: image.lm2:64518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64518) · [nsgif.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-249) · [LMX adapter: image.lm2:64518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64518)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)

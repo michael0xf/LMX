@@ -6,17 +6,17 @@ include: "fixtures/more_data_nsgif_frame.lm3"
 NsgifFrame:
     return: int
     run:
-        NsGifNative\BitmapCallbacks: callbacks := NsGifNative.bitmapCallbacks()
+        netsurf_extra_libnsgif.BitmapCallbacks: callbacks := netsurf_extra_libnsgif.bitmapCallbacks()
         decoder :@image.libnsgif\nsgif_t
         bitmap :@image.libnsgif\nsgif_bitmap_t
-        Standard\assert(image.nsgif_create(@callbacks, NsGifNative.NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = NsGifNative.NSGIF_OK())
-        Standard\assert(image.nsgif_data_scan(decoder, 35, @(GifFrameFixture\bytes[0])) = NsGifNative.NSGIF_OK())
+        standard.assert(image.nsgif_create(@callbacks, netsurf_extra_libnsgif.NSGIF_BITMAP_FMT_R8G8B8A8(), @decoder) = netsurf_extra_libnsgif.NSGIF_OK())
+        standard.assert(image.nsgif_data_scan(decoder, 35, @(more_data_nsgif_frame.GifFrameFixture\bytes[0])) = netsurf_extra_libnsgif.NSGIF_OK())
         image.nsgif_data_complete(decoder)
         const: info :@image.libnsgif\nsgif_info_t image.nsgif_get_info(decoder)
-        Standard\assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
-        Standard\assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = NsGifNative.NSGIF_OK())
-        pixel :@uint8_t NsGifNative.pixelBuffer(bitmap)
-        Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
+        standard.assert(info != 0 && info\width = 1 && info\height = 1 && info\frame_count = 1)
+        standard.assert(image.nsgif_frame_decode(decoder, 0, @bitmap) = netsurf_extra_libnsgif.NSGIF_OK())
+        pixel :@uint8_t netsurf_extra_libnsgif.pixelBuffer(bitmap)
+        standard.assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
         image.nsgif_destroy(decoder)
-        Standard\puts("GIF frame 0: RGBA 255, 0, 0, 255")
+        standard.puts("GIF frame 0: RGBA 255, 0, 0, 255")
         return: 0

@@ -8,11 +8,11 @@ RyuDecimal:
         int:
             priceLength := text.d2fixed_buffered_n(12.5, 2, @price[0])
             smallLength := text.d2s_buffered_n(0.000000125, @small[0])
-        Standard\assert(priceLength > 0 && priceLength < 32)
-        Standard\assert(smallLength > 0 && smallLength < 32)
+        standard.assert(priceLength > 0 && priceLength < 32)
+        standard.assert(smallLength > 0 && smallLength < 32)
         price[priceLength] := 0
         small[smallLength] := 0
-        Standard\assert(Standard\strcmp(@price[0], "12.50") = 0)
-        Standard\assert(Standard\strcmp(@small[0], "1.25E-7") = 0)
-        Standard\puts("price 12.50; small 1.25E-7")
+        standard.assert(standard.strcmp(@price[0], "12.50") = 0)
+        standard.assert(standard.strcmp(@small[0], "1.25E-7") = 0)
+        standard.puts("price 12.50; small 1.25E-7")
         return: 0

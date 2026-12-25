@@ -135,24 +135,12 @@ def render_retained(projection, helps, choices, priorities):
         at(path.rsplit("\\", 1)[0])["after"].append(adapters.alias_source_line(path, alias))
     projection["old_routes"], projection["legacy_paths"] = adapters.binding_routes(entries, unavailable)
 
-    def render(name, current, depth, lines):
-        indent = "    " * depth
-        lines.extend(indent + value for value in current["before"])
-        lines.append(indent + name + ":")
-        lines.extend(indent + "    " + value for value in adapters.grouped_fields(current["data"] or []))
-        lines.extend(indent + "    " + value for value in (current["code"] or []))
-        for child, value in sorted(current["children"].items()):
-            render(child, value, depth + 1, lines)
-        lines.extend(indent + "    " + value for value in adapters.compact_aliases(current["after"]))
-
     outputs = {}
     for top, value in sorted(tree["children"].items()):
-        lines = ["include: " + catalog.q(header) for header in sorted(headers[top])] + [""]
-        render(top, value, 0, lines)
-        content = catalog.explicit_cuts("\n".join(lines) + "\n")
+        content = adapters.render_package(value, headers[top])
         name = "bindings/" + top + ".lm2"
         outputs[name] = content.encode()
-        locations = adapters.source_locations(content)
+        locations = adapters.source_locations(content, name)
         for row in entries.values():
             if row["adapter_file"] != name:
                 continue
@@ -183,7 +171,9 @@ def prepare(root):
         if original["generated_files"].get(name) != digest(data):
             raise ValueError("Native source differs from its retained hash: " + name)
         lines = data.decode().splitlines()
-        locations = adapters.source_locations(data.decode())
+        # Validate the previous wrapped edition as well on its first refresh.
+        prefix = None if Path(name).stem + ":" in lines else name
+        locations = adapters.source_locations(data.decode(), prefix)
         for row in original["entries"].values():
             if row["adapter_file"] != name:
                 continue

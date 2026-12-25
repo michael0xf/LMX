@@ -637,9 +637,15 @@ def alias_rows(text):
             yield line
 
 
-def source_locations(text):
-    """Index the generator's restricted declaration forms after normalization."""
-    stack, locations = [], {}
+def source_locations(text, filename=None):
+    """Index a file's fields by logical route without adding a source line.
+
+    The file supplies the first component. The internal index uses a backslash
+    between every component, including the implicit first one. Fragments
+    without a file (for example extracted DATA) have no implicit prefix.
+    """
+    stack = [(-1, Path(filename).stem)] if filename else []
+    locations = {}
     for number, line in enumerate(alias_rows(text), 1):
         if not line.strip() or line.lstrip().startswith(("#", "---")):
             continue
@@ -908,6 +914,24 @@ def retained_native(entry, previous):
     return result
 
 
+def render_package(value, headers):
+    """Emit fields directly in the file. Both binding publishers use this."""
+    lines = ["include: " + catalog.q(h) for h in sorted(headers)] + [""]
+
+    def fields(current, depth):
+        indent = "    " * depth
+        lines.extend(indent + field for field in grouped_fields(current["data"] or []))
+        lines.extend(indent + code for code in current["code"] or [])
+        for name, child in sorted(current["children"].items()):
+            lines.extend(indent + comment for comment in child["before"])
+            lines.append(indent + name + ":")
+            fields(child, depth + 1)
+        lines.extend(indent + line for line in compact_aliases(current["after"]))
+
+    fields(value, 0)
+    return catalog.explicit_cuts("\n".join(lines) + "\n")
+
+
 def grouped_sources(root, components, plans_by_component, project=None, *, retained_only=False):
     """One ordinary native wrapper per admitted fixed source declaration."""
     from method_help import MethodHelp, RetainedMethodHelp, enrich_binding_contracts
@@ -1060,25 +1084,11 @@ def grouped_sources(root, components, plans_by_component, project=None, *, retai
     old_routes, legacy_paths = binding_routes(index, unavailable)
 
     outputs = {}
-    def render(name, current, depth, lines):
-        indent = "    " * depth
-        lines.extend(indent + value for value in current["before"])
-        lines.append(indent + name + ":")
-        lines.extend(indent + "    " + value for value in grouped_fields(current["data"] or []))
-        if current["code"] is not None:
-            lines.extend(indent + "    " + value for value in current["code"])
-        for child, value in sorted(current["children"].items()):
-            render(child, value, depth + 1, lines)
-        lines.extend(indent + "    " + value for value in compact_aliases(current["after"]))
-
     for top, value in sorted(tree["children"].items()):
-        lines = ["include: " + catalog.q(h) for h in sorted(headers[top])]
-        lines.append("")
-        render(top, value, 0, lines)
-        text = catalog.explicit_cuts("\n".join(lines) + "\n")
+        text = render_package(value, headers[top])
         filename = "bindings/" + top + ".lm2"
         outputs[filename] = text
-        locations = source_locations(text)
+        locations = source_locations(text, filename)
         for row in index.values():
             if row["adapter_file"] != filename:
                 continue

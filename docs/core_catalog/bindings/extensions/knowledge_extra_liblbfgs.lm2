@@ -2,18 +2,17 @@
 include: "../math.lm2"
 include: "../../examples/more_science_quadratic_objective.h"
 
-LbfgsNative:
-    SuccessCall:
-        return: int
-        run:
-            return: c.LBFGS_SUCCESS
-    ---
-    SuccessCallSignature :: SuccessCall
-    success :@SuccessCallSignature @(SuccessCall\run)
-    QuadraticObjectiveCall:
-        return: math\optimize\liblbfgs\lbfgs_evaluate_t
-        run:
-            return: c.more_science_quadratic_objective
-    ---
-    QuadraticObjectiveCallSignature :: QuadraticObjectiveCall
-    quadraticObjective :@QuadraticObjectiveCallSignature @(QuadraticObjectiveCall\run)
+SuccessCall:
+    return: int
+    run:
+        return: c.LBFGS_SUCCESS
+---
+SuccessCallSignature :: SuccessCall
+success :@SuccessCallSignature @(SuccessCall\run)
+QuadraticObjectiveCall:
+    return: math.optimize\liblbfgs\lbfgs_evaluate_t
+    run:
+        return: c.more_science_quadratic_objective
+---
+QuadraticObjectiveCallSignature :: QuadraticObjectiveCall
+quadraticObjective :@QuadraticObjectiveCallSignature @(QuadraticObjectiveCall\run)

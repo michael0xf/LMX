@@ -53,13 +53,13 @@ i32 abs ( i32 a )
 
 **Нативный результат:** `i32`.
 
-**Форма вызова [`abs`](../video.lm2#L17):**
+**Форма вызова [`abs`](../video.lm2#L16):**
 
 ```lm2
 video.h264bsd\abs(input_a)
 ```
 
-Источник: [h264bsd_util.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-178) · [LMX adapter: video.lm2:12](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-12)
+Источник: [h264bsd_util.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-178) · [LMX adapter: video.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-11)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -83,13 +83,13 @@ i32 clip ( i32 x , i32 y , i32 z )
 
 **Нативный результат:** `i32`.
 
-**Форма вызова [`clip`](../video.lm2#L28):**
+**Форма вызова [`clip`](../video.lm2#L27):**
 
 ```lm2
 video.h264bsd\clip(input_x input_y input_z)
 ```
 
-Источник: [h264bsd_util.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-179) · [LMX adapter: video.lm2:21](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-21)
+Источник: [h264bsd_util.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-179) · [LMX adapter: video.lm2:20](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-20)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -117,7 +117,7 @@ u32 h264bsdActivateParamSets ( storage_t * pStorage , u32 ppsId , u32 isIdr )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdActivateParamSets`](../video.lm2#L680):**
+**Форма вызова [`h264bsdActivateParamSets`](../video.lm2#L679):**
 
 ```lm2
 video.h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
@@ -144,7 +144,7 @@ isIdr           , указывающий, является ли изображе
 
 **Реализация C:** [h264bsd_storage.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-297)
 
-Источник: [h264bsd_storage.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-265) · [h264bsd_storage.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-164) · [LMX adapter: video.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-667)
+Источник: [h264bsd_storage.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-265) · [h264bsd_storage.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-164) · [LMX adapter: video.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-666)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -194,7 +194,7 @@ u8 * h264bsdAllocateDpbImage ( dpbStorage_t * dpb )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdAllocateDpbImage`](../video.lm2#L1452):**
+**Форма вызова [`h264bsdAllocateDpbImage`](../video.lm2#L1451):**
 
 ```lm2
 video.h264bsd\h264bsdAllocateDpbImage(input_dpb)
@@ -212,7 +212,7 @@ function выделения memory для изображения. Эта functio
 
 **Реализация C:** [h264bsd_dpb.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-878)
 
-Источник: [h264bsd_dpb.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-863) · [h264bsd_dpb.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-120) · [LMX adapter: video.lm2:1444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1444)
+Источник: [h264bsd_dpb.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-863) · [h264bsd_dpb.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-120) · [LMX adapter: video.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1443)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -241,7 +241,7 @@ u32 h264bsdCheckAccessUnitBoundary ( strmData_t * strm , nalUnit_t * nuNext , st
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L770):**
+**Форма вызова [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L769):**
 
 ```lm2
 video.h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
@@ -275,7 +275,7 @@ accessUnitBoundaryFlag здесь сохраняется результат, TRU
 
 **Реализация C:** [h264bsd_storage.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-626)
 
-Источник: [h264bsd_storage.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-591) · [h264bsd_storage.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-168) · [LMX adapter: video.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-756)
+Источник: [h264bsd_storage.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-591) · [h264bsd_storage.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-168) · [LMX adapter: video.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-755)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -305,7 +305,7 @@ u32 h264bsdCheckDeltaPicOrderCnt ( strmData_t * pStrmData , seqParamSet_t * pSeq
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L860):**
+**Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L859):**
 
 ```lm2
 video.h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
@@ -332,7 +332,7 @@ nalUnitType             type текущего модуля NAL picOrderPresentFl
 
 **Реализация C:** [h264bsd_slice_header.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1158)
 
-Источник: [h264bsd_slice_header.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1132) · [h264bsd_slice_header.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-166) · [LMX adapter: video.lm2:843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-843)
+Источник: [h264bsd_slice_header.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1132) · [h264bsd_slice_header.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-166) · [LMX adapter: video.lm2:842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-842)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -361,7 +361,7 @@ u32 h264bsdCheckDeltaPicOrderCntBottom ( strmData_t * pStrmData , seqParamSet_t 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L819):**
+**Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L818):**
 
 ```lm2
 video.h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
@@ -387,7 +387,7 @@ nalUnitType      текущего модуля NAL.
 
 **Реализация C:** [h264bsd_slice_header.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1051)
 
-Источник: [h264bsd_slice_header.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1027) · [h264bsd_slice_header.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-160) · [LMX adapter: video.lm2:805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-805)
+Источник: [h264bsd_slice_header.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1027) · [h264bsd_slice_header.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-160) · [LMX adapter: video.lm2:804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-804)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -415,7 +415,7 @@ u32 h264bsdCheckFrameNum ( strmData_t * pStrmData , u32 maxFrameNum , u32 * fram
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckFrameNum`](../video.lm2#L1079):**
+**Форма вызова [`h264bsdCheckFrameNum`](../video.lm2#L1078):**
 
 ```lm2
 video.h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
@@ -439,7 +439,7 @@ pStrmData pointer на structure данных stream maxFrameNum
 
 **Реализация C:** [h264bsd_slice_header.c:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-791)
 
-Источник: [h264bsd_slice_header.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-768) · [h264bsd_slice_header.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-143) · [LMX adapter: video.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1067)
+Источник: [h264bsd_slice_header.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-768) · [h264bsd_slice_header.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-143) · [LMX adapter: video.lm2:1066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1066)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -468,7 +468,7 @@ u32 h264bsdCheckGapsInFrameNum ( dpbStorage_t * dpb , u32 frameNum , u32 isRefPi
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckGapsInFrameNum`](../video.lm2#L134):**
+**Форма вызова [`h264bsdCheckGapsInFrameNum`](../video.lm2#L133):**
 
 ```lm2
 video.h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
@@ -492,7 +492,7 @@ dpb 'buffer', возможно, изменен путем вставки нес�
 
 **Реализация C:** [h264bsd_dpb.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1245)
 
-Источник: [h264bsd_dpb.c:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1216) · [h264bsd_dpb.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-140) · [LMX adapter: video.lm2:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-121)
+Источник: [h264bsd_dpb.c:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1216) · [h264bsd_dpb.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-140) · [LMX adapter: video.lm2:120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-120)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -521,7 +521,7 @@ u32 h264bsdCheckIdrPicId ( strmData_t * pStrmData , u32 maxFrameNum , nalUnitTyp
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckIdrPicId`](../video.lm2#L1062):**
+**Форма вызова [`h264bsdCheckIdrPicId`](../video.lm2#L1061):**
 
 ```lm2
 video.h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
@@ -546,7 +546,7 @@ nalUnitType     type текущего модуля NAL
 
 **Реализация C:** [h264bsd_slice_header.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-866)
 
-Источник: [h264bsd_slice_header.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-842) · [h264bsd_slice_header.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-148) · [LMX adapter: video.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1048)
+Источник: [h264bsd_slice_header.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-842) · [h264bsd_slice_header.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-148) · [LMX adapter: video.lm2:1047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1047)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -575,7 +575,7 @@ u32 h264bsdCheckPicOrderCntLsb ( strmData_t * pStrmData , seqParamSet_t * pSeqPa
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L838):**
+**Форма вызова [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L837):**
 
 ```lm2
 video.h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
@@ -600,7 +600,7 @@ nalUnitType      текущего модуля NAL.
 
 **Реализация C:** [h264bsd_slice_header.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-951)
 
-Источник: [h264bsd_slice_header.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-927) · [h264bsd_slice_header.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-154) · [LMX adapter: video.lm2:824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-824)
+Источник: [h264bsd_slice_header.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-927) · [h264bsd_slice_header.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-154) · [LMX adapter: video.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-823)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -627,7 +627,7 @@ u32 h264bsdCheckPpsId ( strmData_t * pStrmData , u32 * ppsId )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckPpsId`](../video.lm2#L955):**
+**Форма вызова [`h264bsdCheckPpsId`](../video.lm2#L954):**
 
 ```lm2
 video.h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
@@ -651,7 +651,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_slice_header.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-731)
 
-Источник: [h264bsd_slice_header.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-709) · [h264bsd_slice_header.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-141) · [LMX adapter: video.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-945)
+Источник: [h264bsd_slice_header.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-709) · [h264bsd_slice_header.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-141) · [LMX adapter: video.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-944)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -679,7 +679,7 @@ u32 h264bsdCheckPriorPicsFlag ( u32 * noOutputOfPriorPicsFlag , const strmData_t
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdCheckPriorPicsFlag`](../video.lm2#L1099):**
+**Форма вызова [`h264bsdCheckPriorPicsFlag`](../video.lm2#L1098):**
 
 ```lm2
 video.h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
@@ -687,7 +687,7 @@ video.h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStr
 
 **Реализация C:** [h264bsd_slice_header.c:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1400)
 
-Источник: [h264bsd_slice_header.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1399) · [h264bsd_slice_header.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-180) · [LMX adapter: video.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1084)
+Источник: [h264bsd_slice_header.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1399) · [h264bsd_slice_header.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-180) · [LMX adapter: video.lm2:1083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1083)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -717,7 +717,7 @@ u32 h264bsdCheckRedundantPicCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqP
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckRedundantPicCnt`](../video.lm2#L881):**
+**Форма вызова [`h264bsdCheckRedundantPicCnt`](../video.lm2#L880):**
 
 ```lm2
 video.h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
@@ -744,7 +744,7 @@ redundantPicCnt — сюда записывается значение.
 
 **Реализация C:** [h264bsd_slice_header.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1262)
 
-Источник: [h264bsd_slice_header.c:1237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1237) · [h264bsd_slice_header.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-173) · [LMX adapter: video.lm2:865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-865)
+Источник: [h264bsd_slice_header.c:1237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1237) · [h264bsd_slice_header.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-173) · [LMX adapter: video.lm2:864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-864)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -770,7 +770,7 @@ u32 h264bsdCheckValidParamSets ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCheckValidParamSets`](../video.lm2#L1513):**
+**Форма вызова [`h264bsdCheckValidParamSets`](../video.lm2#L1512):**
 
 ```lm2
 video.h264bsd\h264bsdCheckValidParamSets(input_pStorage)
@@ -791,7 +791,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_decoder.c:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-864)
 
-Источник: [h264bsd_decoder.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-847) · [h264bsd_decoder.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-82) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-847) · [h264bsd_decoder.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-82) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1504)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -814,13 +814,13 @@ u32 h264bsdClearMbLayer ( macroblockLayer_t * pMbLayer , u32 size )
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdClearMbLayer`](../video.lm2#L283):**
+**Форма вызова [`h264bsdClearMbLayer`](../video.lm2#L282):**
 
 ```lm2
 video.h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 ```
 
-Источник: [h264bsd_macroblock_layer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-208) · [LMX adapter: video.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-276)
+Источник: [h264bsd_macroblock_layer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-208) · [LMX adapter: video.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-275)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -845,7 +845,7 @@ u32 h264bsdCompareSeqParamSets ( seqParamSet_t * pSps1 , seqParamSet_t * pSps2 )
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdCompareSeqParamSets`](../video.lm2#L1500):**
+**Форма вызова [`h264bsdCompareSeqParamSets`](../video.lm2#L1499):**
 
 ```lm2
 video.h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
@@ -871,7 +871,7 @@ pSps1 pointer на набор parameter последовательности pSp
 
 **Реализация C:** [h264bsd_seq_param_set.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-509)
 
-Источник: [h264bsd_seq_param_set.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-492) · [h264bsd_seq_param_set.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=ru#line-84) · [LMX adapter: video.lm2:1493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1493)
+Источник: [h264bsd_seq_param_set.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-492) · [h264bsd_seq_param_set.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=ru#line-84) · [LMX adapter: video.lm2:1492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1492)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -896,7 +896,7 @@ void h264bsdComputeSliceGroupMap ( storage_t * pStorage , u32 sliceGroupChangeCy
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdComputeSliceGroupMap`](../video.lm2#L662):**
+**Форма вызова [`h264bsdComputeSliceGroupMap`](../video.lm2#L661):**
 
 ```lm2
 video.h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
@@ -920,7 +920,7 @@ pStorage pointer на structure хранения sliceGroupChangeCycle
 
 **Реализация C:** [h264bsd_storage.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-576)
 
-Источник: [h264bsd_storage.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-556) · [h264bsd_storage.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-165) · [LMX adapter: video.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-654)
+Источник: [h264bsd_storage.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-556) · [h264bsd_storage.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-165) · [LMX adapter: video.lm2:653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-653)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -948,7 +948,7 @@ u32 h264bsdConceal ( storage_t * pStorage , image_t * currImage , u32 sliceType 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdConceal`](../video.lm2#L487):**
+**Форма вызова [`h264bsdConceal`](../video.lm2#L486):**
 
 ```lm2
 video.h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
@@ -991,7 +991,7 @@ pStorage pointer на structure хранения currImage pointer на теку
 
 **Реализация C:** [h264bsd_conceal.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=ru#line-124)
 
-Источник: [h264bsd_conceal.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=ru#line-61) · [h264bsd_conceal.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.h&lang=ru#line-52) · [LMX adapter: video.lm2:476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-476)
+Источник: [h264bsd_conceal.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=ru#line-61) · [h264bsd_conceal.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.h&lang=ru#line-52) · [LMX adapter: video.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-475)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1018,7 +1018,7 @@ void h264bsdConvertToBGRA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdConvertToBGRA`](../video.lm2#L1407):**
+**Форма вызова [`h264bsdConvertToBGRA`](../video.lm2#L1406):**
 
 ```lm2
 video.h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
@@ -1047,7 +1047,7 @@ pOutput pointer на buffer, куда будут записаны данные B
 
 **Реализация C:** [h264bsd_decoder.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1244)
 
-Источник: [h264bsd_decoder.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1219) · [h264bsd_decoder.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-92) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
+Источник: [h264bsd_decoder.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1219) · [h264bsd_decoder.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-92) · [LMX adapter: video.lm2:1395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1395)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1074,7 +1074,7 @@ void h264bsdConvertToRGBA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdConvertToRGBA`](../video.lm2#L1417):**
+**Форма вызова [`h264bsdConvertToRGBA`](../video.lm2#L1416):**
 
 ```lm2
 video.h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
@@ -1103,7 +1103,7 @@ pOutput pointer на buffer, куда будут записаны данные R
 
 **Реализация C:** [h264bsd_decoder.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1163)
 
-Источник: [h264bsd_decoder.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1138) · [h264bsd_decoder.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-91) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
+Источник: [h264bsd_decoder.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1138) · [h264bsd_decoder.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-91) · [LMX adapter: video.lm2:1395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1395)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1130,7 +1130,7 @@ void h264bsdConvertToYCbCrA ( u32 width , u32 height , u8 * data , u32 * pOutput
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdConvertToYCbCrA`](../video.lm2#L1427):**
+**Форма вызова [`h264bsdConvertToYCbCrA`](../video.lm2#L1426):**
 
 ```lm2
 video.h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
@@ -1158,7 +1158,7 @@ pOutput pointer на buffer, куда будут записаны данные Y
 
 **Реализация C:** [h264bsd_decoder.c:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1324)
 
-Источник: [h264bsd_decoder.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1300) · [h264bsd_decoder.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-93) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
+Источник: [h264bsd_decoder.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1300) · [h264bsd_decoder.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-93) · [LMX adapter: video.lm2:1395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1395)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1185,7 +1185,7 @@ u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCountLeadingZeros`](../video.lm2#L1723):**
+**Форма вызова [`h264bsdCountLeadingZeros`](../video.lm2#L1722):**
 
 ```lm2
 video.h264bsd\h264bsdCountLeadingZeros(input_value input_length)
@@ -1209,7 +1209,7 @@ video.h264bsd\h264bsdCountLeadingZeros(input_value input_length)
 
 **Реализация C:** [h264bsd_util.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-81)
 
-Источник: [h264bsd_util.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-61) · [h264bsd_util.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-166) · [LMX adapter: video.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1714)
+Источник: [h264bsd_util.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-61) · [h264bsd_util.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-166) · [LMX adapter: video.lm2:1713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1713)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1238,7 +1238,7 @@ void h264bsdCroppingParams ( storage_t * pStorage , u32 * croppingFlag , u32 * l
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdCroppingParams`](../video.lm2#L602):**
+**Форма вызова [`h264bsdCroppingParams`](../video.lm2#L601):**
 
 ```lm2
 video.h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
@@ -1262,7 +1262,7 @@ croppingFlag flag, указывающий, присутствуют ли зде�
 
 **Реализация C:** [h264bsd_decoder.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-970)
 
-Источник: [h264bsd_decoder.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-947) · [h264bsd_decoder.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-78) · [LMX adapter: video.lm2:590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-590)
+Источник: [h264bsd_decoder.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-947) · [h264bsd_decoder.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-78) · [LMX adapter: video.lm2:589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-589)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1292,7 +1292,7 @@ u32 h264bsdDecode ( storage_t * pStorage , u8 * byteStrm , u32 len , u32 picId ,
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecode`](../video.lm2#L624):**
+**Форма вызова [`h264bsdDecode`](../video.lm2#L623):**
 
 ```lm2
 video.h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
@@ -1318,7 +1318,7 @@ readBytes Здесь хранится количество byte, прочита�
 
 **Реализация C:** [h264bsd_decoder.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-152)
 
-Источник: [h264bsd_decoder.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-115) · [h264bsd_decoder.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-65) · [LMX adapter: video.lm2:607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-607)
+Источник: [h264bsd_decoder.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-115) · [h264bsd_decoder.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-65) · [LMX adapter: video.lm2:606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-606)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1346,7 +1346,7 @@ u32 h264bsdDecodeExpGolombMapped ( strmData_t * pStrmData , u32 * value , u32 is
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1003):**
+**Форма вызова [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1002):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
@@ -1370,7 +1370,7 @@ pStrmData pointer на structure данных stream. isIntra flag, указыв
 
 **Реализация C:** [h264bsd_vlc.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-302)
 
-Источник: [h264bsd_vlc.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-278) · [h264bsd_vlc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-57) · [LMX adapter: video.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-991)
+Источник: [h264bsd_vlc.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-278) · [h264bsd_vlc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-57) · [LMX adapter: video.lm2:990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-990)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1397,7 +1397,7 @@ u32 h264bsdDecodeExpGolombSigned ( strmData_t * pStrmData , i32 * value )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeExpGolombSigned`](../video.lm2#L695):**
+**Форма вызова [`h264bsdDecodeExpGolombSigned`](../video.lm2#L694):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
@@ -1425,7 +1425,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_vlc.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-232)
 
-Источник: [h264bsd_vlc.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-203) · [h264bsd_vlc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-55) · [LMX adapter: video.lm2:685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-685)
+Источник: [h264bsd_vlc.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-203) · [h264bsd_vlc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-55) · [LMX adapter: video.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-684)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1453,7 +1453,7 @@ u32 h264bsdDecodeExpGolombTruncated ( strmData_t * pStrmData , u32 * value , u32
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L987):**
+**Форма вызова [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L986):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
@@ -1483,7 +1483,7 @@ Outputs:
 
 **Реализация C:** [h264bsd_vlc.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-365)
 
-Источник: [h264bsd_vlc.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-333) · [h264bsd_vlc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-60) · [LMX adapter: video.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-974)
+Источник: [h264bsd_vlc.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-333) · [h264bsd_vlc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-60) · [LMX adapter: video.lm2:973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-973)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1510,7 +1510,7 @@ u32 h264bsdDecodeExpGolombUnsigned ( strmData_t * pStrmData , u32 * value )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L969):**
+**Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L968):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
@@ -1541,7 +1541,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_vlc.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-105)
 
-Источник: [h264bsd_vlc.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-71) · [h264bsd_vlc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-53) · [LMX adapter: video.lm2:959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-959)
+Источник: [h264bsd_vlc.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-71) · [h264bsd_vlc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-53) · [LMX adapter: video.lm2:958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-958)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1569,13 +1569,13 @@ MoreSystemsH264Golomb:
             value := 99
             expected := 0
         while: expected < 3
-            Standard\assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative.HANTRO_OK())
-            Standard\assert(value = expected)
+            standard.assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = media_h264bsd.HANTRO_OK())
+            standard.assert(value = expected)
             expected += 1
-        Standard\assert(stream\strmBuffReadBits = 7)
-        Standard\assert(video.h264bsd\h264bsdGetBits(@stream 1) = 0)
-        Standard\assert(stream\strmBuffReadBits = 8)
-        Standard\puts("Exp-Golomb values = 0, 1, 2; bits = 7")
+        standard.assert(stream\strmBuffReadBits = 7)
+        standard.assert(video.h264bsd\h264bsdGetBits(@stream 1) = 0)
+        standard.assert(stream\strmBuffReadBits = 8)
+        standard.puts("Exp-Golomb values = 0, 1, 2; bits = 7")
         return: 0
 ```
 
@@ -1612,7 +1612,7 @@ u32 h264bsdDecodeMacroblock ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer ,
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeMacroblock`](../video.lm2#L350):**
+**Форма вызова [`h264bsdDecodeMacroblock`](../video.lm2#L349):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
@@ -1637,7 +1637,7 @@ structure pMb обновляется текущим макроблоком. Де
 
 **Реализация C:** [h264bsd_macroblock_layer.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-965)
 
-Источник: [h264bsd_macroblock_layer.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-938) · [h264bsd_macroblock_layer.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-200) · [LMX adapter: video.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-327)
+Источник: [h264bsd_macroblock_layer.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-938) · [h264bsd_macroblock_layer.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-200) · [LMX adapter: video.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-326)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1667,7 +1667,7 @@ u32 h264bsdDecodeMacroblockLayer ( strmData_t * pStrmData , macroblockLayer_t * 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeMacroblockLayer`](../video.lm2#L736):**
+**Форма вызова [`h264bsdDecodeMacroblockLayer`](../video.lm2#L735):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
@@ -1691,7 +1691,7 @@ pMbLayer хранит данные макроблока, проанализир�
 
 **Реализация C:** [h264bsd_macroblock_layer.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-134)
 
-Источник: [h264bsd_macroblock_layer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-112) · [h264bsd_macroblock_layer.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-191) · [LMX adapter: video.lm2:720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-720)
+Источник: [h264bsd_macroblock_layer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-112) · [h264bsd_macroblock_layer.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-191) · [LMX adapter: video.lm2:719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-719)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1718,7 +1718,7 @@ u32 h264bsdDecodeNalUnit ( strmData_t * pStrmData , nalUnit_t * pNalUnit )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeNalUnit`](../video.lm2#L751):**
+**Форма вызова [`h264bsdDecodeNalUnit`](../video.lm2#L750):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
@@ -1742,7 +1742,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_nal_unit.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=ru#line-69)
 
-Источник: [h264bsd_nal_unit.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=ru#line-50) · [h264bsd_nal_unit.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.h&lang=ru#line-74) · [LMX adapter: video.lm2:741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-741)
+Источник: [h264bsd_nal_unit.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=ru#line-50) · [h264bsd_nal_unit.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.h&lang=ru#line-74) · [LMX adapter: video.lm2:740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-740)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1771,7 +1771,7 @@ i32 h264bsdDecodePicOrderCnt ( pocStorage_t * poc , seqParamSet_t * sps , sliceH
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodePicOrderCnt`](../video.lm2#L471):**
+**Форма вызова [`h264bsdDecodePicOrderCnt`](../video.lm2#L470):**
 
 ```lm2
 video.h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
@@ -1797,7 +1797,7 @@ pointer poc на предыдущие результаты pointer sps на на
 
 **Реализация C:** [h264bsd_pic_order_cnt.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=ru#line-80)
 
-Источник: [h264bsd_pic_order_cnt.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=ru#line-50) · [h264bsd_pic_order_cnt.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.h&lang=ru#line-65) · [LMX adapter: video.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-458)
+Источник: [h264bsd_pic_order_cnt.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=ru#line-50) · [h264bsd_pic_order_cnt.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.h&lang=ru#line-65) · [LMX adapter: video.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-457)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1824,7 +1824,7 @@ u32 h264bsdDecodePicParamSet ( strmData_t * pStrmData , picParamSet_t * pPicPara
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodePicParamSet`](../video.lm2#L785):**
+**Форма вызова [`h264bsdDecodePicParamSet`](../video.lm2#L784):**
 
 ```lm2
 video.h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
@@ -1855,7 +1855,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_pic_param_set.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=ru#line-90)
 
-Источник: [h264bsd_pic_param_set.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=ru#line-59) · [h264bsd_pic_param_set.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.h&lang=ru#line-74) · [LMX adapter: video.lm2:775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-775)
+Источник: [h264bsd_pic_param_set.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=ru#line-59) · [h264bsd_pic_param_set.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.h&lang=ru#line-74) · [LMX adapter: video.lm2:774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-774)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1885,7 +1885,7 @@ HANTRO_NOK            end stream или ошибкой в stream)
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L715):**
+**Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L714):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
@@ -1909,7 +1909,7 @@ coeffLevel хранит уровни декодированных коэффиц
 
 **Реализация C:** [h264bsd_cavlc.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=ru#line-749)
 
-Источник: [h264bsd_cavlc.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=ru#line-724) · [h264bsd_cavlc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.h&lang=ru#line-52) · [LMX adapter: video.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-700)
+Источник: [h264bsd_cavlc.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=ru#line-724) · [h264bsd_cavlc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.h&lang=ru#line-52) · [LMX adapter: video.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-699)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1936,7 +1936,7 @@ u32 h264bsdDecodeSeiMessage ( strmData_t * pStrmData , seqParamSet_t * pSeqParam
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdDecodeSeiMessage`](../video.lm2#L899):**
+**Форма вызова [`h264bsdDecodeSeiMessage`](../video.lm2#L898):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
@@ -1960,7 +1960,7 @@ function: h264bsdDecodeSeiMessage
 
 **Реализация C:** [h264bsd_sei.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=ru#line-179)
 
-Источник: [h264bsd_sei.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=ru#line-166) · [h264bsd_sei.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.h&lang=ru#line-246) · [LMX adapter: video.lm2:886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-886)
+Источник: [h264bsd_sei.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=ru#line-166) · [h264bsd_sei.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.h&lang=ru#line-246) · [LMX adapter: video.lm2:885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-885)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -1987,7 +1987,7 @@ u32 h264bsdDecodeSeqParamSet ( strmData_t * pStrmData , seqParamSet_t * pSeqPara
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeSeqParamSet`](../video.lm2#L800):**
+**Форма вызова [`h264bsdDecodeSeqParamSet`](../video.lm2#L799):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
@@ -2013,7 +2013,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_seq_param_set.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-84)
 
-Источник: [h264bsd_seq_param_set.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-60) · [h264bsd_seq_param_set.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=ru#line-81) · [LMX adapter: video.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-790)
+Источник: [h264bsd_seq_param_set.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-60) · [h264bsd_seq_param_set.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=ru#line-81) · [LMX adapter: video.lm2:789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-789)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2042,7 +2042,7 @@ u32 h264bsdDecodeSliceData ( strmData_t * pStrmData , storage_t * pStorage , ima
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeSliceData`](../video.lm2#L940):**
+**Форма вызова [`h264bsdDecodeSliceData`](../video.lm2#L939):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
@@ -2068,7 +2068,7 @@ currImage Обработанные макроблоки записываются
 
 **Реализация C:** [h264bsd_slice_data.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-86)
 
-Источник: [h264bsd_slice_data.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-56) · [h264bsd_slice_data.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=ru#line-54) · [LMX adapter: video.lm2:925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-925)
+Источник: [h264bsd_slice_data.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-56) · [h264bsd_slice_data.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=ru#line-54) · [LMX adapter: video.lm2:924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-924)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2096,7 +2096,7 @@ void h264bsdDecodeSliceGroupMap ( u32 * map , picParamSet_t * pps , u32 sliceGro
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1116):**
+**Форма вызова [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1115):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
@@ -2121,7 +2121,7 @@ picWidth                 ширина изображения в макробло
 
 **Реализация C:** [h264bsd_slice_group_map.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=ru#line-504)
 
-Источник: [h264bsd_slice_group_map.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=ru#line-480) · [h264bsd_slice_group_map.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.h&lang=ru#line-53) · [LMX adapter: video.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1104)
+Источник: [h264bsd_slice_group_map.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=ru#line-480) · [h264bsd_slice_group_map.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.h&lang=ru#line-53) · [LMX adapter: video.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1103)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2151,7 +2151,7 @@ u32 h264bsdDecodeSliceHeader ( strmData_t * pStrmData , sliceHeader_t * pSliceHe
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeSliceHeader`](../video.lm2#L920):**
+**Форма вызова [`h264bsdDecodeSliceHeader`](../video.lm2#L919):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
@@ -2175,7 +2175,7 @@ pStrmData pointer на structure данных stream pSeqParamSet pointer на �
 
 **Реализация C:** [h264bsd_slice_header.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-96)
 
-Источник: [h264bsd_slice_header.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-74) · [h264bsd_slice_header.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-135) · [LMX adapter: video.lm2:904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-904)
+Источник: [h264bsd_slice_header.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-74) · [h264bsd_slice_header.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-135) · [LMX adapter: video.lm2:903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-903)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2202,7 +2202,7 @@ u32 h264bsdDecodeVuiParameters ( strmData_t * pStrmData , vuiParameters_t * pVui
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDecodeVuiParameters`](../video.lm2#L1019):**
+**Форма вызова [`h264bsdDecodeVuiParameters`](../video.lm2#L1018):**
 
 ```lm2
 video.h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
@@ -2226,7 +2226,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_vui.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=ru#line-82)
 
-Источник: [h264bsd_vui.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=ru#line-63) · [h264bsd_vui.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.h&lang=ru#line-127) · [LMX adapter: video.lm2:1008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1008)
+Источник: [h264bsd_vui.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=ru#line-63) · [h264bsd_vui.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.h&lang=ru#line-127) · [LMX adapter: video.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1007)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2252,7 +2252,7 @@ dpbOutPicture_t * h264bsdDpbOutputPicture ( dpbStorage_t * dpb )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdDpbOutputPicture`](../video.lm2#L1440):**
+**Форма вызова [`h264bsdDpbOutputPicture`](../video.lm2#L1439):**
 
 ```lm2
 video.h264bsd\h264bsdDpbOutputPicture(input_dpb)
@@ -2270,7 +2270,7 @@ function получения изображения следующего поря
 
 **Реализация C:** [h264bsd_dpb.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1473)
 
-Источник: [h264bsd_dpb.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1460) · [h264bsd_dpb.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-143) · [LMX adapter: video.lm2:1432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1432)
+Источник: [h264bsd_dpb.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1460) · [h264bsd_dpb.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-143) · [LMX adapter: video.lm2:1431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1431)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2299,7 +2299,7 @@ u32 h264bsdExtractNalUnit ( u8 * pByteStream , u32 len , strmData_t * pStrmData 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdExtractNalUnit`](../video.lm2#L1391):**
+**Форма вызова [`h264bsdExtractNalUnit`](../video.lm2#L1390):**
 
 ```lm2
 video.h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
@@ -2325,7 +2325,7 @@ pByteStream pointer на buffer stream byte. Длина buffer stream (в byte).
 
 **Реализация C:** [h264bsd_byte_stream.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=ru#line-81)
 
-Источник: [h264bsd_byte_stream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=ru#line-52) · [h264bsd_byte_stream.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.h&lang=ru#line-51) · [LMX adapter: video.lm2:1377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1377)
+Источник: [h264bsd_byte_stream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=ru#line-52) · [h264bsd_byte_stream.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.h&lang=ru#line-51) · [LMX adapter: video.lm2:1376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1376)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2355,7 +2355,7 @@ void h264bsdFillBlock ( u8 * ref , u8 * fill , i32 x0 , i32 y0 , u32 width , u32
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFillBlock`](../video.lm2#L1271):**
+**Форма вызова [`h264bsdFillBlock`](../video.lm2#L1270):**
 
 ```lm2
 video.h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
@@ -2379,7 +2379,7 @@ ref pointer на опорный frame x0 координата x для блок�
 
 **Реализация C:** [h264bsd_reconstruct.c:2244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2244)
 
-Источник: [h264bsd_reconstruct.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2222) · [h264bsd_reconstruct.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-72) · [LMX adapter: video.lm2:1256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1256)
+Источник: [h264bsd_reconstruct.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2222) · [h264bsd_reconstruct.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-72) · [LMX adapter: video.lm2:1255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1255)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2405,7 +2405,7 @@ void h264bsdFillRow7 ( u8 * ref , u8 * fill , i32 left , i32 center , i32 right 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFillRow7`](../video.lm2#L1168):**
+**Форма вызова [`h264bsdFillRow7`](../video.lm2#L1167):**
 
 ```lm2
 video.h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
@@ -2429,7 +2429,7 @@ pointer заполнения, где хранятся образцы
 
 **Реализация C:** [h264bsd_reconstruct.c:2192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2192)
 
-Источник: [h264bsd_reconstruct.c:2174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2174) · [h264bsd_reconstruct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-203) · [LMX adapter: video.lm2:1158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1158)
+Источник: [h264bsd_reconstruct.c:2174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2174) · [h264bsd_reconstruct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-203) · [LMX adapter: video.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1157)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2450,7 +2450,7 @@ void h264bsdFilterPicture ( image_t * image , mbStorage_t * mb )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFilterPicture`](../video.lm2#L213):**
+**Форма вызова [`h264bsdFilterPicture`](../video.lm2#L212):**
 
 ```lm2
 video.h264bsd\h264bsdFilterPicture(input_image input_mb)
@@ -2458,7 +2458,7 @@ video.h264bsd\h264bsdFilterPicture(input_image input_mb)
 
 **Реализация C — варианты исходников:** [h264bsd_deblocking.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=ru#line-575) · [h264bsd_deblocking.c:1775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=ru#line-1775)
 
-Источник: [h264bsd_deblocking.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.h&lang=ru#line-52) · [LMX adapter: video.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-207)
+Источник: [h264bsd_deblocking.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.h&lang=ru#line-52) · [LMX adapter: video.lm2:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-206)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2485,7 +2485,7 @@ u32 h264bsdFlushBits ( strmData_t * pStrmData , u32 numBits )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdFlushBits`](../video.lm2#L1034):**
+**Форма вызова [`h264bsdFlushBits`](../video.lm2#L1033):**
 
 ```lm2
 video.h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
@@ -2509,7 +2509,7 @@ pStrmData pointer на structure данных stream numBits количеств�
 
 **Реализация C:** [h264bsd_stream.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-189)
 
-Источник: [h264bsd_stream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-169) · [h264bsd_stream.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-63) · [LMX adapter: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1024)
+Источник: [h264bsd_stream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-169) · [h264bsd_stream.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-63) · [LMX adapter: video.lm2:1023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1023)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2531,7 +2531,7 @@ void h264bsdFlushBuffer ( storage_t * pStorage )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFlushBuffer`](../video.lm2#L1580):**
+**Форма вызова [`h264bsdFlushBuffer`](../video.lm2#L1579):**
 
 ```lm2
 video.h264bsd\h264bsdFlushBuffer(input_pStorage)
@@ -2554,7 +2554,7 @@ pStorage pointer на structure данных storage
 
 **Реализация C:** [h264bsd_decoder.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-834)
 
-Источник: [h264bsd_decoder.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-822) · [h264bsd_decoder.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-84) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
+Источник: [h264bsd_decoder.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-822) · [h264bsd_decoder.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-84) · [LMX adapter: video.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1574)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2576,7 +2576,7 @@ void h264bsdFlushDpb ( dpbStorage_t * dpb )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFlushDpb`](../video.lm2#L1461):**
+**Форма вызова [`h264bsdFlushDpb`](../video.lm2#L1460):**
 
 ```lm2
 video.h264bsd\h264bsdFlushDpb(input_dpb)
@@ -2596,7 +2596,7 @@ function для очистки DPB. function помещает все изобр�
 
 **Реализация C:** [h264bsd_dpb.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1501)
 
-Источник: [h264bsd_dpb.c:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1489) · [h264bsd_dpb.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-145) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
+Источник: [h264bsd_dpb.c:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1489) · [h264bsd_dpb.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-145) · [LMX adapter: video.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1455)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2620,7 +2620,7 @@ void h264bsdFree ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdFree`](../video.lm2#L1587):**
+**Форма вызова [`h264bsdFree`](../video.lm2#L1586):**
 
 ```lm2
 video.h264bsd\h264bsdFree(input_pStorage)
@@ -2644,7 +2644,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_decoder.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1133)
 
-Источник: [h264bsd_decoder.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1115) · [h264bsd_decoder.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-89) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
+Источник: [h264bsd_decoder.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1115) · [h264bsd_decoder.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-89) · [LMX adapter: video.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1574)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2666,7 +2666,7 @@ void h264bsdFreeDpb ( dpbStorage_t * dpb )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdFreeDpb`](../video.lm2#L1467):**
+**Форма вызова [`h264bsdFreeDpb`](../video.lm2#L1466):**
 
 ```lm2
 video.h264bsd\h264bsdFreeDpb(input_dpb)
@@ -2686,7 +2686,7 @@ function освобождения памяти, зарезервированно
 
 **Реализация C:** [h264bsd_dpb.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1524)
 
-Источник: [h264bsd_dpb.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1515) · [h264bsd_dpb.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-147) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
+Источник: [h264bsd_dpb.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1515) · [h264bsd_dpb.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-147) · [LMX adapter: video.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1455)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2713,7 +2713,7 @@ u32 h264bsdGetBits ( strmData_t * pStrmData , u32 numBits )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdGetBits`](../video.lm2#L1043):**
+**Форма вызова [`h264bsdGetBits`](../video.lm2#L1042):**
 
 ```lm2
 video.h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
@@ -2737,7 +2737,7 @@ pStrmData pointer на structure потоковых данных numBits кол�
 
 **Реализация C:** [h264bsd_stream.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-73)
 
-Источник: [h264bsd_stream.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-53) · [h264bsd_stream.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-59) · [LMX adapter: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1024)
+Источник: [h264bsd_stream.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-53) · [h264bsd_stream.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-59) · [LMX adapter: video.lm2:1023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1023)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2764,7 +2764,7 @@ mbStorage_t * h264bsdGetNeighbourMb ( mbStorage_t * pMb , neighbourMb_e neighbou
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdGetNeighbourMb`](../video.lm2#L298):**
+**Форма вызова [`h264bsdGetNeighbourMb`](../video.lm2#L297):**
 
 ```lm2
 video.h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
@@ -2788,7 +2788,7 @@ pMb pointer на structure макроблока макроблока, сосед
 
 **Реализация C:** [h264bsd_neighbour.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-199)
 
-Источник: [h264bsd_neighbour.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-178) · [h264bsd_neighbour.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-69) · [LMX adapter: video.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-288)
+Источник: [h264bsd_neighbour.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-178) · [h264bsd_neighbour.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-69) · [LMX adapter: video.lm2:287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-287)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2813,7 +2813,7 @@ void h264bsdGetNeighbourPels ( image_t * image , u8 * above , u8 * left , u32 mb
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdGetNeighbourPels`](../video.lm2#L241):**
+**Форма вызова [`h264bsdGetNeighbourPels`](../video.lm2#L240):**
 
 ```lm2
 video.h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
@@ -2833,7 +2833,7 @@ function: h264bsdGetNeighbourPels
 
 **Реализация C:** [h264bsd_intra_prediction.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-545)
 
-Источник: [h264bsd_intra_prediction.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-535) · [h264bsd_intra_prediction.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-64) · [LMX adapter: video.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-231)
+Источник: [h264bsd_intra_prediction.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-535) · [h264bsd_intra_prediction.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-64) · [LMX adapter: video.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-230)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2860,7 +2860,7 @@ u8 * h264bsdGetRefPicData ( dpbStorage_t * dpb , u32 index )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdGetRefPicData`](../video.lm2#L116):**
+**Форма вызова [`h264bsdGetRefPicData`](../video.lm2#L115):**
 
 ```lm2
 video.h264bsd\h264bsdGetRefPicData(input_dpb input_index)
@@ -2878,7 +2878,7 @@ function для получения данных опорного изображ�
 
 **Реализация C:** [h264bsd_dpb.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-847)
 
-Источник: [h264bsd_dpb.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-833) · [h264bsd_dpb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-122) · [LMX adapter: video.lm2:106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-106)
+Источник: [h264bsd_dpb.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-833) · [h264bsd_dpb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-122) · [LMX adapter: video.lm2:105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-105)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2905,7 +2905,7 @@ u32 h264bsdInit ( storage_t * pStorage , u32 noOutputReordering )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInit`](../video.lm2#L650):**
+**Форма вызова [`h264bsdInit`](../video.lm2#L649):**
 
 ```lm2
 video.h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
@@ -2929,7 +2929,7 @@ pStorage pointer на инициализированную structure хране�
 
 **Реализация C:** [h264bsd_decoder.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-90)
 
-Источник: [h264bsd_decoder.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-71) · [h264bsd_decoder.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-64) · [LMX adapter: video.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-641)
+Источник: [h264bsd_decoder.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-71) · [h264bsd_decoder.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-64) · [LMX adapter: video.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-640)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -2960,7 +2960,7 @@ u32 h264bsdInitDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 n
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInitDpb`](../video.lm2#L153):**
+**Форма вызова [`h264bsdInitDpb`](../video.lm2#L152):**
 
 ```lm2
 video.h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -2986,7 +2986,7 @@ pointer dpb на storage данных dpb
 
 **Реализация C:** [h264bsd_dpb.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-981)
 
-Источник: [h264bsd_dpb.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-951) · [h264bsd_dpb.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-102) · [LMX adapter: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-139)
+Источник: [h264bsd_dpb.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-951) · [h264bsd_dpb.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-102) · [LMX adapter: video.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-138)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3012,7 +3012,7 @@ void h264bsdInitMbNeighbours ( mbStorage_t * pMbStorage , u32 picWidth , u32 pic
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInitMbNeighbours`](../video.lm2#L453):**
+**Форма вызова [`h264bsdInitMbNeighbours`](../video.lm2#L452):**
 
 ```lm2
 video.h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
@@ -3037,7 +3037,7 @@ picWidth ширина картинки в макроблоках picSizeInMbs у
 
 **Реализация C:** [h264bsd_neighbour.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-128)
 
-Источник: [h264bsd_neighbour.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-104) · [h264bsd_neighbour.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-66) · [LMX adapter: video.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-444)
+Источник: [h264bsd_neighbour.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-104) · [h264bsd_neighbour.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-66) · [LMX adapter: video.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-443)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3061,7 +3061,7 @@ void h264bsdInitRefPicList ( dpbStorage_t * dpb )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInitRefPicList`](../video.lm2#L1474):**
+**Форма вызова [`h264bsdInitRefPicList`](../video.lm2#L1473):**
 
 ```lm2
 video.h264bsd\h264bsdInitRefPicList(input_dpb)
@@ -3086,7 +3086,7 @@ field dpb 'list' инициализировано
 
 **Реализация C:** [h264bsd_dpb.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1105)
 
-Источник: [h264bsd_dpb.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1084) · [h264bsd_dpb.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-118) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
+Источник: [h264bsd_dpb.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1084) · [h264bsd_dpb.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-118) · [LMX adapter: video.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1455)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3110,7 +3110,7 @@ void h264bsdInitStorage ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInitStorage`](../video.lm2#L1594):**
+**Форма вызова [`h264bsdInitStorage`](../video.lm2#L1593):**
 
 ```lm2
 video.h264bsd\h264bsdInitStorage(input_pStorage)
@@ -3133,7 +3133,7 @@ video.h264bsd\h264bsdInitStorage(input_pStorage)
 
 **Реализация C:** [h264bsd_storage.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-87)
 
-Источник: [h264bsd_storage.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-68) · [h264bsd_storage.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-158) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
+Источник: [h264bsd_storage.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-68) · [h264bsd_storage.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-158) · [LMX adapter: video.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1574)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3164,7 +3164,7 @@ u32 h264bsdInterPrediction ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdInterPrediction`](../video.lm2#L322):**
+**Форма вызова [`h264bsdInterPrediction`](../video.lm2#L321):**
 
 ```lm2
 video.h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
@@ -3189,7 +3189,7 @@ structure pMb обновляется текущим макроблоком. curr
 
 **Реализация C — варианты исходников:** [h264bsd_inter_prediction.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-198) · [h264bsd_inter_prediction.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-361)
 
-Источник: [h264bsd_inter_prediction.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-171) · [h264bsd_inter_prediction.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.h&lang=ru#line-53) · [LMX adapter: video.lm2:303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-303)
+Источник: [h264bsd_inter_prediction.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-171) · [h264bsd_inter_prediction.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.h&lang=ru#line-53) · [LMX adapter: video.lm2:302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-302)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3219,7 +3219,7 @@ void h264bsdInterpolateChromaHor ( u8 * pRef , u8 * predPartChroma , i32 x0 , i3
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateChromaHor`](../video.lm2#L1233):**
+**Форма вызова [`h264bsdInterpolateChromaHor`](../video.lm2#L1232):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3244,7 +3244,7 @@ predPartChroma pointer, куда записывается предсказанн
 
 **Реализация C:** [h264bsd_reconstruct.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-109)
 
-Источник: [h264bsd_reconstruct.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-86) · [h264bsd_reconstruct.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-83) · [LMX adapter: video.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1218)
+Источник: [h264bsd_reconstruct.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-86) · [h264bsd_reconstruct.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-83) · [LMX adapter: video.lm2:1217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1217)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3275,7 +3275,7 @@ void h264bsdInterpolateChromaHorVer ( u8 * ref , u8 * predPartChroma , i32 x0 , 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1372):**
+**Форма вызова [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1371):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3295,7 +3295,7 @@ function: h264bsdInterpolateChromaHorVer
 
 **Реализация C:** [h264bsd_reconstruct.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-301)
 
-Источник: [h264bsd_reconstruct.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-289) · [h264bsd_reconstruct.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-105) · [LMX adapter: video.lm2:1356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1356)
+Источник: [h264bsd_reconstruct.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-289) · [h264bsd_reconstruct.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-105) · [LMX adapter: video.lm2:1355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1355)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3325,7 +3325,7 @@ void h264bsdInterpolateChromaVer ( u8 * pRef , u8 * predPartChroma , i32 x0 , i3
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateChromaVer`](../video.lm2#L1252):**
+**Форма вызова [`h264bsdInterpolateChromaVer`](../video.lm2#L1251):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3346,7 +3346,7 @@ function: h264bsdInterpolateChromaVer
 
 **Реализация C:** [h264bsd_reconstruct.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-205)
 
-Источник: [h264bsd_reconstruct.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-193) · [h264bsd_reconstruct.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-94) · [LMX adapter: video.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1237)
+Источник: [h264bsd_reconstruct.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-193) · [h264bsd_reconstruct.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-94) · [LMX adapter: video.lm2:1236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1236)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3375,7 +3375,7 @@ void h264bsdInterpolateHorHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 widt
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateHorHalf`](../video.lm2#L1187):**
+**Форма вызова [`h264bsdInterpolateHorHalf`](../video.lm2#L1186):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3395,7 +3395,7 @@ function для выполнения горизонтальной интерпо
 
 **Реализация C:** [h264bsd_reconstruct.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-742)
 
-Источник: [h264bsd_reconstruct.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-730) · [h264bsd_reconstruct.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-138) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
+Источник: [h264bsd_reconstruct.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-730) · [h264bsd_reconstruct.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-138) · [LMX adapter: video.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1172)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3423,7 +3423,7 @@ void h264bsdInterpolateHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 w
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateHorQuarter`](../video.lm2#L1289):**
+**Форма вызова [`h264bsdInterpolateHorQuarter`](../video.lm2#L1288):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -3431,7 +3431,7 @@ video.h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 
 
 **Реализация C:** [h264bsd_reconstruct.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-865)
 
-Источник: [h264bsd_reconstruct.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-148) · [LMX adapter: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1275)
+Источник: [h264bsd_reconstruct.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-148) · [LMX adapter: video.lm2:1274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1274)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3459,7 +3459,7 @@ void h264bsdInterpolateHorVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateHorVerQuarter`](../video.lm2#L1320):**
+**Форма вызова [`h264bsdInterpolateHorVerQuarter`](../video.lm2#L1319):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
@@ -3467,7 +3467,7 @@ video.h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_
 
 **Реализация C:** [h264bsd_reconstruct.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1003)
 
-Источник: [h264bsd_reconstruct.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-159) · [LMX adapter: video.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1306)
+Источник: [h264bsd_reconstruct.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-159) · [LMX adapter: video.lm2:1305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1305)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3496,7 +3496,7 @@ void h264bsdInterpolateMidHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 widt
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateMidHalf`](../video.lm2#L1200):**
+**Форма вызова [`h264bsdInterpolateMidHalf`](../video.lm2#L1199):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3517,7 +3517,7 @@ function для выполнения горизонтальной и верти�
 
 **Реализация C:** [h264bsd_reconstruct.c:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1209)
 
-Источник: [h264bsd_reconstruct.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1197) · [h264bsd_reconstruct.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-170) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
+Источник: [h264bsd_reconstruct.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1197) · [h264bsd_reconstruct.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-170) · [LMX adapter: video.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1172)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3545,7 +3545,7 @@ void h264bsdInterpolateMidHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateMidHorQuarter`](../video.lm2#L1302):**
+**Форма вызова [`h264bsdInterpolateMidHorQuarter`](../video.lm2#L1301):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -3553,7 +3553,7 @@ video.h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_
 
 **Реализация C:** [h264bsd_reconstruct.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1599)
 
-Источник: [h264bsd_reconstruct.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-191) · [LMX adapter: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1275)
+Источник: [h264bsd_reconstruct.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-191) · [LMX adapter: video.lm2:1274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1274)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3581,7 +3581,7 @@ void h264bsdInterpolateMidVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateMidVerQuarter`](../video.lm2#L1338):**
+**Форма вызова [`h264bsdInterpolateMidVerQuarter`](../video.lm2#L1337):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3589,7 +3589,7 @@ video.h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_
 
 **Реализация C:** [h264bsd_reconstruct.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1395)
 
-Источник: [h264bsd_reconstruct.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-180) · [LMX adapter: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1324)
+Источник: [h264bsd_reconstruct.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-180) · [LMX adapter: video.lm2:1323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1323)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3618,7 +3618,7 @@ void h264bsdInterpolateVerHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 widt
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateVerHalf`](../video.lm2#L1213):**
+**Форма вызова [`h264bsdInterpolateVerHalf`](../video.lm2#L1212):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3638,7 +3638,7 @@ function для выполнения вертикальной интерполя
 
 **Реализация C:** [h264bsd_reconstruct.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-490)
 
-Источник: [h264bsd_reconstruct.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-478) · [h264bsd_reconstruct.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-117) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
+Источник: [h264bsd_reconstruct.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-478) · [h264bsd_reconstruct.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-117) · [LMX adapter: video.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1172)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3666,7 +3666,7 @@ void h264bsdInterpolateVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 w
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdInterpolateVerQuarter`](../video.lm2#L1351):**
+**Форма вызова [`h264bsdInterpolateVerQuarter`](../video.lm2#L1350):**
 
 ```lm2
 video.h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3674,7 +3674,7 @@ video.h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 
 
 **Реализация C:** [h264bsd_reconstruct.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-608)
 
-Источник: [h264bsd_reconstruct.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-127) · [LMX adapter: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1324)
+Источник: [h264bsd_reconstruct.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-127) · [LMX adapter: video.lm2:1323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1323)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3703,7 +3703,7 @@ u32 h264bsdIntra16x16Prediction ( mbStorage_t * pMb , u8 * data , i32 residual [
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdIntra16x16Prediction`](../video.lm2#L395):**
+**Форма вызова [`h264bsdIntra16x16Prediction`](../video.lm2#L394):**
 
 ```lm2
 video.h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
@@ -3723,7 +3723,7 @@ function: Intra16x16Prediction
 
 **Реализация C:** [h264bsd_intra_prediction.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-627)
 
-Источник: [h264bsd_intra_prediction.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-616) · [h264bsd_intra_prediction.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-58) · [LMX adapter: video.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-379)
+Источник: [h264bsd_intra_prediction.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-616) · [h264bsd_intra_prediction.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-58) · [LMX adapter: video.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-378)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3752,7 +3752,7 @@ u32 h264bsdIntra4x4Prediction ( mbStorage_t * pMb , u8 * data , macroblockLayer_
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdIntra4x4Prediction`](../video.lm2#L439):**
+**Форма вызова [`h264bsdIntra4x4Prediction`](../video.lm2#L438):**
 
 ```lm2
 video.h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
@@ -3772,7 +3772,7 @@ function: Intra4x4Prediction
 
 **Реализация C:** [h264bsd_intra_prediction.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-701)
 
-Источник: [h264bsd_intra_prediction.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-689) · [h264bsd_intra_prediction.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-55) · [LMX adapter: video.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-422)
+Источник: [h264bsd_intra_prediction.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-689) · [h264bsd_intra_prediction.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-55) · [LMX adapter: video.lm2:421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-421)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3802,7 +3802,7 @@ u32 h264bsdIntraChromaPrediction ( mbStorage_t * pMb , u8 * data , i32 residual 
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdIntraChromaPrediction`](../video.lm2#L417):**
+**Форма вызова [`h264bsdIntraChromaPrediction`](../video.lm2#L416):**
 
 ```lm2
 video.h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
@@ -3822,7 +3822,7 @@ function: IntraChromaPrediction
 
 **Реализация C:** [h264bsd_intra_prediction.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-845)
 
-Источник: [h264bsd_intra_prediction.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-835) · [h264bsd_intra_prediction.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-61) · [LMX adapter: video.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-400)
+Источник: [h264bsd_intra_prediction.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-835) · [h264bsd_intra_prediction.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-61) · [LMX adapter: video.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-399)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3853,7 +3853,7 @@ u32 h264bsdIntraPrediction ( mbStorage_t * pMb , macroblockLayer_t * mbLayer , i
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdIntraPrediction`](../video.lm2#L374):**
+**Форма вызова [`h264bsdIntraPrediction`](../video.lm2#L373):**
 
 ```lm2
 video.h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
@@ -3877,7 +3877,7 @@ structure pMb обновляется с использованием текущ�
 
 **Реализация C:** [h264bsd_intra_prediction.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-478)
 
-Источник: [h264bsd_intra_prediction.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-450) · [h264bsd_intra_prediction.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-52) · [LMX adapter: video.lm2:355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-355)
+Источник: [h264bsd_intra_prediction.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-450) · [h264bsd_intra_prediction.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-52) · [LMX adapter: video.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-354)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3903,7 +3903,7 @@ u32 h264bsdIsByteAligned ( strmData_t * )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdIsByteAligned`](../video.lm2#L1621):**
+**Форма вызова [`h264bsdIsByteAligned`](../video.lm2#L1620):**
 
 ```lm2
 video.h264bsd\h264bsdIsByteAligned(input_arg1)
@@ -3927,7 +3927,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-230)
 
-Источник: [h264bsd_stream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-211) · [h264bsd_stream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-65) · [LMX adapter: video.lm2:1613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1613) · [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-230)
+Источник: [h264bsd_stream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-211) · [h264bsd_stream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-65) · [LMX adapter: video.lm2:1612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1612) · [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-230)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -3953,7 +3953,7 @@ u32 h264bsdIsEndOfPicture ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdIsEndOfPicture`](../video.lm2#L1521):**
+**Форма вызова [`h264bsdIsEndOfPicture`](../video.lm2#L1520):**
 
 ```lm2
 video.h264bsd\h264bsdIsEndOfPicture(input_pStorage)
@@ -3979,7 +3979,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_storage.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-528)
 
-Источник: [h264bsd_storage.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-501) · [h264bsd_storage.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-161) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_storage.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-501) · [h264bsd_storage.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-161) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1504)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4006,7 +4006,7 @@ u32 h264bsdIsNeighbourAvailable ( mbStorage_t * pMb , mbStorage_t * pNeighbour )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdIsNeighbourAvailable`](../video.lm2#L1488):**
+**Форма вызова [`h264bsdIsNeighbourAvailable`](../video.lm2#L1487):**
 
 ```lm2
 video.h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
@@ -4030,7 +4030,7 @@ pMb pointer на текущий макроблок pNeighbour pointer на со�
 
 **Реализация C:** [h264bsd_neighbour.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-370)
 
-Источник: [h264bsd_neighbour.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-348) · [h264bsd_neighbour.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-71) · [LMX adapter: video.lm2:1479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1479)
+Источник: [h264bsd_neighbour.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-348) · [h264bsd_neighbour.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-71) · [LMX adapter: video.lm2:1478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1478)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4056,7 +4056,7 @@ u32 h264bsdIsStartOfPicture ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdIsStartOfPicture`](../video.lm2#L1529):**
+**Форма вызова [`h264bsdIsStartOfPicture`](../video.lm2#L1528):**
 
 ```lm2
 video.h264bsd\h264bsdIsStartOfPicture(input_pStorage)
@@ -4080,7 +4080,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_storage.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-486)
 
-Источник: [h264bsd_storage.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-463) · [h264bsd_storage.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-160) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_storage.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-463) · [h264bsd_storage.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-160) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1504)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4113,7 +4113,7 @@ u32 h264bsdMarkDecRefPic ( dpbStorage_t * dpb , decRefPicMarking_t * mark , imag
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdMarkDecRefPic`](../video.lm2#L82):**
+**Форма вызова [`h264bsdMarkDecRefPic`](../video.lm2#L81):**
 
 ```lm2
 video.h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
@@ -4137,7 +4137,7 @@ dpb 'buffer' изменен, возможные выходные frame поме�
 
 **Реализация C:** [h264bsd_dpb.c:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-629)
 
-Источник: [h264bsd_dpb.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-596) · [h264bsd_dpb.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-130) · [LMX adapter: video.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-60)
+Источник: [h264bsd_dpb.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-596) · [h264bsd_dpb.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-130) · [LMX adapter: video.lm2:59](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-59)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4162,7 +4162,7 @@ void h264bsdMarkSliceCorrupted ( storage_t * pStorage , u32 firstMbInSlice )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdMarkSliceCorrupted`](../video.lm2#L637):**
+**Форма вызова [`h264bsdMarkSliceCorrupted`](../video.lm2#L636):**
 
 ```lm2
 video.h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
@@ -4186,7 +4186,7 @@ pStorage        mbStorage  для поврежденных макроблоко�
 
 **Реализация C:** [h264bsd_slice_data.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-298)
 
-Источник: [h264bsd_slice_data.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-275) · [h264bsd_slice_data.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=ru#line-57) · [LMX adapter: video.lm2:629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-629)
+Источник: [h264bsd_slice_data.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-275) · [h264bsd_slice_data.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=ru#line-57) · [LMX adapter: video.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-628)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4210,7 +4210,7 @@ u32 h264bsdMatrixCoefficients ( storage_t * pStorage )
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdMatrixCoefficients`](../video.lm2#L1535):**
+**Форма вызова [`h264bsdMatrixCoefficients`](../video.lm2#L1534):**
 
 ```lm2
 video.h264bsd\h264bsdMatrixCoefficients(input_pStorage)
@@ -4236,7 +4236,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_decoder.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-928)
 
-Источник: [h264bsd_decoder.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-912) · [h264bsd_decoder.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-77) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-912) · [h264bsd_decoder.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-77) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1504)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4260,7 +4260,7 @@ mbPartPredMode_e h264bsdMbPartPredMode ( mbType_e mbType )
 
 **Нативный результат:** `mbPartPredMode_e`.
 
-**Форма вызова [`h264bsdMbPartPredMode`](../video.lm2#L39):**
+**Форма вызова [`h264bsdMbPartPredMode`](../video.lm2#L38):**
 
 ```lm2
 video.h264bsd\h264bsdMbPartPredMode(input_mbType)
@@ -4280,7 +4280,7 @@ function: h264bsdMbPartPredMode
 
 **Реализация C:** [h264bsd_macroblock_layer.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-254)
 
-Источник: [h264bsd_macroblock_layer.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-245) · [h264bsd_macroblock_layer.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-206) · [LMX adapter: video.lm2:33](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-33)
+Источник: [h264bsd_macroblock_layer.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-245) · [h264bsd_macroblock_layer.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-206) · [LMX adapter: video.lm2:32](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-32)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4306,7 +4306,7 @@ u32 h264bsdMoreRbspData ( strmData_t * strmData )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdMoreRbspData`](../video.lm2#L1644):**
+**Форма вызова [`h264bsdMoreRbspData`](../video.lm2#L1643):**
 
 ```lm2
 video.h264bsd\h264bsdMoreRbspData(input_strmData)
@@ -4332,7 +4332,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_util.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-172)
 
-Источник: [h264bsd_util.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-150) · [h264bsd_util.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-172) · [LMX adapter: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1636)
+Источник: [h264bsd_util.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-150) · [h264bsd_util.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-172) · [LMX adapter: video.lm2:1635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1635)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4358,7 +4358,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockA ( u32 blockIndex )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNeighbour4x4BlockA`](../video.lm2#L1686):**
+**Форма вызова [`h264bsdNeighbour4x4BlockA`](../video.lm2#L1685):**
 
 ```lm2
 video.h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
@@ -4381,7 +4381,7 @@ blockIndex указывает блок, соседи которого нужны
 
 **Реализация C:** [h264bsd_neighbour.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-242)
 
-Источник: [h264bsd_neighbour.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-224) · [h264bsd_neighbour.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-73) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
+Источник: [h264bsd_neighbour.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-224) · [h264bsd_neighbour.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-73) · [LMX adapter: video.lm2:1677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1677)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4407,7 +4407,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockB ( u32 blockIndex )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNeighbour4x4BlockB`](../video.lm2#L1694):**
+**Форма вызова [`h264bsdNeighbour4x4BlockB`](../video.lm2#L1693):**
 
 ```lm2
 video.h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
@@ -4430,7 +4430,7 @@ blockIndex указывает блок, соседи которого нужны
 
 **Реализация C:** [h264bsd_neighbour.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-273)
 
-Источник: [h264bsd_neighbour.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-255) · [h264bsd_neighbour.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-74) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
+Источник: [h264bsd_neighbour.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-255) · [h264bsd_neighbour.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-74) · [LMX adapter: video.lm2:1677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1677)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4456,7 +4456,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockC ( u32 blockIndex )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNeighbour4x4BlockC`](../video.lm2#L1702):**
+**Форма вызова [`h264bsdNeighbour4x4BlockC`](../video.lm2#L1701):**
 
 ```lm2
 video.h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
@@ -4479,7 +4479,7 @@ blockIndex указывает блок, соседи которого нужны
 
 **Реализация C:** [h264bsd_neighbour.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-304)
 
-Источник: [h264bsd_neighbour.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-286) · [h264bsd_neighbour.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-75) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
+Источник: [h264bsd_neighbour.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-286) · [h264bsd_neighbour.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-75) · [LMX adapter: video.lm2:1677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1677)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4505,7 +4505,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockD ( u32 blockIndex )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNeighbour4x4BlockD`](../video.lm2#L1710):**
+**Форма вызова [`h264bsdNeighbour4x4BlockD`](../video.lm2#L1709):**
 
 ```lm2
 video.h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
@@ -4528,7 +4528,7 @@ blockIndex указывает блок, соседи которого нужны
 
 **Реализация C:** [h264bsd_neighbour.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-335)
 
-Источник: [h264bsd_neighbour.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-317) · [h264bsd_neighbour.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-76) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
+Источник: [h264bsd_neighbour.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-317) · [h264bsd_neighbour.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-76) · [LMX adapter: video.lm2:1677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1677)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4556,7 +4556,7 @@ u32 h264bsdNextMbAddress ( u32 * pSliceGroupMap , u32 picSizeInMbs , u32 currMbA
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNextMbAddress`](../video.lm2#L1132):**
+**Форма вызова [`h264bsdNextMbAddress`](../video.lm2#L1131):**
 
 ```lm2
 video.h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
@@ -4580,7 +4580,7 @@ pSliceGroupMap Группа слайсов для каждого макробл�
 
 **Реализация C:** [h264bsd_util.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-219)
 
-Источник: [h264bsd_util.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-197) · [h264bsd_util.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-174) · [LMX adapter: video.lm2:1121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1121)
+Источник: [h264bsd_util.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-197) · [h264bsd_util.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-174) · [LMX adapter: video.lm2:1120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1120)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4609,7 +4609,7 @@ u8 * h264bsdNextOutputPicture ( storage_t * pStorage , u32 * picId , u32 * isIdr
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNextOutputPicture`](../video.lm2#L585):**
+**Форма вызова [`h264bsdNextOutputPicture`](../video.lm2#L584):**
 
 ```lm2
 video.h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -4633,7 +4633,7 @@ picId Здесь будет храниться идентификатор изо
 
 **Реализация C:** [h264bsd_decoder.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-599)
 
-Источник: [h264bsd_decoder.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-577) · [h264bsd_decoder.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-69) · [LMX adapter: video.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-573)
+Источник: [h264bsd_decoder.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-577) · [h264bsd_decoder.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-69) · [LMX adapter: video.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-572)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4662,7 +4662,7 @@ u32 * h264bsdNextOutputPictureBGRA ( storage_t * pStorage , u32 * picId , u32 * 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNextOutputPictureBGRA`](../video.lm2#L547):**
+**Форма вызова [`h264bsdNextOutputPictureBGRA`](../video.lm2#L546):**
 
 ```lm2
 video.h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -4687,7 +4687,7 @@ picId Здесь будет храниться идентификатор изо
 
 **Реализация C:** [h264bsd_decoder.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-690)
 
-Источник: [h264bsd_decoder.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-668) · [h264bsd_decoder.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-71) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
+Источник: [h264bsd_decoder.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-668) · [h264bsd_decoder.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-71) · [LMX adapter: video.lm2:534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-534)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4716,7 +4716,7 @@ u32 * h264bsdNextOutputPictureRGBA ( storage_t * pStorage , u32 * picId , u32 * 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNextOutputPictureRGBA`](../video.lm2#L558):**
+**Форма вызова [`h264bsdNextOutputPictureRGBA`](../video.lm2#L557):**
 
 ```lm2
 video.h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -4741,7 +4741,7 @@ picId Здесь будет храниться идентификатор изо
 
 **Реализация C:** [h264bsd_decoder.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-648)
 
-Источник: [h264bsd_decoder.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-626) · [h264bsd_decoder.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-70) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
+Источник: [h264bsd_decoder.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-626) · [h264bsd_decoder.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-70) · [LMX adapter: video.lm2:534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-534)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4770,7 +4770,7 @@ u32 * h264bsdNextOutputPictureYCbCrA ( storage_t * pStorage , u32 * picId , u32 
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L569):**
+**Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L568):**
 
 ```lm2
 video.h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -4795,7 +4795,7 @@ picId Здесь будет храниться идентификатор изо
 
 **Реализация C:** [h264bsd_decoder.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-732)
 
-Источник: [h264bsd_decoder.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-710) · [h264bsd_decoder.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-72) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
+Источник: [h264bsd_decoder.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-710) · [h264bsd_decoder.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-72) · [LMX adapter: video.lm2:534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-534)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4819,7 +4819,7 @@ u32 h264bsdNumMbPart ( mbType_e mbType )
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdNumMbPart`](../video.lm2#L49):**
+**Форма вызова [`h264bsdNumMbPart`](../video.lm2#L48):**
 
 ```lm2
 video.h264bsd\h264bsdNumMbPart(input_mbType)
@@ -4854,7 +4854,7 @@ function: h264bsdNumMbPart
 
 **Реализация C:** [h264bsd_macroblock_layer.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-282)
 
-Источник: [h264bsd_macroblock_layer.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-273) · [h264bsd_macroblock_layer.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-195) · [LMX adapter: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-43)
+Источник: [h264bsd_macroblock_layer.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-273) · [h264bsd_macroblock_layer.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-195) · [LMX adapter: video.lm2:42](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-42)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4878,7 +4878,7 @@ u32 h264bsdNumSubMbPart ( subMbType_e subMbType )
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdNumSubMbPart`](../video.lm2#L1673):**
+**Форма вызова [`h264bsdNumSubMbPart`](../video.lm2#L1672):**
 
 ```lm2
 video.h264bsd\h264bsdNumSubMbPart(input_subMbType)
@@ -4898,7 +4898,7 @@ function: h264bsdNumSubMbPart
 
 **Реализация C:** [h264bsd_macroblock_layer.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-318)
 
-Источник: [h264bsd_macroblock_layer.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-309) · [h264bsd_macroblock_layer.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-196) · [LMX adapter: video.lm2:1667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1667)
+Источник: [h264bsd_macroblock_layer.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-309) · [h264bsd_macroblock_layer.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-196) · [LMX adapter: video.lm2:1666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1666)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4924,7 +4924,7 @@ u32 h264bsdPicHeight ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdPicHeight`](../video.lm2#L1543):**
+**Форма вызова [`h264bsdPicHeight`](../video.lm2#L1542):**
 
 ```lm2
 video.h264bsd\h264bsdPicHeight(input_pStorage)
@@ -4948,7 +4948,7 @@ pStorage pointer на structure данных storage
 
 **Реализация C:** [h264bsd_decoder.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-806)
 
-Источник: [h264bsd_decoder.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-787) · [h264bsd_decoder.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-75) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-787) · [h264bsd_decoder.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-75) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1504)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -4974,7 +4974,7 @@ u32 h264bsdPicWidth ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdPicWidth`](../video.lm2#L1551):**
+**Форма вызова [`h264bsdPicWidth`](../video.lm2#L1550):**
 
 ```lm2
 video.h264bsd\h264bsdPicWidth(input_pStorage)
@@ -5013,7 +5013,7 @@ pStorage pointer на structure данных storage
 
 **Реализация C:** [h264bsd_decoder.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-771)
 
-Источник: [h264bsd_decoder.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-752) · [h264bsd_decoder.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-74) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-752) · [h264bsd_decoder.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-74) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1504)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5037,7 +5037,7 @@ u32 h264bsdPredModeIntra16x16 ( mbType_e mbType )
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdPredModeIntra16x16`](../video.lm2#L55):**
+**Форма вызова [`h264bsdPredModeIntra16x16`](../video.lm2#L54):**
 
 ```lm2
 video.h264bsd\h264bsdPredModeIntra16x16(input_mbType)
@@ -5057,7 +5057,7 @@ function: h264bsdPredModeIntra16x16
 
 **Реализация C:** [h264bsd_macroblock_layer.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-919)
 
-Источник: [h264bsd_macroblock_layer.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-910) · [h264bsd_macroblock_layer.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-204) · [LMX adapter: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-43)
+Источник: [h264bsd_macroblock_layer.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-910) · [h264bsd_macroblock_layer.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-204) · [LMX adapter: video.lm2:42](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-42)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5087,7 +5087,7 @@ void h264bsdPredictSamples ( u8 * data , mv_t * mv , image_t * refPic , u32 xA ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdPredictSamples`](../video.lm2#L1153):**
+**Форма вызова [`h264bsdPredictSamples`](../video.lm2#L1152):**
 
 ```lm2
 video.h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
@@ -5112,7 +5112,7 @@ array макроблоков данных (16x16+8x8+8x8), где прогноз
 
 **Реализация C:** [h264bsd_reconstruct.c:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1818)
 
-Источник: [h264bsd_reconstruct.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1793) · [h264bsd_reconstruct.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-52) · [LMX adapter: video.lm2:1137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1137)
+Источник: [h264bsd_reconstruct.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1793) · [h264bsd_reconstruct.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-52) · [LMX adapter: video.lm2:1136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1136)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5141,7 +5141,7 @@ u32 h264bsdProcessBlock ( i32 * data , u32 qp , u32 skip , u32 coeffMap )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdProcessBlock`](../video.lm2#L202):**
+**Форма вызова [`h264bsdProcessBlock`](../video.lm2#L201):**
 
 ```lm2
 video.h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
@@ -5165,7 +5165,7 @@ pointer данных на данные, подлежащие обработке.
 
 **Реализация C:** [h264bsd_transform.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-97)
 
-Источник: [h264bsd_transform.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-73) · [h264bsd_transform.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-50) · [LMX adapter: video.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-190)
+Источник: [h264bsd_transform.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-73) · [h264bsd_transform.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-50) · [LMX adapter: video.lm2:189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-189)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5190,7 +5190,7 @@ void h264bsdProcessChromaDc ( i32 * data , u32 qp )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdProcessChromaDc`](../video.lm2#L177):**
+**Форма вызова [`h264bsdProcessChromaDc`](../video.lm2#L176):**
 
 ```lm2
 video.h264bsd\h264bsdProcessChromaDc(input_data input_qp)
@@ -5214,7 +5214,7 @@ pointer данных на данные, подлежащие обработке,
 
 **Реализация C:** [h264bsd_transform.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-359)
 
-Источник: [h264bsd_transform.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-340) · [h264bsd_transform.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-52) · [LMX adapter: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-169)
+Источник: [h264bsd_transform.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-340) · [h264bsd_transform.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-52) · [LMX adapter: video.lm2:168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-168)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5239,7 +5239,7 @@ void h264bsdProcessLumaDc ( i32 * data , u32 qp )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdProcessLumaDc`](../video.lm2#L185):**
+**Форма вызова [`h264bsdProcessLumaDc`](../video.lm2#L184):**
 
 ```lm2
 video.h264bsd\h264bsdProcessLumaDc(input_data input_qp)
@@ -5263,7 +5263,7 @@ pointer данных на данные, подлежащие обработке,
 
 **Реализация C:** [h264bsd_transform.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-255)
 
-Источник: [h264bsd_transform.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-236) · [h264bsd_transform.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-51) · [LMX adapter: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-169)
+Источник: [h264bsd_transform.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-236) · [h264bsd_transform.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-51) · [LMX adapter: video.lm2:168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-168)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5287,7 +5287,7 @@ u32 h264bsdProfile ( storage_t * pStorage )
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdProfile`](../video.lm2#L1557):**
+**Форма вызова [`h264bsdProfile`](../video.lm2#L1556):**
 
 ```lm2
 video.h264bsd\h264bsdProfile(input_pStorage)
@@ -5313,7 +5313,7 @@ profile — текущий profile
 
 **Реализация C:** [h264bsd_decoder.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1084)
 
-Источник: [h264bsd_decoder.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1070) · [h264bsd_decoder.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-86) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1070) · [h264bsd_decoder.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-86) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1504)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5339,7 +5339,7 @@ u32 h264bsdRbspTrailingBits ( strmData_t * strmData )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdRbspTrailingBits`](../video.lm2#L1652):**
+**Форма вызова [`h264bsdRbspTrailingBits`](../video.lm2#L1651):**
 
 ```lm2
 video.h264bsd\h264bsdRbspTrailingBits(input_strmData)
@@ -5364,7 +5364,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_util.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-124)
 
-Источник: [h264bsd_util.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-102) · [h264bsd_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-170) · [LMX adapter: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1636)
+Источник: [h264bsd_util.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-102) · [h264bsd_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-170) · [LMX adapter: video.lm2:1635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1635)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5393,7 +5393,7 @@ u32 h264bsdReorderRefPicList ( dpbStorage_t * dpb , refPicListReordering_t * ord
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdReorderRefPicList`](../video.lm2#L101):**
+**Форма вызова [`h264bsdReorderRefPicList`](../video.lm2#L100):**
 
 ```lm2
 video.h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
@@ -5417,7 +5417,7 @@ dpb 'list' field structure переупорядочено
 
 **Реализация C:** [h264bsd_dpb.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-225)
 
-Источник: [h264bsd_dpb.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-199) · [h264bsd_dpb.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-124) · [LMX adapter: video.lm2:87](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-87)
+Источник: [h264bsd_dpb.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-199) · [h264bsd_dpb.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-124) · [LMX adapter: video.lm2:86](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-86)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5446,7 +5446,7 @@ u32 h264bsdResetDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdResetDpb`](../video.lm2#L164):**
+**Форма вызова [`h264bsdResetDpb`](../video.lm2#L163):**
 
 ```lm2
 video.h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -5467,7 +5467,7 @@ function вызывает h264bsdFreeDpb для освобождения ста�
 
 **Реализация C:** [h264bsd_dpb.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1061)
 
-Источник: [h264bsd_dpb.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1048) · [h264bsd_dpb.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-110) · [LMX adapter: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-139)
+Источник: [h264bsd_dpb.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1048) · [h264bsd_dpb.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-110) · [LMX adapter: video.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-138)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5491,7 +5491,7 @@ void h264bsdResetStorage ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdResetStorage`](../video.lm2#L1601):**
+**Форма вызова [`h264bsdResetStorage`](../video.lm2#L1600):**
 
 ```lm2
 video.h264bsd\h264bsdResetStorage(input_pStorage)
@@ -5515,7 +5515,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_storage.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-441)
 
-Источник: [h264bsd_storage.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-421) · [h264bsd_storage.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-159) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
+Источник: [h264bsd_storage.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-421) · [h264bsd_storage.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-159) · [LMX adapter: video.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1574)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5539,7 +5539,7 @@ void h264bsdSampleAspectRatio ( storage_t * pStorage , u32 * sarWidth , u32 * sa
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`h264bsdSampleAspectRatio`](../video.lm2#L530):**
+**Форма вызова [`h264bsdSampleAspectRatio`](../video.lm2#L529):**
 
 ```lm2
 video.h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
@@ -5565,7 +5565,7 @@ sarWidth образец соотношения сторон, высота sarHei
 
 **Реализация C:** [h264bsd_decoder.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1019)
 
-Источник: [h264bsd_decoder.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1003) · [h264bsd_decoder.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-80) · [LMX adapter: video.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-522)
+Источник: [h264bsd_decoder.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1003) · [h264bsd_decoder.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-80) · [LMX adapter: video.lm2:521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-521)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5589,7 +5589,7 @@ void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
 **Результат:** нет
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdSetCurrImageMbPointers`](../video.lm2#L254):**
+**Форма вызова [`h264bsdSetCurrImageMbPointers`](../video.lm2#L253):**
 
 ```lm2
 video.h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
@@ -5613,7 +5613,7 @@ video.h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
 
 **Реализация C:** [h264bsd_util.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-265)
 
-Источник: [h264bsd_util.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-248) · [h264bsd_util.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-176) · [LMX adapter: video.lm2:246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-246)
+Источник: [h264bsd_util.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-248) · [h264bsd_util.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-176) · [LMX adapter: video.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-245)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5639,7 +5639,7 @@ u32 h264bsdShowBits32 ( strmData_t * pStrmData )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdShowBits32`](../video.lm2#L1632):**
+**Форма вызова [`h264bsdShowBits32`](../video.lm2#L1631):**
 
 ```lm2
 video.h264bsd\h264bsdShowBits32(input_pStrmData)
@@ -5664,7 +5664,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_stream.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-116)
 
-Источник: [h264bsd_stream.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-94) · [h264bsd_stream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-61) · [LMX adapter: video.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1625)
+Источник: [h264bsd_stream.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-94) · [h264bsd_stream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-61) · [LMX adapter: video.lm2:1624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1624)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5688,7 +5688,7 @@ void h264bsdShutdown ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdShutdown`](../video.lm2#L1608):**
+**Форма вызова [`h264bsdShutdown`](../video.lm2#L1607):**
 
 ```lm2
 video.h264bsd\h264bsdShutdown(input_pStorage)
@@ -5709,7 +5709,7 @@ pStorage pointer на structure данных storage
 
 **Реализация C:** [h264bsd_decoder.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-534)
 
-Источник: [h264bsd_decoder.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-517) · [h264bsd_decoder.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-67) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
+Источник: [h264bsd_decoder.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-517) · [h264bsd_decoder.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-67) · [LMX adapter: video.lm2:1574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1574)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5736,7 +5736,7 @@ u32 h264bsdStorePicParamSet ( storage_t * pStorage , picParamSet_t * pPicParamSe
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdStorePicParamSet`](../video.lm2#L502):**
+**Форма вызова [`h264bsdStorePicParamSet`](../video.lm2#L501):**
 
 ```lm2
 video.h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
@@ -5760,7 +5760,7 @@ pStorage pointer на structure хранения pPicParamSet pointer на на�
 
 **Реализация C:** [h264bsd_storage.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-210)
 
-Источник: [h264bsd_storage.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-188) · [h264bsd_storage.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-163) · [LMX adapter: video.lm2:492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-492)
+Источник: [h264bsd_storage.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-188) · [h264bsd_storage.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-163) · [LMX adapter: video.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-491)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5787,7 +5787,7 @@ u32 h264bsdStoreSeqParamSet ( storage_t * pStorage , seqParamSet_t * pSeqParamSe
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdStoreSeqParamSet`](../video.lm2#L517):**
+**Форма вызова [`h264bsdStoreSeqParamSet`](../video.lm2#L516):**
 
 ```lm2
 video.h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
@@ -5811,7 +5811,7 @@ pStorage pointer на structure хранения pSeqParamSet pointer на на�
 
 **Реализация C:** [h264bsd_storage.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-127)
 
-Источник: [h264bsd_storage.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-104) · [h264bsd_storage.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-162) · [LMX adapter: video.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-507)
+Источник: [h264bsd_storage.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-104) · [h264bsd_storage.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-162) · [LMX adapter: video.lm2:506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-506)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5835,7 +5835,7 @@ subMbPartMode_e h264bsdSubMbPartMode ( subMbType_e subMbType )
 
 **Нативный результат:** `subMbPartMode_e`.
 
-**Форма вызова [`h264bsdSubMbPartMode`](../video.lm2#L1663):**
+**Форма вызова [`h264bsdSubMbPartMode`](../video.lm2#L1662):**
 
 ```lm2
 video.h264bsd\h264bsdSubMbPartMode(input_subMbType)
@@ -5855,7 +5855,7 @@ function: h264bsdSubMbPartMode
 
 **Реализация C:** [h264bsd_macroblock_layer.c:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-1433)
 
-Источник: [h264bsd_macroblock_layer.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-1424) · [h264bsd_macroblock_layer.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-198) · [LMX adapter: video.lm2:1657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1657)
+Источник: [h264bsd_macroblock_layer.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-1424) · [h264bsd_macroblock_layer.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-198) · [LMX adapter: video.lm2:1656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1656)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5879,7 +5879,7 @@ u32 h264bsdValidParamSets ( storage_t * pStorage )
 
 **Нативный результат:** `u32`.
 
-**Форма вызова [`h264bsdValidParamSets`](../video.lm2#L1563):**
+**Форма вызова [`h264bsdValidParamSets`](../video.lm2#L1562):**
 
 ```lm2
 video.h264bsd\h264bsdValidParamSets(input_pStorage)
@@ -5906,7 +5906,7 @@ HANTRO_OK есть хотя бы одна допустимая комбинац�
 
 **Реализация C:** [h264bsd_storage.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-863)
 
-Источник: [h264bsd_storage.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-843) · [h264bsd_storage.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-174) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_storage.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-843) · [h264bsd_storage.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-174) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1504)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5933,7 +5933,7 @@ u32 h264bsdVideoRange ( storage_t * pStorage )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdVideoRange`](../video.lm2#L1571):**
+**Форма вызова [`h264bsdVideoRange`](../video.lm2#L1570):**
 
 ```lm2
 video.h264bsd\h264bsdVideoRange(input_pStorage)
@@ -5954,7 +5954,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_decoder.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-893)
 
-Источник: [h264bsd_decoder.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-877) · [h264bsd_decoder.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-76) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-877) · [h264bsd_decoder.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-76) · [LMX adapter: video.lm2:1504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1504)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -5979,7 +5979,7 @@ void h264bsdWriteMacroblock ( image_t * image , u8 * data )
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdWriteMacroblock`](../video.lm2#L226):**
+**Форма вызова [`h264bsdWriteMacroblock`](../video.lm2#L225):**
 
 ```lm2
 video.h264bsd\h264bsdWriteMacroblock(input_image input_data)
@@ -6003,7 +6003,7 @@ pointer изображения на изображение, куда будет 
 
 **Реализация C:** [h264bsd_image.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-81)
 
-Источник: [h264bsd_image.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-61) · [h264bsd_image.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=ru#line-61) · [LMX adapter: video.lm2:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-218)
+Источник: [h264bsd_image.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-61) · [h264bsd_image.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=ru#line-61) · [LMX adapter: video.lm2:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-217)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
@@ -6030,7 +6030,7 @@ void h264bsdWriteOutputBlocks ( image_t * image , u32 mbNum , u8 * data , i32 re
 
 ------------------------------------------------------------------------------
 
-**Форма вызова [`h264bsdWriteOutputBlocks`](../video.lm2#L271):**
+**Форма вызова [`h264bsdWriteOutputBlocks`](../video.lm2#L270):**
 
 ```lm2
 video.h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
@@ -6054,6 +6054,6 @@ pointer изображения на изображение, куда будут 
 
 **Реализация C:** [h264bsd_image.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-172)
 
-Источник: [h264bsd_image.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-147) · [h264bsd_image.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=ru#line-64) · [LMX adapter: video.lm2:259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-259)
+Источник: [h264bsd_image.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-147) · [h264bsd_image.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=ru#line-64) · [LMX adapter: video.lm2:258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-258)
 
 [По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)

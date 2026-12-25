@@ -65,7 +65,7 @@ LIBSSH2_API int libssh2_agent_connect ( LIBSSH2_AGENT * agent )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_agent_connect`](../net.lm2#L31016):**
+**Call shape [`libssh2_agent_connect`](../net.lm2#L31015):**
 
 ```lm2
 net.ssh\libssh2\agent_connect(input_agent)
@@ -88,7 +88,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **C implementation:** [agent.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-816)
 
-Source: [agent.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-808) · [libssh2.h:1355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1355) · [LMX adapter: net.lm2:31010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31010) · [libssh2.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1363) · [LMX adapter: net.lm2:31010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31010)
+Source: [agent.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-808) · [libssh2.h:1355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1355) · [LMX adapter: net.lm2:31009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31009) · [libssh2.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1363) · [LMX adapter: net.lm2:31009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31009)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -112,7 +112,7 @@ LIBSSH2_API int libssh2_agent_disconnect ( LIBSSH2_AGENT * agent )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_agent_disconnect`](../net.lm2#L31022):**
+**Call shape [`libssh2_agent_disconnect`](../net.lm2#L31021):**
 
 ```lm2
 net.ssh\libssh2\agent_disconnect(input_agent)
@@ -135,7 +135,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **C implementation:** [agent.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-970)
 
-Source: [agent.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-962) · [libssh2.h:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1421) · [LMX adapter: net.lm2:31010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31010) · [libssh2.h:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1429) · [LMX adapter: net.lm2:31010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31010)
+Source: [agent.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-962) · [libssh2.h:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1421) · [LMX adapter: net.lm2:31009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31009) · [libssh2.h:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1429) · [LMX adapter: net.lm2:31009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31009)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -157,7 +157,7 @@ LIBSSH2_API void libssh2_agent_free ( LIBSSH2_AGENT * agent )
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_agent_free`](../net.lm2#L31037):**
+**Call shape [`libssh2_agent_free`](../net.lm2#L31036):**
 
 ```lm2
 net.ssh\libssh2\agent_free(input_agent)
@@ -178,7 +178,7 @@ collection of public keys.
 
 **C implementation:** [agent.c:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-984)
 
-Source: [agent.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-977) · [libssh2.h:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1431) · [LMX adapter: net.lm2:31032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31032) · [libssh2.h:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1438) · [LMX adapter: net.lm2:31032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31032)
+Source: [agent.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-977) · [libssh2.h:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1431) · [LMX adapter: net.lm2:31031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31031) · [libssh2.h:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1438) · [LMX adapter: net.lm2:31031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31031)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -206,7 +206,7 @@ LIBSSH2_API int libssh2_agent_get_identity ( LIBSSH2_AGENT * agent , struct libs
 1 if end of public keys
 [negative] on errors
 
-**Call shape [`libssh2_agent_get_identity`](../net.lm2#L29596):**
+**Call shape [`libssh2_agent_get_identity`](../net.lm2#L29595):**
 
 ```lm2
 net.ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
@@ -229,7 +229,7 @@ next.
 
 **C implementation:** [agent.c:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-857)
 
-Source: [agent.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-844) · [libssh2.h:1375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1375) · [LMX adapter: net.lm2:29585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29585) · [libssh2.h:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1388) · [LMX adapter: net.lm2:29585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29585) · [agent.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-844) · [libssh2.h:1375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1375) · [LMX adapter: net.lm2:29585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29585)
+Source: [agent.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-844) · [libssh2.h:1375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1375) · [LMX adapter: net.lm2:29584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29584) · [libssh2.h:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1388) · [LMX adapter: net.lm2:29584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29584) · [agent.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-844) · [libssh2.h:1375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1375) · [LMX adapter: net.lm2:29584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29584)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -253,7 +253,7 @@ LIBSSH2_API const char * libssh2_agent_get_identity_path ( LIBSSH2_AGENT * agent
 
 **Native result:** `const char *`.
 
-**Call shape [`libssh2_agent_get_identity_path`](../net.lm2#L31006):**
+**Call shape [`libssh2_agent_get_identity_path`](../net.lm2#L31005):**
 
 ```lm2
 net.ssh\libssh2\agent_get_identity_path(input_agent)
@@ -284,7 +284,7 @@ Returns the custom agent socket path if set
 
 **C implementation:** [agent.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-1029)
 
-Source: [agent.c:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-1023) · [libssh2.h:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1450) · [LMX adapter: net.lm2:31000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31000) · [libssh2.h:1457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1457) · [LMX adapter: net.lm2:31000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31000)
+Source: [agent.c:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-1023) · [libssh2.h:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1450) · [LMX adapter: net.lm2:30999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30999) · [libssh2.h:1457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1457) · [LMX adapter: net.lm2:30999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30999)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -308,7 +308,7 @@ LIBSSH2_API LIBSSH2_AGENT * libssh2_agent_init ( LIBSSH2_SESSION * session )
 
 **Native result:** `LIBSSH2_AGENT *`.
 
-**Call shape [`libssh2_agent_init`](../net.lm2#L31205):**
+**Call shape [`libssh2_agent_init`](../net.lm2#L31204):**
 
 ```lm2
 net.ssh\libssh2\agent_init(input_session)
@@ -339,7 +339,7 @@ Init an ssh-agent handle. Returns the pointer to the handle.
 
 **C implementation:** [agent.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-784)
 
-Source: [agent.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-777) · [libssh2.h:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1346) · [LMX adapter: net.lm2:31199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31199) · [libssh2.h:1353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1353) · [LMX adapter: net.lm2:31199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31199)
+Source: [agent.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-777) · [libssh2.h:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1346) · [LMX adapter: net.lm2:31198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31198) · [libssh2.h:1353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1353) · [LMX adapter: net.lm2:31198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31198)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -363,7 +363,7 @@ LIBSSH2_API int libssh2_agent_list_identities ( LIBSSH2_AGENT * agent )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_agent_list_identities`](../net.lm2#L31028):**
+**Call shape [`libssh2_agent_list_identities`](../net.lm2#L31027):**
 
 ```lm2
 net.ssh\libssh2\agent_list_identities(input_agent)
@@ -386,7 +386,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **C implementation:** [agent.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-836)
 
-Source: [agent.c:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-828) · [libssh2.h:1365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1365) · [LMX adapter: net.lm2:31010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31010) · [libssh2.h:1373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1373) · [LMX adapter: net.lm2:31010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31010)
+Source: [agent.c:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-828) · [libssh2.h:1365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1365) · [LMX adapter: net.lm2:31009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31009) · [libssh2.h:1373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1373) · [LMX adapter: net.lm2:31009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31009)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -409,7 +409,7 @@ LIBSSH2_API void libssh2_agent_set_identity_path ( LIBSSH2_AGENT * agent , const
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_agent_set_identity_path`](../net.lm2#L29565):**
+**Call shape [`libssh2_agent_set_identity_path`](../net.lm2#L29564):**
 
 ```lm2
 net.ssh\libssh2\agent_set_identity_path(input_agent input_path)
@@ -441,7 +441,7 @@ Allows a custom agent socket path beyond SSH_AUTH_SOCK env
 
 **C implementation:** [agent.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-1005)
 
-Source: [agent.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-998) · [libssh2.h:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1440) · [LMX adapter: net.lm2:29558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29558) · [libssh2.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1447) · [LMX adapter: net.lm2:29558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29558)
+Source: [agent.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-998) · [libssh2.h:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1440) · [LMX adapter: net.lm2:29557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29557) · [libssh2.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1447) · [LMX adapter: net.lm2:29557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29557)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -472,7 +472,7 @@ LIBSSH2_API int libssh2_agent_sign ( LIBSSH2_AGENT * agent , struct libssh2_agen
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_agent_sign`](../net.lm2#L29621):**
+**Call shape [`libssh2_agent_sign`](../net.lm2#L29620):**
 
 ```lm2
 net.ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
@@ -495,7 +495,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **C implementation:** [agent.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-919)
 
-Source: [agent.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-911) · [libssh2.h:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1404) · [LMX adapter: net.lm2:29601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29601) · [libssh2.h:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1412) · [LMX adapter: net.lm2:29601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29601) · [agent.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-911) · [libssh2.h:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1404) · [LMX adapter: net.lm2:29601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29601)
+Source: [agent.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-911) · [libssh2.h:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1404) · [LMX adapter: net.lm2:29600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29600) · [libssh2.h:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1412) · [LMX adapter: net.lm2:29600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29600) · [agent.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-911) · [libssh2.h:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1404) · [LMX adapter: net.lm2:29600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29600)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -521,7 +521,7 @@ LIBSSH2_API int libssh2_agent_userauth ( LIBSSH2_AGENT * agent , const char * us
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_agent_userauth`](../net.lm2#L29580):**
+**Call shape [`libssh2_agent_userauth`](../net.lm2#L29579):**
 
 ```lm2
 net.ssh\libssh2\agent_userauth(input_agent input_username input_identity)
@@ -544,7 +544,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **C implementation:** [agent.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-889)
 
-Source: [agent.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-881) · [libssh2.h:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1392) · [LMX adapter: net.lm2:29570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29570) · [libssh2.h:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1400) · [LMX adapter: net.lm2:29570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29570) · [agent.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-881) · [libssh2.h:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1392) · [LMX adapter: net.lm2:29570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29570)
+Source: [agent.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-881) · [libssh2.h:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1392) · [LMX adapter: net.lm2:29569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29569) · [libssh2.h:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1400) · [LMX adapter: net.lm2:29569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29569) · [agent.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-881) · [libssh2.h:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1392) · [LMX adapter: net.lm2:29569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29569)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -599,7 +599,7 @@ LIBSSH2_API int libssh2_base64_decode ( LIBSSH2_SESSION * session , char * * des
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_base64_decode`](../net.lm2#L30662):**
+**Call shape [`libssh2_base64_decode`](../net.lm2#L30661):**
 
 ```lm2
 net.ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
@@ -616,7 +616,7 @@ Legacy public function. DEPRECATED.
 
 **C implementation:** [misc.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-361)
 
-Source: [misc.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-356) · [libssh2.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1070) · [LMX adapter: net.lm2:30648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30648) · [libssh2.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1071) · [LMX adapter: net.lm2:30648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30648)
+Source: [misc.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-356) · [libssh2.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1070) · [LMX adapter: net.lm2:30647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30647) · [libssh2.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1071) · [LMX adapter: net.lm2:30647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30647)
 
 [Explore: How binary data travels through a text-only channel](../../../../html/read.html?doc=html/reading/base64.en.md&lang=en)
 
@@ -660,7 +660,7 @@ if(rc == 0) {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_channel_close`](../net.lm2#L31048):**
+**Call shape [`libssh2_channel_close`](../net.lm2#L31047):**
 
 ```lm2
 net.ssh\libssh2\channel_close(input_channel)
@@ -675,7 +675,7 @@ Close a channel
 
 **C implementation:** [channel.c:2735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2735)
 
-Source: [channel.c:2729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2729) · [libssh2.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1045) · [LMX adapter: net.lm2:31042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31042) · [ssh2_exec.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-276)
+Source: [channel.c:2729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2729) · [libssh2.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1045) · [LMX adapter: net.lm2:31041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31041) · [ssh2_exec.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-276)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -702,7 +702,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_streamlocal_ex ( LIBSSH2_SE
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_channel_direct_streamlocal_ex`](../net.lm2#L30191):**
+**Call shape [`libssh2_channel_direct_streamlocal_ex`](../net.lm2#L30190):**
 
 ```lm2
 net.ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
@@ -717,7 +717,7 @@ Tunnel TCP/IP connect through the SSH session to direct UNIX socket
 
 **C implementation:** [channel.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-521)
 
-Source: [channel.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-515) · [libssh2.h:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-856) · [LMX adapter: net.lm2:30180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30180) · [channel.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-515)
+Source: [channel.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-515) · [libssh2.h:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-856) · [LMX adapter: net.lm2:30179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30179) · [channel.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-515)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -745,7 +745,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_tcpip_ex ( LIBSSH2_SESSION 
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_channel_direct_tcpip_ex`](../net.lm2#L30210):**
+**Call shape [`libssh2_channel_direct_tcpip_ex`](../net.lm2#L30209):**
 
 ```lm2
 net.ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
@@ -760,7 +760,7 @@ Tunnel TCP/IP connect through the SSH session to direct host/port
 
 **C implementation:** [channel.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-443)
 
-Source: [channel.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-437) · [libssh2.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-850) · [LMX adapter: net.lm2:30196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30196) · [channel.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-437)
+Source: [channel.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-437) · [libssh2.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-850) · [LMX adapter: net.lm2:30195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30195) · [channel.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-437)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -784,7 +784,7 @@ LIBSSH2_API int libssh2_channel_eof ( LIBSSH2_CHANNEL * channel )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_eof`](../net.lm2#L31054):**
+**Call shape [`libssh2_channel_eof`](../net.lm2#L31053):**
 
 ```lm2
 net.ssh\libssh2\channel_eof(input_channel)
@@ -810,7 +810,7 @@ Read channel's eof status
 
 **C implementation:** [channel.c:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2544)
 
-Source: [channel.c:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2538) · [libssh2.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1043) · [LMX adapter: net.lm2:31042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31042)
+Source: [channel.c:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2538) · [libssh2.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1043) · [LMX adapter: net.lm2:31041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31041)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -835,7 +835,7 @@ LIBSSH2_API int libssh2_channel_flush_ex ( LIBSSH2_CHANNEL * channel , int strea
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_flush_ex`](../net.lm2#L29744):**
+**Call shape [`libssh2_channel_flush_ex`](../net.lm2#L29743):**
 
 ```lm2
 net.ssh\libssh2\channel_flush_ex(input_channel input_streamid)
@@ -851,7 +851,7 @@ Returns number of bytes flushed, or negative on failure
 
 **C implementation:** [channel.c:1768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1768)
 
-Source: [channel.c:1761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1761) · [libssh2.h:1028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1028) · [LMX adapter: net.lm2:29736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29736) · [channel.c:1761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1761)
+Source: [channel.c:1761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1761) · [libssh2.h:1028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1028) · [LMX adapter: net.lm2:29735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29735) · [channel.c:1761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1761)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -875,7 +875,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_forward_accept ( LIBSSH2_LISTENER 
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_channel_forward_accept`](../net.lm2#L31121):**
+**Call shape [`libssh2_channel_forward_accept`](../net.lm2#L31120):**
 
 ```lm2
 net.ssh\libssh2\channel_forward_accept(input_listener)
@@ -890,7 +890,7 @@ Accept a connection
 
 **C implementation:** [channel.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-865)
 
-Source: [channel.c:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-859) · [libssh2.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-870) · [LMX adapter: net.lm2:31115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31115) · [channel.c:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-859)
+Source: [channel.c:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-859) · [libssh2.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-870) · [LMX adapter: net.lm2:31114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31114) · [channel.c:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-859)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -914,7 +914,7 @@ LIBSSH2_API int libssh2_channel_forward_cancel ( LIBSSH2_LISTENER * listener )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_forward_cancel`](../net.lm2#L31111):**
+**Call shape [`libssh2_channel_forward_cancel`](../net.lm2#L31110):**
 
 ```lm2
 net.ssh\libssh2\channel_forward_cancel(input_listener)
@@ -932,7 +932,7 @@ Return 0 on success, LIBSSH2_ERROR_EAGAIN if would block, -1 on error
 
 **C implementation:** [channel.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-809)
 
-Source: [channel.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-800) · [libssh2.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-867) · [LMX adapter: net.lm2:31105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31105) · [channel.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-800)
+Source: [channel.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-800) · [libssh2.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-867) · [LMX adapter: net.lm2:31104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31104) · [channel.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-800)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -960,7 +960,7 @@ LIBSSH2_API LIBSSH2_LISTENER * libssh2_channel_forward_listen_ex ( LIBSSH2_SESSI
 
 **Native result:** `LIBSSH2_LISTENER *`.
 
-**Call shape [`libssh2_channel_forward_listen_ex`](../net.lm2#L30249):**
+**Call shape [`libssh2_channel_forward_listen_ex`](../net.lm2#L30248):**
 
 ```lm2
 net.ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
@@ -975,7 +975,7 @@ Bind a port on the remote host and listen for connections
 
 **C implementation:** [channel.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-696)
 
-Source: [channel.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-690) · [libssh2.h:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-861) · [LMX adapter: net.lm2:30235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30235) · [channel.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-690)
+Source: [channel.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-690) · [libssh2.h:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-861) · [LMX adapter: net.lm2:30234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30234) · [channel.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-690)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1019,7 +1019,7 @@ shutdown:
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_channel_free`](../net.lm2#L31060):**
+**Call shape [`libssh2_channel_free`](../net.lm2#L31059):**
 
 ```lm2
 net.ssh\libssh2\channel_free(input_channel)
@@ -1048,7 +1048,7 @@ Returns 0 on success, negative on failure
 
 **C implementation:** [channel.c:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2902)
 
-Source: [channel.c:2893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2893) · [libssh2.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1047) · [LMX adapter: net.lm2:31042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31042) · [ssh2_exec.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-291)
+Source: [channel.c:2893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2893) · [libssh2.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1047) · [LMX adapter: net.lm2:31041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31041) · [ssh2_exec.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-291)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1098,7 +1098,7 @@ else
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_channel_get_exit_signal`](../net.lm2#L29834):**
+**Call shape [`libssh2_channel_get_exit_signal`](../net.lm2#L29833):**
 
 ```lm2
 net.ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
@@ -1118,7 +1118,7 @@ on success, or an API error code.
 
 **C implementation:** [channel.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1808)
 
-Source: [channel.c:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1797) · [libssh2.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1035) · [LMX adapter: net.lm2:29816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29816) · [ssh2_exec.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-281) · [channel.c:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1797)
+Source: [channel.c:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1797) · [libssh2.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1035) · [LMX adapter: net.lm2:29815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29815) · [ssh2_exec.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-281) · [channel.c:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1797)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1162,7 +1162,7 @@ else
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_channel_get_exit_status`](../net.lm2#L31066):**
+**Call shape [`libssh2_channel_get_exit_status`](../net.lm2#L31065):**
 
 ```lm2
 net.ssh\libssh2\channel_get_exit_status(input_channel)
@@ -1180,7 +1180,7 @@ NULL.
 
 **C implementation:** [channel.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1789)
 
-Source: [channel.c:1780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1780) · [libssh2.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1034) · [LMX adapter: net.lm2:31042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31042) · [ssh2_exec.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-280)
+Source: [channel.c:1780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1780) · [libssh2.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1034) · [LMX adapter: net.lm2:31041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31041) · [ssh2_exec.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-280)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1242,7 +1242,7 @@ LIBSSH2_API int libssh2_channel_handle_extended_data2 ( LIBSSH2_CHANNEL * channe
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_handle_extended_data2`](../net.lm2#L29732):**
+**Call shape [`libssh2_channel_handle_extended_data2`](../net.lm2#L29731):**
 
 ```lm2
 net.ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
@@ -1250,7 +1250,7 @@ net.ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
 
 **C implementation:** [channel.c:2028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2028)
 
-Source: [channel.c:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2023) · [libssh2.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1008) · [LMX adapter: net.lm2:29724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29724) · [channel.c:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2023)
+Source: [channel.c:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2023) · [libssh2.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1008) · [LMX adapter: net.lm2:29723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29723) · [channel.c:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2023)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1280,7 +1280,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_open_ex ( LIBSSH2_SESSION * sessio
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_channel_open_ex`](../net.lm2#L30390):**
+**Call shape [`libssh2_channel_open_ex`](../net.lm2#L30389):**
 
 ```lm2
 net.ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
@@ -1297,7 +1297,7 @@ Establish a generic session channel
 
 **C implementation:** [channel.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-358)
 
-Source: [channel.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-352) · [libssh2.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-835) · [LMX adapter: net.lm2:30374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30374) · [libssh2.h:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-839) · [LMX adapter: net.lm2:30374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30374) · [channel.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-352) · [libssh2.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-835) · [LMX adapter: net.lm2:30374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30374)
+Source: [channel.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-352) · [libssh2.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-835) · [LMX adapter: net.lm2:30373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30373) · [libssh2.h:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-839) · [LMX adapter: net.lm2:30373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30373) · [channel.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-352) · [libssh2.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-835) · [LMX adapter: net.lm2:30373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30373)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1325,7 +1325,7 @@ LIBSSH2_API int libssh2_channel_process_startup ( LIBSSH2_CHANNEL * channel , co
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_process_startup`](../net.lm2#L29654):**
+**Call shape [`libssh2_channel_process_startup`](../net.lm2#L29653):**
 
 ```lm2
 net.ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
@@ -1340,7 +1340,7 @@ Primitive for libssh2_channel_(shell|exec|subsystem)
 
 **C implementation:** [channel.c:1634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1634)
 
-Source: [channel.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1628) · [libssh2.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-922) · [LMX adapter: net.lm2:29640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29640) · [channel.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1628)
+Source: [channel.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1628) · [libssh2.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-922) · [LMX adapter: net.lm2:29639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29639) · [channel.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1628)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1367,7 +1367,7 @@ LIBSSH2_API ssize_t libssh2_channel_read_ex ( LIBSSH2_CHANNEL * channel , int st
 
 **Native result:** `ssize_t`.
 
-**Call shape [`libssh2_channel_read_ex`](../net.lm2#L29811):**
+**Call shape [`libssh2_channel_read_ex`](../net.lm2#L29810):**
 
 ```lm2
 net.ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
@@ -1391,7 +1391,7 @@ adjust the receive window more to increase transfer performance.
 
 **C implementation:** [channel.c:2242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2242)
 
-Source: [channel.c:2227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2227) · [libssh2.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-938) · [LMX adapter: net.lm2:29799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29799) · [channel.c:2227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2227)
+Source: [channel.c:2227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2227) · [libssh2.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-938) · [LMX adapter: net.lm2:29798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29798) · [channel.c:2227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2227)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1458,7 +1458,7 @@ LIBSSH2_API int libssh2_channel_receive_window_adjust2 ( LIBSSH2_CHANNEL * chann
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_receive_window_adjust2`](../net.lm2#L29880):**
+**Call shape [`libssh2_channel_receive_window_adjust2`](../net.lm2#L29879):**
 
 ```lm2
 net.ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
@@ -1479,7 +1479,7 @@ Returns the "normal" error code: 0 for success, negative for failure.
 
 **C implementation:** [channel.c:1979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1979)
 
-Source: [channel.c:1967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1967) · [libssh2.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-966) · [LMX adapter: net.lm2:29867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29867) · [channel.c:1967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1967)
+Source: [channel.c:1967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1967) · [libssh2.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-966) · [LMX adapter: net.lm2:29866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29866) · [channel.c:1967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1967)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1503,7 +1503,7 @@ LIBSSH2_API int libssh2_channel_request_auth_agent ( LIBSSH2_CHANNEL * channel )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_request_auth_agent`](../net.lm2#L31072):**
+**Call shape [`libssh2_channel_request_auth_agent`](../net.lm2#L31071):**
 
 ```lm2
 net.ssh\libssh2\channel_request_auth_agent(input_channel)
@@ -1521,7 +1521,7 @@ listener continues to exist.
 
 **C implementation:** [channel.c:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1222)
 
-Source: [channel.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1213) · [libssh2.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-883) · [LMX adapter: net.lm2:31042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31042)
+Source: [channel.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1213) · [libssh2.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-883) · [LMX adapter: net.lm2:31041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31041)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1553,7 +1553,7 @@ LIBSSH2_API int libssh2_channel_request_pty_ex ( LIBSSH2_CHANNEL * channel , con
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_request_pty_ex`](../net.lm2#L29696):**
+**Call shape [`libssh2_channel_request_pty_ex`](../net.lm2#L29695):**
 
 ```lm2
 net.ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
@@ -1561,7 +1561,7 @@ net.ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len i
 
 **C implementation:** [channel.c:1272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1272)
 
-Source: [channel.c:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1267) · [libssh2.h:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-885) · [LMX adapter: net.lm2:29677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29677) · [channel.c:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1267)
+Source: [channel.c:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1267) · [libssh2.h:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-885) · [LMX adapter: net.lm2:29676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29676) · [channel.c:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1267)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1587,7 +1587,7 @@ LIBSSH2_API int libssh2_channel_request_pty_size_ex ( LIBSSH2_CHANNEL * channel 
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_request_pty_size_ex`](../net.lm2#L29794):**
+**Call shape [`libssh2_channel_request_pty_size_ex`](../net.lm2#L29793):**
 
 ```lm2
 net.ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
@@ -1595,7 +1595,7 @@ net.ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_heig
 
 **C implementation:** [channel.c:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1348)
 
-Source: [libssh2.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-901) · [LMX adapter: net.lm2:29784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29784)
+Source: [libssh2.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-901) · [LMX adapter: net.lm2:29783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29783)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1619,7 +1619,7 @@ LIBSSH2_API int libssh2_channel_send_eof ( LIBSSH2_CHANNEL * channel )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_send_eof`](../net.lm2#L31078):**
+**Call shape [`libssh2_channel_send_eof`](../net.lm2#L31077):**
 
 ```lm2
 net.ssh\libssh2\channel_send_eof(input_channel)
@@ -1634,7 +1634,7 @@ Send EOF on channel
 
 **C implementation:** [channel.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2527)
 
-Source: [channel.c:2521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2521) · [libssh2.h:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1042) · [LMX adapter: net.lm2:31042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31042)
+Source: [channel.c:2521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2521) · [libssh2.h:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1042) · [LMX adapter: net.lm2:31041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31041)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1657,7 +1657,7 @@ LIBSSH2_API void libssh2_channel_set_blocking ( LIBSSH2_CHANNEL * channel , int 
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_channel_set_blocking`](../net.lm2#L29708):**
+**Call shape [`libssh2_channel_set_blocking`](../net.lm2#L29707):**
 
 ```lm2
 net.ssh\libssh2\channel_set_blocking(input_channel input_blocking)
@@ -1686,7 +1686,7 @@ blocking.
 
 **C implementation:** [channel.c:1657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1657)
 
-Source: [channel.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1650) · [libssh2.h:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-992) · [LMX adapter: net.lm2:29701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29701) · [channel.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1650)
+Source: [channel.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1650) · [libssh2.h:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-992) · [LMX adapter: net.lm2:29700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29700) · [channel.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1650)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1714,7 +1714,7 @@ LIBSSH2_API int libssh2_channel_setenv_ex ( LIBSSH2_CHANNEL * channel , const ch
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_setenv_ex`](../net.lm2#L29672):**
+**Call shape [`libssh2_channel_setenv_ex`](../net.lm2#L29671):**
 
 ```lm2
 net.ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
@@ -1729,7 +1729,7 @@ Set an environment variable prior to requesting a shell/program/subsystem
 
 **C implementation:** [channel.c:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-992)
 
-Source: [channel.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-986) · [libssh2.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-872) · [LMX adapter: net.lm2:29658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29658) · [channel.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-986)
+Source: [channel.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-986) · [libssh2.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-872) · [LMX adapter: net.lm2:29657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29657) · [channel.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-986)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1753,7 +1753,7 @@ LIBSSH2_API int libssh2_channel_signal_ex ( LIBSSH2_CHANNEL * channel , const ch
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_signal_ex`](../net.lm2#L29635):**
+**Call shape [`libssh2_channel_signal_ex`](../net.lm2#L29634):**
 
 ```lm2
 net.ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
@@ -1761,7 +1761,7 @@ net.ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
 
 **C implementation:** [channel.c:3063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-3063)
 
-Source: [libssh2.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-916) · [LMX adapter: net.lm2:29626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29626)
+Source: [libssh2.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-916) · [LMX adapter: net.lm2:29625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29625)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1785,7 +1785,7 @@ LIBSSH2_API int libssh2_channel_wait_closed ( LIBSSH2_CHANNEL * channel )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_wait_closed`](../net.lm2#L31084):**
+**Call shape [`libssh2_channel_wait_closed`](../net.lm2#L31083):**
 
 ```lm2
 net.ssh\libssh2\channel_wait_closed(input_channel)
@@ -1800,7 +1800,7 @@ Awaiting channel close after EOF
 
 **C implementation:** [channel.c:2796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2796)
 
-Source: [channel.c:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2790) · [libssh2.h:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1046) · [LMX adapter: net.lm2:31042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31042)
+Source: [channel.c:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2790) · [libssh2.h:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1046) · [LMX adapter: net.lm2:31041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31041)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1824,7 +1824,7 @@ LIBSSH2_API int libssh2_channel_wait_eof ( LIBSSH2_CHANNEL * channel )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_wait_eof`](../net.lm2#L31090):**
+**Call shape [`libssh2_channel_wait_eof`](../net.lm2#L31089):**
 
 ```lm2
 net.ssh\libssh2\channel_wait_eof(input_channel)
@@ -1839,7 +1839,7 @@ Awaiting channel EOF
 
 **C implementation:** [channel.c:2635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2635)
 
-Source: [channel.c:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2629) · [libssh2.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1044) · [LMX adapter: net.lm2:31042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31042)
+Source: [channel.c:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2629) · [libssh2.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1044) · [LMX adapter: net.lm2:31041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31041)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1863,7 +1863,7 @@ LIBSSH2_API unsigned long libssh2_channel_window_read_ex ( LIBSSH2_CHANNEL * cha
 
 **Native result:** `unsigned long`.
 
-**Call shape [`libssh2_channel_window_read_ex`](../net.lm2#L29862):**
+**Call shape [`libssh2_channel_window_read_ex`](../net.lm2#L29861):**
 
 ```lm2
 net.ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
@@ -1871,7 +1871,7 @@ net.ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_wind
 
 **C implementation:** [channel.c:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2922)
 
-Source: [libssh2.h:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-952) · [LMX adapter: net.lm2:29853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29853)
+Source: [libssh2.h:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-952) · [LMX adapter: net.lm2:29852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29852)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1896,7 +1896,7 @@ LIBSSH2_API unsigned long libssh2_channel_window_write_ex ( LIBSSH2_CHANNEL * ch
 
 **Native result:** `unsigned long`.
 
-**Call shape [`libssh2_channel_window_write_ex`](../net.lm2#L29848):**
+**Call shape [`libssh2_channel_window_write_ex`](../net.lm2#L29847):**
 
 ```lm2
 net.ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
@@ -1914,7 +1914,7 @@ the channel_open request
 
 **C implementation:** [channel.c:2978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2978)
 
-Source: [channel.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2969) · [libssh2.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-983) · [LMX adapter: net.lm2:29839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29839) · [channel.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2969)
+Source: [channel.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2969) · [libssh2.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-983) · [LMX adapter: net.lm2:29838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29838) · [channel.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2969)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1941,7 +1941,7 @@ LIBSSH2_API ssize_t libssh2_channel_write_ex ( LIBSSH2_CHANNEL * channel , int s
 
 **Native result:** `ssize_t`.
 
-**Call shape [`libssh2_channel_write_ex`](../net.lm2#L29779):**
+**Call shape [`libssh2_channel_write_ex`](../net.lm2#L29778):**
 
 ```lm2
 net.ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
@@ -1956,7 +1956,7 @@ Send data to a channel
 
 **C implementation:** [channel.c:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2476)
 
-Source: [channel.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2470) · [libssh2.h:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-971) · [LMX adapter: net.lm2:29767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29767) · [channel.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2470)
+Source: [channel.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2470) · [libssh2.h:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-971) · [LMX adapter: net.lm2:29766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29766) · [channel.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2470)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -1984,7 +1984,7 @@ LIBSSH2_API int libssh2_channel_x11_req_ex ( LIBSSH2_CHANNEL * channel , int sin
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_channel_x11_req_ex`](../net.lm2#L29762):**
+**Call shape [`libssh2_channel_x11_req_ex`](../net.lm2#L29761):**
 
 ```lm2
 net.ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
@@ -1992,7 +1992,7 @@ net.ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_a
 
 **C implementation:** [channel.c:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1504)
 
-Source: [channel.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1499) · [libssh2.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-908) · [LMX adapter: net.lm2:29749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29749) · [channel.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1499)
+Source: [channel.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1499) · [libssh2.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-908) · [LMX adapter: net.lm2:29748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29748) · [channel.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1499)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2012,7 +2012,7 @@ LIBSSH2_API libssh2_crypto_engine_t libssh2_crypto_engine ( void )
 
 **Native result:** `libssh2_crypto_engine_t`.
 
-**Call shape [`libssh2_crypto_engine`](../net.lm2#L30987):**
+**Call shape [`libssh2_crypto_engine`](../net.lm2#L30986):**
 
 ```lm2
 net.ssh\libssh2\crypto_engine()
@@ -2020,7 +2020,7 @@ net.ssh\libssh2\crypto_engine()
 
 **C implementation:** [version.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=en#line-51)
 
-Source: [libssh2.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1088) · [LMX adapter: net.lm2:30982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30982)
+Source: [libssh2.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1088) · [LMX adapter: net.lm2:30981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30981)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2060,7 +2060,7 @@ LIBSSH2_API void libssh2_exit ( void )
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_exit`](../net.lm2#L30995):**
+**Call shape [`libssh2_exit`](../net.lm2#L30994):**
 
 ```lm2
 net.ssh\libssh2\exit()
@@ -2075,7 +2075,7 @@ Exit the libssh2 functions and free's all memory used internal.
 
 **C implementation:** [global.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=en#line-60)
 
-Source: [libssh2.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-616) · [LMX adapter: net.lm2:30990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30990) · [libssh2.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-621) · [LMX adapter: net.lm2:30990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30990) · [sftp.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-302)
+Source: [libssh2.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-616) · [LMX adapter: net.lm2:30989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30989) · [libssh2.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-621) · [LMX adapter: net.lm2:30989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30989) · [sftp.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-302)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2098,7 +2098,7 @@ LIBSSH2_API void libssh2_free ( LIBSSH2_SESSION * session , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_free`](../net.lm2#L30586):**
+**Call shape [`libssh2_free`](../net.lm2#L30585):**
 
 ```lm2
 net.ssh\libssh2\free(input_session input_ptr)
@@ -2115,7 +2115,7 @@ Deallocate memory allocated by earlier call to libssh2 functions.
 
 **C implementation:** [misc.c:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-512)
 
-Source: [misc.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-509) · [libssh2.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-623) · [LMX adapter: net.lm2:30579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30579) · [libssh2.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-628) · [LMX adapter: net.lm2:30579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30579) · [misc.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-509) · [libssh2.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-623) · [LMX adapter: net.lm2:30579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30579)
+Source: [misc.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-509) · [libssh2.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-623) · [LMX adapter: net.lm2:30578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30578) · [libssh2.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-628) · [LMX adapter: net.lm2:30578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30578) · [misc.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-509) · [libssh2.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-623) · [LMX adapter: net.lm2:30578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30578)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2160,7 +2160,7 @@ fprintf(stderr, "\n");
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_hostkey_hash`](../net.lm2#L30426):**
+**Call shape [`libssh2_hostkey_hash`](../net.lm2#L30425):**
 
 ```lm2
 net.ssh\libssh2\hostkey_hash(input_session input_hash_type)
@@ -2178,7 +2178,7 @@ i.e. MD5 == 16, SHA1 == 20, SHA256 == 32
 
 **C implementation:** [hostkey.c:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1392)
 
-Source: [hostkey.c:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1383) · [libssh2.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-684) · [LMX adapter: net.lm2:30418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30418) · [sftp.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-178) · [hostkey.c:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1383)
+Source: [hostkey.c:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1383) · [libssh2.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-684) · [LMX adapter: net.lm2:30417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30417) · [sftp.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-178) · [hostkey.c:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1383)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2222,7 +2222,7 @@ if(rc) {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_init`](../net.lm2#L29544):**
+**Call shape [`libssh2_init`](../net.lm2#L29543):**
 
 ```lm2
 net.ssh\libssh2\init(input_flags)
@@ -2246,7 +2246,7 @@ Returns 0 if succeeded, or a negative value for error.
 
 **C implementation:** [global.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=en#line-47)
 
-Source: [libssh2.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-600) · [LMX adapter: net.lm2:29538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29538) · [libssh2.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-614) · [LMX adapter: net.lm2:29538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29538) · [sftp.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-130) · [libssh2.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-600) · [LMX adapter: net.lm2:29538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29538)
+Source: [libssh2.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-600) · [LMX adapter: net.lm2:29537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29537) · [libssh2.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-614) · [LMX adapter: net.lm2:29537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29537) · [sftp.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-130) · [libssh2.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-600) · [LMX adapter: net.lm2:29537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29537)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2266,19 +2266,19 @@ MoreSystemsSshKnownHost:
         []char:
             key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
             line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
-        Standard\assert(net.ssh\libssh2\init(0) = 0)
-        session :@net.ssh\libssh2\LIBSSH2_SESSION SshNative.createSession()
-        Standard\assert(session != 0)
+        standard.assert(net.ssh\libssh2\init(0) = 0)
+        session :@net.ssh\libssh2\LIBSSH2_SESSION systems_libssh2.createSession()
+        standard.assert(session != 0)
         hosts :@net.ssh\libssh2\LIBSSH2_KNOWNHOSTS net.ssh\libssh2\knownhost_init(session)
-        Standard\assert(hosts != 0)
-        Standard\assert(net.ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative.LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
-        flags :int (SshNative.LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative.LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative.LIBSSH2_KNOWNHOST_KEY_ED25519())
-        Standard\assert(net.ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative.LIBSSH2_KNOWNHOST_CHECK_MATCH())
-        Standard\assert(net.ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative.LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
+        standard.assert(hosts != 0)
+        standard.assert(net.ssh\libssh2\knownhost_readline(hosts @line[0] standard.strlen(@line[0]) systems_libssh2.LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
+        flags :int (systems_libssh2.LIBSSH2_KNOWNHOST_TYPE_PLAIN() | systems_libssh2.LIBSSH2_KNOWNHOST_KEYENC_BASE64() | systems_libssh2.LIBSSH2_KNOWNHOST_KEY_ED25519())
+        standard.assert(net.ssh\libssh2\knownhost_check(hosts "example.test" @key[0] standard.strlen(@key[0]) flags 0) = systems_libssh2.LIBSSH2_KNOWNHOST_CHECK_MATCH())
+        standard.assert(net.ssh\libssh2\knownhost_check(hosts "other.test" @key[0] standard.strlen(@key[0]) flags 0) = systems_libssh2.LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
         net.ssh\libssh2\knownhost_free(hosts)
-        Standard\assert(net.ssh\libssh2\session_free(session) = 0)
+        standard.assert(net.ssh\libssh2\session_free(session) = 0)
         net.ssh\libssh2\exit()
-        Standard\puts("known_hosts: example.test matches; other.test absent")
+        standard.puts("known_hosts: example.test matches; other.test absent")
         return: 0
 ```
 
@@ -2306,7 +2306,7 @@ LIBSSH2_API void libssh2_keepalive_config ( LIBSSH2_SESSION * session , int want
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_keepalive_config`](../net.lm2#L30541):**
+**Call shape [`libssh2_keepalive_config`](../net.lm2#L30540):**
 
 ```lm2
 net.ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
@@ -2331,7 +2331,7 @@ Keep-alive stuff.
 
 **C implementation:** [keepalive.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-46)
 
-Source: [keepalive.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-43) · [libssh2.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1459) · [LMX adapter: net.lm2:30532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30532) · [libssh2.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1472) · [LMX adapter: net.lm2:30532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30532) · [keepalive.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-43) · [libssh2.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1459) · [LMX adapter: net.lm2:30532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30532)
+Source: [keepalive.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-43) · [libssh2.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1459) · [LMX adapter: net.lm2:30531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30531) · [libssh2.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1472) · [LMX adapter: net.lm2:30531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30531) · [keepalive.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-43) · [libssh2.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1459) · [LMX adapter: net.lm2:30531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30531)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2356,7 +2356,7 @@ LIBSSH2_API int libssh2_keepalive_send ( LIBSSH2_SESSION * session , int * secon
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_keepalive_send`](../net.lm2#L30613):**
+**Call shape [`libssh2_keepalive_send`](../net.lm2#L30612):**
 
 ```lm2
 net.ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
@@ -2374,7 +2374,7 @@ I/O errors.
 
 **C implementation:** [keepalive.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-58)
 
-Source: [libssh2.h:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1476) · [LMX adapter: net.lm2:30605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30605) · [libssh2.h:1484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1484) · [LMX adapter: net.lm2:30605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30605) · [libssh2.h:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1476) · [LMX adapter: net.lm2:30605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30605)
+Source: [libssh2.h:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1476) · [LMX adapter: net.lm2:30604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30604) · [libssh2.h:1484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1484) · [LMX adapter: net.lm2:30604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30604) · [libssh2.h:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1476) · [LMX adapter: net.lm2:30604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30604)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2404,7 +2404,7 @@ LIBSSH2_API int libssh2_knownhost_add ( LIBSSH2_KNOWNHOSTS * hosts , const char 
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_knownhost_add`](../net.lm2#L29926):**
+**Call shape [`libssh2_knownhost_add`](../net.lm2#L29925):**
 
 ```lm2
 net.ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
@@ -2435,7 +2435,7 @@ NULL-terminated base64-encoded string.
 
 **C implementation:** [knownhost.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-284)
 
-Source: [knownhost.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-261) · [libssh2.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1158) · [LMX adapter: net.lm2:29910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29910) · [knownhost.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-261)
+Source: [knownhost.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-261) · [libssh2.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1158) · [LMX adapter: net.lm2:29909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29909) · [knownhost.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-261)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2467,7 +2467,7 @@ LIBSSH2_API int libssh2_knownhost_addc ( LIBSSH2_KNOWNHOSTS * hosts , const char
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_knownhost_addc`](../net.lm2#L29905):**
+**Call shape [`libssh2_knownhost_addc`](../net.lm2#L29904):**
 
 ```lm2
 net.ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
@@ -2528,7 +2528,7 @@ NULL-terminated base64-encoded string.
 
 **C implementation:** [knownhost.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-322)
 
-Source: [knownhost.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-294) · [libssh2.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1164) · [LMX adapter: net.lm2:29885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29885) · [libssh2.h:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1192) · [LMX adapter: net.lm2:29885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29885) · [knownhost.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-294) · [libssh2.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1164) · [LMX adapter: net.lm2:29885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29885)
+Source: [knownhost.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-294) · [libssh2.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1164) · [LMX adapter: net.lm2:29884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29884) · [libssh2.h:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1192) · [LMX adapter: net.lm2:29884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29884) · [knownhost.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-294) · [libssh2.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1164) · [LMX adapter: net.lm2:29884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29884)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2562,7 +2562,7 @@ LIBSSH2_KNOWNHOST_CHECK_NOTFOUND
 LIBSSH2_KNOWNHOST_CHECK_MATCH
 LIBSSH2_KNOWNHOST_CHECK_MISMATCH
 
-**Call shape [`libssh2_knownhost_check`](../net.lm2#L29949):**
+**Call shape [`libssh2_knownhost_check`](../net.lm2#L29948):**
 
 ```lm2
 net.ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
@@ -2594,7 +2594,7 @@ custom - prehashed base64 encoded. Note that this cannot use any salts.
 
 **C implementation:** [knownhost.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-518)
 
-Source: [knownhost.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-499) · [libssh2.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1199) · [LMX adapter: net.lm2:29931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29931) · [libssh2.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1224) · [LMX adapter: net.lm2:29931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29931) · [knownhost.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-499) · [libssh2.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1199) · [LMX adapter: net.lm2:29931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29931)
+Source: [knownhost.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-499) · [libssh2.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1199) · [LMX adapter: net.lm2:29930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29930) · [libssh2.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1224) · [LMX adapter: net.lm2:29930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29930) · [knownhost.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-499) · [libssh2.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1199) · [LMX adapter: net.lm2:29930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29930)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2647,7 +2647,7 @@ if(fingerprint) {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_knownhost_checkp`](../net.lm2#L29999):**
+**Call shape [`libssh2_knownhost_checkp`](../net.lm2#L29998):**
 
 ```lm2
 net.ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
@@ -2675,7 +2675,7 @@ custom - prehashed base64 encoded. Note that this cannot use any salts.
 
 **C implementation:** [knownhost.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-551)
 
-Source: [knownhost.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-527) · [libssh2.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1229) · [LMX adapter: net.lm2:29977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29977) · [libssh2.h:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1232) · [LMX adapter: net.lm2:29977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29977) · [ssh2_exec.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-178) · [knownhost.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-527) · [libssh2.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1229) · [LMX adapter: net.lm2:29977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29977)
+Source: [knownhost.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-527) · [libssh2.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1229) · [LMX adapter: net.lm2:29976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29976) · [libssh2.h:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1232) · [LMX adapter: net.lm2:29976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29976) · [ssh2_exec.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-178) · [knownhost.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-527) · [libssh2.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1229) · [LMX adapter: net.lm2:29976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29976)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2700,7 +2700,7 @@ LIBSSH2_API int libssh2_knownhost_del ( LIBSSH2_KNOWNHOSTS * hosts , struct libs
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_knownhost_del`](../net.lm2#L30047):**
+**Call shape [`libssh2_knownhost_del`](../net.lm2#L30046):**
 
 ```lm2
 net.ssh\libssh2\knownhost_del(input_hosts input_entry)
@@ -2720,7 +2720,7 @@ Remove a host from the collection of known hosts.
 
 **C implementation:** [knownhost.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-569)
 
-Source: [knownhost.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-562) · [libssh2.h:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1238) · [LMX adapter: net.lm2:30038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30038) · [libssh2.h:1246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1246) · [LMX adapter: net.lm2:30038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30038) · [knownhost.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-562) · [libssh2.h:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1238) · [LMX adapter: net.lm2:30038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30038)
+Source: [knownhost.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-562) · [libssh2.h:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1238) · [LMX adapter: net.lm2:30037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30037) · [libssh2.h:1246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1246) · [LMX adapter: net.lm2:30037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30037) · [knownhost.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-562) · [libssh2.h:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1238) · [LMX adapter: net.lm2:30037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30037)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2762,7 +2762,7 @@ if(strlen(password) != 0) {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_knownhost_free`](../net.lm2#L31100):**
+**Call shape [`libssh2_knownhost_free`](../net.lm2#L31099):**
 
 ```lm2
 net.ssh\libssh2\knownhost_free(input_hosts)
@@ -2781,7 +2781,7 @@ Free an entire collection of known hosts.
 
 **C implementation:** [knownhost.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-602)
 
-Source: [knownhost.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-595) · [libssh2.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1249) · [LMX adapter: net.lm2:31095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31095) · [libssh2.h:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1256) · [LMX adapter: net.lm2:31095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31095) · [ssh2_exec.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-197)
+Source: [knownhost.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-595) · [libssh2.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1249) · [LMX adapter: net.lm2:31094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31094) · [libssh2.h:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1256) · [LMX adapter: net.lm2:31094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31094) · [ssh2_exec.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-197)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2809,7 +2809,7 @@ LIBSSH2_API int libssh2_knownhost_get ( LIBSSH2_KNOWNHOSTS * hosts , struct libs
 1 if end of hosts
 [negative] on errors
 
-**Call shape [`libssh2_knownhost_get`](../net.lm2#L30033):**
+**Call shape [`libssh2_knownhost_get`](../net.lm2#L30032):**
 
 ```lm2
 net.ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
@@ -2831,7 +2831,7 @@ the first one.
 
 **C implementation:** [knownhost.c:1257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1257)
 
-Source: [knownhost.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1245) · [libssh2.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1319) · [LMX adapter: net.lm2:30021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30021) · [libssh2.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1332) · [LMX adapter: net.lm2:30021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30021) · [knownhost.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1245) · [libssh2.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1319) · [LMX adapter: net.lm2:30021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30021)
+Source: [knownhost.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1245) · [libssh2.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1319) · [LMX adapter: net.lm2:30020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30020) · [libssh2.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1332) · [LMX adapter: net.lm2:30020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30020) · [knownhost.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1245) · [libssh2.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1319) · [LMX adapter: net.lm2:30020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30020)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2875,7 +2875,7 @@ libssh2_knownhost_readfile(nh, "known_hosts",
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_knownhost_init`](../net.lm2#L31215):**
+**Call shape [`libssh2_knownhost_init`](../net.lm2#L31214):**
 
 ```lm2
 net.ssh\libssh2\knownhost_init(input_session)
@@ -2894,7 +2894,7 @@ Init a collection of known hosts. Returns the pointer to a collection.
 
 **C implementation:** [knownhost.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-94)
 
-Source: [knownhost.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-87) · [libssh2.h:1103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1103) · [LMX adapter: net.lm2:31209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31209) · [libssh2.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1110) · [LMX adapter: net.lm2:31209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31209) · [ssh2_exec.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-161)
+Source: [knownhost.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-87) · [libssh2.h:1103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1103) · [LMX adapter: net.lm2:31208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31208) · [libssh2.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1110) · [LMX adapter: net.lm2:31208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31208) · [ssh2_exec.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-161)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2940,7 +2940,7 @@ fingerprint = libssh2_session_hostkey(session, &len, &type);
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_knownhost_readfile`](../net.lm2#L29964):**
+**Call shape [`libssh2_knownhost_readfile`](../net.lm2#L29963):**
 
 ```lm2
 net.ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
@@ -2966,7 +2966,7 @@ Returns a negative value for error or number of successfully added hosts.
 
 **C implementation:** [knownhost.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-960)
 
-Source: [knownhost.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-950) · [libssh2.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1270) · [LMX adapter: net.lm2:29954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29954) · [libssh2.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1284) · [LMX adapter: net.lm2:29954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29954) · [ssh2_exec.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-168) · [knownhost.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-950) · [libssh2.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1270) · [LMX adapter: net.lm2:29954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29954)
+Source: [knownhost.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-950) · [libssh2.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1270) · [LMX adapter: net.lm2:29953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29953) · [libssh2.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1284) · [LMX adapter: net.lm2:29953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29953) · [ssh2_exec.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-168) · [knownhost.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-950) · [libssh2.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1270) · [LMX adapter: net.lm2:29953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29953)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -2993,7 +2993,7 @@ LIBSSH2_API int libssh2_knownhost_readline ( LIBSSH2_KNOWNHOSTS * hosts , const 
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_knownhost_readline`](../net.lm2#L30016):**
+**Call shape [`libssh2_knownhost_readline`](../net.lm2#L30015):**
 
 ```lm2
 net.ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
@@ -3036,7 +3036,7 @@ Where the two parts can be created like:
 
 **C implementation:** [knownhost.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-879)
 
-Source: [knownhost.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-850) · [libssh2.h:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1258) · [LMX adapter: net.lm2:30004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30004) · [libssh2.h:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1267) · [LMX adapter: net.lm2:30004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30004) · [knownhost.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-850) · [libssh2.h:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1258) · [LMX adapter: net.lm2:30004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30004)
+Source: [knownhost.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-850) · [libssh2.h:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1258) · [LMX adapter: net.lm2:30003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30003) · [libssh2.h:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1267) · [LMX adapter: net.lm2:30003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30003) · [knownhost.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-850) · [libssh2.h:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1258) · [LMX adapter: net.lm2:30003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30003)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3082,7 +3082,7 @@ if(fingerprint) {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_knownhost_writefile`](../net.lm2#L29972):**
+**Call shape [`libssh2_knownhost_writefile`](../net.lm2#L29971):**
 
 ```lm2
 net.ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
@@ -3104,7 +3104,7 @@ Write hosts+key pairs to the given file.
 
 **C implementation:** [knownhost.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1200)
 
-Source: [knownhost.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1194) · [libssh2.h:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1306) · [LMX adapter: net.lm2:29954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29954) · [libssh2.h:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1316) · [LMX adapter: net.lm2:29954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29954) · [ssh2_exec.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-172) · [knownhost.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1194) · [libssh2.h:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1306) · [LMX adapter: net.lm2:29954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29954)
+Source: [knownhost.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1194) · [libssh2.h:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1306) · [LMX adapter: net.lm2:29953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29953) · [libssh2.h:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1316) · [LMX adapter: net.lm2:29953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29953) · [ssh2_exec.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-172) · [knownhost.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1194) · [libssh2.h:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1306) · [LMX adapter: net.lm2:29953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29953)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3133,7 +3133,7 @@ LIBSSH2_API int libssh2_knownhost_writeline ( LIBSSH2_KNOWNHOSTS * hosts , struc
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_knownhost_writeline`](../net.lm2#L30069):**
+**Call shape [`libssh2_knownhost_writeline`](../net.lm2#L30068):**
 
 ```lm2
 net.ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
@@ -3154,7 +3154,7 @@ are reserved for future use.
 
 **C implementation:** [knownhost.c:1177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1177)
 
-Source: [libssh2.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1287) · [LMX adapter: net.lm2:30052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30052) · [libssh2.h:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1300) · [LMX adapter: net.lm2:30052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30052) · [libssh2.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1287) · [LMX adapter: net.lm2:30052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30052) · [libssh2.h:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1303) · [LMX adapter: net.lm2:30052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30052)
+Source: [libssh2.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1287) · [LMX adapter: net.lm2:30051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30051) · [libssh2.h:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1300) · [LMX adapter: net.lm2:30051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30051) · [libssh2.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1287) · [LMX adapter: net.lm2:30051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30051) · [libssh2.h:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1303) · [LMX adapter: net.lm2:30051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30051)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3180,7 +3180,7 @@ LIBSSH2_API int libssh2_poll ( LIBSSH2_POLLFD * fds , unsigned int nfds , long t
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_poll`](../net.lm2#L30085):**
+**Call shape [`libssh2_poll`](../net.lm2#L30084):**
 
 ```lm2
 net.ssh\libssh2\poll(input_fds input_nfds input_timeout)
@@ -3195,7 +3195,7 @@ Poll sockets, channels, and listeners for activity
 
 **C implementation:** [session.c:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1596)
 
-Source: [session.c:1590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1590) · [libssh2.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-820) · [LMX adapter: net.lm2:30074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30074) · [session.c:1590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1590)
+Source: [session.c:1590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1590) · [libssh2.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-820) · [LMX adapter: net.lm2:30073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30073) · [session.c:1590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1590)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3220,7 +3220,7 @@ LIBSSH2_API int libssh2_poll_channel_read ( LIBSSH2_CHANNEL * channel , int exte
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_poll_channel_read`](../net.lm2#L29720):**
+**Call shape [`libssh2_poll_channel_read`](../net.lm2#L29719):**
 
 ```lm2
 net.ssh\libssh2\poll_channel_read(input_channel input_extended)
@@ -3236,7 +3236,7 @@ non-0 if data is available
 
 **C implementation:** [session.c:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1532)
 
-Source: [session.c:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1525) · [libssh2.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-948) · [LMX adapter: net.lm2:29712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29712) · [session.c:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1525)
+Source: [session.c:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1525) · [libssh2.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-948) · [LMX adapter: net.lm2:29711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29711) · [session.c:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1525)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3267,7 +3267,7 @@ LIBSSH2_API int libssh2_publickey_add_ex ( LIBSSH2_PUBLICKEY * pkey , const unsi
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_publickey_add_ex`](../net.lm2#L30112):**
+**Call shape [`libssh2_publickey_add_ex`](../net.lm2#L30111):**
 
 ```lm2
 net.ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
@@ -3282,7 +3282,7 @@ Add a new public key entry
 
 **C implementation:** [publickey.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-589)
 
-Source: [publickey.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-583) · [libssh2_publickey.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-90) · [LMX adapter: net.lm2:30090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30090) · [publickey.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-583)
+Source: [publickey.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-583) · [libssh2_publickey.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-90) · [LMX adapter: net.lm2:30089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30089) · [publickey.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-583)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3306,7 +3306,7 @@ LIBSSH2_API LIBSSH2_PUBLICKEY * libssh2_publickey_init ( LIBSSH2_SESSION * sessi
 
 **Native result:** `LIBSSH2_PUBLICKEY *`.
 
-**Call shape [`libssh2_publickey_init`](../net.lm2#L31225):**
+**Call shape [`libssh2_publickey_init`](../net.lm2#L31224):**
 
 ```lm2
 net.ssh\libssh2\publickey_init(input_session)
@@ -3323,7 +3323,7 @@ Startup the publickey subsystem
 
 **C implementation:** [publickey.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-572)
 
-Source: [publickey.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-566) · [libssh2_publickey.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-85) · [LMX adapter: net.lm2:31219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31219) · [libssh2_publickey.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-87) · [LMX adapter: net.lm2:31219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31219)
+Source: [publickey.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-566) · [libssh2_publickey.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-85) · [LMX adapter: net.lm2:31218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31218) · [libssh2_publickey.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-87) · [LMX adapter: net.lm2:31218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31218)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3349,7 +3349,7 @@ LIBSSH2_API int libssh2_publickey_list_fetch ( LIBSSH2_PUBLICKEY * pkey , unsign
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_publickey_list_fetch`](../net.lm2#L30162):**
+**Call shape [`libssh2_publickey_list_fetch`](../net.lm2#L30161):**
 
 ```lm2
 net.ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
@@ -3357,7 +3357,7 @@ net.ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
 
 **C implementation:** [publickey.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-822)
 
-Source: [publickey.c:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-818) · [libssh2_publickey.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-115) · [LMX adapter: net.lm2:30151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30151) · [publickey.c:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-818)
+Source: [publickey.c:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-818) · [libssh2_publickey.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-115) · [LMX adapter: net.lm2:30150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30150) · [publickey.c:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-818)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3380,7 +3380,7 @@ LIBSSH2_API void libssh2_publickey_list_free ( LIBSSH2_PUBLICKEY * pkey , libssh
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_publickey_list_free`](../net.lm2#L30146):**
+**Call shape [`libssh2_publickey_list_free`](../net.lm2#L30145):**
 
 ```lm2
 net.ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
@@ -3388,7 +3388,7 @@ net.ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
 
 **C implementation:** [publickey.c:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1222)
 
-Source: [publickey.c:1218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1218) · [libssh2_publickey.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-119) · [LMX adapter: net.lm2:30138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30138) · [publickey.c:1218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1218)
+Source: [publickey.c:1218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1218) · [libssh2_publickey.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-119) · [LMX adapter: net.lm2:30137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30137) · [publickey.c:1218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1218)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3416,7 +3416,7 @@ LIBSSH2_API int libssh2_publickey_remove_ex ( LIBSSH2_PUBLICKEY * pkey , const u
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_publickey_remove_ex`](../net.lm2#L30133):**
+**Call shape [`libssh2_publickey_remove_ex`](../net.lm2#L30132):**
 
 ```lm2
 net.ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
@@ -3424,7 +3424,7 @@ net.ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_b
 
 **C implementation:** [publickey.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-737)
 
-Source: [publickey.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-732) · [libssh2_publickey.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-104) · [LMX adapter: net.lm2:30117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30117) · [publickey.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-732)
+Source: [publickey.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-732) · [libssh2_publickey.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-104) · [LMX adapter: net.lm2:30116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30116) · [publickey.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-732)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3448,7 +3448,7 @@ LIBSSH2_API int libssh2_publickey_shutdown ( LIBSSH2_PUBLICKEY * pkey )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_publickey_shutdown`](../net.lm2#L31133):**
+**Call shape [`libssh2_publickey_shutdown`](../net.lm2#L31132):**
 
 ```lm2
 net.ssh\libssh2\publickey_shutdown(input_pkey)
@@ -3467,7 +3467,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [publickey.c:1248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1248)
 
-Source: [publickey.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1244) · [libssh2_publickey.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-122) · [LMX adapter: net.lm2:31126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31126) · [publickey.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1244)
+Source: [publickey.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1244) · [libssh2_publickey.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-122) · [LMX adapter: net.lm2:31125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31125) · [publickey.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1244)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3532,7 +3532,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv2 ( LIBSSH2_SESSION * session , co
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_scp_recv2`](../net.lm2#L30284):**
+**Call shape [`libssh2_scp_recv2`](../net.lm2#L30283):**
 
 ```lm2
 net.ssh\libssh2\scp_recv2(input_session input_path input_sb)
@@ -3550,7 +3550,7 @@ on platforms that support it.
 
 **C implementation:** [scp.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-842)
 
-Source: [scp.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-834) · [libssh2.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1055) · [LMX adapter: net.lm2:30274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30274) · [libssh2.h:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1056) · [LMX adapter: net.lm2:30274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30274) · [scp.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-834) · [libssh2.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1055) · [LMX adapter: net.lm2:30274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30274)
+Source: [scp.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-834) · [libssh2.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1055) · [LMX adapter: net.lm2:30273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30273) · [libssh2.h:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1056) · [LMX adapter: net.lm2:30273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30273) · [scp.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-834) · [libssh2.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1055) · [LMX adapter: net.lm2:30273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30273)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3579,7 +3579,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send64 ( LIBSSH2_SESSION * session , c
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_scp_send64`](../net.lm2#L30230):**
+**Call shape [`libssh2_scp_send64`](../net.lm2#L30229):**
 
 ```lm2
 net.ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
@@ -3594,7 +3594,7 @@ Send a file using SCP
 
 **C implementation:** [scp.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1178)
 
-Source: [scp.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1172) · [libssh2.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1064) · [LMX adapter: net.lm2:30215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30215) · [scp.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1172)
+Source: [scp.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1172) · [libssh2.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1064) · [LMX adapter: net.lm2:30214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30214) · [scp.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1172)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3623,7 +3623,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send_ex ( LIBSSH2_SESSION * session , 
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_scp_send_ex`](../net.lm2#L30269):**
+**Call shape [`libssh2_scp_send_ex`](../net.lm2#L30268):**
 
 ```lm2
 net.ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
@@ -3638,7 +3638,7 @@ Send a file using SCP. Old API.
 
 **C implementation:** [scp.c:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1162)
 
-Source: [scp.c:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1156) · [libssh2.h:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1059) · [LMX adapter: net.lm2:30254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30254) · [scp.c:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1156)
+Source: [scp.c:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1156) · [libssh2.h:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1059) · [LMX adapter: net.lm2:30253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30253) · [scp.c:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1156)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3662,7 +3662,7 @@ LIBSSH2_API void * * libssh2_session_abstract ( LIBSSH2_SESSION * session )
 
 **Native result:** `void * *`.
 
-**Call shape [`libssh2_session_abstract`](../net.lm2#L31245):**
+**Call shape [`libssh2_session_abstract`](../net.lm2#L31244):**
 
 ```lm2
 net.ssh\libssh2\session_abstract(input_session)
@@ -3670,7 +3670,7 @@ net.ssh\libssh2\session_abstract(input_session)
 
 **C implementation:** [session.c:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1327)
 
-Source: [session.c:1323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1323) · [libssh2.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-651) · [LMX adapter: net.lm2:31239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31239)
+Source: [session.c:1323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1323) · [libssh2.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-651) · [LMX adapter: net.lm2:31238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31238)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3694,7 +3694,7 @@ LIBSSH2_API const char * libssh2_session_banner_get ( LIBSSH2_SESSION * session 
 
 **Native result:** `const char *`.
 
-**Call shape [`libssh2_session_banner_get`](../net.lm2#L31144):**
+**Call shape [`libssh2_session_banner_get`](../net.lm2#L31143):**
 
 ```lm2
 net.ssh\libssh2\session_banner_get(input_session)
@@ -3714,7 +3714,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [session.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1948)
 
-Source: [session.c:1943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1943) · [libssh2.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-706) · [LMX adapter: net.lm2:31138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31138)
+Source: [session.c:1943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1943) · [libssh2.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-706) · [LMX adapter: net.lm2:31137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31137)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3739,7 +3739,7 @@ LIBSSH2_API int libssh2_session_banner_set ( LIBSSH2_SESSION * session , const c
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_banner_set`](../net.lm2#L30175):**
+**Call shape [`libssh2_session_banner_set`](../net.lm2#L30174):**
 
 ```lm2
 net.ssh\libssh2\session_banner_set(input_session input_banner)
@@ -3760,7 +3760,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [session.c:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-390)
 
-Source: [session.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-386) · [libssh2.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-662) · [LMX adapter: net.lm2:30167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30167) · [session.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-386)
+Source: [session.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-386) · [libssh2.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-662) · [LMX adapter: net.lm2:30166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30166) · [session.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-386)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3804,7 +3804,7 @@ LIBSSH2_API int libssh2_session_block_directions ( LIBSSH2_SESSION * session )
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_session_block_directions`](../net.lm2#L31154):**
+**Call shape [`libssh2_session_block_directions`](../net.lm2#L31153):**
 
 ```lm2
 net.ssh\libssh2\session_block_directions(input_session)
@@ -3821,7 +3821,7 @@ or LIBSSH2_SOCKET_BLOCK_OUTBOUND if send() blocked
 
 **C implementation:** [session.c:1938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1938)
 
-Source: [session.c:1930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1930) · [libssh2.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-702) · [LMX adapter: net.lm2:31148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31148) · [sftp_nonblock.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp_nonblock.c&lang=en#line-78)
+Source: [session.c:1930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1930) · [libssh2.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-702) · [LMX adapter: net.lm2:31147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31147) · [sftp_nonblock.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp_nonblock.c&lang=en#line-78)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3875,7 +3875,7 @@ LIBSSH2_API libssh2_cb_generic * libssh2_session_callback_set2 ( LIBSSH2_SESSION
 
 **Native result:** `libssh2_cb_generic *`.
 
-**Call shape [`libssh2_session_callback_set2`](../net.lm2#L30527):**
+**Call shape [`libssh2_session_callback_set2`](../net.lm2#L30526):**
 
 ```lm2
 net.ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
@@ -3891,7 +3891,7 @@ Returns the prior address
 
 **C implementation:** [session.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-492)
 
-Source: [session.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-485) · [libssh2.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-656) · [LMX adapter: net.lm2:30517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30517) · [session.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-485)
+Source: [session.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-485) · [libssh2.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-656) · [LMX adapter: net.lm2:30516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30516) · [session.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-485)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3918,7 +3918,7 @@ LIBSSH2_API int libssh2_session_disconnect_ex ( LIBSSH2_SESSION * session , int 
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_disconnect_ex`](../net.lm2#L30483):**
+**Call shape [`libssh2_session_disconnect_ex`](../net.lm2#L30482):**
 
 ```lm2
 net.ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
@@ -3926,7 +3926,7 @@ net.ssh\libssh2\session_disconnect_ex(input_session input_reason input_descripti
 
 **C implementation:** [session.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1244)
 
-Source: [session.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1240) · [libssh2.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-674) · [LMX adapter: net.lm2:30472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30472) · [session.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1240)
+Source: [session.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1240) · [libssh2.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-674) · [LMX adapter: net.lm2:30471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30471) · [session.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1240)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -3952,7 +3952,7 @@ LIBSSH2_API int libssh2_session_flag ( LIBSSH2_SESSION * session , int flag , in
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_flag`](../net.lm2#L30512):**
+**Call shape [`libssh2_session_flag`](../net.lm2#L30511):**
 
 ```lm2
 net.ssh\libssh2\session_flag(input_session input_flag input_value)
@@ -3969,7 +3969,7 @@ Return error code.
 
 **C implementation:** [session.c:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1421)
 
-Source: [session.c:1414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1414) · [libssh2.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-704) · [LMX adapter: net.lm2:30503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30503) · [session.c:1414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1414)
+Source: [session.c:1414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1414) · [libssh2.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-704) · [LMX adapter: net.lm2:30502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30502) · [session.c:1414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1414)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4013,7 +4013,7 @@ shutdown:
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_session_free`](../net.lm2#L31160):**
+**Call shape [`libssh2_session_free`](../net.lm2#L31159):**
 
 ```lm2
 net.ssh\libssh2\session_free(input_session)
@@ -4040,7 +4040,7 @@ Also closes and frees any channels attached to this session
 
 **C implementation:** [session.c:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1176)
 
-Source: [session.c:1169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1169) · [libssh2.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-682) · [LMX adapter: net.lm2:31148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31148) · [sftp.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-292)
+Source: [session.c:1169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1169) · [libssh2.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-682) · [LMX adapter: net.lm2:31147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31147) · [sftp.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-292)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4064,7 +4064,7 @@ LIBSSH2_API int libssh2_session_get_blocking ( LIBSSH2_SESSION * session )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_get_blocking`](../net.lm2#L31166):**
+**Call shape [`libssh2_session_get_blocking`](../net.lm2#L31165):**
 
 ```lm2
 net.ssh\libssh2\session_get_blocking(input_session)
@@ -4079,7 +4079,7 @@ Returns a session's blocking mode on or off
 
 **C implementation:** [session.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1474)
 
-Source: [session.c:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1469) · [libssh2.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-990) · [LMX adapter: net.lm2:31148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31148)
+Source: [session.c:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1469) · [libssh2.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-990) · [LMX adapter: net.lm2:31147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31147)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4103,7 +4103,7 @@ LIBSSH2_API long libssh2_session_get_read_timeout ( LIBSSH2_SESSION * session )
 
 **Native result:** `long`.
 
-**Call shape [`libssh2_session_get_read_timeout`](../net.lm2#L31189):**
+**Call shape [`libssh2_session_get_read_timeout`](../net.lm2#L31188):**
 
 ```lm2
 net.ssh\libssh2\session_get_read_timeout(input_session)
@@ -4118,7 +4118,7 @@ Returns a session's timeout. Default is 60 seconds.
 
 **C implementation:** [session.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1520)
 
-Source: [session.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1515) · [libssh2.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1001) · [LMX adapter: net.lm2:31183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31183)
+Source: [session.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1515) · [libssh2.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1001) · [LMX adapter: net.lm2:31182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31182)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4142,7 +4142,7 @@ LIBSSH2_API long libssh2_session_get_timeout ( LIBSSH2_SESSION * session )
 
 **Native result:** `long`.
 
-**Call shape [`libssh2_session_get_timeout`](../net.lm2#L31195):**
+**Call shape [`libssh2_session_get_timeout`](../net.lm2#L31194):**
 
 ```lm2
 net.ssh\libssh2\session_get_timeout(input_session)
@@ -4157,7 +4157,7 @@ Returns a session's timeout, or 0 if disabled
 
 **C implementation:** [session.c:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1496)
 
-Source: [session.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1491) · [libssh2.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-997) · [LMX adapter: net.lm2:31183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31183)
+Source: [session.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1491) · [libssh2.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-997) · [LMX adapter: net.lm2:31182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31182)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4202,7 +4202,7 @@ if(rc) {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_session_handshake`](../net.lm2#L30555):**
+**Call shape [`libssh2_session_handshake`](../net.lm2#L30554):**
 
 ```lm2
 net.ssh\libssh2\session_handshake(input_session input_sock)
@@ -4221,7 +4221,7 @@ Success gives 1. On failure `status` retains the original diagnostic code.
 
 **C implementation:** [session.c:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-874)
 
-Source: [session.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-865) · [libssh2.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-672) · [LMX adapter: net.lm2:30546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30546) · [sftp.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-167) · [session.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-868) · [session.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-869)
+Source: [session.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-865) · [libssh2.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-672) · [LMX adapter: net.lm2:30545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30545) · [sftp.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-167) · [session.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-868) · [session.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-869)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4267,7 +4267,7 @@ if(fingerprint) {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_session_hostkey`](../net.lm2#L30697):**
+**Call shape [`libssh2_session_hostkey`](../net.lm2#L30696):**
 
 ```lm2
 net.ssh\libssh2\session_hostkey(input_session input_len input_type)
@@ -4282,7 +4282,7 @@ Returns the server key and length.
 
 **C implementation:** [hostkey.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1479)
 
-Source: [hostkey.c:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1472) · [libssh2.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-687) · [LMX adapter: net.lm2:30687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30687) · [ssh2_exec.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-175) · [hostkey.c:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1472)
+Source: [hostkey.c:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1472) · [libssh2.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-687) · [LMX adapter: net.lm2:30686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30686) · [ssh2_exec.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-175) · [hostkey.c:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1472)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4326,7 +4326,7 @@ do {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_session_last_errno`](../net.lm2#L31172):**
+**Call shape [`libssh2_session_last_errno`](../net.lm2#L31171):**
 
 ```lm2
 net.ssh\libssh2\session_last_errno(input_session)
@@ -4341,7 +4341,7 @@ Returns error code
 
 **C implementation:** [session.c:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1392)
 
-Source: [session.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1387) · [libssh2.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-698) · [LMX adapter: net.lm2:31148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31148) · [sftp_nonblock.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp_nonblock.c&lang=en#line-225)
+Source: [session.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1387) · [libssh2.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-698) · [LMX adapter: net.lm2:31147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31147) · [sftp_nonblock.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp_nonblock.c&lang=en#line-225)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4388,7 +4388,7 @@ if(!channel) {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_session_last_error`](../net.lm2#L30643):**
+**Call shape [`libssh2_session_last_error`](../net.lm2#L30642):**
 
 ```lm2
 net.ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
@@ -4405,7 +4405,7 @@ program. Otherwise it is assumed to be owned by libssh2
 
 **C implementation:** [session.c:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1339)
 
-Source: [session.c:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1332) · [libssh2.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-695) · [LMX adapter: net.lm2:30631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30631) · [ssh2_exec.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-228) · [session.c:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1332)
+Source: [session.c:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1332) · [libssh2.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-695) · [LMX adapter: net.lm2:30630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30630) · [ssh2_exec.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fssh2_exec.c&lang=en#line-228) · [session.c:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1332)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4431,7 +4431,7 @@ LIBSSH2_API int libssh2_session_method_pref ( LIBSSH2_SESSION * session , int me
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_method_pref`](../net.lm2#L30467):**
+**Call shape [`libssh2_session_method_pref`](../net.lm2#L30466):**
 
 ```lm2
 net.ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
@@ -4439,7 +4439,7 @@ net.ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
 
 **C implementation:** [kex.c:4192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4192)
 
-Source: [kex.c:4188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4188) · [libssh2.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-690) · [LMX adapter: net.lm2:30457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30457) · [kex.c:4188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4188)
+Source: [kex.c:4188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4188) · [libssh2.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-690) · [LMX adapter: net.lm2:30456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30456) · [kex.c:4188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4188)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4464,7 +4464,7 @@ LIBSSH2_API const char * libssh2_session_methods ( LIBSSH2_SESSION * session , i
 
 **Native result:** `const char *`.
 
-**Call shape [`libssh2_session_methods`](../net.lm2#L30438):**
+**Call shape [`libssh2_session_methods`](../net.lm2#L30437):**
 
 ```lm2
 net.ssh\libssh2\session_methods(input_session input_method_type)
@@ -4482,7 +4482,7 @@ regardless of actual negotiation Strings should NOT be freed
 
 **C implementation:** [session.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1264)
 
-Source: [session.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1256) · [libssh2.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-693) · [LMX adapter: net.lm2:30430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30430) · [session.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1256)
+Source: [session.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1256) · [libssh2.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-693) · [LMX adapter: net.lm2:30429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30429) · [session.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1256)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4525,7 +4525,7 @@ if(rc) {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_session_set_blocking`](../net.lm2#L30414):**
+**Call shape [`libssh2_session_set_blocking`](../net.lm2#L30413):**
 
 ```lm2
 net.ssh\libssh2\session_set_blocking(input_session input_blocking)
@@ -4541,7 +4541,7 @@ fcntl(fd, F_SETFL, O_NONBLOCK); type command
 
 **C implementation:** [session.c:1464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1464)
 
-Source: [session.c:1458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1458) · [libssh2.h:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-988) · [LMX adapter: net.lm2:30407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30407) · [sftp.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-162) · [session.c:1458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1458)
+Source: [session.c:1458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1458) · [libssh2.h:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-988) · [LMX adapter: net.lm2:30406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30406) · [sftp.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-162) · [session.c:1458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1458)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4567,7 +4567,7 @@ LIBSSH2_API int libssh2_session_set_last_error ( LIBSSH2_SESSION * session , int
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_set_last_error`](../net.lm2#L30453):**
+**Call shape [`libssh2_session_set_last_error`](../net.lm2#L30452):**
 
 ```lm2
 net.ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
@@ -4586,7 +4586,7 @@ features while still relying on its error reporting mechanism.
 
 **C implementation:** [session.c:1406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1406)
 
-Source: [session.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1397) · [libssh2.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-699) · [LMX adapter: net.lm2:30443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30443) · [session.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1397)
+Source: [session.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1397) · [libssh2.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-699) · [LMX adapter: net.lm2:30442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30442) · [session.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1397)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4609,7 +4609,7 @@ LIBSSH2_API void libssh2_session_set_read_timeout ( LIBSSH2_SESSION * session , 
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_session_set_read_timeout`](../net.lm2#L30567):**
+**Call shape [`libssh2_session_set_read_timeout`](../net.lm2#L30566):**
 
 ```lm2
 net.ssh\libssh2\session_set_read_timeout(input_session input_timeout)
@@ -4625,7 +4625,7 @@ or 0 to use default of 60 seconds.
 
 **C implementation:** [session.c:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1507)
 
-Source: [session.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1501) · [libssh2.h:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-999) · [LMX adapter: net.lm2:30560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30560) · [session.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1501) · [session.c:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1503)
+Source: [session.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1501) · [libssh2.h:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-999) · [LMX adapter: net.lm2:30559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30559) · [session.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1501) · [session.c:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1503)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4648,7 +4648,7 @@ LIBSSH2_API void libssh2_session_set_timeout ( LIBSSH2_SESSION * session , long 
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_session_set_timeout`](../net.lm2#L30574):**
+**Call shape [`libssh2_session_set_timeout`](../net.lm2#L30573):**
 
 ```lm2
 net.ssh\libssh2\session_set_timeout(input_session input_timeout)
@@ -4664,7 +4664,7 @@ or 0 to disable timeouts.
 
 **C implementation:** [session.c:1486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1486)
 
-Source: [session.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1480) · [libssh2.h:995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-995) · [LMX adapter: net.lm2:30560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30560) · [session.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1480)
+Source: [session.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1480) · [libssh2.h:995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-995) · [LMX adapter: net.lm2:30559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30559) · [session.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1480)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4725,7 +4725,7 @@ LIBSSH2_API int libssh2_session_supported_algs ( LIBSSH2_SESSION * session , int
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_session_supported_algs`](../net.lm2#L30498):**
+**Call shape [`libssh2_session_supported_algs`](../net.lm2#L30497):**
 
 ```lm2
 net.ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
@@ -4749,7 +4749,7 @@ a negative number on failure
 
 **C implementation:** [kex.c:4331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4331)
 
-Source: [kex.c:4325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4325) · [libssh2.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-630) · [LMX adapter: net.lm2:30488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30488) · [libssh2.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-640) · [LMX adapter: net.lm2:30488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30488) · [kex.c:4325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4325) · [libssh2.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-630) · [LMX adapter: net.lm2:30488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30488)
+Source: [kex.c:4325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4325) · [libssh2.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-630) · [LMX adapter: net.lm2:30487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30487) · [libssh2.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-640) · [LMX adapter: net.lm2:30487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30487) · [kex.c:4325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4325) · [libssh2.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-630) · [LMX adapter: net.lm2:30487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30487)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4773,7 +4773,7 @@ LIBSSH2_API int libssh2_sftp_close_handle ( LIBSSH2_SFTP_HANDLE * handle )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_close_handle`](../net.lm2#L31287):**
+**Call shape [`libssh2_sftp_close_handle`](../net.lm2#L31286):**
 
 ```lm2
 net.ssh\libssh2\sftp_close_handle(input_handle)
@@ -4800,7 +4800,7 @@ Also frees handle resource and unlinks it from the SFTP structure
 
 **C implementation:** [sftp.c:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2766)
 
-Source: [sftp.c:2760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2760) · [libssh2_sftp.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-271) · [LMX adapter: net.lm2:31281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31281)
+Source: [sftp.c:2760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2760) · [libssh2_sftp.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-271) · [LMX adapter: net.lm2:31280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31280)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4826,7 +4826,7 @@ LIBSSH2_API int libssh2_sftp_fstat_ex ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_S
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_fstat_ex`](../net.lm2#L30740):**
+**Call shape [`libssh2_sftp_fstat_ex`](../net.lm2#L30739):**
 
 ```lm2
 net.ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
@@ -4834,7 +4834,7 @@ net.ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
 
 **C implementation:** [sftp.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2527)
 
-Source: [sftp.c:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2523) · [libssh2_sftp.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-283) · [LMX adapter: net.lm2:30729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30729) · [sftp.c:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2523)
+Source: [sftp.c:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2523) · [libssh2_sftp.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-283) · [LMX adapter: net.lm2:30728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30728) · [sftp.c:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2523)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4859,7 +4859,7 @@ LIBSSH2_API int libssh2_sftp_fstatvfs ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_S
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_fstatvfs`](../net.lm2#L30755):**
+**Call shape [`libssh2_sftp_fstatvfs`](../net.lm2#L30754):**
 
 ```lm2
 net.ssh\libssh2\sftp_fstatvfs(input_handle input_st)
@@ -4867,7 +4867,7 @@ net.ssh\libssh2\sftp_fstatvfs(input_handle input_st)
 
 **C implementation:** [sftp.c:3277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3277)
 
-Source: [sftp.c:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3272) · [libssh2_sftp.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-321) · [LMX adapter: net.lm2:30745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30745) · [sftp.c:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3272)
+Source: [sftp.c:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3272) · [libssh2_sftp.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-321) · [LMX adapter: net.lm2:30744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30744) · [sftp.c:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3272)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4891,7 +4891,7 @@ LIBSSH2_API int libssh2_sftp_fsync ( LIBSSH2_SFTP_HANDLE * handle )
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_fsync`](../net.lm2#L31293):**
+**Call shape [`libssh2_sftp_fsync`](../net.lm2#L31292):**
 
 ```lm2
 net.ssh\libssh2\sftp_fsync(input_handle)
@@ -4899,7 +4899,7 @@ net.ssh\libssh2\sftp_fsync(input_handle)
 
 **C implementation:** [sftp.c:2403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2403)
 
-Source: [sftp.c:2399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2399) · [libssh2_sftp.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-269) · [LMX adapter: net.lm2:31281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31281)
+Source: [sftp.c:2399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2399) · [libssh2_sftp.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-269) · [LMX adapter: net.lm2:31280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31280)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4923,7 +4923,7 @@ LIBSSH2_API LIBSSH2_CHANNEL * libssh2_sftp_get_channel ( LIBSSH2_SFTP * sftp )
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Call shape [`libssh2_sftp_get_channel`](../net.lm2#L31266):**
+**Call shape [`libssh2_sftp_get_channel`](../net.lm2#L31265):**
 
 ```lm2
 net.ssh\libssh2\sftp_get_channel(input_sftp)
@@ -4943,7 +4943,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [sftp.c:3968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3968)
 
-Source: [sftp.c:3964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3964) · [libssh2_sftp.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-226) · [LMX adapter: net.lm2:31260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31260)
+Source: [sftp.c:3964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3964) · [libssh2_sftp.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-226) · [LMX adapter: net.lm2:31259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31259)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -4987,7 +4987,7 @@ fprintf(stderr, "libssh2_sftp_open().\n");
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_sftp_init`](../net.lm2#L31235):**
+**Call shape [`libssh2_sftp_init`](../net.lm2#L31234):**
 
 ```lm2
 net.ssh\libssh2\sftp_init(input_session)
@@ -5015,7 +5015,7 @@ Startup an SFTP session
 
 **C implementation:** [sftp.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1034)
 
-Source: [sftp.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1031) · [libssh2_sftp.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-222) · [LMX adapter: net.lm2:31229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31229) · [libssh2_sftp.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-223) · [LMX adapter: net.lm2:31229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31229) · [sftp.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-252)
+Source: [sftp.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1031) · [libssh2_sftp.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-222) · [LMX adapter: net.lm2:31228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31228) · [libssh2_sftp.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-223) · [LMX adapter: net.lm2:31228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31228) · [sftp.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-252)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5059,7 +5059,7 @@ do {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_sftp_last_error`](../net.lm2#L31276):**
+**Call shape [`libssh2_sftp_last_error`](../net.lm2#L31275):**
 
 ```lm2
 net.ssh\libssh2\sftp_last_error(input_sftp)
@@ -5067,7 +5067,7 @@ net.ssh\libssh2\sftp_last_error(input_sftp)
 
 **C implementation:** [sftp.c:3956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3956)
 
-Source: [sftp.c:3952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3952) · [libssh2_sftp.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-225) · [LMX adapter: net.lm2:31270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31270) · [sftp.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-265)
+Source: [sftp.c:3952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3952) · [libssh2_sftp.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-225) · [LMX adapter: net.lm2:31269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31269) · [sftp.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-265)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5094,7 +5094,7 @@ LIBSSH2_API int libssh2_sftp_mkdir_ex ( LIBSSH2_SFTP * sftp , const char * path 
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_mkdir_ex`](../net.lm2#L30934):**
+**Call shape [`libssh2_sftp_mkdir_ex`](../net.lm2#L30933):**
 
 ```lm2
 net.ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
@@ -5102,7 +5102,7 @@ net.ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
 
 **C implementation:** [sftp.c:3532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3532)
 
-Source: [sftp.c:3528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3528) · [libssh2_sftp.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-329) · [LMX adapter: net.lm2:30922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30922) · [sftp.c:3528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3528)
+Source: [sftp.c:3528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3528) · [libssh2_sftp.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-329) · [LMX adapter: net.lm2:30921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30921) · [sftp.c:3528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3528)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5131,7 +5131,7 @@ LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex ( LIBSSH2_SFTP * sftp , c
 
 **Native result:** `LIBSSH2_SFTP_HANDLE *`.
 
-**Call shape [`libssh2_sftp_open_ex`](../net.lm2#L30978):**
+**Call shape [`libssh2_sftp_open_ex`](../net.lm2#L30977):**
 
 ```lm2
 net.ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
@@ -5146,7 +5146,7 @@ libssh2_sftp_open_ex
 
 **C implementation:** [sftp.c:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1364)
 
-Source: [sftp.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1361) · [libssh2_sftp.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-228) · [LMX adapter: net.lm2:30961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30961) · [libssh2_sftp.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-230) · [LMX adapter: net.lm2:30961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30961) · [sftp.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1361) · [libssh2_sftp.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-228) · [LMX adapter: net.lm2:30961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30961)
+Source: [sftp.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1361) · [libssh2_sftp.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-228) · [LMX adapter: net.lm2:30960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30960) · [libssh2_sftp.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-230) · [LMX adapter: net.lm2:30960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30960) · [sftp.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1361) · [libssh2_sftp.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-228) · [LMX adapter: net.lm2:30960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30960)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5176,7 +5176,7 @@ LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex_r ( LIBSSH2_SFTP * sftp ,
 
 **Native result:** `LIBSSH2_SFTP_HANDLE *`.
 
-**Call shape [`libssh2_sftp_open_ex_r`](../net.lm2#L30846):**
+**Call shape [`libssh2_sftp_open_ex_r`](../net.lm2#L30845):**
 
 ```lm2
 net.ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
@@ -5184,7 +5184,7 @@ net.ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len inpu
 
 **C implementation:** [sftp.c:1382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1382)
 
-Source: [sftp.c:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1379) · [libssh2_sftp.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-244) · [LMX adapter: net.lm2:30826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30826) · [sftp.c:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1379) · [sftp.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1163)
+Source: [sftp.c:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1379) · [libssh2_sftp.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-244) · [LMX adapter: net.lm2:30825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30825) · [sftp.c:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1379) · [sftp.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1163)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5212,7 +5212,7 @@ LIBSSH2_API int libssh2_sftp_posix_rename_ex ( LIBSSH2_SFTP * sftp , const char 
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_posix_rename_ex`](../net.lm2#L30802):**
+**Call shape [`libssh2_sftp_posix_rename_ex`](../net.lm2#L30801):**
 
 ```lm2
 net.ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
@@ -5220,7 +5220,7 @@ net.ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srou
 
 **C implementation:** [sftp.c:3137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3137)
 
-Source: [sftp.c:3132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3132) · [libssh2_sftp.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-306) · [LMX adapter: net.lm2:30787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30787) · [sftp.c:3132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3132)
+Source: [sftp.c:3132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3132) · [libssh2_sftp.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-306) · [LMX adapter: net.lm2:30786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30786) · [sftp.c:3132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3132)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5266,7 +5266,7 @@ LIBSSH2_API ssize_t libssh2_sftp_read ( LIBSSH2_SFTP_HANDLE * handle , char * bu
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_sftp_read`](../net.lm2#L30770):**
+**Call shape [`libssh2_sftp_read`](../net.lm2#L30769):**
 
 ```lm2
 net.ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
@@ -5286,7 +5286,7 @@ A positive result is the actual byte count; zero means end of file. LIBSSH2_ERRO
 
 **C implementation:** [sftp.c:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1797)
 
-Source: [sftp.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1793) · [libssh2_sftp.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-255) · [LMX adapter: net.lm2:30760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30760) · [sftp.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-276) · [sftp.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1793)
+Source: [sftp.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1793) · [libssh2_sftp.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-255) · [LMX adapter: net.lm2:30759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30759) · [sftp.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-276) · [sftp.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1793)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5346,7 +5346,7 @@ LIBSSH2_API int libssh2_sftp_rename_ex ( LIBSSH2_SFTP * sftp , const char * sour
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_rename_ex`](../net.lm2#L30897):**
+**Call shape [`libssh2_sftp_rename_ex`](../net.lm2#L30896):**
 
 ```lm2
 net.ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
@@ -5362,7 +5362,7 @@ Rename a file on the remote server
 
 **C implementation:** [sftp.c:3007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3007)
 
-Source: [sftp.c:3003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3003) · [libssh2_sftp.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-291) · [LMX adapter: net.lm2:30880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30880) · [libssh2_sftp.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-292) · [LMX adapter: net.lm2:30880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30880) · [sftp.c:3003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3003) · [libssh2_sftp.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-291) · [LMX adapter: net.lm2:30880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30880)
+Source: [sftp.c:3003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3003) · [libssh2_sftp.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-291) · [LMX adapter: net.lm2:30879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30879) · [libssh2_sftp.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-292) · [LMX adapter: net.lm2:30879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30879) · [sftp.c:3003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3003) · [libssh2_sftp.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-291) · [LMX adapter: net.lm2:30879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30879)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5388,7 +5388,7 @@ LIBSSH2_API int libssh2_sftp_rmdir_ex ( LIBSSH2_SFTP * sftp , const char * path 
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_rmdir_ex`](../net.lm2#L30875):**
+**Call shape [`libssh2_sftp_rmdir_ex`](../net.lm2#L30874):**
 
 ```lm2
 net.ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
@@ -5396,7 +5396,7 @@ net.ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
 
 **C implementation:** [sftp.c:3636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3636)
 
-Source: [sftp.c:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3632) · [libssh2_sftp.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-335) · [LMX adapter: net.lm2:30865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30865)
+Source: [sftp.c:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3632) · [libssh2_sftp.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-335) · [LMX adapter: net.lm2:30864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30864)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5419,7 +5419,7 @@ LIBSSH2_API void libssh2_sftp_seek ( LIBSSH2_SFTP_HANDLE * handle , size_t offse
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_sftp_seek`](../net.lm2#L30782):**
+**Call shape [`libssh2_sftp_seek`](../net.lm2#L30781):**
 
 ```lm2
 net.ssh\libssh2\sftp_seek(input_handle input_offset)
@@ -5427,7 +5427,7 @@ net.ssh\libssh2\sftp_seek(input_handle input_offset)
 
 **C implementation:** [sftp.c:2569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2569)
 
-Source: [sftp.c:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2565) · [libssh2_sftp.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-275) · [LMX adapter: net.lm2:30775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30775) · [sftp.c:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2565)
+Source: [sftp.c:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2565) · [libssh2_sftp.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-275) · [LMX adapter: net.lm2:30774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30774) · [sftp.c:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2565)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5450,7 +5450,7 @@ LIBSSH2_API void libssh2_sftp_seek64 ( LIBSSH2_SFTP_HANDLE * handle , libssh2_ui
 
 **Native result:** `void`.
 
-**Call shape [`libssh2_sftp_seek64`](../net.lm2#L30724):**
+**Call shape [`libssh2_sftp_seek64`](../net.lm2#L30723):**
 
 ```lm2
 net.ssh\libssh2\sftp_seek64(input_handle input_offset)
@@ -5458,7 +5458,7 @@ net.ssh\libssh2\sftp_seek64(input_handle input_offset)
 
 **C implementation:** [sftp.c:2543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2543)
 
-Source: [sftp.c:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2539) · [libssh2_sftp.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-276) · [LMX adapter: net.lm2:30717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30717) · [sftp.c:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2539)
+Source: [sftp.c:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2539) · [libssh2_sftp.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-276) · [LMX adapter: net.lm2:30716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30716) · [sftp.c:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2539)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5502,7 +5502,7 @@ shutdown:
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_sftp_shutdown`](../net.lm2#L31256):**
+**Call shape [`libssh2_sftp_shutdown`](../net.lm2#L31255):**
 
 ```lm2
 net.ssh\libssh2\sftp_shutdown(input_sftp)
@@ -5521,7 +5521,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [sftp.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1129)
 
-Source: [sftp.c:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1125) · [libssh2_sftp.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-224) · [LMX adapter: net.lm2:31250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31250) · [sftp.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-286)
+Source: [sftp.c:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1125) · [libssh2_sftp.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-224) · [LMX adapter: net.lm2:31249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31249) · [sftp.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-286)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5549,7 +5549,7 @@ LIBSSH2_API int libssh2_sftp_stat_ex ( LIBSSH2_SFTP * sftp , const char * path ,
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_stat_ex`](../net.lm2#L30917):**
+**Call shape [`libssh2_sftp_stat_ex`](../net.lm2#L30916):**
 
 ```lm2
 net.ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
@@ -5557,7 +5557,7 @@ net.ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_typ
 
 **C implementation:** [sftp.c:3777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3777)
 
-Source: [sftp.c:3773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3773) · [libssh2_sftp.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-341) · [LMX adapter: net.lm2:30902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30902) · [sftp.c:3773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3773)
+Source: [sftp.c:3773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3773) · [libssh2_sftp.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-341) · [LMX adapter: net.lm2:30901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30901) · [sftp.c:3773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3773)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5584,7 +5584,7 @@ LIBSSH2_API int libssh2_sftp_statvfs ( LIBSSH2_SFTP * sftp , const char * path ,
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_statvfs`](../net.lm2#L30821):**
+**Call shape [`libssh2_sftp_statvfs`](../net.lm2#L30820):**
 
 ```lm2
 net.ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
@@ -5592,7 +5592,7 @@ net.ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
 
 **C implementation:** [sftp.c:3412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3412)
 
-Source: [sftp.c:3407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3407) · [libssh2_sftp.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-324) · [LMX adapter: net.lm2:30807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30807) · [sftp.c:3407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3407)
+Source: [sftp.c:3407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3407) · [libssh2_sftp.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-324) · [LMX adapter: net.lm2:30806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30806) · [sftp.c:3407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3407)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5621,7 +5621,7 @@ LIBSSH2_API int libssh2_sftp_symlink_ex ( LIBSSH2_SFTP * sftp , const char * pat
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_symlink_ex`](../net.lm2#L30956):**
+**Call shape [`libssh2_sftp_symlink_ex`](../net.lm2#L30955):**
 
 ```lm2
 net.ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
@@ -5629,7 +5629,7 @@ net.ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_targe
 
 **C implementation:** [sftp.c:3939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3939)
 
-Source: [sftp.c:3935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3935) · [libssh2_sftp.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-356) · [LMX adapter: net.lm2:30939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30939) · [sftp.c:3935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3935)
+Source: [sftp.c:3935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3935) · [libssh2_sftp.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-356) · [LMX adapter: net.lm2:30938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30938) · [sftp.c:3935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3935)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5653,7 +5653,7 @@ LIBSSH2_API size_t libssh2_sftp_tell ( LIBSSH2_SFTP_HANDLE * handle )
 
 **Native result:** `size_t`.
 
-**Call shape [`libssh2_sftp_tell`](../net.lm2#L31313):**
+**Call shape [`libssh2_sftp_tell`](../net.lm2#L31312):**
 
 ```lm2
 net.ssh\libssh2\sftp_tell(input_handle)
@@ -5673,7 +5673,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [sftp.c:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2578)
 
-Source: [sftp.c:2574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2574) · [libssh2_sftp.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-280) · [LMX adapter: net.lm2:31307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31307)
+Source: [sftp.c:2574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2574) · [libssh2_sftp.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-280) · [LMX adapter: net.lm2:31306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31306)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5697,7 +5697,7 @@ LIBSSH2_API libssh2_uint64_t libssh2_sftp_tell64 ( LIBSSH2_SFTP_HANDLE * handle 
 
 **Native result:** `libssh2_uint64_t`.
 
-**Call shape [`libssh2_sftp_tell64`](../net.lm2#L31303):**
+**Call shape [`libssh2_sftp_tell64`](../net.lm2#L31302):**
 
 ```lm2
 net.ssh\libssh2\sftp_tell64(input_handle)
@@ -5705,7 +5705,7 @@ net.ssh\libssh2\sftp_tell64(input_handle)
 
 **C implementation:** [sftp.c:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2593)
 
-Source: [sftp.c:2589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2589) · [libssh2_sftp.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-281) · [LMX adapter: net.lm2:31297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31297)
+Source: [sftp.c:2589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2589) · [libssh2_sftp.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-281) · [LMX adapter: net.lm2:31296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31296)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5731,7 +5731,7 @@ LIBSSH2_API int libssh2_sftp_unlink_ex ( LIBSSH2_SFTP * sftp , const char * file
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sftp_unlink_ex`](../net.lm2#L30861):**
+**Call shape [`libssh2_sftp_unlink_ex`](../net.lm2#L30860):**
 
 ```lm2
 net.ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
@@ -5739,7 +5739,7 @@ net.ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
 
 **C implementation:** [sftp.c:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2868)
 
-Source: [sftp.c:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2864) · [libssh2_sftp.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-315) · [LMX adapter: net.lm2:30851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30851)
+Source: [sftp.c:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2864) · [libssh2_sftp.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-315) · [LMX adapter: net.lm2:30850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30850)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5765,7 +5765,7 @@ LIBSSH2_API ssize_t libssh2_sftp_write ( LIBSSH2_SFTP_HANDLE * handle , const ch
 
 **Native result:** `ssize_t`.
 
-**Call shape [`libssh2_sftp_write`](../net.lm2#L30712):**
+**Call shape [`libssh2_sftp_write`](../net.lm2#L30711):**
 
 ```lm2
 net.ssh\libssh2\sftp_write(input_handle input_buffer input_count)
@@ -5785,7 +5785,7 @@ A positive result may be smaller than size. Continue after the accepted prefix, 
 
 **C implementation:** [sftp.c:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2298)
 
-Source: [sftp.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2294) · [libssh2_sftp.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-267) · [LMX adapter: net.lm2:30702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30702) · [sftp.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2294)
+Source: [sftp.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2294) · [libssh2_sftp.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-267) · [LMX adapter: net.lm2:30701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30701) · [sftp.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2294)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5812,7 +5812,7 @@ int libssh2_sign_sk ( LIBSSH2_SESSION * session , unsigned char * * sig , size_t
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_sign_sk`](../net.lm2#L30682):**
+**Call shape [`libssh2_sign_sk`](../net.lm2#L30681):**
 
 ```lm2
 net.ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
@@ -5820,7 +5820,7 @@ net.ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_d
 
 **C implementation:** [userauth.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-903)
 
-Source: [libssh2.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-442) · [LMX adapter: net.lm2:30667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30667)
+Source: [libssh2.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-442) · [LMX adapter: net.lm2:30666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30666)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5865,7 +5865,7 @@ LIBSSH2_API int libssh2_trace ( LIBSSH2_SESSION * session , int bitmask )
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_trace`](../net.lm2#L30403):**
+**Call shape [`libssh2_trace`](../net.lm2#L30402):**
 
 ```lm2
 net.ssh\libssh2\trace(input_session input_bitmask)
@@ -5873,7 +5873,7 @@ net.ssh\libssh2\trace(input_session input_bitmask)
 
 **C implementation — source variants:** [misc.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-521) · [misc.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-603)
 
-Source: [libssh2.h:1487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1487) · [LMX adapter: net.lm2:30395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30395) · [libssh2.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1491) · [LMX adapter: net.lm2:30395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30395) · [sftp_nonblock.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp_nonblock.c&lang=en#line-218) · [libssh2.h:1487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1487) · [LMX adapter: net.lm2:30395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30395)
+Source: [libssh2.h:1487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1487) · [LMX adapter: net.lm2:30394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30394) · [libssh2.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1491) · [LMX adapter: net.lm2:30394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30394) · [sftp_nonblock.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp_nonblock.c&lang=en#line-218) · [libssh2.h:1487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1487) · [LMX adapter: net.lm2:30394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30394)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5897,7 +5897,7 @@ LIBSSH2_API int libssh2_trace_sethandler ( LIBSSH2_SESSION * session , void * co
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_trace_sethandler`](../net.lm2#L30600):**
+**Call shape [`libssh2_trace_sethandler`](../net.lm2#L30599):**
 
 ```lm2
 net.ssh\libssh2\trace_sethandler(input_session input_context input_callback)
@@ -5905,7 +5905,7 @@ net.ssh\libssh2\trace_sethandler(input_session input_context input_callback)
 
 **C implementation — source variants:** [misc.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-528) · [misc.c:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-611)
 
-Source: [libssh2.h:1506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1506) · [LMX adapter: net.lm2:30591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30591)
+Source: [libssh2.h:1506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1506) · [LMX adapter: net.lm2:30590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30590)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5930,7 +5930,7 @@ LIBSSH2_API int libssh2_userauth_authenticated ( LIBSSH2_SESSION * session )
 **Result:** 0 if not yet authenticated
 1 if already authenticated
 
-**Call shape [`libssh2_userauth_authenticated`](../net.lm2#L31179):**
+**Call shape [`libssh2_userauth_authenticated`](../net.lm2#L31178):**
 
 ```lm2
 net.ssh\libssh2\userauth_authenticated(input_session)
@@ -5951,7 +5951,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [userauth.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-278)
 
-Source: [userauth.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-271) · [libssh2.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-714) · [LMX adapter: net.lm2:31148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31148)
+Source: [userauth.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-271) · [libssh2.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-714) · [LMX adapter: net.lm2:31147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31147)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -5976,7 +5976,7 @@ LIBSSH2_API int libssh2_userauth_banner ( LIBSSH2_SESSION * session , char * * b
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_userauth_banner`](../net.lm2#L30626):**
+**Call shape [`libssh2_userauth_banner`](../net.lm2#L30625):**
 
 ```lm2
 net.ssh\libssh2\userauth_banner(input_session input_banner)
@@ -5993,7 +5993,7 @@ been made, this function returns LIBSSH2_ERROR_MISSING_AUTH_BANNER.
 
 **C implementation:** [userauth.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-254)
 
-Source: [userauth.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-247) · [libssh2.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-712) · [LMX adapter: net.lm2:30618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30618) · [userauth.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-247)
+Source: [userauth.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-247) · [libssh2.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-712) · [LMX adapter: net.lm2:30617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30617) · [userauth.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-247)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -6026,7 +6026,7 @@ LIBSSH2_API int libssh2_userauth_hostbased_fromfile_ex ( LIBSSH2_SESSION * sessi
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_userauth_hostbased_fromfile_ex`](../net.lm2#L30369):**
+**Call shape [`libssh2_userauth_hostbased_fromfile_ex`](../net.lm2#L30368):**
 
 ```lm2
 net.ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
@@ -6034,7 +6034,7 @@ net.ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username inpu
 
 **C implementation:** [userauth.c:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-1239)
 
-Source: [userauth.c:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-1235) · [libssh2.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-756) · [LMX adapter: net.lm2:30348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30348) · [userauth.c:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-1235)
+Source: [userauth.c:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-1235) · [libssh2.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-756) · [LMX adapter: net.lm2:30347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30347) · [userauth.c:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-1235)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -6120,7 +6120,7 @@ if(userauthlist) {
 
 Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-**Call shape [`libssh2_userauth_list`](../net.lm2#L30324):**
+**Call shape [`libssh2_userauth_list`](../net.lm2#L30323):**
 
 ```lm2
 net.ssh\libssh2\userauth_list(input_session input_username input_username_len)
@@ -6140,7 +6140,7 @@ username should be NULL, or a null terminated string
 
 **C implementation:** [userauth.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-238)
 
-Source: [userauth.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-230) · [libssh2.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-708) · [LMX adapter: net.lm2:30314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30314) · [libssh2.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-709) · [LMX adapter: net.lm2:30314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30314) · [sftp.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-186)
+Source: [userauth.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-230) · [libssh2.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-708) · [LMX adapter: net.lm2:30313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30313) · [libssh2.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-709) · [LMX adapter: net.lm2:30313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30313) · [sftp.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibssh2%2Fexample%2Fsftp.c&lang=en#line-186)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -6242,7 +6242,7 @@ LIBSSH2_API int libssh2_userauth_publickey_fromfile_ex ( LIBSSH2_SESSION * sessi
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_userauth_publickey_fromfile_ex`](../net.lm2#L30343):**
+**Call shape [`libssh2_userauth_publickey_fromfile_ex`](../net.lm2#L30342):**
 
 ```lm2
 net.ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
@@ -6250,7 +6250,7 @@ net.ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username inpu
 
 **C implementation:** [userauth.c:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2047)
 
-Source: [userauth.c:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2043) · [libssh2.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-732) · [LMX adapter: net.lm2:30329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30329) · [userauth.c:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2043)
+Source: [userauth.c:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2043) · [libssh2.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-732) · [LMX adapter: net.lm2:30328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30328) · [userauth.c:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2043)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -6281,7 +6281,7 @@ LIBSSH2_API int libssh2_userauth_publickey_frommemory ( LIBSSH2_SESSION * sessio
 
 **Native result:** `int`.
 
-**Call shape [`libssh2_userauth_publickey_frommemory`](../net.lm2#L30309):**
+**Call shape [`libssh2_userauth_publickey_frommemory`](../net.lm2#L30308):**
 
 ```lm2
 net.ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
@@ -6289,7 +6289,7 @@ net.ssh\libssh2\userauth_publickey_frommemory(input_session input_username input
 
 **C implementation:** [userauth.c:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2017)
 
-Source: [userauth.c:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2013) · [libssh2.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-779) · [LMX adapter: net.lm2:30289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30289) · [userauth.c:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2013)
+Source: [userauth.c:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2013) · [libssh2.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-779) · [LMX adapter: net.lm2:30288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30288) · [userauth.c:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2013)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
@@ -6355,7 +6355,7 @@ LIBSSH2_API const char * libssh2_version ( int req_version_num )
 
 **Native result:** `const char *`.
 
-**Call shape [`libssh2_version`](../net.lm2#L29553):**
+**Call shape [`libssh2_version`](../net.lm2#L29552):**
 
 ```lm2
 net.ssh\libssh2\version(input_req_version_num)
@@ -6375,7 +6375,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [version.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=en#line-43)
 
-Source: [libssh2.h:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1076) · [LMX adapter: net.lm2:29548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29548)
+Source: [libssh2.h:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1076) · [LMX adapter: net.lm2:29547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29547)
 
 [Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 

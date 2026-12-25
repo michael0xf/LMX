@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/media_h264bsd.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [video](../bindings/video.lm2#L8).
+Адаптеры: [video](../bindings/video.lm2#L7).
 
 Версия: `42bcb5d753ad86d84903354bf3c68423c28adb7b`.
 Записей: **140**; кандидатов вызова: **120**; scalar prototypes: **0**.

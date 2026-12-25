@@ -744,7 +744,7 @@ output is the previously returned GumboOutput; options points to the same defaul
 ```lmx
 source :[]char "<ul><li>Io<li>Europa</ul>\0"
 output :@document.markup\gumbo\GumboOutput document.markup\gumbo_parse(@source[0])
-options :@document.markup\gumbo\GumboOptions GumboNative.defaultOptions()
+options :@document.markup\gumbo\GumboOptions documents_gumbo.defaultOptions()
 document.markup\gumbo_destroy_output(options output)
 ```
 

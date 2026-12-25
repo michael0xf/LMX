@@ -27,5 +27,5 @@ MonocypherSignedMessage:
         crypto.crypto_wipe(@seed[0] 32)
         if: ok = 0
             return: 1
-        Standard\puts("monocypher-signed-message: ok")
+        standard.puts("monocypher-signed-message: ok")
         return: 0

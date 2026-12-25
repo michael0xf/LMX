@@ -1,11 +1,10 @@
 # Native additions for acoustic:liquid_dsp.
 include: "../audio.lm2"
 
-LiquidDspNative:
-    OkayCall:
-        return: int
-        run:
-            return: c.LIQUID_OK
-    ---
-    OkayCallSignature :: OkayCall
-    okay :@OkayCallSignature @(OkayCall\run)
+OkayCall:
+    return: int
+    run:
+        return: c.LIQUID_OK
+---
+OkayCallSignature :: OkayCall
+okay :@OkayCallSignature @(OkayCall\run)

@@ -73,7 +73,7 @@ static void onError(dyad_Event *e) {
 
 The server uses TCP port 8000 until stopped. Example license — MIT.
 
-**Call shape [`dyad_addListener`](../net.lm2#L7978):**
+**Call shape [`dyad_addListener`](../net.lm2#L7977):**
 
 ```lm2
 net.dyad\dyad_addListener(input_stream input_event input_callback input_udata)
@@ -81,7 +81,7 @@ net.dyad\dyad_addListener(input_stream input_event input_callback input_udata)
 
 **C implementation:** [dyad.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-884)
 
-Source: [dyad.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-83) · [LMX adapter: net.lm2:7967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7967) · [echoserv.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-13)
+Source: [dyad.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-83) · [LMX adapter: net.lm2:7966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7966) · [echoserv.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-13)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -103,7 +103,7 @@ dyad_PanicCallback dyad_atPanic ( dyad_PanicCallback func )
 
 **Native result:** `dyad_PanicCallback`.
 
-**Call shape [`dyad_atPanic`](../net.lm2#L7856):**
+**Call shape [`dyad_atPanic`](../net.lm2#L7855):**
 
 ```lm2
 net.dyad\dyad_atPanic(input_func)
@@ -111,7 +111,7 @@ net.dyad\dyad_atPanic(input_func)
 
 **C implementation:** [dyad.c:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-859)
 
-Source: [dyad.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-76) · [LMX adapter: net.lm2:7851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7851)
+Source: [dyad.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-76) · [LMX adapter: net.lm2:7850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7850)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -131,7 +131,7 @@ void dyad_close ( dyad_Stream * stream )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_close`](../net.lm2#L8095):**
+**Call shape [`dyad_close`](../net.lm2#L8094):**
 
 ```lm2
 net.dyad\dyad_close(input_stream)
@@ -139,7 +139,7 @@ net.dyad\dyad_close(input_stream)
 
 **C implementation:** [dyad.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-922)
 
-Source: [dyad.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-89) · [LMX adapter: net.lm2:8090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8090)
+Source: [dyad.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-89) · [LMX adapter: net.lm2:8089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8089)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -163,7 +163,7 @@ int dyad_connect ( dyad_Stream * stream , const char * host , int port )
 
 **Native result:** `int`.
 
-**Call shape [`dyad_connect`](../net.lm2#L7871):**
+**Call shape [`dyad_connect`](../net.lm2#L7870):**
 
 ```lm2
 net.dyad\dyad_connect(input_stream input_host input_port)
@@ -171,7 +171,7 @@ net.dyad\dyad_connect(input_stream input_host input_port)
 
 **C implementation:** [dyad.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1010)
 
-Source: [dyad.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-82) · [LMX adapter: net.lm2:7861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7861)
+Source: [dyad.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-82) · [LMX adapter: net.lm2:7860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7860)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -211,7 +211,7 @@ static void onAccept(dyad_Event *e) {
 
 The server needs TCP port 8000. Try paths `/`, `/date`, `/count` and `/ip`. Example license — MIT.
 
-**Call shape [`dyad_end`](../net.lm2#L8101):**
+**Call shape [`dyad_end`](../net.lm2#L8100):**
 
 ```lm2
 net.dyad\dyad_end(input_stream)
@@ -232,7 +232,7 @@ End schedules closure after queued data is sent. Do not treat the object as imme
 
 **C implementation:** [dyad.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-941)
 
-Source: [dyad.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-88) · [LMX adapter: net.lm2:8090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8090) · [httpserv.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=en#line-42)
+Source: [dyad.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-88) · [LMX adapter: net.lm2:8089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8089) · [httpserv.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=en#line-42)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -274,7 +274,7 @@ static void onLine(dyad_Event *e) {
 
 The server needs TCP port 8000. Try paths `/`, `/date`, `/count` and `/ip`. Example license — MIT.
 
-**Call shape [`dyad_getAddress`](../net.lm2#L8048):**
+**Call shape [`dyad_getAddress`](../net.lm2#L8047):**
 
 ```lm2
 net.dyad\dyad_getAddress(input_stream)
@@ -282,7 +282,7 @@ net.dyad\dyad_getAddress(input_stream)
 
 **C implementation:** [dyad.c:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1134)
 
-Source: [dyad.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-96) · [LMX adapter: net.lm2:8042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8042) · [httpserv.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=en#line-17)
+Source: [dyad.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-96) · [LMX adapter: net.lm2:8041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8041) · [httpserv.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=en#line-17)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -304,7 +304,7 @@ int dyad_getBytesReceived ( dyad_Stream * stream )
 
 **Native result:** `int`.
 
-**Call shape [`dyad_getBytesReceived`](../net.lm2#L8068):**
+**Call shape [`dyad_getBytesReceived`](../net.lm2#L8067):**
 
 ```lm2
 net.dyad\dyad_getBytesReceived(input_stream)
@@ -312,7 +312,7 @@ net.dyad\dyad_getBytesReceived(input_stream)
 
 **C implementation:** [dyad.c:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1149)
 
-Source: [dyad.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-99) · [LMX adapter: net.lm2:8062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8062)
+Source: [dyad.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-99) · [LMX adapter: net.lm2:8061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8061)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -334,7 +334,7 @@ int dyad_getBytesSent ( dyad_Stream * stream )
 
 **Native result:** `int`.
 
-**Call shape [`dyad_getBytesSent`](../net.lm2#L8074):**
+**Call shape [`dyad_getBytesSent`](../net.lm2#L8073):**
 
 ```lm2
 net.dyad\dyad_getBytesSent(input_stream)
@@ -342,7 +342,7 @@ net.dyad\dyad_getBytesSent(input_stream)
 
 **C implementation:** [dyad.c:1144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1144)
 
-Source: [dyad.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-98) · [LMX adapter: net.lm2:8062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8062)
+Source: [dyad.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-98) · [LMX adapter: net.lm2:8061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8061)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -384,7 +384,7 @@ static void onError(dyad_Event *e) {
 
 The server needs TCP port 8000. Try paths `/`, `/date`, `/count` and `/ip`. Example license — MIT.
 
-**Call shape [`dyad_getPort`](../net.lm2#L8080):**
+**Call shape [`dyad_getPort`](../net.lm2#L8079):**
 
 ```lm2
 net.dyad\dyad_getPort(input_stream)
@@ -392,7 +392,7 @@ net.dyad\dyad_getPort(input_stream)
 
 **C implementation:** [dyad.c:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1139)
 
-Source: [dyad.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-97) · [LMX adapter: net.lm2:8062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8062) · [httpserv.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=en#line-51)
+Source: [dyad.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-97) · [LMX adapter: net.lm2:8061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8061) · [httpserv.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fhttpserv.c&lang=en#line-51)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -414,7 +414,7 @@ dyad_Socket dyad_getSocket ( dyad_Stream * stream )
 
 **Native result:** `dyad_Socket`.
 
-**Call shape [`dyad_getSocket`](../net.lm2#L8058):**
+**Call shape [`dyad_getSocket`](../net.lm2#L8057):**
 
 ```lm2
 net.dyad\dyad_getSocket(input_stream)
@@ -422,7 +422,7 @@ net.dyad\dyad_getSocket(input_stream)
 
 **C implementation:** [dyad.c:1154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1154)
 
-Source: [dyad.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-100) · [LMX adapter: net.lm2:8052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8052)
+Source: [dyad.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-100) · [LMX adapter: net.lm2:8051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8051)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -444,7 +444,7 @@ int dyad_getState ( dyad_Stream * stream )
 
 **Native result:** `int`.
 
-**Call shape [`dyad_getState`](../net.lm2#L8086):**
+**Call shape [`dyad_getState`](../net.lm2#L8085):**
 
 ```lm2
 net.dyad\dyad_getState(input_stream)
@@ -452,7 +452,7 @@ net.dyad\dyad_getState(input_stream)
 
 **C implementation:** [dyad.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1129)
 
-Source: [dyad.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-95) · [LMX adapter: net.lm2:8062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8062)
+Source: [dyad.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-95) · [LMX adapter: net.lm2:8061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8061)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -490,7 +490,7 @@ int dyad_getStreamCount ( void )
 
 The server uses TCP port 8000 until stopped. Example license — MIT.
 
-**Call shape [`dyad_getStreamCount`](../net.lm2#L8012):**
+**Call shape [`dyad_getStreamCount`](../net.lm2#L8011):**
 
 ```lm2
 net.dyad\dyad_getStreamCount()
@@ -498,7 +498,7 @@ net.dyad\dyad_getStreamCount()
 
 **C implementation:** [dyad.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-844)
 
-Source: [dyad.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-73) · [LMX adapter: net.lm2:8007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8007) · [echoserv.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-30)
+Source: [dyad.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-73) · [LMX adapter: net.lm2:8006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8006) · [echoserv.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-30)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -518,7 +518,7 @@ double dyad_getTime ( void )
 
 **Native result:** `double`.
 
-**Call shape [`dyad_getTime`](../net.lm2#L8004):**
+**Call shape [`dyad_getTime`](../net.lm2#L8003):**
 
 ```lm2
 net.dyad\dyad_getTime()
@@ -537,7 +537,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [dyad.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-831)
 
-Source: [dyad.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-72) · [LMX adapter: net.lm2:7999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7999)
+Source: [dyad.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-72) · [LMX adapter: net.lm2:7998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7998)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -557,7 +557,7 @@ const char * dyad_getVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`dyad_getVersion`](../net.lm2#L7996):**
+**Call shape [`dyad_getVersion`](../net.lm2#L7995):**
 
 ```lm2
 net.dyad\dyad_getVersion()
@@ -565,7 +565,7 @@ net.dyad\dyad_getVersion()
 
 **C implementation:** [dyad.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-826)
 
-Source: [dyad.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-71) · [LMX adapter: net.lm2:7991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7991)
+Source: [dyad.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-71) · [LMX adapter: net.lm2:7990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7990)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -603,7 +603,7 @@ int main(void) {
 
 The server uses TCP port 8000 until stopped. Example license — MIT.
 
-**Call shape [`dyad_init`](../net.lm2#L8027):**
+**Call shape [`dyad_init`](../net.lm2#L8026):**
 
 ```lm2
 net.dyad\dyad_init()
@@ -611,7 +611,7 @@ net.dyad\dyad_init()
 
 **C implementation:** [dyad.c:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-798)
 
-Source: [dyad.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-68) · [LMX adapter: net.lm2:8023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8023) · [echoserv.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-23)
+Source: [dyad.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-68) · [LMX adapter: net.lm2:8022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8022) · [echoserv.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-23)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -634,14 +634,14 @@ MoreSystemsDyadListenerLifetime:
         @net.dyad\dyad_Stream:
             first := net.dyad\dyad_newStream()
             second := net.dyad\dyad_newStream()
-        Standard\assert(first != 0 && second != 0 && net.dyad\dyad_getStreamCount() = 2)
-        net.dyad\dyad_addListener(first DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
-        net.dyad\dyad_addListener(second DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
-        net.dyad\dyad_removeListener(second DyadNative.DYAD_EVENT_DESTROY() DyadNative.destroyCallback() @destroyed)
+        standard.assert(first != 0 && second != 0 && net.dyad\dyad_getStreamCount() = 2)
+        net.dyad\dyad_addListener(first systems_dyad.DYAD_EVENT_DESTROY() systems_dyad.destroyCallback() @destroyed)
+        net.dyad\dyad_addListener(second systems_dyad.DYAD_EVENT_DESTROY() systems_dyad.destroyCallback() @destroyed)
+        net.dyad\dyad_removeListener(second systems_dyad.DYAD_EVENT_DESTROY() systems_dyad.destroyCallback() @destroyed)
         net.dyad\dyad_update()
-        Standard\assert(net.dyad\dyad_getStreamCount() = 0 && destroyed = 1)
+        standard.assert(net.dyad\dyad_getStreamCount() = 0 && destroyed = 1)
         net.dyad\dyad_shutdown()
-        Standard\puts("Dyad: 2 streams released, 1 listener called")
+        standard.puts("Dyad: 2 streams released, 1 listener called")
         return: 0
 ```
 
@@ -688,7 +688,7 @@ int dyad_listen ( dyad_Stream * stream , int port )
 
 The server uses TCP port 8000 until stopped. Example license — MIT.
 
-**Call shape [`dyad_listen`](../net.lm2#L7962):**
+**Call shape [`dyad_listen`](../net.lm2#L7961):**
 
 ```lm2
 net.dyad\dyad_listen(input_stream input_port)
@@ -696,7 +696,7 @@ net.dyad\dyad_listen(input_stream input_port)
 
 **C implementation:** [dyad.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1005)
 
-Source: [dyad.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-79) · [LMX adapter: net.lm2:7954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7954) · [echoserv.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-28)
+Source: [dyad.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-79) · [LMX adapter: net.lm2:7953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7953) · [echoserv.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-28)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -721,7 +721,7 @@ int dyad_listenEx ( dyad_Stream * stream , const char * host , int port , int ba
 
 **Native result:** `int`.
 
-**Call shape [`dyad_listenEx`](../net.lm2#L7887):**
+**Call shape [`dyad_listenEx`](../net.lm2#L7886):**
 
 ```lm2
 net.dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
@@ -729,7 +729,7 @@ net.dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
 
 **C implementation:** [dyad.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-951)
 
-Source: [dyad.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-80) · [LMX adapter: net.lm2:7876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7876)
+Source: [dyad.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-80) · [LMX adapter: net.lm2:7875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7875)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -769,7 +769,7 @@ int main(void) {
 
 The server uses TCP port 8000 until stopped. Example license — MIT.
 
-**Call shape [`dyad_newStream`](../net.lm2#L8020):**
+**Call shape [`dyad_newStream`](../net.lm2#L8019):**
 
 ```lm2
 net.dyad\dyad_newStream()
@@ -777,7 +777,7 @@ net.dyad\dyad_newStream()
 
 **C implementation:** [dyad.c:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-870)
 
-Source: [dyad.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-78) · [LMX adapter: net.lm2:8015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8015) · [echoserv.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-25)
+Source: [dyad.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-78) · [LMX adapter: net.lm2:8014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8014) · [echoserv.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-25)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -798,7 +798,7 @@ void dyad_removeAllListeners ( dyad_Stream * stream , int event )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_removeAllListeners`](../net.lm2#L7939):**
+**Call shape [`dyad_removeAllListeners`](../net.lm2#L7938):**
 
 ```lm2
 net.dyad\dyad_removeAllListeners(input_stream input_event)
@@ -806,7 +806,7 @@ net.dyad\dyad_removeAllListeners(input_stream input_event)
 
 **C implementation:** [dyad.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-908)
 
-Source: [dyad.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-87) · [LMX adapter: net.lm2:7932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7932)
+Source: [dyad.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-87) · [LMX adapter: net.lm2:7931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7931)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -829,7 +829,7 @@ void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback call
 
 **Native result:** `void`.
 
-**Call shape [`dyad_removeListener`](../net.lm2#L7987):**
+**Call shape [`dyad_removeListener`](../net.lm2#L7986):**
 
 ```lm2
 net.dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
@@ -837,7 +837,7 @@ net.dyad\dyad_removeListener(input_stream input_event input_callback input_udata
 
 **C implementation:** [dyad.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-895)
 
-Source: [dyad.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-85) · [LMX adapter: net.lm2:7967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7967)
+Source: [dyad.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-85) · [LMX adapter: net.lm2:7966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7966)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -858,7 +858,7 @@ void dyad_setNoDelay ( dyad_Stream * stream , int opt )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_setNoDelay`](../net.lm2#L7950):**
+**Call shape [`dyad_setNoDelay`](../net.lm2#L7949):**
 
 ```lm2
 net.dyad\dyad_setNoDelay(input_stream input_opt)
@@ -866,7 +866,7 @@ net.dyad\dyad_setNoDelay(input_stream input_opt)
 
 **C implementation:** [dyad.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1123)
 
-Source: [dyad.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-94) · [LMX adapter: net.lm2:7943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7943)
+Source: [dyad.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-94) · [LMX adapter: net.lm2:7942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7942)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -886,7 +886,7 @@ void dyad_setTickInterval ( double seconds )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_setTickInterval`](../net.lm2#L7841):**
+**Call shape [`dyad_setTickInterval`](../net.lm2#L7840):**
 
 ```lm2
 net.dyad\dyad_setTickInterval(input_seconds)
@@ -894,7 +894,7 @@ net.dyad\dyad_setTickInterval(input_seconds)
 
 **C implementation:** [dyad.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-849)
 
-Source: [dyad.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-74) · [LMX adapter: net.lm2:7837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7837)
+Source: [dyad.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-74) · [LMX adapter: net.lm2:7836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7836)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -915,7 +915,7 @@ void dyad_setTimeout ( dyad_Stream * stream , double seconds )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_setTimeout`](../net.lm2#L7927):**
+**Call shape [`dyad_setTimeout`](../net.lm2#L7926):**
 
 ```lm2
 net.dyad\dyad_setTimeout(input_stream input_seconds)
@@ -936,7 +936,7 @@ This is a library rule for this stream, not a timer that interrupts arbitrary ap
 
 **C implementation:** [dyad.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1118)
 
-Source: [dyad.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-93) · [LMX adapter: net.lm2:7920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7920)
+Source: [dyad.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-93) · [LMX adapter: net.lm2:7919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7919)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -956,7 +956,7 @@ void dyad_setUpdateTimeout ( double seconds )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_setUpdateTimeout`](../net.lm2#L7846):**
+**Call shape [`dyad_setUpdateTimeout`](../net.lm2#L7845):**
 
 ```lm2
 net.dyad\dyad_setUpdateTimeout(input_seconds)
@@ -964,7 +964,7 @@ net.dyad\dyad_setUpdateTimeout(input_seconds)
 
 **C implementation:** [dyad.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-854)
 
-Source: [dyad.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-75) · [LMX adapter: net.lm2:7837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7837)
+Source: [dyad.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-75) · [LMX adapter: net.lm2:7836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7836)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -982,7 +982,7 @@ void dyad_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_shutdown`](../net.lm2#L8032):**
+**Call shape [`dyad_shutdown`](../net.lm2#L8031):**
 
 ```lm2
 net.dyad\dyad_shutdown()
@@ -990,7 +990,7 @@ net.dyad\dyad_shutdown()
 
 **C implementation:** [dyad.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-812)
 
-Source: [dyad.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-70) · [LMX adapter: net.lm2:8023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8023)
+Source: [dyad.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-70) · [LMX adapter: net.lm2:8022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8022)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1025,7 +1025,7 @@ void dyad_update ( void )
 
 The server uses TCP port 8000 until stopped. Example license — MIT.
 
-**Call shape [`dyad_update`](../net.lm2#L8037):**
+**Call shape [`dyad_update`](../net.lm2#L8036):**
 
 ```lm2
 net.dyad\dyad_update()
@@ -1033,7 +1033,7 @@ net.dyad\dyad_update()
 
 **C implementation:** [dyad.c:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-677)
 
-Source: [dyad.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-69) · [LMX adapter: net.lm2:8023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8023) · [echoserv.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-31)
+Source: [dyad.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-69) · [LMX adapter: net.lm2:8022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8022) · [echoserv.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-31)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1055,7 +1055,7 @@ void dyad_vwritef ( dyad_Stream * stream , const char * fmt , va_list args )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_vwritef`](../net.lm2#L7901):**
+**Call shape [`dyad_vwritef`](../net.lm2#L7900):**
 
 ```lm2
 net.dyad\dyad_vwritef(input_stream input_fmt input_args)
@@ -1063,7 +1063,7 @@ net.dyad\dyad_vwritef(input_stream input_fmt input_args)
 
 **C implementation:** [dyad.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1048)
 
-Source: [dyad.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-91) · [LMX adapter: net.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7892)
+Source: [dyad.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-91) · [LMX adapter: net.lm2:7891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7891)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1105,7 +1105,7 @@ static void onAccept(dyad_Event *e) {
 
 The server uses TCP port 8000 until stopped. Example license — MIT.
 
-**Call shape [`dyad_write`](../net.lm2#L7915):**
+**Call shape [`dyad_write`](../net.lm2#L7914):**
 
 ```lm2
 net.dyad\dyad_write(input_stream input_data input_size)
@@ -1113,7 +1113,7 @@ net.dyad\dyad_write(input_stream input_data input_size)
 
 **C implementation:** [dyad.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1039)
 
-Source: [dyad.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-90) · [LMX adapter: net.lm2:7906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7906) · [echoserv.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-9)
+Source: [dyad.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-90) · [LMX adapter: net.lm2:7905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7905) · [echoserv.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fdyad%2Fexample%2Fechoserv.c&lang=en#line-9)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 

@@ -52,15 +52,15 @@ void spritebatch_clear ( spritebatch_t * sb )
 
 **Native result:** `void`.
 
-**Call shape [`spritebatch_clear`](../image.lm2#L73628):**
+**Call shape [`spritebatch_clear`](../image.lm2#L73627):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_clear(input_sb)
 ```
 
-**Implementation in header:** [cute_spritebatch.h:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1416) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
+**Implementation in header:** [cute_spritebatch.h:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1416) · [LMX adapter: image.lm2:73620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73620)
 
-Source: [cute_spritebatch.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-266) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621) · [cute_spritebatch.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-268) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
+Source: [cute_spritebatch.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-266) · [LMX adapter: image.lm2:73620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73620) · [cute_spritebatch.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-268) · [LMX adapter: image.lm2:73620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73620)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -84,7 +84,7 @@ int spritebatch_defrag ( spritebatch_t * sb )
 
 **Native result:** `int`.
 
-**Call shape [`spritebatch_defrag`](../image.lm2#L73607):**
+**Call shape [`spritebatch_defrag`](../image.lm2#L73606):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_defrag(input_sb)
@@ -97,9 +97,9 @@ All textures created so far by `spritebatch_flush` will be considered as candida
 
 </details>
 
-**Implementation in header:** [cute_spritebatch.h:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1865) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598)
+**Implementation in header:** [cute_spritebatch.h:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1865) · [LMX adapter: image.lm2:73597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73597)
 
-Source: [cute_spritebatch.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-270) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598) · [cute_spritebatch.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-277) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598)
+Source: [cute_spritebatch.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-270) · [LMX adapter: image.lm2:73597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73597) · [cute_spritebatch.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-277) · [LMX adapter: image.lm2:73597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73597)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -126,15 +126,15 @@ spritebatch_sprite_t spritebatch_fetch ( spritebatch_t * sb , SPRITEBATCH_U64 im
 
 **Native result:** `spritebatch_sprite_t`.
 
-**Call shape [`spritebatch_fetch`](../image.lm2#L73488):**
+**Call shape [`spritebatch_fetch`](../image.lm2#L73487):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
 ```
 
-**Implementation in header:** [cute_spritebatch.h:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1022) · [LMX adapter: image.lm2:73473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73473)
+**Implementation in header:** [cute_spritebatch.h:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1022) · [LMX adapter: image.lm2:73472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73472)
 
-Source: [cute_spritebatch.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-251) · [LMX adapter: image.lm2:73473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73473) · [cute_spritebatch.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-254) · [LMX adapter: image.lm2:73473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73473)
+Source: [cute_spritebatch.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-251) · [LMX adapter: image.lm2:73472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73472) · [cute_spritebatch.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-254) · [LMX adapter: image.lm2:73472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73472)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -158,15 +158,15 @@ int spritebatch_flush ( spritebatch_t * sb )
 
 **Native result:** `int`.
 
-**Call shape [`spritebatch_flush`](../image.lm2#L73617):**
+**Call shape [`spritebatch_flush`](../image.lm2#L73616):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_flush(input_sb)
 ```
 
-**Implementation in header:** [cute_spritebatch.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1321) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598)
+**Implementation in header:** [cute_spritebatch.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1321) · [LMX adapter: image.lm2:73597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73597)
 
-Source: [cute_spritebatch.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-259) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598) · [cute_spritebatch.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-264) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598)
+Source: [cute_spritebatch.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-259) · [LMX adapter: image.lm2:73597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73597) · [cute_spritebatch.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-264) · [LMX adapter: image.lm2:73597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73597)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -190,15 +190,15 @@ int spritebatch_init ( spritebatch_t * sb , spritebatch_config_t * config , void
 
 **Native result:** `int`.
 
-**Call shape [`spritebatch_init`](../image.lm2#L73545):**
+**Call shape [`spritebatch_init`](../image.lm2#L73544):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
 ```
 
-**Implementation in header:** [cute_spritebatch.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-804) · [LMX adapter: image.lm2:73534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73534)
+**Implementation in header:** [cute_spritebatch.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-804) · [LMX adapter: image.lm2:73533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73533)
 
-Source: [cute_spritebatch.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-279) · [LMX adapter: image.lm2:73534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73534)
+Source: [cute_spritebatch.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-279) · [LMX adapter: image.lm2:73533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73533)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -221,15 +221,15 @@ void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
 
 **Native result:** `void`.
 
-**Call shape [`spritebatch_invalidate`](../image.lm2#L73468):**
+**Call shape [`spritebatch_invalidate`](../image.lm2#L73467):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
 ```
 
-**Implementation in header:** [cute_spritebatch.h:1837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1837) · [LMX adapter: image.lm2:73457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73457)
+**Implementation in header:** [cute_spritebatch.h:1837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1837) · [LMX adapter: image.lm2:73456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73456)
 
-Source: [cute_spritebatch.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-242) · [LMX adapter: image.lm2:73457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73457) · [cute_spritebatch.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-249) · [LMX adapter: image.lm2:73457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73457)
+Source: [cute_spritebatch.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-242) · [LMX adapter: image.lm2:73456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73456) · [cute_spritebatch.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-249) · [LMX adapter: image.lm2:73456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73456)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -254,15 +254,15 @@ void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int 
 
 **Native result:** `void`.
 
-**Call shape [`spritebatch_prefetch`](../image.lm2#L73507):**
+**Call shape [`spritebatch_prefetch`](../image.lm2#L73506):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
 ```
 
-**Implementation in header:** [cute_spritebatch.h:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1013) · [LMX adapter: image.lm2:73492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73492)
+**Implementation in header:** [cute_spritebatch.h:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1013) · [LMX adapter: image.lm2:73491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73491)
 
-Source: [cute_spritebatch.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-235) · [LMX adapter: image.lm2:73492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73492) · [cute_spritebatch.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-240) · [LMX adapter: image.lm2:73492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73492)
+Source: [cute_spritebatch.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-235) · [LMX adapter: image.lm2:73491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73491) · [cute_spritebatch.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-240) · [LMX adapter: image.lm2:73491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73491)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -285,15 +285,15 @@ void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
 
 **Native result:** `void`.
 
-**Call shape [`spritebatch_push`](../image.lm2#L73582):**
+**Call shape [`spritebatch_push`](../image.lm2#L73581):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
 ```
 
-**Implementation in header:** [cute_spritebatch.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-983) · [LMX adapter: image.lm2:73573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73573)
+**Implementation in header:** [cute_spritebatch.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-983) · [LMX adapter: image.lm2:73572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73572)
 
-Source: [cute_spritebatch.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-232) · [LMX adapter: image.lm2:73573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73573) · [cute_spritebatch.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-233) · [LMX adapter: image.lm2:73573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73573)
+Source: [cute_spritebatch.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-232) · [LMX adapter: image.lm2:73572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73572) · [cute_spritebatch.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-233) · [LMX adapter: image.lm2:73572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73572)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -320,7 +320,7 @@ void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 t
 
 **Native result:** `void`.
 
-**Call shape [`spritebatch_register_premade_atlas`](../image.lm2#L73529):**
+**Call shape [`spritebatch_register_premade_atlas`](../image.lm2#L73528):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
@@ -350,9 +350,9 @@ can become a lot simpler than flooding `spritebatch_push` with a lot of unique g
 
 </details>
 
-**Implementation in header:** [cute_spritebatch.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-990) · [LMX adapter: image.lm2:73512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73512)
+**Implementation in header:** [cute_spritebatch.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-990) · [LMX adapter: image.lm2:73511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73511)
 
-Source: [cute_spritebatch.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-292) · [LMX adapter: image.lm2:73512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73512) · [cute_spritebatch.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-301) · [LMX adapter: image.lm2:73512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73512)
+Source: [cute_spritebatch.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-292) · [LMX adapter: image.lm2:73511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73511) · [cute_spritebatch.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-301) · [LMX adapter: image.lm2:73511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73511)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -379,15 +379,15 @@ void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * ba
 
 **Native result:** `void`.
 
-**Call shape [`spritebatch_reset_function_ptrs`](../image.lm2#L73568):**
+**Call shape [`spritebatch_reset_function_ptrs`](../image.lm2#L73567):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
 ```
 
-**Implementation in header:** [cute_spritebatch.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-909) · [LMX adapter: image.lm2:73550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73550)
+**Implementation in header:** [cute_spritebatch.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-909) · [LMX adapter: image.lm2:73549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73549)
 
-Source: [cute_spritebatch.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-345) · [LMX adapter: image.lm2:73550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73550) · [cute_spritebatch.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-347) · [LMX adapter: image.lm2:73550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73550)
+Source: [cute_spritebatch.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-345) · [LMX adapter: image.lm2:73549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73549) · [cute_spritebatch.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-347) · [LMX adapter: image.lm2:73549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73549)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -409,15 +409,15 @@ void spritebatch_set_default_config ( spritebatch_config_t * config )
 
 **Native result:** `void`.
 
-**Call shape [`spritebatch_set_default_config`](../image.lm2#L73593):**
+**Call shape [`spritebatch_set_default_config`](../image.lm2#L73592):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
 ```
 
-**Implementation in header:** [cute_spritebatch.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-918) · [LMX adapter: image.lm2:73587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73587)
+**Implementation in header:** [cute_spritebatch.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-918) · [LMX adapter: image.lm2:73586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73586)
 
-Source: [cute_spritebatch.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-349) · [LMX adapter: image.lm2:73587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73587) · [cute_spritebatch.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-351) · [LMX adapter: image.lm2:73587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73587)
+Source: [cute_spritebatch.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-349) · [LMX adapter: image.lm2:73586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73586) · [cute_spritebatch.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-351) · [LMX adapter: image.lm2:73586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73586)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -437,12 +437,12 @@ MoreSystemsSpritebatchReuse:
         config :image.sprite\cute_spritebatch\spritebatch_config_t
         batch :image.sprite\cute_spritebatch\spritebatch_t
         sprite :image.sprite\cute_spritebatch\spritebatch_sprite_t
-        SpritebatchNative.Counters: state
-        Standard\memset(@sprite 0 sizeof(sprite))
-        Standard\memset(@state 0 sizeof(state))
+        bundles_extra_cute_spritebatch.Counters: state
+        standard.memset(@sprite 0 sizeof(sprite))
+        standard.memset(@state 0 sizeof(state))
         image.sprite\cute_spritebatch\spritebatch_set_default_config(@config)
-        SpritebatchNative.configureCallbacks(@config)
-        Standard\assert(image.sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
+        bundles_extra_cute_spritebatch.configureCallbacks(@config)
+        standard.assert(image.sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
         sprite\image_id := 7
         sprite\w := 2
         sprite\h := 2
@@ -451,10 +451,10 @@ MoreSystemsSpritebatchReuse:
             image.sprite\cute_spritebatch\spritebatch_push(@batch sprite)
             i += 1
         image.sprite\cute_spritebatch\spritebatch_flush(@batch)
-        Standard\assert(state\submitted = 3 && state\created = 1)
+        standard.assert(state\submitted = 3 && state\created = 1)
         image.sprite\cute_spritebatch\spritebatch_term(@batch)
-        Standard\assert(state\freed = 1)
-        Standard\puts("sprites submitted = 3; textures created/freed = 1/1")
+        standard.assert(state\freed = 1)
+        standard.puts("sprites submitted = 3; textures created/freed = 1/1")
         return: 0
 ```
 
@@ -478,15 +478,15 @@ void spritebatch_term ( spritebatch_t * sb )
 
 **Native result:** `void`.
 
-**Call shape [`spritebatch_term`](../image.lm2#L73634):**
+**Call shape [`spritebatch_term`](../image.lm2#L73633):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_term(input_sb)
 ```
 
-**Implementation in header:** [cute_spritebatch.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-878) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
+**Implementation in header:** [cute_spritebatch.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-878) · [LMX adapter: image.lm2:73620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73620)
 
-Source: [cute_spritebatch.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-280) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
+Source: [cute_spritebatch.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-280) · [LMX adapter: image.lm2:73620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73620)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
@@ -508,7 +508,7 @@ void spritebatch_tick ( spritebatch_t * sb )
 
 **Native result:** `void`.
 
-**Call shape [`spritebatch_tick`](../image.lm2#L73641):**
+**Call shape [`spritebatch_tick`](../image.lm2#L73640):**
 
 ```lm2
 image.sprite\cute_spritebatch\spritebatch_tick(input_sb)
@@ -527,8 +527,8 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-**Implementation in header:** [cute_spritebatch.h:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1300) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
+**Implementation in header:** [cute_spritebatch.h:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1300) · [LMX adapter: image.lm2:73620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73620)
 
-Source: [cute_spritebatch.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-256) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621) · [cute_spritebatch.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-257) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
+Source: [cute_spritebatch.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-256) · [LMX adapter: image.lm2:73620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73620) · [cute_spritebatch.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-257) · [LMX adapter: image.lm2:73620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73620)
 
 [Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)

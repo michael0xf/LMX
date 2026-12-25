@@ -233,12 +233,12 @@ class TypeSourceResolver:
         symbol = "poly" + ("f" if scalar == "float" else "") + "_findroots_durandkerner"
         native_symbol = "lmx_" + symbol
         header = "docs/core_catalog/bindings/typed/roots.h"
-        adapter = "bindings/typed/polynomial.lm2"
+        adapter = "bindings/typed/audio.lm2"
         native = self.find(header, r"^LMX_DK_ADAPTER\(" + native_symbol + r", " + scalar + r", " +
                            scalar + r" complex, (?:FLT|DBL)_MAX\)$", "declaration")
         data = self.find("docs/core_catalog/" + adapter,
-                         r"^            roots_from_" + scalar + r":$", "adapter")
-        body = self.find(data.path, r"^                " + symbol + r":$", "adapter")
+                         r"^        roots_from_" + scalar + r":$", "adapter")
+        body = self.find(data.path, r"^            " + symbol + r":$", "adapter")
         method = {
             "symbol": native_symbol, "native_symbol": native_symbol,
             "source": {"path": native.path, "line": native.line},

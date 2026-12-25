@@ -2329,9 +2329,9 @@ context :ui.microui\mu_Context
 ui.microui\mu_init(@context)
 ui.microui\mu_input_text(@context "hel")
 ui.microui\mu_input_text(@context "lo")
-ui.microui\mu_input_keydown(@context MicrouiNative.MU_KEY_SHIFT())
-ui.microui\mu_input_keydown(@context MicrouiNative.MU_KEY_CTRL())
-ui.microui\mu_input_keyup(@context MicrouiNative.MU_KEY_SHIFT())
+ui.microui\mu_input_keydown(@context graphics_microui.MU_KEY_SHIFT())
+ui.microui\mu_input_keydown(@context graphics_microui.MU_KEY_CTRL())
+ui.microui\mu_input_keyup(@context graphics_microui.MU_KEY_SHIFT())
 ```
 
 The text becomes hello; Ctrl remains held and Shift is released.
@@ -2378,11 +2378,11 @@ The Nuklear string receives a buffer, a 32-byte memory region, with room for the
 memory :[32]char
 text :ui.nuklear\struct_nk_str
 ui.nuklear\nk_str_init_fixed(@text @memory[0] 32)
-Standard\assert(ui.nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
-Standard\assert(ui.nuklear\nk_str_len(@text) = 3 && ui.nuklear\nk_str_len_char(@text) = 4)
+standard.assert(ui.nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
+standard.assert(ui.nuklear\nk_str_len(@text) = 3 && ui.nuklear\nk_str_len_char(@text) = 4)
 ui.nuklear\nk_str_delete_runes(@text 1 1)
-Standard\assert(ui.nuklear\nk_str_len(@text) = 2 && ui.nuklear\nk_str_len_char(@text) = 2)
-Standard\assert(Standard\memcmp(ui.nuklear\nk_str_get_const(@text) "AB" 2) = 0)
+standard.assert(ui.nuklear\nk_str_len(@text) = 2 && ui.nuklear\nk_str_len_char(@text) = 2)
+standard.assert(standard.memcmp(ui.nuklear\nk_str_get_const(@text) "AB" 2) = 0)
 ```
 
 AéB occupies four bytes and three code points; deleting é leaves AB.
@@ -2420,11 +2420,11 @@ This fragment temporarily changes a tinyfiledialogs setting. It opens no selecti
 
 ```lmx
 original :int ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
-Standard\assert(original >= 0)
-Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
-Standard\assert(ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
-Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
-Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
+standard.assert(original >= 0)
+standard.assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
+standard.assert(ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
+standard.assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
+standard.assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
 ```
 
 The original setting is saved and restored after checking it.

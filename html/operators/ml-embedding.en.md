@@ -12,7 +12,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) · [Example](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L212) | Averaging vectors from a table with optional L2 normalization. |
+| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) · [Example](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L211) | Averaging vectors from a table with optional L2 normalization. |
 
 <a id="purpose-utilities"></a>
 ## Mean vector and operation result
@@ -27,9 +27,9 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 | `output`, `output_count` | Buffer of at least `dimensions` float elements; capacity is an element count. |
 | `status` | Result code to obtain its textual description. |
 
-- [`ml.embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L221)
+- [`ml.embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L220)
 
-  **Call shape [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L221):**
+  **Call shape [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L220):**
 
   ```lm2
   ml.embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -49,7 +49,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
   **C implementation:** [lmx_static_embeddings.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-64)
 
-  Source: [lmx_static_embeddings.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-47) · [LMX adapter: ml.lm2:216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-216)
+  Source: [lmx_static_embeddings.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-47) · [LMX adapter: ml.lm2:215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_2d81a5a9e0f0d3cc).
 
@@ -57,11 +57,11 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
   [Explore: How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en)
 
-- [`ml.embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L244)
+- [`ml.embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L243)
 
   Arithmetic mean of the rows selected by ids, optionally L2-normalized.
 
-  **Call shape [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L244):**
+  **Call shape [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L243):**
 
   ```lm2
   ml.embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
@@ -87,7 +87,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
   **C implementation:** [lmx_static_embeddings.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-7)
 
-  Source: [lmx_static_embeddings.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-27) · [LMX adapter: ml.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-226) · [lmx_static_embeddings.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-42) · [LMX adapter: ml.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-226)
+  Source: [lmx_static_embeddings.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-27) · [LMX adapter: ml.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-225) · [lmx_static_embeddings.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-42) · [LMX adapter: ml.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_1366d11eaa6d7b12).
 
@@ -111,17 +111,17 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
           values :[4]float [3, 0, 0, 3]
           ids :[2]uint32_t [0, 1]
           # Vocabulary table with two vectors, each containing two coordinates.
-          StaticEmbeddingsNative.Table: table
+          embeddings_static_embeddings.Table: table
           table\values := @values[0]
           table\value_count := 4
           table\vocabulary_size := 2
           table\dimensions := 2
           out :[2]float
-          Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative.okay())
-          Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
-          Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
-          Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
-          Standard\puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
+          standard.assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = embeddings_static_embeddings.okay())
+          standard.assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
+          standard.assert(math.fabsf(out[1] - out[0]) < 1e-6)
+          standard.assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+          standard.puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
           return: 0
   ```
 

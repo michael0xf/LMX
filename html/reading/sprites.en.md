@@ -125,9 +125,9 @@ while: i < 3
     image.sprite\cute_spritebatch\spritebatch_push(@batch sprite)
     i += 1
 image.sprite\cute_spritebatch\spritebatch_flush(@batch)
-Standard\assert(state\submitted = 3 && state\created = 1)
+standard.assert(state\submitted = 3 && state\created = 1)
 image.sprite\cute_spritebatch\spritebatch_term(@batch)
-Standard\assert(state\freed = 1)
+standard.assert(state\freed = 1)
 ```
 
 The counters check three submissions and one created texture.
@@ -200,12 +200,12 @@ A sprite can travel along a [spline, a piecewise curve](../read.html?doc=html/re
 SystemsFixtures provides a small Aseprite fixture containing one frame. The example extracts its duration and pixel values.
 
 ```lmx
-sprite :@image.sprite\cute_aseprite\ase_t image.sprite\cute_aseprite\cute_aseprite_load_from_memory(@(SystemsFixtures\aseprite[0]) length(SystemsFixtures\aseprite) 0)
-Standard\assert(sprite != 0 && sprite\w = 1 && sprite\h = 1)
-Standard\assert(sprite\frame_count = 1 && sprite\layer_count = 1)
-Standard\assert(sprite\frames[0]\duration_milliseconds = 100)
-Standard\assert(sprite\frames[0]\pixels[0]\r = 23 && sprite\frames[0]\pixels[0]\g = 67)
-Standard\assert(sprite\frames[0]\pixels[0]\b = 101 && sprite\frames[0]\pixels[0]\a = 255)
+sprite :@image.sprite\cute_aseprite\ase_t image.sprite\cute_aseprite\cute_aseprite_load_from_memory(@(more_systems_media.SystemsFixtures\aseprite[0]) length(more_systems_media.SystemsFixtures\aseprite) 0)
+standard.assert(sprite != 0 && sprite\w = 1 && sprite\h = 1)
+standard.assert(sprite\frame_count = 1 && sprite\layer_count = 1)
+standard.assert(sprite\frames[0]\duration_milliseconds = 100)
+standard.assert(sprite\frames[0]\pixels[0]\r = 23 && sprite\frames[0]\pixels[0]\g = 67)
+standard.assert(sprite\frames[0]\pixels[0]\b = 101 && sprite\frames[0]\pixels[0]\a = 255)
 image.sprite\cute_aseprite\cute_aseprite_free(sprite)
 ```
 

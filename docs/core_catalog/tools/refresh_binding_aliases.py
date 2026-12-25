@@ -79,7 +79,7 @@ def alias_positions(text, lines, locations, aliases):
             head = position - 1
             if head < 0 or rows[head] or not lines[head].lstrip().startswith("@"):
                 raise ValueError("Partly indexed alias group in " + package)
-            prefix = "    " * (package.count("\\") + 2)
+            prefix = lines[position][:len(lines[position]) - len(lines[position].lstrip(" "))]
             end = position
             while end < len(lines) and lines[end].startswith(prefix):
                 if end not in positions:
@@ -90,10 +90,10 @@ def alias_positions(text, lines, locations, aliases):
     return positions, packages
 
 
-def rewrite_aliases(text, previous, current):
+def rewrite_aliases(text, previous, current, filename=None):
     """Replace only owned reference lines, retaining the remaining source."""
     lines = text.splitlines(keepends=True)
-    locations = adapters.source_locations(text)
+    locations = adapters.source_locations(text, filename)
     old_positions, packages = alias_positions(text, lines, locations, previous)
     new_groups = defaultdict(list)
     for path, alias in sorted(current.items()):
@@ -103,6 +103,8 @@ def rewrite_aliases(text, previous, current):
     for package, new_lines in sorted(new_groups.items()):
         if packages[package]:
             position = min(packages[package])
+        elif filename and package == Path(filename).stem:
+            position = len(lines)
         else:
             start = locations.get(package, 0) - 1
             if start < 0:
@@ -116,7 +118,7 @@ def rewrite_aliases(text, previous, current):
                 if not line.lstrip().startswith("#") and len(line) - len(line.lstrip(" ")) <= indent:
                     break
                 position += 1
-        prefix = "    " * (package.count("\\") + 1)
+        prefix = "    " * (package.count("\\") + (0 if filename else 1))
         insertions[position].extend(prefix + line + "\n" for line in adapters.compact_aliases(new_lines))
     output = []
     for position in range(len(lines) + 1):
@@ -124,7 +126,7 @@ def rewrite_aliases(text, previous, current):
         if position < len(lines) and position not in old_positions:
             output.append(lines[position])
     rendered = "".join(output)
-    new_locations = adapters.source_locations(rendered)
+    new_locations = adapters.source_locations(rendered, filename)
     new_positions, _ = alias_positions(rendered, output, new_locations, current)
     unchanged = "".join(line for position, line in enumerate(lines) if position not in old_positions)
     remaining = "".join(line for position, line in enumerate(output)
@@ -149,7 +151,7 @@ def prepared_outputs(root):
     for name, data in inputs.items():
         if original["generated_files"].get(name) != digest(data):
             raise ValueError("Native adapter differs from its recorded hash: " + name)
-        source_locations[name] = adapters.source_locations(data.decode("utf-8"))
+        source_locations[name] = adapters.source_locations(data.decode("utf-8"), name)
     for row in entries.values():
         if source_locations[row["adapter_file"]].get(row["body_path"]) != row["body_line"]:
             raise ValueError("Binding index does not locate its native body: " + row["id"])
@@ -160,7 +162,7 @@ def prepared_outputs(root):
     for name, data in inputs.items():
         old = {path: alias for path, alias in previous.items() if entries[alias["id"]]["adapter_file"] == name}
         new = {path: alias for path, alias in current.items() if entries[alias["id"]]["adapter_file"] == name}
-        rendered, locations, preserved[name] = rewrite_aliases(data.decode("utf-8"), old, new)
+        rendered, locations, preserved[name] = rewrite_aliases(data.decode("utf-8"), old, new, name)
         outputs[name] = rendered.encode("utf-8")
         for row in entries.values():
             if row["adapter_file"] != name:

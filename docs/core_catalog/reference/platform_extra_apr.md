@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/platform_extra_apr.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document.binary](../bindings/document.lm2#L38) · [fs](../bindings/fs.lm2#L9) · [net](../bindings/net.lm2#L19) · [net.event](../bindings/net.lm2#L9459) · [os](../bindings/os.lm2#L14) · [os.memory](../bindings/os.lm2#L3145) · [os.thread](../bindings/os.lm2#L8164) · [os.time](../bindings/os.lm2#L13611) · [random](../bindings/random.lm2#L13) · [seq](../bindings/seq.lm2#L12) · [text](../bindings/text.lm2#L17).
+Адаптеры: [document.binary](../bindings/document.lm2#L37) · [fs](../bindings/fs.lm2#L8) · [net](../bindings/net.lm2#L18) · [net.event](../bindings/net.lm2#L9458) · [os](../bindings/os.lm2#L13) · [os.memory](../bindings/os.lm2#L3144) · [os.thread](../bindings/os.lm2#L8163) · [os.time](../bindings/os.lm2#L13610) · [random](../bindings/random.lm2#L12) · [seq](../bindings/seq.lm2#L11) · [text](../bindings/text.lm2#L16).
 
 Версия: `1.7.6`.
 Записей: **756**; кандидатов вызова: **558**; scalar prototypes: **0**.

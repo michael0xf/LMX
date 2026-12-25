@@ -12,7 +12,7 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lm2) · [Example](../../docs/core_catalog/bindings/help/control_extra_pid.md#example) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L4) | Discrete PID control with derivative filtering, integration limits and output clamps. |
+| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lm2) · [Example](../../docs/core_catalog/bindings/help/control_extra_pid.md#example) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L3) | Discrete PID control with derivative filtering, integration limits and output clamps. |
 
 <a id="purpose-operations"></a>
 ## Feedback control
@@ -24,9 +24,9 @@ A PID controller retains state between measurements. Set its gains, sample perio
 | `pid` | PID state. Before updating, set `Kp`, `Ki`, `Kd`, sample period `T` in seconds and output/integrator limits. |
 | `setpoint`, `measurement` | Target and measured values; error is `setpoint − measurement`, and the result is the new control output. |
 
-- [`control.PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37)
+- [`control.PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L36)
 
-  **Call shape [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37):**
+  **Call shape [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L36):**
 
   ```lm2
   control.pid\PIDController_Init(input_pid)
@@ -47,7 +47,7 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   **C implementation:** [PID.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-3)
 
-  Source: [PID.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
+  Source: [PID.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:31](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-31)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_3b81ddd5a532c191).
 
@@ -55,9 +55,9 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   [Explore: How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en)
 
-- [`control.PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27)
+- [`control.PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26)
 
-  **Call shape [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27):**
+  **Call shape [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26):**
 
   ```lm2
   control.pid\PIDController_Update(input_pid input_setpoint input_measurement)
@@ -65,7 +65,7 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   **C implementation:** [PID.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16)
 
-  Source: [PID.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:18](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-18)
+  Source: [PID.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:17](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a).
 
@@ -86,7 +86,7 @@ A PID controller retains state between measurements. Set its gains, sample perio
       return: int
       run:
           pid :control.pid\PIDController
-          Standard\memset(@pid 0 sizeof(pid))
+          standard.memset(@pid 0 sizeof(pid))
           pid\Kp := 2
           pid\T := 1
           pid\tau := 1
@@ -95,9 +95,9 @@ A PID controller retains state between measurements. Set its gains, sample perio
           pid\limMinInt := 0
           pid\limMaxInt := 0
           control.PIDController_Init(@pid)
-          Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
-          Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
-          Standard\puts("heater commands = 8, 2")
+          standard.assert(control.PIDController_Update(@pid 25 20) = 8)
+          standard.assert(control.PIDController_Update(@pid 25 24) = 2)
+          standard.puts("heater commands = 8, 2")
           return: 0
   ```
 

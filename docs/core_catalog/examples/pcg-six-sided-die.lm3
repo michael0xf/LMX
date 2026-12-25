@@ -10,9 +10,9 @@ PcgSixSidedDie:
         i :int 0
         while: i < 6
             face :uint32_t (1 + random.pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))
-            Standard\assert(face >= 1)
-            Standard\assert(face <= 6)
-            Standard\assert(face = expected[i])
+            standard.assert(face >= 1)
+            standard.assert(face <= 6)
+            standard.assert(face = expected[i])
             i := i + 1
-        Standard\puts("die rolls = 4, 4, 3, 2, 2, 5")
+        standard.puts("die rolls = 4, 4, 3, 2, 2, 5")
         return: 0

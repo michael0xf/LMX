@@ -684,13 +684,13 @@ Lossless compression позволяет точно восстановить ис
 Подготовлены четыре mono PCM16 samples [−1000,0,1000,2000] при sample rate 8 kHz. Они служат исходной точкой для записи и обратного чтения.
 
 ```lmx
-Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
-Standard\assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
-Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative.DRWAV_SUCCESS())
-Standard\assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
-Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
-Standard\assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
-Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
+standard.assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+standard.assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+standard.assert(audio.dr_wav\drwav_uninit(@writer) = media_dr_wav.DRWAV_SUCCESS())
+standard.assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
+standard.assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
+standard.assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+standard.assert(standard.memcmp(@samples[0] @restored[0] 8) = 0)
 ```
 
 Writer и reader сохраняют все восемь bytes исходного PCM.
@@ -721,12 +721,12 @@ Audio frame содержит по одному sample каждого channel з�
 SystemsFixtures предоставляет маленький FLAC с теми же samples. Результат его чтения можно сравнить с предыдущим WAV round trip.
 
 ```lmx
-decoder :@audio.dr_flac\drflac audio.dr_flac\drflac_open_memory(@(SystemsFixtures\flac[0]) length(SystemsFixtures\flac) 0)
-Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
+decoder :@audio.dr_flac\drflac audio.dr_flac\drflac_open_memory(@(more_systems_media.SystemsFixtures\flac[0]) length(more_systems_media.SystemsFixtures\flac) 0)
+standard.assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
 pcm :[4]short
-Standard\assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
-Standard\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
-Standard\assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
+standard.assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
+standard.assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
+standard.assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
 audio.dr_flac\drflac_close(decoder)
 ```
 
@@ -761,8 +761,8 @@ audio.dr_flac\drflac_close(decoder)
 samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
 pcm :[5]short
 audio.dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
-Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
-Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+standard.assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+standard.assert(pcm[3] = 16384 && pcm[4] = 32767)
 ```
 
 Обратите внимание на крайние точки. Для PCM16 в этом вызове `−1` переходит в `−32768`, а `+1` — в `32767`. Для положительного числа `32768` места уже нет. Между тем половинные значения здесь дают точно противоположные результаты `−16384` и `16384`.

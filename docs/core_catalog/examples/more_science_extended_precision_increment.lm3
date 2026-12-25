@@ -5,17 +5,17 @@ ExtendedPrecisionIncrement:
     return: int
     run:
         number.real\libtomfloat\mp_float: one epsilon sum difference
-        Standard\assert(number.real\mpf_init(@one 256) = LibTomFloatNative.okay() && number.real\mpf_init(@epsilon 256) = LibTomFloatNative.okay())
-        Standard\assert(number.real\mpf_init(@sum 256) = LibTomFloatNative.okay() && number.real\mpf_init(@difference 256) = LibTomFloatNative.okay())
-        Standard\assert(number.real\mpf_const_d(@one 1) = LibTomFloatNative.okay() && number.real\mpf_const_d(@epsilon 1) = LibTomFloatNative.okay())
+        standard.assert(number.real\mpf_init(@one 256) = numeric_extra_libtomfloat.okay() && number.real\mpf_init(@epsilon 256) = numeric_extra_libtomfloat.okay())
+        standard.assert(number.real\mpf_init(@sum 256) = numeric_extra_libtomfloat.okay() && number.real\mpf_init(@difference 256) = numeric_extra_libtomfloat.okay())
+        standard.assert(number.real\mpf_const_d(@one 1) = numeric_extra_libtomfloat.okay() && number.real\mpf_const_d(@epsilon 1) = numeric_extra_libtomfloat.okay())
         epsilon\exp := epsilon\exp - 100
-        Standard\assert(number.real\mpf_add(@one @epsilon @sum) = LibTomFloatNative.okay())
-        Standard\assert(number.real\mpf_sub(@sum @one @difference) = LibTomFloatNative.okay())
-        Standard\assert(number.real\mpf_cmp(@difference @epsilon) = LibTomFloatNative.equal())
-        Standard\assert(LibTomFloatNative.isZero(@difference) = LibTomFloatNative.no())
+        standard.assert(number.real\mpf_add(@one @epsilon @sum) = numeric_extra_libtomfloat.okay())
+        standard.assert(number.real\mpf_sub(@sum @one @difference) = numeric_extra_libtomfloat.okay())
+        standard.assert(number.real\mpf_cmp(@difference @epsilon) = numeric_extra_libtomfloat.equal())
+        standard.assert(numeric_extra_libtomfloat.isZero(@difference) = numeric_extra_libtomfloat.no())
         number.real\mpf_clear(@difference)
         number.real\mpf_clear(@sum)
         number.real\mpf_clear(@epsilon)
         number.real\mpf_clear(@one)
-        Standard\puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
+        standard.puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
         return: 0

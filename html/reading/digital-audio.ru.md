@@ -360,13 +360,13 @@ Mono содержит один channel, stereo — два, обычно левы
 WAV writer настроен на mono PCM16 и sample rate 8000 Hz. Четыре значения [−1000,0,1000,2000] уже подготовлены для записи.
 
 ```lmx
-Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
-Standard\assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
-Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative.DRWAV_SUCCESS())
-Standard\assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
-Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
-Standard\assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
-Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
+standard.assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+standard.assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+standard.assert(audio.dr_wav\drwav_uninit(@writer) = media_dr_wav.DRWAV_SUCCESS())
+standard.assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
+standard.assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
+standard.assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+standard.assert(standard.memcmp(@samples[0] @restored[0] 8) = 0)
 ```
 
 Четыре кадра при 8000 кадрах в секунду займут `4 / 8000 = 0,0005` секунды, то есть половину миллисекунды. В каждом кадре один 16-битный отсчёт. Поэтому последнее сравнение охватывает `4 × 2 = 8` байтов. Заголовок [файла WAV](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content) туда не входит.
@@ -422,8 +422,8 @@ return: frames * 1000 / rate
 samples :[]short [10 20 30 40]
 output :[6]short
 buffer :audio.miniaudio\ma_audio_buffer_ref
-Standard\assert(audio.miniaudio\ma_audio_buffer_ref_init(MiniaudioNative.ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative.MA_SUCCESS())
-Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative.MA_TRUE()) = 6)
+standard.assert(audio.miniaudio\ma_audio_buffer_ref_init(media_miniaudio.ma_format_s16() 1 @samples[0] 4 @buffer) = media_miniaudio.MA_SUCCESS())
+standard.assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 media_miniaudio.MA_TRUE()) = 6)
 ```
 
 Loop даёт 10, 20, 30, 40, 10, 20.
@@ -456,8 +456,8 @@ Quantization выбирает для амплитуды ближайшее до�
 samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
 pcm :[5]short
 audio.dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
-Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
-Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+standard.assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+standard.assert(pcm[3] = 16384 && pcm[4] = 32767)
 ```
 
 Крайние outputs равны −32768 и 32767, а не симметричным integers.

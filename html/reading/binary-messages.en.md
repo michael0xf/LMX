@@ -1484,9 +1484,9 @@ CMP is a C library for MessagePack. In the example, the writer stores encoding s
 writer is a cmp_ctx_t with a configured write callback and a live output buffer.
 
 ```lmx
-file :@Standard\File Standard\tmpfile()
+file :@standard.File standard.tmpfile()
 writer :document.binary\cmp\cmp_ctx_t
-document.binary\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp_init(@writer file archives_cmp.readerCallback() archives_cmp.skipCallback() archives_cmp.writerCallback())
 document.binary\cmp\cmp_write_array(@writer 2)
 ```
 
@@ -1505,9 +1505,9 @@ The header sets the next-read contract; it does not supply the values.
 A two-element array header was successfully written through writer.
 
 ```lmx
-file :@Standard\File Standard\tmpfile()
+file :@standard.File standard.tmpfile()
 writer :document.binary\cmp\cmp_ctx_t
-document.binary\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp_init(@writer file archives_cmp.readerCallback() archives_cmp.skipCallback() archives_cmp.writerCallback())
 document.binary\cmp\cmp_write_array(@writer 2)
 document.binary\cmp\cmp_write_u32(@writer 42)
 document.binary\cmp\cmp_write_u32(@writer 7)
@@ -1548,10 +1548,10 @@ For a [digest, a data fingerprint, or MAC, a shared-secret check](../read.html?d
 reader is configured for the same MessagePack stream; its array header has been consumed. value points to a writable uint32_t.
 
 ```lmx
-file :@Standard\File Standard\tmpfile()
+file :@standard.File standard.tmpfile()
 reader :document.binary\cmp\cmp_ctx_t
 value :uint32_t 0
-document.binary\cmp_init(@reader file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp_init(@reader file archives_cmp.readerCallback() archives_cmp.skipCallback() archives_cmp.writerCallback())
 document.binary\cmp\cmp_read_u32(@reader @value)
 ```
 

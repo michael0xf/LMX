@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4720) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4719) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="purpose-framing"></a>
 ## Кадры и пакетная передача
@@ -31,11 +31,11 @@
 | `_callback`, `_userdata` | Callback завершённого кадра и пользовательские данные. |
 | `_bps`, `_k`, `_m` | Битов на символ, отсчётов на символ и задержка фильтра в символах. |
 
-- [`audio.dsp\bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L26066)
+- [`audio.dsp\bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L26065)
 
   создать object bpacketgen
 
-  **Форма вызова [`bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L26066):**
+  **Форма вызова [`bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L26065):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketgen_create(input__m input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -43,7 +43,7 @@
 
   **Реализация C:** [bpacketgen.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-75)
 
-  Источник: [bpacketgen.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-69) · [liquid.h:6315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6315) · [LMX adapter: audio.lm2:26055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26055)
+  Источник: [bpacketgen.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-69) · [liquid.h:6315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6315) · [LMX adapter: audio.lm2:26054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6747a2bb8f269ca3).
 
@@ -51,11 +51,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5382)
+- [`audio.dsp\bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5381)
 
   уничтожить object bpacketgen, освободив всю внутренне выделенную memory
 
-  **Форма вызова [`bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5382):**
+  **Форма вызова [`bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5381):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketgen_destroy(input__q)
@@ -63,7 +63,7 @@
 
   **Реализация C:** [bpacketgen.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-184)
 
-  Источник: [bpacketgen.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-183) · [liquid.h:6341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6341) · [LMX adapter: audio.lm2:5377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5377)
+  Источник: [bpacketgen.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-183) · [liquid.h:6341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6341) · [LMX adapter: audio.lm2:5376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5376)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1ebb598b31617b51).
 
@@ -71,11 +71,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L10282)
+- [`audio.dsp\bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L10281)
 
   Закодируйте необработанное сообщение в packet, пригодный для передачи.
 
-  **Форма вызова [`bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L10282):**
+  **Форма вызова [`bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L10281):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketgen_encode(input__q input__msg_dec input__packet)
@@ -90,7 +90,7 @@
 
   **Реализация C:** [bpacketgen.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-221)
 
-  Источник: [bpacketgen.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-220) · [liquid.h:6350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6350) · [LMX adapter: audio.lm2:10274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10274)
+  Источник: [bpacketgen.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-220) · [liquid.h:6350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6350) · [LMX adapter: audio.lm2:10273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_133af82249948e60).
 
@@ -98,11 +98,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5373)
+- [`audio.dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5372)
 
   возвращаемая длина полного packet
 
-  **Форма вызова [`bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5373):**
+  **Форма вызова [`bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5372):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketgen_get_packet_len(input__q)
@@ -122,7 +122,7 @@
 
   **Реализация C:** [bpacketgen.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-215)
 
-  Источник: [bpacketgen.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-214) · [liquid.h:6347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6347) · [LMX adapter: audio.lm2:5367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5367)
+  Источник: [bpacketgen.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-214) · [liquid.h:6347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6347) · [LMX adapter: audio.lm2:5366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a2d1a1fc5c72f1bd).
 
@@ -130,11 +130,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5388)
+- [`audio.dsp\bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5387)
 
   вывести внутренние данные bpacketgen на стандартный вывод
 
-  **Форма вызова [`bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5388):**
+  **Форма вызова [`bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5387):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketgen_print(input__q)
@@ -149,7 +149,7 @@
 
   **Реализация C:** [bpacketgen.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-199)
 
-  Источник: [bpacketgen.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-198) · [liquid.h:6344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6344) · [LMX adapter: audio.lm2:5377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5377)
+  Источник: [bpacketgen.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-198) · [liquid.h:6344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6344) · [LMX adapter: audio.lm2:5376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5376)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_585c0b61e86d6c38).
 
@@ -157,11 +157,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10300)
+- [`audio.dsp\bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10299)
 
   воссоздать object bpacketgen из старого object
 
-  **Форма вызова [`bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10300):**
+  **Форма вызова [`bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10299):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketgen_recreate(input__q input__m input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -169,7 +169,7 @@
 
   **Реализация C:** [bpacketgen.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-136)
 
-  Источник: [bpacketgen.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-129) · [liquid.h:6327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6327) · [LMX adapter: audio.lm2:10287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10287)
+  Источник: [bpacketgen.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-129) · [liquid.h:6327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6327) · [LMX adapter: audio.lm2:10286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6dbe54c6eb169a21).
 
@@ -177,11 +177,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L24265)
+- [`audio.dsp\bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L24264)
 
   Создайте object bpacketsync, подходящий для восстановления данных из object bpacketgen.
 
-  **Форма вызова [`bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L24265):**
+  **Форма вызова [`bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L24264):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketsync_create(input__m input__callback input__userdata)
@@ -189,7 +189,7 @@
 
   **Реализация C:** [bpacketsync.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-102)
 
-  Источник: [liquid.h:6368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6368) · [LMX adapter: audio.lm2:24255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24255) · [liquid.h:6372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6372) · [LMX adapter: audio.lm2:24255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24255)
+  Источник: [liquid.h:6368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6368) · [LMX adapter: audio.lm2:24254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24254) · [liquid.h:6372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6372) · [LMX adapter: audio.lm2:24254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24254)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_26d73b5f92bcfc39).
 
@@ -197,11 +197,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5399)
+- [`audio.dsp\bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5398)
 
   уничтожить object bpacketsync, освободив всю внутренне выделенную memory
 
-  **Форма вызова [`bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5399):**
+  **Форма вызова [`bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5398):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketsync_destroy(input__q)
@@ -209,7 +209,7 @@
 
   **Реализация C:** [bpacketsync.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-161)
 
-  Источник: [liquid.h:6376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6376) · [LMX adapter: audio.lm2:5393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5393) · [liquid.h:6377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6377) · [LMX adapter: audio.lm2:5393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5393)
+  Источник: [liquid.h:6376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6376) · [LMX adapter: audio.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5392) · [liquid.h:6377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6377) · [LMX adapter: audio.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_79c46ba2dfd694ff).
 
@@ -217,11 +217,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L10315)
+- [`audio.dsp\bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L10314)
 
   запустить синхронизатор для array входных byte
 
-  **Форма вызова [`bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L10315):**
+  **Форма вызова [`bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L10314):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketsync_execute(input__q input__bytes input__n)
@@ -236,7 +236,7 @@
 
   **Реализация C:** [bpacketsync.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-216)
 
-  Источник: [bpacketsync.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-212) · [liquid.h:6385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6385) · [LMX adapter: audio.lm2:10305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10305)
+  Источник: [bpacketsync.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-212) · [liquid.h:6385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6385) · [LMX adapter: audio.lm2:10304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1fe060d6fb4748e8).
 
@@ -244,11 +244,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L10328)
+- [`audio.dsp\bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L10327)
 
   выполнять по одному bit за раз
 
-  **Форма вызова [`bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L10328):**
+  **Форма вызова [`bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L10327):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketsync_execute_bit(input__q input__bit)
@@ -256,7 +256,7 @@
 
   **Реализация C:** [bpacketsync.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-268)
 
-  Источник: [bpacketsync.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-267) · [liquid.h:6407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6407) · [LMX adapter: audio.lm2:10320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10320)
+  Источник: [bpacketsync.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-267) · [liquid.h:6407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6407) · [LMX adapter: audio.lm2:10319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10319)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_41cb57fe7ad44a43).
 
@@ -264,11 +264,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L10340)
+- [`audio.dsp\bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L10339)
 
   запустить синхронизатор для входного byte
 
-  **Форма вызова [`bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L10340):**
+  **Форма вызова [`bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L10339):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketsync_execute_byte(input__q input__byte)
@@ -276,7 +276,7 @@
 
   **Реализация C:** [bpacketsync.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-229)
 
-  Источник: [bpacketsync.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-226) · [liquid.h:6393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6393) · [LMX adapter: audio.lm2:10332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10332)
+  Источник: [bpacketsync.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-226) · [liquid.h:6393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6393) · [LMX adapter: audio.lm2:10331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10331)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1f4eeee04f222a68).
 
@@ -284,11 +284,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L10355)
+- [`audio.dsp\bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L10354)
 
   запустить синхронизатор для входного символа
 
-  **Форма вызова [`bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L10355):**
+  **Форма вызова [`bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L10354):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketsync_execute_sym(input__q input__sym input__bps)
@@ -296,7 +296,7 @@
 
   **Реализация C:** [bpacketsync.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-247)
 
-  Источник: [bpacketsync.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-243) · [liquid.h:6399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6399) · [LMX adapter: audio.lm2:10345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10345)
+  Источник: [bpacketsync.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-243) · [liquid.h:6399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6399) · [LMX adapter: audio.lm2:10344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-10344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c56713786f019091).
 
@@ -304,11 +304,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5405)
+- [`audio.dsp\bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5404)
 
   вывести внутренние данные bpacketsync на стандартный вывод
 
-  **Форма вызова [`bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5405):**
+  **Форма вызова [`bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5404):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketsync_print(input__q)
@@ -316,7 +316,7 @@
 
   **Реализация C:** [bpacketsync.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-180)
 
-  Источник: [liquid.h:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6379) · [LMX adapter: audio.lm2:5393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5393) · [liquid.h:6380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6380) · [LMX adapter: audio.lm2:5393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5393)
+  Источник: [liquid.h:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6379) · [LMX adapter: audio.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5392) · [liquid.h:6380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6380) · [LMX adapter: audio.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6d253a18adb19e08).
 
@@ -324,11 +324,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5411)
+- [`audio.dsp\bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5410)
 
   сбросить внутреннее состояние bpacketsync
 
-  **Форма вызова [`bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5411):**
+  **Форма вызова [`bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5410):**
 
   ```lm2
   audio.dsp\liquid_dsp\bpacketsync_reset(input__q)
@@ -336,7 +336,7 @@
 
   **Реализация C:** [bpacketsync.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-196)
 
-  Источник: [liquid.h:6382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6382) · [LMX adapter: audio.lm2:5393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5393) · [liquid.h:6383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6383) · [LMX adapter: audio.lm2:5393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5393)
+  Источник: [liquid.h:6382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6382) · [LMX adapter: audio.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5392) · [liquid.h:6383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6383) · [LMX adapter: audio.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-5392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_16f2091788146f74).
 
@@ -344,11 +344,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24827)
+- [`audio.dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24826)
 
   Вычислите количество декодированных byte перед пакетизацией
 
-  **Форма вызова [`packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24827):**
+  **Форма вызова [`packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24826):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_compute_dec_msg_len(input__k input__crc input__fec0 input__fec1)
@@ -363,7 +363,7 @@
 
   **Реализация C:** [packetizer.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-85)
 
-  Источник: [packetizer.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-79) · [liquid.h:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1891) · [LMX adapter: audio.lm2:24817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24817)
+  Источник: [packetizer.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-79) · [liquid.h:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1891) · [LMX adapter: audio.lm2:24816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24816)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2e0509ea2792cc8c).
 
@@ -371,11 +371,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24841)
+- [`audio.dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24840)
 
   Вычислить количество закодированных byte после пакетирования
 
-  **Форма вызова [`packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24841):**
+  **Форма вызова [`packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24840):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_compute_enc_msg_len(input__n input__crc input__fec0 input__fec1)
@@ -390,7 +390,7 @@
 
   **Реализация C:** [packetizer.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-67)
 
-  Источник: [packetizer.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-61) · [liquid.h:1881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1881) · [LMX adapter: audio.lm2:24831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24831)
+  Источник: [packetizer.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-61) · [liquid.h:1881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1881) · [LMX adapter: audio.lm2:24830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24830)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c47abccfc805e552).
 
@@ -398,11 +398,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L27783)
+- [`audio.dsp\packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L27782)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
-  **Форма вызова [`packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L27783):**
+  **Форма вызова [`packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L27782):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_copy(input__p)
@@ -417,7 +417,7 @@
 
   **Реализация C:** [packetizer.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-202)
 
-  Источник: [packetizer.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-201) · [liquid.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1923) · [LMX adapter: audio.lm2:27777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27777)
+  Источник: [packetizer.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-201) · [liquid.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1923) · [LMX adapter: audio.lm2:27776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27776)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a6f2389048a44115).
 
@@ -425,11 +425,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L24813)
+- [`audio.dsp\packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L24812)
 
   Создать object пакетизатора _n: количество некодированных входных byte.
 
-  **Форма вызова [`packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L24813):**
+  **Форма вызова [`packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L24812):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_create(input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -446,7 +446,7 @@
 
   **Реализация C:** [packetizer.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-118)
 
-  Источник: [packetizer.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-112) · [liquid.h:1901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1901) · [LMX adapter: audio.lm2:24803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24803)
+  Источник: [packetizer.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-112) · [liquid.h:1901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1901) · [LMX adapter: audio.lm2:24802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24802)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d118b98c0e191797).
 
@@ -454,11 +454,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L17797)
+- [`audio.dsp\packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L17796)
 
   Запустите пакетизатор для декодирования входного сообщения и возврата проверки достоверности результирующих данных.
 
-  **Форма вызова [`packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L17797):**
+  **Форма вызова [`packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L17796):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_decode(input__p input__pkt input__msg)
@@ -466,7 +466,7 @@
 
   **Реализация C:** [packetizer.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-346)
 
-  Источник: [packetizer.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-340) · [liquid.h:1957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1957) · [LMX adapter: audio.lm2:17787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17787)
+  Источник: [packetizer.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-340) · [liquid.h:1957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1957) · [LMX adapter: audio.lm2:17786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17786)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9422f941002f9d70).
 
@@ -474,11 +474,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17805)
+- [`audio.dsp\packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17804)
 
   Запустите пакетизатор для декодирования входного сообщения и возврата проверки достоверности результирующих данных.
 
-  **Форма вызова [`packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17805):**
+  **Форма вызова [`packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17804):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_decode_soft(input__p input__pkt input__msg)
@@ -486,7 +486,7 @@
 
   **Реализация C:** [packetizer.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-395)
 
-  Источник: [packetizer.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-389) · [liquid.h:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1967) · [LMX adapter: audio.lm2:17787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17787)
+  Источник: [packetizer.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-389) · [liquid.h:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1967) · [LMX adapter: audio.lm2:17786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17786)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f1f159b64407bdc9).
 
@@ -494,11 +494,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27819)
+- [`audio.dsp\packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27818)
 
   Уничтожить object пакетизатора
 
-  **Форма вызова [`packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27819):**
+  **Форма вызова [`packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27818):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_destroy(input__p)
@@ -513,7 +513,7 @@
 
   **Реализация C:** [packetizer.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-218)
 
-  Источник: [packetizer.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-217) · [liquid.h:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1926) · [LMX adapter: audio.lm2:27813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27813)
+  Источник: [packetizer.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-217) · [liquid.h:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1926) · [LMX adapter: audio.lm2:27812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27812)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cc9255af44f3c9d7).
 
@@ -521,11 +521,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L17783)
+- [`audio.dsp\packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L17782)
 
   Выполнить пакетизатор входного сообщения
 
-  **Форма вызова [`packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L17783):**
+  **Форма вызова [`packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L17782):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_encode(input__p input__msg input__pkt)
@@ -533,7 +533,7 @@
 
   **Реализация C:** [packetizer.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-293)
 
-  Источник: [packetizer.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-288) · [liquid.h:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1948) · [LMX adapter: audio.lm2:17773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17773)
+  Источник: [packetizer.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-288) · [liquid.h:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1948) · [LMX adapter: audio.lm2:17772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17772)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0a56081a7beeff72).
 
@@ -541,11 +541,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L27793)
+- [`audio.dsp\packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L27792)
 
   Получить указанную проверку целостности данных
 
-  **Форма вызова [`packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L27793):**
+  **Форма вызова [`packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L27792):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_get_crc(input__p)
@@ -553,7 +553,7 @@
 
   **Реализация C:** [packetizer.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-273)
 
-  Источник: [liquid.h:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1938) · [LMX adapter: audio.lm2:27787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27787) · [liquid.h:1939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1939) · [LMX adapter: audio.lm2:27787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27787)
+  Источник: [liquid.h:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1938) · [LMX adapter: audio.lm2:27786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27786) · [liquid.h:1939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1939) · [LMX adapter: audio.lm2:27786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27786)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3c343c4337a5d452).
 
@@ -561,11 +561,11 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27835)
+- [`audio.dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27834)
 
   Получить длину декодированного сообщения
 
-  **Форма вызова [`packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27835):**
+  **Форма вызова [`packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27834):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_get_dec_msg_len(input__p)
@@ -580,7 +580,7 @@
 
   **Реализация C:** [packetizer.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-262)
 
-  Источник: [packetizer.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-261) · [liquid.h:1932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1932) · [LMX adapter: audio.lm2:27829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27829)
+  Источник: [packetizer.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-261) · [liquid.h:1932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1932) · [LMX adapter: audio.lm2:27828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27828)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2c1631c41a251fa8).
 
@@ -588,11 +588,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27841)
+- [`audio.dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27840)
 
   Получить длину закодированного сообщения
 
-  **Форма вызова [`packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27841):**
+  **Форма вызова [`packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27840):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_get_enc_msg_len(input__p)
@@ -607,7 +607,7 @@
 
   **Реализация C:** [packetizer.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-268)
 
-  Источник: [packetizer.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-267) · [liquid.h:1935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1935) · [LMX adapter: audio.lm2:27829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27829)
+  Источник: [packetizer.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-267) · [liquid.h:1935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1935) · [LMX adapter: audio.lm2:27828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27828)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d04faf613e0a7352).
 
@@ -615,11 +615,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L27803)
+- [`audio.dsp\packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L27802)
 
   Получите указанную внутреннюю схему прямого исправления ошибок.
 
-  **Форма вызова [`packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L27803):**
+  **Форма вызова [`packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L27802):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_get_fec0(input__p)
@@ -627,7 +627,7 @@
 
   **Реализация C:** [packetizer.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-278)
 
-  Источник: [liquid.h:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1941) · [LMX adapter: audio.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27797) · [liquid.h:1942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1942) · [LMX adapter: audio.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27797)
+  Источник: [liquid.h:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1941) · [LMX adapter: audio.lm2:27796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27796) · [liquid.h:1942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1942) · [LMX adapter: audio.lm2:27796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27796)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0368a190a724cbcd).
 
@@ -635,11 +635,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L27809)
+- [`audio.dsp\packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L27808)
 
   Получить указанную внешнюю схему прямого исправления ошибок
 
-  **Форма вызова [`packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L27809):**
+  **Форма вызова [`packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L27808):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_get_fec1(input__p)
@@ -647,7 +647,7 @@
 
   **Реализация C:** [packetizer.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-283)
 
-  Источник: [liquid.h:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1944) · [LMX adapter: audio.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27797) · [liquid.h:1945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1945) · [LMX adapter: audio.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27797)
+  Источник: [liquid.h:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1944) · [LMX adapter: audio.lm2:27796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27796) · [liquid.h:1945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1945) · [LMX adapter: audio.lm2:27796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27796)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b261a0a3eb0349aa).
 
@@ -655,11 +655,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L27825)
+- [`audio.dsp\packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L27824)
 
   Распечатать внутренние данные object пакетизатора
 
-  **Форма вызова [`packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L27825):**
+  **Форма вызова [`packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L27824):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_print(input__p)
@@ -674,7 +674,7 @@
 
   **Реализация C:** [packetizer.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-243)
 
-  Источник: [packetizer.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-242) · [liquid.h:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1929) · [LMX adapter: audio.lm2:27813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27813)
+  Источник: [packetizer.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-242) · [liquid.h:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1929) · [LMX adapter: audio.lm2:27812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27812)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_82d5ea15fcb2071b).
 
@@ -682,11 +682,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17822)
+- [`audio.dsp\packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17821)
 
   Воссоздать object пакетизатора _n: количество некодированных входных byte.
 
-  **Форма вызова [`packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17822):**
+  **Форма вызова [`packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17821):**
 
   ```lm2
   audio.dsp\liquid_dsp\packetizer_recreate(input__p input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -703,7 +703,7 @@
 
   **Реализация C:** [packetizer.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-174)
 
-  Источник: [packetizer.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-167) · [liquid.h:1911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1911) · [LMX adapter: audio.lm2:17810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17810)
+  Источник: [packetizer.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-167) · [liquid.h:1911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-1911) · [LMX adapter: audio.lm2:17809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_656d0e9a5909199e).
 
@@ -723,11 +723,11 @@
 | `_callback`, `_userdata`, `_context` | Callback обнаруженного кадра и передаваемые ему пользовательские данные. |
 | `_stats`, `_filename` | Статистика декодирования и имя файла для диагностического вывода. |
 
-- [`audio.dsp\dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6288)
+- [`audio.dsp\dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6287)
 
   копировать object
 
-  **Форма вызова [`dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6288):**
+  **Форма вызова [`dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6287):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64gen_copy(input_q_orig)
@@ -735,7 +735,7 @@
 
   **Реализация C:** [dsssframe64gen.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-93)
 
-  Источник: [dsssframe64gen.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-92) · [liquid.h:6650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6650) · [LMX adapter: audio.lm2:6282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6282)
+  Источник: [dsssframe64gen.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-92) · [liquid.h:6650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6650) · [LMX adapter: audio.lm2:6281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_188b94ea28bc2683).
 
@@ -759,11 +759,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6262)
+- [`audio.dsp\dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6261)
 
   уничтожить object dsssframe64gen
 
-  **Форма вызова [`dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6262):**
+  **Форма вызова [`dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6261):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64gen_destroy(input__q)
@@ -771,7 +771,7 @@
 
   **Реализация C:** [dsssframe64gen.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-112)
 
-  Источник: [dsssframe64gen.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-111) · [liquid.h:6653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6653) · [LMX adapter: audio.lm2:6256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6256)
+  Источник: [dsssframe64gen.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-111) · [liquid.h:6653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6653) · [LMX adapter: audio.lm2:6255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_588e0fd3f4624550).
 
@@ -779,11 +779,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L11180)
+- [`audio.dsp\dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L11179)
 
   создать frame _frame : выходные образцы frame, [размер: dsssframegen64gen_get_frame_len() x 1]
 
-  **Форма вызова [`dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L11180):**
+  **Форма вызова [`dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L11179):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64gen_execute(input__q input__header input__payload input__buf)
@@ -791,7 +791,7 @@
 
   **Реализация C:** [dsssframe64gen.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-144)
 
-  Источник: [liquid.h:6662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6662) · [LMX adapter: audio.lm2:11169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11169) · [liquid.h:6667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6667) · [LMX adapter: audio.lm2:11169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11169)
+  Источник: [liquid.h:6662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6662) · [LMX adapter: audio.lm2:11168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11168) · [liquid.h:6667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6667) · [LMX adapter: audio.lm2:11168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b1bdd55cbec5a972).
 
@@ -799,11 +799,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6278)
+- [`audio.dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6277)
 
   получить длину собранной рамы (образцы)
 
-  **Форма вызова [`dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6278):**
+  **Форма вызова [`dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6277):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64gen_get_frame_len(input__q)
@@ -818,7 +818,7 @@
 
   **Реализация C:** [dsssframe64gen.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-133)
 
-  Источник: [dsssframe64gen.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-132) · [liquid.h:6659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6659) · [LMX adapter: audio.lm2:6272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6272)
+  Источник: [dsssframe64gen.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-132) · [liquid.h:6659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6659) · [LMX adapter: audio.lm2:6271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6271)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_92e624f1aefa8c45).
 
@@ -826,11 +826,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6268)
+- [`audio.dsp\dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6267)
 
   Распечатать внутренние данные object dsssframe64gen
 
-  **Форма вызова [`dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6268):**
+  **Форма вызова [`dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6267):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64gen_print(input__q)
@@ -838,7 +838,7 @@
 
   **Реализация C:** [dsssframe64gen.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-126)
 
-  Источник: [dsssframe64gen.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-125) · [liquid.h:6656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6656) · [LMX adapter: audio.lm2:6256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6256)
+  Источник: [dsssframe64gen.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-125) · [liquid.h:6656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6656) · [LMX adapter: audio.lm2:6255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d4873bed6c1b4c78).
 
@@ -846,11 +846,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6358)
+- [`audio.dsp\dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6357)
 
   копировать object
 
-  **Форма вызова [`dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6358):**
+  **Форма вызова [`dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6357):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_copy(input_q_orig)
@@ -858,7 +858,7 @@
 
   **Реализация C:** [dsssframe64sync.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-138)
 
-  Источник: [dsssframe64sync.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-137) · [liquid.h:6680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6680) · [LMX adapter: audio.lm2:6352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6352)
+  Источник: [dsssframe64sync.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-137) · [liquid.h:6680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6680) · [LMX adapter: audio.lm2:6351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ad47627d7ac7ba42).
 
@@ -866,11 +866,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L14309)
+- [`audio.dsp\dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L14308)
 
   создать object dsssframe64sync _context: пользовательский object данных, передаваемый в callback
 
-  **Форма вызова [`dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L14309):**
+  **Форма вызова [`dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L14308):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_create(input__callback input__userdata)
@@ -878,7 +878,7 @@
 
   **Реализация C:** [dsssframe64sync.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-87)
 
-  Источник: [dsssframe64sync.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-84) · [liquid.h:6678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6678) · [LMX adapter: audio.lm2:14301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14301)
+  Источник: [dsssframe64sync.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-84) · [liquid.h:6678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6678) · [LMX adapter: audio.lm2:14300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14300)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_229711158aa3fda5).
 
@@ -886,11 +886,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6325)
+- [`audio.dsp\dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6324)
 
   уничтожить object синхронизатора frame, освободив всю внутреннюю memory
 
-  **Форма вызова [`dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6325):**
+  **Форма вызова [`dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6324):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_destroy(input__q)
@@ -898,7 +898,7 @@
 
   **Реализация C:** [dsssframe64sync.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-163)
 
-  Источник: [dsssframe64sync.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-162) · [liquid.h:6683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6683) · [LMX adapter: audio.lm2:6319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6319)
+  Источник: [dsssframe64sync.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-162) · [liquid.h:6683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6683) · [LMX adapter: audio.lm2:6318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c24b53494180d880).
 
@@ -906,11 +906,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11246)
+- [`audio.dsp\dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11245)
 
   выполнить синхронизатор frame
 
-  **Форма вызова [`dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11246):**
+  **Форма вызова [`dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11245):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_execute(input__q input__buf input__buf_len)
@@ -918,7 +918,7 @@
 
   **Реализация C:** [dsssframe64sync.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-230)
 
-  Источник: [liquid.h:6691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6691) · [LMX adapter: audio.lm2:11236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11236) · [liquid.h:6695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6695) · [LMX adapter: audio.lm2:11236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11236)
+  Источник: [liquid.h:6691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6691) · [LMX adapter: audio.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11235) · [liquid.h:6695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6695) · [LMX adapter: audio.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_89c8dc5a2451dac8).
 
@@ -926,11 +926,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6315)
+- [`audio.dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6314)
 
   получить статистику данных frame
 
-  **Форма вызова [`dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6315):**
+  **Форма вызова [`dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6314):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_get_framedatastats(input__q)
@@ -938,7 +938,7 @@
 
   **Реализация C:** [dsssframe64sync.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-271)
 
-  Источник: [dsssframe64sync.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-270) · [liquid.h:6714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6714) · [LMX adapter: audio.lm2:6309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6309)
+  Источник: [dsssframe64sync.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-270) · [liquid.h:6714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6714) · [LMX adapter: audio.lm2:6308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6308)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_56e291544f62dbc7).
 
@@ -946,11 +946,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6299)
+- [`audio.dsp\dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6298)
 
   получить диапазон поиска offset несущей [радианы/выборка]
 
-  **Форма вызова [`dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6299):**
+  **Форма вызова [`dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6298):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_get_range(input__q)
@@ -965,7 +965,7 @@
 
   **Реализация C:** [dsssframe64sync.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-259)
 
-  Источник: [dsssframe64sync.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-258) · [liquid.h:6704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6704) · [LMX adapter: audio.lm2:6293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6293)
+  Источник: [dsssframe64sync.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-258) · [liquid.h:6704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6704) · [LMX adapter: audio.lm2:6292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2f94413f9312e81a).
 
@@ -973,11 +973,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6305)
+- [`audio.dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6304)
 
   получить порог обнаружения
 
-  **Форма вызова [`dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6305):**
+  **Форма вызова [`dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6304):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_get_threshold(input__q)
@@ -985,7 +985,7 @@
 
   **Реализация C:** [dsssframe64sync.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-246)
 
-  Источник: [dsssframe64sync.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-245) · [liquid.h:6697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6697) · [LMX adapter: audio.lm2:6293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6293)
+  Источник: [dsssframe64sync.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-245) · [liquid.h:6697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6697) · [LMX adapter: audio.lm2:6292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3d960f65ea298991).
 
@@ -993,9 +993,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6330)
+- [`audio.dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6329)
 
-  **Форма вызова [`dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6330):**
+  **Форма вызова [`dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6329):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_is_frame_open(input__q)
@@ -1003,7 +1003,7 @@
 
   **Реализация C:** [dsssframe64sync.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-205)
 
-  Источник: [liquid.h:6686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6686) · [LMX adapter: audio.lm2:6319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6319)
+  Источник: [liquid.h:6686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6686) · [LMX adapter: audio.lm2:6318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_008294fc5ef5b7fb).
 
@@ -1011,11 +1011,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6336)
+- [`audio.dsp\dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6335)
 
   распечатать внутренности object синхронизатора frame
 
-  **Форма вызова [`dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6336):**
+  **Форма вызова [`dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6335):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_print(input__q)
@@ -1023,7 +1023,7 @@
 
   **Реализация C:** [dsssframe64sync.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-177)
 
-  Источник: [dsssframe64sync.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-176) · [liquid.h:6684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6684) · [LMX adapter: audio.lm2:6319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6319)
+  Источник: [dsssframe64sync.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-176) · [liquid.h:6684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6684) · [LMX adapter: audio.lm2:6318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9652b018b7237e18).
 
@@ -1031,11 +1031,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6342)
+- [`audio.dsp\dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6341)
 
   сбросить object синхронизатора frame
 
-  **Форма вызова [`dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6342):**
+  **Форма вызова [`dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6341):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_reset(input__q)
@@ -1043,7 +1043,7 @@
 
   **Реализация C:** [dsssframe64sync.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-187)
 
-  Источник: [dsssframe64sync.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-186) · [liquid.h:6685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6685) · [LMX adapter: audio.lm2:6319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6319)
+  Источник: [dsssframe64sync.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-186) · [liquid.h:6685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6685) · [LMX adapter: audio.lm2:6318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6d63f47f2a0f2c3c).
 
@@ -1051,11 +1051,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6348)
+- [`audio.dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6347)
 
   сбросить статистику данных frame
 
-  **Форма вызова [`dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6348):**
+  **Форма вызова [`dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6347):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_reset_framedatastats(input__q)
@@ -1063,7 +1063,7 @@
 
   **Реализация C:** [dsssframe64sync.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-265)
 
-  Источник: [dsssframe64sync.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-264) · [liquid.h:6711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6711) · [LMX adapter: audio.lm2:6319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6319)
+  Источник: [dsssframe64sync.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-264) · [liquid.h:6711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6711) · [LMX adapter: audio.lm2:6318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_933ad44dc4c1b55c).
 
@@ -1071,11 +1071,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L11218)
+- [`audio.dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L11217)
 
   установить callback
 
-  **Форма вызова [`dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L11218):**
+  **Форма вызова [`dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L11217):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_set_callback(input__q input__callback)
@@ -1083,7 +1083,7 @@
 
   **Реализация C:** [dsssframe64sync.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-211)
 
-  Источник: [dsssframe64sync.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-210) · [liquid.h:6687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6687) · [LMX adapter: audio.lm2:11210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11210)
+  Источник: [dsssframe64sync.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-210) · [liquid.h:6687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6687) · [LMX adapter: audio.lm2:11209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11209)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ea4b7e9471d2f296).
 
@@ -1091,11 +1091,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L11231)
+- [`audio.dsp\dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L11230)
 
   установить пользовательское field данных (context)
 
-  **Форма вызова [`dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L11231):**
+  **Форма вызова [`dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L11230):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_set_context(input__q input__context)
@@ -1103,7 +1103,7 @@
 
   **Реализация C:** [dsssframe64sync.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-219)
 
-  Источник: [dsssframe64sync.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-218) · [liquid.h:6689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6689) · [LMX adapter: audio.lm2:11223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11223)
+  Источник: [dsssframe64sync.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-218) · [liquid.h:6689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6689) · [LMX adapter: audio.lm2:11222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11222)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_aae6d3a918ac43b0).
 
@@ -1111,11 +1111,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L11193)
+- [`audio.dsp\dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L11192)
 
   установить диапазон поиска offset несущей
 
-  **Форма вызова [`dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L11193):**
+  **Форма вызова [`dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L11192):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_set_range(input__q input__dphi_max)
@@ -1123,7 +1123,7 @@
 
   **Реализация C:** [dsssframe64sync.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-252)
 
-  Источник: [dsssframe64sync.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-251) · [liquid.h:6707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6707) · [LMX adapter: audio.lm2:11185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11185)
+  Источник: [dsssframe64sync.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-251) · [liquid.h:6707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6707) · [LMX adapter: audio.lm2:11184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11184)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_59ec3395c283e275).
 
@@ -1131,11 +1131,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L11205)
+- [`audio.dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L11204)
 
   установить порог обнаружения
 
-  **Форма вызова [`dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L11205):**
+  **Форма вызова [`dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L11204):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframe64sync_set_threshold(input__q input__threshold)
@@ -1143,7 +1143,7 @@
 
   **Реализация C:** [dsssframe64sync.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-239)
 
-  Источник: [dsssframe64sync.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-238) · [liquid.h:6700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6700) · [LMX adapter: audio.lm2:11197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11197)
+  Источник: [dsssframe64sync.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-238) · [liquid.h:6700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6700) · [LMX adapter: audio.lm2:11196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_51c03a81ea7db8f0).
 
@@ -1151,11 +1151,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L11262)
+- [`audio.dsp\dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L11261)
 
   собрать frame из array данных
 
-  **Форма вызова [`dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L11262):**
+  **Форма вызова [`dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L11261):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -1163,7 +1163,7 @@
 
   **Реализация C:** [dsssframegen.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-267)
 
-  Источник: [liquid.h:6603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6603) · [LMX adapter: audio.lm2:11251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11251) · [liquid.h:6608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6608) · [LMX adapter: audio.lm2:11251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11251)
+  Источник: [liquid.h:6603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6603) · [LMX adapter: audio.lm2:11250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11250) · [liquid.h:6608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6608) · [LMX adapter: audio.lm2:11250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4364d7069ea2676d).
 
@@ -1171,9 +1171,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28467)
+- [`audio.dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28466)
 
-  **Форма вызова [`dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28467):**
+  **Форма вызова [`dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28466):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_create(input__props)
@@ -1181,7 +1181,7 @@
 
   **Реализация C:** [dsssframegen.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-106)
 
-  Источник: [liquid.h:6592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6592) · [LMX adapter: audio.lm2:28462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28462)
+  Источник: [liquid.h:6592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6592) · [LMX adapter: audio.lm2:28461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28461)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_84024075c362a5f9).
 
@@ -1189,9 +1189,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6368)
+- [`audio.dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6367)
 
-  **Форма вызова [`dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6368):**
+  **Форма вызова [`dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6367):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_destroy(input__q)
@@ -1199,7 +1199,7 @@
 
   **Реализация C:** [dsssframegen.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-157)
 
-  Источник: [liquid.h:6593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6593) · [LMX adapter: audio.lm2:6363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6363)
+  Источник: [liquid.h:6593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6593) · [LMX adapter: audio.lm2:6362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a0107d13502de1dc).
 
@@ -1207,9 +1207,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6387)
+- [`audio.dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6386)
 
-  **Форма вызова [`dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6387):**
+  **Форма вызова [`dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6386):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_getframelen(input__q)
@@ -1217,7 +1217,7 @@
 
   **Реализация C:** [dsssframegen.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-252)
 
-  Источник: [liquid.h:6601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6601) · [LMX adapter: audio.lm2:6382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6382)
+  Источник: [liquid.h:6601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6601) · [LMX adapter: audio.lm2:6381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6381)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_62f8cf6c942cc406).
 
@@ -1225,9 +1225,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L11274)
+- [`audio.dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L11273)
 
-  **Форма вызова [`dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L11274):**
+  **Форма вызова [`dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L11273):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_getprops(input__q input__props)
@@ -1235,7 +1235,7 @@
 
   **Реализация C:** [dsssframegen.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-194)
 
-  Источник: [liquid.h:6596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6596) · [LMX adapter: audio.lm2:11267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11267)
+  Источник: [liquid.h:6596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6596) · [LMX adapter: audio.lm2:11266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11266)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_75e8219948c65358).
 
@@ -1243,9 +1243,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6373)
+- [`audio.dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6372)
 
-  **Форма вызова [`dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6373):**
+  **Форма вызова [`dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6372):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_is_assembled(input__q)
@@ -1253,7 +1253,7 @@
 
   **Реализация C:** [dsssframegen.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-189)
 
-  Источник: [liquid.h:6595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6595) · [LMX adapter: audio.lm2:6363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6363)
+  Источник: [liquid.h:6595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6595) · [LMX adapter: audio.lm2:6362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e986ae60dcf3f7d1).
 
@@ -1261,9 +1261,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6378)
+- [`audio.dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6377)
 
-  **Форма вызова [`dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6378):**
+  **Форма вызова [`dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6377):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_reset(input__q)
@@ -1271,7 +1271,7 @@
 
   **Реализация C:** [dsssframegen.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-177)
 
-  Источник: [liquid.h:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6594) · [LMX adapter: audio.lm2:6363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6363)
+  Источник: [liquid.h:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6594) · [LMX adapter: audio.lm2:6362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e073789c307ffa62).
 
@@ -1279,9 +1279,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11312)
+- [`audio.dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11311)
 
-  **Форма вызова [`dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11312):**
+  **Форма вызова [`dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11311):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_set_header_len(input__q input__len)
@@ -1289,7 +1289,7 @@
 
   **Реализация C:** [dsssframegen.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-222)
 
-  Источник: [liquid.h:6598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6598) · [LMX adapter: audio.lm2:11305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11305)
+  Источник: [liquid.h:6598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6598) · [LMX adapter: audio.lm2:11304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5372d1d3e163851a).
 
@@ -1297,9 +1297,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11280)
+- [`audio.dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11279)
 
-  **Форма вызова [`dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11280):**
+  **Форма вызова [`dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11279):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_set_header_props(input__q input__props)
@@ -1307,7 +1307,7 @@
 
   **Реализация C:** [dsssframegen.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-234)
 
-  Источник: [liquid.h:6599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6599) · [LMX adapter: audio.lm2:11267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11267)
+  Источник: [liquid.h:6599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6599) · [LMX adapter: audio.lm2:11266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11266)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_85a3ab0ddc5fe180).
 
@@ -1315,9 +1315,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L11286)
+- [`audio.dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L11285)
 
-  **Форма вызова [`dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L11286):**
+  **Форма вызова [`dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L11285):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_setprops(input__q input__props)
@@ -1325,7 +1325,7 @@
 
   **Реализация C:** [dsssframegen.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-200)
 
-  Источник: [liquid.h:6597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6597) · [LMX adapter: audio.lm2:11267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11267)
+  Источник: [liquid.h:6597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6597) · [LMX adapter: audio.lm2:11266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11266)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_61cd2a5d08815534).
 
@@ -1333,9 +1333,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L11300)
+- [`audio.dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L11299)
 
-  **Форма вызова [`dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L11300):**
+  **Форма вызова [`dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L11299):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframegen_write_samples(input__q input__buffer input__buffer_len)
@@ -1343,7 +1343,7 @@
 
   **Реализация C:** [dsssframegen.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=ru#line-305)
 
-  Источник: [liquid.h:6613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6613) · [LMX adapter: audio.lm2:11291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11291)
+  Источник: [liquid.h:6613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6613) · [LMX adapter: audio.lm2:11290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d3523d705a9486a3).
 
@@ -1351,9 +1351,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14320)
+- [`audio.dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14319)
 
-  **Форма вызова [`dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14320):**
+  **Форма вызова [`dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14319):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_create(input__callback input__userdata)
@@ -1361,7 +1361,7 @@
 
   **Реализация C:** [dsssframesync.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-106)
 
-  Источник: [liquid.h:6624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6624) · [LMX adapter: audio.lm2:14313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14313)
+  Источник: [liquid.h:6624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6624) · [LMX adapter: audio.lm2:14312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14312)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1324c2aec3e279ef).
 
@@ -1369,9 +1369,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6406)
+- [`audio.dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6405)
 
-  **Форма вызова [`dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6406):**
+  **Форма вызова [`dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6405):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_debug_disable(input__q)
@@ -1379,7 +1379,7 @@
 
   **Реализация C:** [dsssframesync.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-585)
 
-  Источник: [liquid.h:6636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6636) · [LMX adapter: audio.lm2:6401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6401)
+  Источник: [liquid.h:6636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6636) · [LMX adapter: audio.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6400)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e6f286b19db08c5b).
 
@@ -1387,9 +1387,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6411)
+- [`audio.dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6410)
 
-  **Форма вызова [`dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6411):**
+  **Форма вызова [`dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6410):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_debug_enable(input__q)
@@ -1397,7 +1397,7 @@
 
   **Реализация C:** [dsssframesync.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-580)
 
-  Источник: [liquid.h:6635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6635) · [LMX adapter: audio.lm2:6401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6401)
+  Источник: [liquid.h:6635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6635) · [LMX adapter: audio.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6400)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b96d7347d6559b30).
 
@@ -1405,9 +1405,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11324)
+- [`audio.dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11323)
 
-  **Форма вызова [`dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11324):**
+  **Форма вызова [`dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11323):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_debug_print(input__q input__filename)
@@ -1415,7 +1415,7 @@
 
   **Реализация C:** [dsssframesync.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-590)
 
-  Источник: [liquid.h:6637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6637) · [LMX adapter: audio.lm2:11317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11317)
+  Источник: [liquid.h:6637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6637) · [LMX adapter: audio.lm2:11316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11316)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7ad5b24ce64985bb).
 
@@ -1423,9 +1423,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L11336)
+- [`audio.dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L11335)
 
-  **Форма вызова [`dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L11336):**
+  **Форма вызова [`dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L11335):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_decode_header_soft(input__q input__soft)
@@ -1433,7 +1433,7 @@
 
   **Реализация C:** [dsssframesync.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-237)
 
-  Источник: [liquid.h:6630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6630) · [LMX adapter: audio.lm2:11329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11329)
+  Источник: [liquid.h:6630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6630) · [LMX adapter: audio.lm2:11328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2e7376f1e3b8e101).
 
@@ -1441,9 +1441,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L11342)
+- [`audio.dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L11341)
 
-  **Форма вызова [`dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L11342):**
+  **Форма вызова [`dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L11341):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_decode_payload_soft(input__q input__soft)
@@ -1451,7 +1451,7 @@
 
   **Реализация C:** [dsssframesync.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-243)
 
-  Источник: [liquid.h:6631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6631) · [LMX adapter: audio.lm2:11329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11329)
+  Источник: [liquid.h:6631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6631) · [LMX adapter: audio.lm2:11328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dd7c876d2b9b4995).
 
@@ -1459,9 +1459,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6416)
+- [`audio.dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6415)
 
-  **Форма вызова [`dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6416):**
+  **Форма вызова [`dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6415):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_destroy(input__q)
@@ -1469,7 +1469,7 @@
 
   **Реализация C:** [dsssframesync.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-165)
 
-  Источник: [liquid.h:6625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6625) · [LMX adapter: audio.lm2:6401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6401)
+  Источник: [liquid.h:6625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6625) · [LMX adapter: audio.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6400)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5dc61bdfcda42068).
 
@@ -1477,9 +1477,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11368)
+- [`audio.dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11367)
 
-  **Форма вызова [`dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11368):**
+  **Форма вызова [`dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11367):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_execute(input__q input__x input__n)
@@ -1487,7 +1487,7 @@
 
   **Реализация C:** [dsssframesync.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-266)
 
-  Источник: [liquid.h:6633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6633) · [LMX adapter: audio.lm2:11359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11359)
+  Источник: [liquid.h:6633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6633) · [LMX adapter: audio.lm2:11358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11358)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4b6fe91b511fbd00).
 
@@ -1495,9 +1495,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6397)
+- [`audio.dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6396)
 
-  **Форма вызова [`dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6397):**
+  **Форма вызова [`dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6396):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_get_framedatastats(input__q)
@@ -1505,7 +1505,7 @@
 
   **Реализация C:** [dsssframesync.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-575)
 
-  Источник: [liquid.h:6638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6638) · [LMX adapter: audio.lm2:6392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6392)
+  Источник: [liquid.h:6638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6638) · [LMX adapter: audio.lm2:6391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6391)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_98c57efe88dbd64d).
 
@@ -1513,9 +1513,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6421)
+- [`audio.dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6420)
 
-  **Форма вызова [`dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6421):**
+  **Форма вызова [`dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6420):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_is_frame_open(input__q)
@@ -1523,7 +1523,7 @@
 
   **Реализация C:** [dsssframesync.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-213)
 
-  Источник: [liquid.h:6628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6628) · [LMX adapter: audio.lm2:6401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6401)
+  Источник: [liquid.h:6628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6628) · [LMX adapter: audio.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6400)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cb4f0385fd10e305).
 
@@ -1531,9 +1531,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6426)
+- [`audio.dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6425)
 
-  **Форма вызова [`dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6426):**
+  **Форма вызова [`dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6425):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_print(input__q)
@@ -1541,7 +1541,7 @@
 
   **Реализация C:** [dsssframesync.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-190)
 
-  Источник: [liquid.h:6626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6626) · [LMX adapter: audio.lm2:6401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6401)
+  Источник: [liquid.h:6626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6626) · [LMX adapter: audio.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6400)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_08495a0517b3693e).
 
@@ -1549,9 +1549,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6431)
+- [`audio.dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6430)
 
-  **Форма вызова [`dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6431):**
+  **Форма вызова [`dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6430):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_reset(input__q)
@@ -1559,7 +1559,7 @@
 
   **Реализация C:** [dsssframesync.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-196)
 
-  Источник: [liquid.h:6627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6627) · [LMX adapter: audio.lm2:6401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6401)
+  Источник: [liquid.h:6627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6627) · [LMX adapter: audio.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6400)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e281a966b4c41609).
 
@@ -1567,9 +1567,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6436)
+- [`audio.dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6435)
 
-  **Форма вызова [`dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6436):**
+  **Форма вызова [`dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6435):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_reset_framedatastats(input__q)
@@ -1577,7 +1577,7 @@
 
   **Реализация C:** [dsssframesync.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-570)
 
-  Источник: [liquid.h:6634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6634) · [LMX adapter: audio.lm2:6401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6401)
+  Источник: [liquid.h:6634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6634) · [LMX adapter: audio.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-6400)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_176ca22e23271ad6).
 
@@ -1585,9 +1585,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11380)
+- [`audio.dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11379)
 
-  **Форма вызова [`dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11380):**
+  **Форма вызова [`dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11379):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_set_header_len(input__q input__len)
@@ -1595,7 +1595,7 @@
 
   **Реализация C:** [dsssframesync.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-218)
 
-  Источник: [liquid.h:6629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6629) · [LMX adapter: audio.lm2:11373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11373)
+  Источник: [liquid.h:6629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6629) · [LMX adapter: audio.lm2:11372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7277e0ff0508e36c).
 
@@ -1603,9 +1603,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11354)
+- [`audio.dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11353)
 
-  **Форма вызова [`dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11354):**
+  **Форма вызова [`dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11353):**
 
   ```lm2
   audio.dsp\liquid_dsp\dsssframesync_set_header_props(input__q input__props)
@@ -1613,7 +1613,7 @@
 
   **Реализация C:** [dsssframesync.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=ru#line-249)
 
-  Источник: [liquid.h:6632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6632) · [LMX adapter: audio.lm2:11347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11347)
+  Источник: [liquid.h:6632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6632) · [LMX adapter: audio.lm2:11346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-11346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fd48e0c4f3d8c82c).
 
@@ -1621,11 +1621,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13898)
+- [`audio.dsp\flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13897)
 
   собрать frame из array данных
 
-  **Форма вызова [`flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13898):**
+  **Форма вызова [`flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13897):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -1640,7 +1640,7 @@
 
   **Реализация C:** [flexframegen.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-343)
 
-  Источник: [flexframegen.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-338) · [liquid.h:6229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6229) · [LMX adapter: audio.lm2:13887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13887)
+  Источник: [flexframegen.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-338) · [liquid.h:6229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6229) · [LMX adapter: audio.lm2:13886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13886)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6a451e34c310d8b1).
 
@@ -1648,11 +1648,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28487)
+- [`audio.dsp\flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28486)
 
   создать object flexframegen
 
-  **Форма вызова [`flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28487):**
+  **Форма вызова [`flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28486):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_create(input__props)
@@ -1660,7 +1660,7 @@
 
   **Реализация C:** [flexframegen.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-108)
 
-  Источник: [liquid.h:6197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6197) · [LMX adapter: audio.lm2:28481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28481) · [liquid.h:6199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6199) · [LMX adapter: audio.lm2:28481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28481)
+  Источник: [liquid.h:6197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6197) · [LMX adapter: audio.lm2:28480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28480) · [liquid.h:6199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6199) · [LMX adapter: audio.lm2:28480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28480)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_379a0326a4d8716e).
 
@@ -1668,11 +1668,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7830)
+- [`audio.dsp\flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7829)
 
   уничтожить object flexframegen
 
-  **Форма вызова [`flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7830):**
+  **Форма вызова [`flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7829):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_destroy(input__q)
@@ -1680,7 +1680,7 @@
 
   **Реализация C:** [flexframegen.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-153)
 
-  Источник: [liquid.h:6201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6201) · [LMX adapter: audio.lm2:7824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7824) · [liquid.h:6202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6202) · [LMX adapter: audio.lm2:7824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7824)
+  Источник: [liquid.h:6201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6201) · [LMX adapter: audio.lm2:7823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7823) · [liquid.h:6202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6202) · [LMX adapter: audio.lm2:7823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_84ca6c67101e0799).
 
@@ -1688,11 +1688,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7858)
+- [`audio.dsp\flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7857)
 
   получить длину собранной рамы (образцы)
 
-  **Форма вызова [`flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7858):**
+  **Форма вызова [`flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7857):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_getframelen(input__q)
@@ -1719,7 +1719,7 @@
 
   **Реализация C:** [flexframegen.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-323)
 
-  Источник: [flexframegen.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-322) · [liquid.h:6226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6226) · [LMX adapter: audio.lm2:7852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7852)
+  Источник: [flexframegen.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-322) · [liquid.h:6226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6226) · [LMX adapter: audio.lm2:7851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7851)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a717cccd72a14c68).
 
@@ -1727,11 +1727,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13911)
+- [`audio.dsp\flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13910)
 
   получить свойства фрейма
 
-  **Форма вызова [`flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13911):**
+  **Форма вызова [`flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13910):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_getprops(input__q input__props)
@@ -1746,7 +1746,7 @@
 
   **Реализация C:** [flexframegen.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-223)
 
-  Источник: [flexframegen.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-220) · [liquid.h:6213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6213) · [LMX adapter: audio.lm2:13903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13903)
+  Источник: [flexframegen.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-220) · [liquid.h:6213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6213) · [LMX adapter: audio.lm2:13902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4d9dbb32d44b87c4).
 
@@ -1754,11 +1754,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7836)
+- [`audio.dsp\flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7835)
 
   flag возврата, указывающий, собрана рама или нет.
 
-  **Форма вызова [`flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7836):**
+  **Форма вызова [`flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7835):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_is_assembled(input__q)
@@ -1773,7 +1773,7 @@
 
   **Реализация C:** [flexframegen.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-215)
 
-  Источник: [flexframegen.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-214) · [liquid.h:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6210) · [LMX adapter: audio.lm2:7824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7824)
+  Источник: [flexframegen.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-214) · [liquid.h:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6210) · [LMX adapter: audio.lm2:7823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4801e6e52877fd36).
 
@@ -1781,11 +1781,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7842)
+- [`audio.dsp\flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7841)
 
   Распечатать внутренности object flexframegen
 
-  **Форма вызова [`flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7842):**
+  **Форма вызова [`flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7841):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_print(input__q)
@@ -1793,7 +1793,7 @@
 
   **Реализация C:** [flexframegen.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-174)
 
-  Источник: [flexframegen.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-173) · [liquid.h:6204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6204) · [LMX adapter: audio.lm2:7824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7824)
+  Источник: [flexframegen.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-173) · [liquid.h:6204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6204) · [LMX adapter: audio.lm2:7823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3e0c626d05c05dea).
 
@@ -1801,11 +1801,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7848)
+- [`audio.dsp\flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7847)
 
   сбросить внутренние параметры object flexframegen
 
-  **Форма вызова [`flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7848):**
+  **Форма вызова [`flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7847):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_reset(input__q)
@@ -1813,7 +1813,7 @@
 
   **Реализация C:** [flexframegen.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-203)
 
-  Источник: [flexframegen.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-202) · [liquid.h:6207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6207) · [LMX adapter: audio.lm2:7824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7824)
+  Источник: [flexframegen.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-202) · [liquid.h:6207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6207) · [LMX adapter: audio.lm2:7823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7534d434d3460b76).
 
@@ -1821,11 +1821,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13954)
+- [`audio.dsp\flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13953)
 
   установить длину определяемой пользователем части заголовка
 
-  **Форма вызова [`flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13954):**
+  **Форма вызова [`flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13953):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_set_header_len(input__q input__len)
@@ -1833,7 +1833,7 @@
 
   **Реализация C:** [flexframegen.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-262)
 
-  Источник: [liquid.h:6219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6219) · [LMX adapter: audio.lm2:13946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13946) · [liquid.h:6220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6220) · [LMX adapter: audio.lm2:13946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13946)
+  Источник: [liquid.h:6219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6219) · [LMX adapter: audio.lm2:13945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13945) · [liquid.h:6220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6220) · [LMX adapter: audio.lm2:13945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_080da2d983e95e8b).
 
@@ -1841,11 +1841,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13918)
+- [`audio.dsp\flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13917)
 
   установить свойства для раздела заголовка
 
-  **Форма вызова [`flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13918):**
+  **Форма вызова [`flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13917):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_set_header_props(input__q input__props)
@@ -1853,7 +1853,7 @@
 
   **Реализация C:** [flexframegen.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-297)
 
-  Источник: [liquid.h:6222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6222) · [LMX adapter: audio.lm2:13903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13903) · [liquid.h:6223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6223) · [LMX adapter: audio.lm2:13903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13903)
+  Источник: [liquid.h:6222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6222) · [LMX adapter: audio.lm2:13902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13902) · [liquid.h:6223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6223) · [LMX adapter: audio.lm2:13902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_30a107c0779dc173).
 
@@ -1861,11 +1861,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13925)
+- [`audio.dsp\flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13924)
 
   установить свойства фрейма
 
-  **Форма вызова [`flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13925):**
+  **Форма вызова [`flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13924):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_setprops(input__q input__props)
@@ -1880,7 +1880,7 @@
 
   **Реализация C:** [flexframegen.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-234)
 
-  Источник: [flexframegen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-231) · [liquid.h:6216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6216) · [LMX adapter: audio.lm2:13903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13903)
+  Источник: [flexframegen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-231) · [liquid.h:6216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6216) · [LMX adapter: audio.lm2:13902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fb5143e439b441e2).
 
@@ -1888,11 +1888,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13941)
+- [`audio.dsp\flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13940)
 
   записывать образцы собранного frame, по два образца за раз, возвращая '1', когда frame завершен, и '0' в противном случае. В buffer будут записаны нули, если frame не собран
 
-  **Форма вызова [`flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13941):**
+  **Форма вызова [`flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13940):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegen_write_samples(input__q input__buffer input__buffer_len)
@@ -1900,7 +1900,7 @@
 
   **Реализация C:** [flexframegen.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-408)
 
-  Источник: [liquid.h:6239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6239) · [LMX adapter: audio.lm2:13930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13930) · [liquid.h:6245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6245) · [LMX adapter: audio.lm2:13930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13930)
+  Источник: [liquid.h:6239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6239) · [LMX adapter: audio.lm2:13929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13929) · [liquid.h:6245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6245) · [LMX adapter: audio.lm2:13929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13929)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e99831494893d226).
 
@@ -1908,9 +1908,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28477)
+- [`audio.dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28476)
 
-  **Форма вызова [`flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28477):**
+  **Форма вызова [`flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28476):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframegenprops_init_default(input__fgprops)
@@ -1918,7 +1918,7 @@
 
   **Реализация C:** [flexframegen.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-58)
 
-  Источник: [liquid.h:6191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6191) · [LMX adapter: audio.lm2:28472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28472)
+  Источник: [liquid.h:6191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6191) · [LMX adapter: audio.lm2:28471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0375f08b17f95e9a).
 
@@ -1926,11 +1926,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14332)
+- [`audio.dsp\flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14331)
 
   создать object flexframesync
 
-  **Форма вызова [`flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14332):**
+  **Форма вызова [`flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14331):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_create(input__callback input__userdata)
@@ -1945,7 +1945,7 @@
 
   **Реализация C:** [flexframesync.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-156)
 
-  Источник: [flexframesync.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-153) · [liquid.h:6253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6253) · [LMX adapter: audio.lm2:14324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14324)
+  Источник: [flexframesync.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-153) · [liquid.h:6253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6253) · [LMX adapter: audio.lm2:14323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14323)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f6fb66f1fb6dbdf7).
 
@@ -1953,11 +1953,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7879)
+- [`audio.dsp\flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7878)
 
   Отключить возможности отладки
 
-  **Форма вызова [`flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7879):**
+  **Форма вызова [`flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7878):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_debug_disable(input__q)
@@ -1972,7 +1972,7 @@
 
   **Реализация C:** [flexframesync.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-855)
 
-  Источник: [flexframesync.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-854) · [liquid.h:6304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6304) · [LMX adapter: audio.lm2:7873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7873)
+  Источник: [flexframesync.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-854) · [liquid.h:6304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6304) · [LMX adapter: audio.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_400361135f5aba29).
 
@@ -1980,11 +1980,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7885)
+- [`audio.dsp\flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7884)
 
   Включить возможности отладки
 
-  **Форма вызова [`flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7885):**
+  **Форма вызова [`flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7884):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_debug_enable(input__q)
@@ -1999,7 +1999,7 @@
 
   **Реализация C:** [flexframesync.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-835)
 
-  Источник: [flexframesync.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-834) · [liquid.h:6301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6301) · [LMX adapter: audio.lm2:7873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7873)
+  Источник: [flexframesync.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-834) · [liquid.h:6301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6301) · [LMX adapter: audio.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c9466bb105dcd48e).
 
@@ -2007,11 +2007,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13967)
+- [`audio.dsp\flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13966)
 
   Экспорт отладки в конкретный файл
 
-  **Форма вызова [`flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13967):**
+  **Форма вызова [`flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13966):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_debug_print(input__q input__filename)
@@ -2026,7 +2026,7 @@
 
   **Реализация C:** [flexframesync.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-867)
 
-  Источник: [flexframesync.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-866) · [liquid.h:6307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6307) · [LMX adapter: audio.lm2:13959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13959)
+  Источник: [flexframesync.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-866) · [liquid.h:6307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6307) · [LMX adapter: audio.lm2:13958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13958)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b6f789967fdbeb61).
 
@@ -2034,11 +2034,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13980)
+- [`audio.dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13979)
 
   включить или отключить мягкое декодирование заголовка
 
-  **Форма вызова [`flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13980):**
+  **Форма вызова [`flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13979):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_decode_header_soft(input__q input__soft)
@@ -2046,7 +2046,7 @@
 
   **Реализация C:** [flexframesync.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-343)
 
-  Источник: [liquid.h:6275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6275) · [LMX adapter: audio.lm2:13972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13972) · [liquid.h:6276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6276) · [LMX adapter: audio.lm2:13972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13972)
+  Источник: [liquid.h:6275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6275) · [LMX adapter: audio.lm2:13971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13971) · [liquid.h:6276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6276) · [LMX adapter: audio.lm2:13971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13971)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a9d1fc4a2616707d).
 
@@ -2054,11 +2054,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13987)
+- [`audio.dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13986)
 
   включить или отключить мягкое декодирование payload
 
-  **Форма вызова [`flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13987):**
+  **Форма вызова [`flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13986):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_decode_payload_soft(input__q input__soft)
@@ -2066,7 +2066,7 @@
 
   **Реализация C:** [flexframesync.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-350)
 
-  Источник: [liquid.h:6279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6279) · [LMX adapter: audio.lm2:13972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13972) · [liquid.h:6280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6280) · [LMX adapter: audio.lm2:13972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13972)
+  Источник: [liquid.h:6279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6279) · [LMX adapter: audio.lm2:13971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13971) · [liquid.h:6280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6280) · [LMX adapter: audio.lm2:13971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13971)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_98ba23ecf13a230a).
 
@@ -2074,11 +2074,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7891)
+- [`audio.dsp\flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7890)
 
   уничтожить синхронизатор frame
 
-  **Форма вызова [`flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7891):**
+  **Форма вызова [`flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7890):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_destroy(input__q)
@@ -2093,7 +2093,7 @@
 
   **Реализация C:** [flexframesync.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-244)
 
-  Источник: [flexframesync.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-243) · [liquid.h:6259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6259) · [LMX adapter: audio.lm2:7873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7873)
+  Источник: [flexframesync.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-243) · [liquid.h:6259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6259) · [LMX adapter: audio.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_61f172e12d55ecc0).
 
@@ -2101,11 +2101,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14015)
+- [`audio.dsp\flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14014)
 
   проталкивать образцы через синхронизатор frame
 
-  **Форма вызова [`flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14015):**
+  **Форма вызова [`flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14014):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_execute(input__q input__x input__n)
@@ -2113,7 +2113,7 @@
 
   **Реализация C:** [flexframesync.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-382)
 
-  Источник: [liquid.h:6287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6287) · [LMX adapter: audio.lm2:14005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14005) · [liquid.h:6291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6291) · [LMX adapter: audio.lm2:14005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14005)
+  Источник: [liquid.h:6287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6287) · [LMX adapter: audio.lm2:14004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14004) · [liquid.h:6291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6291) · [LMX adapter: audio.lm2:14004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14004)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_66d73bd99ac2cc82).
 
@@ -2121,11 +2121,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7869)
+- [`audio.dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7868)
 
   Получить статистику данных frame
 
-  **Форма вызова [`flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7869):**
+  **Форма вызова [`flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7868):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_get_framedatastats(input__q)
@@ -2140,7 +2140,7 @@
 
   **Реализация C:** [flexframesync.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-829)
 
-  Источник: [flexframesync.c:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-828) · [liquid.h:6298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6298) · [LMX adapter: audio.lm2:7863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7863)
+  Источник: [flexframesync.c:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-828) · [liquid.h:6298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6298) · [LMX adapter: audio.lm2:7862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7862)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a982c37d05b87e1f).
 
@@ -2148,11 +2148,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7897)
+- [`audio.dsp\flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7896)
 
   frame обнаружен?
 
-  **Форма вызова [`flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7897):**
+  **Форма вызова [`flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7896):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_is_frame_open(input__q)
@@ -2160,7 +2160,7 @@
 
   **Реализация C:** [flexframesync.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-309)
 
-  Источник: [liquid.h:6268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6268) · [LMX adapter: audio.lm2:7873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7873) · [liquid.h:6269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6269) · [LMX adapter: audio.lm2:7873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7873)
+  Источник: [liquid.h:6268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6268) · [LMX adapter: audio.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7872) · [liquid.h:6269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6269) · [LMX adapter: audio.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_67c3e0750b1bea66).
 
@@ -2168,11 +2168,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7903)
+- [`audio.dsp\flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7902)
 
   внутренние свойства синхронизатора frame печати
 
-  **Форма вызова [`flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7903):**
+  **Форма вызова [`flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7902):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_print(input__q)
@@ -2187,7 +2187,7 @@
 
   **Реализация C:** [flexframesync.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-280)
 
-  Источник: [flexframesync.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-279) · [liquid.h:6262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6262) · [LMX adapter: audio.lm2:7873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7873)
+  Источник: [flexframesync.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-279) · [liquid.h:6262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6262) · [LMX adapter: audio.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_543caae709a1e1c3).
 
@@ -2195,11 +2195,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7909)
+- [`audio.dsp\flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7908)
 
   сбросить внутреннее состояние синхронизатора frame
 
-  **Форма вызова [`flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7909):**
+  **Форма вызова [`flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7908):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_reset(input__q)
@@ -2214,7 +2214,7 @@
 
   **Реализация C:** [flexframesync.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-287)
 
-  Источник: [flexframesync.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-286) · [liquid.h:6265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6265) · [LMX adapter: audio.lm2:7873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7873)
+  Источник: [flexframesync.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-286) · [liquid.h:6265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6265) · [LMX adapter: audio.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1b9ff142b517538c).
 
@@ -2222,11 +2222,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7915)
+- [`audio.dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7914)
 
   Сбросить статистику данных frame
 
-  **Форма вызова [`flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7915):**
+  **Форма вызова [`flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7914):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_reset_framedatastats(input__q)
@@ -2241,7 +2241,7 @@
 
   **Реализация C:** [flexframesync.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-823)
 
-  Источник: [flexframesync.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-822) · [liquid.h:6295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6295) · [LMX adapter: audio.lm2:7873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7873)
+  Источник: [flexframesync.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-822) · [liquid.h:6295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6295) · [LMX adapter: audio.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-7872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a28f414e37364060).
 
@@ -2249,11 +2249,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14028)
+- [`audio.dsp\flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14027)
 
   изменить длину пользовательского региона в заголовке
 
-  **Форма вызова [`flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14028):**
+  **Форма вызова [`flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14027):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_set_header_len(input__q input__len)
@@ -2261,7 +2261,7 @@
 
   **Реализация C:** [flexframesync.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-314)
 
-  Источник: [liquid.h:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6271) · [LMX adapter: audio.lm2:14020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14020) · [liquid.h:6272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6272) · [LMX adapter: audio.lm2:14020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14020)
+  Источник: [liquid.h:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6271) · [LMX adapter: audio.lm2:14019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14019) · [liquid.h:6272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6272) · [LMX adapter: audio.lm2:14019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14019)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b2cf1f8e86bc1433).
 
@@ -2269,11 +2269,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L14000)
+- [`audio.dsp\flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13999)
 
   установить свойства для раздела заголовка
 
-  **Форма вызова [`flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L14000):**
+  **Форма вызова [`flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13999):**
 
   ```lm2
   audio.dsp\liquid_dsp\flexframesync_set_header_props(input__q input__props)
@@ -2281,7 +2281,7 @@
 
   **Реализация C:** [flexframesync.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-357)
 
-  Источник: [liquid.h:6283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6283) · [LMX adapter: audio.lm2:13992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13992) · [liquid.h:6284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6284) · [LMX adapter: audio.lm2:13992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13992)
+  Источник: [liquid.h:6283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6283) · [LMX adapter: audio.lm2:13991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13991) · [liquid.h:6284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6284) · [LMX adapter: audio.lm2:13991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-13991)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3888bf20976d3d34).
 
@@ -2289,11 +2289,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L28532)
+- [`audio.dsp\framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L28531)
 
   Распечатать object FrameDataStats
 
-  **Форма вызова [`framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L28532):**
+  **Форма вызова [`framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L28531):**
 
   ```lm2
   audio.dsp\liquid_dsp\framedatastats_print(input__stats)
@@ -2301,7 +2301,7 @@
 
   **Реализация C:** [framedatastats.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframedatastats.c&lang=ru#line-51)
 
-  Источник: [framedatastats.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframedatastats.c&lang=ru#line-50) · [liquid.h:5794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5794) · [LMX adapter: audio.lm2:28526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28526)
+  Источник: [framedatastats.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframedatastats.c&lang=ru#line-50) · [liquid.h:5794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5794) · [LMX adapter: audio.lm2:28525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28525)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c42090331b51e284).
 
@@ -2309,11 +2309,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L28538)
+- [`audio.dsp\framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L28537)
 
   сбросить object FrameDataStats
 
-  **Форма вызова [`framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L28538):**
+  **Форма вызова [`framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L28537):**
 
   ```lm2
   audio.dsp\liquid_dsp\framedatastats_reset(input__stats)
@@ -2321,7 +2321,7 @@
 
   **Реализация C:** [framedatastats.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframedatastats.c&lang=ru#line-38)
 
-  Источник: [framedatastats.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframedatastats.c&lang=ru#line-37) · [liquid.h:5791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5791) · [LMX adapter: audio.lm2:28526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28526)
+  Источник: [framedatastats.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframedatastats.c&lang=ru#line-37) · [liquid.h:5791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5791) · [LMX adapter: audio.lm2:28525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28525)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b003c17152da2437).
 
@@ -2329,11 +2329,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8468)
+- [`audio.dsp\framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8467)
 
   Копировать object генератора frame
 
-  **Форма вызова [`framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8468):**
+  **Форма вызова [`framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8467):**
 
   ```lm2
   audio.dsp\liquid_dsp\framegen64_copy(input__q)
@@ -2348,7 +2348,7 @@
 
   **Реализация C:** [framegen64.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-90)
 
-  Источник: [framegen64.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-89) · [liquid.h:6067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6067) · [LMX adapter: audio.lm2:8462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8462)
+  Источник: [framegen64.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-89) · [liquid.h:6067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6067) · [LMX adapter: audio.lm2:8461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8461)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_40bce3c489854aed).
 
@@ -2372,11 +2372,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8478)
+- [`audio.dsp\framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8477)
 
   Уничтожить генератор frame, освободив всю внутреннюю memory
 
-  **Форма вызова [`framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8478):**
+  **Форма вызова [`framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8477):**
 
   ```lm2
   audio.dsp\liquid_dsp\framegen64_destroy(input__q)
@@ -2391,7 +2391,7 @@
 
   **Реализация C:** [framegen64.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-101)
 
-  Источник: [framegen64.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-100) · [liquid.h:6070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6070) · [LMX adapter: audio.lm2:8472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8472)
+  Источник: [framegen64.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-100) · [liquid.h:6070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6070) · [LMX adapter: audio.lm2:8471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6e6d66c3bcf9e9d1).
 
@@ -2399,11 +2399,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14203)
+- [`audio.dsp\framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14202)
 
   Сгенерировать frame с учетом входного заголовка и field payload.
 
-  **Форма вызова [`framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14203):**
+  **Форма вызова [`framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14202):**
 
   ```lm2
   audio.dsp\liquid_dsp\framegen64_execute(input__q input__header input__payload input__frame)
@@ -2411,7 +2411,7 @@
 
   **Реализация C:** [framegen64.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-149)
 
-  Источник: [liquid.h:6076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6076) · [LMX adapter: audio.lm2:14192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14192) · [liquid.h:6081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6081) · [LMX adapter: audio.lm2:14192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14192)
+  Источник: [liquid.h:6076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6076) · [LMX adapter: audio.lm2:14191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14191) · [liquid.h:6081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6081) · [LMX adapter: audio.lm2:14191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_41956fe6dcf4bbe5).
 
@@ -2419,11 +2419,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8484)
+- [`audio.dsp\framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8483)
 
   внутренние свойства генератора рамок печати
 
-  **Форма вызова [`framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8484):**
+  **Форма вызова [`framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8483):**
 
   ```lm2
   audio.dsp\liquid_dsp\framegen64_print(input__q)
@@ -2438,7 +2438,7 @@
 
   **Реализация C:** [framegen64.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-114)
 
-  Источник: [framegen64.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-113) · [liquid.h:6073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6073) · [LMX adapter: audio.lm2:8472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8472)
+  Источник: [framegen64.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-113) · [liquid.h:6073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6073) · [LMX adapter: audio.lm2:8471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5db4cf5223548900).
 
@@ -2446,11 +2446,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8495)
+- [`audio.dsp\framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8494)
 
   Копировать object синхронизатора frame
 
-  **Форма вызова [`framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8495):**
+  **Форма вызова [`framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8494):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_copy(input__q)
@@ -2465,7 +2465,7 @@
 
   **Реализация C:** [framesync64.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-138)
 
-  Источник: [framesync64.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-137) · [liquid.h:6096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6096) · [LMX adapter: audio.lm2:8489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8489)
+  Источник: [framesync64.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-137) · [liquid.h:6096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6096) · [LMX adapter: audio.lm2:8488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8488)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_98c33a46c7ead41c).
 
@@ -2473,11 +2473,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L14344)
+- [`audio.dsp\framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L14343)
 
   создать object framesync64
 
-  **Форма вызова [`framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L14344):**
+  **Форма вызова [`framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L14343):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_create(input__callback input__userdata)
@@ -2492,7 +2492,7 @@
 
   **Реализация C:** [framesync64.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-79)
 
-  Источник: [framesync64.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-76) · [liquid.h:6090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6090) · [LMX adapter: audio.lm2:14336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14336)
+  Источник: [framesync64.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-76) · [liquid.h:6090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6090) · [LMX adapter: audio.lm2:14335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_41ba6446aadd75f6).
 
@@ -2500,11 +2500,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8541)
+- [`audio.dsp\framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8540)
 
   устарело: отключить отладку
 
-  **Форма вызова [`framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8541):**
+  **Форма вызова [`framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8540):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_debug_disable(input__q)
@@ -2512,7 +2512,7 @@
 
   **Реализация C:** [framesync64.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-300)
 
-  Источник: [framesync64.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-299) · [liquid.h:6126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6126) · [LMX adapter: audio.lm2:8535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8535)
+  Источник: [framesync64.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-299) · [liquid.h:6126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6126) · [LMX adapter: audio.lm2:8534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_02d5c807150c0e1a).
 
@@ -2520,11 +2520,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8547)
+- [`audio.dsp\framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8546)
 
   устарело: включить отладку
 
-  **Форма вызова [`framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8547):**
+  **Форма вызова [`framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8546):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_debug_enable(input__q)
@@ -2532,7 +2532,7 @@
 
   **Реализация C:** [framesync64.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-294)
 
-  Источник: [framesync64.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-293) · [liquid.h:6122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6122) · [LMX adapter: audio.lm2:8535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8535)
+  Источник: [framesync64.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-293) · [liquid.h:6122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6122) · [LMX adapter: audio.lm2:8534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_eb9934d8294868da).
 
@@ -2540,11 +2540,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14216)
+- [`audio.dsp\framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14215)
 
   устарело: печатать отладочную информацию
 
-  **Форма вызова [`framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14216):**
+  **Форма вызова [`framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14215):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_debug_print(input__q input__filename)
@@ -2552,7 +2552,7 @@
 
   **Реализация C:** [framesync64.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-306)
 
-  Источник: [framesync64.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-305) · [liquid.h:6130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6130) · [LMX adapter: audio.lm2:14208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14208)
+  Источник: [framesync64.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-305) · [liquid.h:6130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6130) · [LMX adapter: audio.lm2:14207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14207)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d37ec2ea8985bc2c).
 
@@ -2560,11 +2560,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8553)
+- [`audio.dsp\framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8552)
 
   Уничтожить синхронизатор frame, освободив всю внутреннюю memory
 
-  **Форма вызова [`framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8553):**
+  **Форма вызова [`framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8552):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_destroy(input__q)
@@ -2579,7 +2579,7 @@
 
   **Реализация C:** [framesync64.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-173)
 
-  Источник: [framesync64.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-172) · [liquid.h:6099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6099) · [LMX adapter: audio.lm2:8535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8535)
+  Источник: [framesync64.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-172) · [liquid.h:6099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6099) · [LMX adapter: audio.lm2:8534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_64a803167482c02e).
 
@@ -2587,11 +2587,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14296)
+- [`audio.dsp\framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14295)
 
   Пропускайте образцы через синхронизатор frame
 
-  **Форма вызова [`framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14296):**
+  **Форма вызова [`framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14295):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_execute(input__q input__x input__n)
@@ -2599,7 +2599,7 @@
 
   **Реализация C:** [framesync64.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-229)
 
-  Источник: [liquid.h:6114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6114) · [LMX adapter: audio.lm2:14286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14286) · [liquid.h:6118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6118) · [LMX adapter: audio.lm2:14286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14286)
+  Источник: [liquid.h:6114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6114) · [LMX adapter: audio.lm2:14285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14285) · [liquid.h:6118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6118) · [LMX adapter: audio.lm2:14285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8fead89d1d8e4651).
 
@@ -2607,11 +2607,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L8505)
+- [`audio.dsp\framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L8504)
 
   получить имя последнего записанного файла
 
-  **Форма вызова [`framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L8505):**
+  **Форма вызова [`framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L8504):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_get_filename(input__q)
@@ -2626,7 +2626,7 @@
 
   **Реализация C:** [framesync64.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-368)
 
-  Источник: [framesync64.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-367) · [liquid.h:6146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6146) · [LMX adapter: audio.lm2:8499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8499)
+  Источник: [framesync64.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-367) · [liquid.h:6146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6146) · [LMX adapter: audio.lm2:8498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8498)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bdadcc6e8a311a2e).
 
@@ -2634,11 +2634,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8531)
+- [`audio.dsp\framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8530)
 
   Получить статистику данных frame
 
-  **Форма вызова [`framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8531):**
+  **Форма вызова [`framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8530):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_get_framedatastats(input__q)
@@ -2653,7 +2653,7 @@
 
   **Реализация C:** [framesync64.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-380)
 
-  Источник: [framesync64.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-379) · [liquid.h:6168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6168) · [LMX adapter: audio.lm2:8525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8525)
+  Источник: [framesync64.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-379) · [liquid.h:6168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6168) · [LMX adapter: audio.lm2:8524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8524)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f49b4913919d1e06).
 
@@ -2661,11 +2661,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L8581)
+- [`audio.dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L8580)
 
   получить количество экспортированных файлов
 
-  **Форма вызова [`framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L8581):**
+  **Форма вызова [`framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L8580):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_get_num_files_exported(input__q)
@@ -2673,7 +2673,7 @@
 
   **Реализация C:** [framesync64.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-362)
 
-  Источник: [framesync64.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-361) · [liquid.h:6143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6143) · [LMX adapter: audio.lm2:8575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8575)
+  Источник: [framesync64.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-361) · [liquid.h:6143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6143) · [LMX adapter: audio.lm2:8574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8574)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9af6c1b259c019eb).
 
@@ -2681,11 +2681,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L8511)
+- [`audio.dsp\framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L8510)
 
   получить префикс для экспорта файлов отладки
 
-  **Форма вызова [`framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L8511):**
+  **Форма вызова [`framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L8510):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_get_prefix(input__q)
@@ -2693,7 +2693,7 @@
 
   **Реализация C:** [framesync64.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-356)
 
-  Источник: [framesync64.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-355) · [liquid.h:6140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6140) · [LMX adapter: audio.lm2:8499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8499)
+  Источник: [framesync64.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-355) · [liquid.h:6140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6140) · [LMX adapter: audio.lm2:8498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8498)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ead5ff7d89b095e0).
 
@@ -2701,11 +2701,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L8521)
+- [`audio.dsp\framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L8520)
 
   Получить порог обнаружения frame
 
-  **Форма вызова [`framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L8521):**
+  **Форма вызова [`framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L8520):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_get_threshold(input__q)
@@ -2720,7 +2720,7 @@
 
   **Реализация C:** [framesync64.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-313)
 
-  Источник: [framesync64.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-312) · [liquid.h:6149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6149) · [LMX adapter: audio.lm2:8515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8515)
+  Источник: [framesync64.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-312) · [liquid.h:6149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6149) · [LMX adapter: audio.lm2:8514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8514)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3e93b6d313194f1d).
 
@@ -2728,11 +2728,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L8559)
+- [`audio.dsp\framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L8558)
 
   Печать внутренних свойств синхронизатора frame
 
-  **Форма вызова [`framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L8559):**
+  **Форма вызова [`framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L8558):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_print(input__q)
@@ -2747,7 +2747,7 @@
 
   **Реализация C:** [framesync64.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-191)
 
-  Источник: [framesync64.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-190) · [liquid.h:6102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6102) · [LMX adapter: audio.lm2:8535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8535)
+  Источник: [framesync64.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-190) · [liquid.h:6102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6102) · [LMX adapter: audio.lm2:8534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e3b66b222b669e8b).
 
@@ -2755,11 +2755,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L8565)
+- [`audio.dsp\framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L8564)
 
   Сброс внутреннего состояния кадрового синхронизатора
 
-  **Форма вызова [`framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L8565):**
+  **Форма вызова [`framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L8564):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_reset(input__q)
@@ -2774,7 +2774,7 @@
 
   **Реализация C:** [framesync64.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-202)
 
-  Источник: [framesync64.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-201) · [liquid.h:6105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6105) · [LMX adapter: audio.lm2:8535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8535)
+  Источник: [framesync64.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-201) · [liquid.h:6105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6105) · [LMX adapter: audio.lm2:8534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6484475a513d776f).
 
@@ -2782,11 +2782,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8571)
+- [`audio.dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8570)
 
   Сбросить статистику данных frame
 
-  **Форма вызова [`framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8571):**
+  **Форма вызова [`framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8570):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_reset_framedatastats(input__q)
@@ -2801,7 +2801,7 @@
 
   **Реализация C:** [framesync64.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-374)
 
-  Источник: [framesync64.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-373) · [liquid.h:6165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6165) · [LMX adapter: audio.lm2:8535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8535)
+  Источник: [framesync64.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-373) · [liquid.h:6165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6165) · [LMX adapter: audio.lm2:8534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-8534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_146665b7e8c03058).
 
@@ -2809,11 +2809,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L14268)
+- [`audio.dsp\framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L14267)
 
   Установите callback
 
-  **Форма вызова [`framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L14268):**
+  **Форма вызова [`framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L14267):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_set_callback(input__q input__callback)
@@ -2828,7 +2828,7 @@
 
   **Реализация C:** [framesync64.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-210)
 
-  Источник: [framesync64.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-209) · [liquid.h:6108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6108) · [LMX adapter: audio.lm2:14260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14260)
+  Источник: [framesync64.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-209) · [liquid.h:6108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6108) · [LMX adapter: audio.lm2:14259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_687fe70ce62297ae).
 
@@ -2836,11 +2836,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L14228)
+- [`audio.dsp\framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L14227)
 
   установить префикс для экспорта файлов отладки, по умолчанию: "framesync64"
 
-  **Форма вызова [`framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L14228):**
+  **Форма вызова [`framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L14227):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_set_prefix(input__q input__prefix)
@@ -2848,7 +2848,7 @@
 
   **Реализация C:** [framesync64.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-335)
 
-  Источник: [framesync64.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-332) · [liquid.h:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6134) · [LMX adapter: audio.lm2:14220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14220)
+  Источник: [framesync64.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-332) · [liquid.h:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6134) · [LMX adapter: audio.lm2:14219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14219)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_48bdf9cf8005a6cb).
 
@@ -2856,11 +2856,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L14243)
+- [`audio.dsp\framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L14242)
 
   Установите диапазон обнаружения offset несущей частоты. Это позволяет обнаруживать и захватывать frame в более широком или узком диапазоне offset частоты. Увеличение этого значения позволяет получить большее offset, но с более высокими вычислительными затратами и потенциально более высоким уровнем ложных тревог.
 
-  **Форма вызова [`framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L14243):**
+  **Форма вызова [`framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L14242):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_set_range(input__q input__range)
@@ -2875,7 +2875,7 @@
 
   **Реализация C:** [framesync64.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-326)
 
-  Источник: [framesync64.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-325) · [liquid.h:6157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6157) · [LMX adapter: audio.lm2:14233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14233)
+  Источник: [framesync64.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-325) · [liquid.h:6157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6157) · [LMX adapter: audio.lm2:14232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14232)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1a50f6be814e8e09).
 
@@ -2883,11 +2883,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L14255)
+- [`audio.dsp\framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L14254)
 
   Установить порог обнаружения frame
 
-  **Форма вызова [`framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L14255):**
+  **Форма вызова [`framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L14254):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_set_threshold(input__q input__threshold)
@@ -2902,7 +2902,7 @@
 
   **Реализация C:** [framesync64.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-319)
 
-  Источник: [framesync64.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-318) · [liquid.h:6152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6152) · [LMX adapter: audio.lm2:14247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14247)
+  Источник: [framesync64.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-318) · [liquid.h:6152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6152) · [LMX adapter: audio.lm2:14246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14246)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_16ac8c16da9e4f11).
 
@@ -2910,11 +2910,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L14281)
+- [`audio.dsp\framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L14280)
 
   Установите пользовательское field данных
 
-  **Форма вызова [`framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L14281):**
+  **Форма вызова [`framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L14280):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesync64_set_userdata(input__q input__userdata)
@@ -2929,7 +2929,7 @@
 
   **Реализация C:** [framesync64.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-218)
 
-  Источник: [framesync64.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-217) · [liquid.h:6111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6111) · [LMX adapter: audio.lm2:14273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14273)
+  Источник: [framesync64.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-217) · [liquid.h:6111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6111) · [LMX adapter: audio.lm2:14272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-14272)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a9932219d7460da2).
 
@@ -2937,11 +2937,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28550)
+- [`audio.dsp\framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28549)
 
   инициализировать object Framesyncstats по умолчанию
 
-  **Форма вызова [`framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28550):**
+  **Форма вызова [`framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28549):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesyncstats_init_default(input__stats)
@@ -2949,7 +2949,7 @@
 
   **Реализация C:** [framesyncstats.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesyncstats.c&lang=ru#line-56)
 
-  Источник: [framesyncstats.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesyncstats.c&lang=ru#line-55) · [liquid.h:5776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5776) · [LMX adapter: audio.lm2:28543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28543)
+  Источник: [framesyncstats.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesyncstats.c&lang=ru#line-55) · [liquid.h:5776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5776) · [LMX adapter: audio.lm2:28542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c252a9281e6843a8).
 
@@ -2957,11 +2957,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L28557)
+- [`audio.dsp\framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L28556)
 
   распечатать object Framesyncstats
 
-  **Форма вызова [`framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L28557):**
+  **Форма вызова [`framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L28556):**
 
   ```lm2
   audio.dsp\liquid_dsp\framesyncstats_print(input__stats)
@@ -2969,7 +2969,7 @@
 
   **Реализация C:** [framesyncstats.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesyncstats.c&lang=ru#line-62)
 
-  Источник: [framesyncstats.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesyncstats.c&lang=ru#line-61) · [liquid.h:5779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5779) · [LMX adapter: audio.lm2:28543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28543)
+  Источник: [framesyncstats.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesyncstats.c&lang=ru#line-61) · [liquid.h:5779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5779) · [LMX adapter: audio.lm2:28542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b9654f65796e4dd8).
 
@@ -2989,11 +2989,11 @@
 | `_x`, `_y`, `_buf`, `_n`, `_len` | Буферы комплексных отсчётов; длина одного символа учитывает `_M + _cp_len`. |
 | `_callback`, `_userdata`, `_cfo` | Callback приёма с пользовательскими данными; `_cfo` задаёт поправку несущей. |
 
-- [`audio.dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L17432)
+- [`audio.dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L17431)
 
   Собрать frame из array данных (pointer NULL будут использовать случайные данные)
 
-  **Форма вызова [`ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L17432):**
+  **Форма вызова [`ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L17431):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -3008,7 +3008,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-392)
 
-  Источник: [ofdmflexframegen.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-387) · [liquid.h:6775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6775) · [LMX adapter: audio.lm2:17421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17421)
+  Источник: [ofdmflexframegen.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-387) · [liquid.h:6775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6775) · [LMX adapter: audio.lm2:17420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17420)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cbd0a1c7605055f3).
 
@@ -3016,11 +3016,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26435)
+- [`audio.dsp\ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26434)
 
   Создайте object генератора гибкого кадрирования OFDM.
 
-  **Форма вызова [`ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26435):**
+  **Форма вызова [`ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26434):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_create(input__M input__cp_len input__taper_len input__p input__fgprops)
@@ -3035,7 +3035,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-148)
 
-  Источник: [ofdmflexframegen.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-142) · [liquid.h:6732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6732) · [LMX adapter: audio.lm2:26423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26423)
+  Источник: [ofdmflexframegen.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-142) · [liquid.h:6732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6732) · [LMX adapter: audio.lm2:26422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26422)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b0549607fe2fe51b).
 
@@ -3043,11 +3043,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27558)
+- [`audio.dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27557)
 
   Уничтожить object ofdmflexframegen
 
-  **Форма вызова [`ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27558):**
+  **Форма вызова [`ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27557):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_destroy(input__q)
@@ -3055,7 +3055,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-223)
 
-  Источник: [liquid.h:6744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6744) · [LMX adapter: audio.lm2:27552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27552) · [liquid.h:6745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6745) · [LMX adapter: audio.lm2:27552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27552)
+  Источник: [liquid.h:6744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6744) · [LMX adapter: audio.lm2:27551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27551) · [liquid.h:6745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6745) · [LMX adapter: audio.lm2:27551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f98f1cfc2f71a99b).
 
@@ -3063,11 +3063,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L27586)
+- [`audio.dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L27585)
 
   Получить длину frame (символы)
 
-  **Форма вызова [`ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L27586):**
+  **Форма вызова [`ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L27585):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_getframelen(input__q)
@@ -3094,7 +3094,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-375)
 
-  Источник: [ofdmflexframegen.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-373) · [liquid.h:6772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6772) · [LMX adapter: audio.lm2:27580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27580)
+  Источник: [ofdmflexframegen.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-373) · [liquid.h:6772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6772) · [LMX adapter: audio.lm2:27579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27579)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_83facd59b72c0fe4).
 
@@ -3102,11 +3102,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L17460)
+- [`audio.dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L17459)
 
   Получить свойства генератора frame
 
-  **Форма вызова [`ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L17460):**
+  **Форма вызова [`ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L17459):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_getprops(input__q input__props)
@@ -3121,7 +3121,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-285)
 
-  Источник: [ofdmflexframegen.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-282) · [liquid.h:6756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6756) · [LMX adapter: audio.lm2:17452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17452)
+  Источник: [ofdmflexframegen.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-282) · [liquid.h:6756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6756) · [LMX adapter: audio.lm2:17451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17451)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9cee583588dc2c19).
 
@@ -3129,11 +3129,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L27564)
+- [`audio.dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L27563)
 
   flag возврата, указывающий, собран ли в данный момент frame.
 
-  **Форма вызова [`ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L27564):**
+  **Форма вызова [`ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L27563):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_is_assembled(input__q)
@@ -3148,7 +3148,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-264)
 
-  Источник: [ofdmflexframegen.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-263) · [liquid.h:6753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6753) · [LMX adapter: audio.lm2:27552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27552)
+  Источник: [ofdmflexframegen.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-263) · [liquid.h:6753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6753) · [LMX adapter: audio.lm2:27551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_472821ec4b5bb10d).
 
@@ -3156,11 +3156,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27570)
+- [`audio.dsp\ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27569)
 
   Печать parameter, свойств и т. д.
 
-  **Форма вызова [`ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27570):**
+  **Форма вызова [`ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27569):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_print(input__q)
@@ -3168,7 +3168,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-269)
 
-  Источник: [liquid.h:6747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6747) · [LMX adapter: audio.lm2:27552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27552) · [liquid.h:6748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6748) · [LMX adapter: audio.lm2:27552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27552)
+  Источник: [liquid.h:6747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6747) · [LMX adapter: audio.lm2:27551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27551) · [liquid.h:6748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6748) · [LMX adapter: audio.lm2:27551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_baa6667aa07384fc).
 
@@ -3176,11 +3176,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27576)
+- [`audio.dsp\ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27575)
 
   Сброс внутренних свойств object dmflexframegen
 
-  **Форма вызова [`ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27576):**
+  **Форма вызова [`ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27575):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_reset(input__q)
@@ -3188,7 +3188,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-247)
 
-  Источник: [liquid.h:6750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6750) · [LMX adapter: audio.lm2:27552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27552) · [liquid.h:6751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6751) · [LMX adapter: audio.lm2:27552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27552)
+  Источник: [liquid.h:6750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6750) · [LMX adapter: audio.lm2:27551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27551) · [liquid.h:6751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6751) · [LMX adapter: audio.lm2:27551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_898e8bd50746d38e).
 
@@ -3196,11 +3196,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17487)
+- [`audio.dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17486)
 
   Установить длину заголовка, определяемую пользователем
 
-  **Форма вызова [`ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17487):**
+  **Форма вызова [`ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17486):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_set_header_len(input__q input__len)
@@ -3208,7 +3208,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-317)
 
-  Источник: [liquid.h:6764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6764) · [LMX adapter: audio.lm2:17479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17479) · [liquid.h:6765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6765) · [LMX adapter: audio.lm2:17479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17479)
+  Источник: [liquid.h:6764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6764) · [LMX adapter: audio.lm2:17478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17478) · [liquid.h:6765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6765) · [LMX adapter: audio.lm2:17478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17478)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0de6de26209dc00b).
 
@@ -3216,11 +3216,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17467)
+- [`audio.dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17466)
 
   Установите пользовательские свойства заголовка
 
-  **Форма вызова [`ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17467):**
+  **Форма вызова [`ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17466):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_set_header_props(input__q input__props)
@@ -3228,7 +3228,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-350)
 
-  Источник: [liquid.h:6768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6768) · [LMX adapter: audio.lm2:17452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17452) · [liquid.h:6769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6769) · [LMX adapter: audio.lm2:17452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17452)
+  Источник: [liquid.h:6768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6768) · [LMX adapter: audio.lm2:17451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17451) · [liquid.h:6769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6769) · [LMX adapter: audio.lm2:17451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17451)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_95d5ecae8932a104).
 
@@ -3236,11 +3236,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L17474)
+- [`audio.dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L17473)
 
   Установить свойства генератора frame
 
-  **Форма вызова [`ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L17474):**
+  **Форма вызова [`ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L17473):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_setprops(input__q input__props)
@@ -3248,7 +3248,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-293)
 
-  Источник: [liquid.h:6760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6760) · [LMX adapter: audio.lm2:17452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17452) · [liquid.h:6761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6761) · [LMX adapter: audio.lm2:17452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17452)
+  Источник: [liquid.h:6760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6760) · [LMX adapter: audio.lm2:17451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17451) · [liquid.h:6761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6761) · [LMX adapter: audio.lm2:17451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17451)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_276aa714121ade5c).
 
@@ -3256,11 +3256,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L17447)
+- [`audio.dsp\ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L17446)
 
   Напишите образцы собранного каркаса.
 
-  **Форма вызова [`ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L17447):**
+  **Форма вызова [`ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L17446):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegen_write(input__q input__buf input__buf_len)
@@ -3268,7 +3268,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-451)
 
-  Источник: [liquid.h:6785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6785) · [LMX adapter: audio.lm2:17437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17437) · [liquid.h:6789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6789) · [LMX adapter: audio.lm2:17437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17437)
+  Источник: [liquid.h:6785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6785) · [LMX adapter: audio.lm2:17436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17436) · [liquid.h:6789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6789) · [LMX adapter: audio.lm2:17436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17436)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_14576559d57b8b7b).
 
@@ -3276,9 +3276,9 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28588)
+- [`audio.dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28587)
 
-  **Форма вызова [`ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28588):**
+  **Форма вызова [`ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28587):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframegenprops_init_default(input__props)
@@ -3286,7 +3286,7 @@
 
   **Реализация C:** [ofdmflexframegen.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-69)
 
-  Источник: [liquid.h:6730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6730) · [LMX adapter: audio.lm2:28583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28583)
+  Источник: [liquid.h:6730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6730) · [LMX adapter: audio.lm2:28582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28582)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_08aff5bd6dbb2cee).
 
@@ -3294,11 +3294,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26399)
+- [`audio.dsp\ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26398)
 
   создать object синхронизатора гибкого кадрирования OFDM
 
-  **Форма вызова [`ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26399):**
+  **Форма вызова [`ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26398):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
@@ -3313,7 +3313,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-139)
 
-  Источник: [ofdmflexframesync.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-132) · [liquid.h:6797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6797) · [LMX adapter: audio.lm2:26385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26385)
+  Источник: [ofdmflexframesync.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-132) · [liquid.h:6797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6797) · [LMX adapter: audio.lm2:26384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26384)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2676a9a92898a4d4).
 
@@ -3321,11 +3321,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27623)
+- [`audio.dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27622)
 
   Отключить отладку object синхронизатора frame
 
-  **Форма вызова [`ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27623):**
+  **Форма вызова [`ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27622):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_debug_disable(input__q)
@@ -3340,7 +3340,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-422)
 
-  Источник: [ofdmflexframesync.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-421) · [liquid.h:6868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6868) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617)
+  Источник: [ofdmflexframesync.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-421) · [liquid.h:6868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6868) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1962c2a7203fec1f).
 
@@ -3348,11 +3348,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27629)
+- [`audio.dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27628)
 
   Включить отладку object синхронизатора frame
 
-  **Форма вызова [`ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27629):**
+  **Форма вызова [`ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27628):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_debug_enable(input__q)
@@ -3369,7 +3369,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-416)
 
-  Источник: [ofdmflexframesync.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-411) · [liquid.h:6865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6865) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617)
+  Источник: [ofdmflexframesync.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-411) · [liquid.h:6865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6865) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b7d7d3106cd9bc78).
 
@@ -3377,11 +3377,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17500)
+- [`audio.dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17499)
 
   Экспорт данных отладки в файл
 
-  **Форма вызова [`ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17500):**
+  **Форма вызова [`ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17499):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_debug_print(input__q input__filename)
@@ -3396,7 +3396,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-428)
 
-  Источник: [ofdmflexframesync.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-427) · [liquid.h:6871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6871) · [LMX adapter: audio.lm2:17492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17492)
+  Источник: [ofdmflexframesync.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-427) · [liquid.h:6871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6871) · [LMX adapter: audio.lm2:17491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b44a107611b946df).
 
@@ -3404,11 +3404,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L17539)
+- [`audio.dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L17538)
 
   field заголовка декодирования (декодирование с мягким решением)
 
-  **Форма вызова [`ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L17539):**
+  **Форма вызова [`ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L17538):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_decode_header_soft(input__q input__soft)
@@ -3416,7 +3416,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-285)
 
-  Источник: [liquid.h:6821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6821) · [LMX adapter: audio.lm2:17531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17531) · [liquid.h:6822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6822) · [LMX adapter: audio.lm2:17531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17531)
+  Источник: [liquid.h:6821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6821) · [LMX adapter: audio.lm2:17530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17530) · [liquid.h:6822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6822) · [LMX adapter: audio.lm2:17530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b4cf3a8a16c00489).
 
@@ -3424,11 +3424,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L17546)
+- [`audio.dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L17545)
 
   field payload декодирования (декодирование с мягким решением)
 
-  **Форма вызова [`ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L17546):**
+  **Форма вызова [`ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L17545):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_decode_payload_soft(input__q input__soft)
@@ -3436,7 +3436,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-292)
 
-  Источник: [liquid.h:6825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6825) · [LMX adapter: audio.lm2:17531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17531) · [liquid.h:6826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6826) · [LMX adapter: audio.lm2:17531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17531)
+  Источник: [liquid.h:6825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6825) · [LMX adapter: audio.lm2:17530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17530) · [liquid.h:6826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6826) · [LMX adapter: audio.lm2:17530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bbf7d63a3eaf5b43).
 
@@ -3444,11 +3444,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27635)
+- [`audio.dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27634)
 
   Уничтожить object ofdmflexframesync
 
-  **Форма вызова [`ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27635):**
+  **Форма вызова [`ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27634):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_destroy(input__q)
@@ -3456,7 +3456,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-215)
 
-  Источник: [liquid.h:6811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6811) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617) · [liquid.h:6812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6812) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617)
+  Источник: [liquid.h:6811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6811) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616) · [liquid.h:6812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6812) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1877affa93198586).
 
@@ -3464,11 +3464,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17574)
+- [`audio.dsp\ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17573)
 
   Обработка блока выборок через синхронизатор frame
 
-  **Форма вызова [`ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17574):**
+  **Форма вызова [`ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17573):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_execute(input__q input__x input__n)
@@ -3476,7 +3476,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-365)
 
-  Источник: [liquid.h:6845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6845) · [LMX adapter: audio.lm2:17564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17564) · [liquid.h:6846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6846) · [LMX adapter: audio.lm2:17564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17564)
+  Источник: [liquid.h:6845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6845) · [LMX adapter: audio.lm2:17563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17563) · [liquid.h:6846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6846) · [LMX adapter: audio.lm2:17563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e896d52e2fe119ac).
 
@@ -3484,11 +3484,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27597)
+- [`audio.dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27596)
 
   запросить полученную оценку offset несущей
 
-  **Форма вызова [`ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27597):**
+  **Форма вызова [`ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27596):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_get_cfo(input__q)
@@ -3503,7 +3503,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-384)
 
-  Источник: [ofdmflexframesync.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-383) · [liquid.h:6853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6853) · [LMX adapter: audio.lm2:27591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27591)
+  Источник: [ofdmflexframesync.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-383) · [liquid.h:6853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6853) · [LMX adapter: audio.lm2:27590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27590)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_763a808f6463ae6f).
 
@@ -3511,11 +3511,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27613)
+- [`audio.dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27612)
 
   Получить статистику данных frame
 
-  **Форма вызова [`ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27613):**
+  **Форма вызова [`ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27612):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(input__q)
@@ -3530,7 +3530,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-396)
 
-  Источник: [ofdmflexframesync.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-395) · [liquid.h:6859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6859) · [LMX adapter: audio.lm2:27607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27607)
+  Источник: [ofdmflexframesync.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-395) · [liquid.h:6859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6859) · [LMX adapter: audio.lm2:27606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_af01140a5c6c1e57).
 
@@ -3538,11 +3538,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27603)
+- [`audio.dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27602)
 
   запросить индикацию уровня полученного сигнала
 
-  **Форма вызова [`ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27603):**
+  **Форма вызова [`ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27602):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_get_rssi(input__q)
@@ -3559,7 +3559,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-378)
 
-  Источник: [ofdmflexframesync.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-373) · [liquid.h:6850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6850) · [LMX adapter: audio.lm2:27591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27591)
+  Источник: [ofdmflexframesync.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-373) · [liquid.h:6850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6850) · [LMX adapter: audio.lm2:27590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27590)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6f61acbcf886c5f0).
 
@@ -3567,11 +3567,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27641)
+- [`audio.dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27640)
 
   flag возврата, указывающий, является ли frame "open" (активно принимается)
 
-  **Форма вызова [`ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27641):**
+  **Форма вызова [`ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27640):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_is_frame_open(input__q)
@@ -3579,7 +3579,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-359)
 
-  Источник: [liquid.h:6842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6842) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617) · [liquid.h:6843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6843) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617)
+  Источник: [liquid.h:6842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6842) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616) · [liquid.h:6843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6843) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ab40e0334f84c069).
 
@@ -3587,11 +3587,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27647)
+- [`audio.dsp\ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27646)
 
   Печать parameter, свойств и т. д.
 
-  **Форма вызова [`ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27647):**
+  **Форма вызова [`ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27646):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_print(input__q)
@@ -3599,7 +3599,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-238)
 
-  Источник: [liquid.h:6814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6814) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617) · [liquid.h:6815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6815) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617)
+  Источник: [liquid.h:6814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6814) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616) · [liquid.h:6815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6815) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_365ec4448fed7dba).
 
@@ -3607,11 +3607,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27653)
+- [`audio.dsp\ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27652)
 
   Сбросить внутреннее состояние object синхронизатора frame
 
-  **Форма вызова [`ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27653):**
+  **Форма вызова [`ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27652):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_reset(input__q)
@@ -3619,7 +3619,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-322)
 
-  Источник: [liquid.h:6833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6833) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617) · [liquid.h:6834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6834) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617)
+  Источник: [liquid.h:6833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6833) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616) · [liquid.h:6834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6834) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e0e88958e9e90cb0).
 
@@ -3627,11 +3627,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27659)
+- [`audio.dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27658)
 
   Сбросить статистику данных frame
 
-  **Форма вызова [`ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27659):**
+  **Форма вызова [`ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27658):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(input__q)
@@ -3646,7 +3646,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-390)
 
-  Источник: [ofdmflexframesync.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-389) · [liquid.h:6856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6856) · [LMX adapter: audio.lm2:27617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27617)
+  Источник: [ofdmflexframesync.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-389) · [liquid.h:6856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6856) · [LMX adapter: audio.lm2:27616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_040af0497d448550).
 
@@ -3654,11 +3654,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L17526)
+- [`audio.dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L17525)
 
   Установите пользовательскую callback
 
-  **Форма вызова [`ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L17526):**
+  **Форма вызова [`ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L17525):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_set_callback(input__q input__callback)
@@ -3673,7 +3673,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-344)
 
-  Источник: [ofdmflexframesync.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-343) · [liquid.h:6836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6836) · [LMX adapter: audio.lm2:17518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17518)
+  Источник: [ofdmflexframesync.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-343) · [liquid.h:6836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6836) · [LMX adapter: audio.lm2:17517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17517)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_87b416484d77b572).
 
@@ -3681,11 +3681,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17513)
+- [`audio.dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17512)
 
   установить полученную оценку offset несущей
 
-  **Форма вызова [`ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17513):**
+  **Форма вызова [`ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17512):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_set_cfo(input__q input__cfo)
@@ -3702,7 +3702,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-406)
 
-  Источник: [ofdmflexframesync.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-401) · [liquid.h:6862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6862) · [LMX adapter: audio.lm2:17505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17505)
+  Источник: [ofdmflexframesync.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-401) · [liquid.h:6862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6862) · [LMX adapter: audio.lm2:17504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17504)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2b8e6212099ae5c7).
 
@@ -3710,11 +3710,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17600)
+- [`audio.dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17599)
 
   Установить длину заголовка, определяемую пользователем
 
-  **Форма вызова [`ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17600):**
+  **Форма вызова [`ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17599):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_set_header_len(input__q input__len)
@@ -3722,7 +3722,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-251)
 
-  Источник: [liquid.h:6817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6817) · [LMX adapter: audio.lm2:17592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17592) · [liquid.h:6818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6818) · [LMX adapter: audio.lm2:17592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17592)
+  Источник: [liquid.h:6817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6817) · [LMX adapter: audio.lm2:17591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17591) · [liquid.h:6818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6818) · [LMX adapter: audio.lm2:17591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4117b694423d2d04).
 
@@ -3730,11 +3730,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17587)
+- [`audio.dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17586)
 
   Установите пользовательские свойства заголовка
 
-  **Форма вызова [`ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17587):**
+  **Форма вызова [`ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17586):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_set_header_props(input__q input__props)
@@ -3742,7 +3742,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-299)
 
-  Источник: [liquid.h:6829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6829) · [LMX adapter: audio.lm2:17579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17579) · [liquid.h:6830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6830) · [LMX adapter: audio.lm2:17579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17579)
+  Источник: [liquid.h:6829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6829) · [LMX adapter: audio.lm2:17578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17578) · [liquid.h:6830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6830) · [LMX adapter: audio.lm2:17578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d9d9ddfb21f64a12).
 
@@ -3750,11 +3750,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L17559)
+- [`audio.dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L17558)
 
   Установите пользовательское field данных
 
-  **Форма вызова [`ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L17559):**
+  **Форма вызова [`ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L17558):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmflexframesync_set_userdata(input__q input__userdata)
@@ -3769,7 +3769,7 @@
 
   **Реализация C:** [ofdmflexframesync.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-352)
 
-  Источник: [ofdmflexframesync.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-351) · [liquid.h:6839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6839) · [LMX adapter: audio.lm2:17551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17551)
+  Источник: [ofdmflexframesync.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-351) · [liquid.h:6839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6839) · [LMX adapter: audio.lm2:17550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17550)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c701485ed65cedf7).
 
@@ -3777,11 +3777,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L25543)
+- [`audio.dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L25542)
 
   инициализировать распределение поднесущих по умолчанию
 
-  **Форма вызова [`ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L25543):**
+  **Форма вызова [`ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L25542):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframe_init_default_sctype(input__M input__p)
@@ -3798,7 +3798,7 @@
 
   **Реализация C:** [ofdmframe.common.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-174)
 
-  Источник: [ofdmframe.common.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-167) · [liquid.h:9706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9706) · [LMX adapter: audio.lm2:25535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-25535)
+  Источник: [ofdmframe.common.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-167) · [liquid.h:9706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9706) · [LMX adapter: audio.lm2:25534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-25534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f56493363a1b8166).
 
@@ -3806,11 +3806,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L24671)
+- [`audio.dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L24670)
 
   инициализировать распределение поднесущих по умолчанию
 
-  **Форма вызова [`ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L24671):**
+  **Форма вызова [`ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L24670):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframe_init_sctype_range(input__M input__f0 input__f1 input__p)
@@ -3818,7 +3818,7 @@
 
   **Реализация C:** [ofdmframe.common.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-220)
 
-  Источник: [ofdmframe.common.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-215) · [liquid.h:9712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9712) · [LMX adapter: audio.lm2:24660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24660)
+  Источник: [ofdmframe.common.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-215) · [liquid.h:9712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9712) · [LMX adapter: audio.lm2:24659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-24659)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_38af53cfa945e19d).
 
@@ -3826,11 +3826,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21805)
+- [`audio.dsp\ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21804)
 
   вывести распределение поднесущих на экран
 
-  **Форма вызова [`ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21805):**
+  **Форма вызова [`ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21804):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframe_print_sctype(input__p input__M)
@@ -3847,7 +3847,7 @@
 
   **Реализация C:** [ofdmframe.common.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-317)
 
-  Источник: [ofdmframe.common.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-312) · [liquid.h:9735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9735) · [LMX adapter: audio.lm2:21797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-21797)
+  Источник: [ofdmframe.common.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-312) · [liquid.h:9735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9735) · [LMX adapter: audio.lm2:21796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-21796)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_588cbc626e011862).
 
@@ -3855,11 +3855,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21920)
+- [`audio.dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21919)
 
   проверить type поднесущей (подсчитать количество нулевых, пилотных поднесущих и поднесущих данных в распределении)
 
-  **Форма вызова [`ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21920):**
+  **Форма вызова [`ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21919):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframe_validate_sctype(input__p input__M input__M_null input__M_pilot input__M_data)
@@ -3867,7 +3867,7 @@
 
   **Реализация C:** [ofdmframe.common.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-272)
 
-  Источник: [ofdmframe.common.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-265) · [liquid.h:9722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9722) · [LMX adapter: audio.lm2:21908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-21908)
+  Источник: [ofdmframe.common.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-265) · [liquid.h:9722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9722) · [LMX adapter: audio.lm2:21907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-21907)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9cad9f3cba524207).
 
@@ -3875,11 +3875,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26380)
+- [`audio.dsp\ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26379)
 
   Создайте object генератора кадра OFDM.
 
-  **Форма вызова [`ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26380):**
+  **Форма вызова [`ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26379):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframegen_create(input__M input__cp_len input__taper_len input__p)
@@ -3894,7 +3894,7 @@
 
   **Реализация C:** [ofdmframegen.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-84)
 
-  Источник: [ofdmframegen.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-79) · [liquid.h:9745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9745) · [LMX adapter: audio.lm2:26370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26370)
+  Источник: [ofdmframegen.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-79) · [liquid.h:9745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9745) · [LMX adapter: audio.lm2:26369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26369)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_01e51a63626641e3).
 
@@ -3902,11 +3902,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27670)
+- [`audio.dsp\ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27669)
 
   Уничтожить object генератора кадров OFDM
 
-  **Форма вызова [`ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27670):**
+  **Форма вызова [`ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27669):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframegen_destroy(input__q)
@@ -3921,7 +3921,7 @@
 
   **Реализация C:** [ofdmframegen.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-159)
 
-  Источник: [ofdmframegen.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-158) · [liquid.h:9755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9755) · [LMX adapter: audio.lm2:27664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27664)
+  Источник: [ofdmframegen.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-158) · [liquid.h:9755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9755) · [LMX adapter: audio.lm2:27663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_373a04fb2ca9d494).
 
@@ -3929,11 +3929,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27676)
+- [`audio.dsp\ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27675)
 
   Распечатать object генератора кадров OFDM на стандартный вывод
 
-  **Форма вызова [`ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27676):**
+  **Форма вызова [`ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27675):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframegen_print(input__q)
@@ -3941,7 +3941,7 @@
 
   **Реализация C:** [ofdmframegen.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-187)
 
-  Источник: [liquid.h:9758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9758) · [LMX adapter: audio.lm2:27664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27664) · [liquid.h:9759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9759) · [LMX adapter: audio.lm2:27664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27664)
+  Источник: [liquid.h:9758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9758) · [LMX adapter: audio.lm2:27663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27663) · [liquid.h:9759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9759) · [LMX adapter: audio.lm2:27663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d272eaff9eb0194b).
 
@@ -3949,11 +3949,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27682)
+- [`audio.dsp\ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27681)
 
   Сбросить внутренние параметры object
 
-  **Форма вызова [`ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27682):**
+  **Форма вызова [`ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27681):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframegen_reset(input__q)
@@ -3961,7 +3961,7 @@
 
   **Реализация C:** [ofdmframegen.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-200)
 
-  Источник: [liquid.h:9761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9761) · [LMX adapter: audio.lm2:27664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27664) · [liquid.h:9762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9762) · [LMX adapter: audio.lm2:27664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27664)
+  Источник: [liquid.h:9761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9761) · [LMX adapter: audio.lm2:27663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27663) · [liquid.h:9762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9762) · [LMX adapter: audio.lm2:27663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c069288425fb94e7).
 
@@ -3969,11 +3969,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L17625)
+- [`audio.dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L17624)
 
   Запишите первый символ S0.
 
-  **Форма вызова [`ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L17625):**
+  **Форма вызова [`ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L17624):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframegen_write_S0a(input__q input__y)
@@ -3981,7 +3981,7 @@
 
   **Реализация C:** [ofdmframegen.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-224)
 
-  Источник: [liquid.h:9764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9764) · [LMX adapter: audio.lm2:17617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17617) · [liquid.h:9765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9765) · [LMX adapter: audio.lm2:17617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17617)
+  Источник: [liquid.h:9764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9764) · [LMX adapter: audio.lm2:17616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17616) · [liquid.h:9765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9765) · [LMX adapter: audio.lm2:17616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_57e0097f011a0e51).
 
@@ -3989,11 +3989,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L17632)
+- [`audio.dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L17631)
 
   Записать второй символ S0 в output buffer.
 
-  **Форма вызова [`ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L17632):**
+  **Форма вызова [`ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L17631):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframegen_write_S0b(input__q input__y)
@@ -4001,7 +4001,7 @@
 
   **Реализация C:** [ofdmframegen.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-240)
 
-  Источник: [liquid.h:9768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9768) · [LMX adapter: audio.lm2:17617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17617) · [liquid.h:9769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9769) · [LMX adapter: audio.lm2:17617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17617)
+  Источник: [liquid.h:9768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9768) · [LMX adapter: audio.lm2:17616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17616) · [liquid.h:9769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9769) · [LMX adapter: audio.lm2:17616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8c94c01418fca1d6).
 
@@ -4009,11 +4009,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L17639)
+- [`audio.dsp\ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L17638)
 
   Записать символ S1 в output buffer.
 
-  **Форма вызова [`ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L17639):**
+  **Форма вызова [`ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L17638):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframegen_write_S1(input__q input__y)
@@ -4021,7 +4021,7 @@
 
   **Реализация C:** [ofdmframegen.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-255)
 
-  Источник: [liquid.h:9772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9772) · [LMX adapter: audio.lm2:17617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17617) · [liquid.h:9773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9773) · [LMX adapter: audio.lm2:17617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17617)
+  Источник: [liquid.h:9772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9772) · [LMX adapter: audio.lm2:17616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17616) · [liquid.h:9773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9773) · [LMX adapter: audio.lm2:17616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fd4961625edd80a6).
 
@@ -4029,11 +4029,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L17653)
+- [`audio.dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L17652)
 
   Записать символ данных в output buffer
 
-  **Форма вызова [`ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L17653):**
+  **Форма вызова [`ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L17652):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframegen_writesymbol(input__q input__x input__y)
@@ -4041,7 +4041,7 @@
 
   **Реализация C:** [ofdmframegen.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-268)
 
-  Источник: [liquid.h:9776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9776) · [LMX adapter: audio.lm2:17644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17644) · [liquid.h:9777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9777) · [LMX adapter: audio.lm2:17644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17644)
+  Источник: [liquid.h:9776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9776) · [LMX adapter: audio.lm2:17643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17643) · [liquid.h:9777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9777) · [LMX adapter: audio.lm2:17643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4e63d56d93672a3a).
 
@@ -4049,11 +4049,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L17613)
+- [`audio.dsp\ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L17612)
 
   Записать хвост в output buffer
 
-  **Форма вызова [`ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L17613):**
+  **Форма вызова [`ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L17612):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframegen_writetail(input__q input__x)
@@ -4061,7 +4061,7 @@
 
   **Реализация C:** [ofdmframegen.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-303)
 
-  Источник: [liquid.h:9781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9781) · [LMX adapter: audio.lm2:17605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17605) · [liquid.h:9782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9782) · [LMX adapter: audio.lm2:17605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17605)
+  Источник: [liquid.h:9781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9781) · [LMX adapter: audio.lm2:17604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17604) · [liquid.h:9782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9782) · [LMX adapter: audio.lm2:17604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7ae56f52ab2cb2d4).
 
@@ -4069,11 +4069,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26418)
+- [`audio.dsp\ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26417)
 
   Создайте object синхронизатора кадрирования OFDM.
 
-  **Форма вызова [`ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26418):**
+  **Форма вызова [`ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26417):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
@@ -4088,7 +4088,7 @@
 
   **Реализация C:** [ofdmframesync.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-179)
 
-  Источник: [ofdmframesync.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-172) · [liquid.h:9795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9795) · [LMX adapter: audio.lm2:26404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26404)
+  Источник: [ofdmframesync.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-172) · [liquid.h:9795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9795) · [LMX adapter: audio.lm2:26403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-26403)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8b3e336ad8cf1e99).
 
@@ -4096,11 +4096,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27709)
+- [`audio.dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27708)
 
   Отключить возможности отладки
 
-  **Форма вызова [`ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27709):**
+  **Форма вызова [`ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27708):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_debug_disable(input__q)
@@ -4108,7 +4108,7 @@
 
   **Реализация C:** [ofdmframesync.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-1164)
 
-  Источник: [liquid.h:9838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9838) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703) · [liquid.h:9839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9839) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703)
+  Источник: [liquid.h:9838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9838) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702) · [liquid.h:9839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9839) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4af9d421be2b5d36).
 
@@ -4116,11 +4116,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27715)
+- [`audio.dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27714)
 
   Включить возможности отладки
 
-  **Форма вызова [`ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27715):**
+  **Форма вызова [`ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27714):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_debug_enable(input__q)
@@ -4135,7 +4135,7 @@
 
   **Реализация C:** [ofdmframesync.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-1138)
 
-  Источник: [ofdmframesync.c:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-1137) · [liquid.h:9835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9835) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703)
+  Источник: [ofdmframesync.c:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-1137) · [liquid.h:9835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9835) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_36b0d7059cf3d1b3).
 
@@ -4143,11 +4143,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17666)
+- [`audio.dsp\ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17665)
 
   Экспорт отладки в конкретный файл
 
-  **Форма вызова [`ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17666):**
+  **Форма вызова [`ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17665):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_debug_print(input__q input__filename)
@@ -4155,7 +4155,7 @@
 
   **Реализация C:** [ofdmframesync.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-1175)
 
-  Источник: [liquid.h:9841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9841) · [LMX adapter: audio.lm2:17658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17658) · [liquid.h:9842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9842) · [LMX adapter: audio.lm2:17658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17658)
+  Источник: [liquid.h:9841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9841) · [LMX adapter: audio.lm2:17657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17657) · [liquid.h:9842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9842) · [LMX adapter: audio.lm2:17657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2937239d29dc38ca).
 
@@ -4163,11 +4163,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27721)
+- [`audio.dsp\ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27720)
 
   Уничтожить object синхронизатора кадрирования OFDM, освободив всю внутреннюю memory.
 
-  **Форма вызова [`ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27721):**
+  **Форма вызова [`ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27720):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_destroy(input__q)
@@ -4175,7 +4175,7 @@
 
   **Реализация C:** [ofdmframesync.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-303)
 
-  Источник: [liquid.h:9809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9809) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703) · [liquid.h:9810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9810) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703)
+  Источник: [liquid.h:9809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9809) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702) · [liquid.h:9810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9810) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_53d9880cceb2272e).
 
@@ -4183,11 +4183,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17694)
+- [`audio.dsp\ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17693)
 
   Обработка выборки в buffer (обнаружение преамбулы, синхронизация и т. д.)
 
-  **Форма вызова [`ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17694):**
+  **Форма вызова [`ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17693):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_execute(input__q input__x input__n)
@@ -4195,7 +4195,7 @@
 
   **Реализация C:** [ofdmframesync.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-396)
 
-  Источник: [liquid.h:9821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9821) · [LMX adapter: audio.lm2:17684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17684) · [liquid.h:9822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9822) · [LMX adapter: audio.lm2:17684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17684)
+  Источник: [liquid.h:9821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9821) · [LMX adapter: audio.lm2:17683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17683) · [liquid.h:9822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9822) · [LMX adapter: audio.lm2:17683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17683)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6a0891a6ed3c0597).
 
@@ -4203,11 +4203,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27693)
+- [`audio.dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27692)
 
   Получить текущую оценку offset оператора связи
 
-  **Форма вызова [`ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27693):**
+  **Форма вызова [`ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27692):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_get_cfo(input__q)
@@ -4222,7 +4222,7 @@
 
   **Реализация C:** [ofdmframesync.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-451)
 
-  Источник: [ofdmframesync.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-450) · [liquid.h:9829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9829) · [LMX adapter: audio.lm2:27687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27687)
+  Источник: [ofdmframesync.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-450) · [liquid.h:9829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9829) · [LMX adapter: audio.lm2:27686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_03afc6b284dc8e9c).
 
@@ -4230,11 +4230,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27699)
+- [`audio.dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27698)
 
   Получить индикацию уровня принимаемого сигнала (RSSI)
 
-  **Форма вызова [`ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27699):**
+  **Форма вызова [`ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27698):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_get_rssi(input__q)
@@ -4242,7 +4242,7 @@
 
   **Реализация C:** [ofdmframesync.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-445)
 
-  Источник: [liquid.h:9826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9826) · [LMX adapter: audio.lm2:27687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27687) · [liquid.h:9827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9827) · [LMX adapter: audio.lm2:27687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27687)
+  Источник: [liquid.h:9826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9826) · [LMX adapter: audio.lm2:27686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27686) · [liquid.h:9827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9827) · [LMX adapter: audio.lm2:27686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c95c7620f3b56aed).
 
@@ -4250,11 +4250,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27727)
+- [`audio.dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27726)
 
   flag возврата, указывающий, является ли frame "open" (активно принимается)
 
-  **Форма вызова [`ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27727):**
+  **Форма вызова [`ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27726):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_is_frame_open(input__q)
@@ -4262,7 +4262,7 @@
 
   **Реализация C:** [ofdmframesync.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-391)
 
-  Источник: [liquid.h:9818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9818) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703) · [liquid.h:9819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9819) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703)
+  Источник: [liquid.h:9818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9818) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702) · [liquid.h:9819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9819) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_60275689a5c7bfa7).
 
@@ -4270,11 +4270,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27733)
+- [`audio.dsp\ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27732)
 
   Распечатать object синхронизатора кадрирования OFDM на стандартный вывод
 
-  **Форма вызова [`ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27733):**
+  **Форма вызова [`ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27732):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_print(input__q)
@@ -4282,7 +4282,7 @@
 
   **Реализация C:** [ofdmframesync.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-348)
 
-  Источник: [liquid.h:9812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9812) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703) · [liquid.h:9813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9813) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703)
+  Источник: [liquid.h:9812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9812) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702) · [liquid.h:9813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9813) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a086fb200b0af17d).
 
@@ -4290,11 +4290,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27739)
+- [`audio.dsp\ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27738)
 
   Сброс object синхронизатора кадрирования OFDM
 
-  **Форма вызова [`ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27739):**
+  **Форма вызова [`ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27738):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_reset(input__q)
@@ -4302,7 +4302,7 @@
 
   **Реализация C:** [ofdmframesync.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-361)
 
-  Источник: [liquid.h:9815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9815) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703) · [liquid.h:9816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9816) · [LMX adapter: audio.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27703)
+  Источник: [liquid.h:9815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9815) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702) · [liquid.h:9816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9816) · [LMX adapter: audio.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-27702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e5892420b7251082).
 
@@ -4310,11 +4310,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17679)
+- [`audio.dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17678)
 
   Установить оценку offset несущей
 
-  **Форма вызова [`ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17679):**
+  **Форма вызова [`ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17678):**
 
   ```lm2
   audio.dsp\liquid_dsp\ofdmframesync_set_cfo(input__q input__cfo)
@@ -4329,7 +4329,7 @@
 
   **Реализация C:** [ofdmframesync.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-457)
 
-  Источник: [ofdmframesync.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-456) · [liquid.h:9832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9832) · [LMX adapter: audio.lm2:17671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17671)
+  Источник: [ofdmframesync.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-456) · [liquid.h:9832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-9832) · [LMX adapter: audio.lm2:17670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-17670)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_92be05a91d978165).
 
@@ -4345,11 +4345,11 @@
 | `_q` | Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние. |
 | `_payload_len`, `_pilot_spacing` | Число полезных символов и расстояние между вставляемыми pilot-символами. |
 
-- [`audio.dsp\qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L31176)
+- [`audio.dsp\qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L31175)
 
   получить длину frame с определенной длиной payload и расстоянием между пилотами
 
-  **Форма вызова [`qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L31176):**
+  **Форма вызова [`qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L31175):**
 
   ```lm2
   audio.dsp\liquid_dsp\qpilot_frame_len(input__payload_len input__pilot_spacing)
@@ -4357,7 +4357,7 @@
 
   **Реализация C:** [qpilotgen.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=ru#line-44)
 
-  Источник: [qpilotgen.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=ru#line-43) · [liquid.h:5963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5963) · [LMX adapter: audio.lm2:31168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-31168)
+  Источник: [qpilotgen.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=ru#line-43) · [liquid.h:5963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5963) · [LMX adapter: audio.lm2:31167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-31167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4e361339a1e5358f).
 
@@ -4365,11 +4365,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28270)
+- [`audio.dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28269)
 
   Получить длину frame, включая пилоты [символы]
 
-  **Форма вызова [`qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28270):**
+  **Форма вызова [`qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28269):**
 
   ```lm2
   audio.dsp\liquid_dsp\qpilotgen_get_frame_len(input__q)
@@ -4396,7 +4396,7 @@
 
   **Реализация C:** [qpilotgen.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=ru#line-151)
 
-  Источник: [qpilotgen.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=ru#line-150) · [liquid.h:5993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5993) · [LMX adapter: audio.lm2:28264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28264)
+  Источник: [qpilotgen.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=ru#line-150) · [liquid.h:5993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-5993) · [LMX adapter: audio.lm2:28263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28263)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_24cf8e8e0b02826b).
 
@@ -4404,11 +4404,11 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio.dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28341)
+- [`audio.dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28340)
 
   Получить длину frame, включая пилоты [символы]
 
-  **Форма вызова [`qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28341):**
+  **Форма вызова [`qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28340):**
 
   ```lm2
   audio.dsp\liquid_dsp\qpilotsync_get_frame_len(input__q)
@@ -4423,7 +4423,7 @@
 
   **Реализация C:** [qpilotsync.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=ru#line-168)
 
-  Источник: [qpilotsync.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=ru#line-167) · [liquid.h:6029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6029) · [LMX adapter: audio.lm2:28335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28335)
+  Источник: [qpilotsync.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=ru#line-167) · [liquid.h:6029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=ru#line-6029) · [LMX adapter: audio.lm2:28334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-28334)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_30321ddc26c933ce).
 

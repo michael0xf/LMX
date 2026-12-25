@@ -61,7 +61,7 @@ int pdf_add_barcode ( struct pdf_doc * pdf , struct pdf_object * page , int code
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_barcode`](../document.lm2#L97632):**
+**Call shape [`pdf_add_barcode`](../document.lm2#L97631):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
@@ -69,7 +69,7 @@ document.pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x inpu
 
 **C implementation:** [pdfgen.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2237)
 
-Source: [pdfgen.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-507) · [LMX adapter: document.lm2:97612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97612) · [pdfgen.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-520) · [LMX adapter: document.lm2:97612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97612)
+Source: [pdfgen.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-507) · [LMX adapter: document.lm2:97611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97611) · [pdfgen.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-520) · [LMX adapter: document.lm2:97611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97611)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -96,7 +96,7 @@ int pdf_add_bookmark ( struct pdf_doc * pdf , struct pdf_object * page , int par
 
 **Result:** < 0 on failure, new bookmark id on success
 
-**Call shape [`pdf_add_bookmark`](../document.lm2#L97607):**
+**Call shape [`pdf_add_bookmark`](../document.lm2#L97606):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
@@ -117,7 +117,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [pdfgen.c:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1179)
 
-Source: [pdfgen.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-486) · [LMX adapter: document.lm2:97593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97593) · [pdfgen.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-496) · [LMX adapter: document.lm2:97593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97593)
+Source: [pdfgen.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-486) · [LMX adapter: document.lm2:97592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97592) · [pdfgen.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-496) · [LMX adapter: document.lm2:97592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97592)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -148,7 +148,7 @@ int pdf_add_circle ( struct pdf_doc * pdf , struct pdf_object * page , float x ,
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_circle`](../document.lm2#L97588):**
+**Call shape [`pdf_add_circle`](../document.lm2#L97587):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
@@ -156,7 +156,7 @@ document.pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_ra
 
 **C implementation:** [pdfgen.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1948)
 
-Source: [pdfgen.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-408) · [LMX adapter: document.lm2:97571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97571) · [pdfgen.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-420) · [LMX adapter: document.lm2:97571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97571)
+Source: [pdfgen.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-408) · [LMX adapter: document.lm2:97570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97570) · [pdfgen.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-420) · [LMX adapter: document.lm2:97570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97570)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -191,7 +191,7 @@ int pdf_add_cubic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , flo
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_cubic_bezier`](../document.lm2#L97394):**
+**Call shape [`pdf_add_cubic_bezier`](../document.lm2#L97393):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
@@ -199,7 +199,7 @@ document.pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 
 
 **C implementation:** [pdfgen.c:1805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1805)
 
-Source: [pdfgen.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-335) · [LMX adapter: document.lm2:97373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97373) · [pdfgen.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-351) · [LMX adapter: document.lm2:97373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97373)
+Source: [pdfgen.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-335) · [LMX adapter: document.lm2:97372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97372) · [pdfgen.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-351) · [LMX adapter: document.lm2:97372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97372)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -229,7 +229,7 @@ int pdf_add_custom_path ( struct pdf_doc * pdf , struct pdf_object * page , stru
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_custom_path`](../document.lm2#L97655):**
+**Call shape [`pdf_add_custom_path`](../document.lm2#L97654):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
@@ -237,7 +237,7 @@ document.pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations in
 
 **C implementation:** [pdfgen.c:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1840)
 
-Source: [pdfgen.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-375) · [LMX adapter: document.lm2:97637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97637) · [pdfgen.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-386) · [LMX adapter: document.lm2:97637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97637)
+Source: [pdfgen.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-375) · [LMX adapter: document.lm2:97636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97636) · [pdfgen.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-386) · [LMX adapter: document.lm2:97636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97636)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -269,7 +269,7 @@ int pdf_add_ellipse ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_ellipse`](../document.lm2#L97440):**
+**Call shape [`pdf_add_ellipse`](../document.lm2#L97439):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
@@ -277,7 +277,7 @@ document.pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_x
 
 **C implementation:** [pdfgen.c:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1899)
 
-Source: [pdfgen.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-391) · [LMX adapter: document.lm2:97422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97422) · [pdfgen.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-404) · [LMX adapter: document.lm2:97422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97422)
+Source: [pdfgen.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-391) · [LMX adapter: document.lm2:97421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97421) · [pdfgen.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-404) · [LMX adapter: document.lm2:97421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97421)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -307,7 +307,7 @@ int pdf_add_filled_polygon ( struct pdf_doc * pdf , struct pdf_object * page , f
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_filled_polygon`](../document.lm2#L97338):**
+**Call shape [`pdf_add_filled_polygon`](../document.lm2#L97337):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -315,7 +315,7 @@ document.pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y 
 
 **C implementation:** [pdfgen.c:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2013)
 
-Source: [pdfgen.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-471) · [LMX adapter: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97320) · [pdfgen.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-482) · [LMX adapter: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97320)
+Source: [pdfgen.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-471) · [LMX adapter: document.lm2:97319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97319) · [pdfgen.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-482) · [LMX adapter: document.lm2:97319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97319)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -346,7 +346,7 @@ int pdf_add_filled_rectangle ( struct pdf_doc * pdf , struct pdf_object * page ,
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_filled_rectangle`](../document.lm2#L97552):**
+**Call shape [`pdf_add_filled_rectangle`](../document.lm2#L97551):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -354,7 +354,7 @@ document.pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_
 
 **C implementation:** [pdfgen.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1974)
 
-Source: [pdfgen.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-440) · [LMX adapter: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97535) · [pdfgen.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-452) · [LMX adapter: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97535)
+Source: [pdfgen.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-440) · [LMX adapter: document.lm2:97534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97534) · [pdfgen.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-452) · [LMX adapter: document.lm2:97534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97534)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -385,7 +385,7 @@ int pdf_add_image_data ( struct pdf_doc * pdf , struct pdf_object * page , float
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_image_data`](../document.lm2#L97417):**
+**Call shape [`pdf_add_image_data`](../document.lm2#L97416):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
@@ -393,7 +393,7 @@ document.pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y inpu
 
 **C implementation:** [pdfgen.c:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2803)
 
-Source: [pdfgen.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-524) · [LMX adapter: document.lm2:97399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97399) · [pdfgen.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-537) · [LMX adapter: document.lm2:97399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97399)
+Source: [pdfgen.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-524) · [LMX adapter: document.lm2:97398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97398) · [pdfgen.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-537) · [LMX adapter: document.lm2:97398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97398)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -423,7 +423,7 @@ int pdf_add_image_file ( struct pdf_doc * pdf , struct pdf_object * page , float
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_image_file`](../document.lm2#L97509):**
+**Call shape [`pdf_add_image_file`](../document.lm2#L97508):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
@@ -431,7 +431,7 @@ document.pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y inpu
 
 **C implementation:** [pdfgen.c:2829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2829)
 
-Source: [pdfgen.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-558) · [LMX adapter: document.lm2:97493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97493) · [pdfgen.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-570) · [LMX adapter: document.lm2:97493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97493)
+Source: [pdfgen.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-558) · [LMX adapter: document.lm2:97492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97492) · [pdfgen.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-570) · [LMX adapter: document.lm2:97492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97492)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -462,7 +462,7 @@ int pdf_add_line ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_line`](../document.lm2#L97531):**
+**Call shape [`pdf_add_line`](../document.lm2#L97530):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
@@ -476,14 +476,14 @@ The fragment creates a 200×100 page and draws the line in PDF_BLACK.
 ```lm2
 pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
 page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdfgen\pdf_append_page(pdf)
-document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())
+document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 documents_pdfgen.PDF_BLACK())
 ```
 
 This draws a horizontal line 100 points long and 2 points thick. Both endpoints have y = 40.
 
 **C implementation:** [pdfgen.c:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1786)
 
-Source: [pdfgen.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-320) · [LMX adapter: document.lm2:97514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97514) · [pdfgen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-332) · [LMX adapter: document.lm2:97514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97514)
+Source: [pdfgen.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-320) · [LMX adapter: document.lm2:97513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97513) · [pdfgen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-332) · [LMX adapter: document.lm2:97513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97513)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -513,7 +513,7 @@ int pdf_add_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_polygon`](../document.lm2#L97351):**
+**Call shape [`pdf_add_polygon`](../document.lm2#L97350):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -521,7 +521,7 @@ document.pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_c
 
 **C implementation:** [pdfgen.c:1992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1992)
 
-Source: [pdfgen.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-456) · [LMX adapter: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97320) · [pdfgen.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-467) · [LMX adapter: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97320)
+Source: [pdfgen.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-456) · [LMX adapter: document.lm2:97319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97319) · [pdfgen.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-467) · [LMX adapter: document.lm2:97319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97319)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -554,7 +554,7 @@ int pdf_add_quadratic_bezier ( struct pdf_doc * pdf , struct pdf_object * page ,
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_quadratic_bezier`](../document.lm2#L97464):**
+**Call shape [`pdf_add_quadratic_bezier`](../document.lm2#L97463):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
@@ -562,7 +562,7 @@ document.pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input
 
 **C implementation:** [pdfgen.c:1827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1827)
 
-Source: [pdfgen.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-356) · [LMX adapter: document.lm2:97445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97445) · [pdfgen.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-370) · [LMX adapter: document.lm2:97445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97445)
+Source: [pdfgen.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-356) · [LMX adapter: document.lm2:97444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97444) · [pdfgen.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-370) · [LMX adapter: document.lm2:97444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97444)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -593,7 +593,7 @@ int pdf_add_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_rectangle`](../document.lm2#L97566):**
+**Call shape [`pdf_add_rectangle`](../document.lm2#L97565):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -601,7 +601,7 @@ document.pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input
 
 **C implementation:** [pdfgen.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1956)
 
-Source: [pdfgen.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-424) · [LMX adapter: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97535) · [pdfgen.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-436) · [LMX adapter: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97535)
+Source: [pdfgen.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-424) · [LMX adapter: document.lm2:97534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97534) · [pdfgen.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-436) · [LMX adapter: document.lm2:97534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97534)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -633,7 +633,7 @@ int pdf_add_rgb24 ( struct pdf_doc * pdf , struct pdf_object * page , float x , 
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_rgb24`](../document.lm2#L97488):**
+**Call shape [`pdf_add_rgb24`](../document.lm2#L97487):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
@@ -641,7 +641,7 @@ document.pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_dis
 
 **C implementation:** [pdfgen.c:2502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2502)
 
-Source: [pdfgen.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-541) · [LMX adapter: document.lm2:97469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97469) · [pdfgen.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-554) · [LMX adapter: document.lm2:97469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97469)
+Source: [pdfgen.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-541) · [LMX adapter: document.lm2:97468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97468) · [pdfgen.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-554) · [LMX adapter: document.lm2:97468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97468)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -671,7 +671,7 @@ int pdf_add_text ( struct pdf_doc * pdf , struct pdf_object * page , const char 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_text`](../document.lm2#L97315):**
+**Call shape [`pdf_add_text`](../document.lm2#L97314):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
@@ -679,7 +679,7 @@ document.pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size inpu
 
 **C implementation:** [pdfgen.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1338)
 
-Source: [pdfgen.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-285) · [LMX adapter: document.lm2:97298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97298) · [pdfgen.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-296) · [LMX adapter: document.lm2:97298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97298)
+Source: [pdfgen.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-285) · [LMX adapter: document.lm2:97297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97297) · [pdfgen.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-296) · [LMX adapter: document.lm2:97297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97297)
 
 [Explore: How fonts turn characters into shapes and lines on the screen](../../../../html/read.html?doc=html/reading/fonts.en.md&lang=en)
 
@@ -712,7 +712,7 @@ int pdf_add_text_wrap ( struct pdf_doc * pdf , struct pdf_object * page , const 
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_text_wrap`](../document.lm2#L97293):**
+**Call shape [`pdf_add_text_wrap`](../document.lm2#L97292):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
@@ -720,7 +720,7 @@ document.pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size
 
 **C implementation:** [pdfgen.c:1675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1675)
 
-Source: [pdfgen.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-300) · [LMX adapter: document.lm2:97270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97270) · [pdfgen.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-315) · [LMX adapter: document.lm2:97270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97270)
+Source: [pdfgen.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-300) · [LMX adapter: document.lm2:97269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97269) · [pdfgen.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-315) · [LMX adapter: document.lm2:97269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97269)
 
 [Explore: How fonts turn characters into shapes and lines on the screen](../../../../html/read.html?doc=html/reading/fonts.en.md&lang=en)
 
@@ -744,7 +744,7 @@ struct pdf_object * pdf_append_page ( struct pdf_doc * pdf )
 
 **Result:** new page object
 
-**Call shape [`pdf_append_page`](../document.lm2#L97686):**
+**Call shape [`pdf_append_page`](../document.lm2#L97685):**
 
 ```lm2
 document.pdf\pdfgen\pdf_append_page(input_pdf)
@@ -752,7 +752,7 @@ document.pdf\pdfgen\pdf_append_page(input_pdf)
 
 **C implementation:** [pdfgen.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-816)
 
-Source: [pdfgen.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-251) · [LMX adapter: document.lm2:97679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97679) · [pdfgen.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-256) · [LMX adapter: document.lm2:97679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97679)
+Source: [pdfgen.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-251) · [LMX adapter: document.lm2:97678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97678) · [pdfgen.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-256) · [LMX adapter: document.lm2:97678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97678)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -774,7 +774,7 @@ void pdf_clear_err ( struct pdf_doc * pdf )
 
 **Native result:** `void`.
 
-**Call shape [`pdf_clear_err`](../document.lm2#L97695):**
+**Call shape [`pdf_clear_err`](../document.lm2#L97694):**
 
 ```lm2
 document.pdf\pdfgen\pdf_clear_err(input_pdf)
@@ -782,7 +782,7 @@ document.pdf\pdfgen\pdf_clear_err(input_pdf)
 
 **C implementation:** [pdfgen.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-574)
 
-Source: [pdfgen.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-199) · [LMX adapter: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97690) · [pdfgen.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-203) · [LMX adapter: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97690)
+Source: [pdfgen.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-199) · [LMX adapter: document.lm2:97689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97689) · [pdfgen.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-203) · [LMX adapter: document.lm2:97689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97689)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -808,7 +808,7 @@ struct pdf_doc * pdf_create ( float width , float height , const struct pdf_info
 
 **Result:** PDF document object, or NULL on failure
 
-**Call shape [`pdf_create`](../document.lm2#L97186):**
+**Call shape [`pdf_create`](../document.lm2#L97185):**
 
 ```lm2
 document.pdf\pdfgen\pdf_create(input_width input_height input_info)
@@ -816,7 +816,7 @@ document.pdf\pdfgen\pdf_create(input_width input_height input_info)
 
 **C implementation:** [pdfgen.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-686)
 
-Source: [pdfgen.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-174) · [LMX adapter: document.lm2:97176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97176) · [pdfgen.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-182) · [LMX adapter: document.lm2:97176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97176)
+Source: [pdfgen.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-174) · [LMX adapter: document.lm2:97175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97175) · [pdfgen.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-182) · [LMX adapter: document.lm2:97175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97175)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -836,19 +836,19 @@ PdfgenPage:
         pdfDocument :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdf_create(200, 100, 0)
         width :float
         signature :[5]char
-        file :@Standard\File Standard\tmpfile()
-        Standard\assert(pdfDocument != 0 && file != 0)
-        Standard\assert(document.pdf\pdf_set_font(pdfDocument, "Courier") = 0)
+        file :@standard.File standard.tmpfile()
+        standard.assert(pdfDocument != 0 && file != 0)
+        standard.assert(document.pdf\pdf_set_font(pdfDocument, "Courier") = 0)
         page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdfDocument)
-        Standard\assert(page != 0)
-        Standard\assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative.PDF_BLACK()) = 0)
-        Standard\assert(document.pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
-        Standard\assert(document.pdf\pdf_save_file(pdfDocument, file) = 0)
-        Standard\rewind(file)
-        Standard\assert(Standard\fread(@signature[0], 1, 5, file) = 5 && Standard\memcmp(@signature[0], "%PDF-", 5) = 0)
-        Standard\assert(Standard\fclose(file) = 0)
+        standard.assert(page != 0)
+        standard.assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, documents_pdfgen.PDF_BLACK()) = 0)
+        standard.assert(document.pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
+        standard.assert(document.pdf\pdf_save_file(pdfDocument, file) = 0)
+        standard.rewind(file)
+        standard.assert(standard.fread(@signature[0], 1, 5, file) = 5 && standard.memcmp(@signature[0], "%PDF-", 5) = 0)
+        standard.assert(standard.fclose(file) = 0)
         document.pdf\pdf_destroy(pdfDocument)
-        Standard\puts("PDF page: 200 x 100; text width: 29.96")
+        standard.puts("PDF page: 200 x 100; text width: 29.96")
         return: 0
 ```
 
@@ -874,7 +874,7 @@ void pdf_destroy ( struct pdf_doc * pdf )
 
 **Native result:** `void`.
 
-**Call shape [`pdf_destroy`](../document.lm2#L97701):**
+**Call shape [`pdf_destroy`](../document.lm2#L97700):**
 
 ```lm2
 document.pdf\pdfgen\pdf_destroy(input_pdf)
@@ -882,7 +882,7 @@ document.pdf\pdfgen\pdf_destroy(input_pdf)
 
 **C implementation:** [pdfgen.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-763)
 
-Source: [pdfgen.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-185) · [LMX adapter: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97690) · [pdfgen.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-189) · [LMX adapter: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97690)
+Source: [pdfgen.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-185) · [LMX adapter: document.lm2:97689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97689) · [pdfgen.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-189) · [LMX adapter: document.lm2:97689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97689)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -907,7 +907,7 @@ const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
 
 **Result:** NULL if no error message, string description of error otherwise
 
-**Call shape [`pdf_get_err`](../document.lm2#L97200):**
+**Call shape [`pdf_get_err`](../document.lm2#L97199):**
 
 ```lm2
 document.pdf\pdfgen\pdf_get_err(input_pdf input_errval)
@@ -915,7 +915,7 @@ document.pdf\pdfgen\pdf_get_err(input_pdf input_errval)
 
 **C implementation:** [pdfgen.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-563)
 
-Source: [pdfgen.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-191) · [LMX adapter: document.lm2:97191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97191) · [pdfgen.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-197) · [LMX adapter: document.lm2:97191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97191)
+Source: [pdfgen.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-191) · [LMX adapter: document.lm2:97190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97190) · [pdfgen.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-197) · [LMX adapter: document.lm2:97190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97190)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -943,7 +943,7 @@ int pdf_get_font_text_width ( struct pdf_doc * pdf , const char * font_name , co
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape [`pdf_get_font_text_width`](../document.lm2#L97251):**
+**Call shape [`pdf_get_font_text_width`](../document.lm2#L97250):**
 
 ```lm2
 document.pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
@@ -951,7 +951,7 @@ document.pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text
 
 **C implementation:** [pdfgen.c:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1654)
 
-Source: [pdfgen.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-220) · [LMX adapter: document.lm2:97235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97235) · [pdfgen.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-234) · [LMX adapter: document.lm2:97235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97235)
+Source: [pdfgen.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-220) · [LMX adapter: document.lm2:97234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97234) · [pdfgen.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-234) · [LMX adapter: document.lm2:97234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97234)
 
 [Explore: How fonts turn characters into shapes and lines on the screen](../../../../html/read.html?doc=html/reading/fonts.en.md&lang=en)
 
@@ -975,7 +975,7 @@ float pdf_height ( const struct pdf_doc * pdf )
 
 **Result:** height of PDF document (in points)
 
-**Call shape [`pdf_height`](../document.lm2#L97667):**
+**Call shape [`pdf_height`](../document.lm2#L97666):**
 
 ```lm2
 document.pdf\pdfgen\pdf_height(input_pdf)
@@ -994,7 +994,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [pdfgen.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-758)
 
-Source: [pdfgen.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-237) · [LMX adapter: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97660) · [pdfgen.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-242) · [LMX adapter: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97660)
+Source: [pdfgen.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-237) · [LMX adapter: document.lm2:97659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97659) · [pdfgen.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-242) · [LMX adapter: document.lm2:97659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97659)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -1021,7 +1021,7 @@ int pdf_page_set_size ( struct pdf_doc * pdf , struct pdf_object * page , float 
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape [`pdf_page_set_size`](../document.lm2#L97368):**
+**Call shape [`pdf_page_set_size`](../document.lm2#L97367):**
 
 ```lm2
 document.pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
@@ -1029,7 +1029,7 @@ document.pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_hei
 
 **C implementation:** [pdfgen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-831)
 
-Source: [pdfgen.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-258) · [LMX adapter: document.lm2:97356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97356) · [pdfgen.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-266) · [LMX adapter: document.lm2:97356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97356)
+Source: [pdfgen.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-258) · [LMX adapter: document.lm2:97355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97355) · [pdfgen.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-266) · [LMX adapter: document.lm2:97355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97355)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -1054,7 +1054,7 @@ int pdf_save ( struct pdf_doc * pdf , const char * filename )
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_save`](../document.lm2#L97214):**
+**Call shape [`pdf_save`](../document.lm2#L97213):**
 
 ```lm2
 document.pdf\pdfgen\pdf_save(input_pdf input_filename)
@@ -1075,7 +1075,7 @@ Check the save result. Successful file writing does not replace font, reading-or
 
 **C implementation:** [pdfgen.c:1130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1130)
 
-Source: [pdfgen.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-269) · [LMX adapter: document.lm2:97205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97205) · [pdfgen.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-275) · [LMX adapter: document.lm2:97205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97205)
+Source: [pdfgen.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-269) · [LMX adapter: document.lm2:97204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97204) · [pdfgen.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-275) · [LMX adapter: document.lm2:97204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97204)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -1100,7 +1100,7 @@ int pdf_save_file ( struct pdf_doc * pdf , FILE * fp )
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_save_file`](../document.lm2#L97265):**
+**Call shape [`pdf_save_file`](../document.lm2#L97264):**
 
 ```lm2
 document.pdf\pdfgen\pdf_save_file(input_pdf input_fp)
@@ -1108,7 +1108,7 @@ document.pdf\pdfgen\pdf_save_file(input_pdf input_fp)
 
 **C implementation:** [pdfgen.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1080)
 
-Source: [pdfgen.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-277) · [LMX adapter: document.lm2:97256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97256) · [pdfgen.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-283) · [LMX adapter: document.lm2:97256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97256)
+Source: [pdfgen.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-277) · [LMX adapter: document.lm2:97255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97255) · [pdfgen.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-283) · [LMX adapter: document.lm2:97255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97255)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)
 
@@ -1133,7 +1133,7 @@ int pdf_set_font ( struct pdf_doc * pdf , const char * font )
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape [`pdf_set_font`](../document.lm2#L97230):**
+**Call shape [`pdf_set_font`](../document.lm2#L97229):**
 
 ```lm2
 document.pdf\pdfgen\pdf_set_font(input_pdf input_font)
@@ -1150,7 +1150,7 @@ Note: The font selection should be done before text is output, and will remain u
 
 **C implementation:** [pdfgen.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-789)
 
-Source: [pdfgen.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-205) · [LMX adapter: document.lm2:97218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97218) · [pdfgen.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-218) · [LMX adapter: document.lm2:97218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97218)
+Source: [pdfgen.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-205) · [LMX adapter: document.lm2:97217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97217) · [pdfgen.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-218) · [LMX adapter: document.lm2:97217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97217)
 
 [Explore: How fonts turn characters into shapes and lines on the screen](../../../../html/read.html?doc=html/reading/fonts.en.md&lang=en)
 
@@ -1174,7 +1174,7 @@ float pdf_width ( const struct pdf_doc * pdf )
 
 **Result:** width of PDF document (in points)
 
-**Call shape [`pdf_width`](../document.lm2#L97674):**
+**Call shape [`pdf_width`](../document.lm2#L97673):**
 
 ```lm2
 document.pdf\pdfgen\pdf_width(input_pdf)
@@ -1182,6 +1182,6 @@ document.pdf\pdfgen\pdf_width(input_pdf)
 
 **C implementation:** [pdfgen.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-753)
 
-Source: [pdfgen.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-244) · [LMX adapter: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97660) · [pdfgen.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-249) · [LMX adapter: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97660)
+Source: [pdfgen.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-244) · [LMX adapter: document.lm2:97659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97659) · [pdfgen.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-249) · [LMX adapter: document.lm2:97659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97659)
 
 [Explore: How PDF preserves the arrangement of text and pictures on a page](../../../../html/read.html?doc=html/reading/pdf-print.en.md&lang=en)

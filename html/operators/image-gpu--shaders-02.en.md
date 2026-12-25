@@ -10,8 +10,8 @@ Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_sokol.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L54036) | Application windows, input, graphics and resource loading. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2585) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_sokol.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L54035) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2584) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-shaders"></a>
 ## Shaders, programs and uniforms
@@ -37,15 +37,15 @@ FrameParameters:
 | `desc` | Shader stage and object description: source/bytecode, entry point and resources. |
 | `string`, `count`, `length`, `binary`, `binaryFormat` | Source-string array and lengths, or binary code with length/format. ShaderSource count counts strings; ShaderBinary count counts shader objects. |
 
-- [`image.gpu\glReleaseShaderCompiler`](../../docs/core_catalog/bindings/image.lm2#L46137)
+- [`image.gpu\glReleaseShaderCompiler`](../../docs/core_catalog/bindings/image.lm2#L46136)
 
-  **Call shape [`glReleaseShaderCompiler`](../../docs/core_catalog/bindings/image.lm2#L46137):**
+  **Call shape [`glReleaseShaderCompiler`](../../docs/core_catalog/bindings/image.lm2#L46136):**
 
   ```lm2
   image.gpu\sdl\glReleaseShaderCompiler()
   ```
 
-  Source: [SDL_opengl_glext.h:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2230) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
+  Source: [SDL_opengl_glext.h:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2230) · [LMX adapter: image.lm2:45996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a7e5c217428b3ed).
 
@@ -53,15 +53,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glShaderBinary`](../../docs/core_catalog/bindings/image.lm2#L29554)
+- [`image.gpu\glShaderBinary`](../../docs/core_catalog/bindings/image.lm2#L29553)
 
-  **Call shape [`glShaderBinary`](../../docs/core_catalog/bindings/image.lm2#L29554):**
+  **Call shape [`glShaderBinary`](../../docs/core_catalog/bindings/image.lm2#L29553):**
 
   ```lm2
   image.gpu\sdl\glShaderBinary(input_count input_shaders input_binaryFormat input_binary input_length)
   ```
 
-  Source: [SDL_opengl_glext.h:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2231) · [LMX adapter: image.lm2:29540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29540) · [glShaderBinary.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glShaderBinary.xml)
+  Source: [SDL_opengl_glext.h:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2231) · [LMX adapter: image.lm2:29539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29539) · [glShaderBinary.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glShaderBinary.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b5d0ae857aa282c).
 
@@ -69,15 +69,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glShaderSource`](../../docs/core_catalog/bindings/image.lm2#L39421)
+- [`image.gpu\glShaderSource`](../../docs/core_catalog/bindings/image.lm2#L39420)
 
-  **Call shape [`glShaderSource`](../../docs/core_catalog/bindings/image.lm2#L39421):**
+  **Call shape [`glShaderSource`](../../docs/core_catalog/bindings/image.lm2#L39420):**
 
   ```lm2
   image.gpu\sdl\glShaderSource(input_shader input_count input_string input_length)
   ```
 
-  Source: [SDL_opengl_glext.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1074) · [LMX adapter: image.lm2:39410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39410) · [gl.xml:23468](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23468)
+  Source: [SDL_opengl_glext.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1074) · [LMX adapter: image.lm2:39409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39409) · [gl.xml:23468](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d35f8340d43c7f7).
 
@@ -85,15 +85,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L26213)
+- [`image.gpu\glShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L26212)
 
-  **Call shape [`glShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L26213):**
+  **Call shape [`glShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L26212):**
 
   ```lm2
   image.gpu\sdl\glShaderSourceARB(input_shaderObj input_count input_string input_length)
   ```
 
-  Source: [SDL_opengl_glext.h:4454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4454) · [LMX adapter: image.lm2:26202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26202) · [gl.xml:23475](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23475)
+  Source: [SDL_opengl_glext.h:4454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4454) · [LMX adapter: image.lm2:26201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26201) · [gl.xml:23475](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23475)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e40bf5493f95cb3c).
 
@@ -101,17 +101,17 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_alloc_shader`](../../docs/core_catalog/bindings/image.lm2#L56116)
+- [`image.gpu\sg_alloc_shader`](../../docs/core_catalog/bindings/image.lm2#L56115)
 
-  **Call shape [`sg_alloc_shader`](../../docs/core_catalog/bindings/image.lm2#L56116):**
+  **Call shape [`sg_alloc_shader`](../../docs/core_catalog/bindings/image.lm2#L56115):**
 
   ```lm2
   image.gpu\sokol\sg_alloc_shader()
   ```
 
-  **Implementation in header:** [sokol_gfx.h:28936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28936) · [LMX adapter: image.lm2:56111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56111)
+  **Implementation in header:** [sokol_gfx.h:28936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28936) · [LMX adapter: image.lm2:56110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56110)
 
-  Source: [sokol_gfx.h:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6394) · [LMX adapter: image.lm2:56111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56111)
+  Source: [sokol_gfx.h:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6394) · [LMX adapter: image.lm2:56110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_7782fbd68a4798e7).
 
@@ -119,17 +119,17 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_dealloc_shader`](../../docs/core_catalog/bindings/image.lm2#L57598)
+- [`image.gpu\sg_dealloc_shader`](../../docs/core_catalog/bindings/image.lm2#L57597)
 
-  **Call shape [`sg_dealloc_shader`](../../docs/core_catalog/bindings/image.lm2#L57598):**
+  **Call shape [`sg_dealloc_shader`](../../docs/core_catalog/bindings/image.lm2#L57597):**
 
   ```lm2
   image.gpu\sokol\sg_dealloc_shader(input_shd)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:28996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28996) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
+  **Implementation in header:** [sokol_gfx.h:28996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28996) · [LMX adapter: image.lm2:57593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57593)
 
-  Source: [sokol_gfx.h:6400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6400) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
+  Source: [sokol_gfx.h:6400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6400) · [LMX adapter: image.lm2:57593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_cb5d62c61610ace1).
 
@@ -137,17 +137,17 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_destroy_shader`](../../docs/core_catalog/bindings/image.lm2#L57603)
+- [`image.gpu\sg_destroy_shader`](../../docs/core_catalog/bindings/image.lm2#L57602)
 
-  **Call shape [`sg_destroy_shader`](../../docs/core_catalog/bindings/image.lm2#L57603):**
+  **Call shape [`sg_destroy_shader`](../../docs/core_catalog/bindings/image.lm2#L57602):**
 
   ```lm2
   image.gpu\sokol\sg_destroy_shader(input_shd)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29473) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
+  **Implementation in header:** [sokol_gfx.h:29473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29473) · [LMX adapter: image.lm2:57593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57593)
 
-  Source: [sokol_gfx.h:6306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6306) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
+  Source: [sokol_gfx.h:6306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6306) · [LMX adapter: image.lm2:57593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8dde7e5d47f86f55).
 
@@ -155,17 +155,17 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_fail_shader`](../../docs/core_catalog/bindings/image.lm2#L57608)
+- [`image.gpu\sg_fail_shader`](../../docs/core_catalog/bindings/image.lm2#L57607)
 
-  **Call shape [`sg_fail_shader`](../../docs/core_catalog/bindings/image.lm2#L57608):**
+  **Call shape [`sg_fail_shader`](../../docs/core_catalog/bindings/image.lm2#L57607):**
 
   ```lm2
   image.gpu\sokol\sg_fail_shader(input_shd)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29254) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
+  **Implementation in header:** [sokol_gfx.h:29254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29254) · [LMX adapter: image.lm2:57593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57593)
 
-  Source: [sokol_gfx.h:6418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6418) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
+  Source: [sokol_gfx.h:6418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6418) · [LMX adapter: image.lm2:57593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_28c9d4493e8c0fb7).
 
@@ -173,17 +173,17 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_init_shader`](../../docs/core_catalog/bindings/image.lm2#L55442)
+- [`image.gpu\sg_init_shader`](../../docs/core_catalog/bindings/image.lm2#L55441)
 
-  **Call shape [`sg_init_shader`](../../docs/core_catalog/bindings/image.lm2#L55442):**
+  **Call shape [`sg_init_shader`](../../docs/core_catalog/bindings/image.lm2#L55441):**
 
   ```lm2
   image.gpu\sokol\sg_init_shader(input_shd input_desc)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29083) · [LMX adapter: image.lm2:55436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55436)
+  **Implementation in header:** [sokol_gfx.h:29083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29083) · [LMX adapter: image.lm2:55435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55435)
 
-  Source: [sokol_gfx.h:6406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6406) · [LMX adapter: image.lm2:55436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55436)
+  Source: [sokol_gfx.h:6406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6406) · [LMX adapter: image.lm2:55435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_37749d756578ae63).
 
@@ -191,9 +191,9 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_make_shader`](../../docs/core_catalog/bindings/image.lm2#L56713)
+- [`image.gpu\sg_make_shader`](../../docs/core_catalog/bindings/image.lm2#L56712)
 
-  **Call shape [`sg_make_shader`](../../docs/core_catalog/bindings/image.lm2#L56713):**
+  **Call shape [`sg_make_shader`](../../docs/core_catalog/bindings/image.lm2#L56712):**
 
   ```lm2
   image.gpu\sokol\sg_make_shader(input_desc)
@@ -214,9 +214,9 @@ FrameParameters:
 
   Calling `run` yields a `sg_shader` value that another method of the same input type can receive.
 
-  **Implementation in header:** [sokol_gfx.h:29380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29380) · [LMX adapter: image.lm2:56708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56708)
+  **Implementation in header:** [sokol_gfx.h:29380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29380) · [LMX adapter: image.lm2:56707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56707)
 
-  Source: [sokol_gfx.h:6300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6300) · [LMX adapter: image.lm2:56708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56708)
+  Source: [sokol_gfx.h:6300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6300) · [LMX adapter: image.lm2:56707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_85ba67e1db2b469a).
 
@@ -224,17 +224,17 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_uninit_shader`](../../docs/core_catalog/bindings/image.lm2#L57613)
+- [`image.gpu\sg_uninit_shader`](../../docs/core_catalog/bindings/image.lm2#L57612)
 
-  **Call shape [`sg_uninit_shader`](../../docs/core_catalog/bindings/image.lm2#L57613):**
+  **Call shape [`sg_uninit_shader`](../../docs/core_catalog/bindings/image.lm2#L57612):**
 
   ```lm2
   image.gpu\sokol\sg_uninit_shader(input_shd)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29173) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
+  **Implementation in header:** [sokol_gfx.h:29173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29173) · [LMX adapter: image.lm2:57593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57593)
 
-  Source: [sokol_gfx.h:6412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6412) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
+  Source: [sokol_gfx.h:6412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6412) · [LMX adapter: image.lm2:57593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e33ca8d1e706e454).
 
@@ -255,15 +255,15 @@ FrameParameters:
 | `op`, `arg1`, `arg2`, `arg3` | Shader-assembly extension operation and operand identifiers; Rep selects a component, Mod modifies an operand. |
 | `res` | Destination register and write mask/modifier, color-constant index or resource slot. |
 
-- [`image.gpu\glShaderOp1EXT`](../../docs/core_catalog/bindings/image.lm2#L23296)
+- [`image.gpu\glShaderOp1EXT`](../../docs/core_catalog/bindings/image.lm2#L23295)
 
-  **Call shape [`glShaderOp1EXT`](../../docs/core_catalog/bindings/image.lm2#L23296):**
+  **Call shape [`glShaderOp1EXT`](../../docs/core_catalog/bindings/image.lm2#L23295):**
 
   ```lm2
   image.gpu\sdl\glShaderOp1EXT(input_op input_res input_arg1)
   ```
 
-  Source: [SDL_opengl_glext.h:9290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9290) · [LMX adapter: image.lm2:23288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23288) · [gl.xml:23447](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23447)
+  Source: [SDL_opengl_glext.h:9290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9290) · [LMX adapter: image.lm2:23287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23287) · [gl.xml:23447](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46fed150fa6b3e2c).
 
@@ -271,15 +271,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glShaderOp2EXT`](../../docs/core_catalog/bindings/image.lm2#L23651)
+- [`image.gpu\glShaderOp2EXT`](../../docs/core_catalog/bindings/image.lm2#L23650)
 
-  **Call shape [`glShaderOp2EXT`](../../docs/core_catalog/bindings/image.lm2#L23651):**
+  **Call shape [`glShaderOp2EXT`](../../docs/core_catalog/bindings/image.lm2#L23650):**
 
   ```lm2
   image.gpu\sdl\glShaderOp2EXT(input_op input_res input_arg1 input_arg2)
   ```
 
-  Source: [SDL_opengl_glext.h:9291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9291) · [LMX adapter: image.lm2:23642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23642) · [gl.xml:23453](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23453)
+  Source: [SDL_opengl_glext.h:9291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9291) · [LMX adapter: image.lm2:23641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23641) · [gl.xml:23453](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51e27a8a6bfbccdd).
 
@@ -287,15 +287,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glShaderOp3EXT`](../../docs/core_catalog/bindings/image.lm2#L23666)
+- [`image.gpu\glShaderOp3EXT`](../../docs/core_catalog/bindings/image.lm2#L23665)
 
-  **Call shape [`glShaderOp3EXT`](../../docs/core_catalog/bindings/image.lm2#L23666):**
+  **Call shape [`glShaderOp3EXT`](../../docs/core_catalog/bindings/image.lm2#L23665):**
 
   ```lm2
   image.gpu\sdl\glShaderOp3EXT(input_op input_res input_arg1 input_arg2 input_arg3)
   ```
 
-  Source: [SDL_opengl_glext.h:9292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9292) · [LMX adapter: image.lm2:23656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23656) · [gl.xml:23460](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23460)
+  Source: [SDL_opengl_glext.h:9292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9292) · [LMX adapter: image.lm2:23655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23655) · [gl.xml:23460](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de2ab49a01d0ef90).
 
@@ -303,15 +303,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glShaderStorageBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9403)
+- [`image.gpu\glShaderStorageBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9402)
 
-  **Call shape [`glShaderStorageBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9403):**
+  **Call shape [`glShaderStorageBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9402):**
 
   ```lm2
   image.gpu\sdl\glShaderStorageBlockBinding(input_program input_storageBlockIndex input_storageBlockBinding)
   ```
 
-  Source: [SDL_opengl_glext.h:2791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2791) · [LMX adapter: image.lm2:9396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9396) · [glShaderStorageBlockBinding.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glShaderStorageBlockBinding.xml)
+  Source: [SDL_opengl_glext.h:2791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2791) · [LMX adapter: image.lm2:9395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9395) · [glShaderStorageBlockBinding.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glShaderStorageBlockBinding.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98f027aef250ff03).
 
@@ -319,15 +319,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9468)
+- [`image.gpu\glUniformBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9467)
 
-  **Call shape [`glUniformBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9468):**
+  **Call shape [`glUniformBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9467):**
 
   ```lm2
   image.gpu\sdl\glUniformBlockBinding(input_program input_uniformBlockIndex input_uniformBlockBinding)
   ```
 
-  Source: [SDL_opengl_glext.h:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1676) · [LMX adapter: image.lm2:9460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9460) · [glUniformBlockBinding.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniformBlockBinding.xml)
+  Source: [SDL_opengl_glext.h:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1676) · [LMX adapter: image.lm2:9459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9459) · [glUniformBlockBinding.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniformBlockBinding.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2330d1af67b280ed).
 
@@ -335,15 +335,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUseProgram`](../../docs/core_catalog/bindings/image.lm2#L9442)
+- [`image.gpu\glUseProgram`](../../docs/core_catalog/bindings/image.lm2#L9441)
 
-  **Call shape [`glUseProgram`](../../docs/core_catalog/bindings/image.lm2#L9442):**
+  **Call shape [`glUseProgram`](../../docs/core_catalog/bindings/image.lm2#L9441):**
 
   ```lm2
   image.gpu\sdl\glUseProgram(input_program)
   ```
 
-  Source: [SDL_opengl_glext.h:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1075) · [LMX adapter: image.lm2:9421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9421) · [glUseProgram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUseProgram.xml)
+  Source: [SDL_opengl_glext.h:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1075) · [LMX adapter: image.lm2:9420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9420) · [glUseProgram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUseProgram.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64846c70ade8bb67).
 
@@ -351,15 +351,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUseProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7653)
+- [`image.gpu\glUseProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7652)
 
-  **Call shape [`glUseProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7653):**
+  **Call shape [`glUseProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7652):**
 
   ```lm2
   image.gpu\sdl\glUseProgramObjectARB(input_programObj)
   ```
 
-  Source: [SDL_opengl_glext.h:4459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4459) · [LMX adapter: image.lm2:7643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7643) · [gl.xml:26665](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26665)
+  Source: [SDL_opengl_glext.h:4459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4459) · [LMX adapter: image.lm2:7642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7642) · [gl.xml:26665](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26665)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0a24599f0281b031).
 
@@ -367,15 +367,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUseProgramStages`](../../docs/core_catalog/bindings/image.lm2#L29980)
+- [`image.gpu\glUseProgramStages`](../../docs/core_catalog/bindings/image.lm2#L29979)
 
-  **Call shape [`glUseProgramStages`](../../docs/core_catalog/bindings/image.lm2#L29980):**
+  **Call shape [`glUseProgramStages`](../../docs/core_catalog/bindings/image.lm2#L29979):**
 
   ```lm2
   image.gpu\sdl\glUseProgramStages(input_pipeline input_stages input_program)
   ```
 
-  Source: [SDL_opengl_glext.h:2238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2238) · [LMX adapter: image.lm2:29971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29971) · [glUseProgramStages.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUseProgramStages.xml)
+  Source: [SDL_opengl_glext.h:2238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2238) · [LMX adapter: image.lm2:29970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29970) · [glUseProgramStages.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUseProgramStages.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2de73d4c0614ef89).
 
@@ -383,15 +383,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUseProgramStagesEXT`](../../docs/core_catalog/bindings/image.lm2#L29993)
+- [`image.gpu\glUseProgramStagesEXT`](../../docs/core_catalog/bindings/image.lm2#L29992)
 
-  **Call shape [`glUseProgramStagesEXT`](../../docs/core_catalog/bindings/image.lm2#L29993):**
+  **Call shape [`glUseProgramStagesEXT`](../../docs/core_catalog/bindings/image.lm2#L29992):**
 
   ```lm2
   image.gpu\sdl\glUseProgramStagesEXT(input_pipeline input_stages input_program)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:1930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1930) · [LMX adapter: image.lm2:29984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29984) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengles2_gl2ext.h:1930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1930) · [LMX adapter: image.lm2:29983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29983) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_edb4097e6287df72).
 
@@ -399,15 +399,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUseShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L22610)
+- [`image.gpu\glUseShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L22609)
 
-  **Call shape [`glUseShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L22610):**
+  **Call shape [`glUseShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L22609):**
 
   ```lm2
   image.gpu\sdl\glUseShaderProgramEXT(input_type input_program)
   ```
 
-  Source: [SDL_opengl_glext.h:8433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8433) · [LMX adapter: image.lm2:22603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22603) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:8433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8433) · [LMX adapter: image.lm2:22602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22602) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69238087e58ca790).
 
@@ -415,9 +415,9 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glValidateProgram`](../../docs/core_catalog/bindings/image.lm2#L9447)
+- [`image.gpu\glValidateProgram`](../../docs/core_catalog/bindings/image.lm2#L9446)
 
-  **Call shape [`glValidateProgram`](../../docs/core_catalog/bindings/image.lm2#L9447):**
+  **Call shape [`glValidateProgram`](../../docs/core_catalog/bindings/image.lm2#L9446):**
 
   ```lm2
   image.gpu\sdl\glValidateProgram(input_program)
@@ -436,7 +436,7 @@ FrameParameters:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1095) · [LMX adapter: image.lm2:9421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9421) · [glValidateProgram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glValidateProgram.xml)
+  Source: [SDL_opengl_glext.h:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1095) · [LMX adapter: image.lm2:9420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9420) · [glValidateProgram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glValidateProgram.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_27615fe3ed2792e6).
 
@@ -444,15 +444,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glValidateProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7658)
+- [`image.gpu\glValidateProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7657)
 
-  **Call shape [`glValidateProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7658):**
+  **Call shape [`glValidateProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7657):**
 
   ```lm2
   image.gpu\sdl\glValidateProgramARB(input_programObj)
   ```
 
-  Source: [SDL_opengl_glext.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4460) · [LMX adapter: image.lm2:7643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7643) · [gl.xml:26752](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26752)
+  Source: [SDL_opengl_glext.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4460) · [LMX adapter: image.lm2:7642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7642) · [gl.xml:26752](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26752)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b6818379f44cd78).
 
@@ -460,15 +460,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glValidateProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9353)
+- [`image.gpu\glValidateProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9352)
 
-  **Call shape [`glValidateProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9353):**
+  **Call shape [`glValidateProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9352):**
 
   ```lm2
   image.gpu\sdl\glValidateProgramPipeline(input_pipeline)
   ```
 
-  Source: [SDL_opengl_glext.h:2296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2296) · [LMX adapter: image.lm2:9343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9343) · [glValidateProgramPipeline.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glValidateProgramPipeline.xml)
+  Source: [SDL_opengl_glext.h:2296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2296) · [LMX adapter: image.lm2:9342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9342) · [glValidateProgramPipeline.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glValidateProgramPipeline.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ffee6a45b8d20c3).
 
@@ -476,15 +476,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glValidateProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9376)
+- [`image.gpu\glValidateProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9375)
 
-  **Call shape [`glValidateProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9376):**
+  **Call shape [`glValidateProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9375):**
 
   ```lm2
   image.gpu\sdl\glValidateProgramPipelineEXT(input_pipeline)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1931) · [LMX adapter: image.lm2:9366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9366) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengles2_gl2ext.h:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1931) · [LMX adapter: image.lm2:9365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9365) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_705c842f45e7afff).
 
@@ -503,15 +503,15 @@ FrameParameters:
 | `program`, `location` | Program and location of a matrix or matrix-array start. |
 | `count`, `value` | Matrix count and contiguous components. In MatrixCxR, C is the column count and R the row count. |
 
-- [`image.gpu\glProgramUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L36853)
+- [`image.gpu\glProgramUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L36852)
 
-  **Call shape [`glProgramUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L36853):**
+  **Call shape [`glProgramUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L36852):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2dv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2281) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2281) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9141a6745e31abe2).
 
@@ -519,15 +519,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36862)
+- [`image.gpu\glProgramUniformMatrix2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36861)
 
-  **Call shape [`glProgramUniformMatrix2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36862):**
+  **Call shape [`glProgramUniformMatrix2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36861):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7586) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7586) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dfec1c9dc32df5c4).
 
@@ -535,15 +535,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L37027)
+- [`image.gpu\glProgramUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L37026)
 
-  **Call shape [`glProgramUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L37027):**
+  **Call shape [`glProgramUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L37026):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2fv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2278) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2278) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fa68c3409d2680a).
 
@@ -551,15 +551,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37039)
+- [`image.gpu\glProgramUniformMatrix2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37038)
 
-  **Call shape [`glProgramUniformMatrix2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37039):**
+  **Call shape [`glProgramUniformMatrix2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37038):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7480) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7480) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_402b6872a11b66f2).
 
@@ -567,15 +567,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L36871)
+- [`image.gpu\glProgramUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L36870)
 
-  **Call shape [`glProgramUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L36871):**
+  **Call shape [`glProgramUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L36870):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2x3dv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2290) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2290) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a6f60f7e33b3089).
 
@@ -583,15 +583,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36880)
+- [`image.gpu\glProgramUniformMatrix2x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36879)
 
-  **Call shape [`glProgramUniformMatrix2x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36880):**
+  **Call shape [`glProgramUniformMatrix2x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36879):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2x3dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7589) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7589) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7bb60b581f4f7c25).
 
@@ -599,15 +599,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L37051)
+- [`image.gpu\glProgramUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L37050)
 
-  **Call shape [`glProgramUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L37051):**
+  **Call shape [`glProgramUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L37050):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2x3fv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2284) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2284) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d86bc60a2c6a42e6).
 
@@ -615,15 +615,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37063)
+- [`image.gpu\glProgramUniformMatrix2x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37062)
 
-  **Call shape [`glProgramUniformMatrix2x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37063):**
+  **Call shape [`glProgramUniformMatrix2x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37062):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2x3fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7483) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7483) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3036c7c8d4842f5f).
 
@@ -631,15 +631,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L36889)
+- [`image.gpu\glProgramUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L36888)
 
-  **Call shape [`glProgramUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L36889):**
+  **Call shape [`glProgramUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L36888):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2x4dv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2292) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2292) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7427b743a6ef2aef).
 
@@ -647,15 +647,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36898)
+- [`image.gpu\glProgramUniformMatrix2x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36897)
 
-  **Call shape [`glProgramUniformMatrix2x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36898):**
+  **Call shape [`glProgramUniformMatrix2x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36897):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2x4dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7590) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7590) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4bc3129748295cd8).
 
@@ -663,15 +663,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L37075)
+- [`image.gpu\glProgramUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L37074)
 
-  **Call shape [`glProgramUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L37075):**
+  **Call shape [`glProgramUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L37074):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2x4fv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2286) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2286) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7f8f9e257017947).
 
@@ -679,15 +679,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix2x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37087)
+- [`image.gpu\glProgramUniformMatrix2x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37086)
 
-  **Call shape [`glProgramUniformMatrix2x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37087):**
+  **Call shape [`glProgramUniformMatrix2x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37086):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix2x4fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7485) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7485) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e724a4f2c6b46413).
 
@@ -695,15 +695,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L36907)
+- [`image.gpu\glProgramUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L36906)
 
-  **Call shape [`glProgramUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L36907):**
+  **Call shape [`glProgramUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L36906):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3dv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2282) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2282) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_535300a229a2b42e).
 
@@ -711,15 +711,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36916)
+- [`image.gpu\glProgramUniformMatrix3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36915)
 
-  **Call shape [`glProgramUniformMatrix3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36916):**
+  **Call shape [`glProgramUniformMatrix3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36915):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7587) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7587) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_454e092234c21502).
 
@@ -727,15 +727,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L37099)
+- [`image.gpu\glProgramUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L37098)
 
-  **Call shape [`glProgramUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L37099):**
+  **Call shape [`glProgramUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L37098):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3fv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2279) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2279) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a36380775b0ccf9).
 
@@ -743,15 +743,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37111)
+- [`image.gpu\glProgramUniformMatrix3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37110)
 
-  **Call shape [`glProgramUniformMatrix3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37111):**
+  **Call shape [`glProgramUniformMatrix3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37110):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7481) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7481) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fcb247b814486909).
 
@@ -759,15 +759,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L36925)
+- [`image.gpu\glProgramUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L36924)
 
-  **Call shape [`glProgramUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L36925):**
+  **Call shape [`glProgramUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L36924):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3x2dv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2291) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2291) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_955532e7eb3cd99e).
 
@@ -775,15 +775,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36934)
+- [`image.gpu\glProgramUniformMatrix3x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36933)
 
-  **Call shape [`glProgramUniformMatrix3x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36934):**
+  **Call shape [`glProgramUniformMatrix3x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36933):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3x2dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7591) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7591) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1cd6b12b5f30e317).
 
@@ -791,15 +791,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L37123)
+- [`image.gpu\glProgramUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L37122)
 
-  **Call shape [`glProgramUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L37123):**
+  **Call shape [`glProgramUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L37122):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3x2fv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2285) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2285) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aac420e29c7974e4).
 
@@ -807,15 +807,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37135)
+- [`image.gpu\glProgramUniformMatrix3x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37134)
 
-  **Call shape [`glProgramUniformMatrix3x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37135):**
+  **Call shape [`glProgramUniformMatrix3x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37134):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3x2fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7484) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7484) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fd48e0bbe9355572).
 
@@ -823,15 +823,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L36943)
+- [`image.gpu\glProgramUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L36942)
 
-  **Call shape [`glProgramUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L36943):**
+  **Call shape [`glProgramUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L36942):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3x4dv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2294) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2294) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a739bf3fc5f544f).
 
@@ -839,15 +839,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36952)
+- [`image.gpu\glProgramUniformMatrix3x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36951)
 
-  **Call shape [`glProgramUniformMatrix3x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36952):**
+  **Call shape [`glProgramUniformMatrix3x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36951):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3x4dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7592) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7592) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e34ae1cc8fc65f98).
 
@@ -855,15 +855,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L37147)
+- [`image.gpu\glProgramUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L37146)
 
-  **Call shape [`glProgramUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L37147):**
+  **Call shape [`glProgramUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L37146):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3x4fv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2288) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2288) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_45c9735ba5ce5651).
 
@@ -871,15 +871,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix3x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37159)
+- [`image.gpu\glProgramUniformMatrix3x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37158)
 
-  **Call shape [`glProgramUniformMatrix3x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37159):**
+  **Call shape [`glProgramUniformMatrix3x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37158):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix3x4fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7487) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7487) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a4c6e199f0d2188).
 
@@ -887,15 +887,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L36961)
+- [`image.gpu\glProgramUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L36960)
 
-  **Call shape [`glProgramUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L36961):**
+  **Call shape [`glProgramUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L36960):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4dv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2283) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2283) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6411f6b9d9b0e777).
 
@@ -903,15 +903,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36970)
+- [`image.gpu\glProgramUniformMatrix4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36969)
 
-  **Call shape [`glProgramUniformMatrix4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36970):**
+  **Call shape [`glProgramUniformMatrix4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36969):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7588) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7588) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d51509084fe80ee5).
 
@@ -919,15 +919,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L37171)
+- [`image.gpu\glProgramUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L37170)
 
-  **Call shape [`glProgramUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L37171):**
+  **Call shape [`glProgramUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L37170):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4fv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2280) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2280) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95f6b1a46deaed90).
 
@@ -935,15 +935,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37183)
+- [`image.gpu\glProgramUniformMatrix4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37182)
 
-  **Call shape [`glProgramUniformMatrix4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37183):**
+  **Call shape [`glProgramUniformMatrix4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37182):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7482) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7482) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_827765199d332483).
 
@@ -951,15 +951,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L36979)
+- [`image.gpu\glProgramUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L36978)
 
-  **Call shape [`glProgramUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L36979):**
+  **Call shape [`glProgramUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L36978):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4x2dv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2293) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2293) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_40a2b5d3f6795f97).
 
@@ -967,15 +967,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36988)
+- [`image.gpu\glProgramUniformMatrix4x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36987)
 
-  **Call shape [`glProgramUniformMatrix4x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36988):**
+  **Call shape [`glProgramUniformMatrix4x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36987):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4x2dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7593) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7593) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f14a6cc6d367550f).
 
@@ -983,15 +983,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L37195)
+- [`image.gpu\glProgramUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L37194)
 
-  **Call shape [`glProgramUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L37195):**
+  **Call shape [`glProgramUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L37194):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4x2fv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2287) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2287) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_166012bb7f5b16a1).
 
@@ -999,15 +999,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37207)
+- [`image.gpu\glProgramUniformMatrix4x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37206)
 
-  **Call shape [`glProgramUniformMatrix4x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37207):**
+  **Call shape [`glProgramUniformMatrix4x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37206):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4x2fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7486) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7486) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5320672310de0ee1).
 
@@ -1015,15 +1015,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L36997)
+- [`image.gpu\glProgramUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L36996)
 
-  **Call shape [`glProgramUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L36997):**
+  **Call shape [`glProgramUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L36996):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4x3dv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2295) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2295) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a28396caa9bb6ab7).
 
@@ -1031,15 +1031,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37006)
+- [`image.gpu\glProgramUniformMatrix4x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37005)
 
-  **Call shape [`glProgramUniformMatrix4x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37006):**
+  **Call shape [`glProgramUniformMatrix4x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37005):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4x3dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7594) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7594) · [LMX adapter: image.lm2:36839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36839) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f66d10fd764bb31c).
 
@@ -1047,15 +1047,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L37219)
+- [`image.gpu\glProgramUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L37218)
 
-  **Call shape [`glProgramUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L37219):**
+  **Call shape [`glProgramUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L37218):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4x3fv(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2289) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2289) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6921f9c90e623556).
 
@@ -1063,15 +1063,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformMatrix4x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37231)
+- [`image.gpu\glProgramUniformMatrix4x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37230)
 
-  **Call shape [`glProgramUniformMatrix4x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37231):**
+  **Call shape [`glProgramUniformMatrix4x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37230):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformMatrix4x3fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7488) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7488) · [LMX adapter: image.lm2:37010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37010) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80e1d10b9b9bfa32).
 
@@ -1079,9 +1079,9 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L27174)
+- [`image.gpu\glUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L27173)
 
-  **Call shape [`glUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L27174):**
+  **Call shape [`glUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L27173):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix2dv(input_location input_count input_transpose input_value)
@@ -1100,7 +1100,7 @@ FrameParameters:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2070) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2070) · [LMX adapter: image.lm2:27162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27162) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12f13f4f35bd91f9).
 
@@ -1108,15 +1108,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L27257)
+- [`image.gpu\glUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L27256)
 
-  **Call shape [`glUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L27257):**
+  **Call shape [`glUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L27256):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix2fv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1092) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1092) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_419285d58dfbea65).
 
@@ -1124,15 +1124,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27268)
+- [`image.gpu\glUniformMatrix2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27267)
 
-  **Call shape [`glUniformMatrix2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27268):**
+  **Call shape [`glUniformMatrix2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27267):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix2fvARB(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4477) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4477) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57e6da802c16ce07).
 
@@ -1140,15 +1140,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L27182)
+- [`image.gpu\glUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L27181)
 
-  **Call shape [`glUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L27182):**
+  **Call shape [`glUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L27181):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix2x3dv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2073) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2073) · [LMX adapter: image.lm2:27162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27162) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bc393402d723ee19).
 
@@ -1156,15 +1156,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L27279)
+- [`image.gpu\glUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L27278)
 
-  **Call shape [`glUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L27279):**
+  **Call shape [`glUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L27278):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix2x3fv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1168) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1168) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ea55814da505b8b).
 
@@ -1172,15 +1172,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix2x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27396)
+- [`image.gpu\glUniformMatrix2x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27395)
 
-  **Call shape [`glUniformMatrix2x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27396):**
+  **Call shape [`glUniformMatrix2x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27395):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix2x3fvNV(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:3180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3180) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengles2_gl2ext.h:3180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3180) · [LMX adapter: image.lm2:27381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27381) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cbce0933b7c4958a).
 
@@ -1188,15 +1188,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L27190)
+- [`image.gpu\glUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L27189)
 
-  **Call shape [`glUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L27190):**
+  **Call shape [`glUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L27189):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix2x4dv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2074) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2074) · [LMX adapter: image.lm2:27162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27162) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_feb28563b6141012).
 
@@ -1204,15 +1204,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L27290)
+- [`image.gpu\glUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L27289)
 
-  **Call shape [`glUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L27290):**
+  **Call shape [`glUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L27289):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix2x4fv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1170) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1170) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b8f0065a62899f9).
 
@@ -1220,15 +1220,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix2x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27407)
+- [`image.gpu\glUniformMatrix2x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27406)
 
-  **Call shape [`glUniformMatrix2x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27407):**
+  **Call shape [`glUniformMatrix2x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27406):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix2x4fvNV(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:3182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3182) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengles2_gl2ext.h:3182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3182) · [LMX adapter: image.lm2:27381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27381) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55b5832b56179f57).
 
@@ -1236,15 +1236,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L27198)
+- [`image.gpu\glUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L27197)
 
-  **Call shape [`glUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L27198):**
+  **Call shape [`glUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L27197):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix3dv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2071) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2071) · [LMX adapter: image.lm2:27162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27162) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b0ffea8ce40686).
 
@@ -1252,15 +1252,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L27301)
+- [`image.gpu\glUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L27300)
 
-  **Call shape [`glUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L27301):**
+  **Call shape [`glUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L27300):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix3fv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1093) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1093) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e12779c7ddded86).
 
@@ -1268,15 +1268,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27312)
+- [`image.gpu\glUniformMatrix3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27311)
 
-  **Call shape [`glUniformMatrix3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27312):**
+  **Call shape [`glUniformMatrix3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27311):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix3fvARB(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4478) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4478) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dd6bc5135392637f).
 
@@ -1284,15 +1284,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L27206)
+- [`image.gpu\glUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L27205)
 
-  **Call shape [`glUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L27206):**
+  **Call shape [`glUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L27205):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix3x2dv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2075) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2075) · [LMX adapter: image.lm2:27162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27162) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3ef24df668e0f6c2).
 
@@ -1300,15 +1300,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L27323)
+- [`image.gpu\glUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L27322)
 
-  **Call shape [`glUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L27323):**
+  **Call shape [`glUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L27322):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix3x2fv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1169) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1169) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf100c09f6eb1c5c).
 
@@ -1316,15 +1316,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix3x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27418)
+- [`image.gpu\glUniformMatrix3x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27417)
 
-  **Call shape [`glUniformMatrix3x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27418):**
+  **Call shape [`glUniformMatrix3x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27417):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix3x2fvNV(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:3181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3181) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengles2_gl2ext.h:3181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3181) · [LMX adapter: image.lm2:27381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27381) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81a3782853d669fd).
 
@@ -1332,15 +1332,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L27214)
+- [`image.gpu\glUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L27213)
 
-  **Call shape [`glUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L27214):**
+  **Call shape [`glUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L27213):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix3x4dv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2076) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2076) · [LMX adapter: image.lm2:27162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27162) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_41be6a5cb437d3b0).
 
@@ -1348,15 +1348,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L27334)
+- [`image.gpu\glUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L27333)
 
-  **Call shape [`glUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L27334):**
+  **Call shape [`glUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L27333):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix3x4fv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1172) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1172) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_71e99335fb934c02).
 
@@ -1364,15 +1364,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix3x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27429)
+- [`image.gpu\glUniformMatrix3x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27428)
 
-  **Call shape [`glUniformMatrix3x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27429):**
+  **Call shape [`glUniformMatrix3x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27428):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix3x4fvNV(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:3184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3184) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengles2_gl2ext.h:3184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3184) · [LMX adapter: image.lm2:27381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27381) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6eee38a300146b2c).
 
@@ -1380,15 +1380,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L27222)
+- [`image.gpu\glUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L27221)
 
-  **Call shape [`glUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L27222):**
+  **Call shape [`glUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L27221):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix4dv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2072) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2072) · [LMX adapter: image.lm2:27162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27162) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_41c370790a451845).
 
@@ -1396,15 +1396,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L27345)
+- [`image.gpu\glUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L27344)
 
-  **Call shape [`glUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L27345):**
+  **Call shape [`glUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L27344):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix4fv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1094) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1094) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c4d65d37b670185).
 
@@ -1412,15 +1412,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27356)
+- [`image.gpu\glUniformMatrix4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27355)
 
-  **Call shape [`glUniformMatrix4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27356):**
+  **Call shape [`glUniformMatrix4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27355):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix4fvARB(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4479) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4479) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4fa8ea0264ebab08).
 
@@ -1428,15 +1428,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L27230)
+- [`image.gpu\glUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L27229)
 
-  **Call shape [`glUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L27230):**
+  **Call shape [`glUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L27229):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix4x2dv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2077) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2077) · [LMX adapter: image.lm2:27162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27162) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0232658d0fb5b834).
 
@@ -1444,15 +1444,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L27367)
+- [`image.gpu\glUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L27366)
 
-  **Call shape [`glUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L27367):**
+  **Call shape [`glUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L27366):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix4x2fv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1171) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1171) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5d03e580caa24e97).
 
@@ -1460,15 +1460,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix4x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27440)
+- [`image.gpu\glUniformMatrix4x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27439)
 
-  **Call shape [`glUniformMatrix4x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27440):**
+  **Call shape [`glUniformMatrix4x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27439):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix4x2fvNV(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:3183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3183) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengles2_gl2ext.h:3183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3183) · [LMX adapter: image.lm2:27381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27381) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc6465d021881c26).
 
@@ -1476,15 +1476,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L27238)
+- [`image.gpu\glUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L27237)
 
-  **Call shape [`glUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L27238):**
+  **Call shape [`glUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L27237):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix4x3dv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2078) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2078) · [LMX adapter: image.lm2:27162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27162) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a93011d5acf0dafb).
 
@@ -1492,15 +1492,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L27378)
+- [`image.gpu\glUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L27377)
 
-  **Call shape [`glUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L27378):**
+  **Call shape [`glUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L27377):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix4x3fv(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1173) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1173) · [LMX adapter: image.lm2:27242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27242) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b5bf5b1737c8580f).
 
@@ -1508,15 +1508,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformMatrix4x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27451)
+- [`image.gpu\glUniformMatrix4x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27450)
 
-  **Call shape [`glUniformMatrix4x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27451):**
+  **Call shape [`glUniformMatrix4x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27450):**
 
   ```lm2
   image.gpu\sdl\glUniformMatrix4x3fvNV(input_location input_count input_transpose input_value)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:3185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3185) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengles2_gl2ext.h:3185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3185) · [LMX adapter: image.lm2:27381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27381) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b00f6678073e9e55).
 
@@ -1537,15 +1537,15 @@ FrameParameters:
 | `cb`, `ub_slot`, `data`, `buffer` | Command buffer, uniform-block slot and supplied data block. length bounds copied data in bytes. |
 | `shadertype`, `indices` | Shader stage and subroutine-index array for its uniform locations. |
 
-- [`image.gpu\glProgramUniform3f`](../../docs/core_catalog/bindings/image.lm2#L36077)
+- [`image.gpu\glProgramUniform3f`](../../docs/core_catalog/bindings/image.lm2#L36076)
 
-  **Call shape [`glProgramUniform3f`](../../docs/core_catalog/bindings/image.lm2#L36077):**
+  **Call shape [`glProgramUniform3f`](../../docs/core_catalog/bindings/image.lm2#L36076):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3f(input_program input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2264) · [LMX adapter: image.lm2:36066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36066) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2264) · [LMX adapter: image.lm2:36065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36065) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37f7e3704a740ebc).
 
@@ -1553,15 +1553,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3fEXT`](../../docs/core_catalog/bindings/image.lm2#L36086)
+- [`image.gpu\glProgramUniform3fEXT`](../../docs/core_catalog/bindings/image.lm2#L36085)
 
-  **Call shape [`glProgramUniform3fEXT`](../../docs/core_catalog/bindings/image.lm2#L36086):**
+  **Call shape [`glProgramUniform3fEXT`](../../docs/core_catalog/bindings/image.lm2#L36085):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3fEXT(input_program input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:7466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7466) · [LMX adapter: image.lm2:36066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36066) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7466) · [LMX adapter: image.lm2:36065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36065) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57c5978d946d687d).
 
@@ -1569,15 +1569,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L37568)
+- [`image.gpu\glProgramUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L37567)
 
-  **Call shape [`glProgramUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L37568):**
+  **Call shape [`glProgramUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L37567):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3fv(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2265) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2265) · [LMX adapter: image.lm2:37514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37514) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3ddd30392878e603).
 
@@ -1585,15 +1585,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37578)
+- [`image.gpu\glProgramUniform3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37577)
 
-  **Call shape [`glProgramUniform3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37578):**
+  **Call shape [`glProgramUniform3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37577):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3fvEXT(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7474) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7474) · [LMX adapter: image.lm2:37514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37514) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cbd493a9516d82e1).
 
@@ -1601,15 +1601,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3i`](../../docs/core_catalog/bindings/image.lm2#L36357)
+- [`image.gpu\glProgramUniform3i`](../../docs/core_catalog/bindings/image.lm2#L36356)
 
-  **Call shape [`glProgramUniform3i`](../../docs/core_catalog/bindings/image.lm2#L36357):**
+  **Call shape [`glProgramUniform3i`](../../docs/core_catalog/bindings/image.lm2#L36356):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3i(input_program input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:2262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2262) · [LMX adapter: image.lm2:36347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36347) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2262) · [LMX adapter: image.lm2:36346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36346) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90160557467ba305).
 
@@ -1617,15 +1617,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36259)
+- [`image.gpu\glProgramUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36258)
 
-  **Call shape [`glProgramUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36259):**
+  **Call shape [`glProgramUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36258):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3i64ARB(input_program input_location input_x input_y input_z)
   ```
 
-  Source: [SDL_opengl_glext.h:3752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3752) · [LMX adapter: image.lm2:36248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36248) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3752) · [LMX adapter: image.lm2:36247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36247) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06f56cbef6110f5a).
 
@@ -1633,15 +1633,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L36211)
+- [`image.gpu\glProgramUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L36210)
 
-  **Call shape [`glProgramUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L36211):**
+  **Call shape [`glProgramUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L36210):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3i64NV(input_program input_location input_x input_y input_z)
   ```
 
-  Source: [SDL_opengl_glext.h:5885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5885) · [LMX adapter: image.lm2:36200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36200) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5885) · [LMX adapter: image.lm2:36199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36199) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_271f4a2f11d32aef).
 
@@ -1649,15 +1649,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37718)
+- [`image.gpu\glProgramUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37717)
 
-  **Call shape [`glProgramUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37718):**
+  **Call shape [`glProgramUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37717):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3i64vARB(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3756) · [LMX adapter: image.lm2:37691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37691) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3756) · [LMX adapter: image.lm2:37690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37690) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a251af5ba280e56).
 
@@ -1665,15 +1665,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37758)
+- [`image.gpu\glProgramUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37757)
 
-  **Call shape [`glProgramUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37758):**
+  **Call shape [`glProgramUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37757):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3i64vNV(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5889) · [LMX adapter: image.lm2:37731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37731) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5889) · [LMX adapter: image.lm2:37730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37730) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_416a6f479e0e2352).
 
@@ -1681,15 +1681,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3iEXT`](../../docs/core_catalog/bindings/image.lm2#L36366)
+- [`image.gpu\glProgramUniform3iEXT`](../../docs/core_catalog/bindings/image.lm2#L36365)
 
-  **Call shape [`glProgramUniform3iEXT`](../../docs/core_catalog/bindings/image.lm2#L36366):**
+  **Call shape [`glProgramUniform3iEXT`](../../docs/core_catalog/bindings/image.lm2#L36365):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3iEXT(input_program input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:7470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7470) · [LMX adapter: image.lm2:36347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36347) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7470) · [LMX adapter: image.lm2:36346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36346) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0ceadd63f38ef55).
 
@@ -1697,15 +1697,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L37656)
+- [`image.gpu\glProgramUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L37655)
 
-  **Call shape [`glProgramUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L37656):**
+  **Call shape [`glProgramUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L37655):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3iv(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2263) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2263) · [LMX adapter: image.lm2:37602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37602) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4cfcad4663c3f70a).
 
@@ -1713,15 +1713,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37666)
+- [`image.gpu\glProgramUniform3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37665)
 
-  **Call shape [`glProgramUniform3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37666):**
+  **Call shape [`glProgramUniform3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37665):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3ivEXT(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7478) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7478) · [LMX adapter: image.lm2:37602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37602) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9407d0069586a79f).
 
@@ -1729,15 +1729,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L38252)
+- [`image.gpu\glProgramUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L38251)
 
-  **Call shape [`glProgramUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L38252):**
+  **Call shape [`glProgramUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L38251):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3ui(input_program input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2268) · [LMX adapter: image.lm2:38241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38241) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2268) · [LMX adapter: image.lm2:38240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38240) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39e8d3481a2f5255).
 
@@ -1745,15 +1745,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38180)
+- [`image.gpu\glProgramUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38179)
 
-  **Call shape [`glProgramUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38180):**
+  **Call shape [`glProgramUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38179):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3ui64ARB(input_program input_location input_x input_y input_z)
   ```
 
-  Source: [SDL_opengl_glext.h:3760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3760) · [LMX adapter: image.lm2:38169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38169) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3760) · [LMX adapter: image.lm2:38168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38168) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f1a9687f9f6bfb9).
 
@@ -1761,15 +1761,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38132)
+- [`image.gpu\glProgramUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38131)
 
-  **Call shape [`glProgramUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38132):**
+  **Call shape [`glProgramUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38131):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3ui64NV(input_program input_location input_x input_y input_z)
   ```
 
-  Source: [SDL_opengl_glext.h:5893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5893) · [LMX adapter: image.lm2:38121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38121) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5893) · [LMX adapter: image.lm2:38120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38120) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0532803ce3302899).
 
@@ -1777,15 +1777,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37886)
+- [`image.gpu\glProgramUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37885)
 
-  **Call shape [`glProgramUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37886):**
+  **Call shape [`glProgramUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37885):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3ui64vARB(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3764) · [LMX adapter: image.lm2:37859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3764) · [LMX adapter: image.lm2:37858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37858) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe57dab130578863).
 
@@ -1793,15 +1793,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37964)
+- [`image.gpu\glProgramUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37963)
 
-  **Call shape [`glProgramUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37964):**
+  **Call shape [`glProgramUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37963):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3ui64vNV(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5897) · [LMX adapter: image.lm2:37937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37937) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5897) · [LMX adapter: image.lm2:37936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37936) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fec63a731386fb09).
 
@@ -1809,15 +1809,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38261)
+- [`image.gpu\glProgramUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38260)
 
-  **Call shape [`glProgramUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38261):**
+  **Call shape [`glProgramUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38260):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3uiEXT(input_program input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:7501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7501) · [LMX adapter: image.lm2:38241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38241) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7501) · [LMX adapter: image.lm2:38240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38240) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0d66edaffffa4281).
 
@@ -1825,15 +1825,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L37824)
+- [`image.gpu\glProgramUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L37823)
 
-  **Call shape [`glProgramUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L37824):**
+  **Call shape [`glProgramUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L37823):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3uiv(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2269) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2269) · [LMX adapter: image.lm2:37770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37770) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e4c1b6a3a86d289).
 
@@ -1841,15 +1841,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37834)
+- [`image.gpu\glProgramUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37833)
 
-  **Call shape [`glProgramUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37834):**
+  **Call shape [`glProgramUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37833):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform3uivEXT(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7505) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7505) · [LMX adapter: image.lm2:37770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37770) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b315a1425dba8a4).
 
@@ -1857,15 +1857,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4d`](../../docs/core_catalog/bindings/image.lm2#L35620)
+- [`image.gpu\glProgramUniform4d`](../../docs/core_catalog/bindings/image.lm2#L35619)
 
-  **Call shape [`glProgramUniform4d`](../../docs/core_catalog/bindings/image.lm2#L35620):**
+  **Call shape [`glProgramUniform4d`](../../docs/core_catalog/bindings/image.lm2#L35619):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4d(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:2274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2274) · [LMX adapter: image.lm2:35608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35608) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2274) · [LMX adapter: image.lm2:35607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35607) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_984c675af405f7ea).
 
@@ -1873,15 +1873,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4dEXT`](../../docs/core_catalog/bindings/image.lm2#L35636)
+- [`image.gpu\glProgramUniform4dEXT`](../../docs/core_catalog/bindings/image.lm2#L35635)
 
-  **Call shape [`glProgramUniform4dEXT`](../../docs/core_catalog/bindings/image.lm2#L35636):**
+  **Call shape [`glProgramUniform4dEXT`](../../docs/core_catalog/bindings/image.lm2#L35635):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4dEXT(input_program input_location input_x input_y input_z input_w)
   ```
 
-  Source: [SDL_opengl_glext.h:7581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7581) · [LMX adapter: image.lm2:35624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35624) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7581) · [LMX adapter: image.lm2:35623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35623) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_481cfad1056e26cd).
 
@@ -1889,15 +1889,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L37502)
+- [`image.gpu\glProgramUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L37501)
 
-  **Call shape [`glProgramUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L37502):**
+  **Call shape [`glProgramUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L37501):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4dv(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2275) · [LMX adapter: image.lm2:37443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37443) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2275) · [LMX adapter: image.lm2:37442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37442) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7904656d384e6152).
 
@@ -1905,15 +1905,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37510)
+- [`image.gpu\glProgramUniform4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37509)
 
-  **Call shape [`glProgramUniform4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37510):**
+  **Call shape [`glProgramUniform4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37509):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4dvEXT(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7585) · [LMX adapter: image.lm2:37443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37443) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7585) · [LMX adapter: image.lm2:37442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37442) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a8bd40ec7340e33d).
 
@@ -1921,15 +1921,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4f`](../../docs/core_catalog/bindings/image.lm2#L36103)
+- [`image.gpu\glProgramUniform4f`](../../docs/core_catalog/bindings/image.lm2#L36102)
 
-  **Call shape [`glProgramUniform4f`](../../docs/core_catalog/bindings/image.lm2#L36103):**
+  **Call shape [`glProgramUniform4f`](../../docs/core_catalog/bindings/image.lm2#L36102):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4f(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2272) · [LMX adapter: image.lm2:36091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36091) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2272) · [LMX adapter: image.lm2:36090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36090) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f83eda5d8eaf5014).
 
@@ -1937,15 +1937,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4fEXT`](../../docs/core_catalog/bindings/image.lm2#L36113)
+- [`image.gpu\glProgramUniform4fEXT`](../../docs/core_catalog/bindings/image.lm2#L36112)
 
-  **Call shape [`glProgramUniform4fEXT`](../../docs/core_catalog/bindings/image.lm2#L36113):**
+  **Call shape [`glProgramUniform4fEXT`](../../docs/core_catalog/bindings/image.lm2#L36112):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4fEXT(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:7467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7467) · [LMX adapter: image.lm2:36091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36091) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7467) · [LMX adapter: image.lm2:36090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36090) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_000e12a0ab051b57).
 
@@ -1953,15 +1953,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L37588)
+- [`image.gpu\glProgramUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L37587)
 
-  **Call shape [`glProgramUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L37588):**
+  **Call shape [`glProgramUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L37587):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4fv(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2273) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2273) · [LMX adapter: image.lm2:37514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37514) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c53a2b7c1cffbfb).
 
@@ -1969,15 +1969,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37598)
+- [`image.gpu\glProgramUniform4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37597)
 
-  **Call shape [`glProgramUniform4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37598):**
+  **Call shape [`glProgramUniform4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37597):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4fvEXT(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7475) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7475) · [LMX adapter: image.lm2:37514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37514) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c1e3a685c5ff04a).
 
@@ -1985,15 +1985,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4i`](../../docs/core_catalog/bindings/image.lm2#L36382)
+- [`image.gpu\glProgramUniform4i`](../../docs/core_catalog/bindings/image.lm2#L36381)
 
-  **Call shape [`glProgramUniform4i`](../../docs/core_catalog/bindings/image.lm2#L36382):**
+  **Call shape [`glProgramUniform4i`](../../docs/core_catalog/bindings/image.lm2#L36381):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4i(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2270) · [LMX adapter: image.lm2:36371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36371) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2270) · [LMX adapter: image.lm2:36370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36370) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de7c4e02cda38c64).
 
@@ -2001,15 +2001,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36276)
+- [`image.gpu\glProgramUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36275)
 
-  **Call shape [`glProgramUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36276):**
+  **Call shape [`glProgramUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36275):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4i64ARB(input_program input_location input_x input_y input_z input_w)
   ```
 
-  Source: [SDL_opengl_glext.h:3753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3753) · [LMX adapter: image.lm2:36264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36264) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3753) · [LMX adapter: image.lm2:36263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36263) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fbd1316896615ace).
 
@@ -2017,15 +2017,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L36228)
+- [`image.gpu\glProgramUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L36227)
 
-  **Call shape [`glProgramUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L36228):**
+  **Call shape [`glProgramUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L36227):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4i64NV(input_program input_location input_x input_y input_z input_w)
   ```
 
-  Source: [SDL_opengl_glext.h:5886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5886) · [LMX adapter: image.lm2:36216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36216) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5886) · [LMX adapter: image.lm2:36215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36215) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bc455d84751af46f).
 
@@ -2033,15 +2033,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37726)
+- [`image.gpu\glProgramUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37725)
 
-  **Call shape [`glProgramUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37726):**
+  **Call shape [`glProgramUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37725):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4i64vARB(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3757) · [LMX adapter: image.lm2:37691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37691) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3757) · [LMX adapter: image.lm2:37690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37690) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_807b5d87f09ad3a9).
 
@@ -2049,15 +2049,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37766)
+- [`image.gpu\glProgramUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37765)
 
-  **Call shape [`glProgramUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37766):**
+  **Call shape [`glProgramUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37765):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4i64vNV(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5890) · [LMX adapter: image.lm2:37731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37731) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5890) · [LMX adapter: image.lm2:37730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37730) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_924556c07ae6807f).
 
@@ -2065,15 +2065,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4iEXT`](../../docs/core_catalog/bindings/image.lm2#L36392)
+- [`image.gpu\glProgramUniform4iEXT`](../../docs/core_catalog/bindings/image.lm2#L36391)
 
-  **Call shape [`glProgramUniform4iEXT`](../../docs/core_catalog/bindings/image.lm2#L36392):**
+  **Call shape [`glProgramUniform4iEXT`](../../docs/core_catalog/bindings/image.lm2#L36391):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4iEXT(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:7471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7471) · [LMX adapter: image.lm2:36371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36371) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7471) · [LMX adapter: image.lm2:36370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36370) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_daf2a420405f8432).
 
@@ -2081,15 +2081,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L37676)
+- [`image.gpu\glProgramUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L37675)
 
-  **Call shape [`glProgramUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L37676):**
+  **Call shape [`glProgramUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L37675):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4iv(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2271) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2271) · [LMX adapter: image.lm2:37602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37602) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed0100764abef57b).
 
@@ -2097,15 +2097,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37686)
+- [`image.gpu\glProgramUniform4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37685)
 
-  **Call shape [`glProgramUniform4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37686):**
+  **Call shape [`glProgramUniform4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37685):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4ivEXT(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7479) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7479) · [LMX adapter: image.lm2:37602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37602) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aadfc68812b0c199).
 
@@ -2113,15 +2113,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L38278)
+- [`image.gpu\glProgramUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L38277)
 
-  **Call shape [`glProgramUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L38278):**
+  **Call shape [`glProgramUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L38277):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4ui(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2276) · [LMX adapter: image.lm2:38266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38266) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2276) · [LMX adapter: image.lm2:38265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38265) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5043190ec7b37e81).
 
@@ -2129,15 +2129,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38197)
+- [`image.gpu\glProgramUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38196)
 
-  **Call shape [`glProgramUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38197):**
+  **Call shape [`glProgramUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38196):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4ui64ARB(input_program input_location input_x input_y input_z input_w)
   ```
 
-  Source: [SDL_opengl_glext.h:3761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3761) · [LMX adapter: image.lm2:38185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38185) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3761) · [LMX adapter: image.lm2:38184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38184) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b97e3fab661bcfe).
 
@@ -2145,15 +2145,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38149)
+- [`image.gpu\glProgramUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38148)
 
-  **Call shape [`glProgramUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38149):**
+  **Call shape [`glProgramUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38148):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4ui64NV(input_program input_location input_x input_y input_z input_w)
   ```
 
-  Source: [SDL_opengl_glext.h:5894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5894) · [LMX adapter: image.lm2:38137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38137) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5894) · [LMX adapter: image.lm2:38136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38136) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2ab8eddfe5e1ceb3).
 
@@ -2161,15 +2161,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37894)
+- [`image.gpu\glProgramUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37893)
 
-  **Call shape [`glProgramUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37894):**
+  **Call shape [`glProgramUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37893):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4ui64vARB(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3765) · [LMX adapter: image.lm2:37859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3765) · [LMX adapter: image.lm2:37858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37858) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9e60e22cf55ea65).
 
@@ -2177,15 +2177,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37972)
+- [`image.gpu\glProgramUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37971)
 
-  **Call shape [`glProgramUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37972):**
+  **Call shape [`glProgramUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37971):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4ui64vNV(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5898) · [LMX adapter: image.lm2:37937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37937) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5898) · [LMX adapter: image.lm2:37936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37936) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acdb7ba3bae149ba).
 
@@ -2193,15 +2193,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38288)
+- [`image.gpu\glProgramUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38287)
 
-  **Call shape [`glProgramUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38288):**
+  **Call shape [`glProgramUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38287):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4uiEXT(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:7502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7502) · [LMX adapter: image.lm2:38266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38266) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7502) · [LMX adapter: image.lm2:38265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38265) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3663568a7735c6c5).
 
@@ -2209,15 +2209,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L37844)
+- [`image.gpu\glProgramUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L37843)
 
-  **Call shape [`glProgramUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L37844):**
+  **Call shape [`glProgramUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L37843):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4uiv(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2277) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2277) · [LMX adapter: image.lm2:37770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37770) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0bbf035ef0dadf18).
 
@@ -2225,15 +2225,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37854)
+- [`image.gpu\glProgramUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37853)
 
-  **Call shape [`glProgramUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37854):**
+  **Call shape [`glProgramUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37853):**
 
   ```lm2
   image.gpu\sdl\glProgramUniform4uivEXT(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7506) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
+  Source: [SDL_opengl_glext.h:7506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7506) · [LMX adapter: image.lm2:37770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37770) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_548bebad6b007022).
 
@@ -2241,15 +2241,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38041)
+- [`image.gpu\glProgramUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38040)
 
-  **Call shape [`glProgramUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38041):**
+  **Call shape [`glProgramUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38040):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformHandleui64ARB(input_program input_location input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3239) · [LMX adapter: image.lm2:38032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38032) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3239) · [LMX adapter: image.lm2:38031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38031) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d70d0985589e79ba).
 
@@ -2257,15 +2257,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L38061)
+- [`image.gpu\glProgramUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L38060)
 
-  **Call shape [`glProgramUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L38061):**
+  **Call shape [`glProgramUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L38060):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformHandleui64IMG(input_program input_location input_value)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:2391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2391) · [LMX adapter: image.lm2:38052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38052) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengles2_gl2ext.h:2391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2391) · [LMX adapter: image.lm2:38051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38051) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70fe1b5ed5d52135).
 
@@ -2273,15 +2273,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L38048)
+- [`image.gpu\glProgramUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L38047)
 
-  **Call shape [`glProgramUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L38048):**
+  **Call shape [`glProgramUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L38047):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformHandleui64NV(input_program input_location input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:9907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9907) · [LMX adapter: image.lm2:38032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38032) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:9907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9907) · [LMX adapter: image.lm2:38031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38031) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fa43039d29269b1d).
 
@@ -2289,15 +2289,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37909)
+- [`image.gpu\glProgramUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37908)
 
-  **Call shape [`glProgramUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37909):**
+  **Call shape [`glProgramUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37908):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformHandleui64vARB(input_program input_location input_count input_values)
   ```
 
-  Source: [SDL_opengl_glext.h:3240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3240) · [LMX adapter: image.lm2:37898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37898) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3240) · [LMX adapter: image.lm2:37897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37897) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1eb37f372cf568dd).
 
@@ -2305,15 +2305,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L37932)
+- [`image.gpu\glProgramUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L37931)
 
-  **Call shape [`glProgramUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L37932):**
+  **Call shape [`glProgramUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L37931):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformHandleui64vIMG(input_program input_location input_count input_values)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:2392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2392) · [LMX adapter: image.lm2:37921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37921) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengles2_gl2ext.h:2392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2392) · [LMX adapter: image.lm2:37920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37920) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_989774908cab2281).
 
@@ -2321,15 +2321,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37917)
+- [`image.gpu\glProgramUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37916)
 
-  **Call shape [`glProgramUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37917):**
+  **Call shape [`glProgramUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37916):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformHandleui64vNV(input_program input_location input_count input_values)
   ```
 
-  Source: [SDL_opengl_glext.h:9908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9908) · [LMX adapter: image.lm2:37898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37898) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:9908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9908) · [LMX adapter: image.lm2:37897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37897) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95f609bc73b85ee7).
 
@@ -2337,15 +2337,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L38088)
+- [`image.gpu\glProgramUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L38087)
 
-  **Call shape [`glProgramUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L38088):**
+  **Call shape [`glProgramUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L38087):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformui64NV(input_program input_location input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:11403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11403) · [LMX adapter: image.lm2:38079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38079) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:11403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11403) · [LMX adapter: image.lm2:38078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38078) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32cb47a3fe813005).
 
@@ -2353,15 +2353,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glProgramUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37980)
+- [`image.gpu\glProgramUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37979)
 
-  **Call shape [`glProgramUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37980):**
+  **Call shape [`glProgramUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37979):**
 
   ```lm2
   image.gpu\sdl\glProgramUniformui64vNV(input_program input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:11404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11404) · [LMX adapter: image.lm2:37937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37937) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:11404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11404) · [LMX adapter: image.lm2:37936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37936) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c742251519f2bfee).
 
@@ -2369,9 +2369,9 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1d`](../../docs/core_catalog/bindings/image.lm2#L26290)
+- [`image.gpu\glUniform1d`](../../docs/core_catalog/bindings/image.lm2#L26289)
 
-  **Call shape [`glUniform1d`](../../docs/core_catalog/bindings/image.lm2#L26290):**
+  **Call shape [`glUniform1d`](../../docs/core_catalog/bindings/image.lm2#L26289):**
 
   ```lm2
   image.gpu\sdl\glUniform1d(input_location input_x)
@@ -2390,7 +2390,7 @@ FrameParameters:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:2062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2062) · [LMX adapter: image.lm2:26283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26283)
+  Source: [SDL_opengl_glext.h:2062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2062) · [LMX adapter: image.lm2:26282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d06d86cfc7cf423e).
 
@@ -2398,15 +2398,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L27465)
+- [`image.gpu\glUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L27464)
 
-  **Call shape [`glUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L27465):**
+  **Call shape [`glUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L27464):**
 
   ```lm2
   image.gpu\sdl\glUniform1dv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2066) · [LMX adapter: image.lm2:27456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27456) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2066) · [LMX adapter: image.lm2:27455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27455) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_34092d30a30cde13).
 
@@ -2414,15 +2414,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1f`](../../docs/core_catalog/bindings/image.lm2#L26645)
+- [`image.gpu\glUniform1f`](../../docs/core_catalog/bindings/image.lm2#L26644)
 
-  **Call shape [`glUniform1f`](../../docs/core_catalog/bindings/image.lm2#L26645):**
+  **Call shape [`glUniform1f`](../../docs/core_catalog/bindings/image.lm2#L26644):**
 
   ```lm2
   image.gpu\sdl\glUniform1f(input_location input_v0)
   ```
 
-  Source: [SDL_opengl_glext.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1076) · [LMX adapter: image.lm2:26638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26638) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1076) · [LMX adapter: image.lm2:26637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26637) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e7ebf419005e5dbf).
 
@@ -2430,15 +2430,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1fARB`](../../docs/core_catalog/bindings/image.lm2#L26651)
+- [`image.gpu\glUniform1fARB`](../../docs/core_catalog/bindings/image.lm2#L26650)
 
-  **Call shape [`glUniform1fARB`](../../docs/core_catalog/bindings/image.lm2#L26651):**
+  **Call shape [`glUniform1fARB`](../../docs/core_catalog/bindings/image.lm2#L26650):**
 
   ```lm2
   image.gpu\sdl\glUniform1fARB(input_location input_v0)
   ```
 
-  Source: [SDL_opengl_glext.h:4461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4461) · [LMX adapter: image.lm2:26638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26638) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4461) · [LMX adapter: image.lm2:26637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26637) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eebcf684d813e668).
 
@@ -2446,15 +2446,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L27502)
+- [`image.gpu\glUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L27501)
 
-  **Call shape [`glUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L27502):**
+  **Call shape [`glUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L27501):**
 
   ```lm2
   image.gpu\sdl\glUniform1fv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1084) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1084) · [LMX adapter: image.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27490) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ecdbe773dbbeaa3d).
 
@@ -2462,15 +2462,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1fvARB`](../../docs/core_catalog/bindings/image.lm2#L27511)
+- [`image.gpu\glUniform1fvARB`](../../docs/core_catalog/bindings/image.lm2#L27510)
 
-  **Call shape [`glUniform1fvARB`](../../docs/core_catalog/bindings/image.lm2#L27511):**
+  **Call shape [`glUniform1fvARB`](../../docs/core_catalog/bindings/image.lm2#L27510):**
 
   ```lm2
   image.gpu\sdl\glUniform1fvARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4469) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4469) · [LMX adapter: image.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27490) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ea7c1ffe1074a28).
 
@@ -2478,15 +2478,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1i`](../../docs/core_catalog/bindings/image.lm2#L7763)
+- [`image.gpu\glUniform1i`](../../docs/core_catalog/bindings/image.lm2#L7762)
 
-  **Call shape [`glUniform1i`](../../docs/core_catalog/bindings/image.lm2#L7763):**
+  **Call shape [`glUniform1i`](../../docs/core_catalog/bindings/image.lm2#L7762):**
 
   ```lm2
   image.gpu\sdl\glUniform1i(input_location input_v0)
   ```
 
-  Source: [SDL_opengl_glext.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1080) · [LMX adapter: image.lm2:7757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7757) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1080) · [LMX adapter: image.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7756) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_adfff1ee6104b460).
 
@@ -2494,15 +2494,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26759)
+- [`image.gpu\glUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26758)
 
-  **Call shape [`glUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26759):**
+  **Call shape [`glUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26758):**
 
   ```lm2
   image.gpu\sdl\glUniform1i64ARB(input_location input_x)
   ```
 
-  Source: [SDL_opengl_glext.h:3730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3730) · [LMX adapter: image.lm2:26752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26752)
+  Source: [SDL_opengl_glext.h:3730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3730) · [LMX adapter: image.lm2:26751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26751)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff103d06b877a234).
 
@@ -2510,15 +2510,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L26771)
+- [`image.gpu\glUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L26770)
 
-  **Call shape [`glUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L26771):**
+  **Call shape [`glUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L26770):**
 
   ```lm2
   image.gpu\sdl\glUniform1i64NV(input_location input_x)
   ```
 
-  Source: [SDL_opengl_glext.h:5865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5865) · [LMX adapter: image.lm2:26764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26764)
+  Source: [SDL_opengl_glext.h:5865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5865) · [LMX adapter: image.lm2:26763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26763)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a5c0aea9b8b662d).
 
@@ -2526,15 +2526,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27658)
+- [`image.gpu\glUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27657)
 
-  **Call shape [`glUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27658):**
+  **Call shape [`glUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27657):**
 
   ```lm2
   image.gpu\sdl\glUniform1i64vARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3734) · [LMX adapter: image.lm2:27649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27649) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3734) · [LMX adapter: image.lm2:27648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27648) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_40bc8a8855d224f9).
 
@@ -2542,15 +2542,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27693)
+- [`image.gpu\glUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27692)
 
-  **Call shape [`glUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27693):**
+  **Call shape [`glUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27692):**
 
   ```lm2
   image.gpu\sdl\glUniform1i64vNV(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5869) · [LMX adapter: image.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27684) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5869) · [LMX adapter: image.lm2:27683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27683) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4d5d67ec397d8ea9).
 
@@ -2558,15 +2558,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1iARB`](../../docs/core_catalog/bindings/image.lm2#L7769)
+- [`image.gpu\glUniform1iARB`](../../docs/core_catalog/bindings/image.lm2#L7768)
 
-  **Call shape [`glUniform1iARB`](../../docs/core_catalog/bindings/image.lm2#L7769):**
+  **Call shape [`glUniform1iARB`](../../docs/core_catalog/bindings/image.lm2#L7768):**
 
   ```lm2
   image.gpu\sdl\glUniform1iARB(input_location input_v0)
   ```
 
-  Source: [SDL_opengl_glext.h:4465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4465) · [LMX adapter: image.lm2:7757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7757) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4465) · [LMX adapter: image.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7756) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1911c1cc4f598c7f).
 
@@ -2574,15 +2574,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L27581)
+- [`image.gpu\glUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L27580)
 
-  **Call shape [`glUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L27581):**
+  **Call shape [`glUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L27580):**
 
   ```lm2
   image.gpu\sdl\glUniform1iv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1088) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1088) · [LMX adapter: image.lm2:27569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27569) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_645d17033ab2d88e).
 
@@ -2590,15 +2590,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1ivARB`](../../docs/core_catalog/bindings/image.lm2#L27590)
+- [`image.gpu\glUniform1ivARB`](../../docs/core_catalog/bindings/image.lm2#L27589)
 
-  **Call shape [`glUniform1ivARB`](../../docs/core_catalog/bindings/image.lm2#L27590):**
+  **Call shape [`glUniform1ivARB`](../../docs/core_catalog/bindings/image.lm2#L27589):**
 
   ```lm2
   image.gpu\sdl\glUniform1ivARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4473) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4473) · [LMX adapter: image.lm2:27569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27569) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ec5fd02cf7b84bf4).
 
@@ -2606,15 +2606,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L27909)
+- [`image.gpu\glUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L27908)
 
-  **Call shape [`glUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L27909):**
+  **Call shape [`glUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L27908):**
 
   ```lm2
   image.gpu\sdl\glUniform1ui(input_location input_v0)
   ```
 
-  Source: [SDL_opengl_glext.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1543) · [LMX adapter: image.lm2:27902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27902) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1543) · [LMX adapter: image.lm2:27901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27901) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e0220c548d1cec8f).
 
@@ -2622,15 +2622,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27955)
+- [`image.gpu\glUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27954)
 
-  **Call shape [`glUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27955):**
+  **Call shape [`glUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27954):**
 
   ```lm2
   image.gpu\sdl\glUniform1ui64ARB(input_location input_x)
   ```
 
-  Source: [SDL_opengl_glext.h:3738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3738) · [LMX adapter: image.lm2:27948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27948)
+  Source: [SDL_opengl_glext.h:3738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3738) · [LMX adapter: image.lm2:27947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27947)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19bd1747f8d7509f).
 
@@ -2638,15 +2638,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27978)
+- [`image.gpu\glUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27977)
 
-  **Call shape [`glUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27978):**
+  **Call shape [`glUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27977):**
 
   ```lm2
   image.gpu\sdl\glUniform1ui64NV(input_location input_x)
   ```
 
-  Source: [SDL_opengl_glext.h:5873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5873) · [LMX adapter: image.lm2:27971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27971)
+  Source: [SDL_opengl_glext.h:5873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5873) · [LMX adapter: image.lm2:27970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27970)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f47af4b85ee414c6).
 
@@ -2654,15 +2654,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27807)
+- [`image.gpu\glUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27806)
 
-  **Call shape [`glUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27807):**
+  **Call shape [`glUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27806):**
 
   ```lm2
   image.gpu\sdl\glUniform1ui64vARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3742) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27798) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3742) · [LMX adapter: image.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27797) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d0c8d4ae096fad93).
 
@@ -2670,15 +2670,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27869)
+- [`image.gpu\glUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27868)
 
-  **Call shape [`glUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27869):**
+  **Call shape [`glUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27868):**
 
   ```lm2
   image.gpu\sdl\glUniform1ui64vNV(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5877) · [LMX adapter: image.lm2:27860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27860) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5877) · [LMX adapter: image.lm2:27859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbe27bd9821bf752).
 
@@ -2686,15 +2686,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L27915)
+- [`image.gpu\glUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L27914)
 
-  **Call shape [`glUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L27915):**
+  **Call shape [`glUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L27914):**
 
   ```lm2
   image.gpu\sdl\glUniform1uiEXT(input_location input_v0)
   ```
 
-  Source: [SDL_opengl_glext.h:7908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7908) · [LMX adapter: image.lm2:27902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27902) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:7908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7908) · [LMX adapter: image.lm2:27901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27901) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a0279a15d5986dc).
 
@@ -2702,15 +2702,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L27730)
+- [`image.gpu\glUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L27729)
 
-  **Call shape [`glUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L27730):**
+  **Call shape [`glUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L27729):**
 
   ```lm2
   image.gpu\sdl\glUniform1uiv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1547) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1547) · [LMX adapter: image.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27718) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57aad093ad3d102e).
 
@@ -2718,15 +2718,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27739)
+- [`image.gpu\glUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27738)
 
-  **Call shape [`glUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27739):**
+  **Call shape [`glUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27738):**
 
   ```lm2
   image.gpu\sdl\glUniform1uivEXT(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7912) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:7912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7912) · [LMX adapter: image.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27718) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac460e089d78a355).
 
@@ -2734,15 +2734,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2d`](../../docs/core_catalog/bindings/image.lm2#L26303)
+- [`image.gpu\glUniform2d`](../../docs/core_catalog/bindings/image.lm2#L26302)
 
-  **Call shape [`glUniform2d`](../../docs/core_catalog/bindings/image.lm2#L26303):**
+  **Call shape [`glUniform2d`](../../docs/core_catalog/bindings/image.lm2#L26302):**
 
   ```lm2
   image.gpu\sdl\glUniform2d(input_location input_x input_y)
   ```
 
-  Source: [SDL_opengl_glext.h:2063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2063) · [LMX adapter: image.lm2:26295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26295)
+  Source: [SDL_opengl_glext.h:2063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2063) · [LMX adapter: image.lm2:26294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e16c01ae4e818cd).
 
@@ -2750,15 +2750,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L27472)
+- [`image.gpu\glUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L27471)
 
-  **Call shape [`glUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L27472):**
+  **Call shape [`glUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L27471):**
 
   ```lm2
   image.gpu\sdl\glUniform2dv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2067) · [LMX adapter: image.lm2:27456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27456) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2067) · [LMX adapter: image.lm2:27455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27455) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8124d83f36ddcb44).
 
@@ -2766,15 +2766,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2f`](../../docs/core_catalog/bindings/image.lm2#L26664)
+- [`image.gpu\glUniform2f`](../../docs/core_catalog/bindings/image.lm2#L26663)
 
-  **Call shape [`glUniform2f`](../../docs/core_catalog/bindings/image.lm2#L26664):**
+  **Call shape [`glUniform2f`](../../docs/core_catalog/bindings/image.lm2#L26663):**
 
   ```lm2
   image.gpu\sdl\glUniform2f(input_location input_v0 input_v1)
   ```
 
-  Source: [SDL_opengl_glext.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1077) · [LMX adapter: image.lm2:26656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26656) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1077) · [LMX adapter: image.lm2:26655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26655) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b76ad471906ba094).
 
@@ -2782,15 +2782,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2fARB`](../../docs/core_catalog/bindings/image.lm2#L26671)
+- [`image.gpu\glUniform2fARB`](../../docs/core_catalog/bindings/image.lm2#L26670)
 
-  **Call shape [`glUniform2fARB`](../../docs/core_catalog/bindings/image.lm2#L26671):**
+  **Call shape [`glUniform2fARB`](../../docs/core_catalog/bindings/image.lm2#L26670):**
 
   ```lm2
   image.gpu\sdl\glUniform2fARB(input_location input_v0 input_v1)
   ```
 
-  Source: [SDL_opengl_glext.h:4462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4462) · [LMX adapter: image.lm2:26656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26656) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4462) · [LMX adapter: image.lm2:26655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26655) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e676acdfbdfb6789).
 
@@ -2798,15 +2798,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L27520)
+- [`image.gpu\glUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L27519)
 
-  **Call shape [`glUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L27520):**
+  **Call shape [`glUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L27519):**
 
   ```lm2
   image.gpu\sdl\glUniform2fv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1085) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1085) · [LMX adapter: image.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27490) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_258a23030a09d0c7).
 
@@ -2814,15 +2814,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27529)
+- [`image.gpu\glUniform2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27528)
 
-  **Call shape [`glUniform2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27529):**
+  **Call shape [`glUniform2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27528):**
 
   ```lm2
   image.gpu\sdl\glUniform2fvARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4470) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4470) · [LMX adapter: image.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27490) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a4a9ea0f01d41cc3).
 
@@ -2830,15 +2830,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2i`](../../docs/core_catalog/bindings/image.lm2#L7780)
+- [`image.gpu\glUniform2i`](../../docs/core_catalog/bindings/image.lm2#L7779)
 
-  **Call shape [`glUniform2i`](../../docs/core_catalog/bindings/image.lm2#L7780):**
+  **Call shape [`glUniform2i`](../../docs/core_catalog/bindings/image.lm2#L7779):**
 
   ```lm2
   image.gpu\sdl\glUniform2i(input_location input_v0 input_v1)
   ```
 
-  Source: [SDL_opengl_glext.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1081) · [LMX adapter: image.lm2:7773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7773) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1081) · [LMX adapter: image.lm2:7772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7772) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58ae6e6a7a51a00d).
 
@@ -2846,15 +2846,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26826)
+- [`image.gpu\glUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26825)
 
-  **Call shape [`glUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26826):**
+  **Call shape [`glUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26825):**
 
   ```lm2
   image.gpu\sdl\glUniform2i64ARB(input_location input_x input_y)
   ```
 
-  Source: [SDL_opengl_glext.h:3731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3731) · [LMX adapter: image.lm2:26818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26818)
+  Source: [SDL_opengl_glext.h:3731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3731) · [LMX adapter: image.lm2:26817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26817)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b63f4252b732336a).
 
@@ -2862,15 +2862,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L26784)
+- [`image.gpu\glUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L26783)
 
-  **Call shape [`glUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L26784):**
+  **Call shape [`glUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L26783):**
 
   ```lm2
   image.gpu\sdl\glUniform2i64NV(input_location input_x input_y)
   ```
 
-  Source: [SDL_opengl_glext.h:5866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5866) · [LMX adapter: image.lm2:26776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26776)
+  Source: [SDL_opengl_glext.h:5866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5866) · [LMX adapter: image.lm2:26775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26775)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e554a33c3c5a40e6).
 
@@ -2878,15 +2878,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27665)
+- [`image.gpu\glUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27664)
 
-  **Call shape [`glUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27665):**
+  **Call shape [`glUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27664):**
 
   ```lm2
   image.gpu\sdl\glUniform2i64vARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3735) · [LMX adapter: image.lm2:27649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27649) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3735) · [LMX adapter: image.lm2:27648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27648) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a21155023e244dcc).
 
@@ -2894,15 +2894,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27700)
+- [`image.gpu\glUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27699)
 
-  **Call shape [`glUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27700):**
+  **Call shape [`glUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27699):**
 
   ```lm2
   image.gpu\sdl\glUniform2i64vNV(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5870) · [LMX adapter: image.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27684) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5870) · [LMX adapter: image.lm2:27683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27683) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_331c056f802c3e28).
 
@@ -2910,15 +2910,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2iARB`](../../docs/core_catalog/bindings/image.lm2#L7787)
+- [`image.gpu\glUniform2iARB`](../../docs/core_catalog/bindings/image.lm2#L7786)
 
-  **Call shape [`glUniform2iARB`](../../docs/core_catalog/bindings/image.lm2#L7787):**
+  **Call shape [`glUniform2iARB`](../../docs/core_catalog/bindings/image.lm2#L7786):**
 
   ```lm2
   image.gpu\sdl\glUniform2iARB(input_location input_v0 input_v1)
   ```
 
-  Source: [SDL_opengl_glext.h:4466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4466) · [LMX adapter: image.lm2:7773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7773) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4466) · [LMX adapter: image.lm2:7772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7772) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c17f5411dcc45d6).
 
@@ -2926,15 +2926,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L27599)
+- [`image.gpu\glUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L27598)
 
-  **Call shape [`glUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L27599):**
+  **Call shape [`glUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L27598):**
 
   ```lm2
   image.gpu\sdl\glUniform2iv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1089) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1089) · [LMX adapter: image.lm2:27569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27569) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3076f878117e34a).
 
@@ -2942,15 +2942,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2ivARB`](../../docs/core_catalog/bindings/image.lm2#L27608)
+- [`image.gpu\glUniform2ivARB`](../../docs/core_catalog/bindings/image.lm2#L27607)
 
-  **Call shape [`glUniform2ivARB`](../../docs/core_catalog/bindings/image.lm2#L27608):**
+  **Call shape [`glUniform2ivARB`](../../docs/core_catalog/bindings/image.lm2#L27607):**
 
   ```lm2
   image.gpu\sdl\glUniform2ivARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4474) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4474) · [LMX adapter: image.lm2:27569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27569) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12131d6b1b073792).
 
@@ -2958,15 +2958,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L28075)
+- [`image.gpu\glUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L28074)
 
-  **Call shape [`glUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L28075):**
+  **Call shape [`glUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L28074):**
 
   ```lm2
   image.gpu\sdl\glUniform2ui(input_location input_v0 input_v1)
   ```
 
-  Source: [SDL_opengl_glext.h:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1544) · [LMX adapter: image.lm2:28067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28067) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1544) · [LMX adapter: image.lm2:28066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28066) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_760b239b050d5a7a).
 
@@ -2974,15 +2974,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28033)
+- [`image.gpu\glUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28032)
 
-  **Call shape [`glUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28033):**
+  **Call shape [`glUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28032):**
 
   ```lm2
   image.gpu\sdl\glUniform2ui64ARB(input_location input_x input_y)
   ```
 
-  Source: [SDL_opengl_glext.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3739) · [LMX adapter: image.lm2:28025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28025)
+  Source: [SDL_opengl_glext.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3739) · [LMX adapter: image.lm2:28024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54fc4e961ec93b4a).
 
@@ -2990,15 +2990,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27991)
+- [`image.gpu\glUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27990)
 
-  **Call shape [`glUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27991):**
+  **Call shape [`glUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27990):**
 
   ```lm2
   image.gpu\sdl\glUniform2ui64NV(input_location input_x input_y)
   ```
 
-  Source: [SDL_opengl_glext.h:5874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5874) · [LMX adapter: image.lm2:27983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27983)
+  Source: [SDL_opengl_glext.h:5874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5874) · [LMX adapter: image.lm2:27982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27982)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1bfb01fbbac6bfe).
 
@@ -3006,15 +3006,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27814)
+- [`image.gpu\glUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27813)
 
-  **Call shape [`glUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27814):**
+  **Call shape [`glUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27813):**
 
   ```lm2
   image.gpu\sdl\glUniform2ui64vARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3743) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27798) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3743) · [LMX adapter: image.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27797) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_766eb468b0f90192).
 
@@ -3022,15 +3022,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27876)
+- [`image.gpu\glUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27875)
 
-  **Call shape [`glUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27876):**
+  **Call shape [`glUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27875):**
 
   ```lm2
   image.gpu\sdl\glUniform2ui64vNV(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5878) · [LMX adapter: image.lm2:27860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27860) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5878) · [LMX adapter: image.lm2:27859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a562be31c72d1621).
 
@@ -3038,15 +3038,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28082)
+- [`image.gpu\glUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28081)
 
-  **Call shape [`glUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28082):**
+  **Call shape [`glUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28081):**
 
   ```lm2
   image.gpu\sdl\glUniform2uiEXT(input_location input_v0 input_v1)
   ```
 
-  Source: [SDL_opengl_glext.h:7909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7909) · [LMX adapter: image.lm2:28067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28067) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:7909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7909) · [LMX adapter: image.lm2:28066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28066) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0c93fa08641dfb7).
 
@@ -3054,15 +3054,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L27748)
+- [`image.gpu\glUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L27747)
 
-  **Call shape [`glUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L27748):**
+  **Call shape [`glUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L27747):**
 
   ```lm2
   image.gpu\sdl\glUniform2uiv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1548) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1548) · [LMX adapter: image.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27718) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5da6e54edf273255).
 
@@ -3070,15 +3070,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27757)
+- [`image.gpu\glUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27756)
 
-  **Call shape [`glUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27757):**
+  **Call shape [`glUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27756):**
 
   ```lm2
   image.gpu\sdl\glUniform2uivEXT(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7913) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:7913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7913) · [LMX adapter: image.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27718) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3027e54ec6299b06).
 
@@ -3086,15 +3086,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3d`](../../docs/core_catalog/bindings/image.lm2#L26329)
+- [`image.gpu\glUniform3d`](../../docs/core_catalog/bindings/image.lm2#L26328)
 
-  **Call shape [`glUniform3d`](../../docs/core_catalog/bindings/image.lm2#L26329):**
+  **Call shape [`glUniform3d`](../../docs/core_catalog/bindings/image.lm2#L26328):**
 
   ```lm2
   image.gpu\sdl\glUniform3d(input_location input_x input_y input_z)
   ```
 
-  Source: [SDL_opengl_glext.h:2064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2064) · [LMX adapter: image.lm2:26320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26320)
+  Source: [SDL_opengl_glext.h:2064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2064) · [LMX adapter: image.lm2:26319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26319)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cc0008f9c28ab042).
 
@@ -3102,15 +3102,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L27479)
+- [`image.gpu\glUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L27478)
 
-  **Call shape [`glUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L27479):**
+  **Call shape [`glUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L27478):**
 
   ```lm2
   image.gpu\sdl\glUniform3dv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2068) · [LMX adapter: image.lm2:27456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27456) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2068) · [LMX adapter: image.lm2:27455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27455) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51ef3da8d8308d0a).
 
@@ -3118,15 +3118,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3f`](../../docs/core_catalog/bindings/image.lm2#L26697)
+- [`image.gpu\glUniform3f`](../../docs/core_catalog/bindings/image.lm2#L26696)
 
-  **Call shape [`glUniform3f`](../../docs/core_catalog/bindings/image.lm2#L26697):**
+  **Call shape [`glUniform3f`](../../docs/core_catalog/bindings/image.lm2#L26696):**
 
   ```lm2
   image.gpu\sdl\glUniform3f(input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1078) · [LMX adapter: image.lm2:26688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26688) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1078) · [LMX adapter: image.lm2:26687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26687) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_953bbd1db92e903a).
 
@@ -3134,15 +3134,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3fARB`](../../docs/core_catalog/bindings/image.lm2#L26705)
+- [`image.gpu\glUniform3fARB`](../../docs/core_catalog/bindings/image.lm2#L26704)
 
-  **Call shape [`glUniform3fARB`](../../docs/core_catalog/bindings/image.lm2#L26705):**
+  **Call shape [`glUniform3fARB`](../../docs/core_catalog/bindings/image.lm2#L26704):**
 
   ```lm2
   image.gpu\sdl\glUniform3fARB(input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:4463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4463) · [LMX adapter: image.lm2:26688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26688) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4463) · [LMX adapter: image.lm2:26687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26687) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_606dc3f07489b640).
 
@@ -3150,15 +3150,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L27538)
+- [`image.gpu\glUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L27537)
 
-  **Call shape [`glUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L27538):**
+  **Call shape [`glUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L27537):**
 
   ```lm2
   image.gpu\sdl\glUniform3fv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1086) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1086) · [LMX adapter: image.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27490) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_25822df8c065f951).
 
@@ -3166,15 +3166,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27547)
+- [`image.gpu\glUniform3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27546)
 
-  **Call shape [`glUniform3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27547):**
+  **Call shape [`glUniform3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27546):**
 
   ```lm2
   image.gpu\sdl\glUniform3fvARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4471) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4471) · [LMX adapter: image.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27490) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ab5c5b487bb8160).
 
@@ -3182,15 +3182,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3i`](../../docs/core_catalog/bindings/image.lm2#L7799)
+- [`image.gpu\glUniform3i`](../../docs/core_catalog/bindings/image.lm2#L7798)
 
-  **Call shape [`glUniform3i`](../../docs/core_catalog/bindings/image.lm2#L7799):**
+  **Call shape [`glUniform3i`](../../docs/core_catalog/bindings/image.lm2#L7798):**
 
   ```lm2
   image.gpu\sdl\glUniform3i(input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1082) · [LMX adapter: image.lm2:7791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7791) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1082) · [LMX adapter: image.lm2:7790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7790) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5e0fd4b4ae93bddf).
 
@@ -3198,15 +3198,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26840)
+- [`image.gpu\glUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26839)
 
-  **Call shape [`glUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26840):**
+  **Call shape [`glUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26839):**
 
   ```lm2
   image.gpu\sdl\glUniform3i64ARB(input_location input_x input_y input_z)
   ```
 
-  Source: [SDL_opengl_glext.h:3732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3732) · [LMX adapter: image.lm2:26831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26831)
+  Source: [SDL_opengl_glext.h:3732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3732) · [LMX adapter: image.lm2:26830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78df6599f6c8dff1).
 
@@ -3214,15 +3214,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L26798)
+- [`image.gpu\glUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L26797)
 
-  **Call shape [`glUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L26798):**
+  **Call shape [`glUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L26797):**
 
   ```lm2
   image.gpu\sdl\glUniform3i64NV(input_location input_x input_y input_z)
   ```
 
-  Source: [SDL_opengl_glext.h:5867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5867) · [LMX adapter: image.lm2:26789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26789)
+  Source: [SDL_opengl_glext.h:5867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5867) · [LMX adapter: image.lm2:26788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26788)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ddc09fc6d4e15ef).
 
@@ -3230,15 +3230,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27672)
+- [`image.gpu\glUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27671)
 
-  **Call shape [`glUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27672):**
+  **Call shape [`glUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27671):**
 
   ```lm2
   image.gpu\sdl\glUniform3i64vARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3736) · [LMX adapter: image.lm2:27649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27649) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3736) · [LMX adapter: image.lm2:27648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27648) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f74728b9b200f12e).
 
@@ -3246,15 +3246,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27707)
+- [`image.gpu\glUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27706)
 
-  **Call shape [`glUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27707):**
+  **Call shape [`glUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27706):**
 
   ```lm2
   image.gpu\sdl\glUniform3i64vNV(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5871) · [LMX adapter: image.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27684) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5871) · [LMX adapter: image.lm2:27683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27683) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c05c4c7731450e8).
 
@@ -3262,15 +3262,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3iARB`](../../docs/core_catalog/bindings/image.lm2#L7807)
+- [`image.gpu\glUniform3iARB`](../../docs/core_catalog/bindings/image.lm2#L7806)
 
-  **Call shape [`glUniform3iARB`](../../docs/core_catalog/bindings/image.lm2#L7807):**
+  **Call shape [`glUniform3iARB`](../../docs/core_catalog/bindings/image.lm2#L7806):**
 
   ```lm2
   image.gpu\sdl\glUniform3iARB(input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:4467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4467) · [LMX adapter: image.lm2:7791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7791) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4467) · [LMX adapter: image.lm2:7790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7790) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d2936b5929303564).
 
@@ -3278,15 +3278,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L27617)
+- [`image.gpu\glUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L27616)
 
-  **Call shape [`glUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L27617):**
+  **Call shape [`glUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L27616):**
 
   ```lm2
   image.gpu\sdl\glUniform3iv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1090) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1090) · [LMX adapter: image.lm2:27569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27569) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e659778ea92dd2da).
 
@@ -3294,15 +3294,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3ivARB`](../../docs/core_catalog/bindings/image.lm2#L27626)
+- [`image.gpu\glUniform3ivARB`](../../docs/core_catalog/bindings/image.lm2#L27625)
 
-  **Call shape [`glUniform3ivARB`](../../docs/core_catalog/bindings/image.lm2#L27626):**
+  **Call shape [`glUniform3ivARB`](../../docs/core_catalog/bindings/image.lm2#L27625):**
 
   ```lm2
   image.gpu\sdl\glUniform3ivARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4475) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4475) · [LMX adapter: image.lm2:27569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27569) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c0bb7d8ceda7fc1).
 
@@ -3310,15 +3310,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L28096)
+- [`image.gpu\glUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L28095)
 
-  **Call shape [`glUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L28096):**
+  **Call shape [`glUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L28095):**
 
   ```lm2
   image.gpu\sdl\glUniform3ui(input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1545) · [LMX adapter: image.lm2:28087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28087) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1545) · [LMX adapter: image.lm2:28086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28086) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a95192749c1c036).
 
@@ -3326,15 +3326,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28047)
+- [`image.gpu\glUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28046)
 
-  **Call shape [`glUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28047):**
+  **Call shape [`glUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28046):**
 
   ```lm2
   image.gpu\sdl\glUniform3ui64ARB(input_location input_x input_y input_z)
   ```
 
-  Source: [SDL_opengl_glext.h:3740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3740) · [LMX adapter: image.lm2:28038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28038)
+  Source: [SDL_opengl_glext.h:3740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3740) · [LMX adapter: image.lm2:28037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a47bfdb3c2ac0ac3).
 
@@ -3342,15 +3342,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28005)
+- [`image.gpu\glUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28004)
 
-  **Call shape [`glUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28005):**
+  **Call shape [`glUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28004):**
 
   ```lm2
   image.gpu\sdl\glUniform3ui64NV(input_location input_x input_y input_z)
   ```
 
-  Source: [SDL_opengl_glext.h:5875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5875) · [LMX adapter: image.lm2:27996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27996)
+  Source: [SDL_opengl_glext.h:5875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5875) · [LMX adapter: image.lm2:27995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3124f9d0b154c559).
 
@@ -3358,15 +3358,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27821)
+- [`image.gpu\glUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27820)
 
-  **Call shape [`glUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27821):**
+  **Call shape [`glUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27820):**
 
   ```lm2
   image.gpu\sdl\glUniform3ui64vARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3744) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27798) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3744) · [LMX adapter: image.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27797) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e3ae3e4f583b1d92).
 
@@ -3374,15 +3374,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27883)
+- [`image.gpu\glUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27882)
 
-  **Call shape [`glUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27883):**
+  **Call shape [`glUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27882):**
 
   ```lm2
   image.gpu\sdl\glUniform3ui64vNV(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5879) · [LMX adapter: image.lm2:27860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27860) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5879) · [LMX adapter: image.lm2:27859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f69ca8b2fd80d587).
 
@@ -3390,15 +3390,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28104)
+- [`image.gpu\glUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28103)
 
-  **Call shape [`glUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28104):**
+  **Call shape [`glUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28103):**
 
   ```lm2
   image.gpu\sdl\glUniform3uiEXT(input_location input_v0 input_v1 input_v2)
   ```
 
-  Source: [SDL_opengl_glext.h:7910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7910) · [LMX adapter: image.lm2:28087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28087) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:7910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7910) · [LMX adapter: image.lm2:28086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28086) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_394edf82b38dc6bb).
 
@@ -3406,15 +3406,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L27766)
+- [`image.gpu\glUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L27765)
 
-  **Call shape [`glUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L27766):**
+  **Call shape [`glUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L27765):**
 
   ```lm2
   image.gpu\sdl\glUniform3uiv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1549) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1549) · [LMX adapter: image.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27718) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db5ad1e86541dd83).
 
@@ -3422,15 +3422,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27775)
+- [`image.gpu\glUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27774)
 
-  **Call shape [`glUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27775):**
+  **Call shape [`glUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27774):**
 
   ```lm2
   image.gpu\sdl\glUniform3uivEXT(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7914) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:7914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7914) · [LMX adapter: image.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27718) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac0c89fa06110bbb).
 
@@ -3438,15 +3438,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4d`](../../docs/core_catalog/bindings/image.lm2#L26344)
+- [`image.gpu\glUniform4d`](../../docs/core_catalog/bindings/image.lm2#L26343)
 
-  **Call shape [`glUniform4d`](../../docs/core_catalog/bindings/image.lm2#L26344):**
+  **Call shape [`glUniform4d`](../../docs/core_catalog/bindings/image.lm2#L26343):**
 
   ```lm2
   image.gpu\sdl\glUniform4d(input_location input_x input_y input_z input_w)
   ```
 
-  Source: [SDL_opengl_glext.h:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2065) · [LMX adapter: image.lm2:26334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26334)
+  Source: [SDL_opengl_glext.h:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2065) · [LMX adapter: image.lm2:26333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26333)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5de37cec0cb0950).
 
@@ -3454,15 +3454,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L27486)
+- [`image.gpu\glUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L27485)
 
-  **Call shape [`glUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L27486):**
+  **Call shape [`glUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L27485):**
 
   ```lm2
   image.gpu\sdl\glUniform4dv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2069) · [LMX adapter: image.lm2:27456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27456) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2069) · [LMX adapter: image.lm2:27455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27455) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b819e4f35ea6567).
 
@@ -3470,15 +3470,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4f`](../../docs/core_catalog/bindings/image.lm2#L26720)
+- [`image.gpu\glUniform4f`](../../docs/core_catalog/bindings/image.lm2#L26719)
 
-  **Call shape [`glUniform4f`](../../docs/core_catalog/bindings/image.lm2#L26720):**
+  **Call shape [`glUniform4f`](../../docs/core_catalog/bindings/image.lm2#L26719):**
 
   ```lm2
   image.gpu\sdl\glUniform4f(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1079) · [LMX adapter: image.lm2:26710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26710) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1079) · [LMX adapter: image.lm2:26709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26709) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acae80b7828832c2).
 
@@ -3486,15 +3486,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4fARB`](../../docs/core_catalog/bindings/image.lm2#L26729)
+- [`image.gpu\glUniform4fARB`](../../docs/core_catalog/bindings/image.lm2#L26728)
 
-  **Call shape [`glUniform4fARB`](../../docs/core_catalog/bindings/image.lm2#L26729):**
+  **Call shape [`glUniform4fARB`](../../docs/core_catalog/bindings/image.lm2#L26728):**
 
   ```lm2
   image.gpu\sdl\glUniform4fARB(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:4464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4464) · [LMX adapter: image.lm2:26710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26710) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4464) · [LMX adapter: image.lm2:26709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26709) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce93fa968f001d9a).
 
@@ -3502,15 +3502,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L27556)
+- [`image.gpu\glUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L27555)
 
-  **Call shape [`glUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L27556):**
+  **Call shape [`glUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L27555):**
 
   ```lm2
   image.gpu\sdl\glUniform4fv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1087) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1087) · [LMX adapter: image.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27490) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dd27ef01899cc236).
 
@@ -3518,15 +3518,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27565)
+- [`image.gpu\glUniform4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27564)
 
-  **Call shape [`glUniform4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27565):**
+  **Call shape [`glUniform4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27564):**
 
   ```lm2
   image.gpu\sdl\glUniform4fvARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4472) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4472) · [LMX adapter: image.lm2:27490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27490) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_628142a39626d7d1).
 
@@ -3534,15 +3534,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4i`](../../docs/core_catalog/bindings/image.lm2#L7820)
+- [`image.gpu\glUniform4i`](../../docs/core_catalog/bindings/image.lm2#L7819)
 
-  **Call shape [`glUniform4i`](../../docs/core_catalog/bindings/image.lm2#L7820):**
+  **Call shape [`glUniform4i`](../../docs/core_catalog/bindings/image.lm2#L7819):**
 
   ```lm2
   image.gpu\sdl\glUniform4i(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1083) · [LMX adapter: image.lm2:7811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7811) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1083) · [LMX adapter: image.lm2:7810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7810) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eca0ec73394edbd5).
 
@@ -3550,15 +3550,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26855)
+- [`image.gpu\glUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26854)
 
-  **Call shape [`glUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26855):**
+  **Call shape [`glUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26854):**
 
   ```lm2
   image.gpu\sdl\glUniform4i64ARB(input_location input_x input_y input_z input_w)
   ```
 
-  Source: [SDL_opengl_glext.h:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3733) · [LMX adapter: image.lm2:26845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26845)
+  Source: [SDL_opengl_glext.h:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3733) · [LMX adapter: image.lm2:26844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26844)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_609fa41e55d1d10d).
 
@@ -3566,15 +3566,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L26813)
+- [`image.gpu\glUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L26812)
 
-  **Call shape [`glUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L26813):**
+  **Call shape [`glUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L26812):**
 
   ```lm2
   image.gpu\sdl\glUniform4i64NV(input_location input_x input_y input_z input_w)
   ```
 
-  Source: [SDL_opengl_glext.h:5868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5868) · [LMX adapter: image.lm2:26803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26803)
+  Source: [SDL_opengl_glext.h:5868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5868) · [LMX adapter: image.lm2:26802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea27f7df91a5f2be).
 
@@ -3582,15 +3582,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27679)
+- [`image.gpu\glUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27678)
 
-  **Call shape [`glUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27679):**
+  **Call shape [`glUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27678):**
 
   ```lm2
   image.gpu\sdl\glUniform4i64vARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3737) · [LMX adapter: image.lm2:27649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27649) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3737) · [LMX adapter: image.lm2:27648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27648) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7f898afafb7366e).
 
@@ -3598,15 +3598,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27714)
+- [`image.gpu\glUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27713)
 
-  **Call shape [`glUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27714):**
+  **Call shape [`glUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27713):**
 
   ```lm2
   image.gpu\sdl\glUniform4i64vNV(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5872) · [LMX adapter: image.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27684) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5872) · [LMX adapter: image.lm2:27683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27683) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a84f3ac7c8aef170).
 
@@ -3614,15 +3614,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4iARB`](../../docs/core_catalog/bindings/image.lm2#L7829)
+- [`image.gpu\glUniform4iARB`](../../docs/core_catalog/bindings/image.lm2#L7828)
 
-  **Call shape [`glUniform4iARB`](../../docs/core_catalog/bindings/image.lm2#L7829):**
+  **Call shape [`glUniform4iARB`](../../docs/core_catalog/bindings/image.lm2#L7828):**
 
   ```lm2
   image.gpu\sdl\glUniform4iARB(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:4468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4468) · [LMX adapter: image.lm2:7811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7811) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4468) · [LMX adapter: image.lm2:7810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7810) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_986d0ad8f1b3bdd2).
 
@@ -3630,15 +3630,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L27635)
+- [`image.gpu\glUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L27634)
 
-  **Call shape [`glUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L27635):**
+  **Call shape [`glUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L27634):**
 
   ```lm2
   image.gpu\sdl\glUniform4iv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1091) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1091) · [LMX adapter: image.lm2:27569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27569) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e295950af4f2cbac).
 
@@ -3646,15 +3646,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4ivARB`](../../docs/core_catalog/bindings/image.lm2#L27644)
+- [`image.gpu\glUniform4ivARB`](../../docs/core_catalog/bindings/image.lm2#L27643)
 
-  **Call shape [`glUniform4ivARB`](../../docs/core_catalog/bindings/image.lm2#L27644):**
+  **Call shape [`glUniform4ivARB`](../../docs/core_catalog/bindings/image.lm2#L27643):**
 
   ```lm2
   image.gpu\sdl\glUniform4ivARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4476) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4476) · [LMX adapter: image.lm2:27569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27569) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_621cd0510ca514c8).
 
@@ -3662,15 +3662,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L28119)
+- [`image.gpu\glUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L28118)
 
-  **Call shape [`glUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L28119):**
+  **Call shape [`glUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L28118):**
 
   ```lm2
   image.gpu\sdl\glUniform4ui(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:1546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1546) · [LMX adapter: image.lm2:28109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28109) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1546) · [LMX adapter: image.lm2:28108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28108) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c88bfb3db2004066).
 
@@ -3678,15 +3678,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28062)
+- [`image.gpu\glUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28061)
 
-  **Call shape [`glUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28062):**
+  **Call shape [`glUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28061):**
 
   ```lm2
   image.gpu\sdl\glUniform4ui64ARB(input_location input_x input_y input_z input_w)
   ```
 
-  Source: [SDL_opengl_glext.h:3741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3741) · [LMX adapter: image.lm2:28052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28052)
+  Source: [SDL_opengl_glext.h:3741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3741) · [LMX adapter: image.lm2:28051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28051)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0883894a9fdd6079).
 
@@ -3694,15 +3694,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28020)
+- [`image.gpu\glUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28019)
 
-  **Call shape [`glUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28020):**
+  **Call shape [`glUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28019):**
 
   ```lm2
   image.gpu\sdl\glUniform4ui64NV(input_location input_x input_y input_z input_w)
   ```
 
-  Source: [SDL_opengl_glext.h:5876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5876) · [LMX adapter: image.lm2:28010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28010)
+  Source: [SDL_opengl_glext.h:5876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5876) · [LMX adapter: image.lm2:28009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28009)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_09364340b3906922).
 
@@ -3710,15 +3710,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27828)
+- [`image.gpu\glUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27827)
 
-  **Call shape [`glUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27828):**
+  **Call shape [`glUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27827):**
 
   ```lm2
   image.gpu\sdl\glUniform4ui64vARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3745) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27798) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3745) · [LMX adapter: image.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27797) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b2aa9c68f21d19fe).
 
@@ -3726,15 +3726,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27890)
+- [`image.gpu\glUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27889)
 
-  **Call shape [`glUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27890):**
+  **Call shape [`glUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27889):**
 
   ```lm2
   image.gpu\sdl\glUniform4ui64vNV(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:5880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5880) · [LMX adapter: image.lm2:27860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27860) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:5880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5880) · [LMX adapter: image.lm2:27859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3019cd9641d645e2).
 
@@ -3742,15 +3742,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28128)
+- [`image.gpu\glUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28127)
 
-  **Call shape [`glUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28128):**
+  **Call shape [`glUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28127):**
 
   ```lm2
   image.gpu\sdl\glUniform4uiEXT(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
-  Source: [SDL_opengl_glext.h:7911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7911) · [LMX adapter: image.lm2:28109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28109) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:7911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7911) · [LMX adapter: image.lm2:28108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28108) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e29ab3319b8aa5e6).
 
@@ -3758,15 +3758,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L27784)
+- [`image.gpu\glUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L27783)
 
-  **Call shape [`glUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L27784):**
+  **Call shape [`glUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L27783):**
 
   ```lm2
   image.gpu\sdl\glUniform4uiv(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1550) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1550) · [LMX adapter: image.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27718) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_68cd0eff6a48415a).
 
@@ -3774,15 +3774,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27793)
+- [`image.gpu\glUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27792)
 
-  **Call shape [`glUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27793):**
+  **Call shape [`glUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27792):**
 
   ```lm2
   image.gpu\sdl\glUniform4uivEXT(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:7915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7915) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
+  Source: [SDL_opengl_glext.h:7915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7915) · [LMX adapter: image.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27718) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b409a378a441483e).
 
@@ -3790,15 +3790,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L38007)
+- [`image.gpu\glUniformBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L38006)
 
-  **Call shape [`glUniformBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L38007):**
+  **Call shape [`glUniformBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L38006):**
 
   ```lm2
   image.gpu\sdl\glUniformBufferEXT(input_program input_location input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:6813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6813) · [LMX adapter: image.lm2:37998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37998) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:6813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6813) · [LMX adapter: image.lm2:37997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37997) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a702bfddd837f71).
 
@@ -3806,15 +3806,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27927)
+- [`image.gpu\glUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27926)
 
-  **Call shape [`glUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27927):**
+  **Call shape [`glUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27926):**
 
   ```lm2
   image.gpu\sdl\glUniformHandleui64ARB(input_location input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3237) · [LMX adapter: image.lm2:27920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27920)
+  Source: [SDL_opengl_glext.h:3237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3237) · [LMX adapter: image.lm2:27919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27919)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_398df7808392bfe5).
 
@@ -3822,15 +3822,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L27944)
+- [`image.gpu\glUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L27943)
 
-  **Call shape [`glUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L27944):**
+  **Call shape [`glUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L27943):**
 
   ```lm2
   image.gpu\sdl\glUniformHandleui64IMG(input_location input_value)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2389) · [LMX adapter: image.lm2:27937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27937)
+  Source: [SDL_opengles2_gl2ext.h:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2389) · [LMX adapter: image.lm2:27936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e7c9973827616832).
 
@@ -3838,15 +3838,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L27933)
+- [`image.gpu\glUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L27932)
 
-  **Call shape [`glUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L27933):**
+  **Call shape [`glUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L27932):**
 
   ```lm2
   image.gpu\sdl\glUniformHandleui64NV(input_location input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:9905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9905) · [LMX adapter: image.lm2:27920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27920)
+  Source: [SDL_opengl_glext.h:9905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9905) · [LMX adapter: image.lm2:27919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27919)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0e3074c49fd431f).
 
@@ -3854,15 +3854,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27835)
+- [`image.gpu\glUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27834)
 
-  **Call shape [`glUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27835):**
+  **Call shape [`glUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27834):**
 
   ```lm2
   image.gpu\sdl\glUniformHandleui64vARB(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:3238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3238) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27798)
+  Source: [SDL_opengl_glext.h:3238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3238) · [LMX adapter: image.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27797)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8a7f0bfe1ac09ee2).
 
@@ -3870,15 +3870,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L27855)
+- [`image.gpu\glUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L27854)
 
-  **Call shape [`glUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L27855):**
+  **Call shape [`glUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L27854):**
 
   ```lm2
   image.gpu\sdl\glUniformHandleui64vIMG(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2390) · [LMX adapter: image.lm2:27846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27846)
+  Source: [SDL_opengles2_gl2ext.h:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2390) · [LMX adapter: image.lm2:27845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27845)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1a137c5a9863a7ee).
 
@@ -3886,15 +3886,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27842)
+- [`image.gpu\glUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27841)
 
-  **Call shape [`glUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27842):**
+  **Call shape [`glUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27841):**
 
   ```lm2
   image.gpu\sdl\glUniformHandleui64vNV(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:9906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9906) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27798)
+  Source: [SDL_opengl_glext.h:9906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9906) · [LMX adapter: image.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27797)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24ee81efc2052449).
 
@@ -3902,15 +3902,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformSubroutinesuiv`](../../docs/core_catalog/bindings/image.lm2#L21966)
+- [`image.gpu\glUniformSubroutinesuiv`](../../docs/core_catalog/bindings/image.lm2#L21965)
 
-  **Call shape [`glUniformSubroutinesuiv`](../../docs/core_catalog/bindings/image.lm2#L21966):**
+  **Call shape [`glUniformSubroutinesuiv`](../../docs/core_catalog/bindings/image.lm2#L21965):**
 
   ```lm2
   image.gpu\sdl\glUniformSubroutinesuiv(input_shadertype input_count input_indices)
   ```
 
-  Source: [SDL_opengl_glext.h:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2085) · [LMX adapter: image.lm2:21954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21954) · [glUniformSubroutines.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniformSubroutines.xml)
+  Source: [SDL_opengl_glext.h:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2085) · [LMX adapter: image.lm2:21953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21953) · [glUniformSubroutines.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniformSubroutines.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c083af4c4a935335).
 
@@ -3918,15 +3918,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L27967)
+- [`image.gpu\glUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L27966)
 
-  **Call shape [`glUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L27967):**
+  **Call shape [`glUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L27966):**
 
   ```lm2
   image.gpu\sdl\glUniformui64NV(input_location input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:11401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11401) · [LMX adapter: image.lm2:27960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27960)
+  Source: [SDL_opengl_glext.h:11401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11401) · [LMX adapter: image.lm2:27959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a99b76077edf7574).
 
@@ -3934,15 +3934,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27897)
+- [`image.gpu\glUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27896)
 
-  **Call shape [`glUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27897):**
+  **Call shape [`glUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27896):**
 
   ```lm2
   image.gpu\sdl\glUniformui64vNV(input_location input_count input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:11402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11402) · [LMX adapter: image.lm2:27860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27860)
+  Source: [SDL_opengl_glext.h:11402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11402) · [LMX adapter: image.lm2:27859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27859)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4487d77ca98a517a).
 
@@ -3950,19 +3950,19 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\scb_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55235)
+- [`image.gpu\scb_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55234)
 
   record apply uniforms command
 
-  **Call shape [`scb_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55235):**
+  **Call shape [`scb_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55234):**
 
   ```lm2
   image.gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
   ```
 
-  **Implementation in header:** [sokol_cmdbuf.h:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1384) · [LMX adapter: image.lm2:55226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55226)
+  **Implementation in header:** [sokol_cmdbuf.h:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1384) · [LMX adapter: image.lm2:55225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55225)
 
-  Source: [sokol_cmdbuf.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-429) · [LMX adapter: image.lm2:55226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55226) · [sokol_cmdbuf.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-430) · [LMX adapter: image.lm2:55226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55226)
+  Source: [sokol_cmdbuf.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-429) · [LMX adapter: image.lm2:55225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55225) · [sokol_cmdbuf.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-430) · [LMX adapter: image.lm2:55225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_0b23ca2b2e7d7f79).
 
@@ -3970,17 +3970,17 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55016)
+- [`image.gpu\sg_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55015)
 
-  **Call shape [`sg_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55016):**
+  **Call shape [`sg_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55015):**
 
   ```lm2
   image.gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29711) · [LMX adapter: image.lm2:55010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55010)
+  **Implementation in header:** [sokol_gfx.h:29711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29711) · [LMX adapter: image.lm2:55009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55009)
 
-  Source: [sokol_gfx.h:6318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6318) · [LMX adapter: image.lm2:55010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55010) · [sokol_gfx.h:6318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6318) · [LMX adapter: image.lm2:55010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55010)
+  Source: [sokol_gfx.h:6318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6318) · [LMX adapter: image.lm2:55009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55009) · [sokol_gfx.h:6318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6318) · [LMX adapter: image.lm2:55009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55009)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1f513f20dc749dec).
 
@@ -3999,9 +3999,9 @@ FrameParameters:
 | `pEntryPoint`, `pConstantIndex`, `pConstantValue`, `numSpecializationConstants` | SPIR-V entry point and parallel specialization-constant ID/value arrays with count. |
 | `n` | Object count/list capacity and output GPU-residency flags. |
 
-- [`image.gpu\glRequestResidentProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29474)
+- [`image.gpu\glRequestResidentProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29473)
 
-  **Call shape [`glRequestResidentProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29474):**
+  **Call shape [`glRequestResidentProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29473):**
 
   ```lm2
   image.gpu\sdl\glRequestResidentProgramsNV(input_n input_programs)
@@ -4020,7 +4020,7 @@ FrameParameters:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:12104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12104) · [LMX adapter: image.lm2:29455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29455) · [gl.xml:22778](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22778)
+  Source: [SDL_opengl_glext.h:12104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12104) · [LMX adapter: image.lm2:29454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29454) · [gl.xml:22778](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22778)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_170fc4990ec6d6cb).
 
@@ -4028,15 +4028,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glSpecializeShader`](../../docs/core_catalog/bindings/image.lm2#L42141)
+- [`image.gpu\glSpecializeShader`](../../docs/core_catalog/bindings/image.lm2#L42140)
 
-  **Call shape [`glSpecializeShader`](../../docs/core_catalog/bindings/image.lm2#L42141):**
+  **Call shape [`glSpecializeShader`](../../docs/core_catalog/bindings/image.lm2#L42140):**
 
   ```lm2
   image.gpu\sdl\glSpecializeShader(input_shader input_pEntryPoint input_numSpecializationConstants input_pConstantIndex input_pConstantValue)
   ```
 
-  Source: [SDL_opengl_glext.h:3171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3171) · [LMX adapter: image.lm2:42129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42129) · [gl.xml:23546](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23546)
+  Source: [SDL_opengl_glext.h:3171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3171) · [LMX adapter: image.lm2:42128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42128) · [gl.xml:23546](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23546)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9defd32a66ec1c31).
 
@@ -4044,15 +4044,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glSpecializeShaderARB`](../../docs/core_catalog/bindings/image.lm2#L42150)
+- [`image.gpu\glSpecializeShaderARB`](../../docs/core_catalog/bindings/image.lm2#L42149)
 
-  **Call shape [`glSpecializeShaderARB`](../../docs/core_catalog/bindings/image.lm2#L42150):**
+  **Call shape [`glSpecializeShaderARB`](../../docs/core_catalog/bindings/image.lm2#L42149):**
 
   ```lm2
   image.gpu\sdl\glSpecializeShaderARB(input_shader input_pEntryPoint input_numSpecializationConstants input_pConstantIndex input_pConstantValue)
   ```
 
-  Source: [SDL_opengl_glext.h:3672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3672) · [LMX adapter: image.lm2:42129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42129) · [gl.xml:23554](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23554)
+  Source: [SDL_opengl_glext.h:3672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3672) · [LMX adapter: image.lm2:42128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42128) · [gl.xml:23554](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2e402b09ecdafc4).
 
@@ -4070,9 +4070,9 @@ FrameParameters:
 | `target` | Program, parameter category/index, binding index or parameter-word index. |
 | `limit` | Maximum number of vertices the program can produce. |
 
-- [`image.gpu\glProgramVertexLimitNV`](../../docs/core_catalog/bindings/image.lm2#L18280)
+- [`image.gpu\glProgramVertexLimitNV`](../../docs/core_catalog/bindings/image.lm2#L18279)
 
-  **Call shape [`glProgramVertexLimitNV`](../../docs/core_catalog/bindings/image.lm2#L18280):**
+  **Call shape [`glProgramVertexLimitNV`](../../docs/core_catalog/bindings/image.lm2#L18279):**
 
   ```lm2
   image.gpu\sdl\glProgramVertexLimitNV(input_target input_limit)
@@ -4091,7 +4091,7 @@ FrameParameters:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:10413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10413) · [LMX adapter: image.lm2:18273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18273) · [gl.xml:22071](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22071)
+  Source: [SDL_opengl_glext.h:10413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10413) · [LMX adapter: image.lm2:18272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18272) · [gl.xml:22071](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22071)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9652e5b745440b7a).
 
@@ -4110,15 +4110,15 @@ FrameParameters:
 | `outX`, `outY`, `outZ`, `outW` | Source-component selectors for result X/Y/Z/W. |
 | `index`, `swizzlex`, `swizzley`, `swizzlez`, `swizzlew` | Viewport index and permutation/signs of its four coordinates. |
 
-- [`image.gpu\glSwizzleEXT`](../../docs/core_catalog/bindings/image.lm2#L40416)
+- [`image.gpu\glSwizzleEXT`](../../docs/core_catalog/bindings/image.lm2#L40415)
 
-  **Call shape [`glSwizzleEXT`](../../docs/core_catalog/bindings/image.lm2#L40416):**
+  **Call shape [`glSwizzleEXT`](../../docs/core_catalog/bindings/image.lm2#L40415):**
 
   ```lm2
   image.gpu\sdl\glSwizzleEXT(input_res input_in input_outX input_outY input_outZ input_outW)
   ```
 
-  Source: [SDL_opengl_glext.h:9293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9293) · [LMX adapter: image.lm2:40405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40405) · [gl.xml:23755](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23755)
+  Source: [SDL_opengl_glext.h:9293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9293) · [LMX adapter: image.lm2:40404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40404) · [gl.xml:23755](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23755)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2fa9f5c62ed9ca66).
 
@@ -4126,9 +4126,9 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glViewportSwizzleNV`](../../docs/core_catalog/bindings/image.lm2#L31017)
+- [`image.gpu\glViewportSwizzleNV`](../../docs/core_catalog/bindings/image.lm2#L31016)
 
-  **Call shape [`glViewportSwizzleNV`](../../docs/core_catalog/bindings/image.lm2#L31017):**
+  **Call shape [`glViewportSwizzleNV`](../../docs/core_catalog/bindings/image.lm2#L31016):**
 
   ```lm2
   image.gpu\sdl\glViewportSwizzleNV(input_index input_swizzlex input_swizzley input_swizzlez input_swizzlew)
@@ -4147,7 +4147,7 @@ FrameParameters:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:12249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12249) · [LMX adapter: image.lm2:31007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31007) · [gl.xml:29227](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29227)
+  Source: [SDL_opengl_glext.h:12249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12249) · [LMX adapter: image.lm2:31006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31006) · [gl.xml:29227](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9714d42c8d32bca2).
 
@@ -4166,15 +4166,15 @@ FrameParameters:
 | `type`, `value`, `addr` | Component type and value array, or output storage for a data address. |
 | `buffer`, `offset`, `stride` | Buffer, initial offset and record stride in bytes. |
 
-- [`image.gpu\glSetFragmentShaderConstantATI`](../../docs/core_catalog/bindings/image.lm2#L42319)
+- [`image.gpu\glSetFragmentShaderConstantATI`](../../docs/core_catalog/bindings/image.lm2#L42318)
 
-  **Call shape [`glSetFragmentShaderConstantATI`](../../docs/core_catalog/bindings/image.lm2#L42319):**
+  **Call shape [`glSetFragmentShaderConstantATI`](../../docs/core_catalog/bindings/image.lm2#L42318):**
 
   ```lm2
   image.gpu\sdl\glSetFragmentShaderConstantATI(input_dst input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:6517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6517) · [LMX adapter: image.lm2:42312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42312) · [gl.xml:23411](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23411)
+  Source: [SDL_opengl_glext.h:6517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6517) · [LMX adapter: image.lm2:42311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42311) · [gl.xml:23411](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23411)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48b6b4629ddc2154).
 
@@ -4182,15 +4182,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glSetInvariantEXT`](../../docs/core_catalog/bindings/image.lm2#L33279)
+- [`image.gpu\glSetInvariantEXT`](../../docs/core_catalog/bindings/image.lm2#L33278)
 
-  **Call shape [`glSetInvariantEXT`](../../docs/core_catalog/bindings/image.lm2#L33279):**
+  **Call shape [`glSetInvariantEXT`](../../docs/core_catalog/bindings/image.lm2#L33278):**
 
   ```lm2
   image.gpu\sdl\glSetInvariantEXT(input_id input_type input_addr)
   ```
 
-  Source: [SDL_opengl_glext.h:9298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9298) · [LMX adapter: image.lm2:33270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33270) · [gl.xml:23416](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23416)
+  Source: [SDL_opengl_glext.h:9298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9298) · [LMX adapter: image.lm2:33269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33269) · [gl.xml:23416](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23416)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42d629941ff8ab89).
 
@@ -4198,15 +4198,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glSetLocalConstantEXT`](../../docs/core_catalog/bindings/image.lm2#L33286)
+- [`image.gpu\glSetLocalConstantEXT`](../../docs/core_catalog/bindings/image.lm2#L33285)
 
-  **Call shape [`glSetLocalConstantEXT`](../../docs/core_catalog/bindings/image.lm2#L33286):**
+  **Call shape [`glSetLocalConstantEXT`](../../docs/core_catalog/bindings/image.lm2#L33285):**
 
   ```lm2
   image.gpu\sdl\glSetLocalConstantEXT(input_id input_type input_addr)
   ```
 
-  Source: [SDL_opengl_glext.h:9299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9299) · [LMX adapter: image.lm2:33270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33270) · [gl.xml:23422](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23422)
+  Source: [SDL_opengl_glext.h:9299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9299) · [LMX adapter: image.lm2:33269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33269) · [gl.xml:23422](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_890f2eb71fedeab5).
 
@@ -4214,15 +4214,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVariantArrayObjectATI`](../../docs/core_catalog/bindings/image.lm2#L32536)
+- [`image.gpu\glVariantArrayObjectATI`](../../docs/core_catalog/bindings/image.lm2#L32535)
 
-  **Call shape [`glVariantArrayObjectATI`](../../docs/core_catalog/bindings/image.lm2#L32536):**
+  **Call shape [`glVariantArrayObjectATI`](../../docs/core_catalog/bindings/image.lm2#L32535):**
 
   ```lm2
   image.gpu\sdl\glVariantArrayObjectATI(input_id input_type input_stride input_buffer input_offset)
   ```
 
-  Source: [SDL_opengl_glext.h:6643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6643) · [LMX adapter: image.lm2:32524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32524) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:6643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6643) · [LMX adapter: image.lm2:32523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32523) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcf43400f79b025d).
 
@@ -4230,15 +4230,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVariantPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L33100)
+- [`image.gpu\glVariantPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L33099)
 
-  **Call shape [`glVariantPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L33100):**
+  **Call shape [`glVariantPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L33099):**
 
   ```lm2
   image.gpu\sdl\glVariantPointerEXT(input_id input_type input_stride input_addr)
   ```
 
-  Source: [SDL_opengl_glext.h:9308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9308) · [LMX adapter: image.lm2:33089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33089) · [gl.xml:26773](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26773)
+  Source: [SDL_opengl_glext.h:9308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9308) · [LMX adapter: image.lm2:33088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33088) · [gl.xml:26773](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26773)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e594e29f9d0fd4b).
 
@@ -4246,9 +4246,9 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVariantbvEXT`](../../docs/core_catalog/bindings/image.lm2#L41999)
+- [`image.gpu\glVariantbvEXT`](../../docs/core_catalog/bindings/image.lm2#L41998)
 
-  **Call shape [`glVariantbvEXT`](../../docs/core_catalog/bindings/image.lm2#L41999):**
+  **Call shape [`glVariantbvEXT`](../../docs/core_catalog/bindings/image.lm2#L41998):**
 
   ```lm2
   image.gpu\sdl\glVariantbvEXT(input_id input_addr)
@@ -4267,7 +4267,7 @@ FrameParameters:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:9300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9300) · [LMX adapter: image.lm2:41992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41992) · [gl.xml:26780](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26780)
+  Source: [SDL_opengl_glext.h:9300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9300) · [LMX adapter: image.lm2:41991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41991) · [gl.xml:26780](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26780)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9989391b43226bee).
 
@@ -4275,15 +4275,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVariantdvEXT`](../../docs/core_catalog/bindings/image.lm2#L42162)
+- [`image.gpu\glVariantdvEXT`](../../docs/core_catalog/bindings/image.lm2#L42161)
 
-  **Call shape [`glVariantdvEXT`](../../docs/core_catalog/bindings/image.lm2#L42162):**
+  **Call shape [`glVariantdvEXT`](../../docs/core_catalog/bindings/image.lm2#L42161):**
 
   ```lm2
   image.gpu\sdl\glVariantdvEXT(input_id input_addr)
   ```
 
-  Source: [SDL_opengl_glext.h:9304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9304) · [LMX adapter: image.lm2:42155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42155) · [gl.xml:26785](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26785)
+  Source: [SDL_opengl_glext.h:9304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9304) · [LMX adapter: image.lm2:42154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42154) · [gl.xml:26785](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26785)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b891c197b016159).
 
@@ -4291,15 +4291,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVariantfvEXT`](../../docs/core_catalog/bindings/image.lm2#L42330)
+- [`image.gpu\glVariantfvEXT`](../../docs/core_catalog/bindings/image.lm2#L42329)
 
-  **Call shape [`glVariantfvEXT`](../../docs/core_catalog/bindings/image.lm2#L42330):**
+  **Call shape [`glVariantfvEXT`](../../docs/core_catalog/bindings/image.lm2#L42329):**
 
   ```lm2
   image.gpu\sdl\glVariantfvEXT(input_id input_addr)
   ```
 
-  Source: [SDL_opengl_glext.h:9303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9303) · [LMX adapter: image.lm2:42323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42323) · [gl.xml:26790](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26790)
+  Source: [SDL_opengl_glext.h:9303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9303) · [LMX adapter: image.lm2:42322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42322) · [gl.xml:26790](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26790)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_065a954e296740c2).
 
@@ -4307,15 +4307,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVariantivEXT`](../../docs/core_catalog/bindings/image.lm2#L42487)
+- [`image.gpu\glVariantivEXT`](../../docs/core_catalog/bindings/image.lm2#L42486)
 
-  **Call shape [`glVariantivEXT`](../../docs/core_catalog/bindings/image.lm2#L42487):**
+  **Call shape [`glVariantivEXT`](../../docs/core_catalog/bindings/image.lm2#L42486):**
 
   ```lm2
   image.gpu\sdl\glVariantivEXT(input_id input_addr)
   ```
 
-  Source: [SDL_opengl_glext.h:9302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9302) · [LMX adapter: image.lm2:42480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42480) · [gl.xml:26795](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26795)
+  Source: [SDL_opengl_glext.h:9302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9302) · [LMX adapter: image.lm2:42479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42479) · [gl.xml:26795](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26795)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1809cdb7d7a707a6).
 
@@ -4323,15 +4323,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVariantsvEXT`](../../docs/core_catalog/bindings/image.lm2#L42664)
+- [`image.gpu\glVariantsvEXT`](../../docs/core_catalog/bindings/image.lm2#L42663)
 
-  **Call shape [`glVariantsvEXT`](../../docs/core_catalog/bindings/image.lm2#L42664):**
+  **Call shape [`glVariantsvEXT`](../../docs/core_catalog/bindings/image.lm2#L42663):**
 
   ```lm2
   image.gpu\sdl\glVariantsvEXT(input_id input_addr)
   ```
 
-  Source: [SDL_opengl_glext.h:9301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9301) · [LMX adapter: image.lm2:42657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42657) · [gl.xml:26800](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26800)
+  Source: [SDL_opengl_glext.h:9301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9301) · [LMX adapter: image.lm2:42656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42656) · [gl.xml:26800](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26800)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_755dad40e3086bb8).
 
@@ -4339,15 +4339,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVariantubvEXT`](../../docs/core_catalog/bindings/image.lm2#L42793)
+- [`image.gpu\glVariantubvEXT`](../../docs/core_catalog/bindings/image.lm2#L42792)
 
-  **Call shape [`glVariantubvEXT`](../../docs/core_catalog/bindings/image.lm2#L42793):**
+  **Call shape [`glVariantubvEXT`](../../docs/core_catalog/bindings/image.lm2#L42792):**
 
   ```lm2
   image.gpu\sdl\glVariantubvEXT(input_id input_addr)
   ```
 
-  Source: [SDL_opengl_glext.h:9305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9305) · [LMX adapter: image.lm2:42786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42786) · [gl.xml:26805](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26805)
+  Source: [SDL_opengl_glext.h:9305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9305) · [LMX adapter: image.lm2:42785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42785) · [gl.xml:26805](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26805)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b64af263bccbd8c).
 
@@ -4355,15 +4355,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVariantuivEXT`](../../docs/core_catalog/bindings/image.lm2#L42859)
+- [`image.gpu\glVariantuivEXT`](../../docs/core_catalog/bindings/image.lm2#L42858)
 
-  **Call shape [`glVariantuivEXT`](../../docs/core_catalog/bindings/image.lm2#L42859):**
+  **Call shape [`glVariantuivEXT`](../../docs/core_catalog/bindings/image.lm2#L42858):**
 
   ```lm2
   image.gpu\sdl\glVariantuivEXT(input_id input_addr)
   ```
 
-  Source: [SDL_opengl_glext.h:9307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9307) · [LMX adapter: image.lm2:42852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42852) · [gl.xml:26810](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26810)
+  Source: [SDL_opengl_glext.h:9307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9307) · [LMX adapter: image.lm2:42851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42851) · [gl.xml:26810](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26810)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00ec1b29816b3d45).
 
@@ -4371,15 +4371,15 @@ FrameParameters:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVariantusvEXT`](../../docs/core_catalog/bindings/image.lm2#L42996)
+- [`image.gpu\glVariantusvEXT`](../../docs/core_catalog/bindings/image.lm2#L42995)
 
-  **Call shape [`glVariantusvEXT`](../../docs/core_catalog/bindings/image.lm2#L42996):**
+  **Call shape [`glVariantusvEXT`](../../docs/core_catalog/bindings/image.lm2#L42995):**
 
   ```lm2
   image.gpu\sdl\glVariantusvEXT(input_id input_addr)
   ```
 
-  Source: [SDL_opengl_glext.h:9306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9306) · [LMX adapter: image.lm2:42989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42989) · [gl.xml:26815](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26815)
+  Source: [SDL_opengl_glext.h:9306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9306) · [LMX adapter: image.lm2:42988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42988) · [gl.xml:26815](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b099d5c0574833b8).
 

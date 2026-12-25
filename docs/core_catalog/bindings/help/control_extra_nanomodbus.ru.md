@@ -54,7 +54,7 @@ void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_callbacks_create`](../net.lm2#L26865):**
+**Форма вызова [`nmbs_callbacks_create`](../net.lm2#L26864):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
@@ -62,7 +62,7 @@ net.modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
 
 **Реализация C:** [nanomodbus.c:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1895)
 
-Источник: [nanomodbus.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-305) · [LMX adapter: net.lm2:26860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26860) · [nanomodbus.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-308) · [LMX adapter: net.lm2:26860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26860)
+Источник: [nanomodbus.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-305) · [LMX adapter: net.lm2:26859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26859) · [nanomodbus.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-308) · [LMX adapter: net.lm2:26859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26859)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -87,7 +87,7 @@ nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platf
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
-**Форма вызова [`nmbs_client_create`](../net.lm2#L26547):**
+**Форма вызова [`nmbs_client_create`](../net.lm2#L26546):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
@@ -95,7 +95,7 @@ net.modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
 
 **Реализация C:** [nanomodbus.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1961)
 
-Источник: [nanomodbus.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-338) · [LMX adapter: net.lm2:26537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26537) · [nanomodbus.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-344) · [LMX adapter: net.lm2:26537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26537)
+Источник: [nanomodbus.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-338) · [LMX adapter: net.lm2:26536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26536) · [nanomodbus.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-344) · [LMX adapter: net.lm2:26536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26536)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -121,7 +121,7 @@ uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
 
 **Нативный результат:** `uint16_t`.
 
-**Форма вызова [`nmbs_crc_calc`](../net.lm2#L26453):**
+**Форма вызова [`nmbs_crc_calc`](../net.lm2#L26452):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
@@ -129,7 +129,7 @@ net.modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
 
 **Реализация C:** [nanomodbus.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-281)
 
-Источник: [nanomodbus.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-541) · [LMX adapter: net.lm2:26443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26443) · [nanomodbus.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-546) · [LMX adapter: net.lm2:26443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26443)
+Источник: [nanomodbus.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-541) · [LMX adapter: net.lm2:26442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26442) · [nanomodbus.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-546) · [LMX adapter: net.lm2:26442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26442)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -147,10 +147,10 @@ MoreSystemsModbusCrc:
     run:
         request :[]uchar [1 3 0 0 0 10]
         crc :ushort net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
-        Standard\assert(crc = 0xc5cd)
+        standard.assert(crc = 0xc5cd)
         request[5] := 11
-        Standard\assert(net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
-        Standard\puts("Modbus request CRC = C5 CD")
+        standard.assert(net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
+        standard.puts("Modbus request CRC = C5 CD")
         return: 0
 ```
 
@@ -176,7 +176,7 @@ void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_platform_conf_create`](../net.lm2#L26875):**
+**Форма вызова [`nmbs_platform_conf_create`](../net.lm2#L26874):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
@@ -184,7 +184,7 @@ net.modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
 
 **Реализация C:** [nanomodbus.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-262)
 
-Источник: [nanomodbus.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-293) · [LMX adapter: net.lm2:26870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26870) · [nanomodbus.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-296) · [LMX adapter: net.lm2:26870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26870)
+Источник: [nanomodbus.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-293) · [LMX adapter: net.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26869) · [nanomodbus.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-296) · [LMX adapter: net.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26869)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -211,7 +211,7 @@ nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantit
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_coils`](../net.lm2#L26665):**
+**Форма вызова [`nmbs_read_coils`](../net.lm2#L26664):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
@@ -219,7 +219,7 @@ net.modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity in
 
 **Реализация C:** [nanomodbus.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1989)
 
-Источник: [nanomodbus.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-352) · [LMX adapter: net.lm2:26653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26653) · [nanomodbus.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-360) · [LMX adapter: net.lm2:26653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26653)
+Источник: [nanomodbus.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-352) · [LMX adapter: net.lm2:26652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26652) · [nanomodbus.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-360) · [LMX adapter: net.lm2:26652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26652)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -246,7 +246,7 @@ nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id ,
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_device_identification`](../net.lm2#L26798):**
+**Форма вызова [`nmbs_read_device_identification`](../net.lm2#L26797):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
@@ -254,7 +254,7 @@ net.modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id
 
 **Реализация C:** [nanomodbus.c:2357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2357)
 
-Источник: [nanomodbus.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-510) · [LMX adapter: net.lm2:26784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26784) · [nanomodbus.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-518) · [LMX adapter: net.lm2:26784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26784)
+Источник: [nanomodbus.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-510) · [LMX adapter: net.lm2:26783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26783) · [nanomodbus.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-518) · [LMX adapter: net.lm2:26783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26783)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -282,7 +282,7 @@ nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_device_identification_basic`](../net.lm2#L26532):**
+**Форма вызова [`nmbs_read_device_identification_basic`](../net.lm2#L26531):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
@@ -290,7 +290,7 @@ net.modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_ven
 
 **Реализация C:** [nanomodbus.c:2249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2249)
 
-Источник: [nanomodbus.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-469) · [LMX adapter: net.lm2:26518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26518) · [nanomodbus.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-478) · [LMX adapter: net.lm2:26518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26518)
+Источник: [nanomodbus.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-469) · [LMX adapter: net.lm2:26517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26517) · [nanomodbus.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-478) · [LMX adapter: net.lm2:26517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26517)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -320,7 +320,7 @@ nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t ob
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_INVALID_ARGUMENT, если buffers_count меньше количества полученных идентификаторов object, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_device_identification_extended`](../net.lm2#L26843):**
+**Форма вызова [`nmbs_read_device_identification_extended`](../net.lm2#L26842):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
@@ -328,7 +328,7 @@ net.modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_
 
 **Реализация C:** [nanomodbus.c:2321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2321)
 
-Источник: [nanomodbus.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-494) · [LMX adapter: net.lm2:26823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26823) · [nanomodbus.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-506) · [LMX adapter: net.lm2:26823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26823)
+Источник: [nanomodbus.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-494) · [LMX adapter: net.lm2:26822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26822) · [nanomodbus.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-506) · [LMX adapter: net.lm2:26822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26822)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -357,7 +357,7 @@ nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vend
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_device_identification_regular`](../net.lm2#L26513):**
+**Форма вызова [`nmbs_read_device_identification_regular`](../net.lm2#L26512):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
@@ -365,7 +365,7 @@ net.modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_v
 
 **Реализация C:** [nanomodbus.c:2285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2285)
 
-Источник: [nanomodbus.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-481) · [LMX adapter: net.lm2:26498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26498) · [nanomodbus.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-491) · [LMX adapter: net.lm2:26498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26498)
+Источник: [nanomodbus.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-481) · [LMX adapter: net.lm2:26497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26497) · [nanomodbus.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-491) · [LMX adapter: net.lm2:26497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26497)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -392,7 +392,7 @@ nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_discrete_inputs`](../net.lm2#L26681):**
+**Форма вызова [`nmbs_read_discrete_inputs`](../net.lm2#L26680):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
@@ -400,7 +400,7 @@ net.modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_q
 
 **Реализация C:** [nanomodbus.c:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1994)
 
-Источник: [nanomodbus.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-362) · [LMX adapter: net.lm2:26669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26669) · [nanomodbus.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-370) · [LMX adapter: net.lm2:26669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26669)
+Источник: [nanomodbus.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-362) · [LMX adapter: net.lm2:26668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26668) · [nanomodbus.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-370) · [LMX adapter: net.lm2:26668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26668)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -428,7 +428,7 @@ nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_file_record`](../net.lm2#L26727):**
+**Форма вызова [`nmbs_read_file_record`](../net.lm2#L26726):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -436,7 +436,7 @@ net.modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_r
 
 **Реализация C:** [nanomodbus.c:2141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2141)
 
-Источник: [nanomodbus.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-430) · [LMX adapter: net.lm2:26713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26713) · [nanomodbus.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-439) · [LMX adapter: net.lm2:26713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26713)
+Источник: [nanomodbus.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-430) · [LMX adapter: net.lm2:26712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26712) · [nanomodbus.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-439) · [LMX adapter: net.lm2:26712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26712)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -463,7 +463,7 @@ nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_holding_registers`](../net.lm2#L26698):**
+**Форма вызова [`nmbs_read_holding_registers`](../net.lm2#L26697):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -484,7 +484,7 @@ net.modbus\nanomodbus\nmbs_read_holding_registers(@device 10 2 @registers[0])
 
 **Реализация C:** [nanomodbus.c:2021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2021)
 
-Источник: [nanomodbus.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-372) · [LMX adapter: net.lm2:26686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686) · [nanomodbus.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-380) · [LMX adapter: net.lm2:26686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686)
+Источник: [nanomodbus.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-372) · [LMX adapter: net.lm2:26685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26685) · [nanomodbus.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-380) · [LMX adapter: net.lm2:26685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26685)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -511,7 +511,7 @@ nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_input_registers`](../net.lm2#L26708):**
+**Форма вызова [`nmbs_read_input_registers`](../net.lm2#L26707):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -519,7 +519,7 @@ net.modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_q
 
 **Реализация C:** [nanomodbus.c:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2026)
 
-Источник: [nanomodbus.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-382) · [LMX adapter: net.lm2:26686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686) · [nanomodbus.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-390) · [LMX adapter: net.lm2:26686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686)
+Источник: [nanomodbus.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-382) · [LMX adapter: net.lm2:26685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26685) · [nanomodbus.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-390) · [LMX adapter: net.lm2:26685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26685)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -549,7 +549,7 @@ nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , u
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_write_registers`](../net.lm2#L26749):**
+**Форма вызова [`nmbs_read_write_registers`](../net.lm2#L26748):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
@@ -557,7 +557,7 @@ net.modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address in
 
 **Реализация C:** [nanomodbus.c:2206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2206)
 
-Источник: [nanomodbus.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-454) · [LMX adapter: net.lm2:26732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26732) · [nanomodbus.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-465) · [LMX adapter: net.lm2:26732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26732)
+Источник: [nanomodbus.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-454) · [LMX adapter: net.lm2:26731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26731) · [nanomodbus.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-465) · [LMX adapter: net.lm2:26731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26731)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -583,7 +583,7 @@ nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , 
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_receive_raw_pdu_response`](../net.lm2#L26564):**
+**Форма вызова [`nmbs_receive_raw_pdu_response`](../net.lm2#L26563):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
@@ -608,7 +608,7 @@ ReadNmbsReceiveRawPduResponse:
 
 **Реализация C:** [nanomodbus.c:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2390)
 
-Источник: [nanomodbus.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-531) · [LMX adapter: net.lm2:26552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26552) · [nanomodbus.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-538) · [LMX adapter: net.lm2:26552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26552)
+Источник: [nanomodbus.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-531) · [LMX adapter: net.lm2:26551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26551) · [nanomodbus.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-538) · [LMX adapter: net.lm2:26551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26551)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -635,7 +635,7 @@ nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_send_raw_pdu`](../net.lm2#L26779):**
+**Форма вызова [`nmbs_send_raw_pdu`](../net.lm2#L26778):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
@@ -643,7 +643,7 @@ net.modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_dat
 
 **Реализация C:** [nanomodbus.c:2376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2376)
 
-Источник: [nanomodbus.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-520) · [LMX adapter: net.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26766) · [nanomodbus.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-529) · [LMX adapter: net.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26766)
+Источник: [nanomodbus.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-520) · [LMX adapter: net.lm2:26765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26765) · [nanomodbus.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-529) · [LMX adapter: net.lm2:26765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26765)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -670,7 +670,7 @@ nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
-**Форма вызова [`nmbs_server_create`](../net.lm2#L26818):**
+**Форма вызова [`nmbs_server_create`](../net.lm2#L26817):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
@@ -678,7 +678,7 @@ net.modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_plat
 
 **Реализация C:** [nanomodbus.c:1901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1901)
 
-Источник: [nanomodbus.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-310) · [LMX adapter: net.lm2:26803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26803) · [nanomodbus.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-318) · [LMX adapter: net.lm2:26803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26803)
+Источник: [nanomodbus.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-310) · [LMX adapter: net.lm2:26802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26802) · [nanomodbus.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-318) · [LMX adapter: net.lm2:26802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26802)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -702,7 +702,7 @@ nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_server_poll`](../net.lm2#L26889):**
+**Форма вызова [`nmbs_server_poll`](../net.lm2#L26888):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_server_poll(input_nmbs)
@@ -710,7 +710,7 @@ net.modbus\nanomodbus\nmbs_server_poll(input_nmbs)
 
 **Реализация C:** [nanomodbus.c:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1920)
 
-Источник: [nanomodbus.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-321) · [LMX adapter: net.lm2:26880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26880) · [nanomodbus.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-328) · [LMX adapter: net.lm2:26880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26880)
+Источник: [nanomodbus.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-321) · [LMX adapter: net.lm2:26879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26879) · [nanomodbus.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-328) · [LMX adapter: net.lm2:26879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26879)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -733,7 +733,7 @@ void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_set_byte_timeout`](../net.lm2#L26465):**
+**Форма вызова [`nmbs_set_byte_timeout`](../net.lm2#L26464):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
@@ -741,7 +741,7 @@ net.modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
 
 **Реализация C:** [nanomodbus.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-257)
 
-Источник: [nanomodbus.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-287) · [LMX adapter: net.lm2:26458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458) · [nanomodbus.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-291) · [LMX adapter: net.lm2:26458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458)
+Источник: [nanomodbus.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-287) · [LMX adapter: net.lm2:26457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26457) · [nanomodbus.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-291) · [LMX adapter: net.lm2:26457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26457)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -764,7 +764,7 @@ void nmbs_set_callbacks_arg ( nmbs_t * nmbs , void * arg )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_set_callbacks_arg`](../net.lm2#L26486):**
+**Форма вызова [`nmbs_set_callbacks_arg`](../net.lm2#L26485):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
@@ -772,7 +772,7 @@ net.modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
 
 **Реализация C:** [nanomodbus.c:1954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1954)
 
-Источник: [nanomodbus.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-330) · [LMX adapter: net.lm2:26479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479) · [nanomodbus.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-334) · [LMX adapter: net.lm2:26479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479)
+Источник: [nanomodbus.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-330) · [LMX adapter: net.lm2:26478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26478) · [nanomodbus.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-334) · [LMX adapter: net.lm2:26478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26478)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -795,7 +795,7 @@ void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_set_destination_rtu_address`](../net.lm2#L26761):**
+**Форма вызова [`nmbs_set_destination_rtu_address`](../net.lm2#L26760):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
@@ -803,7 +803,7 @@ net.modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
 
 **Реализация C:** [nanomodbus.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-271)
 
-Источник: [nanomodbus.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-346) · [LMX adapter: net.lm2:26754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26754) · [nanomodbus.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-350) · [LMX adapter: net.lm2:26754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26754)
+Источник: [nanomodbus.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-346) · [LMX adapter: net.lm2:26753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26753) · [nanomodbus.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-350) · [LMX adapter: net.lm2:26753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26753)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -826,7 +826,7 @@ void nmbs_set_platform_arg ( nmbs_t * nmbs , void * arg )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_set_platform_arg`](../net.lm2#L26493):**
+**Форма вызова [`nmbs_set_platform_arg`](../net.lm2#L26492):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
@@ -834,7 +834,7 @@ net.modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
 
 **Реализация C:** [nanomodbus.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-276)
 
-Источник: [nanomodbus.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-298) · [LMX adapter: net.lm2:26479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479) · [nanomodbus.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-302) · [LMX adapter: net.lm2:26479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479)
+Источник: [nanomodbus.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-298) · [LMX adapter: net.lm2:26478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26478) · [nanomodbus.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-302) · [LMX adapter: net.lm2:26478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26478)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -857,7 +857,7 @@ void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_set_read_timeout`](../net.lm2#L26474):**
+**Форма вызова [`nmbs_set_read_timeout`](../net.lm2#L26473):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
@@ -877,7 +877,7 @@ net.modbus\nanomodbus\nmbs_set_read_timeout(@device 1000)
 
 **Реализация C:** [nanomodbus.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-252)
 
-Источник: [nanomodbus.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-278) · [LMX adapter: net.lm2:26458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458) · [nanomodbus.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-285) · [LMX adapter: net.lm2:26458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458)
+Источник: [nanomodbus.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-278) · [LMX adapter: net.lm2:26457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26457) · [nanomodbus.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-285) · [LMX adapter: net.lm2:26457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26457)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -901,7 +901,7 @@ const char * nmbs_strerror ( nmbs_error error )
 
 **Результат:** строковое представление ошибки
 
-**Форма вызова [`nmbs_strerror`](../net.lm2#L26855):**
+**Форма вызова [`nmbs_strerror`](../net.lm2#L26854):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_strerror(input_error)
@@ -921,7 +921,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [nanomodbus.c:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2418)
 
-Источник: [nanomodbus.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-549) · [LMX adapter: net.lm2:26848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26848) · [nanomodbus.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-554) · [LMX adapter: net.lm2:26848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26848)
+Источник: [nanomodbus.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-549) · [LMX adapter: net.lm2:26847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26847) · [nanomodbus.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-554) · [LMX adapter: net.lm2:26847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26847)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -949,7 +949,7 @@ nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint1
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_write_file_record`](../net.lm2#L26648):**
+**Форма вызова [`nmbs_write_file_record`](../net.lm2#L26647):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -957,7 +957,7 @@ net.modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_
 
 **Реализация C:** [nanomodbus.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2171)
 
-Источник: [nanomodbus.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-442) · [LMX adapter: net.lm2:26634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26634) · [nanomodbus.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-451) · [LMX adapter: net.lm2:26634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26634)
+Источник: [nanomodbus.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-442) · [LMX adapter: net.lm2:26633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26633) · [nanomodbus.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-451) · [LMX adapter: net.lm2:26633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26633)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -984,7 +984,7 @@ nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_write_multiple_coils`](../net.lm2#L26612):**
+**Форма вызова [`nmbs_write_multiple_coils`](../net.lm2#L26611):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
@@ -992,7 +992,7 @@ net.modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_q
 
 **Реализация C:** [nanomodbus.c:2073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2073)
 
-Источник: [nanomodbus.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-410) · [LMX adapter: net.lm2:26600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26600) · [nanomodbus.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-418) · [LMX adapter: net.lm2:26600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26600)
+Источник: [nanomodbus.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-410) · [LMX adapter: net.lm2:26599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26599) · [nanomodbus.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-418) · [LMX adapter: net.lm2:26599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26599)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -1019,7 +1019,7 @@ nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , ui
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_write_multiple_registers`](../net.lm2#L26629):**
+**Форма вызова [`nmbs_write_multiple_registers`](../net.lm2#L26628):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
@@ -1027,7 +1027,7 @@ net.modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address inp
 
 **Реализация C:** [nanomodbus.c:2107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2107)
 
-Источник: [nanomodbus.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-420) · [LMX adapter: net.lm2:26617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26617) · [nanomodbus.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-428) · [LMX adapter: net.lm2:26617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26617)
+Источник: [nanomodbus.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-420) · [LMX adapter: net.lm2:26616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26616) · [nanomodbus.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-428) · [LMX adapter: net.lm2:26616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26616)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -1053,7 +1053,7 @@ nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool valu
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_write_single_coil`](../net.lm2#L26580):**
+**Форма вызова [`nmbs_write_single_coil`](../net.lm2#L26579):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
@@ -1078,7 +1078,7 @@ ReadNmbsWriteSingleCoil:
 
 **Реализация C:** [nanomodbus.c:2031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2031)
 
-Источник: [nanomodbus.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-392) · [LMX adapter: net.lm2:26569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26569) · [nanomodbus.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-399) · [LMX adapter: net.lm2:26569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26569)
+Источник: [nanomodbus.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-392) · [LMX adapter: net.lm2:26568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26568) · [nanomodbus.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-399) · [LMX adapter: net.lm2:26568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26568)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -1104,7 +1104,7 @@ nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint1
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_write_single_register`](../net.lm2#L26595):**
+**Форма вызова [`nmbs_write_single_register`](../net.lm2#L26594):**
 
 ```lm2
 net.modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
@@ -1124,6 +1124,6 @@ net.modbus\nanomodbus\nmbs_write_single_register(@device 10 8)
 
 **Реализация C:** [nanomodbus.c:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2053)
 
-Источник: [nanomodbus.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-401) · [LMX adapter: net.lm2:26585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26585) · [nanomodbus.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-408) · [LMX adapter: net.lm2:26585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26585)
+Источник: [nanomodbus.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-401) · [LMX adapter: net.lm2:26584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26584) · [nanomodbus.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-408) · [LMX adapter: net.lm2:26584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26584)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)

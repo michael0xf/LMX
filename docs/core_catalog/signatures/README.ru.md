@@ -6,20 +6,19 @@
 
 ## Один DATA для метода и его сигнатуры
 
-Например, `sqrt` и `atan` SDL используют один DATA:
+У файла [math.lm2](../bindings/math.lm2) имя `math`. Библиотека `sdl` записана прямо в его корне. В этом фрагменте `sqrt` и `atan` используют один DATA.
 
 ```lm2
-math:
-    sdl:
-        case:
-            double:
-                x:
-                    x :double
-                    return: double
-                    sqrt:
-                        return: c.SDL_sqrt(x)
-                    atan:
-                        return: c.SDL_atan(x)
+sdl:
+    case:
+        double:
+            x:
+                x :double
+                return: double
+                sqrt:
+                    return: c.SDL_sqrt(x)
+                atan:
+                    return: c.SDL_atan(x)
 ```
 
 Сигнатуры ссылаются на этот DATA:

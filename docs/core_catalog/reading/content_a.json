@@ -953,14 +953,14 @@
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\memory\\tlsf\\tlsf_malloc",
-              "line": 5773
+              "line": 5772
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\memory\\tlsf\\tlsf_malloc",
-              "line": 5773
+              "line": 5772
             }
           ]
         },
@@ -984,14 +984,14 @@
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\memory\\tlsf\\tlsf_block_size",
-              "line": 5763
+              "line": 5762
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\memory\\tlsf\\tlsf_block_size",
-              "line": 5763
+              "line": 5762
             }
           ]
         },
@@ -1005,7 +1005,7 @@
             "ru": "Все пользователи block уже закончили работу. pool — тот самый TLSF allocator, который выделил этот блок.",
             "en": "Every user of block has finished. pool is the same TLSF allocator that allocated this block."
           },
-          "code": "storage :@ Standard\\malloc(8192)\npool :os.memory\\tlsf\\tlsf_t os.memory\\tlsf\\tlsf_create_with_pool(storage 8192)\nblock :@char os.memory\\tlsf\\tlsf_malloc(pool 16)\nos.memory\\tlsf\\tlsf_free(pool block)",
+          "code": "storage :@ standard.malloc(8192)\npool :os.memory\\tlsf\\tlsf_t os.memory\\tlsf\\tlsf_create_with_pool(storage 8192)\nblock :@char os.memory\\tlsf\\tlsf_malloc(pool 16)\nos.memory\\tlsf\\tlsf_free(pool block)",
           "explanation": {
             "ru": "После вызова прежний pointer больше не разрешает чтение или запись. Внешняя переменная может всё ещё хранить адрес: освобождение не стирает все его копии.",
             "en": "After this call, the old pointer no longer permits reads or writes. A variable may still contain the address: releasing memory does not erase every copy."
@@ -1015,14 +1015,14 @@
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\memory\\tlsf\\tlsf_free",
-              "line": 5771
+              "line": 5770
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\memory\\tlsf\\tlsf_free",
-              "line": 5771
+              "line": 5770
             }
           ]
         },
@@ -2076,14 +2076,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\ea_libc\\lmx_ea_strlen",
-              "line": 1662
+              "line": 1661
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\ea_libc\\lmx_ea_strlen",
-              "line": 1662
+              "line": 1661
             }
           ]
         },
@@ -2107,14 +2107,14 @@
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\memory\\ea_libc\\lmx_ea_memmove",
-              "line": 4626
+              "line": 4625
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\memory\\ea_libc\\lmx_ea_memmove",
-              "line": 4626
+              "line": 4625
             }
           ]
         },
@@ -2138,14 +2138,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\ea_libc\\lmx_ea_strncmp",
-              "line": 1663
+              "line": 1662
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\ea_libc\\lmx_ea_strncmp",
-              "line": 1663
+              "line": 1662
             }
           ]
         },
@@ -2794,14 +2794,14 @@
             {
               "path": "docs/core_catalog/bindings/code.lm2",
               "symbol": "code\\jit\\sljit\\sljit_get_compiler_error",
-              "line": 2479
+              "line": 2478
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/code.lm2",
               "symbol": "code\\jit\\sljit\\sljit_get_compiler_error",
-              "line": 2479
+              "line": 2478
             }
           ]
         },
@@ -2815,7 +2815,7 @@
             "ru": "Фрагмент создаёт compiler, выпускает return и читает размер machine code.",
             "en": "The fragment creates a compiler, emits a return, and reads the machine-code size."
           },
-          "code": "compiler :@code.jit\\sljit\\struct_sljit_compiler code.jit\\sljit\\sljit_create_compiler(0)\ncode.jit\\sljit\\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)\ncode.jit\\sljit\\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)\ncode.jit\\sljit\\sljit_generate_code(compiler 0 0)\ncode.jit\\sljit\\sljit_get_generated_code_size(compiler)",
+          "code": "compiler :@code.jit\\sljit\\struct_sljit_compiler code.jit\\sljit\\sljit_create_compiler(0)\ncode.jit\\sljit\\sljit_emit_enter(compiler 0 base_sljit.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)\ncode.jit\\sljit\\sljit_emit_return(compiler base_sljit.SLJIT_MOV() base_sljit.SLJIT_R0() 0)\ncode.jit\\sljit\\sljit_generate_code(compiler 0 0)\ncode.jit\\sljit\\sljit_get_generated_code_size(compiler)",
           "explanation": {
             "ru": "После успешной генерации последний вызов сообщает, сколько байтов занимает [машинный код](../read.html?doc=html/operators/code-jit.ru.md&lang=ru#purpose-code). У двух строк, задающих вход и возврат из функции, нет заранее известного размера в байтах. Он зависит в том числе от процессора, для которого строится код.\n\nУ компилятора есть и временные данные. [Их время жизни](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-content) и объём учитывают отдельно.",
             "en": "After successful generation the final call reports the size of the [machine code](../read.html?doc=html/operators/code-jit.en.md&lang=en#purpose-code) in bytes. The two lines requesting function entry and return have no fixed byte count. The size depends in part on the target processor.\n\nThe compiler also needs temporary data. Account for [its lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) and size separately."
@@ -2825,14 +2825,14 @@
             {
               "path": "docs/core_catalog/bindings/code.lm2",
               "symbol": "code\\jit\\sljit\\sljit_get_generated_code_size",
-              "line": 2485
+              "line": 2484
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/code.lm2",
               "symbol": "code\\jit\\sljit\\sljit_get_generated_code_size",
-              "line": 2485
+              "line": 2484
             }
           ]
         },
@@ -2856,14 +2856,14 @@
             {
               "path": "docs/core_catalog/bindings/code.lm2",
               "symbol": "code\\jit\\sljit\\sljit_free_compiler",
-              "line": 2475
+              "line": 2474
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/code.lm2",
               "symbol": "code\\jit\\sljit\\sljit_free_compiler",
-              "line": 2475
+              "line": 2474
             }
           ]
         }
@@ -3867,14 +3867,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\search\\libdivsufsort\\divsufsort",
-              "line": 9221
+              "line": 9220
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\search\\libdivsufsort\\divsufsort",
-              "line": 9221
+              "line": 9220
             }
           ]
         },
@@ -3898,14 +3898,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\search\\libdivsufsort\\sufcheck",
-              "line": 9231
+              "line": 9230
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\search\\libdivsufsort\\sufcheck",
-              "line": 9231
+              "line": 9230
             }
           ]
         },
@@ -3929,14 +3929,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\search\\libdivsufsort\\sa_search",
-              "line": 9227
+              "line": 9226
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\search\\libdivsufsort\\sa_search",
-              "line": 9227
+              "line": 9226
             }
           ]
         },
@@ -4756,14 +4756,14 @@
             {
               "path": "docs/core_catalog/bindings/hash.lm2",
               "symbol": "hash\\xxhash_modern\\XXH32",
-              "line": 3120
+              "line": 3119
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/hash.lm2",
               "symbol": "hash\\xxhash_modern\\XXH32",
-              "line": 3120
+              "line": 3119
             }
           ]
         },
@@ -4787,14 +4787,14 @@
             {
               "path": "docs/core_catalog/bindings/hash.lm2",
               "symbol": "hash\\xxhash_modern\\XXH32_reset",
-              "line": 3131
+              "line": 3130
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/hash.lm2",
               "symbol": "hash\\xxhash_modern\\XXH32_reset",
-              "line": 3131
+              "line": 3130
             }
           ]
         },
@@ -4818,24 +4818,24 @@
             {
               "path": "docs/core_catalog/bindings/hash.lm2",
               "symbol": "hash\\xxhash_modern\\XXH32_update",
-              "line": 3132
+              "line": 3131
             },
             {
               "path": "docs/core_catalog/bindings/hash.lm2",
               "symbol": "hash\\xxhash_modern\\XXH32_digest",
-              "line": 3125
+              "line": 3124
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/hash.lm2",
               "symbol": "hash\\xxhash_modern\\XXH32_update",
-              "line": 3132
+              "line": 3131
             },
             {
               "path": "docs/core_catalog/bindings/hash.lm2",
               "symbol": "hash\\xxhash_modern\\XXH32_digest",
-              "line": 3125
+              "line": 3124
             }
           ]
         }
@@ -5636,24 +5636,24 @@
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\thread\\cute_sync\\cute_lock",
-              "line": 11042
+              "line": 11041
             },
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\thread\\cute_sync\\cute_unlock",
-              "line": 11063
+              "line": 11062
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\thread\\cute_sync\\cute_lock",
-              "line": 11042
+              "line": 11041
             },
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\thread\\cute_sync\\cute_unlock",
-              "line": 11063
+              "line": 11062
             }
           ]
         },
@@ -5677,14 +5677,14 @@
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\thread\\cute_sync\\cute_atomic_add",
-              "line": 11031
+              "line": 11030
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\thread\\cute_sync\\cute_atomic_add",
-              "line": 11031
+              "line": 11030
             }
           ]
         },
@@ -5708,14 +5708,14 @@
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\thread\\cute_sync\\cute_semaphore_post",
-              "line": 11049
+              "line": 11048
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\thread\\cute_sync\\cute_semaphore_post",
-              "line": 11049
+              "line": 11048
             }
           ]
         },
@@ -6448,14 +6448,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dyad\\dyad_update",
-              "line": 8189
+              "line": 8188
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dyad\\dyad_update",
-              "line": 8189
+              "line": 8188
             }
           ]
         },
@@ -6479,14 +6479,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dyad\\dyad_setTimeout",
-              "line": 8186
+              "line": 8185
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dyad\\dyad_setTimeout",
-              "line": 8186
+              "line": 8185
             }
           ]
         },
@@ -6510,14 +6510,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dyad\\dyad_end",
-              "line": 8168
+              "line": 8167
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dyad\\dyad_end",
-              "line": 8168
+              "line": 8167
             }
           ]
         }
@@ -7334,14 +7334,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\utf8\\utf8valid",
-              "line": 12141
+              "line": 12140
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\utf8\\utf8valid",
-              "line": 12141
+              "line": 12140
             }
           ]
         },
@@ -7365,14 +7365,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\utf8\\utf8len",
-              "line": 12119
+              "line": 12118
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\utf8\\utf8len",
-              "line": 12119
+              "line": 12118
             }
           ]
         },
@@ -7396,14 +7396,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\utf8\\utf8size",
-              "line": 12135
+              "line": 12134
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\utf8\\utf8size",
-              "line": 12135
+              "line": 12134
             }
           ]
         },
@@ -8135,14 +8135,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\tiny_regex_c\\re_compile",
-              "line": 9384
+              "line": 9383
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\tiny_regex_c\\re_compile",
-              "line": 9384
+              "line": 9383
             }
           ]
         },
@@ -8166,14 +8166,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\tiny_regex_c\\re_matchp",
-              "line": 9386
+              "line": 9385
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\tiny_regex_c\\re_matchp",
-              "line": 9386
+              "line": 9385
             }
           ]
         },
@@ -8197,14 +8197,14 @@
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\tiny_regex_c\\re_match",
-              "line": 9385
+              "line": 9384
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text\\tiny_regex_c\\re_match",
-              "line": 9385
+              "line": 9384
             }
           ]
         }
@@ -8828,14 +8828,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\ParseWithLength",
-              "line": 64127
+              "line": 64126
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\ParseWithLength",
-              "line": 64127
+              "line": 64126
             }
           ]
         },
@@ -8859,34 +8859,34 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\GetObjectItemCaseSensitive",
-              "line": 64110
+              "line": 64109
             },
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\IsNumber",
-              "line": 64120
+              "line": 64119
             },
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\cJSON",
-              "line": 63086
+              "line": 63085
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\GetObjectItemCaseSensitive",
-              "line": 64110
+              "line": 64109
             },
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\IsNumber",
-              "line": 64120
+              "line": 64119
             },
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\Delete",
-              "line": 64096
+              "line": 64095
             }
           ]
         },
@@ -8910,14 +8910,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\Delete",
-              "line": 64096
+              "line": 64095
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\Delete",
-              "line": 64096
+              "line": 64095
             }
           ]
         }
@@ -9674,7 +9674,7 @@
             "ru": "writer — cmp_ctx_t с настроенным write callback и живым output buffer.",
             "en": "writer is a cmp_ctx_t with a configured write callback and a live output buffer."
           },
-          "code": "file :@Standard\\File Standard\\tmpfile()\nwriter :document.binary\\cmp\\cmp_ctx_t\ndocument.binary\\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())\ndocument.binary\\cmp\\cmp_write_array(@writer 2)",
+          "code": "file :@standard.File standard.tmpfile()\nwriter :document.binary\\cmp\\cmp_ctx_t\ndocument.binary\\cmp_init(@writer file archives_cmp.readerCallback() archives_cmp.skipCallback() archives_cmp.writerCallback())\ndocument.binary\\cmp\\cmp_write_array(@writer 2)",
           "explanation": {
             "ru": "Вызов записывает header array из двух элементов. Сами два значения ещё не записаны; возврат сообщает, удалось ли передать header.",
             "en": "The call writes a header for a two-element array. The two values have not yet been written; the return value reports whether the header was written."
@@ -9684,14 +9684,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\binary\\cmp\\cmp_write_array",
-              "line": 2686
+              "line": 2685
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\binary\\cmp\\cmp_write_array",
-              "line": 2686
+              "line": 2685
             }
           ]
         },
@@ -9705,7 +9705,7 @@
             "ru": "Для writer уже успешно записан header array длины 2.",
             "en": "A two-element array header was successfully written through writer."
           },
-          "code": "file :@Standard\\File Standard\\tmpfile()\nwriter :document.binary\\cmp\\cmp_ctx_t\ndocument.binary\\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())\ndocument.binary\\cmp\\cmp_write_array(@writer 2)\ndocument.binary\\cmp\\cmp_write_u32(@writer 42)\ndocument.binary\\cmp\\cmp_write_u32(@writer 7)",
+          "code": "file :@standard.File standard.tmpfile()\nwriter :document.binary\\cmp\\cmp_ctx_t\ndocument.binary\\cmp_init(@writer file archives_cmp.readerCallback() archives_cmp.skipCallback() archives_cmp.writerCallback())\ndocument.binary\\cmp\\cmp_write_array(@writer 2)\ndocument.binary\\cmp\\cmp_write_u32(@writer 42)\ndocument.binary\\cmp\\cmp_write_u32(@writer 7)",
           "explanation": {
             "ru": "Проверив успех обоих вызовов, получаем MessagePack array [42,7]. В wire format, последовательности передаваемых bytes, есть type markers, поэтому это не простая копия двух C integers.",
             "en": "After checking both results, the MessagePack array is [42,7]. Its wire format, the transmitted byte representation, contains type markers rather than a raw copy of two C integers."
@@ -9715,14 +9715,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\binary\\cmp\\cmp_write_u32",
-              "line": 2750
+              "line": 2749
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\binary\\cmp\\cmp_write_u32",
-              "line": 2750
+              "line": 2749
             }
           ]
         },
@@ -9736,7 +9736,7 @@
             "ru": "reader настроен на тот же MessagePack stream; header уже прочитан. value указывает на writable uint32_t.",
             "en": "reader is configured for the same MessagePack stream; its array header has been consumed. value points to a writable uint32_t."
           },
-          "code": "file :@Standard\\File Standard\\tmpfile()\nreader :document.binary\\cmp\\cmp_ctx_t\nvalue :uint32_t 0\ndocument.binary\\cmp_init(@reader file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())\ndocument.binary\\cmp\\cmp_read_u32(@reader @value)",
+          "code": "file :@standard.File standard.tmpfile()\nreader :document.binary\\cmp\\cmp_ctx_t\nvalue :uint32_t 0\ndocument.binary\\cmp_init(@reader file archives_cmp.readerCallback() archives_cmp.skipCallback() archives_cmp.writerCallback())\ndocument.binary\\cmp\\cmp_read_u32(@reader @value)",
           "explanation": {
             "ru": "Первое значение становится 42 только при успешном чтении. Ошибка type или конец input не должны превращаться в «успешный ноль».",
             "en": "The first value becomes 42 only on a successful read. A type mismatch or end of input must not turn into a “successful zero”."
@@ -9746,14 +9746,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\binary\\cmp\\cmp_read_u32",
-              "line": 2671
+              "line": 2670
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\binary\\cmp\\cmp_read_u32",
-              "line": 2671
+              "line": 2670
             }
           ]
         },
@@ -10385,14 +10385,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\config\\tomlc99\\toml_key_exists",
-              "line": 24207
+              "line": 24206
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\config\\tomlc99\\toml_key_exists",
-              "line": 24207
+              "line": 24206
             }
           ]
         },
@@ -10416,14 +10416,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\config\\tomlc99\\toml_int_in",
-              "line": 24206
+              "line": 24205
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\config\\tomlc99\\toml_int_in",
-              "line": 24206
+              "line": 24205
             }
           ]
         },
@@ -10447,14 +10447,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\config\\tomlc99\\toml_string_in",
-              "line": 24221
+              "line": 24220
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\config\\tomlc99\\toml_string_in",
-              "line": 24221
+              "line": 24220
             }
           ]
         }
@@ -11115,7 +11115,7 @@
             "ru": "root — разобранный XML element `<sky><moon name=\"Io\"/></sky>`; child_name — C string moon.",
             "en": "root is the parsed XML element `<sky><moon name=\"Io\"/></sky>`; child_name is the C string moon."
           },
-          "code": "source :[]char \"<sky><moon name=\\\"Io\\\"/></sky>\\0\"\nchild_name :[]char \"moon\\0\"\nroot :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_parse_str(@source[0] Standard\\strlen(@source[0]))\ndocument.markup\\ezxml\\ezxml_child(root @child_name[0])",
+          "code": "source :[]char \"<sky><moon name=\\\"Io\\\"/></sky>\\0\"\nchild_name :[]char \"moon\\0\"\nroot :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_parse_str(@source[0] standard.strlen(@source[0]))\ndocument.markup\\ezxml\\ezxml_child(root @child_name[0])",
           "explanation": {
             "ru": "Lookup возвращает первый подходящий child или null. Это один шаг по дереву, а не исполнение XPath expression.",
             "en": "The lookup returns the first matching child or null. It is one tree step, not evaluation of an XPath expression."
@@ -11125,14 +11125,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\ezxml\\ezxml_child",
-              "line": 67805
+              "line": 67804
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\ezxml\\ezxml_child",
-              "line": 67805
+              "line": 67804
             }
           ]
         },
@@ -11146,7 +11146,7 @@
             "ru": "moon — ненулевой child из предыдущего шага; attribute_name — C string name.",
             "en": "moon is the non-null child from the previous step; attribute_name is the C string name."
           },
-          "code": "source :[]char \"<sky><moon name=\\\"Io\\\"/></sky>\\0\"\nchild_name :[]char \"moon\\0\"\nattribute_name :[]char \"name\\0\"\nroot :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_parse_str(@source[0] Standard\\strlen(@source[0]))\nmoon :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_child(root @child_name[0])\ndocument.markup\\ezxml\\ezxml_attr(moon @attribute_name[0])",
+          "code": "source :[]char \"<sky><moon name=\\\"Io\\\"/></sky>\\0\"\nchild_name :[]char \"moon\\0\"\nattribute_name :[]char \"name\\0\"\nroot :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_parse_str(@source[0] standard.strlen(@source[0]))\nmoon :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_child(root @child_name[0])\ndocument.markup\\ezxml\\ezxml_attr(moon @attribute_name[0])",
           "explanation": {
             "ru": "Возвращённая строка содержит Io. Это borrowed view, доступ к данным дерева; её нельзя сохранять после уничтожения соответствующего XML document.",
             "en": "The returned string contains Io. It is a borrowed view into the tree; do not retain it after destroying the corresponding XML document."
@@ -11156,14 +11156,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\ezxml\\ezxml_attr",
-              "line": 67804
+              "line": 67803
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\ezxml\\ezxml_attr",
-              "line": 67804
+              "line": 67803
             }
           ]
         },
@@ -11177,7 +11177,7 @@
             "ru": "root — handle, возвращённый parser; проверка ошибок выполняется до использования содержимого дерева.",
             "en": "root is the handle returned by the parser; error checking happens before tree contents are used."
           },
-          "code": "source :[]char \"<sky><moon name=\\\"Io\\\"/></sky>\\0\"\nroot :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_parse_str(@source[0] Standard\\strlen(@source[0]))\ndocument.markup\\ezxml\\ezxml_error(root)",
+          "code": "source :[]char \"<sky><moon name=\\\"Io\\\"/></sky>\\0\"\nroot :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_parse_str(@source[0] standard.strlen(@source[0]))\ndocument.markup\\ezxml\\ezxml_error(root)",
           "explanation": {
             "ru": "Diagnostic объясняет проблему разбора. Пустая diagnostic string означает отсутствие parser error, но не подтверждает schema или бизнес-правила.",
             "en": "The diagnostic describes a parsing problem. An empty diagnostic string means no parser error, not successful schema or business-rule validation."
@@ -11187,14 +11187,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\ezxml\\ezxml_error",
-              "line": 67807
+              "line": 67806
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\ezxml\\ezxml_error",
-              "line": 67807
+              "line": 67806
             }
           ]
         }
@@ -11784,14 +11784,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\gumbo\\gumbo_parse",
-              "line": 68048
+              "line": 68047
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\gumbo\\gumbo_parse",
-              "line": 68048
+              "line": 68047
             }
           ]
         },
@@ -11815,14 +11815,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\gumbo\\gumbo_tag_enum",
-              "line": 68052
+              "line": 68051
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\gumbo\\gumbo_tag_enum",
-              "line": 68052
+              "line": 68051
             }
           ]
         },
@@ -11836,7 +11836,7 @@
             "ru": "output — ранее возвращённый GumboOutput; options указывает на те же default options, с которыми выполнялся gumbo_parse.",
             "en": "output is the previously returned GumboOutput; options points to the same default options used by gumbo_parse."
           },
-          "code": "source :[]char \"<ul><li>Io<li>Europa</ul>\\0\"\noutput :@document.markup\\gumbo\\GumboOutput document.markup\\gumbo_parse(@source[0])\noptions :@document.markup\\gumbo\\GumboOptions GumboNative.defaultOptions()\ndocument.markup\\gumbo_destroy_output(options output)",
+          "code": "source :[]char \"<ul><li>Io<li>Europa</ul>\\0\"\noutput :@document.markup\\gumbo\\GumboOutput document.markup\\gumbo_parse(@source[0])\noptions :@document.markup\\gumbo\\GumboOptions documents_gumbo.defaultOptions()\ndocument.markup\\gumbo_destroy_output(options output)",
           "explanation": {
             "ru": "После уничтожения output сохранённые pointers на nodes недействительны. HTML parser не является browser: этот вызов не завершает CSS layout или JavaScript execution.",
             "en": "Saved node pointers become invalid after output is destroyed. An HTML parser is not a browser; this call does not finish CSS layout or JavaScript execution."
@@ -11846,14 +11846,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\gumbo\\gumbo_destroy_output",
-              "line": 68044
+              "line": 68043
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\gumbo\\gumbo_destroy_output",
-              "line": 68044
+              "line": 68043
             }
           ]
         }
@@ -12509,7 +12509,7 @@
             "ru": "source содержит шесть bytes *moon*; output_callback принимает output chunks, userdata — его живой context.",
             "en": "source contains the six bytes *moon*; output_callback receives output chunks, and userdata is its live context."
           },
-          "code": "source :[]char \"*moon*\\0\"\nMd4cNative.OutputBuffer: output\ndocument.markup\\md4c\\md_html(@source[0] 6 Md4cNative.outputCallback() @output 0 0)",
+          "code": "source :[]char \"*moon*\\0\"\ndocuments_md4c.OutputBuffer: output\ndocument.markup\\md4c\\md_html(@source[0] 6 documents_md4c.outputCallback() @output 0 0)",
           "explanation": {
             "ru": "MD4C выдаёт HTML с em внутри paragraph. Output может приходить несколькими chunks: callback использует их длины, не предполагая одну NUL-terminated string.",
             "en": "MD4C emits HTML with em inside a paragraph. Output may arrive in multiple chunks; the callback uses their lengths rather than assuming one NUL-terminated string."
@@ -12519,14 +12519,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\md4c\\md_html",
-              "line": 68141
+              "line": 68140
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\md4c\\md_html",
-              "line": 68141
+              "line": 68140
             }
           ]
         },
@@ -12540,7 +12540,7 @@
             "ru": "source содержит восемь bytes `*moon*`, включая два backticks; callback и userdata настроены как выше.",
             "en": "source contains the eight bytes `*moon*`, including two backticks; callback and userdata are configured as above."
           },
-          "code": "source :[]char \"`*moon*`\\0\"\nMd4cNative.OutputBuffer: output\ndocument.markup\\md4c\\md_html(@source[0] 8 Md4cNative.outputCallback() @output 0 0)",
+          "code": "source :[]char \"`*moon*`\\0\"\ndocuments_md4c.OutputBuffer: output\ndocument.markup\\md4c\\md_html(@source[0] 8 documents_md4c.outputCallback() @output 0 0)",
           "explanation": {
             "ru": "Теперь *moon* оказывается внутри code span, фрагмента inline code. Внутренние звёздочки видны читателю и не обозначают emphasis.",
             "en": "Now *moon* belongs to a code span, an inline-code fragment. Its asterisks remain visible instead of marking emphasis."
@@ -12550,14 +12550,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\md4c\\md_html",
-              "line": 68141
+              "line": 68140
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\md4c\\md_html",
-              "line": 68141
+              "line": 68140
             }
           ]
         },
@@ -12581,14 +12581,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\md4c\\md_parse",
-              "line": 68142
+              "line": 68141
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\markup\\md4c\\md_parse",
-              "line": 68142
+              "line": 68141
             }
           ]
         }
@@ -13513,7 +13513,7 @@
             "ru": "pdf и page — созданные PDFGen document и page; label — C string Moon; colour — выбранный PDFGen colour.",
             "en": "pdf and page are an initialized PDFGen document and page; label is the C string Moon; colour is a chosen PDFGen colour."
           },
-          "code": "pdf :@document.pdf\\pdfgen\\struct_pdf_doc document.pdf\\pdf_create(200 100 0)\npage :@document.pdf\\pdfgen\\struct_pdf_object document.pdf\\pdf_append_page(pdf)\nlabel :[]char \"Moon\\0\"\ndocument.pdf\\pdfgen\\pdf_add_text(pdf page @label[0] 12.0 50.0 20.0 PdfgenNative.PDF_BLACK())",
+          "code": "pdf :@document.pdf\\pdfgen\\struct_pdf_doc document.pdf\\pdf_create(200 100 0)\npage :@document.pdf\\pdfgen\\struct_pdf_object document.pdf\\pdf_append_page(pdf)\nlabel :[]char \"Moon\\0\"\ndocument.pdf\\pdfgen\\pdf_add_text(pdf page @label[0] 12.0 50.0 20.0 documents_pdfgen.PDF_BLACK())",
           "explanation": {
             "ru": "Текст размера 12 размещается в coordinates (50,20). Это элементы страницы в points, а не позиции characters в потоке текста.",
             "en": "Text at size 12 is positioned at coordinates (50,20). These are page positions measured in points, not character offsets in a text stream."
@@ -13523,14 +13523,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\pdf\\pdfgen\\pdf_add_text",
-              "line": 97784
+              "line": 97783
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\pdf\\pdfgen\\pdf_add_text",
-              "line": 97784
+              "line": 97783
             }
           ]
         },
@@ -13544,7 +13544,7 @@
             "ru": "Фрагмент создаёт страницу 200×100 и рисует отрезок цветом PDF_BLACK.",
             "en": "The fragment creates a 200×100 page and draws the line in PDF_BLACK."
           },
-          "code": "pdf :@document.pdf\\pdfgen\\struct_pdf_doc document.pdf\\pdfgen\\pdf_create(200 100 0)\npage :@document.pdf\\pdfgen\\struct_pdf_object document.pdf\\pdfgen\\pdf_append_page(pdf)\ndocument.pdf\\pdfgen\\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())",
+          "code": "pdf :@document.pdf\\pdfgen\\struct_pdf_doc document.pdf\\pdfgen\\pdf_create(200 100 0)\npage :@document.pdf\\pdfgen\\struct_pdf_object document.pdf\\pdfgen\\pdf_append_page(pdf)\ndocument.pdf\\pdfgen\\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 documents_pdfgen.PDF_BLACK())",
           "explanation": {
             "ru": "У обоих концов `y = 40`, поэтому [отрезок](../read.html?doc=html/operators/document-pdf.ru.md&lang=ru#purpose-drawing) горизонтальный. Его длина равна `150 − 50 = 100` пунктам, ровно половине ширины страницы. До каждого бокового края остаётся по 50 пунктов. Параметр `2.0` задаёт толщину линии.",
             "en": "Both ends have `y = 40`, so the [line segment](../read.html?doc=html/operators/document-pdf.en.md&lang=en#purpose-drawing) is horizontal. Its length is `150 − 50 = 100` points, exactly half the page width. Each endpoint is 50 points from the nearer side of the page. The `2.0` argument sets the line thickness."
@@ -13554,14 +13554,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\pdf\\pdfgen\\pdf_add_line",
-              "line": 97779
+              "line": 97778
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\pdf\\pdfgen\\pdf_add_line",
-              "line": 97779
+              "line": 97778
             }
           ]
         },
@@ -13585,14 +13585,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\pdf\\pdfgen\\pdf_save",
-              "line": 97794
+              "line": 97793
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\pdf\\pdfgen\\pdf_save",
-              "line": 97794
+              "line": 97793
             }
           ]
         },
@@ -14542,7 +14542,7 @@
             "ru": "sheet — открытый XLSXIO read handle; приложение обходит worksheet по rows.",
             "en": "sheet is an open XLSXIO read handle; the application traverses a worksheet by rows."
           },
-          "code": "writer :document.sheet\\xlsxio\\xlsxiowriter document.sheet\\xlsxiowrite_open(\"values.xlsx\" \"Measures\")\ndocument.sheet\\xlsxiowrite_add_cell_int(writer 12)\ndocument.sheet\\xlsxiowrite_next_row(writer)\ndocument.sheet\\xlsxiowrite_close(writer)\nreader :document.sheet\\xlsxio\\xlsxioreader document.sheet\\xlsxioread_open(\"values.xlsx\")\nsheet :document.sheet\\xlsxio\\xlsxioreadersheet document.sheet\\xlsxioread_sheet_open(reader \"Measures\" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)",
+          "code": "writer :document.sheet\\xlsxio\\xlsxiowriter document.sheet\\xlsxiowrite_open(\"values.xlsx\" \"Measures\")\ndocument.sheet\\xlsxiowrite_add_cell_int(writer 12)\ndocument.sheet\\xlsxiowrite_next_row(writer)\ndocument.sheet\\xlsxiowrite_close(writer)\nreader :document.sheet\\xlsxio\\xlsxioreader document.sheet\\xlsxioread_open(\"values.xlsx\")\nsheet :document.sheet\\xlsxio\\xlsxioreadersheet document.sheet\\xlsxioread_sheet_open(reader \"Measures\" xlsxio_xlsxio.XLSXIOREAD_SKIP_EMPTY_ROWS())\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)",
           "explanation": {
             "ru": "Ненулевой результат сообщает, что доступна следующая row. Параметры пропуска пустых cells выбирают заранее: они влияют на сохранение column positions.",
             "en": "A nonzero result means another row is available. Choose empty-cell skipping options beforehand; they affect preservation of column positions."
@@ -14552,14 +14552,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_row",
-              "line": 103993
+              "line": 103992
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_row",
-              "line": 103993
+              "line": 103992
             }
           ]
         },
@@ -14573,7 +14573,7 @@
             "ru": "Следующая cell содержит 12; amount указывает на writable int64_t.",
             "en": "The next cell contains 12; amount points to a writable int64_t."
           },
-          "code": "writer :document.sheet\\xlsxio\\xlsxiowriter document.sheet\\xlsxiowrite_open(\"values.xlsx\" \"Measures\")\ndocument.sheet\\xlsxiowrite_add_cell_int(writer 12)\ndocument.sheet\\xlsxiowrite_next_row(writer)\ndocument.sheet\\xlsxiowrite_close(writer)\nreader :document.sheet\\xlsxio\\xlsxioreader document.sheet\\xlsxioread_open(\"values.xlsx\")\nsheet :document.sheet\\xlsxio\\xlsxioreadersheet document.sheet\\xlsxioread_sheet_open(reader \"Measures\" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)\namount :int64_t 0\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_cell_int(sheet @amount)",
+          "code": "writer :document.sheet\\xlsxio\\xlsxiowriter document.sheet\\xlsxiowrite_open(\"values.xlsx\" \"Measures\")\ndocument.sheet\\xlsxiowrite_add_cell_int(writer 12)\ndocument.sheet\\xlsxiowrite_next_row(writer)\ndocument.sheet\\xlsxiowrite_close(writer)\nreader :document.sheet\\xlsxio\\xlsxioreader document.sheet\\xlsxioread_open(\"values.xlsx\")\nsheet :document.sheet\\xlsxio\\xlsxioreadersheet document.sheet\\xlsxioread_sheet_open(reader \"Measures\" xlsxio_xlsxio.XLSXIOREAD_SKIP_EMPTY_ROWS())\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)\namount :int64_t 0\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_cell_int(sheet @amount)",
           "explanation": {
             "ru": "После проверки успеха amount получает 12. Прикладной смысл — количество, номер или часть даты — задаётся schema таблицы, а не самим integer type.",
             "en": "After checking success, amount holds 12. Whether it means a quantity, identifier or part of a date comes from the table’s schema, not the integer type."
@@ -14583,14 +14583,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_cell_int",
-              "line": 103991
+              "line": 103990
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_cell_int",
-              "line": 103991
+              "line": 103990
             }
           ]
         },
@@ -14604,7 +14604,7 @@
             "ru": "text_out указывает на writable variable text типа XLSXIOCHAR pointer. Показан путь успешного чтения: между read и free приложение использует полученную text.",
             "en": "text_out points to the writable XLSXIOCHAR pointer variable text. This is the successful-read path: the application uses the returned text between read and free."
           },
-          "code": "reader :document.sheet\\xlsxio\\xlsxioreader document.sheet\\xlsxioread_open(\"values.xlsx\")\nsheet :document.sheet\\xlsxio\\xlsxioreadersheet document.sheet\\xlsxioread_sheet_open(reader \"Measures\" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)\ntext :@char 0\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_cell_string(sheet @text)\ndocument.sheet\\xlsxio\\xlsxioread_free(text)",
+          "code": "reader :document.sheet\\xlsxio\\xlsxioreader document.sheet\\xlsxioread_open(\"values.xlsx\")\nsheet :document.sheet\\xlsxio\\xlsxioreadersheet document.sheet\\xlsxioread_sheet_open(reader \"Measures\" xlsxio_xlsxio.XLSXIOREAD_SKIP_EMPTY_ROWS())\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)\ntext :@char 0\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_cell_string(sheet @text)\ndocument.sheet\\xlsxio\\xlsxioread_free(text)",
           "explanation": {
             "ru": "String освобождается после использования. Освобождение не выполняют для неуспешного чтения, а borrowed pointers на characters не сохраняют дольше строки.",
             "en": "Release the string after use. Do not free a failed read result, and do not retain borrowed character pointers beyond the string’s lifetime."
@@ -14614,24 +14614,24 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_cell_string",
-              "line": 103992
+              "line": 103991
             },
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\sheet\\xlsxio\\xlsxioread_free",
-              "line": 103977
+              "line": 103976
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_cell_string",
-              "line": 103992
+              "line": 103991
             },
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\sheet\\xlsxio\\xlsxioread_free",
-              "line": 103977
+              "line": 103976
             }
           ]
         },
@@ -15589,14 +15589,14 @@
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\lz4\\compressBound",
-              "line": 3109
+              "line": 3108
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\lz4\\compressBound",
-              "line": 3109
+              "line": 3108
             }
           ]
         },
@@ -15620,14 +15620,14 @@
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\lz4\\compress_default",
-              "line": 3116
+              "line": 3115
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\lz4\\compress_default",
-              "line": 3116
+              "line": 3115
             }
           ]
         },
@@ -15651,14 +15651,14 @@
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\lz4\\decompress_safe",
-              "line": 3127
+              "line": 3126
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\lz4\\decompress_safe",
-              "line": 3127
+              "line": 3126
             }
           ]
         },
@@ -16292,14 +16292,14 @@
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\microtar\\mtar_write_file_header",
-              "line": 8257
+              "line": 8256
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\microtar\\mtar_write_file_header",
-              "line": 8257
+              "line": 8256
             }
           ]
         },
@@ -16323,14 +16323,14 @@
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\microtar\\mtar_write_data",
-              "line": 8255
+              "line": 8254
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\microtar\\mtar_write_data",
-              "line": 8255
+              "line": 8254
             }
           ]
         },
@@ -16354,14 +16354,14 @@
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\microtar\\mtar_finalize",
-              "line": 8246
+              "line": 8245
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\microtar\\mtar_finalize",
-              "line": 8246
+              "line": 8245
             }
           ]
         }
@@ -16947,14 +16947,14 @@
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\zlib\\adler32",
-              "line": 13380
+              "line": 13379
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\zlib\\adler32",
-              "line": 13380
+              "line": 13379
             }
           ]
         },
@@ -16978,14 +16978,14 @@
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\zlib\\crc32",
-              "line": 13390
+              "line": 13389
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\zlib\\crc32",
-              "line": 13390
+              "line": 13389
             }
           ]
         },
@@ -17009,14 +17009,14 @@
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\zlib\\crc32_combine",
-              "line": 13391
+              "line": 13390
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/archive.lm2",
               "symbol": "archive\\zlib\\crc32_combine",
-              "line": 13391
+              "line": 13390
             }
           ]
         }
@@ -17869,14 +17869,14 @@
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\path\\cwalk\\cwk_path_is_absolute",
-              "line": 6336
+              "line": 6335
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\path\\cwalk\\cwk_path_is_absolute",
-              "line": 6336
+              "line": 6335
             }
           ]
         },
@@ -17900,14 +17900,14 @@
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\path\\cwalk\\cwk_path_join",
-              "line": 6339
+              "line": 6338
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\path\\cwalk\\cwk_path_join",
-              "line": 6339
+              "line": 6338
             }
           ]
         },
@@ -17921,7 +17921,7 @@
             "ru": "Исходная запись — `/sky/./moon.txt`. После успешного выделения 64 bytes устанавливается UNIX style и выполняется normalization.",
             "en": "The source notation is `/sky/./moon.txt`. After successfully allocating 64 bytes, select UNIX style and perform normalization."
           },
-          "code": "path :[]char \"/sky/./moon.txt\\0\"\noutput :@char Standard\\malloc(64)\nos.path\\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())\nos.path\\cwk_path_normalize(@path[0] output 64)",
+          "code": "path :[]char \"/sky/./moon.txt\\0\"\noutput :@char standard.malloc(64)\nos.path\\cwk_path_set_style(cwalk.CWK_STYLE_UNIX())\nos.path\\cwk_path_normalize(@path[0] output 64)",
           "explanation": {
             "ru": "Результат `/sky/moon.txt` — другая запись пути. Разрешение symbolic links и проверка доступа остаются работой filesystem. Выделенный buffer освобождает вызывающая программа.",
             "en": "The result `/sky/moon.txt` is another spelling of the path. Resolving symbolic links and checking permissions remain filesystem work. The caller releases the allocated buffer."
@@ -17931,14 +17931,14 @@
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\path\\cwalk\\cwk_path_normalize",
-              "line": 6341
+              "line": 6340
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/os.lm2",
               "symbol": "os\\path\\cwalk\\cwk_path_normalize",
-              "line": 6341
+              "line": 6340
             }
           ]
         },
@@ -18677,14 +18677,14 @@
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\sql\\sqlite3\\prepare_v2",
-              "line": 30902
+              "line": 30901
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\sql\\sqlite3\\prepare_v2",
-              "line": 30902
+              "line": 30901
             }
           ]
         },
@@ -18708,14 +18708,14 @@
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\sql\\sqlite3\\bind_int",
-              "line": 30757
+              "line": 30756
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\sql\\sqlite3\\bind_int",
-              "line": 30757
+              "line": 30756
             }
           ]
         },
@@ -18739,14 +18739,14 @@
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\sql\\sqlite3\\step",
-              "line": 31022
+              "line": 31021
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\sql\\sqlite3\\step",
-              "line": 31022
+              "line": 31021
             }
           ]
         },
@@ -19449,14 +19449,14 @@
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\redis\\hiredis\\redisCommandArgv",
-              "line": 20376
+              "line": 20375
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\redis\\hiredis\\redisCommandArgv",
-              "line": 20376
+              "line": 20375
             }
           ]
         },
@@ -19480,14 +19480,14 @@
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\redis\\hiredis\\redisAppendCommandArgv",
-              "line": 20351
+              "line": 20350
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\redis\\hiredis\\redisAppendCommandArgv",
-              "line": 20351
+              "line": 20350
             }
           ]
         },
@@ -19511,14 +19511,14 @@
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\redis\\hiredis\\redisGetReply",
-              "line": 20403
+              "line": 20402
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\redis\\hiredis\\redisGetReply",
-              "line": 20403
+              "line": 20402
             }
           ]
         }
@@ -20137,14 +20137,14 @@
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\document\\mongo_c_driver\\mongoc_collection_find_with_opts",
-              "line": 14249
+              "line": 14248
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\document\\mongo_c_driver\\mongoc_collection_find_with_opts",
-              "line": 14249
+              "line": 14248
             }
           ]
         },
@@ -20168,14 +20168,14 @@
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\document\\mongo_c_driver\\mongoc_cursor_next",
-              "line": 14285
+              "line": 14284
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\document\\mongo_c_driver\\mongoc_cursor_next",
-              "line": 14285
+              "line": 14284
             }
           ]
         },
@@ -20199,14 +20199,14 @@
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\document\\mongo_c_driver\\mongoc_cursor_error",
-              "line": 14275
+              "line": 14274
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db\\document\\mongo_c_driver\\mongoc_cursor_error",
-              "line": 14275
+              "line": 14274
             }
           ]
         }
@@ -21031,7 +21031,7 @@
             "ru": "Открывается `readings.nc` для чтения. По имени `temperature` ищется variable, а `variable_out` принимает её identifier.",
             "en": "Open `readings.nc` for reading. Look up variable `temperature` by name and receive its identifier in `variable_out`."
           },
-          "code": "file_id :int 0\nvariable_out :int 0\nname :[]char \"temperature\\0\"\ndocument.netcdf\\nc_open(\"readings.nc\" NetcdfNative.NC_NOWRITE() @file_id)\ndocument.netcdf\\nc_inq_varid(file_id @name[0] @variable_out)",
+          "code": "file_id :int 0\nvariable_out :int 0\nname :[]char \"temperature\\0\"\ndocument.netcdf\\nc_open(\"readings.nc\" scientific_formats_netcdf.NC_NOWRITE() @file_id)\ndocument.netcdf\\nc_inq_varid(file_id @name[0] @variable_out)",
           "explanation": {
             "ru": "Проверяются результаты открытия и поиска. Identifier находит variable; units, dimensions и missing-value convention, правило обозначения пропусков, читаются отдельно.",
             "en": "Check both opening and lookup. The identifier locates the variable; units, dimensions and the missing-value convention are read separately."
@@ -21041,14 +21041,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\netcdf\\netcdf\\nc_inq_varid",
-              "line": 78470
+              "line": 78469
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\netcdf\\netcdf\\nc_inq_varid",
-              "line": 78470
+              "line": 78469
             }
           ]
         },
@@ -21062,7 +21062,7 @@
             "ru": "Договор файла задаёт dimensions `[time,row,column]`. `start = [2,0,0]`, `count = [1,2,3]`; `output` вмещает шесть значений double.",
             "en": "The file contract defines dimensions `[time,row,column]`. `start = [2,0,0]`, `count = [1,2,3]`; `output` holds six double values."
           },
-          "code": "file_id :int\ndocument.netcdf\\netcdf\\nc_open(\"readings.nc\" NetcdfNative.NC_NOWRITE() @file_id)\nname :[]char \"temperature\\0\"\nvariable_id :int\ndocument.netcdf\\netcdf\\nc_inq_varid(file_id @name[0] @variable_id)\nstart :[3]size_t [2 0 0]\ncount :[3]size_t [1 2 3]\noutput :[6]double\ndocument.netcdf\\netcdf\\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])",
+          "code": "file_id :int\ndocument.netcdf\\netcdf\\nc_open(\"readings.nc\" scientific_formats_netcdf.NC_NOWRITE() @file_id)\nname :[]char \"temperature\\0\"\nvariable_id :int\ndocument.netcdf\\netcdf\\nc_inq_varid(file_id @name[0] @variable_id)\nstart :[3]size_t [2 0 0]\ncount :[3]size_t [1 2 3]\noutput :[6]double\ndocument.netcdf\\netcdf\\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])",
           "explanation": {
             "ru": "Начало `[2,0,0]` выбирает третий момент времени при счёте с нуля. Размер участка `[1,2,3]` даёт `1 × 2 × 3 = 6` значений. Первая точка слоя имеет [индексы](../read.html?doc=html/LMX_semantics.ru.md&lang=ru#arrays) `[2,0,0]`, последняя — `[2,1,2]`.\n\nПосле чтения ещё предстоит разобрать единицы измерения и принятые в файле обозначения пропусков.",
             "en": "The start `[2,0,0]` selects the third time instant, counting from zero. The extent `[1,2,3]` gives `1 × 2 × 3 = 6` values. The first point in the layer has [indices](../read.html?doc=html/LMX_semantics.en.md&lang=en#arrays) `[2,0,0]`, the last `[2,1,2]`.\n\nAfter reading, we still need to interpret the units and the file’s markers for missing observations."
@@ -21072,14 +21072,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\netcdf\\netcdf\\nc_get_vara_double",
-              "line": 78358
+              "line": 78357
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\netcdf\\netcdf\\nc_get_vara_double",
-              "line": 78358
+              "line": 78357
             }
           ]
         },
@@ -21093,7 +21093,7 @@
             "ru": "Когда чтение закончено, открытый `file_id` закрывается. Этот фрагмент показывает начало и конец срока доступа к файлу.",
             "en": "Once reading ends, close the open `file_id`. This fragment shows the beginning and end of the file-access lifetime."
           },
-          "code": "file_id :int 0\ndocument.netcdf\\nc_open(\"readings.nc\" NetcdfNative.NC_NOWRITE() @file_id)\ndocument.netcdf\\nc_close(file_id)",
+          "code": "file_id :int 0\ndocument.netcdf\\nc_open(\"readings.nc\" scientific_formats_netcdf.NC_NOWRITE() @file_id)\ndocument.netcdf\\nc_close(file_id)",
           "explanation": {
             "ru": "После успешного close identifier больше не используется. Числа, скопированные в buffer приложения, могут жить дальше; доступ к внутреннему состоянию закрытого dataset прекращается.",
             "en": "After successful close, stop using the identifier. Numbers copied into the application’s buffer may remain alive; access to the closed dataset’s internal state ends."
@@ -21103,14 +21103,14 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\netcdf\\netcdf\\nc_close",
-              "line": 78271
+              "line": 78270
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\netcdf\\netcdf\\nc_close",
-              "line": 78271
+              "line": 78270
             }
           ]
         },
@@ -21879,14 +21879,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\enet\\enet_host_service",
-              "line": 9403
+              "line": 9402
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\enet\\enet_host_service",
-              "line": 9403
+              "line": 9402
             }
           ]
         },
@@ -21910,14 +21910,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\enet\\enet_packet_create",
-              "line": 9413
+              "line": 9412
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\enet\\enet_packet_create",
-              "line": 9413
+              "line": 9412
             }
           ]
         },
@@ -21941,14 +21941,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\enet\\enet_peer_send",
-              "line": 9432
+              "line": 9431
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\enet\\enet_peer_send",
-              "line": 9432
+              "line": 9431
             }
           ]
         }
@@ -22549,14 +22549,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dns\\cares\\ares_inet_pton",
-              "line": 7687
+              "line": 7686
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dns\\cares\\ares_inet_pton",
-              "line": 7687
+              "line": 7686
             }
           ]
         },
@@ -22580,14 +22580,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dns\\cares\\ares_inet_ntop",
-              "line": 7686
+              "line": 7685
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dns\\cares\\ares_inet_ntop",
-              "line": 7686
+              "line": 7685
             }
           ]
         },
@@ -22611,14 +22611,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dns\\cares\\ares_getaddrinfo",
-              "line": 7682
+              "line": 7681
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\dns\\cares\\ares_getaddrinfo",
-              "line": 7682
+              "line": 7681
             }
           ]
         }
@@ -23294,14 +23294,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\curl\\curl_easy_init",
-              "line": 3555
+              "line": 3554
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\curl\\curl_easy_init",
-              "line": 3555
+              "line": 3554
             }
           ]
         },
@@ -23325,14 +23325,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\curl\\curl_easy_perform",
-              "line": 3561
+              "line": 3560
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\curl\\curl_easy_perform",
-              "line": 3561
+              "line": 3560
             }
           ]
         },
@@ -23356,14 +23356,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\curl\\curl_easy_cleanup",
-              "line": 3551
+              "line": 3550
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\curl\\curl_easy_cleanup",
-              "line": 3551
+              "line": 3550
             }
           ]
         }
@@ -24000,14 +24000,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\ssh\\libssh2\\sftp_read",
-              "line": 31648
+              "line": 31647
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\ssh\\libssh2\\sftp_read",
-              "line": 31648
+              "line": 31647
             }
           ]
         },
@@ -24031,14 +24031,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\ssh\\libssh2\\sftp_write",
-              "line": 31660
+              "line": 31659
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\ssh\\libssh2\\sftp_write",
-              "line": 31660
+              "line": 31659
             }
           ]
         },
@@ -24062,14 +24062,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\ssh\\libssh2\\sftp_close_handle",
-              "line": 31637
+              "line": 31636
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\ssh\\libssh2\\sftp_close_handle",
-              "line": 31637
+              "line": 31636
             }
           ]
         }
@@ -24674,14 +24674,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\mqtt\\coremqtt\\MQTT_GetPacketId",
-              "line": 29196
+              "line": 29195
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\mqtt\\coremqtt\\MQTT_GetPacketId",
-              "line": 29196
+              "line": 29195
             }
           ]
         },
@@ -24705,14 +24705,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\mqtt\\coremqtt\\MQTT_Publish",
-              "line": 29212
+              "line": 29211
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\mqtt\\coremqtt\\MQTT_Publish",
-              "line": 29212
+              "line": 29211
             }
           ]
         },
@@ -24736,14 +24736,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\mqtt\\coremqtt\\MQTT_ProcessLoop",
-              "line": 29211
+              "line": 29210
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\mqtt\\coremqtt\\MQTT_ProcessLoop",
-              "line": 29211
+              "line": 29210
             }
           ]
         }
@@ -25413,14 +25413,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\modbus\\nanomodbus\\nmbs_read_holding_registers",
-              "line": 26979
+              "line": 26978
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\modbus\\nanomodbus\\nmbs_read_holding_registers",
-              "line": 26979
+              "line": 26978
             }
           ]
         },
@@ -25444,14 +25444,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\modbus\\nanomodbus\\nmbs_write_single_register",
-              "line": 26996
+              "line": 26995
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\modbus\\nanomodbus\\nmbs_write_single_register",
-              "line": 26996
+              "line": 26995
             }
           ]
         },
@@ -25475,14 +25475,14 @@
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\modbus\\nanomodbus\\nmbs_set_read_timeout",
-              "line": 26990
+              "line": 26989
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/net.lm2",
               "symbol": "net\\modbus\\nanomodbus\\nmbs_set_read_timeout",
-              "line": 26990
+              "line": 26989
             }
           ]
         }
@@ -26121,14 +26121,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\monocypher\\crypto_aead_lock",
-              "line": 26586
+              "line": 26585
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\monocypher\\crypto_aead_lock",
-              "line": 26586
+              "line": 26585
             }
           ]
         },
@@ -26152,14 +26152,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\monocypher\\crypto_aead_unlock",
-              "line": 26588
+              "line": 26587
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\monocypher\\crypto_aead_unlock",
-              "line": 26588
+              "line": 26587
             }
           ]
         },
@@ -26183,14 +26183,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\monocypher\\crypto_wipe",
-              "line": 26635
+              "line": 26634
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\monocypher\\crypto_wipe",
-              "line": 26635
+              "line": 26634
             }
           ]
         }
@@ -26864,14 +26864,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_sign_seed_keypair",
-              "line": 9755
+              "line": 9754
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_sign_seed_keypair",
-              "line": 9755
+              "line": 9754
             }
           ]
         },
@@ -26895,14 +26895,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_sign_detached",
-              "line": 9722
+              "line": 9721
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_sign_detached",
-              "line": 9722
+              "line": 9721
             }
           ]
         },
@@ -26926,14 +26926,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_sign_verify_detached",
-              "line": 9759
+              "line": 9758
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_sign_verify_detached",
-              "line": 9759
+              "line": 9758
             }
           ]
         }
@@ -27648,14 +27648,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_auth",
-              "line": 9219
+              "line": 9218
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_auth",
-              "line": 9219
+              "line": 9218
             }
           ]
         },
@@ -27679,14 +27679,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_auth_verify",
-              "line": 9251
+              "line": 9250
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_auth_verify",
-              "line": 9251
+              "line": 9250
             }
           ]
         },
@@ -27710,14 +27710,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_generichash",
-              "line": 9384
+              "line": 9383
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\crypto_generichash",
-              "line": 9384
+              "line": 9383
             }
           ]
         }
@@ -28466,14 +28466,14 @@
             {
               "path": "docs/core_catalog/bindings/random.lm2",
               "symbol": "random\\libsodium\\randombytes_buf",
-              "line": 585
+              "line": 584
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/random.lm2",
               "symbol": "random\\libsodium\\randombytes_buf",
-              "line": 585
+              "line": 584
             }
           ]
         },
@@ -28497,14 +28497,14 @@
             {
               "path": "docs/core_catalog/bindings/random.lm2",
               "symbol": "random\\libsodium\\randombytes_uniform",
-              "line": 593
+              "line": 592
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/random.lm2",
               "symbol": "random\\libsodium\\randombytes_uniform",
-              "line": 593
+              "line": 592
             }
           ]
         },
@@ -28528,14 +28528,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\memzero",
-              "line": 9860
+              "line": 9859
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\memzero",
-              "line": 9860
+              "line": 9859
             }
           ]
         }
@@ -29424,14 +29424,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\base64_encoded_len",
-              "line": 9147
+              "line": 9146
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\base64_encoded_len",
-              "line": 9147
+              "line": 9146
             }
           ]
         },
@@ -29455,14 +29455,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\bin2base64",
-              "line": 9148
+              "line": 9147
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\bin2base64",
-              "line": 9148
+              "line": 9147
             }
           ]
         },
@@ -29486,14 +29486,14 @@
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\base642bin",
-              "line": 9146
+              "line": 9145
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/crypto.lm2",
               "symbol": "crypto\\libsodium\\base642bin",
-              "line": 9146
+              "line": 9145
             }
           ]
         },

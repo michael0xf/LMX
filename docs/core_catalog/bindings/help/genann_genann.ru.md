@@ -55,7 +55,7 @@ double genann_act_linear ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_linear`](../ml.lm2#L298):**
+**Форма вызова [`genann_act_linear`](../ml.lm2#L297):**
 
 ```lm2
 ml.genann\genann_act_linear(input_ann input_a)
@@ -63,7 +63,7 @@ ml.genann\genann_act_linear(input_ann input_a)
 
 **Реализация C:** [genann.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-88)
 
-Источник: [genann.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-101) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+Источник: [genann.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-101) · [LMX adapter: ml.lm2:290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-290)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -86,7 +86,7 @@ double genann_act_relu ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_relu`](../ml.lm2#L304):**
+**Форма вызова [`genann_act_relu`](../ml.lm2#L303):**
 
 ```lm2
 ml.genann\genann_act_relu(input_ann input_a)
@@ -94,7 +94,7 @@ ml.genann\genann_act_relu(input_ann input_a)
 
 **Реализация C:** [genann.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-100)
 
-Источник: [genann.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-103) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+Источник: [genann.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-103) · [LMX adapter: ml.lm2:290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-290)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -117,7 +117,7 @@ double genann_act_sigmoid ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_sigmoid`](../ml.lm2#L310):**
+**Форма вызова [`genann_act_sigmoid`](../ml.lm2#L309):**
 
 ```lm2
 ml.genann\genann_act_sigmoid(input_ann input_a)
@@ -125,7 +125,7 @@ ml.genann\genann_act_sigmoid(input_ann input_a)
 
 **Реализация C:** [genann.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-58)
 
-Источник: [genann.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-98) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+Источник: [genann.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-98) · [LMX adapter: ml.lm2:290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-290)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -148,7 +148,7 @@ double genann_act_sigmoid_cached ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_sigmoid_cached`](../ml.lm2#L316):**
+**Форма вызова [`genann_act_sigmoid_cached`](../ml.lm2#L315):**
 
 ```lm2
 ml.genann\genann_act_sigmoid_cached(input_ann input_a)
@@ -156,7 +156,7 @@ ml.genann\genann_act_sigmoid_cached(input_ann input_a)
 
 **Реализация C:** [genann.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-74)
 
-Источник: [genann.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-99) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+Источник: [genann.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-99) · [LMX adapter: ml.lm2:290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-290)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -179,7 +179,7 @@ double genann_act_tanh ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_tanh`](../ml.lm2#L322):**
+**Форма вызова [`genann_act_tanh`](../ml.lm2#L321):**
 
 ```lm2
 ml.genann\genann_act_tanh(input_ann input_a)
@@ -187,7 +187,7 @@ ml.genann\genann_act_tanh(input_ann input_a)
 
 **Реализация C:** [genann.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-96)
 
-Источник: [genann.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-102) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+Источник: [genann.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-102) · [LMX adapter: ml.lm2:290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-290)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -210,7 +210,7 @@ double genann_act_threshold ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_threshold`](../ml.lm2#L328):**
+**Форма вызова [`genann_act_threshold`](../ml.lm2#L327):**
 
 ```lm2
 ml.genann\genann_act_threshold(input_ann input_a)
@@ -218,7 +218,7 @@ ml.genann\genann_act_threshold(input_ann input_a)
 
 **Реализация C:** [genann.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-92)
 
-Источник: [genann.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-100) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+Источник: [genann.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-100) · [LMX adapter: ml.lm2:290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-290)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -242,7 +242,7 @@ genann * genann_copy ( genann const * ann )
 
 **Нативный результат:** `genann *`.
 
-**Форма вызова [`genann_copy`](../ml.lm2#L415):**
+**Форма вызова [`genann_copy`](../ml.lm2#L414):**
 
 ```lm2
 ml.genann\genann_copy(input_ann)
@@ -250,7 +250,7 @@ ml.genann\genann_copy(input_ann)
 
 **Реализация C:** [genann.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-181)
 
-Источник: [genann.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-82) · [LMX adapter: ml.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-409) · [genann.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-83) · [LMX adapter: ml.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-409)
+Источник: [genann.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-82) · [LMX adapter: ml.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-408) · [genann.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-83) · [LMX adapter: ml.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-408)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -268,25 +268,25 @@ GenannIndependentCopy:
     return: int
     run:
         original :@ml.genann\genann ml.genann_init(1 0 0 1)
-        Standard\assert(original != 0)
-        GenannNative.useLinearOutput(original)
+        standard.assert(original != 0)
+        genann.useLinearOutput(original)
         original\weight[0] := -1.0
         original\weight[1] := 2.0
         copied :@ml.genann\genann ml.genann_copy(original)
-        Standard\assert(copied != 0)
-        Standard\assert(copied\weight != original\weight)
+        standard.assert(copied != 0)
+        standard.assert(copied\weight != original\weight)
         copied\weight[1] := 3.0
         input :[1]double [3.0]
         const: originalResult :@double ml.genann_run(original @input[0])
         first :double originalResult[0]
         const: copiedResult :@double ml.genann_run(copied @input[0])
         second :double copiedResult[0]
-        Standard\assert(first = 7.0)
-        Standard\assert(second = 10.0)
-        Standard\assert(original\weight[1] = 2.0)
+        standard.assert(first = 7.0)
+        standard.assert(second = 10.0)
+        standard.assert(original\weight[1] = 2.0)
         ml.genann_free(copied)
         ml.genann_free(original)
-        Standard\puts("original = 7; independent copy = 10")
+        standard.puts("original = 7; independent copy = 10")
         return: 0
 ```
 
@@ -312,7 +312,7 @@ void genann_free ( genann * ann )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`genann_free`](../ml.lm2#L398):**
+**Форма вызова [`genann_free`](../ml.lm2#L397):**
 
 ```lm2
 ml.genann\genann_free(input_ann)
@@ -333,7 +333,7 @@ if: releasePending
 
 **Реализация C:** [genann.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-207)
 
-Источник: [genann.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-85) · [LMX adapter: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393) · [genann.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-86) · [LMX adapter: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
+Источник: [genann.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-85) · [LMX adapter: ml.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-392) · [genann.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-86) · [LMX adapter: ml.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-392)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -360,7 +360,7 @@ genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs
 
 **Нативный результат:** `genann *`.
 
-**Форма вызова [`genann_init`](../ml.lm2#L286):**
+**Форма вызова [`genann_init`](../ml.lm2#L285):**
 
 ```lm2
 ml.genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
@@ -368,7 +368,7 @@ ml.genann\genann_init(input_inputs input_hidden_layers input_hidden input_output
 
 **Реализация C:** [genann.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-104)
 
-Источник: [genann.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-73) · [LMX adapter: ml.lm2:277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-277) · [genann.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-74) · [LMX adapter: ml.lm2:277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-277)
+Источник: [genann.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-73) · [LMX adapter: ml.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-276) · [genann.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-74) · [LMX adapter: ml.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-276)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -388,7 +388,7 @@ void genann_init_sigmoid_lookup ( const genann * ann )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`genann_init_sigmoid_lookup`](../ml.lm2#L388):**
+**Форма вызова [`genann_init_sigmoid_lookup`](../ml.lm2#L387):**
 
 ```lm2
 ml.genann\genann_init_sigmoid_lookup(input_ann)
@@ -396,7 +396,7 @@ ml.genann\genann_init_sigmoid_lookup(input_ann)
 
 **Реализация C:** [genann.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-64)
 
-Источник: [genann.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-97) · [LMX adapter: ml.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-384)
+Источник: [genann.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-97) · [LMX adapter: ml.lm2:383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-383)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -418,7 +418,7 @@ void genann_randomize ( genann * ann )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`genann_randomize`](../ml.lm2#L404):**
+**Форма вызова [`genann_randomize`](../ml.lm2#L403):**
 
 ```lm2
 ml.genann\genann_randomize(input_ann)
@@ -426,7 +426,7 @@ ml.genann\genann_randomize(input_ann)
 
 **Реализация C:** [genann.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-197)
 
-Источник: [genann.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-79) · [LMX adapter: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393) · [genann.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-80) · [LMX adapter: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
+Источник: [genann.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-79) · [LMX adapter: ml.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-392) · [genann.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-80) · [LMX adapter: ml.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-392)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -450,7 +450,7 @@ genann * genann_read ( FILE * in )
 
 **Нативный результат:** `genann *`.
 
-**Форма вызова [`genann_read`](../ml.lm2#L379):**
+**Форма вызова [`genann_read`](../ml.lm2#L378):**
 
 ```lm2
 ml.genann\genann_read(input_in)
@@ -470,7 +470,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [genann.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-151)
 
-Источник: [genann.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-76) · [LMX adapter: ml.lm2:373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-373) · [genann.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-77) · [LMX adapter: ml.lm2:373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-373)
+Источник: [genann.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-76) · [LMX adapter: ml.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-372) · [genann.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-77) · [LMX adapter: ml.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-372)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -495,7 +495,7 @@ double const * genann_run ( genann const * ann , double const * inputs )
 
 **Нативный результат:** `double const *`.
 
-**Форма вызова [`genann_run`](../ml.lm2#L341):**
+**Форма вызова [`genann_run`](../ml.lm2#L340):**
 
 ```lm2
 ml.genann\genann_run(input_ann input_inputs)
@@ -503,7 +503,7 @@ ml.genann\genann_run(input_ann input_inputs)
 
 **Реализация C:** [genann.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-213)
 
-Источник: [genann.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-88) · [LMX adapter: ml.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-333) · [genann.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-89) · [LMX adapter: ml.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-333)
+Источник: [genann.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-88) · [LMX adapter: ml.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-332) · [genann.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-89) · [LMX adapter: ml.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-332)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -528,7 +528,7 @@ void genann_train ( genann const * ann , double const * inputs , double const * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`genann_train`](../ml.lm2#L356):**
+**Форма вызова [`genann_train`](../ml.lm2#L355):**
 
 ```lm2
 ml.genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
@@ -536,7 +536,7 @@ ml.genann\genann_train(input_ann input_inputs input_desired_outputs input_learni
 
 **Реализация C:** [genann.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-291)
 
-Источник: [genann.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-91) · [LMX adapter: ml.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-346) · [genann.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-92) · [LMX adapter: ml.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-346)
+Источник: [genann.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-91) · [LMX adapter: ml.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-345) · [genann.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-92) · [LMX adapter: ml.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-345)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -555,8 +555,8 @@ GenannOneLearningStep:
     return: int
     run:
         network :@ml.genann\genann ml.genann_init(1 0 0 1)
-        Standard\assert(network != 0)
-        GenannNative.useLinearOutput(network)
+        standard.assert(network != 0)
+        genann.useLinearOutput(network)
         network\weight[0] := 0.0
         network\weight[1] := 0.0
         [1]double:
@@ -567,11 +567,11 @@ GenannOneLearningStep:
         ml.genann_train(network @input[0] @desired[0] 0.1)
         prediction := ml.genann_run(network @input[0])
         after :double prediction[0]
-        Standard\assert(before = 0.0)
-        Standard\assert(math.fabs(after - 2.0) < 1e-12)
-        Standard\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
+        standard.assert(before = 0.0)
+        standard.assert(math.fabs(after - 2.0) < 1e-12)
+        standard.assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
         ml.genann_free(network)
-        Standard\puts("prediction: 0 -> 2; absolute error: 4 -> 2")
+        standard.puts("prediction: 0 -> 2; absolute error: 4 -> 2")
         return: 0
 ```
 
@@ -598,7 +598,7 @@ void genann_write ( genann const * ann , FILE * out )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`genann_write`](../ml.lm2#L368):**
+**Форма вызова [`genann_write`](../ml.lm2#L367):**
 
 ```lm2
 ml.genann\genann_write(input_ann input_out)
@@ -606,6 +606,6 @@ ml.genann\genann_write(input_ann input_out)
 
 **Реализация C:** [genann.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-408)
 
-Источник: [genann.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-94) · [LMX adapter: ml.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-361) · [genann.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-95) · [LMX adapter: ml.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-361)
+Источник: [genann.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-94) · [LMX adapter: ml.lm2:360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-360) · [genann.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-95) · [LMX adapter: ml.lm2:360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-360)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)

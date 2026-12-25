@@ -63,6 +63,14 @@ def expanded_lines(text):
         yield from single_fields(line)
 
 
+def file_field(binding, key):
+    """Look up a declaration relative to the package supplied by its file."""
+    name, separator, field = binding[key].partition('\\')
+    if not separator or name != Path(binding['adapter_file']).stem:
+        raise ValueError('Adapter does not own ' + binding[key])
+    return field
+
+
 def block(text, path):
     """Locate only generated, indentation-delimited named blocks."""
     lines = text.splitlines()
@@ -339,15 +347,15 @@ def run(project):
                 provenance(selected['source'], cid, False)
                 if available:
                     text_binding = read(core / binding['adapter_file'])
-                    require(header(text_binding, binding['data_path']) == selected['actual_data_header'], cid, 'actual DATA differs from index')
-                    invoke = block(text_binding, binding['body_path'])
+                    require(header(text_binding, file_field(binding, 'data_path')) == selected['actual_data_header'], cid, 'actual DATA differs from index')
+                    invoke = block(text_binding, file_field(binding, 'body_path'))
                     operands = format_actuals(native_call_arguments(binding))
                     require(binding['native_gate'] + '(' + operands + ')' in invoke, cid, 'native body does not pass exact native operands')
                     require(binding['native_gate'].startswith('c.') and not binding['native_gate'].startswith('c.lmx_bridge_'), cid, 'body uses a bridge wrapper')
                     require(text_binding.splitlines()[selected['binding_source']['line'] - 1].strip() == binding['body_path'].rsplit('\\', 1)[-1] + ':', cid, 'provenance is not the first method declaration')
                     require(len(formals) == len(selected['arguments']), cid, 'native arity differs')
                     for declaration in binding['native_types']['declarations']:
-                        path = binding['library_path'] + '\\' + declaration['name']
+                        path = file_field(binding, 'library_path') + '\\' + declaration['name']
                         actual = direct_strings(text_binding, path, strict=True)
                         require(all(actual.get(field) == declaration[field] for field in ('cType', 'cRole', 'binding')),
                                 cid, 'companion local TYPE differs from its native declaration: ' + path)

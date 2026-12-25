@@ -54,7 +54,7 @@ bool pb_close_string_substream ( pb_istream_t * stream , pb_istream_t * substrea
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_close_string_substream`](../document.lm2#L8344):**
+**Форма вызова [`pb_close_string_substream`](../document.lm2#L8343):**
 
 ```lm2
 document.binary\nanopb\pb_close_string_substream(input_stream input_substream)
@@ -62,7 +62,7 @@ document.binary\nanopb\pb_close_string_substream(input_stream input_substream)
 
 **Реализация C:** [pb_decode.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-386)
 
-Источник: [pb_decode.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-210) · [LMX adapter: document.lm2:8336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8336)
+Источник: [pb_decode.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-210) · [LMX adapter: document.lm2:8335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8335)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -88,7 +88,7 @@ bool pb_decode ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * de
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode`](../document.lm2#L7972):**
+**Форма вызова [`pb_decode`](../document.lm2#L7971):**
 
 ```lm2
 document.binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
@@ -111,7 +111,7 @@ pb_decode(&stream, MyMessage_fields, &msg);
 
 **Реализация C:** [pb_decode.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1280)
 
-Источник: [pb_decode.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-81) · [LMX adapter: document.lm2:7957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7957) · [pb_decode.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-97) · [LMX adapter: document.lm2:7957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7957)
+Источник: [pb_decode.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-81) · [LMX adapter: document.lm2:7956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7956) · [pb_decode.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-97) · [LMX adapter: document.lm2:7956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7956)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -136,7 +136,7 @@ bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_bool`](../document.lm2#L8035):**
+**Форма вызова [`pb_decode_bool`](../document.lm2#L8034):**
 
 ```lm2
 document.binary\nanopb\pb_decode_bool(input_stream input_dest)
@@ -165,7 +165,7 @@ if: flag
 
 **Реализация C:** [pb_decode.c:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1450)
 
-Источник: [pb_decode.c:1448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1448) · [pb_decode.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-182) · [LMX adapter: document.lm2:8026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8026) · [pb_decode.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-183) · [LMX adapter: document.lm2:8026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8026)
+Источник: [pb_decode.c:1448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1448) · [pb_decode.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-182) · [LMX adapter: document.lm2:8025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8025) · [pb_decode.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-183) · [LMX adapter: document.lm2:8025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8025)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -190,7 +190,7 @@ bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_double_as_float`](../document.lm2#L8007):**
+**Форма вызова [`pb_decode_double_as_float`](../document.lm2#L8006):**
 
 ```lm2
 document.binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
@@ -198,7 +198,7 @@ document.binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1767)
 
-Источник: [pb_decode.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-204) · [LMX adapter: document.lm2:7998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7998) · [pb_decode.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-205) · [LMX adapter: document.lm2:7998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7998)
+Источник: [pb_decode.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-204) · [LMX adapter: document.lm2:7997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7997) · [pb_decode.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-205) · [LMX adapter: document.lm2:7997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7997)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -225,7 +225,7 @@ bool pb_decode_ex ( pb_istream_t * stream , const pb_msgdesc_t * fields , void *
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_ex`](../document.lm2#L7993):**
+**Форма вызова [`pb_decode_ex`](../document.lm2#L7992):**
 
 ```lm2
 document.binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
@@ -249,7 +249,7 @@ PB_DECODE_NULLTERMINATED: Остановить чтение, когда тег f
 
 **Реализация C:** [pb_decode.c:1252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1252)
 
-Источник: [pb_decode.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-99) · [LMX adapter: document.lm2:7977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7977) · [pb_decode.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-125) · [LMX adapter: document.lm2:7977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7977)
+Источник: [pb_decode.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-99) · [LMX adapter: document.lm2:7976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7976) · [pb_decode.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-125) · [LMX adapter: document.lm2:7976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7976)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -274,7 +274,7 @@ bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_fixed32`](../document.lm2#L7944):**
+**Форма вызова [`pb_decode_fixed32`](../document.lm2#L7943):**
 
 ```lm2
 document.binary\nanopb\pb_decode_fixed32(input_stream input_dest)
@@ -282,7 +282,7 @@ document.binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1474)
 
-Источник: [pb_decode.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-193) · [LMX adapter: document.lm2:7935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7935) · [pb_decode.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-195) · [LMX adapter: document.lm2:7935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7935)
+Источник: [pb_decode.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-193) · [LMX adapter: document.lm2:7934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7934) · [pb_decode.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-195) · [LMX adapter: document.lm2:7934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7934)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -307,7 +307,7 @@ bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_fixed64`](../document.lm2#L7952):**
+**Форма вызова [`pb_decode_fixed64`](../document.lm2#L7951):**
 
 ```lm2
 document.binary\nanopb\pb_decode_fixed64(input_stream input_dest)
@@ -315,7 +315,7 @@ document.binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1497)
 
-Источник: [pb_decode.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-198) · [LMX adapter: document.lm2:7935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7935) · [pb_decode.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-200) · [LMX adapter: document.lm2:7935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7935)
+Источник: [pb_decode.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-198) · [LMX adapter: document.lm2:7934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7934) · [pb_decode.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-200) · [LMX adapter: document.lm2:7934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7934)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -340,7 +340,7 @@ bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_svarint`](../document.lm2#L8021):**
+**Форма вызова [`pb_decode_svarint`](../document.lm2#L8020):**
 
 ```lm2
 document.binary\nanopb\pb_decode_svarint(input_stream input_dest)
@@ -348,7 +348,7 @@ document.binary\nanopb\pb_decode_svarint(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1460)
 
-Источник: [pb_decode.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-185) · [LMX adapter: document.lm2:8012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8012) · [pb_decode.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-188) · [LMX adapter: document.lm2:8012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8012)
+Источник: [pb_decode.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-185) · [LMX adapter: document.lm2:8011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8011) · [pb_decode.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-188) · [LMX adapter: document.lm2:8011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8011)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -375,7 +375,7 @@ bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_tag`](../document.lm2#L8085):**
+**Форма вызова [`pb_decode_tag`](../document.lm2#L8084):**
 
 ```lm2
 document.binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
@@ -383,7 +383,7 @@ document.binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag inpu
 
 **Реализация C:** [pb_decode.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-294)
 
-Источник: [pb_decode.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-163) · [LMX adapter: document.lm2:8071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8071) · [pb_decode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-165) · [LMX adapter: document.lm2:8071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8071)
+Источник: [pb_decode.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-163) · [LMX adapter: document.lm2:8070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8070) · [pb_decode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-165) · [LMX adapter: document.lm2:8070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8070)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -408,7 +408,7 @@ bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_varint`](../document.lm2#L8113):**
+**Форма вызова [`pb_decode_varint`](../document.lm2#L8112):**
 
 ```lm2
 document.binary\nanopb\pb_decode_varint(input_stream input_dest)
@@ -416,7 +416,7 @@ document.binary\nanopb\pb_decode_varint(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-246)
 
-Источник: [pb_decode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-170) · [LMX adapter: document.lm2:8104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8104) · [pb_decode.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-173) · [LMX adapter: document.lm2:8104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8104)
+Источник: [pb_decode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-170) · [LMX adapter: document.lm2:8103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8103) · [pb_decode.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-173) · [LMX adapter: document.lm2:8103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8103)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -441,7 +441,7 @@ bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_varint32`](../document.lm2#L8099):**
+**Форма вызова [`pb_decode_varint32`](../document.lm2#L8098):**
 
 ```lm2
 document.binary\nanopb\pb_decode_varint32(input_stream input_dest)
@@ -449,7 +449,7 @@ document.binary\nanopb\pb_decode_varint32(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-240)
 
-Источник: [pb_decode.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-178) · [LMX adapter: document.lm2:8090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8090) · [pb_decode.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-180) · [LMX adapter: document.lm2:8090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8090)
+Источник: [pb_decode.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-178) · [LMX adapter: document.lm2:8089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8089) · [pb_decode.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-180) · [LMX adapter: document.lm2:8089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8089)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -473,7 +473,7 @@ extern bool pb_default_field_callback ( pb_istream_t * istream , pb_ostream_t * 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_default_field_callback`](../document.lm2#L8066):**
+**Форма вызова [`pb_default_field_callback`](../document.lm2#L8065):**
 
 ```lm2
 document.binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
@@ -481,7 +481,7 @@ document.binary\nanopb\pb_default_field_callback(input_istream input_ostream inp
 
 **Реализация C:** [pb_common.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-300)
 
-Источник: [pb.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb.h&lang=ru#line-438) · [LMX adapter: document.lm2:8057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8057)
+Источник: [pb.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb.h&lang=ru#line-438) · [LMX adapter: document.lm2:8056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8056)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -507,7 +507,7 @@ bool pb_encode ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const voi
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode`](../document.lm2#L8247):**
+**Форма вызова [`pb_encode`](../document.lm2#L8246):**
 
 ```lm2
 document.binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
@@ -533,7 +533,7 @@ pb_encode(&stream, MyMessage_fields, &msg);
 
 **Реализация C:** [pb_encode.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-521)
 
-Источник: [pb_encode.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-517) · [pb_encode.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-63) · [LMX adapter: document.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232) · [pb_encode.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-77) · [LMX adapter: document.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232)
+Источник: [pb_encode.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-517) · [pb_encode.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-63) · [LMX adapter: document.lm2:8231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8231) · [pb_encode.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-77) · [LMX adapter: document.lm2:8231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8231)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -560,7 +560,7 @@ bool pb_encode_ex ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_ex`](../document.lm2#L8280):**
+**Форма вызова [`pb_encode_ex`](../document.lm2#L8279):**
 
 ```lm2
 document.binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
@@ -579,7 +579,7 @@ PB_ENCODE_NULLTERMINATED: . Добавьте к сообщению нулево�
 
 **Реализация C:** [pb_encode.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-545)
 
-Источник: [pb_encode.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-79) · [LMX adapter: document.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8265) · [pb_encode.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-93) · [LMX adapter: document.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8265)
+Источник: [pb_encode.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-79) · [LMX adapter: document.lm2:8264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8264) · [pb_encode.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-93) · [LMX adapter: document.lm2:8264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8264)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -604,7 +604,7 @@ bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_fixed32`](../document.lm2#L8127):**
+**Форма вызова [`pb_encode_fixed32`](../document.lm2#L8126):**
 
 ```lm2
 document.binary\nanopb\pb_encode_fixed32(input_stream input_value)
@@ -612,7 +612,7 @@ document.binary\nanopb\pb_encode_fixed32(input_stream input_value)
 
 **Реализация C:** [pb_encode.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-646)
 
-Источник: [pb_encode.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-168) · [LMX adapter: document.lm2:8118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118) · [pb_encode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-170) · [LMX adapter: document.lm2:8118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118)
+Источник: [pb_encode.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-168) · [LMX adapter: document.lm2:8117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8117) · [pb_encode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-170) · [LMX adapter: document.lm2:8117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8117)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -637,7 +637,7 @@ bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_fixed64`](../document.lm2#L8135):**
+**Форма вызова [`pb_encode_fixed64`](../document.lm2#L8134):**
 
 ```lm2
 document.binary\nanopb\pb_encode_fixed64(input_stream input_value)
@@ -645,7 +645,7 @@ document.binary\nanopb\pb_encode_fixed64(input_stream input_value)
 
 **Реализация C:** [pb_encode.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-663)
 
-Источник: [pb_encode.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-173) · [LMX adapter: document.lm2:8118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118) · [pb_encode.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-175) · [LMX adapter: document.lm2:8118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118)
+Источник: [pb_encode.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-173) · [LMX adapter: document.lm2:8117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8117) · [pb_encode.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-175) · [LMX adapter: document.lm2:8117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8117)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -670,7 +670,7 @@ bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_float_as_double`](../document.lm2#L8149):**
+**Форма вызова [`pb_encode_float_as_double`](../document.lm2#L8148):**
 
 ```lm2
 document.binary\nanopb\pb_encode_float_as_double(input_stream input_value)
@@ -678,7 +678,7 @@ document.binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 
 **Реализация C:** [pb_encode.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-964)
 
-Источник: [pb_encode.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-179) · [LMX adapter: document.lm2:8140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8140) · [pb_encode.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-181) · [LMX adapter: document.lm2:8140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8140)
+Источник: [pb_encode.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-179) · [LMX adapter: document.lm2:8139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8139) · [pb_encode.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-181) · [LMX adapter: document.lm2:8139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8139)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -704,7 +704,7 @@ bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_string`](../document.lm2#L8212):**
+**Форма вызова [`pb_encode_string`](../document.lm2#L8211):**
 
 ```lm2
 document.binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
@@ -712,7 +712,7 @@ document.binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 
 **Реализация C:** [pb_encode.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-725)
 
-Источник: [pb_encode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-165) · [LMX adapter: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8201) · [pb_encode.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-166) · [LMX adapter: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8201)
+Источник: [pb_encode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-165) · [LMX adapter: document.lm2:8200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8200) · [pb_encode.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-166) · [LMX adapter: document.lm2:8200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8200)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -738,7 +738,7 @@ bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_submessage`](../document.lm2#L8260):**
+**Форма вызова [`pb_encode_submessage`](../document.lm2#L8259):**
 
 ```lm2
 document.binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
@@ -746,7 +746,7 @@ document.binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_
 
 **Реализация C:** [pb_encode.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-733)
 
-Источник: [pb_encode.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-184) · [LMX adapter: document.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232) · [pb_encode.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-189) · [LMX adapter: document.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232)
+Источник: [pb_encode.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-184) · [LMX adapter: document.lm2:8231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8231) · [pb_encode.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-189) · [LMX adapter: document.lm2:8231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8231)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -771,7 +771,7 @@ bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_svarint`](../document.lm2#L8163):**
+**Форма вызова [`pb_encode_svarint`](../document.lm2#L8162):**
 
 ```lm2
 document.binary\nanopb\pb_encode_svarint(input_stream input_value)
@@ -779,7 +779,7 @@ document.binary\nanopb\pb_encode_svarint(input_stream input_value)
 
 **Реализация C:** [pb_encode.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-634)
 
-Источник: [pb_encode.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-157) · [LMX adapter: document.lm2:8154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8154) · [pb_encode.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-160) · [LMX adapter: document.lm2:8154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8154)
+Источник: [pb_encode.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-157) · [LMX adapter: document.lm2:8153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8153) · [pb_encode.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-160) · [LMX adapter: document.lm2:8153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8153)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -805,7 +805,7 @@ bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_tag`](../document.lm2#L8180):**
+**Форма вызова [`pb_encode_tag`](../document.lm2#L8179):**
 
 ```lm2
 document.binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
@@ -813,7 +813,7 @@ document.binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_num
 
 **Реализация C:** [pb_encode.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-684)
 
-Источник: [pb_encode.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-145) · [LMX adapter: document.lm2:8168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8168) · [pb_encode.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-147) · [LMX adapter: document.lm2:8168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8168)
+Источник: [pb_encode.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-145) · [LMX adapter: document.lm2:8167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8167) · [pb_encode.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-147) · [LMX adapter: document.lm2:8167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8167)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -837,15 +837,15 @@ NanopbVarint:
         field :uint32_t
         value :uint64_t
         eof :native_bool
-        Standard\assert(document.binary\pb_encode_tag(@output, NanopbNative.PB_WT_VARINT(), 1))
-        Standard\assert(document.binary\pb_encode_varint(@output, 150))
-        Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
+        standard.assert(document.binary\pb_encode_tag(@output, archives_nanopb.PB_WT_VARINT(), 1))
+        standard.assert(document.binary\pb_encode_varint(@output, 150))
+        standard.assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
         input := document.binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
-        Standard\assert(document.binary\pb_decode_tag(@input, @wire, @field, @eof))
-        Standard\assert(!eof && wire = NanopbNative.PB_WT_VARINT() && field = 1)
-        Standard\assert(document.binary\pb_decode_varint(@input, @value))
-        Standard\assert(value = 150 && input\bytes_left = 0)
-        Standard\puts("field 1: 150; encoded bytes: 3")
+        standard.assert(document.binary\pb_decode_tag(@input, @wire, @field, @eof))
+        standard.assert(!eof && wire = archives_nanopb.PB_WT_VARINT() && field = 1)
+        standard.assert(document.binary\pb_decode_varint(@input, @value))
+        standard.assert(value = 150 && input\bytes_left = 0)
+        standard.puts("field 1: 150; encoded bytes: 3")
         return: 0
 ```
 
@@ -874,7 +874,7 @@ bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * f
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_tag_for_field`](../document.lm2#L8227):**
+**Форма вызова [`pb_encode_tag_for_field`](../document.lm2#L8226):**
 
 ```lm2
 document.binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
@@ -882,7 +882,7 @@ document.binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 
 **Реализация C:** [pb_encode.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-690)
 
-Источник: [pb_encode.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-141) · [LMX adapter: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8217) · [pb_encode.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-143) · [LMX adapter: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8217)
+Источник: [pb_encode.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-141) · [LMX adapter: document.lm2:8216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8216) · [pb_encode.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-143) · [LMX adapter: document.lm2:8216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8216)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -907,7 +907,7 @@ bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_varint`](../document.lm2#L8294):**
+**Форма вызова [`pb_encode_varint`](../document.lm2#L8293):**
 
 ```lm2
 document.binary\nanopb\pb_encode_varint(input_stream input_value)
@@ -915,7 +915,7 @@ document.binary\nanopb\pb_encode_varint(input_stream input_value)
 
 **Реализация C:** [pb_encode.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-616)
 
-Источник: [pb_encode.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-149) · [LMX adapter: document.lm2:8285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8285) · [pb_encode.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-152) · [LMX adapter: document.lm2:8285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8285)
+Источник: [pb_encode.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-149) · [LMX adapter: document.lm2:8284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8284) · [pb_encode.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-152) · [LMX adapter: document.lm2:8284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8284)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -941,7 +941,7 @@ bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin`](../document.lm2#L7887):**
+**Форма вызова [`pb_field_iter_begin`](../document.lm2#L7886):**
 
 ```lm2
 document.binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
@@ -949,7 +949,7 @@ document.binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 
 **Реализация C:** [pb_common.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-156)
 
-Источник: [pb_common.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-14) · [LMX adapter: document.lm2:7876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7876) · [pb_common.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-16) · [LMX adapter: document.lm2:7876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7876)
+Источник: [pb_common.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-14) · [LMX adapter: document.lm2:7875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7875) · [pb_common.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-16) · [LMX adapter: document.lm2:7875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7875)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -975,7 +975,7 @@ bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * d
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin_const`](../document.lm2#L7871):**
+**Форма вызова [`pb_field_iter_begin_const`](../document.lm2#L7870):**
 
 ```lm2
 document.binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
@@ -983,7 +983,7 @@ document.binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_mes
 
 **Реализация C:** [pb_common.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-290)
 
-Источник: [pb_common.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-21) · [LMX adapter: document.lm2:7859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7859) · [pb_common.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-24) · [LMX adapter: document.lm2:7859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7859)
+Источник: [pb_common.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-21) · [LMX adapter: document.lm2:7858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7858) · [pb_common.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-24) · [LMX adapter: document.lm2:7858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7858)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -1008,7 +1008,7 @@ bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * e
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin_extension`](../document.lm2#L7902):**
+**Форма вызова [`pb_field_iter_begin_extension`](../document.lm2#L7901):**
 
 ```lm2
 document.binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
@@ -1016,7 +1016,7 @@ document.binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
 
 **Реализация C:** [pb_common.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-166)
 
-Источник: [pb_common.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-18) · [LMX adapter: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7892) · [pb_common.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-19) · [LMX adapter: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7892)
+Источник: [pb_common.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-18) · [LMX adapter: document.lm2:7891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7891) · [pb_common.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-19) · [LMX adapter: document.lm2:7891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7891)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -1039,7 +1039,7 @@ bool pb_field_iter_begin_extension_const ( pb_field_iter_t * iter , const pb_ext
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin_extension_const`](../document.lm2#L7854):**
+**Форма вызова [`pb_field_iter_begin_extension_const`](../document.lm2#L7853):**
 
 ```lm2
 document.binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
@@ -1047,7 +1047,7 @@ document.binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_exte
 
 **Реализация C:** [pb_common.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-295)
 
-Источник: [pb_common.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-25) · [LMX adapter: document.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7845)
+Источник: [pb_common.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-25) · [LMX adapter: document.lm2:7844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7844)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -1072,7 +1072,7 @@ bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_find`](../document.lm2#L7916):**
+**Форма вызова [`pb_field_iter_find`](../document.lm2#L7915):**
 
 ```lm2
 document.binary\nanopb\pb_field_iter_find(input_iter input_tag)
@@ -1080,7 +1080,7 @@ document.binary\nanopb\pb_field_iter_find(input_iter input_tag)
 
 **Реализация C:** [pb_common.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-195)
 
-Источник: [pb_common.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-31) · [LMX adapter: document.lm2:7907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7907) · [pb_common.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-33) · [LMX adapter: document.lm2:7907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7907)
+Источник: [pb_common.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-31) · [LMX adapter: document.lm2:7906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7906) · [pb_common.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-33) · [LMX adapter: document.lm2:7906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7906)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -1104,7 +1104,7 @@ bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_find_extension`](../document.lm2#L8324):**
+**Форма вызова [`pb_field_iter_find_extension`](../document.lm2#L8323):**
 
 ```lm2
 document.binary\nanopb\pb_field_iter_find_extension(input_iter)
@@ -1112,7 +1112,7 @@ document.binary\nanopb\pb_field_iter_find_extension(input_iter)
 
 **Реализация C:** [pb_common.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-246)
 
-Источник: [pb_common.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-35) · [LMX adapter: document.lm2:8316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8316) · [pb_common.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-37) · [LMX adapter: document.lm2:8316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8316)
+Источник: [pb_common.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-35) · [LMX adapter: document.lm2:8315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8315) · [pb_common.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-37) · [LMX adapter: document.lm2:8315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8315)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -1136,7 +1136,7 @@ bool pb_field_iter_next ( pb_field_iter_t * iter )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_next`](../document.lm2#L8331):**
+**Форма вызова [`pb_field_iter_next`](../document.lm2#L8330):**
 
 ```lm2
 document.binary\nanopb\pb_field_iter_next(input_iter)
@@ -1144,7 +1144,7 @@ document.binary\nanopb\pb_field_iter_next(input_iter)
 
 **Реализация C:** [pb_common.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-188)
 
-Источник: [pb_common.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-27) · [LMX adapter: document.lm2:8316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8316) · [pb_common.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-29) · [LMX adapter: document.lm2:8316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8316)
+Источник: [pb_common.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-27) · [LMX adapter: document.lm2:8315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8315) · [pb_common.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-29) · [LMX adapter: document.lm2:8315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8315)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -1170,7 +1170,7 @@ bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const v
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_get_encoded_size`](../document.lm2#L8311):**
+**Форма вызова [`pb_get_encoded_size`](../document.lm2#L8310):**
 
 ```lm2
 document.binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
@@ -1178,7 +1178,7 @@ document.binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_str
 
 **Реализация C:** [pb_encode.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-566)
 
-Источник: [pb_encode.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-99) · [LMX adapter: document.lm2:8299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8299) · [pb_encode.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-101) · [LMX adapter: document.lm2:8299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8299)
+Источник: [pb_encode.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-99) · [LMX adapter: document.lm2:8298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8298) · [pb_encode.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-101) · [LMX adapter: document.lm2:8298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8298)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -1203,7 +1203,7 @@ pb_istream_t pb_istream_from_buffer ( const pb_byte_t * buf , size_t msglen )
 
 **Нативный результат:** `pb_istream_t`.
 
-**Форма вызова [`pb_istream_from_buffer`](../document.lm2#L7811):**
+**Форма вызова [`pb_istream_from_buffer`](../document.lm2#L7810):**
 
 ```lm2
 document.binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
@@ -1221,7 +1221,7 @@ msglen должна быть фактической длиной сообщен�
 
 **Реализация C:** [pb_decode.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-143)
 
-Источник: [pb_decode.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-143) · [LMX adapter: document.lm2:7803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7803) · [pb_decode.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-151) · [LMX adapter: document.lm2:7803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7803)
+Источник: [pb_decode.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-143) · [LMX adapter: document.lm2:7802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7802) · [pb_decode.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-151) · [LMX adapter: document.lm2:7802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7802)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1246,7 +1246,7 @@ bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_make_string_substream`](../document.lm2#L8352):**
+**Форма вызова [`pb_make_string_substream`](../document.lm2#L8351):**
 
 ```lm2
 document.binary\nanopb\pb_make_string_substream(input_stream input_substream)
@@ -1262,7 +1262,7 @@ document.binary\nanopb\pb_make_string_substream(input_stream input_substream)
 
 **Реализация C:** [pb_decode.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-365)
 
-Источник: [pb_decode.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-362) · [pb_decode.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-208) · [LMX adapter: document.lm2:8336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8336) · [pb_decode.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-209) · [LMX adapter: document.lm2:8336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8336)
+Источник: [pb_decode.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-362) · [pb_decode.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-208) · [LMX adapter: document.lm2:8335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8335) · [pb_decode.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-209) · [LMX adapter: document.lm2:8335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8335)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1287,7 +1287,7 @@ pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
 
 **Нативный результат:** `pb_ostream_t`.
 
-**Форма вызова [`pb_ostream_from_buffer`](../document.lm2#L7840):**
+**Форма вызова [`pb_ostream_from_buffer`](../document.lm2#L7839):**
 
 ```lm2
 document.binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
@@ -1303,7 +1303,7 @@ document.binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 
 **Реализация C:** [pb_encode.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-72)
 
-Источник: [pb_encode.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-107) · [LMX adapter: document.lm2:7831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7831) · [pb_encode.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-114) · [LMX adapter: document.lm2:7831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7831)
+Источник: [pb_encode.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-107) · [LMX adapter: document.lm2:7830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7830) · [pb_encode.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-114) · [LMX adapter: document.lm2:7830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7830)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1329,7 +1329,7 @@ bool pb_read ( pb_istream_t * stream , pb_byte_t * buf , size_t count )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_read`](../document.lm2#L8052):**
+**Форма вызова [`pb_read`](../document.lm2#L8051):**
 
 ```lm2
 document.binary\nanopb\pb_read(input_stream input_buf input_count)
@@ -1337,7 +1337,7 @@ document.binary\nanopb\pb_read(input_stream input_buf input_count)
 
 **Реализация C:** [pb_decode.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-82)
 
-Источник: [pb_decode.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-153) · [LMX adapter: document.lm2:8040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8040) · [pb_decode.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-156) · [LMX adapter: document.lm2:8040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8040)
+Источник: [pb_decode.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-153) · [LMX adapter: document.lm2:8039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8039) · [pb_decode.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-156) · [LMX adapter: document.lm2:8039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8039)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -1360,7 +1360,7 @@ void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`pb_release`](../document.lm2#L7826):**
+**Форма вызова [`pb_release`](../document.lm2#L7825):**
 
 ```lm2
 document.binary\nanopb\pb_release(input_fields input_dest_struct)
@@ -1368,7 +1368,7 @@ document.binary\nanopb\pb_release(input_fields input_dest_struct)
 
 **Реализация C — варианты исходников:** [pb_decode.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1424) · [pb_decode.c:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1440)
 
-Источник: [pb_decode.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-133) · [LMX adapter: document.lm2:7816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7816) · [pb_decode.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-137) · [LMX adapter: document.lm2:7816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7816)
+Источник: [pb_decode.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-133) · [LMX adapter: document.lm2:7815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7815) · [pb_decode.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-137) · [LMX adapter: document.lm2:7815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7815)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -1393,7 +1393,7 @@ bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_skip_field`](../document.lm2#L7930):**
+**Форма вызова [`pb_skip_field`](../document.lm2#L7929):**
 
 ```lm2
 document.binary\nanopb\pb_skip_field(input_stream input_wire_type)
@@ -1415,7 +1415,7 @@ if: flag
 
 **Реализация C:** [pb_decode.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-311)
 
-Источник: [pb_decode.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-167) · [LMX adapter: document.lm2:7921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7921) · [pb_decode.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-168) · [LMX adapter: document.lm2:7921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7921)
+Источник: [pb_decode.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-167) · [LMX adapter: document.lm2:7920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7920) · [pb_decode.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-168) · [LMX adapter: document.lm2:7920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7920)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
@@ -1439,7 +1439,7 @@ bool pb_validate_utf8 ( const char * s )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_validate_utf8`](../document.lm2#L7798):**
+**Форма вызова [`pb_validate_utf8`](../document.lm2#L7797):**
 
 ```lm2
 document.binary\nanopb\pb_validate_utf8(input_s)
@@ -1461,7 +1461,7 @@ if: flag
 
 **Реализация C:** [pb_common.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-334)
 
-Источник: [pb_common.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-40) · [LMX adapter: document.lm2:7792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7792) · [pb_common.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-41) · [LMX adapter: document.lm2:7792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7792)
+Источник: [pb_common.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-40) · [LMX adapter: document.lm2:7791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7791) · [pb_common.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-41) · [LMX adapter: document.lm2:7791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7791)
 
 [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
@@ -1487,7 +1487,7 @@ bool pb_write ( pb_ostream_t * stream , const pb_byte_t * buf , size_t count )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_write`](../document.lm2#L8197):**
+**Форма вызова [`pb_write`](../document.lm2#L8196):**
 
 ```lm2
 document.binary\nanopb\pb_write(input_stream input_buf input_count)
@@ -1495,6 +1495,6 @@ document.binary\nanopb\pb_write(input_stream input_buf input_count)
 
 **Реализация C:** [pb_encode.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-93)
 
-Источник: [pb_encode.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-131) · [LMX adapter: document.lm2:8185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8185) · [pb_encode.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-134) · [LMX adapter: document.lm2:8185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8185)
+Источник: [pb_encode.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-131) · [LMX adapter: document.lm2:8184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8184) · [pb_encode.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-134) · [LMX adapter: document.lm2:8184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8184)
 
 [По теме: Как serialization упаковывает записи в binary messages](../../../../html/read.html?doc=html/reading/binary-messages.ru.md&lang=ru)

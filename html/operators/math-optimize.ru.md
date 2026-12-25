@@ -12,7 +12,7 @@ L-BFGS минимизирует функцию нескольких переме
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L36491) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
+| libLBFGS | [Справка](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L36490) | Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. |
 
 <a id="purpose-operations"></a>
 ## Минимизация и поиск оптимума
@@ -25,13 +25,13 @@ L-BFGS минимизирует функцию нескольких переме
 | `param`, `ptr_fx` | Параметры остановки/поиска шага и место для итогового значения функции. |
 | `err` | Код завершения для получения текстового описания. |
 
-- [`math.optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L36547)
+- [`math.optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L36546)
 
   Запустите оптимизацию L-BFGS.
 
   **Результат:** int status code. Эта function возвращает ноль, если процесс минимизации завершается без ошибки. Ненулевое значение указывает на ошибку.
 
-  **Форма вызова [`lbfgs`](../../docs/core_catalog/bindings/math.lm2#L36547):**
+  **Форма вызова [`lbfgs`](../../docs/core_catalog/bindings/math.lm2#L36546):**
 
   ```lm2
   math.optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
@@ -39,7 +39,7 @@ L-BFGS минимизирует функцию нескольких переме
 
   **Реализация C:** [lbfgs.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-249)
 
-  Источник: [lbfgs.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-440) · [LMX adapter: math.lm2:36516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36516) · [lbfgs.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-477) · [LMX adapter: math.lm2:36516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36516)
+  Источник: [lbfgs.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-440) · [LMX adapter: math.lm2:36515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36515) · [lbfgs.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-477) · [LMX adapter: math.lm2:36515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36515)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_3269b6dba5e31cab).
 
@@ -61,17 +61,17 @@ L-BFGS минимизирует функцию нескольких переме
       run:
           x :@math.optimize\liblbfgs\lbfgsfloatval_t math.optimize\lbfgs_malloc(2)
           value :math.optimize\liblbfgs\lbfgsfloatval_t
-          Standard\assert(x != 0)
+          standard.assert(x != 0)
           x[0] := 0
           x[1] := 0
           parameters :math.optimize\liblbfgs\lbfgs_parameter_t
           math.optimize\lbfgs_parameter_init(@parameters)
-          status :int math.optimize\lbfgs(2 x @value LbfgsNative.quadraticObjective() 0 0 @parameters)
-          Standard\assert(status = LbfgsNative.success())
-          Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
-          Standard\assert(value < 1e-12)
+          status :int math.optimize\lbfgs(2 x @value knowledge_extra_liblbfgs.quadraticObjective() 0 0 @parameters)
+          standard.assert(status = knowledge_extra_liblbfgs.success())
+          standard.assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
+          standard.assert(value < 1e-12)
           math.optimize\lbfgs_free(x)
-          Standard\puts("minimum = (3, -2); objective < 1e-12")
+          standard.puts("minimum = (3, -2); objective < 1e-12")
           return: 0
   ```
 
@@ -79,11 +79,11 @@ L-BFGS минимизирует функцию нескольких переме
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=ru&ref=main#line-1)
 
-- [`math.optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L36567)
+- [`math.optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L36566)
 
   Освободите array переменных.
 
-  **Форма вызова [`lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L36567):**
+  **Форма вызова [`lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L36566):**
 
   ```lm2
   math.optimize\liblbfgs\lbfgs_free(input_x)
@@ -91,7 +91,7 @@ L-BFGS минимизирует функцию нескольких переме
 
   **Реализация C:** [lbfgs.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-239)
 
-  Источник: [lbfgs.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-510) · [LMX adapter: math.lm2:36562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36562) · [lbfgs.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-516) · [LMX adapter: math.lm2:36562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36562)
+  Источник: [lbfgs.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-510) · [LMX adapter: math.lm2:36561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36561) · [lbfgs.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-516) · [LMX adapter: math.lm2:36561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36561)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_1dc3cc24d811870c).
 
@@ -99,11 +99,11 @@ L-BFGS минимизирует функцию нескольких переме
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L36511)
+- [`math.optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L36510)
 
   Выделите array для переменных.
 
-  **Форма вызова [`lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L36511):**
+  **Форма вызова [`lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L36510):**
 
   ```lm2
   math.optimize\liblbfgs\lbfgs_malloc(input_n)
@@ -131,7 +131,7 @@ L-BFGS минимизирует функцию нескольких переме
 
   **Реализация C:** [lbfgs.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-227)
 
-  Источник: [lbfgs.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-497) · [LMX adapter: math.lm2:36505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36505) · [lbfgs.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-508) · [LMX adapter: math.lm2:36505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36505)
+  Источник: [lbfgs.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-497) · [LMX adapter: math.lm2:36504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36504) · [lbfgs.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-508) · [LMX adapter: math.lm2:36504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36504)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_8e3faacc08ad183c).
 
@@ -139,11 +139,11 @@ L-BFGS минимизирует функцию нескольких переме
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L36557)
+- [`math.optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L36556)
 
   Инициализируйте parameter L-BFGS значениями по умолчанию.
 
-  **Форма вызова [`lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L36557):**
+  **Форма вызова [`lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L36556):**
 
   ```lm2
   math.optimize\liblbfgs\lbfgs_parameter_init(input_param)
@@ -158,7 +158,7 @@ L-BFGS минимизирует функцию нескольких переме
 
   **Реализация C:** [lbfgs.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-244)
 
-  Источник: [lbfgs.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-487) · [LMX adapter: math.lm2:36552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36552) · [lbfgs.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-495) · [LMX adapter: math.lm2:36552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36552)
+  Источник: [lbfgs.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-487) · [LMX adapter: math.lm2:36551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36551) · [lbfgs.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-495) · [LMX adapter: math.lm2:36551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_e3835af35a545eca).
 
@@ -166,11 +166,11 @@ L-BFGS минимизирует функцию нескольких переме
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L36501)
+- [`math.optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L36500)
 
   Получите строковое описание кода возврата lbfgs().
 
-  **Форма вызова [`lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L36501):**
+  **Форма вызова [`lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L36500):**
 
   ```lm2
   math.optimize\liblbfgs\lbfgs_strerror(input_err)
@@ -178,7 +178,7 @@ L-BFGS минимизирует функцию нескольких переме
 
   **Реализация C:** [lbfgs.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-647)
 
-  Источник: [lbfgs.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-518) · [LMX adapter: math.lm2:36495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36495) · [lbfgs.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-523) · [LMX adapter: math.lm2:36495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36495)
+  Источник: [lbfgs.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-518) · [LMX adapter: math.lm2:36494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36494) · [lbfgs.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-523) · [LMX adapter: math.lm2:36494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36494)
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.ru.md#method-capi_e8f10d24b8998dfb).
 

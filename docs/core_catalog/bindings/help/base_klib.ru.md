@@ -56,7 +56,7 @@ int bgzf_check_EOF ( BGZF * fp )
 
 **Результат:** 1, если присутствует EOF; 0, если нет или ошибка ввода-вывода
 
-**Форма вызова [`bgzf_check_EOF`](../seq.lm2#L3927):**
+**Форма вызова [`bgzf_check_EOF`](../seq.lm2#L3926):**
 
 ```lm2
 seq.klib\bgzf_check_EOF(input_fp)
@@ -64,7 +64,7 @@ seq.klib\bgzf_check_EOF(input_fp)
 
 **Реализация C:** [bgzf.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-460)
 
-Источник: [bgzf.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-137) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3920) · [bgzf.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-143) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3920)
+Источник: [bgzf.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-137) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3919) · [bgzf.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-143) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3919)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -88,7 +88,7 @@ int bgzf_close ( BGZF * fp )
 
 **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-**Форма вызова [`bgzf_close`](../seq.lm2#L3934):**
+**Форма вызова [`bgzf_close`](../seq.lm2#L3933):**
 
 ```lm2
 seq.klib\bgzf_close(input_fp)
@@ -96,7 +96,7 @@ seq.klib\bgzf_close(input_fp)
 
 **Реализация C:** [bgzf.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-433)
 
-Источник: [bgzf.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-86) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3920) · [bgzf.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-92) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3920)
+Источник: [bgzf.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-86) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3919) · [bgzf.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-92) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3919)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -121,7 +121,7 @@ BGZF * bgzf_dopen ( int fd , const char * mode )
 
 **Результат:** обработчик файлов BGZF; 0 при ошибке
 
-**Форма вызова [`bgzf_dopen`](../seq.lm2#L2904):**
+**Форма вызова [`bgzf_dopen`](../seq.lm2#L2903):**
 
 ```lm2
 seq.klib\bgzf_dopen(input_fd input_mode)
@@ -129,7 +129,7 @@ seq.klib\bgzf_dopen(input_fd input_mode)
 
 **Реализация C:** [bgzf.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-154)
 
-Источник: [bgzf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-69) · [LMX adapter: seq.lm2:2894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2894) · [bgzf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-77) · [LMX adapter: seq.lm2:2894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2894)
+Источник: [bgzf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-69) · [LMX adapter: seq.lm2:2893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2893) · [bgzf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-77) · [LMX adapter: seq.lm2:2893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2893)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -153,7 +153,7 @@ int bgzf_flush ( BGZF * fp )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bgzf_flush`](../seq.lm2#L3940):**
+**Форма вызова [`bgzf_flush`](../seq.lm2#L3939):**
 
 ```lm2
 seq.klib\bgzf_flush(input_fp)
@@ -161,7 +161,7 @@ seq.klib\bgzf_flush(input_fp)
 
 **Реализация C:** [bgzf.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-391)
 
-Источник: [bgzf.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-114) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3920) · [bgzf.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-117) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3920)
+Источник: [bgzf.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-114) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3919) · [bgzf.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-117) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3919)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -186,7 +186,7 @@ int bgzf_flush_try ( BGZF * fp , ssize_t size )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bgzf_flush_try`](../seq.lm2#L3183):**
+**Форма вызова [`bgzf_flush_try`](../seq.lm2#L3182):**
 
 ```lm2
 seq.klib\bgzf_flush_try(input_fp input_size)
@@ -194,7 +194,7 @@ seq.klib\bgzf_flush_try(input_fp input_size)
 
 **Реализация C:** [bgzf.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-407)
 
-Источник: [bgzf.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-165) · [LMX adapter: seq.lm2:3175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3175) · [bgzf.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-168) · [LMX adapter: seq.lm2:3175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3175)
+Источник: [bgzf.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-165) · [LMX adapter: seq.lm2:3174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3174) · [bgzf.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-168) · [LMX adapter: seq.lm2:3174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3174)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -218,7 +218,7 @@ int bgzf_getc ( BGZF * fp )
 
 **Результат:** чтение byte; -1 о конце файла или ошибке
 
-**Форма вызова [`bgzf_getc`](../seq.lm2#L3947):**
+**Форма вызова [`bgzf_getc`](../seq.lm2#L3946):**
 
 ```lm2
 seq.klib\bgzf_getc(input_fp)
@@ -226,7 +226,7 @@ seq.klib\bgzf_getc(input_fp)
 
 **Реализация C:** [bgzf.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-505)
 
-Источник: [bgzf.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-170) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3920) · [bgzf.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-175) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3920)
+Источник: [bgzf.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-170) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3919) · [bgzf.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-175) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3919)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -252,7 +252,7 @@ int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
 
 **Результат:** длина string; 0 в конце файла; отрицательный результат по ошибке
 
-**Форма вызова [`bgzf_getline`](../seq.lm2#L3170):**
+**Форма вызова [`bgzf_getline`](../seq.lm2#L3169):**
 
 ```lm2
 seq.klib\bgzf_getline(input_fp input_delim input_str)
@@ -260,7 +260,7 @@ seq.klib\bgzf_getline(input_fp input_delim input_str)
 
 **Реализация C:** [bgzf.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-525)
 
-Источник: [bgzf.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-177) · [LMX adapter: seq.lm2:3159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3159) · [bgzf.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-185) · [LMX adapter: seq.lm2:3159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3159)
+Источник: [bgzf.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-177) · [LMX adapter: seq.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3158) · [bgzf.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-185) · [LMX adapter: seq.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3158)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -284,7 +284,7 @@ int bgzf_is_bgzf ( const char * fn )
 
 **Результат:** 1, если _fn_ равен BGZF; 0 , если нет или ошибка ввода-вывода
 
-**Форма вызова [`bgzf_is_bgzf`](../seq.lm2#L2513):**
+**Форма вызова [`bgzf_is_bgzf`](../seq.lm2#L2512):**
 
 ```lm2
 seq.klib\bgzf_is_bgzf(input_fn)
@@ -305,7 +305,7 @@ if: flag
 
 **Реализация C:** [bgzf.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-493)
 
-Источник: [bgzf.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-145) · [LMX adapter: seq.lm2:2506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2506) · [bgzf.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-151) · [LMX adapter: seq.lm2:2506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2506)
+Источник: [bgzf.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-145) · [LMX adapter: seq.lm2:2505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2505) · [bgzf.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-151) · [LMX adapter: seq.lm2:2505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2505)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -330,7 +330,7 @@ BGZF * bgzf_open ( const char * path , const char * mode )
 
 **Нативный результат:** `BGZF *`.
 
-**Форма вызова [`bgzf_open`](../seq.lm2#L2533):**
+**Форма вызова [`bgzf_open`](../seq.lm2#L2532):**
 
 ```lm2
 seq.klib\bgzf_open(input_path input_mode)
@@ -338,7 +338,7 @@ seq.klib\bgzf_open(input_path input_mode)
 
 **Реализация C:** [bgzf.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-137)
 
-Источник: [bgzf.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-81) · [LMX adapter: seq.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2526) · [bgzf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-84) · [LMX adapter: seq.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2526)
+Источник: [bgzf.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-81) · [LMX adapter: seq.lm2:2525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2525) · [bgzf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-84) · [LMX adapter: seq.lm2:2525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2525)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -364,7 +364,7 @@ ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
 
 **Результат:** количество фактически прочитанных byte; 0 при конце файла и -1 при ошибке.
 
-**Форма вызова [`bgzf_read`](../seq.lm2#L3199):**
+**Форма вызова [`bgzf_read`](../seq.lm2#L3198):**
 
 ```lm2
 seq.klib\bgzf_read(input_fp input_data input_length)
@@ -372,7 +372,7 @@ seq.klib\bgzf_read(input_fp input_data input_length)
 
 **Реализация C:** [bgzf.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-363)
 
-Источник: [bgzf.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-94) · [LMX adapter: seq.lm2:3188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3188) · [bgzf.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-102) · [LMX adapter: seq.lm2:3188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3188)
+Источник: [bgzf.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-94) · [LMX adapter: seq.lm2:3187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3187) · [bgzf.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-102) · [LMX adapter: seq.lm2:3187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3187)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -396,7 +396,7 @@ int bgzf_read_block ( BGZF * fp )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bgzf_read_block`](../seq.lm2#L3953):**
+**Форма вызова [`bgzf_read_block`](../seq.lm2#L3952):**
 
 ```lm2
 seq.klib\bgzf_read_block(input_fp)
@@ -404,7 +404,7 @@ seq.klib\bgzf_read_block(input_fp)
 
 **Реализация C:** [bgzf.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-328)
 
-Источник: [bgzf.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-187) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3920) · [bgzf.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-190) · [LMX adapter: seq.lm2:3920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3920)
+Источник: [bgzf.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-187) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3919) · [bgzf.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-190) · [LMX adapter: seq.lm2:3919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3919)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -430,7 +430,7 @@ int64_t bgzf_seek ( BGZF * fp , int64_t pos , int whence )
 
 **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-**Форма вызова [`bgzf_seek`](../seq.lm2#L3154):**
+**Форма вызова [`bgzf_seek`](../seq.lm2#L3153):**
 
 ```lm2
 seq.klib\bgzf_seek(input_fp input_pos input_whence)
@@ -438,7 +438,7 @@ seq.klib\bgzf_seek(input_fp input_pos input_whence)
 
 **Реализация C:** [bgzf.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-472)
 
-Источник: [bgzf.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-127) · [LMX adapter: seq.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3143) · [bgzf.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-135) · [LMX adapter: seq.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3143)
+Источник: [bgzf.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-127) · [LMX adapter: seq.lm2:3142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3142) · [bgzf.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-135) · [LMX adapter: seq.lm2:3142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3142)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -461,7 +461,7 @@ void bgzf_set_cache_size ( BGZF * fp , int size )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bgzf_set_cache_size`](../seq.lm2#L3138):**
+**Форма вызова [`bgzf_set_cache_size`](../seq.lm2#L3137):**
 
 ```lm2
 seq.klib\bgzf_set_cache_size(input_fp input_size)
@@ -469,7 +469,7 @@ seq.klib\bgzf_set_cache_size(input_fp input_size)
 
 **Реализация C:** [bgzf.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-455)
 
-Источник: [bgzf.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-157) · [LMX adapter: seq.lm2:3131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3131) · [bgzf.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-163) · [LMX adapter: seq.lm2:3131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3131)
+Источник: [bgzf.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-157) · [LMX adapter: seq.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3130) · [bgzf.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-163) · [LMX adapter: seq.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3130)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -495,7 +495,7 @@ ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
 
 **Результат:** количество фактически записанных byte; -1 при ошибке
 
-**Форма вызова [`bgzf_write`](../seq.lm2#L3126):**
+**Форма вызова [`bgzf_write`](../seq.lm2#L3125):**
 
 ```lm2
 seq.klib\bgzf_write(input_fp input_data input_length)
@@ -503,7 +503,7 @@ seq.klib\bgzf_write(input_fp input_data input_length)
 
 **Реализация C:** [bgzf.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-414)
 
-Источник: [bgzf.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-104) · [LMX adapter: seq.lm2:3115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3115) · [bgzf.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-112) · [LMX adapter: seq.lm2:3115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3115)
+Источник: [bgzf.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-104) · [LMX adapter: seq.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3114) · [bgzf.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=ru#line-112) · [LMX adapter: seq.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3114)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -527,15 +527,15 @@ static inline void * * calloc2 ( int n_row , int n_col , int size )
 
 **Нативный результат:** `void * *`.
 
-**Форма вызова [`calloc2`](../seq.lm2#L2645):**
+**Форма вызова [`calloc2`](../seq.lm2#L2644):**
 
 ```lm2
 seq.klib\calloc2(input_n_row input_n_col input_size)
 ```
 
-**Реализация в заголовке:** [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-97) · [LMX adapter: seq.lm2:2638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2638)
+**Реализация в заголовке:** [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-97) · [LMX adapter: seq.lm2:2637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2637)
 
-Источник: [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-97) · [LMX adapter: seq.lm2:2638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2638)
+Источник: [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-97) · [LMX adapter: seq.lm2:2637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2637)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -560,7 +560,7 @@ FLOAT hmm_Q ( const hmm_par_t * hp , const hmm_exp_t * he )
 
 **Нативный результат:** `FLOAT`.
 
-**Форма вызова [`hmm_Q`](../seq.lm2#L3384):**
+**Форма вызова [`hmm_Q`](../seq.lm2#L3383):**
 
 ```lm2
 seq.klib\hmm_Q(input_hp input_he)
@@ -575,7 +575,7 @@ function EM-Q
 
 **Реализация C:** [khmm.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-363)
 
-Источник: [khmm.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-361) · [khmm.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-88) · [LMX adapter: seq.lm2:3374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3374) · [khmm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-89) · [LMX adapter: seq.lm2:3374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3374)
+Источник: [khmm.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-361) · [khmm.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-88) · [LMX adapter: seq.lm2:3373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3373) · [khmm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-89) · [LMX adapter: seq.lm2:3373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3373)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -598,7 +598,7 @@ FLOAT hmm_Q0 ( const hmm_par_t * hp , hmm_exp_t * he )
 
 **Нативный результат:** `FLOAT`.
 
-**Форма вызова [`hmm_Q0`](../seq.lm2#L3443):**
+**Форма вызова [`hmm_Q0`](../seq.lm2#L3442):**
 
 ```lm2
 seq.klib\hmm_Q0(input_hp input_he)
@@ -606,7 +606,7 @@ seq.klib\hmm_Q0(input_hp input_he)
 
 **Реализация C:** [khmm.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-326)
 
-Источник: [khmm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-90) · [LMX adapter: seq.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3435)
+Источник: [khmm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-90) · [LMX adapter: seq.lm2:3434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3434)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -631,7 +631,7 @@ FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Нативный результат:** `FLOAT`.
 
-**Форма вызова [`hmm_Viterbi`](../seq.lm2#L3399):**
+**Форма вызова [`hmm_Viterbi`](../seq.lm2#L3398):**
 
 ```lm2
 seq.klib\hmm_Viterbi(input_hp input_hd)
@@ -646,7 +646,7 @@ seq.klib\hmm_Viterbi(input_hp input_hd)
 
 **Реализация C:** [khmm.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-83)
 
-Источник: [khmm.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-81) · [khmm.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-73) · [LMX adapter: seq.lm2:3389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3389) · [khmm.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-74) · [LMX adapter: seq.lm2:3389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3389)
+Источник: [khmm.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-81) · [khmm.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-73) · [LMX adapter: seq.lm2:3388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3388) · [khmm.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-74) · [LMX adapter: seq.lm2:3388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3388)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -669,7 +669,7 @@ void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`hmm_add_expect`](../seq.lm2#L3320):**
+**Форма вызова [`hmm_add_expect`](../seq.lm2#L3319):**
 
 ```lm2
 seq.klib\hmm_add_expect(input_he0 input_he1)
@@ -684,7 +684,7 @@ seq.klib\hmm_add_expect(input_he0 input_he1)
 
 **Реализация C:** [khmm.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-346)
 
-Источник: [khmm.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-344) · [khmm.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-86) · [LMX adapter: seq.lm2:3313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3313) · [khmm.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-87) · [LMX adapter: seq.lm2:3313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3313)
+Источник: [khmm.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-344) · [khmm.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-86) · [LMX adapter: seq.lm2:3312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3312) · [khmm.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-87) · [LMX adapter: seq.lm2:3312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3312)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -707,7 +707,7 @@ void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`hmm_backward`](../seq.lm2#L3412):**
+**Форма вызова [`hmm_backward`](../seq.lm2#L3411):**
 
 ```lm2
 seq.klib\hmm_backward(input_hp input_hd)
@@ -715,7 +715,7 @@ seq.klib\hmm_backward(input_hp input_hd)
 
 **Реализация C:** [khmm.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-210)
 
-Источник: [khmm.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-208) · [khmm.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-77) · [LMX adapter: seq.lm2:3403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3403)
+Источник: [khmm.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-208) · [khmm.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-77) · [LMX adapter: seq.lm2:3402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3402)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -735,7 +735,7 @@ void hmm_delete_data ( hmm_data_t * hd )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`hmm_delete_data`](../seq.lm2#L4035):**
+**Форма вызова [`hmm_delete_data`](../seq.lm2#L4034):**
 
 ```lm2
 seq.klib\hmm_delete_data(input_hd)
@@ -743,7 +743,7 @@ seq.klib\hmm_delete_data(input_hd)
 
 **Реализация C:** [khmm.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-46)
 
-Источник: [khmm.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-69) · [LMX adapter: seq.lm2:4030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4030)
+Источник: [khmm.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-69) · [LMX adapter: seq.lm2:4029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4029)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -763,7 +763,7 @@ void hmm_delete_exp ( hmm_exp_t * he )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`hmm_delete_exp`](../seq.lm2#L4044):**
+**Форма вызова [`hmm_delete_exp`](../seq.lm2#L4043):**
 
 ```lm2
 seq.klib\hmm_delete_exp(input_he)
@@ -771,7 +771,7 @@ seq.klib\hmm_delete_exp(input_he)
 
 **Реализация C:** [khmm.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-71)
 
-Источник: [khmm.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-72) · [LMX adapter: seq.lm2:4040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4040)
+Источник: [khmm.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-72) · [LMX adapter: seq.lm2:4039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4039)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -791,7 +791,7 @@ void hmm_delete_par ( hmm_par_t * hp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`hmm_delete_par`](../seq.lm2#L4054):**
+**Форма вызова [`hmm_delete_par`](../seq.lm2#L4053):**
 
 ```lm2
 seq.klib\hmm_delete_par(input_hp)
@@ -799,7 +799,7 @@ seq.klib\hmm_delete_par(input_hp)
 
 **Реализация C:** [khmm.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-24)
 
-Источник: [khmm.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-66) · [LMX adapter: seq.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4049)
+Источник: [khmm.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-66) · [LMX adapter: seq.lm2:4048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4048)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -824,7 +824,7 @@ hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
 
 **Нативный результат:** `hmm_exp_t *`.
 
-**Форма вызова [`hmm_expect`](../seq.lm2#L3349):**
+**Форма вызова [`hmm_expect`](../seq.lm2#L3348):**
 
 ```lm2
 seq.klib\hmm_expect(input_hp input_hd)
@@ -839,7 +839,7 @@ seq.klib\hmm_expect(input_hp input_hd)
 
 **Реализация C:** [khmm.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-297)
 
-Источник: [khmm.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-295) · [khmm.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-84) · [LMX adapter: seq.lm2:3339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3339) · [khmm.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-85) · [LMX adapter: seq.lm2:3339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3339)
+Источник: [khmm.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-295) · [khmm.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-84) · [LMX adapter: seq.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3338) · [khmm.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-85) · [LMX adapter: seq.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3338)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -862,7 +862,7 @@ void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`hmm_forward`](../seq.lm2#L3421):**
+**Форма вызова [`hmm_forward`](../seq.lm2#L3420):**
 
 ```lm2
 seq.klib\hmm_forward(input_hp input_hd)
@@ -870,7 +870,7 @@ seq.klib\hmm_forward(input_hp input_hd)
 
 **Реализация C:** [khmm.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-145)
 
-Источник: [khmm.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-143) · [khmm.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-76) · [LMX adapter: seq.lm2:3403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3403)
+Источник: [khmm.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-143) · [khmm.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-76) · [LMX adapter: seq.lm2:3402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3402)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -894,7 +894,7 @@ FLOAT hmm_lk ( const hmm_data_t * hd )
 
 **Нативный результат:** `FLOAT`.
 
-**Форма вызова [`hmm_lk`](../seq.lm2#L3965):**
+**Форма вызова [`hmm_lk`](../seq.lm2#L3964):**
 
 ```lm2
 seq.klib\hmm_lk(input_hd)
@@ -909,7 +909,7 @@ seq.klib\hmm_lk(input_hd)
 
 **Реализация C:** [khmm.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-245)
 
-Источник: [khmm.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-243) · [khmm.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-78) · [LMX adapter: seq.lm2:3958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3958) · [khmm.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-79) · [LMX adapter: seq.lm2:3958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3958)
+Источник: [khmm.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-243) · [khmm.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-78) · [LMX adapter: seq.lm2:3957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3957) · [khmm.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-79) · [LMX adapter: seq.lm2:3957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3957)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -935,7 +935,7 @@ hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
 
 **Нативный результат:** `hmm_data_t *`.
 
-**Форма вызова [`hmm_new_data`](../seq.lm2#L2932):**
+**Форма вызова [`hmm_new_data`](../seq.lm2#L2931):**
 
 ```lm2
 seq.klib\hmm_new_data(input_L input_seq input_hp)
@@ -950,7 +950,7 @@ seq.klib\hmm_new_data(input_L input_seq input_hp)
 
 **Реализация C:** [khmm.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-37)
 
-Источник: [khmm.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-35) · [khmm.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-67) · [LMX adapter: seq.lm2:2921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2921) · [khmm.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-68) · [LMX adapter: seq.lm2:2921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2921)
+Источник: [khmm.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-35) · [khmm.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-67) · [LMX adapter: seq.lm2:2920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2920) · [khmm.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-68) · [LMX adapter: seq.lm2:2920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2920)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -974,7 +974,7 @@ hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
 
 **Нативный результат:** `hmm_exp_t *`.
 
-**Форма вызова [`hmm_new_exp`](../seq.lm2#L3977):**
+**Форма вызова [`hmm_new_exp`](../seq.lm2#L3976):**
 
 ```lm2
 seq.klib\hmm_new_exp(input_hp)
@@ -989,7 +989,7 @@ seq.klib\hmm_new_exp(input_hp)
 
 **Реализация C:** [khmm.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-60)
 
-Источник: [khmm.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-58) · [khmm.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-70) · [LMX adapter: seq.lm2:3970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3970) · [khmm.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-71) · [LMX adapter: seq.lm2:3970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3970)
+Источник: [khmm.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-58) · [khmm.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-70) · [LMX adapter: seq.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3969) · [khmm.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-71) · [LMX adapter: seq.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3969)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1014,7 +1014,7 @@ hmm_par_t * hmm_new_par ( int m , int n )
 
 **Нативный результат:** `hmm_par_t *`.
 
-**Форма вызова [`hmm_new_par`](../seq.lm2#L2634):**
+**Форма вызова [`hmm_new_par`](../seq.lm2#L2633):**
 
 ```lm2
 seq.klib\hmm_new_par(input_m input_n)
@@ -1029,7 +1029,7 @@ seq.klib\hmm_new_par(input_m input_n)
 
 **Реализация C:** [khmm.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-10)
 
-Источник: [khmm.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-8) · [khmm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-64) · [LMX adapter: seq.lm2:2627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2627) · [khmm.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-65) · [LMX adapter: seq.lm2:2627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2627)
+Источник: [khmm.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-8) · [khmm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-64) · [LMX adapter: seq.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2626) · [khmm.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-65) · [LMX adapter: seq.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2626)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1052,7 +1052,7 @@ void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`hmm_post_decode`](../seq.lm2#L3430):**
+**Форма вызова [`hmm_post_decode`](../seq.lm2#L3429):**
 
 ```lm2
 seq.klib\hmm_post_decode(input_hp input_hd)
@@ -1060,7 +1060,7 @@ seq.klib\hmm_post_decode(input_hp input_hd)
 
 **Реализация C:** [khmm.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-264)
 
-Источник: [khmm.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-262) · [khmm.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-82) · [LMX adapter: seq.lm2:3403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3403) · [khmm.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-83) · [LMX adapter: seq.lm2:3403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3403)
+Источник: [khmm.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-262) · [khmm.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-82) · [LMX adapter: seq.lm2:3402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3402) · [khmm.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-83) · [LMX adapter: seq.lm2:3402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3402)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1087,7 +1087,7 @@ FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FL
 
 **Нативный результат:** `FLOAT`.
 
-**Форма вызова [`hmm_post_state`](../seq.lm2#L3369):**
+**Форма вызова [`hmm_post_state`](../seq.lm2#L3368):**
 
 ```lm2
 seq.klib\hmm_post_state(input_hp input_hd input_u input_prob)
@@ -1102,7 +1102,7 @@ seq.klib\hmm_post_state(input_hp input_hd input_u input_prob)
 
 **Реализация C:** [khmm.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-286)
 
-Источник: [khmm.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-284) · [khmm.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-80) · [LMX adapter: seq.lm2:3354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3354) · [khmm.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-81) · [LMX adapter: seq.lm2:3354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3354)
+Источник: [khmm.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-284) · [khmm.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-80) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3353) · [khmm.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-81) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3353)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1124,7 +1124,7 @@ void hmm_pre_backward ( hmm_par_t * hp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`hmm_pre_backward`](../seq.lm2#L4061):**
+**Форма вызова [`hmm_pre_backward`](../seq.lm2#L4060):**
 
 ```lm2
 seq.klib\hmm_pre_backward(input_hp)
@@ -1132,7 +1132,7 @@ seq.klib\hmm_pre_backward(input_hp)
 
 **Реализация C:** [khmm.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-194)
 
-Источник: [khmm.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-192) · [khmm.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-75) · [LMX adapter: seq.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4049)
+Источник: [khmm.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-192) · [khmm.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-75) · [LMX adapter: seq.lm2:4048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4048)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1157,7 +1157,7 @@ char * hmm_simulate ( const hmm_par_t * hp , int L )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`hmm_simulate`](../seq.lm2#L3334):**
+**Форма вызова [`hmm_simulate`](../seq.lm2#L3333):**
 
 ```lm2
 seq.klib\hmm_simulate(input_hp input_L)
@@ -1172,7 +1172,7 @@ seq.klib\hmm_simulate(input_hp input_L)
 
 **Реализация C:** [khmm.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-386)
 
-Источник: [khmm.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-384) · [khmm.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-91) · [LMX adapter: seq.lm2:3325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3325) · [khmm.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-92) · [LMX adapter: seq.lm2:3325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3325)
+Источник: [khmm.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-384) · [khmm.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-91) · [LMX adapter: seq.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3324) · [khmm.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-92) · [LMX adapter: seq.lm2:3324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3324)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1198,7 +1198,7 @@ void * kba_alloc ( void * kba , unsigned len , unsigned aln )
 
 **Результат:** pointer на memory об успехе; NULL при недостаточности memory или когда len превышает длину блока
 
-**Форма вызова [`kba_alloc`](../seq.lm2#L3291):**
+**Форма вызова [`kba_alloc`](../seq.lm2#L3290):**
 
 ```lm2
 seq.klib\kba_alloc(input_kba input_len input_aln)
@@ -1206,7 +1206,7 @@ seq.klib\kba_alloc(input_kba input_len input_aln)
 
 **Реализация C:** [kbarena.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-62)
 
-Источник: [kbarena.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-22) · [LMX adapter: seq.lm2:3281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3281) · [kbarena.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-31) · [LMX adapter: seq.lm2:3281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3281)
+Источник: [kbarena.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-22) · [LMX adapter: seq.lm2:3280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3280) · [kbarena.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-31) · [LMX adapter: seq.lm2:3280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3280)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1230,7 +1230,7 @@ size_t kba_capacity ( const void * ba_ )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`kba_capacity`](../seq.lm2#L2556):**
+**Форма вызова [`kba_capacity`](../seq.lm2#L2555):**
 
 ```lm2
 seq.klib\kba_capacity(input_ba_)
@@ -1238,7 +1238,7 @@ seq.klib\kba_capacity(input_ba_)
 
 **Реализация C:** [kbarena.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-52)
 
-Источник: [kbarena.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-39) · [LMX adapter: seq.lm2:2549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2549) · [kbarena.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-40) · [LMX adapter: seq.lm2:2549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2549)
+Источник: [kbarena.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-39) · [LMX adapter: seq.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2548) · [kbarena.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-40) · [LMX adapter: seq.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2548)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1260,7 +1260,7 @@ void kba_destroy ( void * kba )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kba_destroy`](../seq.lm2#L3872):**
+**Форма вызова [`kba_destroy`](../seq.lm2#L3871):**
 
 ```lm2
 seq.klib\kba_destroy(input_kba)
@@ -1268,7 +1268,7 @@ seq.klib\kba_destroy(input_kba)
 
 **Реализация C:** [kbarena.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-42)
 
-Источник: [kbarena.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-19) · [LMX adapter: seq.lm2:3867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3867) · [kbarena.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-20) · [LMX adapter: seq.lm2:3867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3867)
+Источник: [kbarena.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-19) · [LMX adapter: seq.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3866) · [kbarena.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-20) · [LMX adapter: seq.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3866)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1292,7 +1292,7 @@ void * kba_init ( unsigned blen )
 
 **Результат:** pointer на заблокированную arena
 
-**Форма вызова [`kba_init`](../seq.lm2#L4185):**
+**Форма вызова [`kba_init`](../seq.lm2#L4184):**
 
 ```lm2
 seq.klib\kba_init(input_blen)
@@ -1300,7 +1300,7 @@ seq.klib\kba_init(input_blen)
 
 **Реализация C:** [kbarena.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-29)
 
-Источник: [kbarena.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-10) · [LMX adapter: seq.lm2:4178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4178) · [kbarena.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-17) · [LMX adapter: seq.lm2:4178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4178)
+Источник: [kbarena.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-10) · [LMX adapter: seq.lm2:4177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4177) · [kbarena.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-17) · [LMX adapter: seq.lm2:4177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4177)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1324,7 +1324,7 @@ int kba_restore ( void * kba )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kba_restore`](../seq.lm2#L3857):**
+**Форма вызова [`kba_restore`](../seq.lm2#L3856):**
 
 ```lm2
 seq.klib\kba_restore(input_kba)
@@ -1332,7 +1332,7 @@ seq.klib\kba_restore(input_kba)
 
 **Реализация C:** [kbarena.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-96)
 
-Источник: [kbarena.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-36) · [LMX adapter: seq.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3851) · [kbarena.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-37) · [LMX adapter: seq.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3851)
+Источник: [kbarena.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-36) · [LMX adapter: seq.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3850) · [kbarena.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-37) · [LMX adapter: seq.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3850)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1356,7 +1356,7 @@ int kba_save ( void * kba )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kba_save`](../seq.lm2#L3863):**
+**Форма вызова [`kba_save`](../seq.lm2#L3862):**
 
 ```lm2
 seq.klib\kba_save(input_kba)
@@ -1364,7 +1364,7 @@ seq.klib\kba_save(input_kba)
 
 **Реализация C:** [kbarena.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-86)
 
-Источник: [kbarena.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-33) · [LMX adapter: seq.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3851) · [kbarena.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-34) · [LMX adapter: seq.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3851)
+Источник: [kbarena.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-33) · [LMX adapter: seq.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3850) · [kbarena.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=ru#line-34) · [LMX adapter: seq.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3850)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1387,15 +1387,15 @@ static inline uint64_t kbi_DNAcount64 ( uint64_t y , int c )
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`kbi_DNAcount64`](../seq.lm2#L3793):**
+**Форма вызова [`kbi_DNAcount64`](../seq.lm2#L3792):**
 
 ```lm2
 seq.klib\kbi_DNAcount64(input_y input_c)
 ```
 
-**Реализация в заголовке:** [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-13) · [LMX adapter: seq.lm2:3786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3786)
+**Реализация в заголовке:** [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-13) · [LMX adapter: seq.lm2:3785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3785)
 
-Источник: [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-13) · [LMX adapter: seq.lm2:3786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3786)
+Источник: [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-13) · [LMX adapter: seq.lm2:3785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3785)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1417,7 +1417,7 @@ static inline uint64_t kbi_popcount64 ( uint64_t y )
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`kbi_popcount64`](../seq.lm2#L4213):**
+**Форма вызова [`kbi_popcount64`](../seq.lm2#L4212):**
 
 ```lm2
 seq.klib\kbi_popcount64(input_y)
@@ -1435,9 +1435,9 @@ atLeast16 :int (measured >= 16)
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
-**Реализация в заголовке:** [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-6) · [LMX adapter: seq.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4208)
+**Реализация в заголовке:** [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-6) · [LMX adapter: seq.lm2:4207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4207)
 
-Источник: [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-6) · [LMX adapter: seq.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4208)
+Источник: [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-6) · [LMX adapter: seq.lm2:4207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4207)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1461,7 +1461,7 @@ void * kcalloc ( void * km , size_t count , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`kcalloc`](../seq.lm2#L3276):**
+**Форма вызова [`kcalloc`](../seq.lm2#L3275):**
 
 ```lm2
 seq.klib\kcalloc(input_km input_count input_size)
@@ -1469,7 +1469,7 @@ seq.klib\kcalloc(input_km input_count input_size)
 
 **Реализация C:** [kalloc.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-157)
 
-Источник: [kalloc.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-17) · [LMX adapter: seq.lm2:3268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3268)
+Источник: [kalloc.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-17) · [LMX adapter: seq.lm2:3267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3267)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1491,7 +1491,7 @@ int kclose ( void * handle )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kclose`](../seq.lm2#L3847):**
+**Форма вызова [`kclose`](../seq.lm2#L3846):**
 
 ```lm2
 seq.klib\kclose(input_handle)
@@ -1499,7 +1499,7 @@ seq.klib\kclose(input_handle)
 
 **Реализация C:** [kopen.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkopen.c&lang=ru#line-305)
 
-Источник: [kopen.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fkopen.h&lang=ru#line-8) · [LMX adapter: seq.lm2:3842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3842)
+Источник: [kopen.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fkopen.h&lang=ru#line-8) · [LMX adapter: seq.lm2:3841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3841)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1529,7 +1529,7 @@ int ke_core_sstq ( int n , double * b , double * c , double * q , int cal_ev , d
 
 **Результат:** 0 об успехе; KE_EXCESS_ITER, если слишком много итераций
 
-**Форма вызова [`ke_core_sstq`](../seq.lm2#L3033):**
+**Форма вызова [`ke_core_sstq`](../seq.lm2#L3032):**
 
 ```lm2
 seq.klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
@@ -1537,7 +1537,7 @@ seq.klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps inp
 
 **Реализация C:** [keigen.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=ru#line-79)
 
-Источник: [keigen.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-34) · [LMX adapter: seq.lm2:3016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3016) · [keigen.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-47) · [LMX adapter: seq.lm2:3016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3016)
+Источник: [keigen.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-34) · [LMX adapter: seq.lm2:3015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3015) · [keigen.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-47) · [LMX adapter: seq.lm2:3015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3015)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1562,7 +1562,7 @@ void ke_core_strq ( int n , double * q , double * b , double * c )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ke_core_strq`](../seq.lm2#L3011):**
+**Форма вызова [`ke_core_strq`](../seq.lm2#L3010):**
 
 ```lm2
 seq.klib\ke_core_strq(input_n input_q input_b input_c)
@@ -1570,7 +1570,7 @@ seq.klib\ke_core_strq(input_n input_q input_b input_c)
 
 **Реализация C:** [keigen.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=ru#line-5)
 
-Источник: [keigen.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-24) · [LMX adapter: seq.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3002) · [keigen.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-32) · [LMX adapter: seq.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3002)
+Источник: [keigen.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-24) · [LMX adapter: seq.lm2:3001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3001) · [keigen.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-32) · [LMX adapter: seq.lm2:3001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3001)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1592,7 +1592,7 @@ void ke_destroy ( kexpr_t * ke )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ke_destroy`](../seq.lm2#L4090):**
+**Форма вызова [`ke_destroy`](../seq.lm2#L4089):**
 
 ```lm2
 seq.klib\ke_destroy(input_ke)
@@ -1600,7 +1600,7 @@ seq.klib\ke_destroy(input_ke)
 
 **Реализация C:** [kexpr.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-421)
 
-Источник: [kexpr.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-34) · [LMX adapter: seq.lm2:4085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4085) · [kexpr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-35) · [LMX adapter: seq.lm2:4085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4085)
+Источник: [kexpr.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-34) · [LMX adapter: seq.lm2:4084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4084) · [kexpr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-35) · [LMX adapter: seq.lm2:4084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4084)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1629,7 +1629,7 @@ int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , in
 
 **Результат:** 0 об успехе; KE_EXCESS_ITER, если слишком много итераций
 
-**Форма вызова [`ke_eigen_sd`](../seq.lm2#L2997):**
+**Форма вызова [`ke_eigen_sd`](../seq.lm2#L2996):**
 
 ```lm2
 seq.klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
@@ -1637,7 +1637,7 @@ seq.klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_it
 
 **Реализация C:** [keigen.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=ru#line-175)
 
-Источник: [keigen.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-10) · [LMX adapter: seq.lm2:2981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2981) · [keigen.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-22) · [LMX adapter: seq.lm2:2981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2981)
+Источник: [keigen.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-10) · [LMX adapter: seq.lm2:2980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2980) · [keigen.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru#line-22) · [LMX adapter: seq.lm2:2980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2980)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1665,7 +1665,7 @@ int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ke_eval`](../seq.lm2#L3485):**
+**Форма вызова [`ke_eval`](../seq.lm2#L3484):**
 
 ```lm2
 seq.klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
@@ -1673,7 +1673,7 @@ seq.klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
 
 **Реализация C:** [kexpr.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-366)
 
-Источник: [kexpr.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-56) · [LMX adapter: seq.lm2:3471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3471) · [kexpr.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-57) · [LMX adapter: seq.lm2:3471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3471)
+Источник: [kexpr.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-56) · [LMX adapter: seq.lm2:3470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3470) · [kexpr.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-57) · [LMX adapter: seq.lm2:3470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3470)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1696,7 +1696,7 @@ int64_t ke_eval_int ( const kexpr_t * ke , int * err )
 
 **Нативный результат:** `int64_t`.
 
-**Форма вызова [`ke_eval_int`](../seq.lm2#L3466):**
+**Форма вызова [`ke_eval_int`](../seq.lm2#L3465):**
 
 ```lm2
 seq.klib\ke_eval_int(input_ke input_err)
@@ -1704,7 +1704,7 @@ seq.klib\ke_eval_int(input_ke input_err)
 
 **Реализация C:** [kexpr.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-401)
 
-Источник: [kexpr.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3459)
+Источник: [kexpr.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3458)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1727,7 +1727,7 @@ double ke_eval_real ( const kexpr_t * ke , int * err )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`ke_eval_real`](../seq.lm2#L3455):**
+**Форма вызова [`ke_eval_real`](../seq.lm2#L3454):**
 
 ```lm2
 seq.klib\ke_eval_real(input_ke input_err)
@@ -1735,7 +1735,7 @@ seq.klib\ke_eval_real(input_ke input_err)
 
 **Реализация C:** [kexpr.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-411)
 
-Источник: [kexpr.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-59) · [LMX adapter: seq.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3448)
+Источник: [kexpr.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-59) · [LMX adapter: seq.lm2:3447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3447)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1760,7 +1760,7 @@ kexpr_t * ke_parse ( const char * _s , int * err )
 
 **Нативный результат:** `kexpr_t *`.
 
-**Форма вызова [`ke_parse`](../seq.lm2#L2767):**
+**Форма вызова [`ke_parse`](../seq.lm2#L2766):**
 
 ```lm2
 seq.klib\ke_parse(input__s input_err)
@@ -1768,7 +1768,7 @@ seq.klib\ke_parse(input__s input_err)
 
 **Реализация C:** [kexpr.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-354)
 
-Источник: [kexpr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-31) · [LMX adapter: seq.lm2:2759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2759) · [kexpr.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-32) · [LMX adapter: seq.lm2:2759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2759)
+Источник: [kexpr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-31) · [LMX adapter: seq.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2758) · [kexpr.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-32) · [LMX adapter: seq.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2758)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1790,7 +1790,7 @@ void ke_print ( const kexpr_t * ke )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ke_print`](../seq.lm2#L3987):**
+**Форма вызова [`ke_print`](../seq.lm2#L3986):**
 
 ```lm2
 seq.klib\ke_print(input_ke)
@@ -1798,7 +1798,7 @@ seq.klib\ke_print(input_ke)
 
 **Реализация C:** [kexpr.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-517)
 
-Источник: [kexpr.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-61) · [LMX adapter: seq.lm2:3982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3982) · [kexpr.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-62) · [LMX adapter: seq.lm2:3982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3982)
+Источник: [kexpr.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-61) · [LMX adapter: seq.lm2:3981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3981) · [kexpr.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-62) · [LMX adapter: seq.lm2:3981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3981)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1822,7 +1822,7 @@ int ke_set_default_func ( kexpr_t * ke )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_default_func`](../seq.lm2#L4081):**
+**Форма вызова [`ke_set_default_func`](../seq.lm2#L4080):**
 
 ```lm2
 seq.klib\ke_set_default_func(input_ke)
@@ -1830,7 +1830,7 @@ seq.klib\ke_set_default_func(input_ke)
 
 **Реализация C:** [kexpr.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-494)
 
-Источник: [kexpr.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-50) · [LMX adapter: seq.lm2:4075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4075) · [kexpr.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-51) · [LMX adapter: seq.lm2:4075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4075)
+Источник: [kexpr.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-50) · [LMX adapter: seq.lm2:4074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4074) · [kexpr.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-51) · [LMX adapter: seq.lm2:4074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4074)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1856,7 +1856,7 @@ int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_int`](../seq.lm2#L3589):**
+**Форма вызова [`ke_set_int`](../seq.lm2#L3588):**
 
 ```lm2
 seq.klib\ke_set_int(input_ke input_var input_x)
@@ -1864,7 +1864,7 @@ seq.klib\ke_set_int(input_ke input_var input_x)
 
 **Реализация C:** [kexpr.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-432)
 
-Источник: [kexpr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-37) · [LMX adapter: seq.lm2:3579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3579) · [kexpr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-38) · [LMX adapter: seq.lm2:3579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3579)
+Источник: [kexpr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-37) · [LMX adapter: seq.lm2:3578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3578) · [kexpr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-38) · [LMX adapter: seq.lm2:3578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3578)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1890,7 +1890,7 @@ int ke_set_real ( kexpr_t * ke , const char * var , double x )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_real`](../seq.lm2#L3574):**
+**Форма вызова [`ke_set_real`](../seq.lm2#L3573):**
 
 ```lm2
 seq.klib\ke_set_real(input_ke input_var input_x)
@@ -1898,7 +1898,7 @@ seq.klib\ke_set_real(input_ke input_var input_x)
 
 **Реализация C:** [kexpr.c:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-444)
 
-Источник: [kexpr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-40) · [LMX adapter: seq.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3564) · [kexpr.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-41) · [LMX adapter: seq.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3564)
+Источник: [kexpr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-40) · [LMX adapter: seq.lm2:3563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3563) · [kexpr.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-41) · [LMX adapter: seq.lm2:3563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3563)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1924,7 +1924,7 @@ int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_real_func1`](../seq.lm2#L3604):**
+**Форма вызова [`ke_set_real_func1`](../seq.lm2#L3603):**
 
 ```lm2
 seq.klib\ke_set_real_func1(input_ke input_name input_func)
@@ -1932,7 +1932,7 @@ seq.klib\ke_set_real_func1(input_ke input_name input_func)
 
 **Реализация C:** [kexpr.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-472)
 
-Источник: [kexpr.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-46) · [LMX adapter: seq.lm2:3594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3594) · [kexpr.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-47) · [LMX adapter: seq.lm2:3594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3594)
+Источник: [kexpr.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-46) · [LMX adapter: seq.lm2:3593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3593) · [kexpr.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-47) · [LMX adapter: seq.lm2:3593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3593)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1956,7 +1956,7 @@ int ke_set_real_func2 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_real_func2`](../seq.lm2#L3618):**
+**Форма вызова [`ke_set_real_func2`](../seq.lm2#L3617):**
 
 ```lm2
 seq.klib\ke_set_real_func2(input_ke input_name input_func)
@@ -1964,7 +1964,7 @@ seq.klib\ke_set_real_func2(input_ke input_name input_func)
 
 **Реализация C:** [kexpr.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-483)
 
-Источник: [kexpr.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-48) · [LMX adapter: seq.lm2:3609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3609)
+Источник: [kexpr.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-48) · [LMX adapter: seq.lm2:3608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3608)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1990,7 +1990,7 @@ int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ke_set_str`](../seq.lm2#L3559):**
+**Форма вызова [`ke_set_str`](../seq.lm2#L3558):**
 
 ```lm2
 seq.klib\ke_set_str(input_ke input_var input_x)
@@ -1998,7 +1998,7 @@ seq.klib\ke_set_str(input_ke input_var input_x)
 
 **Реализация C:** [kexpr.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-456)
 
-Источник: [kexpr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-43) · [LMX adapter: seq.lm2:3550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3550) · [kexpr.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-44) · [LMX adapter: seq.lm2:3550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3550)
+Источник: [kexpr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-43) · [LMX adapter: seq.lm2:3549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3549) · [kexpr.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-44) · [LMX adapter: seq.lm2:3549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3549)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2020,7 +2020,7 @@ void ke_unset ( kexpr_t * e )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ke_unset`](../seq.lm2#L4071):**
+**Форма вызова [`ke_unset`](../seq.lm2#L4070):**
 
 ```lm2
 seq.klib\ke_unset(input_e)
@@ -2028,7 +2028,7 @@ seq.klib\ke_unset(input_e)
 
 **Реализация C:** [kexpr.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-508)
 
-Источник: [kexpr.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-53) · [LMX adapter: seq.lm2:4066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4066) · [kexpr.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-54) · [LMX adapter: seq.lm2:4066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4066)
+Источник: [kexpr.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-53) · [LMX adapter: seq.lm2:4065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4065) · [kexpr.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=ru#line-54) · [LMX adapter: seq.lm2:4065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4065)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2057,7 +2057,7 @@ static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , co
 
 **Результат:** ASCII для короткого опциона; ko_longopt_t::val для длинного варианта; -1, если argv[] полностью обработан; '?' для неизвестной опции или неоднозначной длинной опции; ':', если argument опции отсутствует
 
-**Форма вызова [`ketopt`](../seq.lm2#L3545):**
+**Форма вызова [`ketopt`](../seq.lm2#L3544):**
 
 ```lm2
 seq.klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
@@ -2070,9 +2070,9 @@ seq.klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_lon
 
 </details>
 
-**Реализация в заголовке:** [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-56) · [LMX adapter: seq.lm2:3527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3527)
+**Реализация в заголовке:** [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-56) · [LMX adapter: seq.lm2:3526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3526)
 
-Источник: [ketopt.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-36) · [LMX adapter: seq.lm2:3527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3527) · [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-56) · [LMX adapter: seq.lm2:3527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3527)
+Источник: [ketopt.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-36) · [LMX adapter: seq.lm2:3526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3526) · [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-56) · [LMX adapter: seq.lm2:3526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3526)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2094,15 +2094,15 @@ static void ketopt_permute ( char * argv [ ] , int j , int n )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ketopt_permute`](../seq.lm2#L2697):**
+**Форма вызова [`ketopt_permute`](../seq.lm2#L2696):**
 
 ```lm2
 seq.klib\ketopt_permute(input_argv input_j input_n)
 ```
 
-**Реализация в заголовке:** [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-27) · [LMX adapter: seq.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2690)
+**Реализация в заголовке:** [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-27) · [LMX adapter: seq.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2689)
 
-Источник: [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-27) · [LMX adapter: seq.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2690)
+Источник: [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-27) · [LMX adapter: seq.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2689)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2126,7 +2126,7 @@ double kf_betai ( double a , double b , double x )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`kf_betai`](../seq.lm2#L2576):**
+**Форма вызова [`kf_betai`](../seq.lm2#L2575):**
 
 ```lm2
 seq.klib\kf_betai(input_a input_b input_x)
@@ -2134,7 +2134,7 @@ seq.klib\kf_betai(input_a input_b input_x)
 
 **Реализация C:** [kmath.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-405)
 
-Источник: [kmath.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-32) · [LMX adapter: seq.lm2:2569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2569)
+Источник: [kmath.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-32) · [LMX adapter: seq.lm2:2568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2568)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2166,7 +2166,7 @@ seq.klib\kf_erfc(0.0)
 
 Ожидаемый результат — `1.0`.
 
-**Форма вызова [`kf_erfc`](../seq.lm2#L2603):**
+**Форма вызова [`kf_erfc`](../seq.lm2#L2602):**
 
 ```lm2
 seq.klib\kf_erfc(input_x)
@@ -2174,7 +2174,7 @@ seq.klib\kf_erfc(input_x)
 
 **Реализация C:** [kmath.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-287)
 
-Источник: [kmath.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-283) · [kmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-29) · [LMX adapter: seq.lm2:2596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2596)
+Источник: [kmath.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-283) · [kmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-29) · [LMX adapter: seq.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2595)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2197,7 +2197,7 @@ double kf_gammap ( double s , double z )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`kf_gammap`](../seq.lm2#L2586):**
+**Форма вызова [`kf_gammap`](../seq.lm2#L2585):**
 
 ```lm2
 seq.klib\kf_gammap(input_s input_z)
@@ -2216,7 +2216,7 @@ double: observed := seq.klib\kf_gammap(s z), difference := observed - reference
 
 **Реализация C:** [kmath.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-364)
 
-Источник: [kmath.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-30) · [LMX adapter: seq.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2580)
+Источник: [kmath.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-30) · [LMX adapter: seq.lm2:2579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2579)
 
 [По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
@@ -2239,7 +2239,7 @@ double kf_gammaq ( double s , double z )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`kf_gammaq`](../seq.lm2#L2592):**
+**Форма вызова [`kf_gammaq`](../seq.lm2#L2591):**
 
 ```lm2
 seq.klib\kf_gammaq(input_s input_z)
@@ -2247,7 +2247,7 @@ seq.klib\kf_gammaq(input_s input_z)
 
 **Реализация C:** [kmath.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-369)
 
-Источник: [kmath.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-31) · [LMX adapter: seq.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2580)
+Источник: [kmath.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-31) · [LMX adapter: seq.lm2:2579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2579)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2271,7 +2271,7 @@ double kf_lgamma ( double z )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`kf_lgamma`](../seq.lm2#L2613):**
+**Форма вызова [`kf_lgamma`](../seq.lm2#L2612):**
 
 ```lm2
 seq.klib\kf_lgamma(input_z)
@@ -2297,7 +2297,7 @@ double: observed := seq.klib\kf_lgamma(z), difference := observed - reference
 
 **Реализация C:** [kmath.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-268)
 
-Источник: [kmath.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-264) · [kmath.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-24) · [LMX adapter: seq.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2607) · [kmath.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-28) · [LMX adapter: seq.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2607)
+Источник: [kmath.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-264) · [kmath.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-24) · [LMX adapter: seq.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2606) · [kmath.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-28) · [LMX adapter: seq.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2606)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2318,7 +2318,7 @@ void kfree ( void * km , void * ptr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kfree`](../seq.lm2#L3881):**
+**Форма вызова [`kfree`](../seq.lm2#L3880):**
 
 ```lm2
 seq.klib\kfree(input_km input_ptr)
@@ -2326,7 +2326,7 @@ seq.klib\kfree(input_km input_ptr)
 
 **Реализация C:** [kalloc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-80)
 
-Источник: [kalloc.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-18) · [LMX adapter: seq.lm2:3876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3876)
+Источник: [kalloc.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-18) · [LMX adapter: seq.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3875)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2350,7 +2350,7 @@ int kgetline ( kstring_t * s , kgets_func * fgets , void * fp )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kgetline`](../seq.lm2#L3702):**
+**Форма вызова [`kgetline`](../seq.lm2#L3701):**
 
 ```lm2
 seq.klib\kgetline(input_s input_fgets input_fp)
@@ -2358,7 +2358,7 @@ seq.klib\kgetline(input_s input_fgets input_fp)
 
 **Реализация C:** [kstring.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-109)
 
-Источник: [kstring.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-90) · [LMX adapter: seq.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3693)
+Источник: [kstring.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-90) · [LMX adapter: seq.lm2:3692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3692)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2381,15 +2381,15 @@ static kh_inline khint_t kh_hash_bytes ( int len , const unsigned char * s )
 
 **Нативный результат:** `kh_inline khint_t`.
 
-**Форма вызова [`kh_hash_bytes`](../seq.lm2#L2944):**
+**Форма вызова [`kh_hash_bytes`](../seq.lm2#L2943):**
 
 ```lm2
 seq.klib\kh_hash_bytes(input_len input_s)
 ```
 
-**Реализация в заголовке:** [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-474) · [LMX adapter: seq.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2937)
+**Реализация в заголовке:** [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-474) · [LMX adapter: seq.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2936)
 
-Источник: [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-474) · [LMX adapter: seq.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2937)
+Источник: [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-474) · [LMX adapter: seq.lm2:2936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2936)
 
 [По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
@@ -2411,15 +2411,15 @@ static kh_inline khint_t kh_hash_str ( kh_cstr_t s )
 
 **Нативный результат:** `kh_inline khint_t`.
 
-**Форма вызова [`kh_hash_str`](../seq.lm2#L2664):**
+**Форма вызова [`kh_hash_str`](../seq.lm2#L2663):**
 
 ```lm2
 seq.klib\kh_hash_str(input_s)
 ```
 
-**Реализация в заголовке:** [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-466) · [LMX adapter: seq.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2659)
+**Реализация в заголовке:** [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-466) · [LMX adapter: seq.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2658)
 
-Источник: [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-466) · [LMX adapter: seq.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2659)
+Источник: [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-466) · [LMX adapter: seq.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2658)
 
 [По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
@@ -2443,15 +2443,15 @@ static kh_inline khint_t kh_hash_uint32 ( khint_t x )
 
 **Нативный результат:** `kh_inline khint_t`.
 
-**Форма вызова [`kh_hash_uint32`](../seq.lm2#L2685):**
+**Форма вызова [`kh_hash_uint32`](../seq.lm2#L2684):**
 
 ```lm2
 seq.klib\kh_hash_uint32(input_x)
 ```
 
-**Реализация в заголовке:** [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-448) · [LMX adapter: seq.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2679)
+**Реализация в заголовке:** [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-448) · [LMX adapter: seq.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2678)
 
-Источник: [khashl.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-440) · [LMX adapter: seq.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2679) · [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-448) · [LMX adapter: seq.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2679)
+Источник: [khashl.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-440) · [LMX adapter: seq.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2678) · [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-448) · [LMX adapter: seq.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2678)
 
 [По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
@@ -2473,15 +2473,15 @@ static kh_inline khint_t kh_hash_uint64 ( khint64_t x )
 
 **Нативный результат:** `kh_inline khint_t`.
 
-**Форма вызова [`kh_hash_uint64`](../seq.lm2#L2674):**
+**Форма вызова [`kh_hash_uint64`](../seq.lm2#L2673):**
 
 ```lm2
 seq.klib\kh_hash_uint64(input_x)
 ```
 
-**Реализация в заголовке:** [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-457) · [LMX adapter: seq.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2669)
+**Реализация в заголовке:** [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-457) · [LMX adapter: seq.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2668)
 
-Источник: [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-457) · [LMX adapter: seq.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2669)
+Источник: [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-457) · [LMX adapter: seq.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2668)
 
 [По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
@@ -2501,7 +2501,7 @@ void km_destroy ( void * km )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`km_destroy`](../seq.lm2#L3889):**
+**Форма вызова [`km_destroy`](../seq.lm2#L3888):**
 
 ```lm2
 seq.klib\km_destroy(input_km)
@@ -2509,7 +2509,7 @@ seq.klib\km_destroy(input_km)
 
 **Реализация C:** [kalloc.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-50)
 
-Источник: [kalloc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-22) · [LMX adapter: seq.lm2:3885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3885)
+Источник: [kalloc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-22) · [LMX adapter: seq.lm2:3884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3884)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2529,7 +2529,7 @@ void * km_init ( void )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`km_init`](../seq.lm2#L3822):**
+**Форма вызова [`km_init`](../seq.lm2#L3821):**
 
 ```lm2
 seq.klib\km_init()
@@ -2537,7 +2537,7 @@ seq.klib\km_init()
 
 **Реализация C:** [kalloc.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-48)
 
-Источник: [kalloc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-20) · [LMX adapter: seq.lm2:3817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3817)
+Источник: [kalloc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-20) · [LMX adapter: seq.lm2:3816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3816)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2560,7 +2560,7 @@ void * km_init2 ( void * km_par , size_t min_core_size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`km_init2`](../seq.lm2#L3252):**
+**Форма вызова [`km_init2`](../seq.lm2#L3251):**
 
 ```lm2
 seq.klib\km_init2(input_km_par input_min_core_size)
@@ -2568,7 +2568,7 @@ seq.klib\km_init2(input_km_par input_min_core_size)
 
 **Реализация C:** [kalloc.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-38)
 
-Источник: [kalloc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-21) · [LMX adapter: seq.lm2:3245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3245)
+Источник: [kalloc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-21) · [LMX adapter: seq.lm2:3244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3244)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2589,7 +2589,7 @@ void km_stat ( const void * _km , km_stat_t * s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`km_stat`](../seq.lm2#L2889):**
+**Форма вызова [`km_stat`](../seq.lm2#L2888):**
 
 ```lm2
 seq.klib\km_stat(input__km input_s)
@@ -2597,7 +2597,7 @@ seq.klib\km_stat(input__km input_s)
 
 **Реализация C:** [kalloc.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-197)
 
-Источник: [kalloc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-23) · [LMX adapter: seq.lm2:2883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2883)
+Источник: [kalloc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-23) · [LMX adapter: seq.lm2:2882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2882)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2617,7 +2617,7 @@ void km_stat_print ( const void * km )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`km_stat_print`](../seq.lm2#L2564):**
+**Форма вызова [`km_stat_print`](../seq.lm2#L2563):**
 
 ```lm2
 seq.klib\km_stat_print(input_km)
@@ -2625,7 +2625,7 @@ seq.klib\km_stat_print(input_km)
 
 **Реализация C:** [kalloc.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-218)
 
-Источник: [kalloc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-24) · [LMX adapter: seq.lm2:2560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2560)
+Источник: [kalloc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-24) · [LMX adapter: seq.lm2:2559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2559)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2648,7 +2648,7 @@ void * kmalloc ( void * km , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`kmalloc`](../seq.lm2#L3263):**
+**Форма вызова [`kmalloc`](../seq.lm2#L3262):**
 
 ```lm2
 seq.klib\kmalloc(input_km input_size)
@@ -2656,7 +2656,7 @@ seq.klib\kmalloc(input_km input_size)
 
 **Реализация C:** [kalloc.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-128)
 
-Источник: [kalloc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-14) · [LMX adapter: seq.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3256)
+Источник: [kalloc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-14) · [LMX adapter: seq.lm2:3255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3255)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2682,7 +2682,7 @@ void * kmemmem ( const void * _str , int n , const void * _pat , int m , int * *
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`kmemmem`](../seq.lm2#L2864):**
+**Форма вызова [`kmemmem`](../seq.lm2#L2863):**
 
 ```lm2
 seq.klib\kmemmem(input__str input_n input__pat input_m input__prep)
@@ -2690,7 +2690,7 @@ seq.klib\kmemmem(input__str input_n input__pat input_m input__prep)
 
 **Реализация C:** [kstring.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-176)
 
-Источник: [kstring.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-77) · [LMX adapter: seq.lm2:2851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2851)
+Источник: [kstring.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-77) · [LMX adapter: seq.lm2:2850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2850)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2719,7 +2719,7 @@ double kmin_brent ( kmin1_f func , double a , double b , void * data , double to
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`kmin_brent`](../seq.lm2#L3077):**
+**Форма вызова [`kmin_brent`](../seq.lm2#L3076):**
 
 ```lm2
 seq.klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
@@ -2727,7 +2727,7 @@ seq.klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
 
 **Реализация C:** [kmath.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-88)
 
-Источник: [kmath.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-87) · [kmath.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-22) · [LMX adapter: seq.lm2:3062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3062)
+Источник: [kmath.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-87) · [kmath.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-22) · [LMX adapter: seq.lm2:3061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3061)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2755,7 +2755,7 @@ double kmin_hj ( kmin_f func , int n , double * x , void * data , double r , dou
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`kmin_hj`](../seq.lm2#L3098):**
+**Форма вызова [`kmin_hj`](../seq.lm2#L3097):**
 
 ```lm2
 seq.klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
@@ -2763,7 +2763,7 @@ seq.klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_m
 
 **Реализация C:** [kmath.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-46)
 
-Источник: [kmath.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-21) · [LMX adapter: seq.lm2:3082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3082)
+Источник: [kmath.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=ru#line-21) · [LMX adapter: seq.lm2:3081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3081)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2785,7 +2785,7 @@ void * kmp_alloc ( void * mp )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`kmp_alloc`](../seq.lm2#L3898):**
+**Форма вызова [`kmp_alloc`](../seq.lm2#L3897):**
 
 ```lm2
 seq.klib\kmp_alloc(input_mp)
@@ -2793,7 +2793,7 @@ seq.klib\kmp_alloc(input_mp)
 
 **Реализация C:** [kmempool.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-51)
 
-Источник: [kmempool.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=ru#line-10) · [LMX adapter: seq.lm2:3893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3893)
+Источник: [kmempool.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=ru#line-10) · [LMX adapter: seq.lm2:3892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3892)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2813,7 +2813,7 @@ void kmp_destroy ( void * mp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kmp_destroy`](../seq.lm2#L3915):**
+**Форма вызова [`kmp_destroy`](../seq.lm2#L3914):**
 
 ```lm2
 seq.klib\kmp_destroy(input_mp)
@@ -2821,7 +2821,7 @@ seq.klib\kmp_destroy(input_mp)
 
 **Реализация C:** [kmempool.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-42)
 
-Источник: [kmempool.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=ru#line-9) · [LMX adapter: seq.lm2:3911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3911)
+Источник: [kmempool.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=ru#line-9) · [LMX adapter: seq.lm2:3910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3910)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2842,7 +2842,7 @@ void kmp_free ( void * mp , void * p )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kmp_free`](../seq.lm2#L3907):**
+**Форма вызова [`kmp_free`](../seq.lm2#L3906):**
 
 ```lm2
 seq.klib\kmp_free(input_mp input_p)
@@ -2850,7 +2850,7 @@ seq.klib\kmp_free(input_mp input_p)
 
 **Реализация C:** [kmempool.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-65)
 
-Источник: [kmempool.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=ru#line-11) · [LMX adapter: seq.lm2:3902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3902)
+Источник: [kmempool.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=ru#line-11) · [LMX adapter: seq.lm2:3901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3901)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2872,7 +2872,7 @@ void * kmp_init ( unsigned sz )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`kmp_init`](../seq.lm2#L4194):**
+**Форма вызова [`kmp_init`](../seq.lm2#L4193):**
 
 ```lm2
 seq.klib\kmp_init(input_sz)
@@ -2880,7 +2880,7 @@ seq.klib\kmp_init(input_sz)
 
 **Реализация C:** [kmempool.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-37)
 
-Источник: [kmempool.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=ru#line-8) · [LMX adapter: seq.lm2:4189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4189)
+Источник: [kmempool.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=ru#line-8) · [LMX adapter: seq.lm2:4188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4188)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2902,7 +2902,7 @@ void kn_format ( const knhx1_t * node , int root , kstring_t * s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kn_format`](../seq.lm2#L3498):**
+**Форма вызова [`kn_format`](../seq.lm2#L3497):**
 
 ```lm2
 seq.klib\kn_format(input_node input_root input_s)
@@ -2910,7 +2910,7 @@ seq.klib\kn_format(input_node input_root input_s)
 
 **Реализация C:** [knhx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=ru#line-145)
 
-Источник: [knhx.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.h&lang=ru#line-29) · [LMX adapter: seq.lm2:3490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3490)
+Источник: [knhx.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.h&lang=ru#line-29) · [LMX adapter: seq.lm2:3489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3489)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2934,7 +2934,7 @@ knhx1_t * kn_parse ( const char * nhx , int * _n , int * _error )
 
 **Нативный результат:** `knhx1_t *`.
 
-**Форма вызова [`kn_parse`](../seq.lm2#L2791):**
+**Форма вызова [`kn_parse`](../seq.lm2#L2790):**
 
 ```lm2
 seq.klib\kn_parse(input_nhx input__n input__error)
@@ -2942,7 +2942,7 @@ seq.klib\kn_parse(input_nhx input__n input__error)
 
 **Реализация C:** [knhx.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=ru#line-44)
 
-Источник: [knhx.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.h&lang=ru#line-28) · [LMX adapter: seq.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2783)
+Источник: [knhx.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.h&lang=ru#line-28) · [LMX adapter: seq.lm2:2782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2782)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2964,7 +2964,7 @@ int knet_close ( knetFile * fp )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`knet_close`](../seq.lm2#L4100):**
+**Форма вызова [`knet_close`](../seq.lm2#L4099):**
 
 ```lm2
 seq.klib\knet_close(input_fp)
@@ -2972,7 +2972,7 @@ seq.klib\knet_close(input_fp)
 
 **Реализация C:** [knetfile.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-572)
 
-Источник: [knetfile.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-69) · [LMX adapter: seq.lm2:4095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4095)
+Источник: [knetfile.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-69) · [LMX adapter: seq.lm2:4094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4094)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2997,7 +2997,7 @@ knetFile * knet_dopen ( int fd , const char * mode )
 
 **Нативный результат:** `knetFile *`.
 
-**Форма вызова [`knet_dopen`](../seq.lm2#L2916):**
+**Форма вызова [`knet_dopen`](../seq.lm2#L2915):**
 
 ```lm2
 seq.klib\knet_dopen(input_fd input_mode)
@@ -3005,7 +3005,7 @@ seq.klib\knet_dopen(input_fd input_mode)
 
 **Реализация C:** [knetfile.c:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-495)
 
-Источник: [knetfile.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-53) · [LMX adapter: seq.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2908) · [knetfile.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-56) · [LMX adapter: seq.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2908)
+Источник: [knetfile.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-53) · [LMX adapter: seq.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2907) · [knetfile.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-56) · [LMX adapter: seq.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2907)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3030,7 +3030,7 @@ knetFile * knet_open ( const char * fn , const char * mode )
 
 **Нативный результат:** `knetFile *`.
 
-**Форма вызова [`knet_open`](../seq.lm2#L2502):**
+**Форма вызова [`knet_open`](../seq.lm2#L2501):**
 
 ```lm2
 seq.klib\knet_open(input_fn input_mode)
@@ -3038,7 +3038,7 @@ seq.klib\knet_open(input_fn input_mode)
 
 **Реализация C:** [knetfile.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-451)
 
-Источник: [knetfile.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-447) · [knetfile.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-51) · [LMX adapter: seq.lm2:2495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2495)
+Источник: [knetfile.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-447) · [knetfile.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-51) · [LMX adapter: seq.lm2:2494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2494)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3064,7 +3064,7 @@ off_t knet_read ( knetFile * fp , void * buf , off_t len )
 
 **Нативный результат:** `off_t`.
 
-**Форма вызова [`knet_read`](../seq.lm2#L3648):**
+**Форма вызова [`knet_read`](../seq.lm2#L3647):**
 
 ```lm2
 seq.klib\knet_read(input_fp input_buf input_len)
@@ -3072,7 +3072,7 @@ seq.klib\knet_read(input_fp input_buf input_len)
 
 **Реализация C:** [knetfile.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-503)
 
-Источник: [knetfile.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3638) · [knetfile.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-62) · [LMX adapter: seq.lm2:3638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3638)
+Источник: [knetfile.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3637) · [knetfile.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-62) · [LMX adapter: seq.lm2:3637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3637)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3098,7 +3098,7 @@ off_t knet_seek ( knetFile * fp , int64_t off , int whence )
 
 **Нативный результат:** `off_t`.
 
-**Форма вызова [`knet_seek`](../seq.lm2#L3633):**
+**Форма вызова [`knet_seek`](../seq.lm2#L3632):**
 
 ```lm2
 seq.klib\knet_seek(input_fp input_off input_whence)
@@ -3106,7 +3106,7 @@ seq.klib\knet_seek(input_fp input_off input_whence)
 
 **Реализация C:** [knetfile.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-531)
 
-Источник: [knetfile.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-64) · [LMX adapter: seq.lm2:3623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3623) · [knetfile.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-68) · [LMX adapter: seq.lm2:3623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3623)
+Источник: [knetfile.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-64) · [LMX adapter: seq.lm2:3622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3622) · [knetfile.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=ru#line-68) · [LMX adapter: seq.lm2:3622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3622)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3175,7 +3175,7 @@ void * kopen ( const char * filename , int * fd )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`kopen`](../seq.lm2#L2778):**
+**Форма вызова [`kopen`](../seq.lm2#L2777):**
 
 ```lm2
 seq.klib\kopen(input_filename input_fd)
@@ -3183,7 +3183,7 @@ seq.klib\kopen(input_filename input_fd)
 
 **Реализация C:** [kopen.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkopen.c&lang=ru#line-236)
 
-Источник: [kopen.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fkopen.h&lang=ru#line-7) · [LMX adapter: seq.lm2:2771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2771)
+Источник: [kopen.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fkopen.h&lang=ru#line-7) · [LMX adapter: seq.lm2:2770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2770)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3206,7 +3206,7 @@ static inline int kputc ( int c , kstring_t * s )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kputc`](../seq.lm2#L3045):**
+**Форма вызова [`kputc`](../seq.lm2#L3044):**
 
 ```lm2
 seq.klib\kputc(input_c input_s)
@@ -3214,9 +3214,9 @@ seq.klib\kputc(input_c input_s)
 
 **Реализация C:** [knhx.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=ru#line-110)
 
-**Реализация в заголовке:** [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-154) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
+**Реализация в заголовке:** [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-154) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3037)
 
-Источник: [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-154) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
+Источник: [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-154) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3037)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3239,15 +3239,15 @@ static inline int kputc_ ( int c , kstring_t * s )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kputc_`](../seq.lm2#L3051):**
+**Форма вызова [`kputc_`](../seq.lm2#L3050):**
 
 ```lm2
 seq.klib\kputc_(input_c input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-170) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
+**Реализация в заголовке:** [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-170) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3037)
 
-Источник: [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-170) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
+Источник: [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-170) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3037)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3270,15 +3270,15 @@ static inline int kputl ( long c , kstring_t * s )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kputl`](../seq.lm2#L3110):**
+**Форма вызова [`kputl`](../seq.lm2#L3109):**
 
 ```lm2
 seq.klib\kputl(input_c input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-244) · [LMX adapter: seq.lm2:3103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3103)
+**Реализация в заголовке:** [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-244) · [LMX adapter: seq.lm2:3102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3102)
 
-Источник: [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-244) · [LMX adapter: seq.lm2:3103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3103)
+Источник: [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-244) · [LMX adapter: seq.lm2:3102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3102)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3301,15 +3301,15 @@ static inline int kputs ( const char * p , kstring_t * s )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kputs`](../seq.lm2#L2803):**
+**Форма вызова [`kputs`](../seq.lm2#L2802):**
 
 ```lm2
 seq.klib\kputs(input_p input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-149) · [LMX adapter: seq.lm2:2796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2796)
+**Реализация в заголовке:** [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-149) · [LMX adapter: seq.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2795)
 
-Источник: [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-149) · [LMX adapter: seq.lm2:2796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2796)
+Источник: [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-149) · [LMX adapter: seq.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2795)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3329,13 +3329,13 @@ KlibString:
         text\l := 0
         text\m := 0
         text\s := 0
-        Standard\assert(seq.kputs("sensor-", @text) >= 0)
-        Standard\assert(seq.kputw(42, @text) >= 0)
-        Standard\assert(seq.ks_len(@text) = 9 && Standard\strcmp(seq.ks_str(@text), "sensor-42") = 0)
+        standard.assert(seq.kputs("sensor-", @text) >= 0)
+        standard.assert(seq.kputw(42, @text) >= 0)
+        standard.assert(seq.ks_len(@text) = 9 && standard.strcmp(seq.ks_str(@text), "sensor-42") = 0)
         owned :@char seq.ks_release(@text)
-        Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
-        Standard\puts(owned)
-        Standard\free(owned)
+        standard.assert(owned != 0 && text\s = 0 && text\l = 0)
+        standard.puts(owned)
+        standard.free(owned)
         return: 0
 ```
 
@@ -3363,7 +3363,7 @@ static inline int kputsn ( const char * p , int l , kstring_t * s )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kputsn`](../seq.lm2#L2754):**
+**Форма вызова [`kputsn`](../seq.lm2#L2753):**
 
 ```lm2
 seq.klib\kputsn(input_p input_l input_s)
@@ -3371,9 +3371,9 @@ seq.klib\kputsn(input_p input_l input_s)
 
 **Реализация C — варианты исходников:** [knhx.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=ru#line-98) · [kurl.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-469)
 
-**Реализация в заголовке:** [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-132) · [LMX adapter: seq.lm2:2745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2745)
+**Реализация в заголовке:** [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-132) · [LMX adapter: seq.lm2:2744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2744)
 
-Источник: [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-132) · [LMX adapter: seq.lm2:2745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2745)
+Источник: [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-132) · [LMX adapter: seq.lm2:2744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2744)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3397,15 +3397,15 @@ static inline int kputsn_ ( const void * p , int l , kstring_t * s )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kputsn_`](../seq.lm2#L2878):**
+**Форма вызова [`kputsn_`](../seq.lm2#L2877):**
 
 ```lm2
 seq.klib\kputsn_(input_p input_l input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-185) · [LMX adapter: seq.lm2:2869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2869)
+**Реализация в заголовке:** [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-185) · [LMX adapter: seq.lm2:2868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2868)
 
-Источник: [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-185) · [LMX adapter: seq.lm2:2869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2869)
+Источник: [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-185) · [LMX adapter: seq.lm2:2868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2868)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3428,15 +3428,15 @@ static inline int kputuw ( unsigned c , kstring_t * s )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kputuw`](../seq.lm2#L3805):**
+**Форма вызова [`kputuw`](../seq.lm2#L3804):**
 
 ```lm2
 seq.klib\kputuw(input_c input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-223) · [LMX adapter: seq.lm2:3798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3798)
+**Реализация в заголовке:** [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-223) · [LMX adapter: seq.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3797)
 
-Источник: [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-223) · [LMX adapter: seq.lm2:3798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3798)
+Источник: [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-223) · [LMX adapter: seq.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3797)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3459,15 +3459,15 @@ static inline int kputw ( int c , kstring_t * s )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kputw`](../seq.lm2#L3057):**
+**Форма вызова [`kputw`](../seq.lm2#L3056):**
 
 ```lm2
 seq.klib\kputw(input_c input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-201) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
+**Реализация в заголовке:** [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-201) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3037)
 
-Источник: [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-201) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
+Источник: [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-201) · [LMX adapter: seq.lm2:3037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3037)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3489,15 +3489,15 @@ static inline double kr_drand_r ( krng_t * r )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`kr_drand_r`](../seq.lm2#L4110):**
+**Форма вызова [`kr_drand_r`](../seq.lm2#L4109):**
 
 ```lm2
 seq.klib\kr_drand_r(input_r)
 ```
 
-**Реализация в заголовке:** [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-47) · [LMX adapter: seq.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4105)
+**Реализация в заголовке:** [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-47) · [LMX adapter: seq.lm2:4104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4104)
 
-Источник: [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-47) · [LMX adapter: seq.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4105)
+Источник: [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-47) · [LMX adapter: seq.lm2:4104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4104)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3517,15 +3517,15 @@ static inline void kr_jump_r ( krng_t * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kr_jump_r`](../seq.lm2#L4127):**
+**Форма вызова [`kr_jump_r`](../seq.lm2#L4126):**
 
 ```lm2
 seq.klib\kr_jump_r(input_r)
 ```
 
-**Реализация в заголовке:** [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-27) · [LMX adapter: seq.lm2:4123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4123)
+**Реализация в заголовке:** [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-27) · [LMX adapter: seq.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4122)
 
-Источник: [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-27) · [LMX adapter: seq.lm2:4123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4123)
+Источник: [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-27) · [LMX adapter: seq.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4122)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3547,15 +3547,15 @@ static inline uint64_t kr_rand_r ( krng_t * r )
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`kr_rand_r`](../seq.lm2#L4119):**
+**Форма вызова [`kr_rand_r`](../seq.lm2#L4118):**
 
 ```lm2
 seq.klib\kr_rand_r(input_r)
 ```
 
-**Реализация в заголовке:** [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-16) · [LMX adapter: seq.lm2:4114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4114)
+**Реализация в заголовке:** [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-16) · [LMX adapter: seq.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4113)
 
-Источник: [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-16) · [LMX adapter: seq.lm2:4114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4114)
+Источник: [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-16) · [LMX adapter: seq.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4113)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3577,15 +3577,15 @@ static inline uint64_t kr_splitmix64 ( uint64_t x )
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`kr_splitmix64`](../seq.lm2#L4204):**
+**Форма вызова [`kr_splitmix64`](../seq.lm2#L4203):**
 
 ```lm2
 seq.klib\kr_splitmix64(input_x)
 ```
 
-**Реализация в заголовке:** [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-8) · [LMX adapter: seq.lm2:4199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4199)
+**Реализация в заголовке:** [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-8) · [LMX adapter: seq.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4198)
 
-Источник: [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-8) · [LMX adapter: seq.lm2:4199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4199)
+Источник: [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-8) · [LMX adapter: seq.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4198)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3606,15 +3606,15 @@ static inline void kr_srand_r ( krng_t * r , uint64_t seed )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kr_srand_r`](../seq.lm2#L3659):**
+**Форма вызова [`kr_srand_r`](../seq.lm2#L3658):**
 
 ```lm2
 seq.klib\kr_srand_r(input_r input_seed)
 ```
 
-**Реализация в заголовке:** [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-41) · [LMX adapter: seq.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3653)
+**Реализация в заголовке:** [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-41) · [LMX adapter: seq.lm2:3652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3652)
 
-Источник: [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-41) · [LMX adapter: seq.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3653)
+Источник: [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-41) · [LMX adapter: seq.lm2:3652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3652)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3638,7 +3638,7 @@ void * krealloc ( void * km , void * ptr , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`krealloc`](../seq.lm2#L3240):**
+**Форма вызова [`krealloc`](../seq.lm2#L3239):**
 
 ```lm2
 seq.klib\krealloc(input_km input_ptr input_size)
@@ -3646,7 +3646,7 @@ seq.klib\krealloc(input_km input_ptr input_size)
 
 **Реализация C:** [kalloc.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-168)
 
-Источник: [kalloc.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-15) · [LMX adapter: seq.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3232)
+Источник: [kalloc.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-15) · [LMX adapter: seq.lm2:3231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3231)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3670,7 +3670,7 @@ void * krelocate ( void * km , void * ap , size_t n_bytes )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`krelocate`](../seq.lm2#L3228):**
+**Форма вызова [`krelocate`](../seq.lm2#L3227):**
 
 ```lm2
 seq.klib\krelocate(input_km input_ap input_n_bytes)
@@ -3678,7 +3678,7 @@ seq.klib\krelocate(input_km input_ap input_n_bytes)
 
 **Реализация C:** [kalloc.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-187)
 
-Источник: [kalloc.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-16) · [LMX adapter: seq.lm2:3220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3220)
+Источник: [kalloc.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=ru#line-16) · [LMX adapter: seq.lm2:3219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3219)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3700,15 +3700,15 @@ static inline size_t ks_len ( kstring_t * s )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ks_len`](../seq.lm2#L4163):**
+**Форма вызова [`ks_len`](../seq.lm2#L4162):**
 
 ```lm2
 seq.klib\ks_len(input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-115) · [LMX adapter: seq.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4158)
+**Реализация в заголовке:** [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-115) · [LMX adapter: seq.lm2:4157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4157)
 
-Источник: [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-115) · [LMX adapter: seq.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4158)
+Источник: [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-115) · [LMX adapter: seq.lm2:4157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4157)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3732,15 +3732,15 @@ static inline char * ks_release ( kstring_t * s )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`ks_release`](../seq.lm2#L4149):**
+**Форма вызова [`ks_release`](../seq.lm2#L4148):**
 
 ```lm2
 seq.klib\ks_release(input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-124) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141)
+**Реализация в заголовке:** [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-124) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4140)
 
-Источник: [kstring.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-120) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141) · [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-124) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141)
+Источник: [kstring.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-120) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4140) · [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-124) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4140)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3763,7 +3763,7 @@ static inline int ks_resize ( kstring_t * s , size_t size )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ks_resize`](../seq.lm2#L3714):**
+**Форма вызова [`ks_resize`](../seq.lm2#L3713):**
 
 ```lm2
 seq.klib\ks_resize(input_s input_size)
@@ -3780,9 +3780,9 @@ int: observed := seq.klib\ks_resize(s size), matches := observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-96) · [LMX adapter: seq.lm2:3707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3707)
+**Реализация в заголовке:** [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-96) · [LMX adapter: seq.lm2:3706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3706)
 
-Источник: [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-96) · [LMX adapter: seq.lm2:3707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3707)
+Источник: [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-96) · [LMX adapter: seq.lm2:3706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3706)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3804,15 +3804,15 @@ static inline char * ks_str ( kstring_t * s )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`ks_str`](../seq.lm2#L4154):**
+**Форма вызова [`ks_str`](../seq.lm2#L4153):**
 
 ```lm2
 seq.klib\ks_str(input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-110) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141)
+**Реализация в заголовке:** [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-110) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4140)
 
-Источник: [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-110) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141)
+Источник: [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-110) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4140)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3836,7 +3836,7 @@ int ksa_bwt ( unsigned char * text , int n , int k )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ksa_bwt`](../seq.lm2#L3781):**
+**Форма вызова [`ksa_bwt`](../seq.lm2#L3780):**
 
 ```lm2
 seq.klib\ksa_bwt(input_text input_n input_k)
@@ -3844,7 +3844,7 @@ seq.klib\ksa_bwt(input_text input_n input_k)
 
 **Реализация C:** [ksa.c:231 (SAIS_BWT)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=ru#line-231)
 
-Источник: [ksa.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=ru#line-10) · [LMX adapter: seq.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3773)
+Источник: [ksa.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=ru#line-10) · [LMX adapter: seq.lm2:3772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3772)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3868,7 +3868,7 @@ int ksa_bwt64 ( unsigned char * text , int64_t n , int k )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ksa_bwt64`](../seq.lm2#L3768):**
+**Форма вызова [`ksa_bwt64`](../seq.lm2#L3767):**
 
 ```lm2
 seq.klib\ksa_bwt64(input_text input_n input_k)
@@ -3876,7 +3876,7 @@ seq.klib\ksa_bwt64(input_text input_n input_k)
 
 **Реализация C:** [ksa.c:231 (SAIS_BWT)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=ru#line-231)
 
-Источник: [ksa.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=ru#line-12) · [LMX adapter: seq.lm2:3759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3759)
+Источник: [ksa.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=ru#line-12) · [LMX adapter: seq.lm2:3758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3758)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3901,7 +3901,7 @@ int ksa_sa ( const unsigned char * text , int * suffix_array , int n , int k )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ksa_sa`](../seq.lm2#L2846):**
+**Форма вызова [`ksa_sa`](../seq.lm2#L2845):**
 
 ```lm2
 seq.klib\ksa_sa(input_text input_suffix_array input_n input_k)
@@ -3909,7 +3909,7 @@ seq.klib\ksa_sa(input_text input_suffix_array input_n input_k)
 
 **Реализация C:** [ksa.c:224 (SAIS_MAIN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=ru#line-224)
 
-Источник: [ksa.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=ru#line-9) · [LMX adapter: seq.lm2:2836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2836)
+Источник: [ksa.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=ru#line-9) · [LMX adapter: seq.lm2:2835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2835)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3934,7 +3934,7 @@ int ksa_sa64 ( const unsigned char * text , int64_t * suffix_array , int64_t n ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ksa_sa64`](../seq.lm2#L2831):**
+**Форма вызова [`ksa_sa64`](../seq.lm2#L2830):**
 
 ```lm2
 seq.klib\ksa_sa64(input_text input_suffix_array input_n input_k)
@@ -3942,7 +3942,7 @@ seq.klib\ksa_sa64(input_text input_suffix_array input_n input_k)
 
 **Реализация C:** [ksa.c:224 (SAIS_MAIN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=ru#line-224)
 
-Источник: [ksa.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=ru#line-11) · [LMX adapter: seq.lm2:2820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2820)
+Источник: [ksa.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=ru#line-11) · [LMX adapter: seq.lm2:2819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2819)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3965,15 +3965,15 @@ static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i
 
 **Нативный результат:** `const kson_node_t *`.
 
-**Форма вызова [`kson_by_index`](../seq.lm2#L3522):**
+**Форма вызова [`kson_by_index`](../seq.lm2#L3521):**
 
 ```lm2
 seq.klib\kson_by_index(input_p input_i)
 ```
 
-**Реализация в заголовке:** [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3515)
+**Реализация в заголовке:** [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3514)
 
-Источник: [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3515)
+Источник: [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3514)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -3996,15 +3996,15 @@ static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const ch
 
 **Нативный результат:** `const kson_node_t *`.
 
-**Форма вызова [`kson_by_key`](../seq.lm2#L3510):**
+**Форма вызова [`kson_by_key`](../seq.lm2#L3509):**
 
 ```lm2
 seq.klib\kson_by_key(input_p input_key)
 ```
 
-**Реализация в заголовке:** [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-46) · [LMX adapter: seq.lm2:3503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3503)
+**Реализация в заголовке:** [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-46) · [LMX adapter: seq.lm2:3502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3502)
 
-Источник: [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-46) · [LMX adapter: seq.lm2:3503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3503)
+Источник: [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-46) · [LMX adapter: seq.lm2:3502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3502)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4054,7 +4054,7 @@ void kson_destroy ( kson_t * kson )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kson_destroy`](../seq.lm2#L4136):**
+**Форма вызова [`kson_destroy`](../seq.lm2#L4135):**
 
 ```lm2
 seq.klib\kson_destroy(input_kson)
@@ -4062,7 +4062,7 @@ seq.klib\kson_destroy(input_kson)
 
 **Реализация C:** [kson.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=ru#line-111)
 
-Источник: [kson.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-36) · [LMX adapter: seq.lm2:4132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4132)
+Источник: [kson.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-36) · [LMX adapter: seq.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4131)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4082,7 +4082,7 @@ void kson_format ( const kson_node_t * root )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kson_format`](../seq.lm2#L3996):**
+**Форма вызова [`kson_format`](../seq.lm2#L3995):**
 
 ```lm2
 seq.klib\kson_format(input_root)
@@ -4090,7 +4090,7 @@ seq.klib\kson_format(input_root)
 
 **Реализация C:** [kson.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=ru#line-186)
 
-Источник: [kson.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-38) · [LMX adapter: seq.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3992)
+Источник: [kson.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-38) · [LMX adapter: seq.lm2:3991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3991)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4112,7 +4112,7 @@ kson_t * kson_parse ( const char * json )
 
 **Нативный результат:** `kson_t *`.
 
-**Форма вызова [`kson_parse`](../seq.lm2#L2522):**
+**Форма вызова [`kson_parse`](../seq.lm2#L2521):**
 
 ```lm2
 seq.klib\kson_parse(input_json)
@@ -4132,7 +4132,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [kson.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=ru#line-121)
 
-Источник: [kson.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-35) · [LMX adapter: seq.lm2:2517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2517)
+Источник: [kson.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-35) · [LMX adapter: seq.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2516)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4158,15 +4158,15 @@ static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
 
 **Нативный результат:** `int *`.
 
-**Форма вызова [`ksplit`](../seq.lm2#L3688):**
+**Форма вызова [`ksplit`](../seq.lm2#L3687):**
 
 ```lm2
 seq.klib\ksplit(input_s input_delimiter input_n)
 ```
 
-**Реализация в заголовке:** [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-270) · [LMX adapter: seq.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3678)
+**Реализация в заголовке:** [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-270) · [LMX adapter: seq.lm2:3677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3677)
 
-Источник: [kstring.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-266) · [LMX adapter: seq.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3678) · [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-270) · [LMX adapter: seq.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3678)
+Источник: [kstring.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-266) · [LMX adapter: seq.lm2:3677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3677) · [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-270) · [LMX adapter: seq.lm2:3677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3677)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4193,7 +4193,7 @@ int ksplit_core ( char * s , int delimiter , int * _max , int * * _offsets )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ksplit_core`](../seq.lm2#L3308):**
+**Форма вызова [`ksplit_core`](../seq.lm2#L3307):**
 
 ```lm2
 seq.klib\ksplit_core(input_s input_delimiter input__max input__offsets)
@@ -4201,7 +4201,7 @@ seq.klib\ksplit_core(input_s input_delimiter input__max input__offsets)
 
 **Реализация C:** [kstring.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-65)
 
-Источник: [kstring.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-64) · [kstring.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-74) · [LMX adapter: seq.lm2:3296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3296)
+Источник: [kstring.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-64) · [kstring.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-74) · [LMX adapter: seq.lm2:3295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3295)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4256,7 +4256,7 @@ char * kstrnstr ( const char * str , const char * pat , int n , int * * _prep )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`kstrnstr`](../seq.lm2#L2712):**
+**Форма вызова [`kstrnstr`](../seq.lm2#L2711):**
 
 ```lm2
 seq.klib\kstrnstr(input_str input_pat input_n input__prep)
@@ -4264,7 +4264,7 @@ seq.klib\kstrnstr(input_str input_pat input_n input__prep)
 
 **Реализация C:** [kstring.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-202)
 
-Источник: [kstring.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-76) · [LMX adapter: seq.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2702)
+Источник: [kstring.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-76) · [LMX adapter: seq.lm2:2701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2701)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4288,7 +4288,7 @@ char * kstrstr ( const char * str , const char * pat , int * * _prep )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`kstrstr`](../seq.lm2#L2740):**
+**Форма вызова [`kstrstr`](../seq.lm2#L2739):**
 
 ```lm2
 seq.klib\kstrstr(input_str input_pat input__prep)
@@ -4296,7 +4296,7 @@ seq.klib\kstrstr(input_str input_pat input__prep)
 
 **Реализация C:** [kstring.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-197)
 
-Источник: [kstring.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-75) · [LMX adapter: seq.lm2:2732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2732)
+Источник: [kstring.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-75) · [LMX adapter: seq.lm2:2731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2731)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4322,7 +4322,7 @@ char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`kstrtok`](../seq.lm2#L2727):**
+**Форма вызова [`kstrtok`](../seq.lm2#L2726):**
 
 ```lm2
 seq.klib\kstrtok(input_str input_sep input_aux)
@@ -4330,7 +4330,7 @@ seq.klib\kstrtok(input_str input_sep input_aux)
 
 **Реализация C:** [kstring.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-37)
 
-Источник: [kstring.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-79) · [LMX adapter: seq.lm2:2717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2717) · [kstring.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-83) · [LMX adapter: seq.lm2:2717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2717)
+Источник: [kstring.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-79) · [LMX adapter: seq.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2716) · [kstring.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-83) · [LMX adapter: seq.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2716)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4353,7 +4353,7 @@ void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * d
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kt_for`](../seq.lm2#L2960):**
+**Форма вызова [`kt_for`](../seq.lm2#L2959):**
 
 ```lm2
 seq.klib\kt_for(input_n_threads input_func input_data input_n)
@@ -4361,7 +4361,7 @@ seq.klib\kt_for(input_n_threads input_func input_data input_n)
 
 **Реализация C:** [kthread.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-48)
 
-Источник: [kthread.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=ru#line-8) · [LMX adapter: seq.lm2:2949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2949)
+Источник: [kthread.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=ru#line-8) · [LMX adapter: seq.lm2:2948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2948)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4384,7 +4384,7 @@ void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kt_forpool`](../seq.lm2#L3215):**
+**Форма вызова [`kt_forpool`](../seq.lm2#L3214):**
 
 ```lm2
 seq.klib\kt_forpool(input__fp input_func input_data input_n)
@@ -4392,7 +4392,7 @@ seq.klib\kt_forpool(input__fp input_func input_data input_n)
 
 **Реализация C:** [kthread.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-158)
 
-Источник: [kthread.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=ru#line-13) · [LMX adapter: seq.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3204)
+Источник: [kthread.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=ru#line-13) · [LMX adapter: seq.lm2:3203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3203)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4412,7 +4412,7 @@ void kt_forpool_destroy ( void * _fp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kt_forpool_destroy`](../seq.lm2#L3838):**
+**Форма вызова [`kt_forpool_destroy`](../seq.lm2#L3837):**
 
 ```lm2
 seq.klib\kt_forpool_destroy(input__fp)
@@ -4420,7 +4420,7 @@ seq.klib\kt_forpool_destroy(input__fp)
 
 **Реализация C:** [kthread.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-145)
 
-Источник: [kthread.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=ru#line-12) · [LMX adapter: seq.lm2:3834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3834)
+Источник: [kthread.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=ru#line-12) · [LMX adapter: seq.lm2:3833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3833)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4442,7 +4442,7 @@ void * kt_forpool_init ( int n_threads )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`kt_forpool_init`](../seq.lm2#L2654):**
+**Форма вызова [`kt_forpool_init`](../seq.lm2#L2653):**
 
 ```lm2
 seq.klib\kt_forpool_init(input_n_threads)
@@ -4450,7 +4450,7 @@ seq.klib\kt_forpool_init(input_n_threads)
 
 **Реализация C:** [kthread.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-126)
 
-Источник: [kthread.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=ru#line-11) · [LMX adapter: seq.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2649)
+Источник: [kthread.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=ru#line-11) · [LMX adapter: seq.lm2:2648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2648)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4473,7 +4473,7 @@ void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kt_pipeline`](../seq.lm2#L2976):**
+**Форма вызова [`kt_pipeline`](../seq.lm2#L2975):**
 
 ```lm2
 seq.klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
@@ -4481,7 +4481,7 @@ seq.klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
 
 **Реализация C:** [kthread.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-228)
 
-Источник: [kthread.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=ru#line-9) · [LMX adapter: seq.lm2:2965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2965)
+Источник: [kthread.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=ru#line-9) · [LMX adapter: seq.lm2:2964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2964)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4504,7 +4504,7 @@ int kurl_buflen ( kurl_t * ku , int len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kurl_buflen`](../seq.lm2#L3726):**
+**Форма вызова [`kurl_buflen`](../seq.lm2#L3725):**
 
 ```lm2
 seq.klib\kurl_buflen(input_ku input_len)
@@ -4512,7 +4512,7 @@ seq.klib\kurl_buflen(input_ku input_len)
 
 **Реализация C:** [kurl.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-209)
 
-Источник: [kurl.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-32) · [LMX adapter: seq.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3719)
+Источник: [kurl.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-32) · [LMX adapter: seq.lm2:3718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3718)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4534,7 +4534,7 @@ int kurl_close ( kurl_t * ku )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kurl_close`](../seq.lm2#L4173):**
+**Форма вызова [`kurl_close`](../seq.lm2#L4172):**
 
 ```lm2
 seq.klib\kurl_close(input_ku)
@@ -4542,7 +4542,7 @@ seq.klib\kurl_close(input_ku)
 
 **Реализация C:** [kurl.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-127)
 
-Источник: [kurl.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-29) · [LMX adapter: seq.lm2:4168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4168)
+Источник: [kurl.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-29) · [LMX adapter: seq.lm2:4167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4167)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4560,7 +4560,7 @@ void kurl_destroy ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kurl_destroy`](../seq.lm2#L3829):**
+**Форма вызова [`kurl_destroy`](../seq.lm2#L3828):**
 
 ```lm2
 seq.klib\kurl_destroy()
@@ -4568,7 +4568,7 @@ seq.klib\kurl_destroy()
 
 **Реализация C:** [kurl.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-48)
 
-Источник: [kurl.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-25) · [LMX adapter: seq.lm2:3825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3825)
+Источник: [kurl.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-25) · [LMX adapter: seq.lm2:3824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3824)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4590,7 +4590,7 @@ kurl_t * kurl_dopen ( int fd )
 
 **Нативный результат:** `kurl_t *`.
 
-**Форма вызова [`kurl_dopen`](../seq.lm2#L2623):**
+**Форма вызова [`kurl_dopen`](../seq.lm2#L2622):**
 
 ```lm2
 seq.klib\kurl_dopen(input_fd)
@@ -4598,7 +4598,7 @@ seq.klib\kurl_dopen(input_fd)
 
 **Реализация C:** [kurl.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-195)
 
-Источник: [kurl.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-28) · [LMX adapter: seq.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2618)
+Источник: [kurl.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-28) · [LMX adapter: seq.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2617)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4620,7 +4620,7 @@ int kurl_eof ( const kurl_t * ku )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kurl_eof`](../seq.lm2#L4006):**
+**Форма вызова [`kurl_eof`](../seq.lm2#L4005):**
 
 ```lm2
 seq.klib\kurl_eof(input_ku)
@@ -4628,7 +4628,7 @@ seq.klib\kurl_eof(input_ku)
 
 **Реализация C:** [kurl.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-281)
 
-Источник: [kurl.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-35) · [LMX adapter: seq.lm2:4001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4001)
+Источник: [kurl.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-35) · [LMX adapter: seq.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4000)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4650,7 +4650,7 @@ int kurl_error ( const kurl_t * ku )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kurl_error`](../seq.lm2#L4011):**
+**Форма вызова [`kurl_error`](../seq.lm2#L4010):**
 
 ```lm2
 seq.klib\kurl_error(input_ku)
@@ -4658,7 +4658,7 @@ seq.klib\kurl_error(input_ku)
 
 **Реализация C:** [kurl.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-293)
 
-Источник: [kurl.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-37) · [LMX adapter: seq.lm2:4001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4001)
+Источник: [kurl.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-37) · [LMX adapter: seq.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4000)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4680,7 +4680,7 @@ int kurl_fileno ( const kurl_t * ku )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kurl_fileno`](../seq.lm2#L4016):**
+**Форма вызова [`kurl_fileno`](../seq.lm2#L4015):**
 
 ```lm2
 seq.klib\kurl_fileno(input_ku)
@@ -4688,7 +4688,7 @@ seq.klib\kurl_fileno(input_ku)
 
 **Реализация C:** [kurl.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-287)
 
-Источник: [kurl.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-36) · [LMX adapter: seq.lm2:4001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4001)
+Источник: [kurl.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-36) · [LMX adapter: seq.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4000)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4708,7 +4708,7 @@ int kurl_init ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kurl_init`](../seq.lm2#L3814):**
+**Форма вызова [`kurl_init`](../seq.lm2#L3813):**
 
 ```lm2
 seq.klib\kurl_init()
@@ -4716,7 +4716,7 @@ seq.klib\kurl_init()
 
 **Реализация C:** [kurl.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-43)
 
-Источник: [kurl.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-24) · [LMX adapter: seq.lm2:3809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3809)
+Источник: [kurl.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-24) · [LMX adapter: seq.lm2:3808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3808)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4739,7 +4739,7 @@ kurl_t * kurl_open ( const char * url , kurl_opt_t * opt )
 
 **Нативный результат:** `kurl_t *`.
 
-**Форма вызова [`kurl_open`](../seq.lm2#L2815):**
+**Форма вызова [`kurl_open`](../seq.lm2#L2814):**
 
 ```lm2
 seq.klib\kurl_open(input_url input_opt)
@@ -4747,7 +4747,7 @@ seq.klib\kurl_open(input_url input_opt)
 
 **Реализация C:** [kurl.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-141)
 
-Источник: [kurl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-27) · [LMX adapter: seq.lm2:2808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2808)
+Источник: [kurl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-27) · [LMX adapter: seq.lm2:2807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2807)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4771,7 +4771,7 @@ ssize_t kurl_read ( kurl_t * ku , void * buf , size_t nbytes )
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`kurl_read`](../seq.lm2#L3754):**
+**Форма вызова [`kurl_read`](../seq.lm2#L3753):**
 
 ```lm2
 seq.klib\kurl_read(input_ku input_buf input_nbytes)
@@ -4779,7 +4779,7 @@ seq.klib\kurl_read(input_ku input_buf input_nbytes)
 
 **Реализация C:** [kurl.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-219)
 
-Источник: [kurl.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-30) · [LMX adapter: seq.lm2:3745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3745)
+Источник: [kurl.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-30) · [LMX adapter: seq.lm2:3744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3744)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4803,7 +4803,7 @@ off_t kurl_seek ( kurl_t * ku , off_t offset , int whence )
 
 **Нативный результат:** `off_t`.
 
-**Форма вызова [`kurl_seek`](../seq.lm2#L3740):**
+**Форма вызова [`kurl_seek`](../seq.lm2#L3739):**
 
 ```lm2
 seq.klib\kurl_seek(input_ku input_offset input_whence)
@@ -4811,7 +4811,7 @@ seq.klib\kurl_seek(input_ku input_offset input_whence)
 
 **Реализация C:** [kurl.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-241)
 
-Источник: [kurl.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-31) · [LMX adapter: seq.lm2:3731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3731)
+Источник: [kurl.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-31) · [LMX adapter: seq.lm2:3730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3730)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4833,7 +4833,7 @@ off_t kurl_tell ( const kurl_t * ku )
 
 **Нативный результат:** `off_t`.
 
-**Форма вызова [`kurl_tell`](../seq.lm2#L4025):**
+**Форма вызова [`kurl_tell`](../seq.lm2#L4024):**
 
 ```lm2
 seq.klib\kurl_tell(input_ku)
@@ -4841,7 +4841,7 @@ seq.klib\kurl_tell(input_ku)
 
 **Реализация C:** [kurl.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-275)
 
-Источник: [kurl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-34) · [LMX adapter: seq.lm2:4020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4020)
+Источник: [kurl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=ru#line-34) · [LMX adapter: seq.lm2:4019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4019)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4865,7 +4865,7 @@ int kvsprintf ( kstring_t * s , const char * fmt , va_list ap ) KS_ATTR_PRINTF (
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kvsprintf`](../seq.lm2#L3673):**
+**Форма вызова [`kvsprintf`](../seq.lm2#L3672):**
 
 ```lm2
 seq.klib\kvsprintf(input_s input_fmt input_ap)
@@ -4873,7 +4873,7 @@ seq.klib\kvsprintf(input_s input_fmt input_ap)
 
 **Реализация C:** [kstring.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-8)
 
-Источник: [kstring.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-72) · [LMX adapter: seq.lm2:3664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3664)
+Источник: [kstring.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-72) · [LMX adapter: seq.lm2:3663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3663)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -4897,14 +4897,14 @@ static char * lmx_klib_strdup ( const char * s )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_klib_strdup`](../seq.lm2#L2544):**
+**Форма вызова [`lmx_klib_strdup`](../seq.lm2#L2543):**
 
 ```lm2
 seq.klib\lmx_klib_strdup(input_s)
 ```
 
-**Реализация в заголовке:** [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=ru#line-7) · [LMX adapter: seq.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2537)
+**Реализация в заголовке:** [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=ru#line-7) · [LMX adapter: seq.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2536)
 
-Источник: [c99_strdup.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=ru#line-1) · [LMX adapter: seq.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2537) · [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=ru#line-7) · [LMX adapter: seq.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2537)
+Источник: [c99_strdup.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=ru#line-1) · [LMX adapter: seq.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2536) · [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=ru#line-7) · [LMX adapter: seq.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2536)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)

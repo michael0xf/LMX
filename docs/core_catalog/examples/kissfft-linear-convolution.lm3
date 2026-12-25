@@ -19,8 +19,8 @@ KissfftLinearConvolution:
         math.transform\kissfft\kiss_fft_cfg:
             forward := math.transform\kiss_fft_alloc(4 0 0 0)
             inverse := math.transform\kiss_fft_alloc(4 1 0 0)
-        Standard\assert(forward != 0)
-        Standard\assert(inverse != 0)
+        standard.assert(forward != 0)
+        standard.assert(inverse != 0)
         math.transform\kiss_fft(forward @input[0] @a[0])
         math.transform\kiss_fft(forward @filter[0] @b[0])
         i := 0
@@ -31,10 +31,10 @@ KissfftLinearConvolution:
         math.transform\kiss_fft(inverse @product[0] @output[0])
         i := 0
         while: i < 4
-            Standard\assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-            Standard\assert(math.fabs(output[i]\i) < 1e-5)
+            standard.assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+            standard.assert(math.fabs(output[i]\i) < 1e-5)
             i := i + 1
-        Standard\free(inverse)
-        Standard\free(forward)
-        Standard\puts("filtered samples = [1, 1, 1, -3]")
+        standard.free(inverse)
+        standard.free(forward)
+        standard.puts("filtered samples = [1, 1, 1, -3]")
         return: 0

@@ -72,7 +72,7 @@ const char *color_type_str(enum spng_color_type color_type)
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_ctx_free`](../image.lm2#L65401):**
+**Call shape [`spng_ctx_free`](../image.lm2#L65400):**
 
 ```lm2
 image.libspng\spng_ctx_free(input_ctx)
@@ -80,7 +80,7 @@ image.libspng\spng_ctx_free(input_ctx)
 
 **C implementation:** [spng.c:4949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4949)
 
-Source: [spng.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-444) · [LMX adapter: image.lm2:65397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65397) · [example.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-59)
+Source: [spng.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-444) · [LMX adapter: image.lm2:65396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65396) · [example.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-59)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -122,7 +122,7 @@ spng_set_option(ctx, SPNG_ENCODE_TO_BUFFER, 1);
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_ctx_new`](../image.lm2#L64703):**
+**Call shape [`spng_ctx_new`](../image.lm2#L64702):**
 
 ```lm2
 image.libspng\spng_ctx_new(input_flags)
@@ -130,7 +130,7 @@ image.libspng\spng_ctx_new(input_flags)
 
 **C implementation:** [spng.c:4878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4878)
 
-Source: [spng.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-442) · [LMX adapter: image.lm2:64698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64698) · [example.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-14) · [spng.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-442) · [LMX adapter: image.lm2:64698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64698)
+Source: [spng.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-442) · [LMX adapter: image.lm2:64697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64697) · [example.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-14) · [spng.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-442) · [LMX adapter: image.lm2:64697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64697)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -149,16 +149,16 @@ MoreSystemsSpngDecode:
     return: int
     run:
         context :@image.libspng\spng_ctx image.libspng\spng_ctx_new(0)
-        Standard\assert(context != 0)
-        Standard\assert(image.libspng\spng_set_png_buffer(context @(SystemsFixtures\png[0]) length(SystemsFixtures\png)) = 0)
+        standard.assert(context != 0)
+        standard.assert(image.libspng\spng_set_png_buffer(context @(more_systems_media.SystemsFixtures\png[0]) length(more_systems_media.SystemsFixtures\png)) = 0)
         size :size_t 0
-        Standard\assert(image.libspng\spng_decoded_image_size(context SpngNative.SPNG_FMT_RGBA8() @size) = 0 && size = 8)
+        standard.assert(image.libspng\spng_decoded_image_size(context graphics_libspng.SPNG_FMT_RGBA8() @size) = 0 && size = 8)
         pixels :[8]uchar
         expected :[]uchar [255 0 0 255 0 255 0 128]
-        Standard\assert(image.libspng\spng_decode_image(context @pixels[0] 8 SpngNative.SPNG_FMT_RGBA8() 0) = 0)
-        Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
+        standard.assert(image.libspng\spng_decode_image(context @pixels[0] 8 graphics_libspng.SPNG_FMT_RGBA8() 0) = 0)
+        standard.assert(standard.memcmp(@pixels[0] @expected[0] 8) = 0)
         image.libspng\spng_ctx_free(context)
-        Standard\puts("libspng: 8 RGBA bytes decoded")
+        standard.puts("libspng: 8 RGBA bytes decoded")
         return: 0
 ```
 
@@ -185,7 +185,7 @@ SPNG_API spng_ctx * spng_ctx_new2 ( struct spng_alloc * alloc , int flags )
 
 **Native result:** `spng_ctx *`.
 
-**Call shape [`spng_ctx_new2`](../image.lm2#L65369):**
+**Call shape [`spng_ctx_new2`](../image.lm2#L65368):**
 
 ```lm2
 image.libspng\spng_ctx_new2(input_alloc input_flags)
@@ -193,7 +193,7 @@ image.libspng\spng_ctx_new2(input_alloc input_flags)
 
 **C implementation:** [spng.c:4891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4891)
 
-Source: [spng.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-443) · [LMX adapter: image.lm2:65362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65362) · [spng.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-443) · [LMX adapter: image.lm2:65362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65362)
+Source: [spng.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-443) · [LMX adapter: image.lm2:65361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65361) · [spng.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-443) · [LMX adapter: image.lm2:65361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65361)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -215,7 +215,7 @@ SPNG_API int spng_decode_chunks ( spng_ctx * ctx )
 
 **Native result:** `int`.
 
-**Call shape [`spng_decode_chunks`](../image.lm2#L65388):**
+**Call shape [`spng_decode_chunks`](../image.lm2#L65387):**
 
 ```lm2
 image.libspng\spng_decode_chunks(input_ctx)
@@ -223,7 +223,7 @@ image.libspng\spng_decode_chunks(input_ctx)
 
 **C implementation:** [spng.c:3608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3608)
 
-Source: [spng.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-471) · [LMX adapter: image.lm2:65383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65383)
+Source: [spng.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-471) · [LMX adapter: image.lm2:65382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65382)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -271,7 +271,7 @@ if(ret)
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_decode_image`](../image.lm2#L64881):**
+**Call shape [`spng_decode_image`](../image.lm2#L64880):**
 
 ```lm2
 image.libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
@@ -279,7 +279,7 @@ image.libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_fl
 
 **C implementation:** [spng.c:3618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3618)
 
-Source: [spng.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-465) · [LMX adapter: image.lm2:64868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64868) · [spng.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-466) · [LMX adapter: image.lm2:64868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64868) · [example.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-182) · [spng.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-466) · [LMX adapter: image.lm2:64868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64868)
+Source: [spng.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-465) · [LMX adapter: image.lm2:64867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64867) · [spng.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-466) · [LMX adapter: image.lm2:64867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64867) · [example.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-182) · [spng.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-466) · [LMX adapter: image.lm2:64867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64867)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -323,7 +323,7 @@ if(ret != SPNG_EOI)
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_decode_row`](../image.lm2#L64855):**
+**Call shape [`spng_decode_row`](../image.lm2#L64854):**
 
 ```lm2
 image.libspng\spng_decode_row(input_ctx input_out input_len)
@@ -331,7 +331,7 @@ image.libspng\spng_decode_row(input_ctx input_out input_len)
 
 **C implementation:** [spng.c:3551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3551)
 
-Source: [spng.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-470) · [LMX adapter: image.lm2:64846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64846) · [example.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-200) · [spng.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-470) · [LMX adapter: image.lm2:64846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64846)
+Source: [spng.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-470) · [LMX adapter: image.lm2:64845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64845) · [example.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-200) · [spng.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-470) · [LMX adapter: image.lm2:64845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64845)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -357,7 +357,7 @@ SPNG_API int spng_decode_scanline ( spng_ctx * ctx , void * out , size_t len )
 
 **Native result:** `int`.
 
-**Call shape [`spng_decode_scanline`](../image.lm2#L64863):**
+**Call shape [`spng_decode_scanline`](../image.lm2#L64862):**
 
 ```lm2
 image.libspng\spng_decode_scanline(input_ctx input_out input_len)
@@ -365,7 +365,7 @@ image.libspng\spng_decode_scanline(input_ctx input_out input_len)
 
 **C implementation:** [spng.c:3289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-3289)
 
-Source: [spng.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-468) · [LMX adapter: image.lm2:64846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64846) · [spng.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-469) · [LMX adapter: image.lm2:64846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64846) · [spng.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-469) · [LMX adapter: image.lm2:64846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64846)
+Source: [spng.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-468) · [LMX adapter: image.lm2:64845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64845) · [spng.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-469) · [LMX adapter: image.lm2:64845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64845) · [spng.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-469) · [LMX adapter: image.lm2:64845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64845)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -409,7 +409,7 @@ if(image == NULL) goto error;
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_decoded_image_size`](../image.lm2#L64829):**
+**Call shape [`spng_decoded_image_size`](../image.lm2#L64828):**
 
 ```lm2
 image.libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
@@ -417,7 +417,7 @@ image.libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
 
 **C implementation:** [spng.c:5360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5360)
 
-Source: [spng.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-463) · [LMX adapter: image.lm2:64820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64820) · [example.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-163) · [spng.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-463) · [LMX adapter: image.lm2:64820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64820)
+Source: [spng.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-463) · [LMX adapter: image.lm2:64819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64819) · [example.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-163) · [spng.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-463) · [LMX adapter: image.lm2:64819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64819)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -439,7 +439,7 @@ SPNG_API int spng_encode_chunks ( spng_ctx * ctx )
 
 **Native result:** `int`.
 
-**Call shape [`spng_encode_chunks`](../image.lm2#L65393):**
+**Call shape [`spng_encode_chunks`](../image.lm2#L65392):**
 
 ```lm2
 image.libspng\spng_encode_chunks(input_ctx)
@@ -447,7 +447,7 @@ image.libspng\spng_encode_chunks(input_ctx)
 
 **C implementation:** [spng.c:4703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4703)
 
-Source: [spng.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-482) · [LMX adapter: image.lm2:65383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65383)
+Source: [spng.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-482) · [LMX adapter: image.lm2:65382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65382)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -495,7 +495,7 @@ if(ret)
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_encode_image`](../image.lm2#L64762):**
+**Call shape [`spng_encode_image`](../image.lm2#L64761):**
 
 ```lm2
 image.libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
@@ -503,7 +503,7 @@ image.libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_fl
 
 **C implementation:** [spng.c:4737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4737)
 
-Source: [spng.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-476) · [LMX adapter: image.lm2:64749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64749) · [spng.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-477) · [LMX adapter: image.lm2:64749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64749) · [example.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-35) · [spng.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-477) · [LMX adapter: image.lm2:64749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64749)
+Source: [spng.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-476) · [LMX adapter: image.lm2:64748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64748) · [spng.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-477) · [LMX adapter: image.lm2:64748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64748) · [example.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-35) · [spng.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-477) · [LMX adapter: image.lm2:64748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64748)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -527,7 +527,7 @@ SPNG_API int spng_encode_row ( spng_ctx * ctx , const void * row , size_t len )
 
 **Native result:** `int`.
 
-**Call shape [`spng_encode_row`](../image.lm2#L64730):**
+**Call shape [`spng_encode_row`](../image.lm2#L64729):**
 
 ```lm2
 image.libspng\spng_encode_row(input_ctx input_row input_len)
@@ -535,7 +535,7 @@ image.libspng\spng_encode_row(input_ctx input_row input_len)
 
 **C implementation:** [spng.c:4694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4694)
 
-Source: [spng.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-481) · [LMX adapter: image.lm2:64721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64721) · [spng.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-481) · [LMX adapter: image.lm2:64721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64721)
+Source: [spng.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-481) · [LMX adapter: image.lm2:64720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64720) · [spng.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-481) · [LMX adapter: image.lm2:64720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64720)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -561,7 +561,7 @@ SPNG_API int spng_encode_scanline ( spng_ctx * ctx , const void * scanline , siz
 
 **Native result:** `int`.
 
-**Call shape [`spng_encode_scanline`](../image.lm2#L64744):**
+**Call shape [`spng_encode_scanline`](../image.lm2#L64743):**
 
 ```lm2
 image.libspng\spng_encode_scanline(input_ctx input_scanline input_len)
@@ -569,7 +569,7 @@ image.libspng\spng_encode_scanline(input_ctx input_scanline input_len)
 
 **C implementation:** [spng.c:4685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4685)
 
-Source: [spng.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-479) · [LMX adapter: image.lm2:64734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64734) · [spng.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-480) · [LMX adapter: image.lm2:64734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64734) · [spng.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-480) · [LMX adapter: image.lm2:64734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64734)
+Source: [spng.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-479) · [LMX adapter: image.lm2:64733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64733) · [spng.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-480) · [LMX adapter: image.lm2:64733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64733) · [spng.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-480) · [LMX adapter: image.lm2:64733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64733)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -592,7 +592,7 @@ SPNG_API int spng_get_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_bkgd`](../image.lm2#L64946):**
+**Call shape [`spng_get_bkgd`](../image.lm2#L64945):**
 
 ```lm2
 image.libspng\spng_get_bkgd(input_ctx input_bkgd)
@@ -611,7 +611,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [spng.c:5508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5508)
 
-Source: [spng.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-495) · [LMX adapter: image.lm2:64939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64939) · [spng.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-495) · [LMX adapter: image.lm2:64939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64939)
+Source: [spng.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-495) · [LMX adapter: image.lm2:64938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64938) · [spng.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-495) · [LMX adapter: image.lm2:64938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64938)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -634,7 +634,7 @@ SPNG_API int spng_get_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_chrm`](../image.lm2#L64964):**
+**Call shape [`spng_get_chrm`](../image.lm2#L64963):**
 
 ```lm2
 image.libspng\spng_get_chrm(input_ctx input_chrm)
@@ -642,7 +642,7 @@ image.libspng\spng_get_chrm(input_ctx input_chrm)
 
 **C implementation:** [spng.c:5403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5403)
 
-Source: [spng.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-487) · [LMX adapter: image.lm2:64957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64957) · [spng.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-487) · [LMX adapter: image.lm2:64957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64957)
+Source: [spng.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-487) · [LMX adapter: image.lm2:64956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64956) · [spng.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-487) · [LMX adapter: image.lm2:64956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64956)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -665,7 +665,7 @@ SPNG_API int spng_get_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_in
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_chrm_int`](../image.lm2#L64983):**
+**Call shape [`spng_get_chrm_int`](../image.lm2#L64982):**
 
 ```lm2
 image.libspng\spng_get_chrm_int(input_ctx input_chrm_int)
@@ -673,7 +673,7 @@ image.libspng\spng_get_chrm_int(input_ctx input_chrm_int)
 
 **C implementation:** [spng.c:5419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5419)
 
-Source: [spng.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-488) · [LMX adapter: image.lm2:64975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64975) · [spng.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-488) · [LMX adapter: image.lm2:64975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64975)
+Source: [spng.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-488) · [LMX adapter: image.lm2:64974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64974) · [spng.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-488) · [LMX adapter: image.lm2:64974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64974)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -697,7 +697,7 @@ SPNG_API int spng_get_chunk_limits ( spng_ctx * ctx , size_t * chunk_size , size
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_chunk_limits`](../image.lm2#L64920):**
+**Call shape [`spng_get_chunk_limits`](../image.lm2#L64919):**
 
 ```lm2
 image.libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
@@ -705,7 +705,7 @@ image.libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
 
 **C implementation:** [spng.c:5171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5171)
 
-Source: [spng.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-456) · [LMX adapter: image.lm2:64912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64912) · [spng.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-456) · [LMX adapter: image.lm2:64912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64912)
+Source: [spng.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-456) · [LMX adapter: image.lm2:64911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64911) · [spng.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-456) · [LMX adapter: image.lm2:64911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64911)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -728,7 +728,7 @@ SPNG_API int spng_get_exif ( spng_ctx * ctx , struct spng_exif * exif )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_exif`](../image.lm2#L65002):**
+**Call shape [`spng_get_exif`](../image.lm2#L65001):**
 
 ```lm2
 image.libspng\spng_get_exif(input_ctx input_exif)
@@ -736,7 +736,7 @@ image.libspng\spng_get_exif(input_ctx input_exif)
 
 **C implementation:** [spng.c:5595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5595)
 
-Source: [spng.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-504) · [LMX adapter: image.lm2:64995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64995) · [spng.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-504) · [LMX adapter: image.lm2:64995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64995)
+Source: [spng.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-504) · [LMX adapter: image.lm2:64994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64994) · [spng.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-504) · [LMX adapter: image.lm2:64994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64994)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -759,7 +759,7 @@ SPNG_API int spng_get_gama ( spng_ctx * ctx , double * gamma )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_gama`](../image.lm2#L64893):**
+**Call shape [`spng_get_gama`](../image.lm2#L64892):**
 
 ```lm2
 image.libspng\spng_get_gama(input_ctx input_gamma)
@@ -767,7 +767,7 @@ image.libspng\spng_get_gama(input_ctx input_gamma)
 
 **C implementation:** [spng.c:5428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5428)
 
-Source: [spng.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-489) · [LMX adapter: image.lm2:64886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64886) · [spng.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-489) · [LMX adapter: image.lm2:64886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64886)
+Source: [spng.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-489) · [LMX adapter: image.lm2:64885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64885) · [spng.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-489) · [LMX adapter: image.lm2:64885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64885)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -790,7 +790,7 @@ SPNG_API int spng_get_gama_int ( spng_ctx * ctx , uint32_t * gama_int )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_gama_int`](../image.lm2#L65282):**
+**Call shape [`spng_get_gama_int`](../image.lm2#L65281):**
 
 ```lm2
 image.libspng\spng_get_gama_int(input_ctx input_gama_int)
@@ -798,7 +798,7 @@ image.libspng\spng_get_gama_int(input_ctx input_gama_int)
 
 **C implementation:** [spng.c:5438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5438)
 
-Source: [spng.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-490) · [LMX adapter: image.lm2:65274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65274) · [spng.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-490) · [LMX adapter: image.lm2:65274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65274)
+Source: [spng.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-490) · [LMX adapter: image.lm2:65273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65273) · [spng.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-490) · [LMX adapter: image.lm2:65273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65273)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -821,7 +821,7 @@ SPNG_API int spng_get_hist ( spng_ctx * ctx , struct spng_hist * hist )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_hist`](../image.lm2#L65020):**
+**Call shape [`spng_get_hist`](../image.lm2#L65019):**
 
 ```lm2
 image.libspng\spng_get_hist(input_ctx input_hist)
@@ -829,7 +829,7 @@ image.libspng\spng_get_hist(input_ctx input_hist)
 
 **C implementation:** [spng.c:5517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5517)
 
-Source: [spng.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-496) · [LMX adapter: image.lm2:65013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65013) · [spng.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-496) · [LMX adapter: image.lm2:65013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65013)
+Source: [spng.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-496) · [LMX adapter: image.lm2:65012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65012) · [spng.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-496) · [LMX adapter: image.lm2:65012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65012)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -852,7 +852,7 @@ SPNG_API int spng_get_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_iccp`](../image.lm2#L65038):**
+**Call shape [`spng_get_iccp`](../image.lm2#L65037):**
 
 ```lm2
 image.libspng\spng_get_iccp(input_ctx input_iccp)
@@ -860,7 +860,7 @@ image.libspng\spng_get_iccp(input_ctx input_iccp)
 
 **C implementation:** [spng.c:5448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5448)
 
-Source: [spng.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-491) · [LMX adapter: image.lm2:65031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65031) · [spng.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-491) · [LMX adapter: image.lm2:65031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65031)
+Source: [spng.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-491) · [LMX adapter: image.lm2:65030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65030) · [spng.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-491) · [LMX adapter: image.lm2:65030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65030)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -903,7 +903,7 @@ if(ret)
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_get_ihdr`](../image.lm2#L65056):**
+**Call shape [`spng_get_ihdr`](../image.lm2#L65055):**
 
 ```lm2
 image.libspng\spng_get_ihdr(input_ctx input_ihdr)
@@ -911,7 +911,7 @@ image.libspng\spng_get_ihdr(input_ctx input_ihdr)
 
 **C implementation:** [spng.c:5373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5373)
 
-Source: [spng.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-484) · [LMX adapter: image.lm2:65049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65049) · [example.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-118) · [spng.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-484) · [LMX adapter: image.lm2:65049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65049)
+Source: [spng.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-484) · [LMX adapter: image.lm2:65048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65048) · [example.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-118) · [spng.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-484) · [LMX adapter: image.lm2:65048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65048)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -935,7 +935,7 @@ SPNG_API int spng_get_image_limits ( spng_ctx * ctx , uint32_t * width , uint32_
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_image_limits`](../image.lm2#L65295):**
+**Call shape [`spng_get_image_limits`](../image.lm2#L65294):**
 
 ```lm2
 image.libspng\spng_get_image_limits(input_ctx input_width input_height)
@@ -943,7 +943,7 @@ image.libspng\spng_get_image_limits(input_ctx input_width input_height)
 
 **C implementation:** [spng.c:5150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5150)
 
-Source: [spng.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-453) · [LMX adapter: image.lm2:65287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65287) · [spng.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-453) · [LMX adapter: image.lm2:65287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65287)
+Source: [spng.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-453) · [LMX adapter: image.lm2:65286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65286) · [spng.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-453) · [LMX adapter: image.lm2:65286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65286)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -968,7 +968,7 @@ SPNG_API int spng_get_offs ( spng_ctx * ctx , struct spng_offs * offs )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_offs`](../image.lm2#L65075):**
+**Call shape [`spng_get_offs`](../image.lm2#L65074):**
 
 ```lm2
 image.libspng\spng_get_offs(input_ctx input_offs)
@@ -976,7 +976,7 @@ image.libspng\spng_get_offs(input_ctx input_offs)
 
 **C implementation:** [spng.c:5586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5586)
 
-Source: [spng.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-502) · [LMX adapter: image.lm2:65067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65067) · [spng.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-503) · [LMX adapter: image.lm2:65067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65067) · [spng.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-503) · [LMX adapter: image.lm2:65067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65067)
+Source: [spng.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-502) · [LMX adapter: image.lm2:65066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65066) · [spng.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-503) · [LMX adapter: image.lm2:65066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65066) · [spng.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-503) · [LMX adapter: image.lm2:65066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65066)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1000,7 +1000,7 @@ SPNG_API int spng_get_option ( spng_ctx * ctx , enum spng_option option , int * 
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_option`](../image.lm2#L64802):**
+**Call shape [`spng_get_option`](../image.lm2#L64801):**
 
 ```lm2
 image.libspng\spng_get_option(input_ctx input_option input_value)
@@ -1008,7 +1008,7 @@ image.libspng\spng_get_option(input_ctx input_option input_value)
 
 **C implementation:** [spng.c:5285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5285)
 
-Source: [spng.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-461) · [LMX adapter: image.lm2:64793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64793) · [spng.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-461) · [LMX adapter: image.lm2:64793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64793)
+Source: [spng.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-461) · [LMX adapter: image.lm2:64792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64792) · [spng.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-461) · [LMX adapter: image.lm2:64792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64792)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1031,7 +1031,7 @@ SPNG_API int spng_get_phys ( spng_ctx * ctx , struct spng_phys * phys )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_phys`](../image.lm2#L65094):**
+**Call shape [`spng_get_phys`](../image.lm2#L65093):**
 
 ```lm2
 image.libspng\spng_get_phys(input_ctx input_phys)
@@ -1039,7 +1039,7 @@ image.libspng\spng_get_phys(input_ctx input_phys)
 
 **C implementation:** [spng.c:5526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5526)
 
-Source: [spng.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-497) · [LMX adapter: image.lm2:65087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65087) · [spng.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-497) · [LMX adapter: image.lm2:65087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65087)
+Source: [spng.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-497) · [LMX adapter: image.lm2:65086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65086) · [spng.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-497) · [LMX adapter: image.lm2:65086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65086)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1082,7 +1082,7 @@ if(ret && ret != SPNG_ECHUNKAVAIL)
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_get_plte`](../image.lm2#L65112):**
+**Call shape [`spng_get_plte`](../image.lm2#L65111):**
 
 ```lm2
 image.libspng\spng_get_plte(input_ctx input_plte)
@@ -1090,7 +1090,7 @@ image.libspng\spng_get_plte(input_ctx input_plte)
 
 **C implementation:** [spng.c:5385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5385)
 
-Source: [spng.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-485) · [LMX adapter: image.lm2:65105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65105) · [example.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-140) · [spng.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-485) · [LMX adapter: image.lm2:65105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65105)
+Source: [spng.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-485) · [LMX adapter: image.lm2:65104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65104) · [example.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-140) · [spng.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-485) · [LMX adapter: image.lm2:65104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65104)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1134,7 +1134,7 @@ if(png_buf == NULL)
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_get_png_buffer`](../image.lm2#L64907):**
+**Call shape [`spng_get_png_buffer`](../image.lm2#L64906):**
 
 ```lm2
 image.libspng\spng_get_png_buffer(input_ctx input_len input_error)
@@ -1142,7 +1142,7 @@ image.libspng\spng_get_png_buffer(input_ctx input_len input_error)
 
 **C implementation:** [spng.c:5113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5113)
 
-Source: [spng.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-450) · [LMX adapter: image.lm2:64898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64898) · [example.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-47) · [spng.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-450) · [LMX adapter: image.lm2:64898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64898)
+Source: [spng.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-450) · [LMX adapter: image.lm2:64897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64897) · [example.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-47) · [spng.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-450) · [LMX adapter: image.lm2:64897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64897)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1187,7 +1187,7 @@ if(ret != SPNG_EOI)
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_get_row_info`](../image.lm2#L65131):**
+**Call shape [`spng_get_row_info`](../image.lm2#L65130):**
 
 ```lm2
 image.libspng\spng_get_row_info(input_ctx input_row_info)
@@ -1195,7 +1195,7 @@ image.libspng\spng_get_row_info(input_ctx input_row_info)
 
 **C implementation:** [spng.c:4009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4009)
 
-Source: [spng.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-473) · [LMX adapter: image.lm2:65123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65123) · [spng.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-474) · [LMX adapter: image.lm2:65123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65123) · [example.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-197) · [spng.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-474) · [LMX adapter: image.lm2:65123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65123)
+Source: [spng.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-473) · [LMX adapter: image.lm2:65122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65122) · [spng.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-474) · [LMX adapter: image.lm2:65122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65122) · [example.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-197) · [spng.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-474) · [LMX adapter: image.lm2:65122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65122)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1218,7 +1218,7 @@ SPNG_API int spng_get_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_sbit`](../image.lm2#L65143):**
+**Call shape [`spng_get_sbit`](../image.lm2#L65142):**
 
 ```lm2
 image.libspng\spng_get_sbit(input_ctx input_sbit)
@@ -1226,7 +1226,7 @@ image.libspng\spng_get_sbit(input_ctx input_sbit)
 
 **C implementation:** [spng.c:5457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5457)
 
-Source: [spng.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-492) · [LMX adapter: image.lm2:65136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65136) · [spng.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-492) · [LMX adapter: image.lm2:65136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65136)
+Source: [spng.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-492) · [LMX adapter: image.lm2:65135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65135) · [spng.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-492) · [LMX adapter: image.lm2:65135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65135)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1250,7 +1250,7 @@ SPNG_API int spng_get_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_splt`](../image.lm2#L65163):**
+**Call shape [`spng_get_splt`](../image.lm2#L65162):**
 
 ```lm2
 image.libspng\spng_get_splt(input_ctx input_splt input_n_splt)
@@ -1258,7 +1258,7 @@ image.libspng\spng_get_splt(input_ctx input_splt input_n_splt)
 
 **C implementation:** [spng.c:5535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5535)
 
-Source: [spng.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-498) · [LMX adapter: image.lm2:65154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65154) · [spng.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-498) · [LMX adapter: image.lm2:65154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65154)
+Source: [spng.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-498) · [LMX adapter: image.lm2:65153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65153) · [spng.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-498) · [LMX adapter: image.lm2:65153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65153)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1281,7 +1281,7 @@ SPNG_API int spng_get_srgb ( spng_ctx * ctx , uint8_t * rendering_intent )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_srgb`](../image.lm2#L65307):**
+**Call shape [`spng_get_srgb`](../image.lm2#L65306):**
 
 ```lm2
 image.libspng\spng_get_srgb(input_ctx input_rendering_intent)
@@ -1289,7 +1289,7 @@ image.libspng\spng_get_srgb(input_ctx input_rendering_intent)
 
 **C implementation:** [spng.c:5466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5466)
 
-Source: [spng.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-493) · [LMX adapter: image.lm2:65300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65300) · [spng.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-493) · [LMX adapter: image.lm2:65300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65300)
+Source: [spng.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-493) · [LMX adapter: image.lm2:65299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65299) · [spng.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-493) · [LMX adapter: image.lm2:65299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65299)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1333,7 +1333,7 @@ if(ret == SPNG_ECHUNKAVAIL) /* No text chunks in file */
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_get_text`](../image.lm2#L65191):**
+**Call shape [`spng_get_text`](../image.lm2#L65190):**
 
 ```lm2
 image.libspng\spng_get_text(input_ctx input_text input_n_text)
@@ -1341,7 +1341,7 @@ image.libspng\spng_get_text(input_ctx input_text input_n_text)
 
 **C implementation:** [spng.c:5476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5476)
 
-Source: [spng.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-494) · [LMX adapter: image.lm2:65182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65182) · [example.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-217) · [spng.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-494) · [LMX adapter: image.lm2:65182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65182)
+Source: [spng.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-494) · [LMX adapter: image.lm2:65181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65181) · [example.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-217) · [spng.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-494) · [LMX adapter: image.lm2:65181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65181)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1364,7 +1364,7 @@ SPNG_API int spng_get_time ( spng_ctx * ctx , struct spng_time * time )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_time`](../image.lm2#L65217):**
+**Call shape [`spng_get_time`](../image.lm2#L65216):**
 
 ```lm2
 image.libspng\spng_get_time(input_ctx input_time)
@@ -1372,7 +1372,7 @@ image.libspng\spng_get_time(input_ctx input_time)
 
 **C implementation:** [spng.c:5556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5556)
 
-Source: [spng.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-499) · [LMX adapter: image.lm2:65210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65210) · [spng.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-499) · [LMX adapter: image.lm2:65210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65210)
+Source: [spng.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-499) · [LMX adapter: image.lm2:65209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65209) · [spng.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-499) · [LMX adapter: image.lm2:65209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65209)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1395,7 +1395,7 @@ SPNG_API int spng_get_trns ( spng_ctx * ctx , struct spng_trns * trns )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_trns`](../image.lm2#L65235):**
+**Call shape [`spng_get_trns`](../image.lm2#L65234):**
 
 ```lm2
 image.libspng\spng_get_trns(input_ctx input_trns)
@@ -1403,7 +1403,7 @@ image.libspng\spng_get_trns(input_ctx input_trns)
 
 **C implementation:** [spng.c:5394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5394)
 
-Source: [spng.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-486) · [LMX adapter: image.lm2:65228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65228) · [spng.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-486) · [LMX adapter: image.lm2:65228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65228)
+Source: [spng.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-486) · [LMX adapter: image.lm2:65227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65227) · [spng.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-486) · [LMX adapter: image.lm2:65227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65227)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1427,7 +1427,7 @@ SPNG_API int spng_get_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chun
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_unknown_chunks`](../image.lm2#L65255):**
+**Call shape [`spng_get_unknown_chunks`](../image.lm2#L65254):**
 
 ```lm2
 image.libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
@@ -1435,7 +1435,7 @@ image.libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
 
 **C implementation:** [spng.c:5565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5565)
 
-Source: [spng.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-500) · [LMX adapter: image.lm2:65246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65246) · [spng.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-500) · [LMX adapter: image.lm2:65246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65246)
+Source: [spng.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-500) · [LMX adapter: image.lm2:65245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65245) · [spng.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-500) · [LMX adapter: image.lm2:65245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65245)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1458,7 +1458,7 @@ SPNG_API int spng_set_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_bkgd`](../image.lm2#L64952):**
+**Call shape [`spng_set_bkgd`](../image.lm2#L64951):**
 
 ```lm2
 image.libspng\spng_set_bkgd(input_ctx input_bkgd)
@@ -1466,7 +1466,7 @@ image.libspng\spng_set_bkgd(input_ctx input_bkgd)
 
 **C implementation:** [spng.c:5870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5870)
 
-Source: [spng.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-518) · [LMX adapter: image.lm2:64939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64939) · [spng.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-518) · [LMX adapter: image.lm2:64939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64939)
+Source: [spng.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-518) · [LMX adapter: image.lm2:64938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64938) · [spng.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-518) · [LMX adapter: image.lm2:64938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64938)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1489,7 +1489,7 @@ SPNG_API int spng_set_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_chrm`](../image.lm2#L64970):**
+**Call shape [`spng_set_chrm`](../image.lm2#L64969):**
 
 ```lm2
 image.libspng\spng_set_chrm(input_ctx input_chrm)
@@ -1497,7 +1497,7 @@ image.libspng\spng_set_chrm(input_ctx input_chrm)
 
 **C implementation:** [spng.c:5671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5671)
 
-Source: [spng.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-510) · [LMX adapter: image.lm2:64957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64957) · [spng.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-510) · [LMX adapter: image.lm2:64957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64957)
+Source: [spng.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-510) · [LMX adapter: image.lm2:64956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64956) · [spng.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-510) · [LMX adapter: image.lm2:64956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64956)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1520,7 +1520,7 @@ SPNG_API int spng_set_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_in
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_chrm_int`](../image.lm2#L64990):**
+**Call shape [`spng_set_chrm_int`](../image.lm2#L64989):**
 
 ```lm2
 image.libspng\spng_set_chrm_int(input_ctx input_chrm_int)
@@ -1528,7 +1528,7 @@ image.libspng\spng_set_chrm_int(input_ctx input_chrm_int)
 
 **C implementation:** [spng.c:5696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5696)
 
-Source: [spng.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-511) · [LMX adapter: image.lm2:64975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64975) · [spng.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-511) · [LMX adapter: image.lm2:64975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64975)
+Source: [spng.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-511) · [LMX adapter: image.lm2:64974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64974) · [spng.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-511) · [LMX adapter: image.lm2:64974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64974)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1572,7 +1572,7 @@ ret = spng_get_ihdr(ctx, &ihdr);
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_set_chunk_limits`](../image.lm2#L65320):**
+**Call shape [`spng_set_chunk_limits`](../image.lm2#L65319):**
 
 ```lm2
 image.libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
@@ -1580,7 +1580,7 @@ image.libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
 
 **C implementation:** [spng.c:5160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5160)
 
-Source: [spng.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-455) · [LMX adapter: image.lm2:65312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65312) · [example.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-112) · [spng.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-455) · [LMX adapter: image.lm2:65312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65312)
+Source: [spng.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-455) · [LMX adapter: image.lm2:65311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65311) · [example.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-112) · [spng.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-455) · [LMX adapter: image.lm2:65311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65311)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1624,7 +1624,7 @@ spng_set_chunk_limits(ctx, limit, limit);
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_set_crc_action`](../image.lm2#L64815):**
+**Call shape [`spng_set_crc_action`](../image.lm2#L64814):**
 
 ```lm2
 image.libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
@@ -1632,7 +1632,7 @@ image.libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
 
 **C implementation:** [spng.c:5182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5182)
 
-Source: [spng.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-458) · [LMX adapter: image.lm2:64807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64807) · [example.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-107) · [spng.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-458) · [LMX adapter: image.lm2:64807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64807)
+Source: [spng.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-458) · [LMX adapter: image.lm2:64806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64806) · [example.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-107) · [spng.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-458) · [LMX adapter: image.lm2:64806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64806)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1655,7 +1655,7 @@ SPNG_API int spng_set_exif ( spng_ctx * ctx , struct spng_exif * exif )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_exif`](../image.lm2#L65008):**
+**Call shape [`spng_set_exif`](../image.lm2#L65007):**
 
 ```lm2
 image.libspng\spng_set_exif(input_ctx input_exif)
@@ -1663,7 +1663,7 @@ image.libspng\spng_set_exif(input_ctx input_exif)
 
 **C implementation:** [spng.c:6025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6025)
 
-Source: [spng.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-527) · [LMX adapter: image.lm2:64995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64995) · [spng.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-527) · [LMX adapter: image.lm2:64995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64995)
+Source: [spng.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-527) · [LMX adapter: image.lm2:64994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64994) · [spng.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-527) · [LMX adapter: image.lm2:64994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64994)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1686,7 +1686,7 @@ SPNG_API int spng_set_gama ( spng_ctx * ctx , double gamma )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_gama`](../image.lm2#L64774):**
+**Call shape [`spng_set_gama`](../image.lm2#L64773):**
 
 ```lm2
 image.libspng\spng_set_gama(input_ctx input_gamma)
@@ -1694,7 +1694,7 @@ image.libspng\spng_set_gama(input_ctx input_gamma)
 
 **C implementation:** [spng.c:5710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5710)
 
-Source: [spng.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-512) · [LMX adapter: image.lm2:64767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64767) · [spng.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-512) · [LMX adapter: image.lm2:64767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64767)
+Source: [spng.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-512) · [LMX adapter: image.lm2:64766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64766) · [spng.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-512) · [LMX adapter: image.lm2:64766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64766)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1717,7 +1717,7 @@ SPNG_API int spng_set_gama_int ( spng_ctx * ctx , uint32_t gamma )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_gama_int`](../image.lm2#L65332):**
+**Call shape [`spng_set_gama_int`](../image.lm2#L65331):**
 
 ```lm2
 image.libspng\spng_set_gama_int(input_ctx input_gamma)
@@ -1725,7 +1725,7 @@ image.libspng\spng_set_gama_int(input_ctx input_gamma)
 
 **C implementation:** [spng.c:5727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5727)
 
-Source: [spng.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-513) · [LMX adapter: image.lm2:65325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65325) · [spng.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-513) · [LMX adapter: image.lm2:65325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65325)
+Source: [spng.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-513) · [LMX adapter: image.lm2:65324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65324) · [spng.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-513) · [LMX adapter: image.lm2:65324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65324)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1748,7 +1748,7 @@ SPNG_API int spng_set_hist ( spng_ctx * ctx , struct spng_hist * hist )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_hist`](../image.lm2#L65026):**
+**Call shape [`spng_set_hist`](../image.lm2#L65025):**
 
 ```lm2
 image.libspng\spng_set_hist(input_ctx input_hist)
@@ -1756,7 +1756,7 @@ image.libspng\spng_set_hist(input_ctx input_hist)
 
 **C implementation:** [spng.c:5900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5900)
 
-Source: [spng.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-519) · [LMX adapter: image.lm2:65013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65013) · [spng.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-519) · [LMX adapter: image.lm2:65013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65013)
+Source: [spng.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-519) · [LMX adapter: image.lm2:65012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65012) · [spng.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-519) · [LMX adapter: image.lm2:65012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65012)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1779,7 +1779,7 @@ SPNG_API int spng_set_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_iccp`](../image.lm2#L65044):**
+**Call shape [`spng_set_iccp`](../image.lm2#L65043):**
 
 ```lm2
 image.libspng\spng_set_iccp(input_ctx input_iccp)
@@ -1787,7 +1787,7 @@ image.libspng\spng_set_iccp(input_ctx input_iccp)
 
 **C implementation:** [spng.c:5742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5742)
 
-Source: [spng.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-514) · [LMX adapter: image.lm2:65031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65031) · [spng.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-514) · [LMX adapter: image.lm2:65031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65031)
+Source: [spng.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-514) · [LMX adapter: image.lm2:65030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65030) · [spng.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-514) · [LMX adapter: image.lm2:65030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65030)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1830,7 +1830,7 @@ ret = spng_encode_image(ctx, image, length, fmt, SPNG_ENCODE_FINALIZE);
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_set_ihdr`](../image.lm2#L65062):**
+**Call shape [`spng_set_ihdr`](../image.lm2#L65061):**
 
 ```lm2
 image.libspng\spng_set_ihdr(input_ctx input_ihdr)
@@ -1838,7 +1838,7 @@ image.libspng\spng_set_ihdr(input_ctx input_ihdr)
 
 **C implementation:** [spng.c:5604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5604)
 
-Source: [spng.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-507) · [LMX adapter: image.lm2:65049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65049) · [example.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-28) · [spng.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-507) · [LMX adapter: image.lm2:65049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65049)
+Source: [spng.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-507) · [LMX adapter: image.lm2:65048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65048) · [example.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-28) · [spng.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-507) · [LMX adapter: image.lm2:65048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65048)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1862,7 +1862,7 @@ SPNG_API int spng_set_image_limits ( spng_ctx * ctx , uint32_t width , uint32_t 
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_image_limits`](../image.lm2#L65345):**
+**Call shape [`spng_set_image_limits`](../image.lm2#L65344):**
 
 ```lm2
 image.libspng\spng_set_image_limits(input_ctx input_width input_height)
@@ -1870,7 +1870,7 @@ image.libspng\spng_set_image_limits(input_ctx input_width input_height)
 
 **C implementation:** [spng.c:5138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5138)
 
-Source: [spng.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-452) · [LMX adapter: image.lm2:65337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65337) · [spng.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-452) · [LMX adapter: image.lm2:65337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65337)
+Source: [spng.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-452) · [LMX adapter: image.lm2:65336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65336) · [spng.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-452) · [LMX adapter: image.lm2:65336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65336)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1895,7 +1895,7 @@ SPNG_API int spng_set_offs ( spng_ctx * ctx , struct spng_offs * offs )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_offs`](../image.lm2#L65082):**
+**Call shape [`spng_set_offs`](../image.lm2#L65081):**
 
 ```lm2
 image.libspng\spng_set_offs(input_ctx input_offs)
@@ -1903,7 +1903,7 @@ image.libspng\spng_set_offs(input_ctx input_offs)
 
 **C implementation:** [spng.c:6011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6011)
 
-Source: [spng.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-525) · [LMX adapter: image.lm2:65067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65067) · [spng.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-526) · [LMX adapter: image.lm2:65067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65067) · [spng.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-526) · [LMX adapter: image.lm2:65067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65067)
+Source: [spng.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-525) · [LMX adapter: image.lm2:65066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65066) · [spng.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-526) · [LMX adapter: image.lm2:65066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65066) · [spng.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-526) · [LMX adapter: image.lm2:65066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65066)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1947,7 +1947,7 @@ ihdr.color_type = color_type;
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_set_option`](../image.lm2#L64788):**
+**Call shape [`spng_set_option`](../image.lm2#L64787):**
 
 ```lm2
 image.libspng\spng_set_option(input_ctx input_option input_value)
@@ -1955,7 +1955,7 @@ image.libspng\spng_set_option(input_ctx input_option input_value)
 
 **C implementation:** [spng.c:5198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5198)
 
-Source: [spng.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-460) · [LMX adapter: image.lm2:64779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64779) · [example.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-17) · [spng.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-460) · [LMX adapter: image.lm2:64779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64779)
+Source: [spng.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-460) · [LMX adapter: image.lm2:64778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64778) · [example.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-17) · [spng.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-460) · [LMX adapter: image.lm2:64778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64778)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -1978,7 +1978,7 @@ SPNG_API int spng_set_phys ( spng_ctx * ctx , struct spng_phys * phys )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_phys`](../image.lm2#L65100):**
+**Call shape [`spng_set_phys`](../image.lm2#L65099):**
 
 ```lm2
 image.libspng\spng_set_phys(input_ctx input_phys)
@@ -1986,7 +1986,7 @@ image.libspng\spng_set_phys(input_ctx input_phys)
 
 **C implementation:** [spng.c:5914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5914)
 
-Source: [spng.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-520) · [LMX adapter: image.lm2:65087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65087) · [spng.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-520) · [LMX adapter: image.lm2:65087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65087)
+Source: [spng.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-520) · [LMX adapter: image.lm2:65086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65086) · [spng.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-520) · [LMX adapter: image.lm2:65086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65086)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2009,7 +2009,7 @@ SPNG_API int spng_set_plte ( spng_ctx * ctx , struct spng_plte * plte )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_plte`](../image.lm2#L65118):**
+**Call shape [`spng_set_plte`](../image.lm2#L65117):**
 
 ```lm2
 image.libspng\spng_set_plte(input_ctx input_plte)
@@ -2017,7 +2017,7 @@ image.libspng\spng_set_plte(input_ctx input_plte)
 
 **C implementation:** [spng.c:5621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5621)
 
-Source: [spng.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-508) · [LMX adapter: image.lm2:65105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65105) · [spng.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-508) · [LMX adapter: image.lm2:65105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65105)
+Source: [spng.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-508) · [LMX adapter: image.lm2:65104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65104) · [spng.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-508) · [LMX adapter: image.lm2:65104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65104)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2041,7 +2041,7 @@ SPNG_API int spng_set_png_buffer ( spng_ctx * ctx , const void * buf , size_t si
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_png_buffer`](../image.lm2#L64717):**
+**Call shape [`spng_set_png_buffer`](../image.lm2#L64716):**
 
 ```lm2
 image.libspng\spng_set_png_buffer(input_ctx input_buf input_size)
@@ -2049,7 +2049,7 @@ image.libspng\spng_set_png_buffer(input_ctx input_buf input_size)
 
 **C implementation:** [spng.c:5048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5048)
 
-Source: [spng.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-446) · [LMX adapter: image.lm2:64708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64708) · [spng.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-446) · [LMX adapter: image.lm2:64708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64708)
+Source: [spng.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-446) · [LMX adapter: image.lm2:64707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64707) · [spng.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-446) · [LMX adapter: image.lm2:64707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64707)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2092,7 +2092,7 @@ if(ret)
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_set_png_file`](../image.lm2#L64841):**
+**Call shape [`spng_set_png_file`](../image.lm2#L64840):**
 
 ```lm2
 image.libspng\spng_set_png_file(input_ctx input_file)
@@ -2100,7 +2100,7 @@ image.libspng\spng_set_png_file(input_ctx input_file)
 
 **C implementation:** [spng.c:5104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5104)
 
-Source: [spng.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-448) · [LMX adapter: image.lm2:64834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64834) · [example.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-115)
+Source: [spng.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-448) · [LMX adapter: image.lm2:64833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64833) · [example.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-115)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2124,7 +2124,7 @@ SPNG_API int spng_set_png_stream ( spng_ctx * ctx , spng_rw_fn * rw_func , void 
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_png_stream`](../image.lm2#L64934):**
+**Call shape [`spng_set_png_stream`](../image.lm2#L64933):**
 
 ```lm2
 image.libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
@@ -2132,7 +2132,7 @@ image.libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
 
 **C implementation:** [spng.c:5068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5068)
 
-Source: [spng.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-447) · [LMX adapter: image.lm2:64925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64925) · [spng.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-447) · [LMX adapter: image.lm2:64925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64925)
+Source: [spng.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-447) · [LMX adapter: image.lm2:64924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64924) · [spng.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-447) · [LMX adapter: image.lm2:64924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64924)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2155,7 +2155,7 @@ SPNG_API int spng_set_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_sbit`](../image.lm2#L65149):**
+**Call shape [`spng_set_sbit`](../image.lm2#L65148):**
 
 ```lm2
 image.libspng\spng_set_sbit(input_ctx input_sbit)
@@ -2163,7 +2163,7 @@ image.libspng\spng_set_sbit(input_ctx input_sbit)
 
 **C implementation:** [spng.c:5760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5760)
 
-Source: [spng.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-515) · [LMX adapter: image.lm2:65136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65136) · [spng.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-515) · [LMX adapter: image.lm2:65136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65136)
+Source: [spng.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-515) · [LMX adapter: image.lm2:65135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65135) · [spng.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-515) · [LMX adapter: image.lm2:65135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65135)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2187,7 +2187,7 @@ SPNG_API int spng_set_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_splt`](../image.lm2#L65177):**
+**Call shape [`spng_set_splt`](../image.lm2#L65176):**
 
 ```lm2
 image.libspng\spng_set_splt(input_ctx input_splt input_n_splt)
@@ -2195,7 +2195,7 @@ image.libspng\spng_set_splt(input_ctx input_splt input_n_splt)
 
 **C implementation:** [spng.c:5928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5928)
 
-Source: [spng.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-521) · [LMX adapter: image.lm2:65168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65168) · [spng.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-521) · [LMX adapter: image.lm2:65168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65168)
+Source: [spng.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-521) · [LMX adapter: image.lm2:65167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65167) · [spng.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-521) · [LMX adapter: image.lm2:65167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65167)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2218,7 +2218,7 @@ SPNG_API int spng_set_srgb ( spng_ctx * ctx , uint8_t rendering_intent )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_srgb`](../image.lm2#L65357):**
+**Call shape [`spng_set_srgb`](../image.lm2#L65356):**
 
 ```lm2
 image.libspng\spng_set_srgb(input_ctx input_rendering_intent)
@@ -2226,7 +2226,7 @@ image.libspng\spng_set_srgb(input_ctx input_rendering_intent)
 
 **C implementation:** [spng.c:5776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5776)
 
-Source: [spng.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-516) · [LMX adapter: image.lm2:65350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65350) · [spng.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-516) · [LMX adapter: image.lm2:65350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65350)
+Source: [spng.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-516) · [LMX adapter: image.lm2:65349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65349) · [spng.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-516) · [LMX adapter: image.lm2:65349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65349)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2250,7 +2250,7 @@ SPNG_API int spng_set_text ( spng_ctx * ctx , struct spng_text * text , uint32_t
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_text`](../image.lm2#L65205):**
+**Call shape [`spng_set_text`](../image.lm2#L65204):**
 
 ```lm2
 image.libspng\spng_set_text(input_ctx input_text input_n_text)
@@ -2258,7 +2258,7 @@ image.libspng\spng_set_text(input_ctx input_text input_n_text)
 
 **C implementation:** [spng.c:5790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5790)
 
-Source: [spng.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-517) · [LMX adapter: image.lm2:65196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65196) · [spng.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-517) · [LMX adapter: image.lm2:65196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65196)
+Source: [spng.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-517) · [LMX adapter: image.lm2:65195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65195) · [spng.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-517) · [LMX adapter: image.lm2:65195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65195)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2281,7 +2281,7 @@ SPNG_API int spng_set_time ( spng_ctx * ctx , struct spng_time * time )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_time`](../image.lm2#L65223):**
+**Call shape [`spng_set_time`](../image.lm2#L65222):**
 
 ```lm2
 image.libspng\spng_set_time(input_ctx input_time)
@@ -2289,7 +2289,7 @@ image.libspng\spng_set_time(input_ctx input_time)
 
 **C implementation:** [spng.c:5958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5958)
 
-Source: [spng.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-522) · [LMX adapter: image.lm2:65210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65210) · [spng.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-522) · [LMX adapter: image.lm2:65210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65210)
+Source: [spng.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-522) · [LMX adapter: image.lm2:65209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65209) · [spng.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-522) · [LMX adapter: image.lm2:65209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65209)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2312,7 +2312,7 @@ SPNG_API int spng_set_trns ( spng_ctx * ctx , struct spng_trns * trns )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_trns`](../image.lm2#L65241):**
+**Call shape [`spng_set_trns`](../image.lm2#L65240):**
 
 ```lm2
 image.libspng\spng_set_trns(input_ctx input_trns)
@@ -2320,7 +2320,7 @@ image.libspng\spng_set_trns(input_ctx input_trns)
 
 **C implementation:** [spng.c:5639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5639)
 
-Source: [spng.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-509) · [LMX adapter: image.lm2:65228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65228) · [spng.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-509) · [LMX adapter: image.lm2:65228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65228)
+Source: [spng.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-509) · [LMX adapter: image.lm2:65227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65227) · [spng.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-509) · [LMX adapter: image.lm2:65227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65227)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2344,7 +2344,7 @@ SPNG_API int spng_set_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chun
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_unknown_chunks`](../image.lm2#L65269):**
+**Call shape [`spng_set_unknown_chunks`](../image.lm2#L65268):**
 
 ```lm2
 image.libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
@@ -2352,7 +2352,7 @@ image.libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
 
 **C implementation:** [spng.c:5972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5972)
 
-Source: [spng.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-523) · [LMX adapter: image.lm2:65260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65260) · [spng.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-523) · [LMX adapter: image.lm2:65260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65260)
+Source: [spng.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-523) · [LMX adapter: image.lm2:65259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65259) · [spng.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-523) · [LMX adapter: image.lm2:65259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65259)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2394,7 +2394,7 @@ void *png_buf = NULL;
 
 Supply a PNG image. Example license — BSD-2-Clause.
 
-**Call shape [`spng_strerror`](../image.lm2#L64694):**
+**Call shape [`spng_strerror`](../image.lm2#L64693):**
 
 ```lm2
 image.libspng\spng_strerror(input_err)
@@ -2414,7 +2414,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [spng.c:6041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6041)
 
-Source: [spng.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-530) · [LMX adapter: image.lm2:64689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64689) · [example.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-39) · [spng.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-530) · [LMX adapter: image.lm2:64689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64689)
+Source: [spng.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-530) · [LMX adapter: image.lm2:64688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64688) · [example.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibspng%2Fexamples%2Fexample.c&lang=en#line-39) · [spng.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-530) · [LMX adapter: image.lm2:64688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64688)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
@@ -2434,7 +2434,7 @@ SPNG_API const char * spng_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`spng_version_string`](../image.lm2#L65378):**
+**Call shape [`spng_version_string`](../image.lm2#L65377):**
 
 ```lm2
 image.libspng\spng_version_string()
@@ -2442,6 +2442,6 @@ image.libspng\spng_version_string()
 
 **C implementation:** [spng.c:6137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6137)
 
-Source: [spng.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-531) · [LMX adapter: image.lm2:65373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65373)
+Source: [spng.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-531) · [LMX adapter: image.lm2:65372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65372)
 
 [Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)

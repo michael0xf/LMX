@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_cute_aseprite.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image.sprite](../bindings/image.lm2#L73390).
+Адаптеры: [image.sprite](../bindings/image.lm2#L73389).
 
 Версия: `1.04`.
 Записей: **40**; кандидатов вызова: **3**; scalar prototypes: **0**.

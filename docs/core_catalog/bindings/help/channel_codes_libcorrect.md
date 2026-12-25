@@ -57,7 +57,7 @@ int chainback_viterbi27 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi27`](../code.lm2#L169):**
+**Call shape [`chainback_viterbi27`](../code.lm2#L168):**
 
 ```lm2
 code.channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -65,7 +65,7 @@ code.channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_deco
 
 **C implementation:** [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179)
 
-Source: [fec_shim.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-43) · [LMX adapter: code.lm2:158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-158) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
+Source: [fec_shim.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-43) · [LMX adapter: code.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-157) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -90,7 +90,7 @@ int chainback_viterbi29 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi29`](../code.lm2#L178):**
+**Call shape [`chainback_viterbi29`](../code.lm2#L177):**
 
 ```lm2
 code.channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -98,7 +98,7 @@ code.channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_deco
 
 **C implementation:** [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203)
 
-Source: [fec_shim.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-49) · [LMX adapter: code.lm2:158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-158) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
+Source: [fec_shim.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-49) · [LMX adapter: code.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-157) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -123,7 +123,7 @@ int chainback_viterbi39 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi39`](../code.lm2#L187):**
+**Call shape [`chainback_viterbi39`](../code.lm2#L186):**
 
 ```lm2
 code.channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -131,7 +131,7 @@ code.channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_deco
 
 **C implementation:** [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227)
 
-Source: [fec_shim.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-55) · [LMX adapter: code.lm2:158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-158) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
+Source: [fec_shim.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-55) · [LMX adapter: code.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-157) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -156,7 +156,7 @@ int chainback_viterbi615 ( void * vit , unsigned char * decoded , unsigned int n
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi615`](../code.lm2#L196):**
+**Call shape [`chainback_viterbi615`](../code.lm2#L195):**
 
 ```lm2
 code.channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -164,7 +164,7 @@ code.channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_dec
 
 **C implementation:** [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
-Source: [fec_shim.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-61) · [LMX adapter: code.lm2:158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-158) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
+Source: [fec_shim.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-61) · [LMX adapter: code.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-157) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -190,7 +190,7 @@ correct_convolutional * correct_convolutional_create ( size_t inv_rate , size_t 
 
 **Native result:** `correct_convolutional *`.
 
-**Call shape [`correct_convolutional_create`](../code.lm2#L421):**
+**Call shape [`correct_convolutional_create`](../code.lm2#L420):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
@@ -205,7 +205,7 @@ If this call is successful, it returns a non-NULL pointer.
 
 **C implementation:** [convolutional.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=en#line-34)
 
-Source: [correct.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-36) · [LMX adapter: code.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-409) · [correct.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-44) · [LMX adapter: code.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-409)
+Source: [correct.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-36) · [LMX adapter: code.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-408) · [correct.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-44) · [LMX adapter: code.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-408)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -232,7 +232,7 @@ ssize_t correct_convolutional_decode ( correct_convolutional * conv , const uint
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_decode`](../code.lm2#L218):**
+**Call shape [`correct_convolutional_decode`](../code.lm2#L217):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -263,7 +263,7 @@ hard decoder
 
 **C implementation:** [decode.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-294)
 
-Source: [decode.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-292) · [correct.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-76) · [LMX adapter: code.lm2:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-201) · [correct.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-99) · [LMX adapter: code.lm2:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-201)
+Source: [decode.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-292) · [correct.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-76) · [LMX adapter: code.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-200) · [correct.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-99) · [LMX adapter: code.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-200)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -290,7 +290,7 @@ ssize_t correct_convolutional_decode_soft ( correct_convolutional * conv , const
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_decode_soft`](../code.lm2#L259):**
+**Call shape [`correct_convolutional_decode_soft`](../code.lm2#L258):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -318,7 +318,7 @@ it fails, it returns -1.
 
 **C implementation:** [decode.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-309)
 
-Source: [correct.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-102) · [LMX adapter: code.lm2:242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-242) · [correct.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-123) · [LMX adapter: code.lm2:242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-242)
+Source: [correct.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-102) · [LMX adapter: code.lm2:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-241) · [correct.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-123) · [LMX adapter: code.lm2:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-241)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -340,7 +340,7 @@ void correct_convolutional_destroy ( correct_convolutional * conv )
 
 **Native result:** `void`.
 
-**Call shape [`correct_convolutional_destroy`](../code.lm2#L498):**
+**Call shape [`correct_convolutional_destroy`](../code.lm2#L497):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_destroy(input_conv)
@@ -348,7 +348,7 @@ code.channel\libcorrect\correct_convolutional_destroy(input_conv)
 
 **C implementation:** [convolutional.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=en#line-56)
 
-Source: [correct.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-47) · [LMX adapter: code.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-491) · [correct.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-51) · [LMX adapter: code.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-491)
+Source: [correct.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-47) · [LMX adapter: code.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-490) · [correct.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-51) · [LMX adapter: code.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-490)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -375,7 +375,7 @@ size_t correct_convolutional_encode ( correct_convolutional * conv , const uint8
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_encode`](../code.lm2#L237):**
+**Call shape [`correct_convolutional_encode`](../code.lm2#L236):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
@@ -398,7 +398,7 @@ assume that encoded length is long enough?
 
 **C implementation:** [encode.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-14)
 
-Source: [encode.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-9) · [correct.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-62) · [LMX adapter: code.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-222) · [correct.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-73) · [LMX adapter: code.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-222)
+Source: [encode.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-9) · [correct.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-62) · [LMX adapter: code.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-221) · [correct.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-73) · [LMX adapter: code.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-221)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -423,7 +423,7 @@ size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t 
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_encode_len`](../code.lm2#L275):**
+**Call shape [`correct_convolutional_encode_len`](../code.lm2#L274):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
@@ -443,7 +443,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [encode.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-3)
 
-Source: [correct.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-53) · [LMX adapter: code.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-264) · [correct.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-60) · [LMX adapter: code.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-264)
+Source: [correct.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-53) · [LMX adapter: code.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-263) · [correct.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-60) · [LMX adapter: code.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-263)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -469,13 +469,13 @@ correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , siz
 
 **Native result:** `correct_convolutional_sse *`.
 
-**Call shape [`correct_convolutional_sse_create`](../code.lm2#L436):**
+**Call shape [`correct_convolutional_sse_create`](../code.lm2#L435):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
 ```
 
-Source: [correct-sse.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-8) · [LMX adapter: code.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-425) · [correct-sse.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-13) · [LMX adapter: code.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-425)
+Source: [correct-sse.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-8) · [LMX adapter: code.lm2:424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-424) · [correct-sse.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-13) · [LMX adapter: code.lm2:424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-424)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -500,13 +500,13 @@ ssize_t correct_convolutional_sse_decode ( correct_convolutional_sse * conv , co
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_sse_decode`](../code.lm2#L293):**
+**Call shape [`correct_convolutional_sse_decode`](../code.lm2#L292):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
-Source: [correct-sse.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-23) · [LMX adapter: code.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-280)
+Source: [correct-sse.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-23) · [LMX adapter: code.lm2:279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-279)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -531,13 +531,13 @@ ssize_t correct_convolutional_sse_decode_soft ( correct_convolutional_sse * conv
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_sse_decode_soft`](../code.lm2#L328):**
+**Call shape [`correct_convolutional_sse_decode_soft`](../code.lm2#L327):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
-Source: [correct-sse.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-26) · [LMX adapter: code.lm2:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-314)
+Source: [correct-sse.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-26) · [LMX adapter: code.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-313)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -557,13 +557,13 @@ void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
 
 **Native result:** `void`.
 
-**Call shape [`correct_convolutional_sse_destroy`](../code.lm2#L508):**
+**Call shape [`correct_convolutional_sse_destroy`](../code.lm2#L507):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
 ```
 
-Source: [correct-sse.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-16) · [LMX adapter: code.lm2:503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-503)
+Source: [correct-sse.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-16) · [LMX adapter: code.lm2:502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-502)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -588,13 +588,13 @@ size_t correct_convolutional_sse_encode ( correct_convolutional_sse * conv , con
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_sse_encode`](../code.lm2#L309):**
+**Call shape [`correct_convolutional_sse_encode`](../code.lm2#L308):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
 ```
 
-Source: [correct-sse.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-20) · [LMX adapter: code.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-297)
+Source: [correct-sse.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-20) · [LMX adapter: code.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-296)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -617,13 +617,13 @@ size_t correct_convolutional_sse_encode_len ( correct_convolutional_sse * conv ,
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_sse_encode_len`](../code.lm2#L341):**
+**Call shape [`correct_convolutional_sse_encode_len`](../code.lm2#L340):**
 
 ```lm2
 code.channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
 ```
 
-Source: [correct-sse.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-18) · [LMX adapter: code.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-333)
+Source: [correct-sse.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-18) · [LMX adapter: code.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-332)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -650,7 +650,7 @@ correct_reed_solomon * correct_reed_solomon_create ( uint16_t primitive_polynomi
 
 **Native result:** `correct_reed_solomon *`.
 
-**Call shape [`correct_reed_solomon_create`](../code.lm2#L453):**
+**Call shape [`correct_reed_solomon_create`](../code.lm2#L452):**
 
 ```lm2
 code.channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
@@ -674,7 +674,7 @@ values produce valid codes.
 
 **C implementation:** [reed-solomon.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=en#line-14)
 
-Source: [correct.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-183) · [LMX adapter: code.lm2:441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-441) · [correct.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-198) · [LMX adapter: code.lm2:441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-441)
+Source: [correct.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-183) · [LMX adapter: code.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-440) · [correct.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-198) · [LMX adapter: code.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-440)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -698,15 +698,15 @@ MoreSystemsReedSolomonRepair:
             i += 1
         encoded :[255]uchar
         restored :[247]uchar
-        codec :@code.channel\libcorrect\correct_reed_solomon code.channel\libcorrect\correct_reed_solomon_create(CorrectNative.correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
-        Standard\assert(codec != 0)
-        Standard\assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
+        codec :@code.channel\libcorrect\correct_reed_solomon code.channel\libcorrect\correct_reed_solomon_create(channel_codes_libcorrect.correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+        standard.assert(codec != 0)
+        standard.assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
         encoded[1] := encoded[1] ^ 0x55
         encoded[249] := encoded[249] ^ 0xa3
-        Standard\assert(code.channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
-        Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
+        standard.assert(code.channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
+        standard.assert(standard.memcmp(@message[0] @restored[0] 247) = 0)
         code.channel\libcorrect\correct_reed_solomon_destroy(codec)
-        Standard\puts("Reed-Solomon: 2 corrupted bytes repaired")
+        standard.puts("Reed-Solomon: 2 corrupted bytes repaired")
         return: 0
 ```
 
@@ -737,7 +737,7 @@ ssize_t correct_reed_solomon_decode ( correct_reed_solomon * rs , const uint8_t 
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_reed_solomon_decode`](../code.lm2#L385):**
+**Call shape [`correct_reed_solomon_decode`](../code.lm2#L384):**
 
 ```lm2
 code.channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
@@ -779,7 +779,7 @@ if it has decoded or -1 if it has encountered an error.
 
 **C implementation:** [decode.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=en#line-299)
 
-Source: [correct.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-220) · [LMX adapter: code.lm2:371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-371) · [correct.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-235) · [LMX adapter: code.lm2:371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-371)
+Source: [correct.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-220) · [LMX adapter: code.lm2:370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-370) · [correct.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-235) · [LMX adapter: code.lm2:370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-370)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -808,7 +808,7 @@ ssize_t correct_reed_solomon_decode_with_erasures ( correct_reed_solomon * rs , 
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L366):**
+**Call shape [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L365):**
 
 ```lm2
 code.channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
@@ -840,7 +840,7 @@ if it has decoded or -1 if it has encountered an error.
 
 **C implementation:** [decode.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=en#line-381)
 
-Source: [correct.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-238) · [LMX adapter: code.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-346) · [correct.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-265) · [LMX adapter: code.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-346)
+Source: [correct.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-238) · [LMX adapter: code.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-345) · [correct.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-265) · [LMX adapter: code.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-345)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -862,7 +862,7 @@ void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
 
 **Native result:** `void`.
 
-**Call shape [`correct_reed_solomon_destroy`](../code.lm2#L520):**
+**Call shape [`correct_reed_solomon_destroy`](../code.lm2#L519):**
 
 ```lm2
 code.channel\libcorrect\correct_reed_solomon_destroy(input_rs)
@@ -883,7 +883,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [reed-solomon.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=en#line-37)
 
-Source: [correct.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-270) · [LMX adapter: code.lm2:513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-513) · [correct.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-274) · [LMX adapter: code.lm2:513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-513)
+Source: [correct.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-270) · [LMX adapter: code.lm2:512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-512) · [correct.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-274) · [LMX adapter: code.lm2:512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-512)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -910,7 +910,7 @@ ssize_t correct_reed_solomon_encode ( correct_reed_solomon * rs , const uint8_t 
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_reed_solomon_encode`](../code.lm2#L404):**
+**Call shape [`correct_reed_solomon_encode`](../code.lm2#L403):**
 
 ```lm2
 code.channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
@@ -931,7 +931,7 @@ This function returns the number of bytes written to encoded.
 
 **C implementation:** [encode.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fencode.c&lang=en#line-3)
 
-Source: [correct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-203) · [LMX adapter: code.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-389) · [correct.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-217) · [LMX adapter: code.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-389)
+Source: [correct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-203) · [LMX adapter: code.lm2:388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-388) · [correct.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-217) · [LMX adapter: code.lm2:388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-388)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -955,7 +955,7 @@ void * create_viterbi27 ( int num_decoded_bits )
 
 **Native result:** `void *`.
 
-**Call shape [`create_viterbi27`](../code.lm2#L17):**
+**Call shape [`create_viterbi27`](../code.lm2#L16):**
 
 ```lm2
 code.channel\libcorrect\create_viterbi27(input_num_decoded_bits)
@@ -982,7 +982,7 @@ Rate 1/2, k = 7
 
 **C implementation:** [fec_shim.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-162)
 
-Source: [fec_shim.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-161) · [fec_shim.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-39) · [LMX adapter: code.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-11) · [fec_shim.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-40) · [LMX adapter: code.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-11)
+Source: [fec_shim.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-161) · [fec_shim.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-39) · [LMX adapter: code.lm2:10](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-10) · [fec_shim.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-40) · [LMX adapter: code.lm2:10](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-10)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1006,7 +1006,7 @@ void * create_viterbi29 ( int num_decoded_bits )
 
 **Native result:** `void *`.
 
-**Call shape [`create_viterbi29`](../code.lm2#L23):**
+**Call shape [`create_viterbi29`](../code.lm2#L22):**
 
 ```lm2
 code.channel\libcorrect\create_viterbi29(input_num_decoded_bits)
@@ -1014,7 +1014,7 @@ code.channel\libcorrect\create_viterbi29(input_num_decoded_bits)
 
 **C implementation:** [fec_shim.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-186)
 
-Source: [fec_shim.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-185) · [fec_shim.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-46) · [LMX adapter: code.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-11)
+Source: [fec_shim.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-185) · [fec_shim.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-46) · [LMX adapter: code.lm2:10](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-10)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1038,7 +1038,7 @@ void * create_viterbi39 ( int num_decoded_bits )
 
 **Native result:** `void *`.
 
-**Call shape [`create_viterbi39`](../code.lm2#L29):**
+**Call shape [`create_viterbi39`](../code.lm2#L28):**
 
 ```lm2
 code.channel\libcorrect\create_viterbi39(input_num_decoded_bits)
@@ -1046,7 +1046,7 @@ code.channel\libcorrect\create_viterbi39(input_num_decoded_bits)
 
 **C implementation:** [fec_shim.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-210)
 
-Source: [fec_shim.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-209) · [fec_shim.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-52) · [LMX adapter: code.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-11)
+Source: [fec_shim.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-209) · [fec_shim.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-52) · [LMX adapter: code.lm2:10](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-10)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1070,7 +1070,7 @@ void * create_viterbi615 ( int num_decoded_bits )
 
 **Native result:** `void *`.
 
-**Call shape [`create_viterbi615`](../code.lm2#L35):**
+**Call shape [`create_viterbi615`](../code.lm2#L34):**
 
 ```lm2
 code.channel\libcorrect\create_viterbi615(input_num_decoded_bits)
@@ -1078,7 +1078,7 @@ code.channel\libcorrect\create_viterbi615(input_num_decoded_bits)
 
 **C implementation:** [fec_shim.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-234)
 
-Source: [fec_shim.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-233) · [fec_shim.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-58) · [LMX adapter: code.lm2:11](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-11)
+Source: [fec_shim.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-233) · [fec_shim.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-58) · [LMX adapter: code.lm2:10](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-10)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1101,7 +1101,7 @@ void decode_rs_char ( void * rs , unsigned char * block , int * erasure_location
 
 **Native result:** `void`.
 
-**Call shape [`decode_rs_char`](../code.lm2#L153):**
+**Call shape [`decode_rs_char`](../code.lm2#L152):**
 
 ```lm2
 code.channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
@@ -1109,7 +1109,7 @@ code.channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locati
 
 **C implementation:** [fec_shim.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-51)
 
-Source: [fec_shim.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-13) · [LMX adapter: code.lm2:140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-140)
+Source: [fec_shim.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-13) · [LMX adapter: code.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-139)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1129,7 +1129,7 @@ void delete_viterbi27 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi27`](../code.lm2#L471):**
+**Call shape [`delete_viterbi27`](../code.lm2#L470):**
 
 ```lm2
 code.channel\libcorrect\delete_viterbi27(input_vit)
@@ -1150,7 +1150,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [fec_shim.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-166)
 
-Source: [fec_shim.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-44) · [LMX adapter: code.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-467)
+Source: [fec_shim.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-44) · [LMX adapter: code.lm2:466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-466)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1170,7 +1170,7 @@ void delete_viterbi29 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi29`](../code.lm2#L476):**
+**Call shape [`delete_viterbi29`](../code.lm2#L475):**
 
 ```lm2
 code.channel\libcorrect\delete_viterbi29(input_vit)
@@ -1178,7 +1178,7 @@ code.channel\libcorrect\delete_viterbi29(input_vit)
 
 **C implementation:** [fec_shim.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-190)
 
-Source: [fec_shim.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-50) · [LMX adapter: code.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-467)
+Source: [fec_shim.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-50) · [LMX adapter: code.lm2:466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-466)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1198,7 +1198,7 @@ void delete_viterbi39 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi39`](../code.lm2#L481):**
+**Call shape [`delete_viterbi39`](../code.lm2#L480):**
 
 ```lm2
 code.channel\libcorrect\delete_viterbi39(input_vit)
@@ -1206,7 +1206,7 @@ code.channel\libcorrect\delete_viterbi39(input_vit)
 
 **C implementation:** [fec_shim.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-214)
 
-Source: [fec_shim.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-56) · [LMX adapter: code.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-467)
+Source: [fec_shim.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-56) · [LMX adapter: code.lm2:466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-466)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1226,7 +1226,7 @@ void delete_viterbi615 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi615`](../code.lm2#L486):**
+**Call shape [`delete_viterbi615`](../code.lm2#L485):**
 
 ```lm2
 code.channel\libcorrect\delete_viterbi615(input_vit)
@@ -1234,7 +1234,7 @@ code.channel\libcorrect\delete_viterbi615(input_vit)
 
 **C implementation:** [fec_shim.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-238)
 
-Source: [fec_shim.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-62) · [LMX adapter: code.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-467)
+Source: [fec_shim.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-62) · [LMX adapter: code.lm2:466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-466)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1256,7 +1256,7 @@ void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * pa
 
 **Native result:** `void`.
 
-**Call shape [`encode_rs_char`](../code.lm2#L66):**
+**Call shape [`encode_rs_char`](../code.lm2#L65):**
 
 ```lm2
 code.channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
@@ -1264,7 +1264,7 @@ code.channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
 
 **C implementation:** [fec_shim.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-45)
 
-Source: [fec_shim.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-12) · [LMX adapter: code.lm2:57](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-57)
+Source: [fec_shim.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-12) · [LMX adapter: code.lm2:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-56)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1284,7 +1284,7 @@ void free_rs_char ( void * rs )
 
 **Native result:** `void`.
 
-**Call shape [`free_rs_char`](../code.lm2#L463):**
+**Call shape [`free_rs_char`](../code.lm2#L462):**
 
 ```lm2
 code.channel\libcorrect\free_rs_char(input_rs)
@@ -1292,7 +1292,7 @@ code.channel\libcorrect\free_rs_char(input_rs)
 
 **C implementation:** [fec_shim.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-37)
 
-Source: [fec_shim.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-11) · [LMX adapter: code.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-458)
+Source: [fec_shim.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-11) · [LMX adapter: code.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-457)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1321,7 +1321,7 @@ void * init_rs_char ( int symbol_size , int primitive_polynomial , int first_con
 
 **Native result:** `void *`.
 
-**Call shape [`init_rs_char`](../code.lm2#L52):**
+**Call shape [`init_rs_char`](../code.lm2#L51):**
 
 ```lm2
 code.channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
@@ -1329,7 +1329,7 @@ code.channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomia
 
 **C implementation:** [fec_shim.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-16)
 
-Source: [fec_shim.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-8) · [LMX adapter: code.lm2:40](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-40) · [fec_shim.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-9) · [LMX adapter: code.lm2:40](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-40)
+Source: [fec_shim.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-8) · [LMX adapter: code.lm2:39](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-39) · [fec_shim.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-9) · [LMX adapter: code.lm2:39](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-39)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1352,7 +1352,7 @@ int init_viterbi27 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi27`](../code.lm2#L78):**
+**Call shape [`init_viterbi27`](../code.lm2#L77):**
 
 ```lm2
 code.channel\libcorrect\init_viterbi27(input_vit input__mystery)
@@ -1360,7 +1360,7 @@ code.channel\libcorrect\init_viterbi27(input_vit input__mystery)
 
 **C implementation:** [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168)
 
-Source: [fec_shim.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-41) · [LMX adapter: code.lm2:71](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-71) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
+Source: [fec_shim.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-41) · [LMX adapter: code.lm2:70](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-70) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1383,7 +1383,7 @@ int init_viterbi29 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi29`](../code.lm2#L84):**
+**Call shape [`init_viterbi29`](../code.lm2#L83):**
 
 ```lm2
 code.channel\libcorrect\init_viterbi29(input_vit input__mystery)
@@ -1391,7 +1391,7 @@ code.channel\libcorrect\init_viterbi29(input_vit input__mystery)
 
 **C implementation:** [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192)
 
-Source: [fec_shim.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-47) · [LMX adapter: code.lm2:71](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-71) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
+Source: [fec_shim.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-47) · [LMX adapter: code.lm2:70](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-70) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1414,7 +1414,7 @@ int init_viterbi39 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi39`](../code.lm2#L90):**
+**Call shape [`init_viterbi39`](../code.lm2#L89):**
 
 ```lm2
 code.channel\libcorrect\init_viterbi39(input_vit input__mystery)
@@ -1422,7 +1422,7 @@ code.channel\libcorrect\init_viterbi39(input_vit input__mystery)
 
 **C implementation:** [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216)
 
-Source: [fec_shim.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-53) · [LMX adapter: code.lm2:71](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-71) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
+Source: [fec_shim.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-53) · [LMX adapter: code.lm2:70](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-70) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1445,7 +1445,7 @@ int init_viterbi615 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi615`](../code.lm2#L96):**
+**Call shape [`init_viterbi615`](../code.lm2#L95):**
 
 ```lm2
 code.channel\libcorrect\init_viterbi615(input_vit input__mystery)
@@ -1453,7 +1453,7 @@ code.channel\libcorrect\init_viterbi615(input_vit input__mystery)
 
 **C implementation:** [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240)
 
-Source: [fec_shim.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-59) · [LMX adapter: code.lm2:71](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-71) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
+Source: [fec_shim.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-59) · [LMX adapter: code.lm2:70](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-70) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1485,15 +1485,15 @@ code.channel\libcorrect\parity(7)
 
 Expected result — `1`.
 
-**Call shape [`parity`](../code.lm2#L531):**
+**Call shape [`parity`](../code.lm2#L530):**
 
 ```lm2
 code.channel\libcorrect\parity(input_x)
 ```
 
-**Implementation in header:** [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65) · [LMX adapter: code.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-525)
+**Implementation in header:** [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524)
 
-Source: [fec_shim.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-64) · [LMX adapter: code.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-525) · [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65) · [LMX adapter: code.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-525)
+Source: [fec_shim.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-64) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524) · [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1517,7 +1517,7 @@ int update_viterbi27_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi27_blk`](../code.lm2#L111):**
+**Call shape [`update_viterbi27_blk`](../code.lm2#L110):**
 
 ```lm2
 code.channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1525,7 +1525,7 @@ code.channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_
 
 **C implementation:** [fec_shim.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-173)
 
-Source: [fec_shim.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-42) · [LMX adapter: code.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-101)
+Source: [fec_shim.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-42) · [LMX adapter: code.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-100)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1549,7 +1549,7 @@ int update_viterbi29_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi29_blk`](../code.lm2#L119):**
+**Call shape [`update_viterbi29_blk`](../code.lm2#L118):**
 
 ```lm2
 code.channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1557,7 +1557,7 @@ code.channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_
 
 **C implementation:** [fec_shim.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-197)
 
-Source: [fec_shim.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-48) · [LMX adapter: code.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-101)
+Source: [fec_shim.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-48) · [LMX adapter: code.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-100)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1581,7 +1581,7 @@ int update_viterbi39_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi39_blk`](../code.lm2#L127):**
+**Call shape [`update_viterbi39_blk`](../code.lm2#L126):**
 
 ```lm2
 code.channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1589,7 +1589,7 @@ code.channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_
 
 **C implementation:** [fec_shim.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-221)
 
-Source: [fec_shim.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-54) · [LMX adapter: code.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-101)
+Source: [fec_shim.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-54) · [LMX adapter: code.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-100)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)
 
@@ -1613,7 +1613,7 @@ int update_viterbi615_blk ( void * vit , unsigned char * encoded_soft , int n_en
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi615_blk`](../code.lm2#L135):**
+**Call shape [`update_viterbi615_blk`](../code.lm2#L134):**
 
 ```lm2
 code.channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1621,6 +1621,6 @@ code.channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input
 
 **C implementation:** [fec_shim.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-245)
 
-Source: [fec_shim.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-60) · [LMX adapter: code.lm2:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-101)
+Source: [fec_shim.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-60) · [LMX adapter: code.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-100)
 
 [Explore: How messages travel through noisy channels and are recovered](../../../../html/read.html?doc=html/reading/modems.en.md&lang=en)

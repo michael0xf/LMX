@@ -65,21 +65,21 @@ float  SDL_sqrtf(float x);
 ```
 
 In LMX the methods whose complete argument and result declarations match share one DATA parent. The declarations
-are written once, in that parent. Each method keeps its own body. The author's change of the adapters on
-5 December 2026 is this rule ([math.lm2](../core_catalog/bindings/math.lm2), abridged):
+are written once, in that parent. Each method keeps its own body. In this abridged example from
+[math.lm2](../core_catalog/bindings/math.lm2), the file supplies the name `math`.
+The Structure `sdl` is a field at the root of the file.
 
 ```lm2
-math:
-    sdl:
-        case:
-            double:
-                x:
-                    x :double
-                    return: double
-                    atan:
-                        return: c.SDL_atan(x)
-                    sqrt:
-                        return: c.SDL_sqrt(x)
+sdl:
+    case:
+        double:
+            x:
+                x :double
+                return: double
+                atan:
+                    return: c.SDL_atan(x)
+                sqrt:
+                    return: c.SDL_sqrt(x)
 ```
 
 - A group is an ordinary Structure. Its direct DATA declares the inputs and, with `return`, the result. Its
@@ -264,8 +264,9 @@ parse of a file is checked by `check:syntax` of the `lmx-dev` service.
 The first build is accepted ([generations](CORE.md#generations)). Its sources were written in these forms, the forms
 of the model sources named at the top of this section:
 
-- one top-level package Structure per `.lm2` file, with `include:` lines for C headers above it, as the current
-  L2 tests write them ([`include`](L2_spec_en.md#lowlevel-abi));
+- kernel modules declared as top-level Structures in the kernel graph, with
+  [`include:`](L2_spec_en.md#lowlevel-abi) lines for C headers above them.
+  For an included LMX file, the [file itself](LMX_grammar.en.md#paths) supplies the root Structure.
 - groups, nested subgroups, methods, `return` in DATA and `return:` in code;
 - declarations of primitives, of pointers and of Arrays in the prefix forms, and named records;
 - `:=`, the C operators with their C priorities, `=` for equality, `@x`, `\p`, `p\field`, `a[i]`;
@@ -298,8 +299,10 @@ whose signature differs there, is not written yet.
 Use `p\field` to select a field in a native record addressed by an LMX place. The
 [record layout](L2_spec_en.md#lowlevel-address) determines how the value is accessed.
 
-A dot inside a word stays in the name when the graph is built. In executable LMX
-the compiler rejects a dotted name as a field path. The [doors to C and Python](../../html/LMX_grammar.en.md#foreign)
+A dot inside a word stays in the name when the graph is built. When resolving
+`parts.Parser\read` after `include: "parts.lm2"`, the first step selects `Parser`
+in the file's root Structure. The next step selects `read` in `Parser`. A local
+`parts` cannot hide `parts.Parser`. The [doors to C and Python](../../html/LMX_grammar.en.md#foreign)
 keep the target name as one atom. Their arguments follow the usual LMX rules.
 
 **A type declared in LMX is named in LMX; `c.` stands only inside reusable LMX methods.** A Structure declared

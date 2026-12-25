@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| Quiet | [Справка](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L55873) | Кодирование кадров данных в звуковые отсчёты и обратное декодирование по настраиваемым профилям модема. |
+| Quiet | [Справка](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L55872) | Кодирование кадров данных в звуковые отсчёты и обратное декодирование по настраиваемым профилям модема. |
 
 ## Содержание
 
@@ -34,9 +34,9 @@
 | `sample_rate` | Частота аудиосигнала в Hz. |
 | `sec`, `nano` | Timeout ожидания: секунды и наносекунды. |
 
-- [`audio.modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L56528)
+- [`audio.modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L56527)
 
-  **Форма вызова [`constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L56528):**
+  **Форма вызова [`constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L56527):**
 
   ```lm2
   audio.modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
@@ -44,7 +44,7 @@
 
   **Реализация C:** [utility.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=ru#line-29)
 
-  Источник: [common.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=ru#line-39) · [LMX adapter: audio.lm2:56517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56517)
+  Источник: [common.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=ru#line-39) · [LMX adapter: audio.lm2:56516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56516)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9a2d321a9ed965e3).
 
@@ -52,9 +52,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56583)
+- [`audio.modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56582)
 
-  **Форма вызова [`demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56583):**
+  **Форма вызова [`demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56582):**
 
   ```lm2
   audio.modem\quiet\demodulator_create(input_opt)
@@ -62,7 +62,7 @@
 
   **Реализация C:** [demodulator.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-3)
 
-  Источник: [demodulator.h:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-5) · [LMX adapter: audio.lm2:56577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56577)
+  Источник: [demodulator.h:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-5) · [LMX adapter: audio.lm2:56576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fd889c1c40dec4e1).
 
@@ -70,9 +70,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56649)
+- [`audio.modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56648)
 
-  **Форма вызова [`demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56649):**
+  **Форма вызова [`demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56648):**
 
   ```lm2
   audio.modem\quiet\demodulator_destroy(input_d)
@@ -80,7 +80,7 @@
 
   **Реализация C:** [demodulator.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-83)
 
-  Источник: [demodulator.h:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-9) · [LMX adapter: audio.lm2:56645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56645)
+  Источник: [demodulator.h:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-9) · [LMX adapter: audio.lm2:56644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3c31c1e8402d1976).
 
@@ -88,9 +88,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56175)
+- [`audio.modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56174)
 
-  **Форма вызова [`demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56175):**
+  **Форма вызова [`demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56174):**
 
   ```lm2
   audio.modem\quiet\demodulator_flush(input_d input_symbols)
@@ -98,7 +98,7 @@
 
   **Реализация C:** [demodulator.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-69)
 
-  Источник: [demodulator.h:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-8) · [LMX adapter: audio.lm2:56168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56168)
+  Источник: [demodulator.h:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-8) · [LMX adapter: audio.lm2:56167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3c19bf963eba24b6).
 
@@ -106,9 +106,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56572)
+- [`audio.modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56571)
 
-  **Форма вызова [`demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56572):**
+  **Форма вызова [`demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56571):**
 
   ```lm2
   audio.modem\quiet\demodulator_flush_symbol_len(input_d)
@@ -116,7 +116,7 @@
 
   **Реализация C:** [demodulator.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-61)
 
-  Источник: [demodulator.h:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-10) · [LMX adapter: audio.lm2:56566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56566)
+  Источник: [demodulator.h:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-10) · [LMX adapter: audio.lm2:56565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56565)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_dacde40c894fc75f).
 
@@ -124,9 +124,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L56163)
+- [`audio.modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L56162)
 
-  **Форма вызова [`demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L56163):**
+  **Форма вызова [`demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L56162):**
 
   ```lm2
   audio.modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
@@ -134,7 +134,7 @@
 
   **Реализация C:** [demodulator.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=ru#line-28)
 
-  Источник: [demodulator.h:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-6) · [LMX adapter: audio.lm2:56152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56152)
+  Источник: [demodulator.h:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=ru#line-6) · [LMX adapter: audio.lm2:56151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9eef1bfd920a1ec3).
 
@@ -142,9 +142,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L56189)
+- [`audio.modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L56188)
 
-  **Форма вызова [`encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L56189):**
+  **Форма вызова [`encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L56188):**
 
   ```lm2
   audio.modem\quiet\encoder_fillsymbols(input_e input_requested_length)
@@ -152,7 +152,7 @@
 
   **Реализация C:** [encoder.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-323)
 
-  Источник: [encoder.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-56) · [LMX adapter: audio.lm2:56180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56180)
+  Источник: [encoder.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-56) · [LMX adapter: audio.lm2:56179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_315b95c4a19a7db9).
 
@@ -160,9 +160,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L56660)
+- [`audio.modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L56659)
 
-  **Форма вызова [`encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L56660):**
+  **Форма вызова [`encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L56659):**
 
   ```lm2
   audio.modem\quiet\encoder_is_assembled(input_e)
@@ -170,7 +170,7 @@
 
   **Реализация C:** [encoder.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-199)
 
-  Источник: [encoder.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-55) · [LMX adapter: audio.lm2:56654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56654)
+  Источник: [encoder.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-55) · [LMX adapter: audio.lm2:56653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c67cceae77bb1d7a).
 
@@ -178,9 +178,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56053)
+- [`audio.modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56052)
 
-  **Форма вызова [`encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56053):**
+  **Форма вызова [`encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56052):**
 
   ```lm2
   audio.modem\quiet\encoder_modem_create(input_opt input_e)
@@ -188,7 +188,7 @@
 
   **Реализация C:** [encoder.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-39)
 
-  Источник: [encoder.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-54) · [LMX adapter: audio.lm2:56045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56045)
+  Источник: [encoder.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-54) · [LMX adapter: audio.lm2:56044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_4e27ed8befbe9208).
 
@@ -196,9 +196,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56061)
+- [`audio.modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56060)
 
-  **Форма вызова [`encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56061):**
+  **Форма вызова [`encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56060):**
 
   ```lm2
   audio.modem\quiet\encoder_ofdm_create(input_opt input_e)
@@ -206,7 +206,7 @@
 
   **Реализация C:** [encoder.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-3)
 
-  Источник: [encoder.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-53) · [LMX adapter: audio.lm2:56045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56045)
+  Источник: [encoder.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-53) · [LMX adapter: audio.lm2:56044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_d1ba5239c587908a).
 
@@ -214,9 +214,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56594)
+- [`audio.modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56593)
 
-  **Форма вызова [`modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56594):**
+  **Форма вызова [`modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56593):**
 
   ```lm2
   audio.modem\quiet\modulator_create(input_opt)
@@ -224,7 +224,7 @@
 
   **Реализация C:** [modulator.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-3)
 
-  Источник: [modulator.h:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-3) · [LMX adapter: audio.lm2:56588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56588)
+  Источник: [modulator.h:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-3) · [LMX adapter: audio.lm2:56587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56587)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_7048fe1bb98890e1).
 
@@ -232,9 +232,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56680)
+- [`audio.modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56679)
 
-  **Форма вызова [`modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56680):**
+  **Форма вызова [`modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56679):**
 
   ```lm2
   audio.modem\quiet\modulator_destroy(input_m)
@@ -242,7 +242,7 @@
 
   **Реализация C:** [modulator.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-114)
 
-  Источник: [modulator.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-14) · [LMX adapter: audio.lm2:56675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56675)
+  Источник: [modulator.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-14) · [LMX adapter: audio.lm2:56674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_1ff71332100634c9).
 
@@ -250,11 +250,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L56208)
+- [`audio.modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L56207)
 
   modulator_emit предполагает, что выборки достаточно велики для хранения. symbol_len * samples_per_symbol samples возвращает количество выборок, записанных в *samples.
 
-  **Форма вызова [`modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L56208):**
+  **Форма вызова [`modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L56207):**
 
   ```lm2
   audio.modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
@@ -262,7 +262,7 @@
 
   **Реализация C:** [modulator.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-50)
 
-  Источник: [modulator.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-47) · [modulator.h:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-6) · [LMX adapter: audio.lm2:56194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56194)
+  Источник: [modulator.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-47) · [modulator.h:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-6) · [LMX adapter: audio.lm2:56193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_45da342ff200580f).
 
@@ -270,9 +270,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56221)
+- [`audio.modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56220)
 
-  **Форма вызова [`modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56221):**
+  **Форма вызова [`modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56220):**
 
   ```lm2
   audio.modem\quiet\modulator_flush(input_m input_samples)
@@ -280,7 +280,7 @@
 
   **Реализация C:** [modulator.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-87)
 
-  Источник: [modulator.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-12) · [LMX adapter: audio.lm2:56213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56213)
+  Источник: [modulator.h:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-12) · [LMX adapter: audio.lm2:56212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56212)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_18ca618c9d3453c1).
 
@@ -288,9 +288,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56671)
+- [`audio.modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56670)
 
-  **Форма вызова [`modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56671):**
+  **Форма вызова [`modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56670):**
 
   ```lm2
   audio.modem\quiet\modulator_flush_sample_len(input_m)
@@ -298,7 +298,7 @@
 
   **Реализация C:** [modulator.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-79)
 
-  Источник: [modulator.h:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-11) · [LMX adapter: audio.lm2:56665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56665)
+  Источник: [modulator.h:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-11) · [LMX adapter: audio.lm2:56664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56664)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9c69919fed5f4ddd).
 
@@ -306,9 +306,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L56686)
+- [`audio.modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L56685)
 
-  **Форма вызова [`modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L56686):**
+  **Форма вызова [`modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L56685):**
 
   ```lm2
   audio.modem\quiet\modulator_reset(input_m)
@@ -316,7 +316,7 @@
 
   **Реализация C:** [modulator.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-105)
 
-  Источник: [modulator.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-13) · [LMX adapter: audio.lm2:56675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56675)
+  Источник: [modulator.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-13) · [LMX adapter: audio.lm2:56674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0785965b2c132645).
 
@@ -324,9 +324,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56086)
+- [`audio.modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56085)
 
-  **Форма вызова [`modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56086):**
+  **Форма вызова [`modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56085):**
 
   ```lm2
   audio.modem\quiet\modulator_sample_len(input_m input_symbol_len)
@@ -334,7 +334,7 @@
 
   **Реализация C:** [modulator.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-31)
 
-  Источник: [modulator.h:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-4) · [LMX adapter: audio.lm2:56078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56078)
+  Источник: [modulator.h:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-4) · [LMX adapter: audio.lm2:56077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56077)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c31771ff710cb99b).
 
@@ -342,9 +342,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56074)
+- [`audio.modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56073)
 
-  **Форма вызова [`modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56074):**
+  **Форма вызова [`modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56073):**
 
   ```lm2
   audio.modem\quiet\modulator_symbol_len(input_m input_sample_len)
@@ -352,7 +352,7 @@
 
   **Реализация C:** [modulator.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=ru#line-39)
 
-  Источник: [modulator.h:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-5) · [LMX adapter: audio.lm2:56066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56066)
+  Источник: [modulator.h:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-5) · [LMX adapter: audio.lm2:56065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56065)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_22afed423bac5b92).
 
@@ -360,13 +360,13 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56402)
+- [`audio.modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56401)
 
   Зафиксируйте длину рамы до максимально возможной длины образца.
 
   **Результат:** новая длина frame
 
-  **Форма вызова [`quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56402):**
+  **Форма вызова [`quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56401):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
@@ -374,7 +374,7 @@
 
   **Реализация C:** [encoder.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-143)
 
-  Источник: [quiet.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-822) · [LMX adapter: audio.lm2:56386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56386) · [quiet.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-842) · [LMX adapter: audio.lm2:56386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56386)
+  Источник: [quiet.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-822) · [LMX adapter: audio.lm2:56385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56385) · [quiet.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-842) · [LMX adapter: audio.lm2:56385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_bf1513a5b19bd7f6).
 
@@ -382,11 +382,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56785)
+- [`audio.modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56784)
 
   Закрыть кодер
 
-  **Форма вызова [`quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56785):**
+  **Форма вызова [`quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56784):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_close(input_e)
@@ -394,7 +394,7 @@
 
   **Реализация C:** [encoder.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-243)
 
-  Источник: [quiet.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-895) · [LMX adapter: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56778) · [quiet.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-905) · [LMX adapter: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56778)
+  Источник: [quiet.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-895) · [LMX adapter: audio.lm2:56777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56777) · [quiet.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-905) · [LMX adapter: audio.lm2:56777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_04c6aa9866c0aebf).
 
@@ -402,13 +402,13 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56118)
+- [`audio.modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56117)
 
   Создать кодировщик
 
   **Результат:** pointer на новый object кодировщика или NULL, если создание не удалось
 
-  **Форма вызова [`quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56118):**
+  **Форма вызова [`quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56117):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
@@ -416,7 +416,7 @@
 
   **Реализация C:** [encoder.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-83)
 
-  Источник: [quiet.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-708) · [LMX adapter: audio.lm2:56107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56107) · [quiet.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-720) · [LMX adapter: audio.lm2:56107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56107)
+  Источник: [quiet.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-708) · [LMX adapter: audio.lm2:56106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56106) · [quiet.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-720) · [LMX adapter: audio.lm2:56106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0cf4aaedea334428).
 
@@ -424,11 +424,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56793)
+- [`audio.modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56792)
 
   Уничтожить кодировщик
 
-  **Форма вызова [`quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56793):**
+  **Форма вызова [`quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56792):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_destroy(input_e)
@@ -436,7 +436,7 @@
 
   **Реализация C:** [encoder.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-489)
 
-  Источник: [quiet.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-907) · [LMX adapter: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56778) · [quiet.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-915) · [LMX adapter: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56778)
+  Источник: [quiet.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-907) · [LMX adapter: audio.lm2:56777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56777) · [quiet.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-915) · [LMX adapter: audio.lm2:56777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fd0caecb7e4273ca).
 
@@ -444,7 +444,7 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L56369)
+- [`audio.modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L56368)
 
   Выдача образцов foo bar baz qux quuux
 
@@ -452,7 +452,7 @@
 
   Если quiet_encoder_emit возвращает отрицательную длину, будет установлена ​​тихая ошибка. Чаще всего это происходит, когда queue передачи пуста и нет frame, готовых к отправке, но queue все еще открыта. Если и только если queue *закрыта* и полностью прочитана, quiet_encoder_emit вернет 0 для сигнала EOF.
 
-  **Форма вызова [`quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L56369):**
+  **Форма вызова [`quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L56368):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
@@ -460,7 +460,7 @@
 
   **Реализация C:** [encoder.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-374)
 
-  Источник: [quiet.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-853) · [LMX adapter: audio.lm2:56343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56343) · [quiet.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-893) · [LMX adapter: audio.lm2:56343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56343)
+  Источник: [quiet.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-853) · [LMX adapter: audio.lm2:56342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56342) · [quiet.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-893) · [LMX adapter: audio.lm2:56342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9cccdb2085f8c4f3).
 
@@ -468,13 +468,13 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56629)
+- [`audio.modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56628)
 
   Получить длину frame кодера
 
   **Результат:** максимальная длина frame кодера, например наибольшая длина, которую можно передать в quiet_encoder_send
 
-  **Форма вызова [`quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56629):**
+  **Форма вызова [`quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56628):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_get_frame_len(input_e)
@@ -482,7 +482,7 @@
 
   **Реализация C:** [encoder.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-139)
 
-  Источник: [quiet.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-844) · [LMX adapter: audio.lm2:56622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56622) · [quiet.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-851) · [LMX adapter: audio.lm2:56622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56622)
+  Источник: [quiet.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-844) · [LMX adapter: audio.lm2:56621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56621) · [quiet.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-851) · [LMX adapter: audio.lm2:56621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56621)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c3ffab0581b752ae).
 
@@ -490,13 +490,13 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L56002)
+- [`audio.modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L56001)
 
   Получить профиль кодировщика из файла
 
   **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L56002):**
+  **Форма вызова [`quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L56001):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
@@ -504,7 +504,7 @@
 
   **Реализация C:** [profile.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-150)
 
-  Источник: [quiet.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-611) · [LMX adapter: audio.lm2:55991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55991) · [quiet.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-622) · [LMX adapter: audio.lm2:55991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55991)
+  Источник: [quiet.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-611) · [LMX adapter: audio.lm2:55990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55990) · [quiet.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-622) · [LMX adapter: audio.lm2:55990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55990)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_96c829dc57bc8c24).
 
@@ -512,13 +512,13 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55905)
+- [`audio.modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55904)
 
   Получить профиль кодировщика по имени файла
 
   **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55905):**
+  **Форма вызова [`quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55904):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
@@ -538,7 +538,7 @@
 
   **Реализация C:** [profile.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-164)
 
-  Источник: [quiet.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-625) · [LMX adapter: audio.lm2:55893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55893) · [quiet.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-638) · [LMX adapter: audio.lm2:55893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55893)
+  Источник: [quiet.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-625) · [LMX adapter: audio.lm2:55892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55892) · [quiet.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-638) · [LMX adapter: audio.lm2:55892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55892)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_7b5d017764978fc6).
 
@@ -546,13 +546,13 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55933)
+- [`audio.modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55932)
 
   Получить профиль кодировщика из string
 
   **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55933):**
+  **Форма вызова [`quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55932):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
@@ -560,7 +560,7 @@
 
   **Реализация C:** [profile.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-179)
 
-  Источник: [quiet.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-641) · [LMX adapter: audio.lm2:55923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55923) · [quiet.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-652) · [LMX adapter: audio.lm2:55923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55923)
+  Источник: [quiet.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-641) · [LMX adapter: audio.lm2:55922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55922) · [quiet.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-652) · [LMX adapter: audio.lm2:55922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_024e421095b591bb).
 
@@ -568,9 +568,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56382)
+- [`audio.modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56381)
 
-  **Форма вызова [`quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56382):**
+  **Форма вызова [`quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56381):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
@@ -578,7 +578,7 @@
 
   **Реализация C:** [encoder.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-293)
 
-  Источник: [encoder.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-57) · [LMX adapter: audio.lm2:56374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56374)
+  Источник: [encoder.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=ru#line-57) · [LMX adapter: audio.lm2:56373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0e21f3df7db26238).
 
@@ -586,13 +586,13 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L56338)
+- [`audio.modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L56337)
 
   Отправить один frame
 
   **Результат:** количество byte, скопированных из buffer, 0, если queue закрыта, или -1, если отправка не удалась
 
-  **Форма вызова [`quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L56338):**
+  **Форма вызова [`quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L56337):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_send(input_e input_buf input_len)
@@ -600,7 +600,7 @@
 
   **Реализация C:** [encoder.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-210)
 
-  Источник: [quiet.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-722) · [LMX adapter: audio.lm2:56318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56318) · [quiet.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-754) · [LMX adapter: audio.lm2:56318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56318)
+  Источник: [quiet.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-722) · [LMX adapter: audio.lm2:56317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56317) · [quiet.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-754) · [LMX adapter: audio.lm2:56317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f89c64e4ade5c11f).
 
@@ -621,15 +621,15 @@
   PcmMessageRoundtrip:
       return: int
       run:
-          const: profile :@char QuietProfiles\audible
+          const: profile :@char more_science_quiet_profile.QuietProfiles\audible
           eo :@audio.modem\quiet\quiet_encoder_options audio.modem\quiet_encoder_profile_str(profile "audible")
           decoder_options :@audio.modem\quiet\quiet_decoder_options audio.modem\quiet_decoder_profile_str(profile "audible")
-          Standard\assert(eo != 0 && decoder_options != 0)
+          standard.assert(eo != 0 && decoder_options != 0)
           encoder :@audio.modem\quiet\quiet_encoder audio.modem\quiet_encoder_create(eo 44100)
           decoder :@audio.modem\quiet\quiet_decoder audio.modem\quiet_decoder_create(decoder_options 44100)
-          Standard\assert(encoder != 0 && decoder != 0)
+          standard.assert(encoder != 0 && decoder != 0)
           audio.modem\quiet_decoder_set_nonblocking(decoder)
-          Standard\assert(audio.modem\quiet_encoder_send(encoder "LMX" 3) = 3)
+          standard.assert(audio.modem\quiet_encoder_send(encoder "LMX" 3) = 3)
           audio.modem\quiet_encoder_close(encoder)
           samples :[1024]float
           int:
@@ -638,28 +638,28 @@
           while: emitting
               count :ssize_t audio.modem\quiet_encoder_emit(encoder @samples[0] 1024)
               blocks := blocks + 1
-              Standard\assert(count >= 0 && blocks < 1000)
+              standard.assert(count >= 0 && blocks < 1000)
               if: count = 0
                   emitting := 0
               else:
-                  Standard\assert(audio.modem\quiet_decoder_consume(decoder @samples[0] count) = count)
+                  standard.assert(audio.modem\quiet_decoder_consume(decoder @samples[0] count) = count)
           sample :size_t 0
           while: sample < length(@samples)
               samples[sample] := 0
               sample := sample + 1
           i :int 0
           while: i < 4
-              Standard\assert(audio.modem\quiet_decoder_consume(decoder @samples[0] 1024) = 1024)
+              standard.assert(audio.modem\quiet_decoder_consume(decoder @samples[0] 1024) = 1024)
               i := i + 1
           audio.modem\quiet_decoder_flush(decoder)
           message :[16]uint8_t
-          Standard\assert(audio.modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
-          Standard\assert(Standard\memcmp(@message[0] "LMX" 3) = 0)
+          standard.assert(audio.modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
+          standard.assert(standard.memcmp(@message[0] "LMX" 3) = 0)
           audio.modem\quiet_decoder_destroy(decoder)
           audio.modem\quiet_encoder_destroy(encoder)
-          Standard\free(decoder_options)
-          Standard\free(eo)
-          Standard\puts("PCM modem round trip = LMX (3 bytes)")
+          standard.free(decoder_options)
+          standard.free(eo)
+          standard.puts("PCM modem round trip = LMX (3 bytes)")
           return: 0
   ```
 
@@ -667,11 +667,11 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_pcm_message_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_pcm_message_roundtrip.lm3&lang=ru&ref=main#line-1)
 
-- [`audio.modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56420)
+- [`audio.modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56419)
 
   Установить режим блокировки quiet_encoder_send
 
-  **Форма вызова [`quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56420):**
+  **Форма вызова [`quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56419):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
@@ -679,7 +679,7 @@
 
   **Реализация C:** [encoder.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-187)
 
-  Источник: [quiet.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-756) · [LMX adapter: audio.lm2:56407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56407) · [quiet.h:774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-774) · [LMX adapter: audio.lm2:56407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56407)
+  Источник: [quiet.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-756) · [LMX adapter: audio.lm2:56406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56406) · [quiet.h:774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-774) · [LMX adapter: audio.lm2:56406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56406)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_d0957d499448584d).
 
@@ -715,11 +715,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56801)
+- [`audio.modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56800)
 
   Установить неблокирующий режим quiet_encoder_send
 
-  **Форма вызова [`quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56801):**
+  **Форма вызова [`quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56800):**
 
   ```lm2
   audio.modem\quiet\quiet_encoder_set_nonblocking(input_e)
@@ -727,7 +727,7 @@
 
   **Реализация C:** [encoder.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-193)
 
-  Источник: [quiet.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-776) · [LMX adapter: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56778) · [quiet.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-786) · [LMX adapter: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56778)
+  Источник: [quiet.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-776) · [LMX adapter: audio.lm2:56777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56777) · [quiet.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-786) · [LMX adapter: audio.lm2:56777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8810d6f56293753f).
 
@@ -735,11 +735,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56512)
+- [`audio.modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56511)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56512):**
+  **Форма вызова [`ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56511):**
 
   ```lm2
   audio.modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
@@ -747,7 +747,7 @@
 
   **Реализация C:** [ring_blocking.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-117)
 
-  Источник: [ring_blocking.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-116) · [ring_blocking.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-62) · [LMX adapter: audio.lm2:56491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56491)
+  Источник: [ring_blocking.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-116) · [ring_blocking.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-62) · [LMX adapter: audio.lm2:56490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56490)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_bbfd7803707643d4).
 
@@ -755,11 +755,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56867)
+- [`audio.modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56866)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56867):**
+  **Форма вызова [`ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56866):**
 
   ```lm2
   audio.modem\quiet\ring_set_writer_nonblocking(input_r)
@@ -767,7 +767,7 @@
 
   **Реализация C:** [ring_blocking.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-122)
 
-  Источник: [ring_blocking.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-121) · [ring_blocking.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-64) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  Источник: [ring_blocking.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-121) · [ring_blocking.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-64) · [LMX adapter: audio.lm2:56826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9723e856999ee46c).
 
@@ -775,11 +775,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L56436)
+- [`audio.modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L56435)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_write`](../../docs/core_catalog/bindings/audio.lm2#L56436):**
+  **Форма вызова [`ring_write`](../../docs/core_catalog/bindings/audio.lm2#L56435):**
 
   ```lm2
   audio.modem\quiet\ring_write(input_r input_buf input_len)
@@ -787,7 +787,7 @@
 
   **Реализация C — варианты исходников:** [ring.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-37) · [ring_atomic.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-40) · [ring_blocking.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-127)
 
-  Источник: [ring_blocking.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-126) · [ring_blocking.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-43) · [LMX adapter: audio.lm2:56425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56425)
+  Источник: [ring_blocking.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-126) · [ring_blocking.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-43) · [LMX adapter: audio.lm2:56424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56424)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ce916305adad7817).
 
@@ -795,9 +795,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L56444)
+- [`audio.modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L56443)
 
-  **Форма вызова [`ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L56444):**
+  **Форма вызова [`ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L56443):**
 
   ```lm2
   audio.modem\quiet\ring_write_partial(input_r input_buf input_len)
@@ -805,7 +805,7 @@
 
   **Реализация C — варианты исходников:** [ring.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-148) · [ring_atomic.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-176) · [ring_blocking.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-247)
 
-  Источник: [ring.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-25) · [LMX adapter: audio.lm2:56425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56425)
+  Источник: [ring.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-25) · [LMX adapter: audio.lm2:56424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56424)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_4d3da08581ea7e5a).
 
@@ -813,9 +813,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L56823)
+- [`audio.modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L56822)
 
-  **Форма вызова [`ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L56823):**
+  **Форма вызова [`ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L56822):**
 
   ```lm2
   audio.modem\quiet\ring_write_partial_commit(input_r)
@@ -823,7 +823,7 @@
 
   **Реализация C — варианты исходников:** [ring.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-173) · [ring_atomic.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-201) · [ring_blocking.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-272)
 
-  Источник: [ring.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-26) · [LMX adapter: audio.lm2:56817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56817)
+  Источник: [ring.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-26) · [LMX adapter: audio.lm2:56816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56816)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_399beb87027a9a63).
 
@@ -831,11 +831,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L56474)
+- [`audio.modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L56473)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L56474):**
+  **Форма вызова [`ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L56473):**
 
   ```lm2
   audio.modem\quiet\ring_write_partial_init(input_r input_len)
@@ -843,7 +843,7 @@
 
   **Реализация C — варианты исходников:** [ring.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-115) · [ring_atomic.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-140) · [ring_blocking.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-193)
 
-  Источник: [ring_blocking.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-192) · [ring.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-24) · [LMX adapter: audio.lm2:56465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56465)
+  Источник: [ring_blocking.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-192) · [ring.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-24) · [LMX adapter: audio.lm2:56464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56464)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3389c9d9dc929d62).
 
@@ -851,11 +851,11 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L56876)
+- [`audio.modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L56875)
 
   function lock ring_atomic поддерживает одно устройство чтения и одно устройство записи одновременно без какой-либо lock. Если одновременно будет работать более 1 устройств записи, то каждый модуль записи должен использовать ring_writer_lock/ring_writer_unlock . Если будет одновременное число устройств чтения более 1, то каждое устройство чтения должно использовать ring_reader_lock/ring_reader_unlock.
 
-  **Форма вызова [`ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L56876):**
+  **Форма вызова [`ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L56875):**
 
   ```lm2
   audio.modem\quiet\ring_writer_lock(input_r)
@@ -863,7 +863,7 @@
 
   **Реализация C — варианты исходников:** [ring.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-216) · [ring_atomic.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-238) · [ring_blocking.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-371)
 
-  Источник: [ring_atomic.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_atomic.h&lang=ru#line-46) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827) · [ring.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-35) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  Источник: [ring_atomic.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_atomic.h&lang=ru#line-46) · [LMX adapter: audio.lm2:56826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56826) · [ring.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-35) · [LMX adapter: audio.lm2:56826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ac1e1fa6bd4b09d2).
 
@@ -871,9 +871,9 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56882)
+- [`audio.modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56881)
 
-  **Форма вызова [`ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56882):**
+  **Форма вызова [`ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56881):**
 
   ```lm2
   audio.modem\quiet\ring_writer_unlock(input_r)
@@ -881,7 +881,7 @@
 
   **Реализация C — варианты исходников:** [ring.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-220) · [ring_atomic.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-242) · [ring_blocking.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-375)
 
-  Источник: [ring.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-36) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  Источник: [ring.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-36) · [LMX adapter: audio.lm2:56826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_24c942741dff2696).
 
@@ -924,9 +924,9 @@ FitsOneFrame:
 | `header`, `header_valid`, `payload_valid`, `stats` | Заголовок, признаки успешной проверки и статистика принятого кадра. |
 | `sec`, `nano` | Timeout ожидания в секундах и наносекундах. |
 
-- [`audio.modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L56640)
+- [`audio.modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L56639)
 
-  **Форма вызова [`decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L56640):**
+  **Форма вызова [`decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L56639):**
 
   ```lm2
   audio.modem\quiet\decoder_max_len(input_d)
@@ -934,7 +934,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-492)
 
-  Источник: [decoder.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-62) · [LMX adapter: audio.lm2:56634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56634)
+  Источник: [decoder.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-62) · [LMX adapter: audio.lm2:56633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ad517e877569b058).
 
@@ -942,9 +942,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56032)
+- [`audio.modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56031)
 
-  **Форма вызова [`decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56032):**
+  **Форма вызова [`decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56031):**
 
   ```lm2
   audio.modem\quiet\decoder_modem_create(input_opt input_d)
@@ -952,7 +952,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-185)
 
-  Источник: [decoder.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-61) · [LMX adapter: audio.lm2:56024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56024)
+  Источник: [decoder.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-61) · [LMX adapter: audio.lm2:56023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_52fa8c626a83b4a8).
 
@@ -960,9 +960,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56040)
+- [`audio.modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56039)
 
-  **Форма вызова [`decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56040):**
+  **Форма вызова [`decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56039):**
 
   ```lm2
   audio.modem\quiet\decoder_ofdm_create(input_opt input_d)
@@ -970,7 +970,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-151)
 
-  Источник: [decoder.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-60) · [LMX adapter: audio.lm2:56024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56024)
+  Источник: [decoder.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-60) · [LMX adapter: audio.lm2:56023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_b20186b8f100856a).
 
@@ -978,9 +978,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L56552)
+- [`audio.modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L56551)
 
-  **Форма вызова [`decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L56552):**
+  **Форма вызова [`decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L56551):**
 
   ```lm2
   audio.modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
@@ -988,7 +988,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-111)
 
-  Источник: [decoder.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-57) · [LMX adapter: audio.lm2:56533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56533)
+  Источник: [decoder.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=ru#line-57) · [LMX adapter: audio.lm2:56532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56532)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8389ebb082ab214c).
 
@@ -996,13 +996,13 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L56617)
+- [`audio.modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L56616)
 
   Возвращает количество неудачных frame
 
   **Результат:** Общее количество полученных frame с неверными контрольными суммами
 
-  **Форма вызова [`quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L56617):**
+  **Форма вызова [`quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L56616):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_checksum_fails(input_d)
@@ -1010,7 +1010,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-3)
 
-  Источник: [quiet.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1074) · [LMX adapter: audio.lm2:56609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56609) · [quiet.h:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1083) · [LMX adapter: audio.lm2:56609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56609)
+  Источник: [quiet.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1074) · [LMX adapter: audio.lm2:56608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56608) · [quiet.h:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1083) · [LMX adapter: audio.lm2:56608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56608)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_bdecd1db82e8fb92).
 
@@ -1018,11 +1018,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56726)
+- [`audio.modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56725)
 
   Закрыть декодер
 
-  **Форма вызова [`quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56726):**
+  **Форма вызова [`quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56725):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_close(input_d)
@@ -1030,7 +1030,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-686)
 
-  Источник: [quiet.h:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1060) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717) · [quiet.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1072) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  Источник: [quiet.h:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1060) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716) · [quiet.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1072) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fe5577b0148ecc62).
 
@@ -1038,13 +1038,13 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L56241)
+- [`audio.modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L56240)
 
   Подача полученных образцов звука в декодер
 
   **Результат:** количество использованных выборок или 0, если декодер закрыт
 
-  **Форма вызова [`quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L56241):**
+  **Форма вызова [`quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L56240):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
@@ -1052,7 +1052,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-500)
 
-  Источник: [quiet.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1008) · [LMX adapter: audio.lm2:56226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56226) · [quiet.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1025) · [LMX adapter: audio.lm2:56226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56226)
+  Источник: [quiet.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1008) · [LMX adapter: audio.lm2:56225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56225) · [quiet.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1025) · [LMX adapter: audio.lm2:56225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c6f5cf553f50c19e).
 
@@ -1060,13 +1060,13 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L56260)
+- [`audio.modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L56259)
 
   Получить статистику с последнего звонка на номер quiet_decoder_consume.
 
   **Результат:** quiet_decoder_frame_stats, который представляет собой array структур, содержащих информацию о статистике, длиной num_frames.
 
-  **Форма вызова [`quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L56260):**
+  **Форма вызова [`quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L56259):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
@@ -1074,7 +1074,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-360)
 
-  Источник: [quiet.h:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1085) · [LMX adapter: audio.lm2:56246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56246) · [quiet.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1106) · [LMX adapter: audio.lm2:56246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56246)
+  Источник: [quiet.h:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1085) · [LMX adapter: audio.lm2:56245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56245) · [quiet.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1106) · [LMX adapter: audio.lm2:56245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56245)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_db2a165a7edcd4a0).
 
@@ -1082,13 +1082,13 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56102)
+- [`audio.modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56101)
 
   Создать декодер
 
   **Результат:** pointer на новый object декодера или NULL, если создание не удалось.
 
-  **Форма вызова [`quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56102):**
+  **Форма вызова [`quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56101):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
@@ -1096,7 +1096,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-229)
 
-  Источник: [quiet.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-924) · [LMX adapter: audio.lm2:56091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56091) · [quiet.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-937) · [LMX adapter: audio.lm2:56091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56091)
+  Источник: [quiet.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-924) · [LMX adapter: audio.lm2:56090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56090) · [quiet.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-937) · [LMX adapter: audio.lm2:56090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56090)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ba4d7f20467a9a84).
 
@@ -1104,11 +1104,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56734)
+- [`audio.modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56733)
 
   Уничтожить декодер
 
-  **Форма вызова [`quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56734):**
+  **Форма вызова [`quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56733):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_destroy(input_d)
@@ -1116,7 +1116,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-698)
 
-  Источник: [quiet.h:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1137) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717) · [quiet.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1145) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  Источник: [quiet.h:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1137) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716) · [quiet.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1145) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f1c752e91ae89f36).
 
@@ -1124,11 +1124,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56741)
+- [`audio.modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56740)
 
   Отключить сбор статистики
 
-  **Форма вызова [`quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56741):**
+  **Форма вызова [`quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56740):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_disable_stats(input_d)
@@ -1136,7 +1136,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-327)
 
-  Источник: [quiet.h:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1124) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717) · [quiet.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1131) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  Источник: [quiet.h:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1124) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716) · [quiet.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1131) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c980e43f2e54ca8b).
 
@@ -1144,11 +1144,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56750)
+- [`audio.modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56749)
 
   Включить сбор статистики
 
-  **Форма вызова [`quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56750):**
+  **Форма вызова [`quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56749):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_enable_stats(input_d)
@@ -1156,7 +1156,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-310)
 
-  Источник: [quiet.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1110) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717) · [quiet.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1122) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  Источник: [quiet.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1110) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716) · [quiet.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1122) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_6fab40cb7b8d23ca).
 
@@ -1164,11 +1164,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L56759)
+- [`audio.modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L56758)
 
   Сбросить существующее состояние через декодер
 
-  **Форма вызова [`quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L56759):**
+  **Форма вызова [`quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L56758):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_flush(input_d)
@@ -1176,7 +1176,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-615)
 
-  Источник: [quiet.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1047) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717) · [quiet.h:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1058) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  Источник: [quiet.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1047) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716) · [quiet.h:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1058) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_cc7c34e4bb9b11a3).
 
@@ -1184,13 +1184,13 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L56703)
+- [`audio.modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L56702)
 
   Проверьте, вероятно ли получен frame
 
   **Результат:** true, если frame, вероятно, получен
 
-  **Форма вызова [`quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L56703):**
+  **Форма вызова [`quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L56702):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_frame_in_progress(input_d)
@@ -1212,7 +1212,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-601)
 
-  Источник: [quiet.h:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1027) · [LMX adapter: audio.lm2:56691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56691) · [quiet.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1045) · [LMX adapter: audio.lm2:56691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56691)
+  Источник: [quiet.h:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1027) · [LMX adapter: audio.lm2:56690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56690) · [quiet.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1045) · [LMX adapter: audio.lm2:56690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_e38f27c7853fe360).
 
@@ -1220,13 +1220,13 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L55987)
+- [`audio.modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L55986)
 
   Получить профиль декодера из файла
 
   **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L55987):**
+  **Форма вызова [`quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L55986):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
@@ -1234,7 +1234,7 @@ FitsOneFrame:
 
   **Реализация C:** [profile.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-310)
 
-  Источник: [quiet.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-557) · [LMX adapter: audio.lm2:55971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55971) · [quiet.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-578) · [LMX adapter: audio.lm2:55971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55971)
+  Источник: [quiet.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-557) · [LMX adapter: audio.lm2:55970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55970) · [quiet.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-578) · [LMX adapter: audio.lm2:55970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_116906d8215329f8).
 
@@ -1242,13 +1242,13 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55889)
+- [`audio.modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55888)
 
   Получить профиль декодера по имени файла
 
   **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55889):**
+  **Форма вызова [`quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55888):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
@@ -1256,7 +1256,7 @@ FitsOneFrame:
 
   **Реализация C:** [profile.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-324)
 
-  Источник: [quiet.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-581) · [LMX adapter: audio.lm2:55877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55877) · [quiet.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-594) · [LMX adapter: audio.lm2:55877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55877)
+  Источник: [quiet.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-581) · [LMX adapter: audio.lm2:55876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55876) · [quiet.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-594) · [LMX adapter: audio.lm2:55876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fce922f326d371fb).
 
@@ -1264,13 +1264,13 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55919)
+- [`audio.modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55918)
 
   Получить профиль декодера из string
 
   **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55919):**
+  **Форма вызова [`quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55918):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
@@ -1278,7 +1278,7 @@ FitsOneFrame:
 
   **Реализация C:** [profile.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-339)
 
-  Источник: [quiet.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-597) · [LMX adapter: audio.lm2:55909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55909) · [quiet.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-608) · [LMX adapter: audio.lm2:55909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55909)
+  Источник: [quiet.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-597) · [LMX adapter: audio.lm2:55908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55908) · [quiet.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-608) · [LMX adapter: audio.lm2:55908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55908)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_cb9d5f4e8999fd09).
 
@@ -1286,13 +1286,13 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L56286)
+- [`audio.modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L56285)
 
   Попробуйте получить один frame
 
   **Результат:** количество byte, записанных в buffer, 0 или EOF или -1, если нет доступных frame.
 
-  **Форма вызова [`quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L56286):**
+  **Форма вызова [`quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L56285):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_recv(input_d input_data input_len)
@@ -1300,7 +1300,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-447)
 
-  Источник: [quiet.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-939) · [LMX adapter: audio.lm2:56265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56265) · [quiet.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-974) · [LMX adapter: audio.lm2:56265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56265)
+  Источник: [quiet.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-939) · [LMX adapter: audio.lm2:56264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56264) · [quiet.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-974) · [LMX adapter: audio.lm2:56264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_25304eb5bd013e0e).
 
@@ -1308,9 +1308,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L56713)
+- [`audio.modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L56712)
 
-  **Форма вызова [`quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L56713):**
+  **Форма вызова [`quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L56712):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_recv_stats(input_d)
@@ -1318,7 +1318,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-366)
 
-  Источник: [quiet.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1108) · [LMX adapter: audio.lm2:56707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56707)
+  Источник: [quiet.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1108) · [LMX adapter: audio.lm2:56706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56706)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_209876bbc360b3d2).
 
@@ -1326,11 +1326,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56304)
+- [`audio.modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56303)
 
   Установить режим блокировки quiet_decoder_recv
 
-  **Форма вызова [`quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56304):**
+  **Форма вызова [`quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56303):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
@@ -1338,7 +1338,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-282)
 
-  Источник: [quiet.h:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-976) · [LMX adapter: audio.lm2:56291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56291) · [quiet.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-994) · [LMX adapter: audio.lm2:56291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56291)
+  Источник: [quiet.h:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-976) · [LMX adapter: audio.lm2:56290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56290) · [quiet.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-994) · [LMX adapter: audio.lm2:56290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_a069770c8eb9942b).
 
@@ -1346,11 +1346,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56767)
+- [`audio.modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56766)
 
   Установить неблокирующий режим quiet_decoder_recv
 
-  **Форма вызова [`quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56767):**
+  **Форма вызова [`quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56766):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_set_nonblocking(input_d)
@@ -1358,7 +1358,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-288)
 
-  Источник: [quiet.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-996) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717) · [quiet.h:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1006) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  Источник: [quiet.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-996) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716) · [quiet.h:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1006) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_cc0dd1c4e0d9d505).
 
@@ -1366,9 +1366,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56313)
+- [`audio.modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56312)
 
-  **Форма вызова [`quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56313):**
+  **Форма вызова [`quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56312):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
@@ -1376,7 +1376,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-294)
 
-  Источник: [quiet.h:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1133) · [LMX adapter: audio.lm2:56291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56291)
+  Источник: [quiet.h:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1133) · [LMX adapter: audio.lm2:56290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0ba3cb5deca45c8a).
 
@@ -1384,9 +1384,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56773)
+- [`audio.modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56772)
 
-  **Форма вызова [`quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56773):**
+  **Форма вызова [`quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56772):**
 
   ```lm2
   audio.modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
@@ -1394,7 +1394,7 @@ FitsOneFrame:
 
   **Реализация C:** [decoder.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=ru#line-302)
 
-  Источник: [quiet.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1135) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  Источник: [quiet.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1135) · [LMX adapter: audio.lm2:56716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c7b5de3b0577df43).
 
@@ -1402,11 +1402,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L56486)
+- [`audio.modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L56485)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L56486):**
+  **Форма вызова [`ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L56485):**
 
   ```lm2
   audio.modem\quiet\ring_advance_reader(input_r input_len)
@@ -1414,7 +1414,7 @@ FitsOneFrame:
 
   **Реализация C — варианты исходников:** [ring.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-111) · [ring_atomic.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-134) · [ring_blocking.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-354)
 
-  Источник: [ring_blocking.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-353) · [ring_blocking.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-51) · [LMX adapter: audio.lm2:56478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56478)
+  Источник: [ring_blocking.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-353) · [ring_blocking.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-51) · [LMX adapter: audio.lm2:56477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56477)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_6a1831984dcd9879).
 
@@ -1422,11 +1422,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L56460)
+- [`audio.modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L56459)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_read`](../../docs/core_catalog/bindings/audio.lm2#L56460):**
+  **Форма вызова [`ring_read`](../../docs/core_catalog/bindings/audio.lm2#L56459):**
 
   ```lm2
   audio.modem\quiet\ring_read(input_r input_dst input_len)
@@ -1434,7 +1434,7 @@ FitsOneFrame:
 
   **Реализация C — варианты исходников:** [ring.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-78) · [ring_atomic.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-95) · [ring_blocking.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-293)
 
-  Источник: [ring_blocking.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-292) · [ring_blocking.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-45) · [LMX adapter: audio.lm2:56449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56449)
+  Источник: [ring_blocking.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-292) · [ring_blocking.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-45) · [LMX adapter: audio.lm2:56448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_5ad96b39223401c1).
 
@@ -1442,11 +1442,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L56847)
+- [`audio.modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L56846)
 
   здесь только один mutex, но этот API позволяет нам имитировать атомное кольцо
 
-  **Форма вызова [`ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L56847):**
+  **Форма вызова [`ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L56846):**
 
   ```lm2
   audio.modem\quiet\ring_reader_lock(input_r)
@@ -1454,7 +1454,7 @@ FitsOneFrame:
 
   **Реализация C — варианты исходников:** [ring.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-208) · [ring_atomic.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-246) · [ring_blocking.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-363)
 
-  Источник: [ring_blocking.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-67) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827) · [ring.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-37) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  Источник: [ring_blocking.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-67) · [LMX adapter: audio.lm2:56826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56826) · [ring.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-37) · [LMX adapter: audio.lm2:56826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8ba6a8b3130faf4f).
 
@@ -1462,9 +1462,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56853)
+- [`audio.modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56852)
 
-  **Форма вызова [`ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56853):**
+  **Форма вызова [`ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56852):**
 
   ```lm2
   audio.modem\quiet\ring_reader_unlock(input_r)
@@ -1472,7 +1472,7 @@ FitsOneFrame:
 
   **Реализация C — варианты исходников:** [ring.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-212) · [ring_atomic.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-250) · [ring_blocking.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-367)
 
-  Источник: [ring.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-38) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  Источник: [ring.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-38) · [LMX adapter: audio.lm2:56826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_e2d472afd3dc9949).
 
@@ -1480,11 +1480,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56502)
+- [`audio.modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56501)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56502):**
+  **Форма вызова [`ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56501):**
 
   ```lm2
   audio.modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
@@ -1492,7 +1492,7 @@ FitsOneFrame:
 
   **Реализация C:** [ring_blocking.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-107)
 
-  Источник: [ring_blocking.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-106) · [ring_blocking.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-58) · [LMX adapter: audio.lm2:56491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56491)
+  Источник: [ring_blocking.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-106) · [ring_blocking.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-58) · [LMX adapter: audio.lm2:56490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56490)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c834c70651edaae6).
 
@@ -1500,11 +1500,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56860)
+- [`audio.modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56859)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56860):**
+  **Форма вызова [`ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56859):**
 
   ```lm2
   audio.modem\quiet\ring_set_reader_nonblocking(input_r)
@@ -1512,7 +1512,7 @@ FitsOneFrame:
 
   **Реализация C:** [ring_blocking.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-112)
 
-  Источник: [ring_blocking.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-111) · [ring_blocking.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-60) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  Источник: [ring_blocking.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-111) · [ring_blocking.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-60) · [LMX adapter: audio.lm2:56826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_aed6be02968ea959).
 
@@ -1548,9 +1548,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L56561)
+- [`audio.modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L56560)
 
-  **Форма вызова [`quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L56561):**
+  **Форма вызова [`quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L56560):**
 
   ```lm2
   audio.modem\quiet\quiet_set_last_error(input_err)
@@ -1571,7 +1571,7 @@ FitsOneFrame:
 
   **Реализация C:** [error.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Ferror.c&lang=ru#line-55)
 
-  Источник: [error.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Ferror.h&lang=ru#line-7) · [LMX adapter: audio.lm2:56557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56557)
+  Источник: [error.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Ferror.h&lang=ru#line-7) · [LMX adapter: audio.lm2:56556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_d204261396b003a6).
 
@@ -1588,9 +1588,9 @@ FitsOneFrame:
 | `src`, `dst`, `length` | Исходный/целевой буферы и длина копирования в байтах. |
 | `f`, `fname`, `input`, `numkeys`, `opt` | Источник профилей, число найденных ключей и настройки модема. |
 
-- [`audio.modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L56604)
+- [`audio.modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L56603)
 
-  **Форма вызова [`ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L56604):**
+  **Форма вызова [`ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L56603):**
 
   ```lm2
   audio.modem\quiet\ofdm_subcarriers_create(input_opt)
@@ -1598,7 +1598,7 @@ FitsOneFrame:
 
   **Реализация C:** [utility.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=ru#line-3)
 
-  Источник: [common.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=ru#line-38) · [LMX adapter: audio.lm2:56599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56599)
+  Источник: [common.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=ru#line-38) · [LMX adapter: audio.lm2:56598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f4085ccd11cfc023).
 
@@ -1606,14 +1606,14 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L56019)
+- [`audio.modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L56018)
 
   Получить список ключей профиля из файла
 
   **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
   должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-  **Форма вызова [`quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L56019):**
+  **Форма вызова [`quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L56018):**
 
   ```lm2
   audio.modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
@@ -1621,7 +1621,7 @@ FitsOneFrame:
 
   **Реализация C:** [profile.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-374)
 
-  Источник: [quiet.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-655) · [LMX adapter: audio.lm2:56007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56007) · [quiet.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-668) · [LMX adapter: audio.lm2:56007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56007)
+  Источник: [quiet.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-655) · [LMX adapter: audio.lm2:56006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56006) · [quiet.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-668) · [LMX adapter: audio.lm2:56006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56006)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_46a44a880fe38e18).
 
@@ -1629,14 +1629,14 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L55950)
+- [`audio.modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L55949)
 
   Получить список ключей профиля из имени файла
 
   **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
   должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-  **Форма вызова [`quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L55950):**
+  **Форма вызова [`quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L55949):**
 
   ```lm2
   audio.modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
@@ -1656,7 +1656,7 @@ FitsOneFrame:
 
   **Реализация C:** [profile.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-388)
 
-  Источник: [quiet.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-670) · [LMX adapter: audio.lm2:55938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55938) · [quiet.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-684) · [LMX adapter: audio.lm2:55938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55938)
+  Источник: [quiet.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-670) · [LMX adapter: audio.lm2:55937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55937) · [quiet.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-684) · [LMX adapter: audio.lm2:55937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55937)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8a4f9dcad6189c63).
 
@@ -1664,14 +1664,14 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L55966)
+- [`audio.modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L55965)
 
   Получить список ключей профиля из string
 
   **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
   должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-  **Форма вызова [`quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L55966):**
+  **Форма вызова [`quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L55965):**
 
   ```lm2
   audio.modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
@@ -1679,7 +1679,7 @@ FitsOneFrame:
 
   **Реализация C:** [profile.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=ru#line-402)
 
-  Источник: [quiet.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-686) · [LMX adapter: audio.lm2:55954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55954) · [quiet.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-699) · [LMX adapter: audio.lm2:55954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55954)
+  Источник: [quiet.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-686) · [LMX adapter: audio.lm2:55953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55953) · [quiet.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-699) · [LMX adapter: audio.lm2:55953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_69f4f83cb92fc607).
 
@@ -1687,9 +1687,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L56147)
+- [`audio.modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L56146)
 
-  **Форма вызова [`ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L56147):**
+  **Форма вызова [`ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L56146):**
 
   ```lm2
   audio.modem\quiet\ring_calculate_advance(input_r input_p input_adv)
@@ -1697,7 +1697,7 @@ FitsOneFrame:
 
   **Реализация C — варианты исходников:** [ring.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-32) · [ring_atomic.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-35) · [ring_blocking.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-101)
 
-  Источник: [ring.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-17) · [LMX adapter: audio.lm2:56137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56137)
+  Источник: [ring.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-17) · [LMX adapter: audio.lm2:56136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3fc302e92b57ec10).
 
@@ -1705,9 +1705,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L56132)
+- [`audio.modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L56131)
 
-  **Форма вызова [`ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L56132):**
+  **Форма вызова [`ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L56131):**
 
   ```lm2
   audio.modem\quiet\ring_calculate_distance(input_r input_src input_dst)
@@ -1715,7 +1715,7 @@ FitsOneFrame:
 
   **Реализация C — варианты исходников:** [ring.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-27) · [ring_atomic.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-30) · [ring_blocking.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-96)
 
-  Источник: [ring.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-16) · [LMX adapter: audio.lm2:56123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56123)
+  Источник: [ring.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-16) · [LMX adapter: audio.lm2:56122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56122)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_d19f3a99be573f06).
 
@@ -1723,11 +1723,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L56833)
+- [`audio.modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L56832)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_close`](../../docs/core_catalog/bindings/audio.lm2#L56833):**
+  **Форма вызова [`ring_close`](../../docs/core_catalog/bindings/audio.lm2#L56832):**
 
   ```lm2
   audio.modem\quiet\ring_close(input_r)
@@ -1735,7 +1735,7 @@ FitsOneFrame:
 
   **Реализация C — варианты исходников:** [ring.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-103) · [ring.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-107) · [ring_atomic.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-126) · [ring_blocking.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-347)
 
-  Источник: [ring_blocking.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-346) · [ring_blocking.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-47) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  Источник: [ring_blocking.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-346) · [ring_blocking.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-47) · [LMX adapter: audio.lm2:56826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_82672a658ef653fe).
 
@@ -1743,9 +1743,9 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L56892)
+- [`audio.modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L56891)
 
-  **Форма вызова [`ring_create`](../../docs/core_catalog/bindings/audio.lm2#L56892):**
+  **Форма вызова [`ring_create`](../../docs/core_catalog/bindings/audio.lm2#L56891):**
 
   ```lm2
   audio.modem\quiet\ring_create(input_length)
@@ -1753,7 +1753,7 @@ FitsOneFrame:
 
   **Реализация C — варианты исходников:** [ring.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-3) · [ring_atomic.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-3) · [ring_blocking.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-68)
 
-  Источник: [ring.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-14) · [LMX adapter: audio.lm2:56887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56887)
+  Источник: [ring.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-14) · [LMX adapter: audio.lm2:56886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56886)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_4b09f9d6e2f37df2).
 
@@ -1761,11 +1761,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56840)
+- [`audio.modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56839)
 
   pointer равны -- можно писать все, но не читать write == читать - 1 -- можно читать все, но не писать ничего
 
-  **Форма вызова [`ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56840):**
+  **Форма вызова [`ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56839):**
 
   ```lm2
   audio.modem\quiet\ring_destroy(input_r)
@@ -1773,7 +1773,7 @@ FitsOneFrame:
 
   **Реализация C — варианты исходников:** [ring.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-22) · [ring_atomic.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-23) · [ring_blocking.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-88)
 
-  Источник: [ring.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-19) · [ring.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-15) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  Источник: [ring.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=ru#line-19) · [ring.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-15) · [LMX adapter: audio.lm2:56826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_7b4316fe0baabaf9).
 
@@ -1781,11 +1781,11 @@ FitsOneFrame:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio.modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L56813)
+- [`audio.modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L56812)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L56813):**
+  **Форма вызова [`ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L56812):**
 
   ```lm2
   audio.modem\quiet\ring_is_closed(input_r)
@@ -1793,7 +1793,7 @@ FitsOneFrame:
 
   **Реализация C — варианты исходников:** [ring_atomic.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=ru#line-130) · [ring_blocking.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-359)
 
-  Источник: [ring_blocking.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-358) · [ring_blocking.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-49) · [LMX adapter: audio.lm2:56806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56806)
+  Источник: [ring_blocking.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=ru#line-358) · [ring_blocking.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=ru#line-49) · [LMX adapter: audio.lm2:56805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3cd48b2be2d8226b).
 

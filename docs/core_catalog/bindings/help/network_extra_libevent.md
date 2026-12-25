@@ -67,7 +67,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_add_to_rate_limit_group ( struct buffereven
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_add_to_rate_limit_group`](../net.lm2#L11121):**
+**Call shape [`bufferevent_add_to_rate_limit_group`](../net.lm2#L11120):**
 
 ```lm2
 net.event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
@@ -86,7 +86,7 @@ Return 0 on success and -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-735)
 
-Source: [bufferevent.h:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-869) · [LMX adapter: net.lm2:11111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11111) · [bufferevent.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-880) · [LMX adapter: net.lm2:11111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11111)
+Source: [bufferevent.h:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-869) · [LMX adapter: net.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11110) · [bufferevent.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-880) · [LMX adapter: net.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11110)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -111,7 +111,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_base_set ( struct event_base * base , struc
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_base_set`](../net.lm2#L12858):**
+**Call shape [`bufferevent_base_set`](../net.lm2#L12857):**
 
 ```lm2
 net.event\libevent\bufferevent_base_set(input_base input_bufev)
@@ -130,7 +130,7 @@ see: bufferevent_new()
 
 **C implementation:** [bufferevent_sock.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-678)
 
-Source: [bufferevent_sock.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-676) · [bufferevent.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-256) · [LMX adapter: net.lm2:12849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12849) · [bufferevent.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-268) · [LMX adapter: net.lm2:12849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12849)
+Source: [bufferevent_sock.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-676) · [bufferevent.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-256) · [LMX adapter: net.lm2:12848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12848) · [bufferevent.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-268) · [LMX adapter: net.lm2:12848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12848)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -154,7 +154,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decref ( struct bufferevent * bufev )
 
 **Result:** 1 if the bufferevent was freed, otherwise 0 (still referenced)
 
-**Call shape [`bufferevent_decref`](../net.lm2#L14830):**
+**Call shape [`bufferevent_decref`](../net.lm2#L14829):**
 
 ```lm2
 net.event\libevent\bufferevent_decref(input_bufev)
@@ -171,7 +171,7 @@ with a bufferevent if the reference count hits 0.
 
 **C implementation:** [bufferevent.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-799)
 
-Source: [bufferevent.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-580) · [LMX adapter: net.lm2:14823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14823) · [bufferevent.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-592) · [LMX adapter: net.lm2:14823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14823)
+Source: [bufferevent.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-580) · [LMX adapter: net.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14822) · [bufferevent.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-592) · [LMX adapter: net.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14822)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -194,7 +194,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decrement_read_limit ( struct bufferevent *
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_decrement_read_limit`](../net.lm2#L10919):**
+**Call shape [`bufferevent_decrement_read_limit`](../net.lm2#L10918):**
 
 ```lm2
 net.event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
@@ -202,7 +202,7 @@ net.event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
 
 **C implementation:** [bufferevent_ratelim.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-969)
 
-Source: [bufferevent.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-957) · [LMX adapter: net.lm2:10912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10912) · [bufferevent.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-972) · [LMX adapter: net.lm2:10912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10912)
+Source: [bufferevent.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-957) · [LMX adapter: net.lm2:10911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10911) · [bufferevent.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-972) · [LMX adapter: net.lm2:10911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10911)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -225,7 +225,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decrement_write_limit ( struct bufferevent 
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_decrement_write_limit`](../net.lm2#L10925):**
+**Call shape [`bufferevent_decrement_write_limit`](../net.lm2#L10924):**
 
 ```lm2
 net.event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
@@ -233,7 +233,7 @@ net.event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
 
 **C implementation:** [bufferevent_ratelim.c:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-996)
 
-Source: [bufferevent.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-974) · [LMX adapter: net.lm2:10912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10912)
+Source: [bufferevent.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-974) · [LMX adapter: net.lm2:10911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10911)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -258,7 +258,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_disable ( struct bufferevent * bufev , shor
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_disable`](../net.lm2#L11194):**
+**Call shape [`bufferevent_disable`](../net.lm2#L11193):**
 
 ```lm2
 net.event\libevent\bufferevent_disable(input_bufev input_event)
@@ -273,7 +273,7 @@ see: bufferevent_enable()
 
 **C implementation:** [bufferevent.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-573)
 
-Source: [bufferevent.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-465) · [LMX adapter: net.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11185) · [bufferevent.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-474) · [LMX adapter: net.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11185)
+Source: [bufferevent.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-465) · [LMX adapter: net.lm2:11184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11184) · [bufferevent.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-474) · [LMX adapter: net.lm2:11184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11184)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -298,7 +298,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_enable ( struct bufferevent * bufev , short
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_enable`](../net.lm2#L11202):**
+**Call shape [`bufferevent_enable`](../net.lm2#L11201):**
 
 ```lm2
 net.event\libevent\bufferevent_enable(input_bufev input_event)
@@ -313,7 +313,7 @@ see: bufferevent_disable()
 
 **C implementation:** [bufferevent.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-482)
 
-Source: [bufferevent.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-454) · [LMX adapter: net.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11185) · [bufferevent.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-463) · [LMX adapter: net.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11185)
+Source: [bufferevent.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-454) · [LMX adapter: net.lm2:11184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11184) · [bufferevent.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-463) · [LMX adapter: net.lm2:11184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11184)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -342,7 +342,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_filter_new ( struct buffer
 
 **Native result:** `struct bufferevent *`.
 
-**Call shape [`bufferevent_filter_new`](../net.lm2#L10891):**
+**Call shape [`bufferevent_filter_new`](../net.lm2#L10890):**
 
 ```lm2
 net.event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
@@ -350,7 +350,7 @@ net.event\libevent\bufferevent_filter_new(input_underlying input_input_filter in
 
 **C implementation:** [bufferevent_filter.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_filter.c&lang=en#line-170)
 
-Source: [bufferevent.h:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-707) · [LMX adapter: net.lm2:10875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10875) · [bufferevent.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-722) · [LMX adapter: net.lm2:10875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10875)
+Source: [bufferevent.h:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-707) · [LMX adapter: net.lm2:10874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10874) · [bufferevent.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-722) · [LMX adapter: net.lm2:10874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10874)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -376,7 +376,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_flush ( struct bufferevent * bufev , short 
 
 **Result:** -1 on failure, 0 if no data was produces, 1 if data was produced
 
-**Call shape [`bufferevent_flush`](../net.lm2#L11218):**
+**Call shape [`bufferevent_flush`](../net.lm2#L11217):**
 
 ```lm2
 net.event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
@@ -384,7 +384,7 @@ net.event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
 
 **C implementation:** [bufferevent.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-667)
 
-Source: [bufferevent.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-609) · [LMX adapter: net.lm2:11207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11207) · [bufferevent.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-618) · [LMX adapter: net.lm2:11207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11207)
+Source: [bufferevent.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-609) · [LMX adapter: net.lm2:11206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11206) · [bufferevent.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-618) · [LMX adapter: net.lm2:11206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11206)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -406,7 +406,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_free ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_free`](../net.lm2#L14878):**
+**Call shape [`bufferevent_free`](../net.lm2#L14877):**
 
 ```lm2
 net.event\libevent\bufferevent_free(input_bufev)
@@ -422,7 +422,7 @@ flushed before the bufferevent is freed.
 
 **C implementation:** [bufferevent.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-806)
 
-Source: [bufferevent.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-296) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14873) · [bufferevent.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-305) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14873)
+Source: [bufferevent.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-296) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14872) · [bufferevent.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-305) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14872)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -446,7 +446,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * bufferevent_get_base ( struct buffereve
 
 **Native result:** `struct event_base *`.
 
-**Call shape [`bufferevent_get_base`](../net.lm2#L14787):**
+**Call shape [`bufferevent_get_base`](../net.lm2#L14786):**
 
 ```lm2
 net.event\libevent\bufferevent_get_base(input_bev)
@@ -454,7 +454,7 @@ net.event\libevent\bufferevent_get_base(input_bev)
 
 **C implementation:** [bufferevent.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-436)
 
-Source: [bufferevent.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-270) · [LMX adapter: net.lm2:14781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14781) · [bufferevent.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-274) · [LMX adapter: net.lm2:14781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14781)
+Source: [bufferevent.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-270) · [LMX adapter: net.lm2:14780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14780) · [bufferevent.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-274) · [LMX adapter: net.lm2:14780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14780)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -478,7 +478,7 @@ EVENT2_EXPORT_SYMBOL short bufferevent_get_enabled ( struct bufferevent * bufev 
 
 **Result:** A combination of EV_READ | EV_WRITE
 
-**Call shape [`bufferevent_get_enabled`](../net.lm2#L14869):**
+**Call shape [`bufferevent_get_enabled`](../net.lm2#L14868):**
 
 ```lm2
 net.event\libevent\bufferevent_get_enabled(input_bufev)
@@ -486,7 +486,7 @@ net.event\libevent\bufferevent_get_enabled(input_bufev)
 
 **C implementation:** [bufferevent.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-919)
 
-Source: [bufferevent.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-476) · [LMX adapter: net.lm2:14862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14862) · [bufferevent.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-483) · [LMX adapter: net.lm2:14862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14862)
+Source: [bufferevent.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-476) · [LMX adapter: net.lm2:14861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14861) · [bufferevent.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-483) · [LMX adapter: net.lm2:14861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14861)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -510,7 +510,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_input ( struct buffereven
 
 **Result:** the evbuffer object for the input buffer
 
-**Call shape [`bufferevent_get_input`](../net.lm2#L14841):**
+**Call shape [`bufferevent_get_input`](../net.lm2#L14840):**
 
 ```lm2
 net.event\libevent\bufferevent_get_input(input_bufev)
@@ -537,7 +537,7 @@ The user MUST NOT set the callback on this buffer.
 
 **C implementation:** [bufferevent.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-424)
 
-Source: [bufferevent.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-427) · [LMX adapter: net.lm2:14834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14834) · [bufferevent.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-437) · [LMX adapter: net.lm2:14834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14834)
+Source: [bufferevent.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-427) · [LMX adapter: net.lm2:14833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14833) · [bufferevent.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-437) · [LMX adapter: net.lm2:14833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14833)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -561,7 +561,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_read ( struct buffere
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_max_single_read`](../net.lm2#L14718):**
+**Call shape [`bufferevent_get_max_single_read`](../net.lm2#L14717):**
 
 ```lm2
 net.event\libevent\bufferevent_get_max_single_read(input_bev)
@@ -569,7 +569,7 @@ net.event\libevent\bufferevent_get_max_single_read(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-883)
 
-Source: [bufferevent.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-907) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14712) · [bufferevent.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-909) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14712)
+Source: [bufferevent.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-907) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14711) · [bufferevent.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-909) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14711)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -593,7 +593,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_write ( struct buffer
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_max_single_write`](../net.lm2#L14724):**
+**Call shape [`bufferevent_get_max_single_write`](../net.lm2#L14723):**
 
 ```lm2
 net.event\libevent\bufferevent_get_max_single_write(input_bev)
@@ -601,7 +601,7 @@ net.event\libevent\bufferevent_get_max_single_write(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-894)
 
-Source: [bufferevent.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-911) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14712) · [bufferevent.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-913) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14712)
+Source: [bufferevent.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-911) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14711) · [bufferevent.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-913) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14711)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -623,7 +623,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_read ( struct bufferevent
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_max_to_read`](../net.lm2#L14729):**
+**Call shape [`bufferevent_get_max_to_read`](../net.lm2#L14728):**
 
 ```lm2
 net.event\libevent\bufferevent_get_max_to_read(input_bev)
@@ -631,7 +631,7 @@ net.event\libevent\bufferevent_get_max_to_read(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-905)
 
-Source: [bufferevent.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-933) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14712)
+Source: [bufferevent.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-933) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14711)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -653,7 +653,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_write ( struct buffereven
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_max_to_write`](../net.lm2#L14734):**
+**Call shape [`bufferevent_get_max_to_write`](../net.lm2#L14733):**
 
 ```lm2
 net.event\libevent\bufferevent_get_max_to_write(input_bev)
@@ -661,7 +661,7 @@ net.event\libevent\bufferevent_get_max_to_write(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-915)
 
-Source: [bufferevent.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-935) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14712)
+Source: [bufferevent.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-935) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14711)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -685,13 +685,13 @@ EVENT2_EXPORT_SYMBOL unsigned long bufferevent_get_openssl_error ( struct buffer
 
 **Native result:** `unsigned long`.
 
-**Call shape [`bufferevent_get_openssl_error`](../net.lm2#L14797):**
+**Call shape [`bufferevent_get_openssl_error`](../net.lm2#L14796):**
 
 ```lm2
 net.event\libevent\bufferevent_get_openssl_error(input_bev)
 ```
 
-Source: [bufferevent_ssl.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-124) · [LMX adapter: net.lm2:14791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14791) · [bufferevent_ssl.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-126) · [LMX adapter: net.lm2:14791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14791)
+Source: [bufferevent_ssl.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-124) · [LMX adapter: net.lm2:14790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14790) · [bufferevent_ssl.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-126) · [LMX adapter: net.lm2:14790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14790)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -715,7 +715,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_output ( struct buffereve
 
 **Result:** the evbuffer object for the output buffer
 
-**Call shape [`bufferevent_get_output`](../net.lm2#L14848):**
+**Call shape [`bufferevent_get_output`](../net.lm2#L14847):**
 
 ```lm2
 net.event\libevent\bufferevent_get_output(input_bufev)
@@ -733,7 +733,7 @@ triggered if the output buffer was manipulated.
 
 **C implementation:** [bufferevent.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-430)
 
-Source: [bufferevent.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-439) · [LMX adapter: net.lm2:14834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14834) · [bufferevent.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-452) · [LMX adapter: net.lm2:14834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14834)
+Source: [bufferevent.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-439) · [LMX adapter: net.lm2:14833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14833) · [bufferevent.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-452) · [LMX adapter: net.lm2:14833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14833)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -757,7 +757,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_get_priority ( const struct bufferevent * b
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_get_priority`](../net.lm2#L14435):**
+**Call shape [`bufferevent_get_priority`](../net.lm2#L14434):**
 
 ```lm2
 net.event\libevent\bufferevent_get_priority(input_bufev)
@@ -772,7 +772,7 @@ Only supported for socket bufferevents
 
 **C implementation:** [bufferevent.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-442)
 
-Source: [bufferevent.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-288) · [LMX adapter: net.lm2:14429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14429) · [bufferevent.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-294) · [LMX adapter: net.lm2:14429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14429)
+Source: [bufferevent.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-288) · [LMX adapter: net.lm2:14428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14428) · [bufferevent.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-294) · [LMX adapter: net.lm2:14428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14428)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -796,7 +796,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_read_limit ( struct bufferevent 
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_read_limit`](../net.lm2#L14741):**
+**Call shape [`bufferevent_get_read_limit`](../net.lm2#L14740):**
 
 ```lm2
 net.event\libevent\bufferevent_get_read_limit(input_bev)
@@ -819,7 +819,7 @@ Calling `run` yields a `ev_ssize_t` value that another method of the same input 
 
 **C implementation:** [bufferevent_ratelim.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-819)
 
-Source: [bufferevent_ratelim.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-816) · [bufferevent.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-915) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14712) · [bufferevent.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-927) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14712)
+Source: [bufferevent_ratelim.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-816) · [bufferevent.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-915) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14711) · [bufferevent.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-927) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14711)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -841,7 +841,7 @@ EVENT2_EXPORT_SYMBOL const struct ev_token_bucket_cfg * bufferevent_get_token_bu
 
 **Native result:** `const struct ev_token_bucket_cfg *`.
 
-**Call shape [`bufferevent_get_token_bucket_cfg`](../net.lm2#L14425):**
+**Call shape [`bufferevent_get_token_bucket_cfg`](../net.lm2#L14424):**
 
 ```lm2
 net.event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
@@ -849,7 +849,7 @@ net.event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-925)
 
-Source: [bufferevent.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-938) · [LMX adapter: net.lm2:14420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14420)
+Source: [bufferevent.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-938) · [LMX adapter: net.lm2:14419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14419)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -873,7 +873,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_get_underlying ( struct bu
 
 **Native result:** `struct bufferevent *`.
 
-**Call shape [`bufferevent_get_underlying`](../net.lm2#L14808):**
+**Call shape [`bufferevent_get_underlying`](../net.lm2#L14807):**
 
 ```lm2
 net.event\libevent\bufferevent_get_underlying(input_bufev)
@@ -881,7 +881,7 @@ net.event\libevent\bufferevent_get_underlying(input_bufev)
 
 **C implementation:** [bufferevent.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-929)
 
-Source: [bufferevent.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-365) · [LMX adapter: net.lm2:14801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14801) · [bufferevent.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-370) · [LMX adapter: net.lm2:14801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14801)
+Source: [bufferevent.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-365) · [LMX adapter: net.lm2:14800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14800) · [bufferevent.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-370) · [LMX adapter: net.lm2:14800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14800)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -905,7 +905,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_write_limit ( struct bufferevent
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_write_limit`](../net.lm2#L14748):**
+**Call shape [`bufferevent_get_write_limit`](../net.lm2#L14747):**
 
 ```lm2
 net.event\libevent\bufferevent_get_write_limit(input_bev)
@@ -913,7 +913,7 @@ net.event\libevent\bufferevent_get_write_limit(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-838)
 
-Source: [bufferevent_ratelim.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-835) · [bufferevent.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-929) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14712)
+Source: [bufferevent_ratelim.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-835) · [bufferevent.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-929) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14711)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -939,7 +939,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_getcb ( struct bufferevent * bufev , buffe
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_getcb`](../net.lm2#L11076):**
+**Call shape [`bufferevent_getcb`](../net.lm2#L11075):**
 
 ```lm2
 net.event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
@@ -954,7 +954,7 @@ see: buffervent_setcb()
 
 **C implementation:** [bufferevent.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-404)
 
-Source: [bufferevent.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-327) · [LMX adapter: net.lm2:11060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11060) · [bufferevent.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-342) · [LMX adapter: net.lm2:11060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11060)
+Source: [bufferevent.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-327) · [LMX adapter: net.lm2:11059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11059) · [bufferevent.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-342) · [LMX adapter: net.lm2:11059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11059)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -978,7 +978,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t bufferevent_getfd ( struct bufferevent * bu
 
 **Native result:** `evutil_socket_t`.
 
-**Call shape [`bufferevent_getfd`](../net.lm2#L14819):**
+**Call shape [`bufferevent_getfd`](../net.lm2#L14818):**
 
 ```lm2
 net.event\libevent\bufferevent_getfd(input_bufev)
@@ -986,7 +986,7 @@ net.event\libevent\bufferevent_getfd(input_bufev)
 
 **C implementation:** [bufferevent.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-880)
 
-Source: [bufferevent.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-358) · [LMX adapter: net.lm2:14812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14812) · [bufferevent.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-363) · [LMX adapter: net.lm2:14812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14812)
+Source: [bufferevent.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-358) · [LMX adapter: net.lm2:14811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14811) · [bufferevent.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-363) · [LMX adapter: net.lm2:14811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14811)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1013,7 +1013,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_getwatermark ( struct bufferevent * bufev ,
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_getwatermark`](../net.lm2#L11262):**
+**Call shape [`bufferevent_getwatermark`](../net.lm2#L11261):**
 
 ```lm2
 net.event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
@@ -1021,7 +1021,7 @@ net.event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowma
 
 **C implementation:** [bufferevent.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-641)
 
-Source: [bufferevent.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-540) · [LMX adapter: net.lm2:11250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11250) · [bufferevent.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-551) · [LMX adapter: net.lm2:11250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11250)
+Source: [bufferevent.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-540) · [LMX adapter: net.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11249) · [bufferevent.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-551) · [LMX adapter: net.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11249)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1043,7 +1043,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_incref ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_incref`](../net.lm2#L14885):**
+**Call shape [`bufferevent_incref`](../net.lm2#L14884):**
 
 ```lm2
 net.event\libevent\bufferevent_incref(input_bufev)
@@ -1051,7 +1051,7 @@ net.event\libevent\bufferevent_incref(input_bufev)
 
 **C implementation:** [bufferevent.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-815)
 
-Source: [bufferevent.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-569) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14873) · [bufferevent.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-578) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14873)
+Source: [bufferevent.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-569) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14872) · [bufferevent.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-578) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14872)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1073,7 +1073,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_lock ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_lock`](../net.lm2#L14891):**
+**Call shape [`bufferevent_lock`](../net.lm2#L14890):**
 
 ```lm2
 net.event\libevent\bufferevent_lock(input_bufev)
@@ -1089,7 +1089,7 @@ either bufferevent_incref_and_lock_(), or BEV_LOCK.
 
 **C implementation:** [bufferevent.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1027)
 
-Source: [bufferevent.c:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1024) · [bufferevent.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-554) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14873) · [bufferevent.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-559) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14873)
+Source: [bufferevent.c:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1024) · [bufferevent.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-554) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14872) · [bufferevent.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-559) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14872)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1118,7 +1118,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_new ( evutil_socket_t fd ,
 **Result:** a pointer to a newly allocated bufferevent struct, or NULL if an
 error occurred
 
-**Call shape [`bufferevent_new`](../net.lm2#L10484):**
+**Call shape [`bufferevent_new`](../net.lm2#L10483):**
 
 ```lm2
 net.event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
@@ -1157,7 +1157,7 @@ see: bufferevent_base_set(), bufferevent_free()
 
 **C implementation:** [bufferevent_sock.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-559)
 
-Source: [bufferevent_compat.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-36) · [LMX adapter: net.lm2:10468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10468) · [bufferevent_compat.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-78) · [LMX adapter: net.lm2:10468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10468)
+Source: [bufferevent_compat.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-36) · [LMX adapter: net.lm2:10467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10467) · [bufferevent_compat.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-78) · [LMX adapter: net.lm2:10467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10467)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1185,13 +1185,13 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_filter_new ( struc
 
 **Result:** A new bufferevent on success, or NULL on failure
 
-**Call shape [`bufferevent_openssl_filter_new`](../net.lm2#L12879):**
+**Call shape [`bufferevent_openssl_filter_new`](../net.lm2#L12878):**
 
 ```lm2
 net.event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
 ```
 
-Source: [bufferevent_ssl.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-56) · [LMX adapter: net.lm2:12863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12863) · [bufferevent_ssl.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-69) · [LMX adapter: net.lm2:12863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12863)
+Source: [bufferevent_ssl.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-56) · [LMX adapter: net.lm2:12862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12862) · [bufferevent_ssl.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-69) · [LMX adapter: net.lm2:12862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12862)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1215,7 +1215,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_openssl_get_allow_dirty_shutdown ( struct b
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L14758):**
+**Call shape [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L14757):**
 
 ```lm2
 net.event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
@@ -1239,7 +1239,7 @@ not to use SSL 2.)
 
 </details>
 
-Source: [bufferevent_ssl.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-93) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14752) · [bufferevent_ssl.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-110) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14752)
+Source: [bufferevent_ssl.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-93) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14751) · [bufferevent_ssl.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-110) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14751)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1263,13 +1263,13 @@ EVENT2_EXPORT_SYMBOL struct ssl_st * bufferevent_openssl_get_ssl ( struct buffer
 
 **Native result:** `struct ssl_st *`.
 
-**Call shape [`bufferevent_openssl_get_ssl`](../net.lm2#L14858):**
+**Call shape [`bufferevent_openssl_get_ssl`](../net.lm2#L14857):**
 
 ```lm2
 net.event\libevent\bufferevent_openssl_get_ssl(input_bufev)
 ```
 
-Source: [bufferevent_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-115) · [LMX adapter: net.lm2:14852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14852) · [bufferevent_ssl.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-118) · [LMX adapter: net.lm2:14852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14852)
+Source: [bufferevent_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-115) · [LMX adapter: net.lm2:14851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14851) · [bufferevent_ssl.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-118) · [LMX adapter: net.lm2:14851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14851)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1290,13 +1290,13 @@ EVENT2_EXPORT_SYMBOL void bufferevent_openssl_set_allow_dirty_shutdown ( struct 
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_openssl_set_allow_dirty_shutdown`](../net.lm2#L10949):**
+**Call shape [`bufferevent_openssl_set_allow_dirty_shutdown`](../net.lm2#L10948):**
 
 ```lm2
 net.event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
 ```
 
-Source: [bufferevent_ssl.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-112) · [LMX adapter: net.lm2:10943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10943)
+Source: [bufferevent_ssl.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-112) · [LMX adapter: net.lm2:10942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10942)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1324,13 +1324,13 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_socket_new ( struc
 
 **Result:** A new bufferevent on success, or NULL on failure.
 
-**Call shape [`bufferevent_openssl_socket_new`](../net.lm2#L12668):**
+**Call shape [`bufferevent_openssl_socket_new`](../net.lm2#L12667):**
 
 ```lm2
 net.event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
 ```
 
-Source: [bufferevent_ssl.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-75) · [LMX adapter: net.lm2:12653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12653) · [bufferevent_ssl.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-87) · [LMX adapter: net.lm2:12653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12653)
+Source: [bufferevent_ssl.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-75) · [LMX adapter: net.lm2:12652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12652) · [bufferevent_ssl.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-87) · [LMX adapter: net.lm2:12652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12652)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -1354,7 +1354,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_pair_get_partner ( struct 
 
 **Native result:** `struct bufferevent *`.
 
-**Call shape [`bufferevent_pair_get_partner`](../net.lm2#L14708):**
+**Call shape [`bufferevent_pair_get_partner`](../net.lm2#L14707):**
 
 ```lm2
 net.event\libevent\bufferevent_pair_get_partner(input_bev)
@@ -1362,7 +1362,7 @@ net.event\libevent\bufferevent_pair_get_partner(input_bev)
 
 **C implementation:** [bufferevent_pair.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=en#line-340)
 
-Source: [bufferevent.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-744) · [LMX adapter: net.lm2:14701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14701) · [bufferevent.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-749) · [LMX adapter: net.lm2:14701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14701)
+Source: [bufferevent.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-744) · [LMX adapter: net.lm2:14700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14700) · [bufferevent.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-749) · [LMX adapter: net.lm2:14700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14700)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1388,7 +1388,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_pair_new ( struct event_base * base , int o
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`bufferevent_pair_new`](../net.lm2#L12787):**
+**Call shape [`bufferevent_pair_new`](../net.lm2#L12786):**
 
 ```lm2
 net.event\libevent\bufferevent_pair_new(input_base input_options input_pair)
@@ -1396,7 +1396,7 @@ net.event\libevent\bufferevent_pair_new(input_base input_options input_pair)
 
 **C implementation:** [bufferevent_pair.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=en#line-115)
 
-Source: [bufferevent.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-730) · [LMX adapter: net.lm2:12775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12775) · [bufferevent.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-741) · [LMX adapter: net.lm2:12775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12775)
+Source: [bufferevent.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-730) · [LMX adapter: net.lm2:12774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12774) · [bufferevent.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-741) · [LMX adapter: net.lm2:12774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12774)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1421,7 +1421,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_priority_set ( struct bufferevent * bufev ,
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_priority_set`](../net.lm2#L10962):**
+**Call shape [`bufferevent_priority_set`](../net.lm2#L10961):**
 
 ```lm2
 net.event\libevent\bufferevent_priority_set(input_bufev input_pri)
@@ -1438,7 +1438,7 @@ XXXX Should non-socket bufferevents support this?
 
 **C implementation:** [bufferevent_sock.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-654)
 
-Source: [bufferevent_sock.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-652) · [bufferevent.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-276) · [LMX adapter: net.lm2:10953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10953) · [bufferevent.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-286) · [LMX adapter: net.lm2:10953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10953)
+Source: [bufferevent_sock.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-652) · [bufferevent.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-276) · [LMX adapter: net.lm2:10952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10952) · [bufferevent.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-286) · [LMX adapter: net.lm2:10952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10952)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1461,7 +1461,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_read ( struct bu
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_rate_limit_group_decrement_read`](../net.lm2#L10988):**
+**Call shape [`bufferevent_rate_limit_group_decrement_read`](../net.lm2#L10987):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
@@ -1469,7 +1469,7 @@ net.event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_
 
 **C implementation:** [bufferevent_ratelim.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1025)
 
-Source: [bufferevent.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-977) · [LMX adapter: net.lm2:10980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10980) · [bufferevent.h:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-991) · [LMX adapter: net.lm2:10980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10980) · [bufferevent_ratelim.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1025)
+Source: [bufferevent.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-977) · [LMX adapter: net.lm2:10979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10979) · [bufferevent.h:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-991) · [LMX adapter: net.lm2:10979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10979) · [bufferevent_ratelim.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1025)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1492,7 +1492,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_write ( struct b
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_rate_limit_group_decrement_write`](../net.lm2#L10995):**
+**Call shape [`bufferevent_rate_limit_group_decrement_write`](../net.lm2#L10994):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
@@ -1500,7 +1500,7 @@ net.event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input
 
 **C implementation:** [bufferevent_ratelim.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1045)
 
-Source: [bufferevent.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-994) · [LMX adapter: net.lm2:10980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10980) · [bufferevent_ratelim.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1045)
+Source: [bufferevent.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-994) · [LMX adapter: net.lm2:10979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10979) · [bufferevent_ratelim.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1045)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1522,7 +1522,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_rate_limit_group_free`](../net.lm2#L14928):**
+**Call shape [`bufferevent_rate_limit_group_free`](../net.lm2#L14927):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_free(input_arg1)
@@ -1530,7 +1530,7 @@ net.event\libevent\bufferevent_rate_limit_group_free(input_arg1)
 
 **C implementation:** [bufferevent_ratelim.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-724)
 
-Source: [bufferevent.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-862) · [LMX adapter: net.lm2:14922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14922) · [bufferevent.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-867) · [LMX adapter: net.lm2:14922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14922) · [bufferevent_ratelim.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-724)
+Source: [bufferevent.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-862) · [LMX adapter: net.lm2:14921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14921) · [bufferevent.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-867) · [LMX adapter: net.lm2:14921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14921) · [bufferevent_ratelim.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-724)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1554,7 +1554,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_read_limit ( st
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_rate_limit_group_get_read_limit`](../net.lm2#L14910):**
+**Call shape [`bufferevent_rate_limit_group_get_read_limit`](../net.lm2#L14909):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
@@ -1562,7 +1562,7 @@ net.event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
 
 **C implementation:** [bufferevent_ratelim.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-945)
 
-Source: [bufferevent_ratelim.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-942) · [bufferevent.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-940) · [LMX adapter: net.lm2:14902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14902) · [bufferevent.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-950) · [LMX adapter: net.lm2:14902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14902) · [bufferevent_ratelim.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-945)
+Source: [bufferevent_ratelim.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-942) · [bufferevent.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-940) · [LMX adapter: net.lm2:14901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14901) · [bufferevent.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-950) · [LMX adapter: net.lm2:14901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14901) · [bufferevent_ratelim.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-945)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1586,7 +1586,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct buffe
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L11024):**
+**Call shape [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L11023):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
@@ -1603,7 +1603,7 @@ total number of bytes ever written on grp.
 
 **C implementation:** [bufferevent_ratelim.c:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1065)
 
-Source: [bufferevent.h:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-999) · [LMX adapter: net.lm2:11015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11015) · [bufferevent.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1006) · [LMX adapter: net.lm2:11015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11015)
+Source: [bufferevent.h:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-999) · [LMX adapter: net.lm2:11014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11014) · [bufferevent.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1006) · [LMX adapter: net.lm2:11014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11014)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1627,7 +1627,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_write_limit ( s
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_rate_limit_group_get_write_limit`](../net.lm2#L14918):**
+**Call shape [`bufferevent_rate_limit_group_get_write_limit`](../net.lm2#L14917):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
@@ -1635,7 +1635,7 @@ net.event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
 
 **C implementation:** [bufferevent_ratelim.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-958)
 
-Source: [bufferevent_ratelim.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-955) · [bufferevent.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-953) · [LMX adapter: net.lm2:14902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14902) · [bufferevent_ratelim.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-958)
+Source: [bufferevent_ratelim.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-955) · [bufferevent.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-953) · [LMX adapter: net.lm2:14901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14901) · [bufferevent_ratelim.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-958)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1660,7 +1660,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent_rate_limit_group * bufferevent_rate_limi
 
 **Native result:** `struct bufferevent_rate_limit_group *`.
 
-**Call shape [`bufferevent_rate_limit_group_new`](../net.lm2#L12817):**
+**Call shape [`bufferevent_rate_limit_group_new`](../net.lm2#L12816):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
@@ -1668,7 +1668,7 @@ net.event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
 
 **C implementation:** [bufferevent_ratelim.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-638)
 
-Source: [bufferevent.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-811) · [LMX adapter: net.lm2:12804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12804) · [bufferevent.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-829) · [LMX adapter: net.lm2:12804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12804)
+Source: [bufferevent.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-811) · [LMX adapter: net.lm2:12803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12803) · [bufferevent.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-829) · [LMX adapter: net.lm2:12803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12803)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1690,7 +1690,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct buf
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L14938):**
+**Call shape [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L14937):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
@@ -1706,7 +1706,7 @@ bufferevent_rate_limit_group_reset_totals().
 
 **C implementation:** [bufferevent_ratelim.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1076)
 
-Source: [bufferevent.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1010) · [LMX adapter: net.lm2:14932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14932) · [bufferevent.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1017) · [LMX adapter: net.lm2:14932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14932)
+Source: [bufferevent.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1010) · [LMX adapter: net.lm2:14931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14931) · [bufferevent.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1017) · [LMX adapter: net.lm2:14931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14931)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1731,7 +1731,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_cfg ( struct buffereve
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L11010):**
+**Call shape [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L11009):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
@@ -1746,7 +1746,7 @@ Return 0 on success, -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-672)
 
-Source: [bufferevent.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-832) · [LMX adapter: net.lm2:11000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11000) · [bufferevent.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-838) · [LMX adapter: net.lm2:11000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11000) · [bufferevent_ratelim.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-672)
+Source: [bufferevent.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-832) · [LMX adapter: net.lm2:10999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10999) · [bufferevent.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-838) · [LMX adapter: net.lm2:10999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10999) · [bufferevent_ratelim.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-672)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1771,7 +1771,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_min_share ( struct buf
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L11039):**
+**Call shape [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L11038):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
@@ -1796,7 +1796,7 @@ Returns 0 on success, -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-703)
 
-Source: [bufferevent.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-842) · [LMX adapter: net.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11029) · [bufferevent.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-859) · [LMX adapter: net.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11029) · [bufferevent_ratelim.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-703)
+Source: [bufferevent.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-842) · [LMX adapter: net.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11028) · [bufferevent.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-859) · [LMX adapter: net.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11028) · [bufferevent_ratelim.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-703)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1822,7 +1822,7 @@ EVENT2_EXPORT_SYMBOL size_t bufferevent_read ( struct bufferevent * bufev , void
 
 **Result:** the amount of data read, in bytes.
 
-**Call shape [`bufferevent_read`](../net.lm2#L11055):**
+**Call shape [`bufferevent_read`](../net.lm2#L11054):**
 
 ```lm2
 net.event\libevent\bufferevent_read(input_bufev input_data input_size)
@@ -1837,7 +1837,7 @@ The bufferevent_read() function is used to read data from the input buffer.
 
 **C implementation:** [bufferevent.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-470)
 
-Source: [bufferevent.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-403) · [LMX adapter: net.lm2:11044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11044) · [bufferevent.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-414) · [LMX adapter: net.lm2:11044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11044)
+Source: [bufferevent.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-403) · [LMX adapter: net.lm2:11043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11043) · [bufferevent.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-414) · [LMX adapter: net.lm2:11043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11043)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1862,7 +1862,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_read_buffer ( struct bufferevent * bufev , 
 
 **Result:** 0 if successful, or -1 if an error occurred.
 
-**Call shape [`bufferevent_read_buffer`](../net.lm2#L11150):**
+**Call shape [`bufferevent_read_buffer`](../net.lm2#L11149):**
 
 ```lm2
 net.event\libevent\bufferevent_read_buffer(input_bufev input_buf)
@@ -1870,7 +1870,7 @@ net.event\libevent\bufferevent_read_buffer(input_bufev input_buf)
 
 **C implementation:** [bufferevent.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-476)
 
-Source: [bufferevent.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-416) · [LMX adapter: net.lm2:11141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11141) · [bufferevent.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-425) · [LMX adapter: net.lm2:11141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11141)
+Source: [bufferevent.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-416) · [LMX adapter: net.lm2:11140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11140) · [bufferevent.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-425) · [LMX adapter: net.lm2:11140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11140)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1894,7 +1894,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_remove_from_rate_limit_group ( struct buffe
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_remove_from_rate_limit_group`](../net.lm2#L14764):**
+**Call shape [`bufferevent_remove_from_rate_limit_group`](../net.lm2#L14763):**
 
 ```lm2
 net.event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
@@ -1902,7 +1902,7 @@ net.event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-781)
 
-Source: [bufferevent.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-883) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14752) · [bufferevent.h:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-885) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14752)
+Source: [bufferevent.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-883) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14751) · [bufferevent.h:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-885) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14751)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1927,7 +1927,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_read ( struct bufferevent * 
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_set_max_single_read`](../net.lm2#L11290):**
+**Call shape [`bufferevent_set_max_single_read`](../net.lm2#L11289):**
 
 ```lm2
 net.event\libevent\bufferevent_set_max_single_read(input_bev input_size)
@@ -1944,7 +1944,7 @@ Return 0 on success and -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-855)
 
-Source: [bufferevent.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-887) · [LMX adapter: net.lm2:11282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11282) · [bufferevent.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-895) · [LMX adapter: net.lm2:11282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11282)
+Source: [bufferevent.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-887) · [LMX adapter: net.lm2:11281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11281) · [bufferevent.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-895) · [LMX adapter: net.lm2:11281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11281)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -1969,7 +1969,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_write ( struct bufferevent *
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_set_max_single_write`](../net.lm2#L11297):**
+**Call shape [`bufferevent_set_max_single_write`](../net.lm2#L11296):**
 
 ```lm2
 net.event\libevent\bufferevent_set_max_single_write(input_bev input_size)
@@ -1986,7 +1986,7 @@ Return 0 on success and -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-869)
 
-Source: [bufferevent.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-897) · [LMX adapter: net.lm2:11282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11282) · [bufferevent.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-905) · [LMX adapter: net.lm2:11282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11282)
+Source: [bufferevent.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-897) · [LMX adapter: net.lm2:11281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11281) · [bufferevent.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-905) · [LMX adapter: net.lm2:11281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11281)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2011,7 +2011,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_rate_limit ( struct bufferevent * bev ,
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_set_rate_limit`](../net.lm2#L11136):**
+**Call shape [`bufferevent_set_rate_limit`](../net.lm2#L11135):**
 
 ```lm2
 net.event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
@@ -2030,7 +2030,7 @@ Return 0 on success, -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-560)
 
-Source: [bufferevent.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-796) · [LMX adapter: net.lm2:11126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11126) · [bufferevent.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-808) · [LMX adapter: net.lm2:11126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11126)
+Source: [bufferevent.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-796) · [LMX adapter: net.lm2:11125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11125) · [bufferevent.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-808) · [LMX adapter: net.lm2:11125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11125)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2056,7 +2056,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_timeouts ( struct bufferevent * bufev ,
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_set_timeouts`](../net.lm2#L11106):**
+**Call shape [`bufferevent_set_timeouts`](../net.lm2#L11105):**
 
 ```lm2
 net.event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
@@ -2088,7 +2088,7 @@ BEV_EVENT_TIMEOUT|BEV_EVENT_WRITING.
 
 **C implementation:** [bufferevent.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-506)
 
-Source: [bufferevent.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-485) · [LMX adapter: net.lm2:11097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11097) · [bufferevent.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-512) · [LMX adapter: net.lm2:11097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11097)
+Source: [bufferevent.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-485) · [LMX adapter: net.lm2:11096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11096) · [bufferevent.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-512) · [LMX adapter: net.lm2:11096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11096)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2114,7 +2114,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setcb ( struct bufferevent * bufev , buffe
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_setcb`](../net.lm2#L10870):**
+**Call shape [`bufferevent_setcb`](../net.lm2#L10869):**
 
 ```lm2
 net.event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
@@ -2129,7 +2129,7 @@ see: bufferevent_new()
 
 **C implementation:** [bufferevent.c:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-389)
 
-Source: [bufferevent.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-308) · [LMX adapter: net.lm2:10856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10856) · [bufferevent.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-323) · [LMX adapter: net.lm2:10856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10856)
+Source: [bufferevent.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-308) · [LMX adapter: net.lm2:10855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10855) · [bufferevent.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-323) · [LMX adapter: net.lm2:10855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10855)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2154,7 +2154,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_setfd ( struct bufferevent * bufev , evutil
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_setfd`](../net.lm2#L10938):**
+**Call shape [`bufferevent_setfd`](../net.lm2#L10937):**
 
 ```lm2
 net.event\libevent\bufferevent_setfd(input_bufev input_fd)
@@ -2162,7 +2162,7 @@ net.event\libevent\bufferevent_setfd(input_bufev input_fd)
 
 **C implementation:** [bufferevent.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-865)
 
-Source: [bufferevent.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-348) · [LMX adapter: net.lm2:10930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10930) · [bufferevent.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-356) · [LMX adapter: net.lm2:10930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10930)
+Source: [bufferevent.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-348) · [LMX adapter: net.lm2:10929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10929) · [bufferevent.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-356) · [LMX adapter: net.lm2:10929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10929)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2186,7 +2186,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_settimeout ( struct bufferevent * bufev , 
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_settimeout`](../net.lm2#L10975):**
+**Call shape [`bufferevent_settimeout`](../net.lm2#L10974):**
 
 ```lm2
 net.event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
@@ -2201,7 +2201,7 @@ Obsolete; use bufferevent_set_timeouts
 
 **C implementation:** [bufferevent.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-533)
 
-Source: [bufferevent.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-531) · [bufferevent_compat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-82) · [LMX adapter: net.lm2:10967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10967) · [bufferevent_compat.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-90) · [LMX adapter: net.lm2:10967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10967)
+Source: [bufferevent.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-531) · [bufferevent_compat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-82) · [LMX adapter: net.lm2:10966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10966) · [bufferevent_compat.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-90) · [LMX adapter: net.lm2:10966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10966)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2226,7 +2226,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setwatermark ( struct bufferevent * bufev 
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_setwatermark`](../net.lm2#L11277):**
+**Call shape [`bufferevent_setwatermark`](../net.lm2#L11276):**
 
 ```lm2
 net.event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
@@ -2253,7 +2253,7 @@ Sets the water marks
 
 **C implementation:** [bufferevent.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-594)
 
-Source: [bufferevent.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-589) · [bufferevent.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-515) · [LMX adapter: net.lm2:11267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11267) · [bufferevent.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-537) · [LMX adapter: net.lm2:11267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11267)
+Source: [bufferevent.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-589) · [bufferevent.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-515) · [LMX adapter: net.lm2:11266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11266) · [bufferevent.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-537) · [LMX adapter: net.lm2:11266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11266)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2279,7 +2279,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect ( struct bufferevent * , con
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`bufferevent_socket_connect`](../net.lm2#L11092):**
+**Call shape [`bufferevent_socket_connect`](../net.lm2#L11091):**
 
 ```lm2
 net.event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
@@ -2302,7 +2302,7 @@ yielded when it is done connecting.
 
 **C implementation:** [bufferevent_sock.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-384)
 
-Source: [bufferevent.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-192) · [LMX adapter: net.lm2:11081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11081) · [bufferevent.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-212) · [LMX adapter: net.lm2:11081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11081) · [bufferevent_sock.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-384)
+Source: [bufferevent.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-192) · [LMX adapter: net.lm2:11080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11080) · [bufferevent.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-212) · [LMX adapter: net.lm2:11080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11080) · [bufferevent_sock.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-384)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2341,7 +2341,7 @@ Performance note: If you do not provide an evdns_base, this function
 may block while it waits for a DNS response.	 This is probably not
 what you want.
 
-**Call shape [`bufferevent_socket_connect_hostname`](../net.lm2#L11180):**
+**Call shape [`bufferevent_socket_connect_hostname`](../net.lm2#L11179):**
 
 ```lm2
 net.event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -2349,7 +2349,7 @@ net.event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 inp
 
 **C implementation:** [bufferevent_sock.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-501)
 
-Source: [bufferevent.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-215) · [LMX adapter: net.lm2:11163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11163) · [bufferevent.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-242) · [LMX adapter: net.lm2:11163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11163) · [bufferevent_sock.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-501)
+Source: [bufferevent.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-215) · [LMX adapter: net.lm2:11162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11162) · [bufferevent.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-242) · [LMX adapter: net.lm2:11162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11162) · [bufferevent_sock.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-501)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2373,7 +2373,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_get_dns_error ( struct bufferevent *
 
 **Result:** DNS error code.
 
-**Call shape [`bufferevent_socket_get_dns_error`](../net.lm2#L14771):**
+**Call shape [`bufferevent_socket_get_dns_error`](../net.lm2#L14770):**
 
 ```lm2
 net.event\libevent\bufferevent_socket_get_dns_error(input_bev)
@@ -2388,7 +2388,7 @@ see: evutil_gai_strerror()
 
 **C implementation:** [bufferevent_sock.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-535)
 
-Source: [bufferevent.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-245) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14752) · [bufferevent.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-254) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14752)
+Source: [bufferevent.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-245) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14751) · [bufferevent.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-254) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14751)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -2415,7 +2415,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_socket_new ( struct event_
 **Result:** a pointer to a newly allocated bufferevent struct, or NULL if an
 error occurred
 
-**Call shape [`bufferevent_socket_new`](../net.lm2#L12628):**
+**Call shape [`bufferevent_socket_new`](../net.lm2#L12627):**
 
 ```lm2
 net.event\libevent\bufferevent_socket_new(input_base input_fd input_options)
@@ -2430,7 +2430,7 @@ see: bufferevent_free()
 
 **C implementation:** [bufferevent_sock.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-348)
 
-Source: [bufferevent.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-176) · [LMX adapter: net.lm2:12615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12615) · [bufferevent.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-190) · [LMX adapter: net.lm2:12615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12615)
+Source: [bufferevent.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-176) · [LMX adapter: net.lm2:12614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12614) · [bufferevent.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-190) · [LMX adapter: net.lm2:12614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12614)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -2454,13 +2454,13 @@ EVENT2_EXPORT_SYMBOL int bufferevent_ssl_renegotiate ( struct bufferevent * bev 
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_ssl_renegotiate`](../net.lm2#L14777):**
+**Call shape [`bufferevent_ssl_renegotiate`](../net.lm2#L14776):**
 
 ```lm2
 net.event\libevent\bufferevent_ssl_renegotiate(input_bev)
 ```
 
-Source: [bufferevent_ssl.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-120) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14752) · [bufferevent_ssl.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-122) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14752)
+Source: [bufferevent_ssl.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-120) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14751) · [bufferevent_ssl.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-122) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14751)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2484,7 +2484,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger ( struct bufferevent * bufev , sho
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_trigger`](../net.lm2#L11232):**
+**Call shape [`bufferevent_trigger`](../net.lm2#L11231):**
 
 ```lm2
 net.event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
@@ -2501,7 +2501,7 @@ the callbacks are deferred.
 
 **C implementation:** [bufferevent.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-277)
 
-Source: [bufferevent.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-637) · [LMX adapter: net.lm2:11223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11223) · [bufferevent.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-649) · [LMX adapter: net.lm2:11223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11223)
+Source: [bufferevent.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-637) · [LMX adapter: net.lm2:11222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11222) · [bufferevent.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-649) · [LMX adapter: net.lm2:11222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11222)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2525,7 +2525,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger_event ( struct bufferevent * bufev
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_trigger_event`](../net.lm2#L11245):**
+**Call shape [`bufferevent_trigger_event`](../net.lm2#L11244):**
 
 ```lm2
 net.event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
@@ -2540,7 +2540,7 @@ If the options contain BEV_OPT_DEFER_CALLBACKS, the callbacks are deferred.
 
 **C implementation:** [bufferevent.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-301)
 
-Source: [bufferevent.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-652) · [LMX adapter: net.lm2:11236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11236) · [bufferevent.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-662) · [LMX adapter: net.lm2:11236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11236)
+Source: [bufferevent.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-652) · [LMX adapter: net.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11235) · [bufferevent.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-662) · [LMX adapter: net.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11235)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2562,7 +2562,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_unlock ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_unlock`](../net.lm2#L14897):**
+**Call shape [`bufferevent_unlock`](../net.lm2#L14896):**
 
 ```lm2
 net.event\libevent\bufferevent_unlock(input_bufev)
@@ -2570,7 +2570,7 @@ net.event\libevent\bufferevent_unlock(input_bufev)
 
 **C implementation:** [bufferevent.c:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1033)
 
-Source: [bufferevent.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-561) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14873) · [bufferevent.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-566) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14873)
+Source: [bufferevent.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-561) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14872) · [bufferevent.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-566) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14872)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2596,7 +2596,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_write ( struct bufferevent * bufev , const 
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_write`](../net.lm2#L10907):**
+**Call shape [`bufferevent_write`](../net.lm2#L10906):**
 
 ```lm2
 net.event\libevent\bufferevent_write(input_bufev input_data input_size)
@@ -2615,7 +2615,7 @@ see: bufferevent_write_buffer()
 
 **C implementation:** [bufferevent.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-452)
 
-Source: [bufferevent.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-372) · [LMX adapter: net.lm2:10896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10896) · [bufferevent.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-386) · [LMX adapter: net.lm2:10896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10896)
+Source: [bufferevent.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-372) · [LMX adapter: net.lm2:10895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10895) · [bufferevent.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-386) · [LMX adapter: net.lm2:10895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10895)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2640,7 +2640,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_write_buffer ( struct bufferevent * bufev ,
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_write_buffer`](../net.lm2#L11158):**
+**Call shape [`bufferevent_write_buffer`](../net.lm2#L11157):**
 
 ```lm2
 net.event\libevent\bufferevent_write_buffer(input_bufev input_buf)
@@ -2655,7 +2655,7 @@ see: bufferevent_write()
 
 **C implementation:** [bufferevent.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-461)
 
-Source: [bufferevent.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-390) · [LMX adapter: net.lm2:11141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11141) · [bufferevent.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-400) · [LMX adapter: net.lm2:11141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11141)
+Source: [bufferevent.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-390) · [LMX adapter: net.lm2:11140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11140) · [bufferevent.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-400) · [LMX adapter: net.lm2:11140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11140)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2677,7 +2677,7 @@ EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg 
 
 **Native result:** `void`.
 
-**Call shape [`ev_token_bucket_cfg_free`](../net.lm2#L14949):**
+**Call shape [`ev_token_bucket_cfg_free`](../net.lm2#L14948):**
 
 ```lm2
 net.event\libevent\ev_token_bucket_cfg_free(input_cfg)
@@ -2693,7 +2693,7 @@ until no bufferevent is using it.
 
 **C implementation:** [bufferevent_ratelim.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-176)
 
-Source: [bufferevent.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-788) · [LMX adapter: net.lm2:14943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14943) · [bufferevent.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-794) · [LMX adapter: net.lm2:14943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14943)
+Source: [bufferevent.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-788) · [LMX adapter: net.lm2:14942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14942) · [bufferevent.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-794) · [LMX adapter: net.lm2:14942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14942)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2721,7 +2721,7 @@ EVENT2_EXPORT_SYMBOL struct ev_token_bucket_cfg * ev_token_bucket_cfg_new ( size
 
 **Native result:** `struct ev_token_bucket_cfg *`.
 
-**Call shape [`ev_token_bucket_cfg_new`](../net.lm2#L14138):**
+**Call shape [`ev_token_bucket_cfg_new`](../net.lm2#L14137):**
 
 ```lm2
 net.event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
@@ -2729,7 +2729,7 @@ net.event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst inpu
 
 **C implementation:** [bufferevent_ratelim.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-143)
 
-Source: [bufferevent.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-766) · [LMX adapter: net.lm2:14125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14125) · [bufferevent.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-783) · [LMX adapter: net.lm2:14125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14125)
+Source: [bufferevent.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-766) · [LMX adapter: net.lm2:14124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14124) · [bufferevent.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-783) · [LMX adapter: net.lm2:14124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14124)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2755,7 +2755,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add ( struct evbuffer * buf , const void * dat
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_add`](../net.lm2#L11386):**
+**Call shape [`evbuffer_add`](../net.lm2#L11385):**
 
 ```lm2
 net.event\libevent\evbuffer_add(input_buf input_data input_datlen)
@@ -2770,7 +2770,7 @@ Adds data to an event buffer
 
 **C implementation:** [buffer.c:1735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1735)
 
-Source: [buffer.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1732) · [buffer.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-327) · [LMX adapter: net.lm2:11375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11375) · [buffer.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-336) · [LMX adapter: net.lm2:11375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11375)
+Source: [buffer.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1732) · [buffer.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-327) · [LMX adapter: net.lm2:11374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11374) · [buffer.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-336) · [LMX adapter: net.lm2:11374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11374)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2795,7 +2795,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer ( struct evbuffer * outbuf , struct
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evbuffer_add_buffer`](../net.lm2#L15015):**
+**Call shape [`evbuffer_add_buffer`](../net.lm2#L15014):**
 
 ```lm2
 net.event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
@@ -2813,7 +2813,7 @@ see: evbuffer_remove_buffer()
 
 **C implementation:** [buffer.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-966)
 
-Source: [buffer.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-441) · [LMX adapter: net.lm2:15007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15007) · [buffer.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-454) · [LMX adapter: net.lm2:15007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15007)
+Source: [buffer.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-441) · [LMX adapter: net.lm2:15006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15006) · [buffer.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-454) · [LMX adapter: net.lm2:15006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15006)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2838,7 +2838,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer_reference ( struct evbuffer * outbu
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evbuffer_add_buffer_reference`](../net.lm2#L15023):**
+**Call shape [`evbuffer_add_buffer_reference`](../net.lm2#L15022):**
 
 ```lm2
 net.event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
@@ -2857,7 +2857,7 @@ to other buffers.
 
 **C implementation:** [buffer.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1012)
 
-Source: [buffer.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-456) · [LMX adapter: net.lm2:15007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15007) · [buffer.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-470) · [LMX adapter: net.lm2:15007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15007)
+Source: [buffer.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-456) · [LMX adapter: net.lm2:15006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15006) · [buffer.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-470) · [LMX adapter: net.lm2:15006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15006)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2883,7 +2883,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_cb_entry * evbuffer_add_cb ( struct evbuffe
 
 **Result:** a handle to the callback on success, or NULL on failure.
 
-**Call shape [`evbuffer_add_cb`](../net.lm2#L11712):**
+**Call shape [`evbuffer_add_cb`](../net.lm2#L11711):**
 
 ```lm2
 net.event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
@@ -2899,7 +2899,7 @@ callback, call evbuffer_remove_cb or evbuffer_remove_cb_entry.
 
 **C implementation:** [buffer.c:3339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3339)
 
-Source: [buffer.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-895) · [LMX adapter: net.lm2:11700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11700) · [buffer.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-907) · [LMX adapter: net.lm2:11700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11700)
+Source: [buffer.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-895) · [LMX adapter: net.lm2:11699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11699) · [buffer.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-907) · [LMX adapter: net.lm2:11699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11699)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2926,7 +2926,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_file ( struct evbuffer * outbuf , int fd ,
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evbuffer_add_file`](../net.lm2#L11832):**
+**Call shape [`evbuffer_add_file`](../net.lm2#L11831):**
 
 ```lm2
 net.event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
@@ -2952,7 +2952,7 @@ For more fine-grained control, use evbuffer_add_file_segment.
 
 **C implementation:** [buffer.c:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3301)
 
-Source: [buffer.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-502) · [LMX adapter: net.lm2:11819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11819) · [buffer.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-527) · [LMX adapter: net.lm2:11819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11819)
+Source: [buffer.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-502) · [LMX adapter: net.lm2:11818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11818) · [buffer.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-527) · [LMX adapter: net.lm2:11818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11818)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -2979,7 +2979,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_file_segment ( struct evbuffer * buf , str
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_add_file_segment`](../net.lm2#L12020):**
+**Call shape [`evbuffer_add_file_segment`](../net.lm2#L12019):**
 
 ```lm2
 net.event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
@@ -3005,7 +3005,7 @@ evbuffer_add_file_segment and specify an offset of 20 and a length of
 
 **C implementation:** [buffer.c:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3199)
 
-Source: [buffer.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-623) · [LMX adapter: net.lm2:12008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12008) · [buffer.h:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-646) · [LMX adapter: net.lm2:12008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12008)
+Source: [buffer.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-623) · [LMX adapter: net.lm2:12007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12007) · [buffer.h:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-646) · [LMX adapter: net.lm2:12007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12007)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3031,7 +3031,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_add_iovec ( struct evbuffer * buffer , stru
 
 **Result:** the number of bytes successfully written to the output buffer.
 
-**Call shape [`evbuffer_add_iovec`](../net.lm2#L12051):**
+**Call shape [`evbuffer_add_iovec`](../net.lm2#L12050):**
 
 ```lm2
 net.event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
@@ -3049,7 +3049,7 @@ performance.
 
 **C implementation:** [buffer.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-635)
 
-Source: [buffer.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1057) · [LMX adapter: net.lm2:12040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12040) · [buffer.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1071) · [LMX adapter: net.lm2:12040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12040)
+Source: [buffer.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1057) · [LMX adapter: net.lm2:12039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12039) · [buffer.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1071) · [LMX adapter: net.lm2:12039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12039)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3120,7 +3120,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_reference ( struct evbuffer * outbuf , con
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evbuffer_add_reference`](../net.lm2#L11422):**
+**Call shape [`evbuffer_add_reference`](../net.lm2#L11421):**
 
 ```lm2
 net.event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
@@ -3137,7 +3137,7 @@ actually incurring the overhead of a copy.
 
 **C implementation:** [buffer.c:2926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2926)
 
-Source: [buffer.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-482) · [LMX adapter: net.lm2:11406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11406) · [buffer.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-498) · [LMX adapter: net.lm2:11406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11406)
+Source: [buffer.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-482) · [LMX adapter: net.lm2:11405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11405) · [buffer.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-498) · [LMX adapter: net.lm2:11405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11405)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3163,7 +3163,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_vprintf ( struct evbuffer * buf , const ch
 
 **Result:** The number of bytes added if successful, or -1 if an error occurred.
 
-**Call shape [`evbuffer_add_vprintf`](../net.lm2#L11354):**
+**Call shape [`evbuffer_add_vprintf`](../net.lm2#L11353):**
 
 ```lm2
 net.event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
@@ -3171,7 +3171,7 @@ net.event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
 
 **C implementation:** [buffer.c:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2849)
 
-Source: [buffer.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-668) · [LMX adapter: net.lm2:11343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11343) · [buffer.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-677) · [LMX adapter: net.lm2:11343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11343)
+Source: [buffer.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-668) · [LMX adapter: net.lm2:11342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11342) · [buffer.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-677) · [LMX adapter: net.lm2:11342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11342)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3197,7 +3197,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_clear_flags ( struct evbuffer * buffer , st
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_cb_clear_flags`](../net.lm2#L11994):**
+**Call shape [`evbuffer_cb_clear_flags`](../net.lm2#L11993):**
 
 ```lm2
 net.event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
@@ -3205,7 +3205,7 @@ net.event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
 
 **C implementation:** [buffer.c:3394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3394)
 
-Source: [buffer.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-948) · [LMX adapter: net.lm2:11983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11983) · [buffer.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-956) · [LMX adapter: net.lm2:11983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11983)
+Source: [buffer.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-948) · [LMX adapter: net.lm2:11982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11982) · [buffer.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-956) · [LMX adapter: net.lm2:11982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11982)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3231,7 +3231,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_set_flags ( struct evbuffer * buffer , stru
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_cb_set_flags`](../net.lm2#L12003):**
+**Call shape [`evbuffer_cb_set_flags`](../net.lm2#L12002):**
 
 ```lm2
 net.event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
@@ -3239,7 +3239,7 @@ net.event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
 
 **C implementation:** [buffer.c:3382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3382)
 
-Source: [buffer.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-937) · [LMX adapter: net.lm2:11983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11983) · [buffer.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-945) · [LMX adapter: net.lm2:11983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11983)
+Source: [buffer.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-937) · [LMX adapter: net.lm2:11982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11982) · [buffer.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-945) · [LMX adapter: net.lm2:11982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11982)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3264,7 +3264,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_clear_flags ( struct evbuffer * buf , ev_uint6
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_clear_flags`](../net.lm2#L11662):**
+**Call shape [`evbuffer_clear_flags`](../net.lm2#L11661):**
 
 ```lm2
 net.event\libevent\evbuffer_clear_flags(input_buf input_flags)
@@ -3272,7 +3272,7 @@ net.event\libevent\evbuffer_clear_flags(input_buf input_flags)
 
 **C implementation:** [buffer.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-387)
 
-Source: [buffer.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-217) · [LMX adapter: net.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11653) · [buffer.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-225) · [LMX adapter: net.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11653)
+Source: [buffer.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-217) · [LMX adapter: net.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11652) · [buffer.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-225) · [LMX adapter: net.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11652)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3298,7 +3298,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_commit_space ( struct evbuffer * buf , struct 
 
 **Result:** 0 on success, -1 on error
 
-**Call shape [`evbuffer_commit_space`](../net.lm2#L12036):**
+**Call shape [`evbuffer_commit_space`](../net.lm2#L12035):**
 
 ```lm2
 net.event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
@@ -3325,7 +3325,7 @@ see: evbuffer_reserve_space()
 
 **C implementation:** [buffer.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-724)
 
-Source: [buffer.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-302) · [LMX adapter: net.lm2:12025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12025) · [buffer.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-324) · [LMX adapter: net.lm2:12025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12025)
+Source: [buffer.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-302) · [LMX adapter: net.lm2:12024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12024) · [buffer.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-324) · [LMX adapter: net.lm2:12024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12024)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3351,7 +3351,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout ( struct evbuffer * buf , void 
 
 **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
-**Call shape [`evbuffer_copyout`](../net.lm2#L11877):**
+**Call shape [`evbuffer_copyout`](../net.lm2#L11876):**
 
 ```lm2
 net.event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
@@ -3367,7 +3367,7 @@ only extract as many bytes as were available.
 
 **C implementation:** [buffer.c:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1189)
 
-Source: [buffer.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-353) · [LMX adapter: net.lm2:11866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11866) · [buffer.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-365) · [LMX adapter: net.lm2:11866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11866)
+Source: [buffer.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-353) · [LMX adapter: net.lm2:11865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11865) · [buffer.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-365) · [LMX adapter: net.lm2:11865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11865)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3394,7 +3394,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout_from ( struct evbuffer * buf , 
 
 **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
-**Call shape [`evbuffer_copyout_from`](../net.lm2#L11895):**
+**Call shape [`evbuffer_copyout_from`](../net.lm2#L11894):**
 
 ```lm2
 net.event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
@@ -3410,7 +3410,7 @@ only extract as many bytes as were available.
 
 **C implementation:** [buffer.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1195)
 
-Source: [buffer.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-367) · [LMX adapter: net.lm2:11882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11882) · [buffer.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-380) · [LMX adapter: net.lm2:11882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11882)
+Source: [buffer.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-367) · [LMX adapter: net.lm2:11881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11881) · [buffer.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-380) · [LMX adapter: net.lm2:11881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11881)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3435,7 +3435,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_defer_callbacks ( struct evbuffer * buffer , s
 
 **Native result:** `int`.
 
-**Call shape [`evbuffer_defer_callbacks`](../net.lm2#L12118):**
+**Call shape [`evbuffer_defer_callbacks`](../net.lm2#L12117):**
 
 ```lm2
 net.event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
@@ -3451,7 +3451,7 @@ of execution.
 
 **C implementation:** [buffer.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-411)
 
-Source: [buffer.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1047) · [LMX adapter: net.lm2:12109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12109) · [buffer.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1055) · [LMX adapter: net.lm2:12109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12109)
+Source: [buffer.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1047) · [LMX adapter: net.lm2:12108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12108) · [buffer.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1055) · [LMX adapter: net.lm2:12108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12108)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3476,7 +3476,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_drain ( struct evbuffer * buf , size_t len )
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_drain`](../net.lm2#L12145):**
+**Call shape [`evbuffer_drain`](../net.lm2#L12144):**
 
 ```lm2
 net.event\libevent\evbuffer_drain(input_buf input_len)
@@ -3484,7 +3484,7 @@ net.event\libevent\evbuffer_drain(input_buf input_len)
 
 **C implementation:** [buffer.c:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1106)
 
-Source: [buffer.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-684) · [LMX adapter: net.lm2:12136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12136) · [buffer.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-692) · [LMX adapter: net.lm2:12136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12136)
+Source: [buffer.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-684) · [LMX adapter: net.lm2:12135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12135) · [buffer.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-692) · [LMX adapter: net.lm2:12135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12135)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3509,7 +3509,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_enable_locking ( struct evbuffer * buf , void 
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_enable_locking`](../net.lm2#L11846):**
+**Call shape [`evbuffer_enable_locking`](../net.lm2#L11845):**
 
 ```lm2
 net.event\libevent\evbuffer_enable_locking(input_buf input_lock)
@@ -3526,7 +3526,7 @@ accordingly!
 
 **C implementation:** [buffer.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-424)
 
-Source: [buffer.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-161) · [LMX adapter: net.lm2:11837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11837) · [buffer.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-174) · [LMX adapter: net.lm2:11837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11837)
+Source: [buffer.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-161) · [LMX adapter: net.lm2:11836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11836) · [buffer.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-174) · [LMX adapter: net.lm2:11836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11836)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3551,7 +3551,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_expand ( struct evbuffer * buf , size_t datlen
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evbuffer_expand`](../net.lm2#L12132):**
+**Call shape [`evbuffer_expand`](../net.lm2#L12131):**
 
 ```lm2
 net.event\libevent\evbuffer_expand(input_buf input_datlen)
@@ -3567,7 +3567,7 @@ appending datlen additional bytes will not require any new allocations.
 
 **C implementation:** [buffer.c:2166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2166)
 
-Source: [buffer.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-251) · [LMX adapter: net.lm2:12123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12123) · [buffer.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-262) · [LMX adapter: net.lm2:12123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12123)
+Source: [buffer.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-251) · [LMX adapter: net.lm2:12122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12122) · [buffer.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-262) · [LMX adapter: net.lm2:12122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12122)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3591,7 +3591,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_add_cleanup_cb ( struct evbuffer
 
 **Native result:** `void`.
 
-**Call shape [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L11791):**
+**Call shape [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L11790):**
 
 ```lm2
 net.event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
@@ -3607,7 +3607,7 @@ evbuffer_file_segment exist.
 
 **C implementation:** [buffer.c:3151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3151)
 
-Source: [buffer.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-612) · [LMX adapter: net.lm2:11781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11781) · [buffer.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-620) · [LMX adapter: net.lm2:11781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11781)
+Source: [buffer.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-612) · [LMX adapter: net.lm2:11780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11780) · [buffer.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-620) · [LMX adapter: net.lm2:11780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11780)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3629,7 +3629,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segm
 
 **Native result:** `void`.
 
-**Call shape [`evbuffer_file_segment_free`](../net.lm2#L15034):**
+**Call shape [`evbuffer_file_segment_free`](../net.lm2#L15033):**
 
 ```lm2
 net.event\libevent\evbuffer_file_segment_free(input_seg)
@@ -3646,7 +3646,7 @@ until no more references to it exist.
 
 **C implementation:** [buffer.c:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3160)
 
-Source: [buffer.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-602) · [LMX adapter: net.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15028) · [buffer.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-610) · [LMX adapter: net.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15028)
+Source: [buffer.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-602) · [LMX adapter: net.lm2:15027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15027) · [buffer.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-610) · [LMX adapter: net.lm2:15027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15027)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3673,7 +3673,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_file_segment * evbuffer_file_segment_new ( 
 
 **Result:** a new evbuffer_file_segment, or NULL on failure.
 
-**Call shape [`evbuffer_file_segment_new`](../net.lm2#L10601):**
+**Call shape [`evbuffer_file_segment_new`](../net.lm2#L10600):**
 
 ```lm2
 net.event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
@@ -3700,7 +3700,7 @@ case evbuffer_remove() or evbuffer_pullup() are being used.
 
 **C implementation:** [buffer.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2969)
 
-Source: [buffer.c:2965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2965) · [buffer.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-576) · [LMX adapter: net.lm2:10588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10588) · [buffer.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-599) · [LMX adapter: net.lm2:10588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10588)
+Source: [buffer.c:2965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2965) · [buffer.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-576) · [LMX adapter: net.lm2:10587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10587) · [buffer.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-599) · [LMX adapter: net.lm2:10587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10587)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3726,7 +3726,7 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_find ( struct evbuffer * buffer , 
 
 **Result:** a pointer to the beginning of the search string, or NULL if the search failed.
 
-**Call shape [`evbuffer_find`](../net.lm2#L11370):**
+**Call shape [`evbuffer_find`](../net.lm2#L11369):**
 
 ```lm2
 net.event\libevent\evbuffer_find(input_buffer input_what input_len)
@@ -3734,7 +3734,7 @@ net.event\libevent\evbuffer_find(input_buffer input_what input_len)
 
 **C implementation:** [buffer.c:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2583)
 
-Source: [buffer_compat.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-99) · [LMX adapter: net.lm2:11359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11359) · [buffer_compat.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-108) · [LMX adapter: net.lm2:11359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11359)
+Source: [buffer_compat.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-99) · [LMX adapter: net.lm2:11358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11358) · [buffer_compat.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-108) · [LMX adapter: net.lm2:11358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11358)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3756,7 +3756,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_free ( struct evbuffer * buf )
 
 **Native result:** `void`.
 
-**Call shape [`evbuffer_free`](../net.lm2#L14959):**
+**Call shape [`evbuffer_free`](../net.lm2#L14958):**
 
 ```lm2
 net.event\libevent\evbuffer_free(input_buf)
@@ -3764,7 +3764,7 @@ net.event\libevent\evbuffer_free(input_buf)
 
 **C implementation:** [buffer.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-588)
 
-Source: [buffer.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-153) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14954) · [buffer.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-159) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14954)
+Source: [buffer.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-153) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14953) · [buffer.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-159) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14953)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3789,7 +3789,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_freeze ( struct evbuffer * buf , int at_front 
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_freeze`](../net.lm2#L11806):**
+**Call shape [`evbuffer_freeze`](../net.lm2#L11805):**
 
 ```lm2
 net.event\libevent\evbuffer_freeze(input_buf input_at_front)
@@ -3807,7 +3807,7 @@ that append data from the buffer will fail until it is unfrozen.
 
 **C implementation:** [buffer.c:3406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3406)
 
-Source: [buffer.h:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1019) · [LMX adapter: net.lm2:11796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11796) · [buffer.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1034) · [LMX adapter: net.lm2:11796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11796)
+Source: [buffer.h:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1019) · [LMX adapter: net.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11795) · [buffer.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1034) · [LMX adapter: net.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11795)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3832,7 +3832,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_contiguous_space ( const struct evbuffe
 **Result:** 0 if no data is available, otherwise the number of available bytes
 in the first buffer chain.
 
-**Call shape [`evbuffer_get_contiguous_space`](../net.lm2#L14447):**
+**Call shape [`evbuffer_get_contiguous_space`](../net.lm2#L14446):**
 
 ```lm2
 net.event\libevent\evbuffer_get_contiguous_space(input_buf)
@@ -3862,7 +3862,7 @@ avoided.
 
 **C implementation:** [buffer.c:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-621)
 
-Source: [buffer.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-236) · [LMX adapter: net.lm2:14440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14440) · [buffer.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-249) · [LMX adapter: net.lm2:14440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14440)
+Source: [buffer.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-236) · [LMX adapter: net.lm2:14439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14439) · [buffer.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-249) · [LMX adapter: net.lm2:14439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14439)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3886,7 +3886,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )
 
 **Result:** the number of bytes stored in the evbuffer
 
-**Call shape [`evbuffer_get_length`](../net.lm2#L14454):**
+**Call shape [`evbuffer_get_length`](../net.lm2#L14453):**
 
 ```lm2
 net.event\libevent\evbuffer_get_length(input_buf)
@@ -3894,7 +3894,7 @@ net.event\libevent\evbuffer_get_length(input_buf)
 
 **C implementation:** [buffer.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-607)
 
-Source: [buffer.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-227) · [LMX adapter: net.lm2:14440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14440) · [buffer.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-234) · [LMX adapter: net.lm2:14440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14440)
+Source: [buffer.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-227) · [LMX adapter: net.lm2:14439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14439) · [buffer.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-234) · [LMX adapter: net.lm2:14439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14439)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3916,7 +3916,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_lock ( struct evbuffer * buf )
 
 **Native result:** `void`.
 
-**Call shape [`evbuffer_lock`](../net.lm2#L14965):**
+**Call shape [`evbuffer_lock`](../net.lm2#L14964):**
 
 ```lm2
 net.event\libevent\evbuffer_lock(input_buf)
@@ -3924,7 +3924,7 @@ net.event\libevent\evbuffer_lock(input_buf)
 
 **C implementation:** [buffer.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-595)
 
-Source: [buffer.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-176) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14954) · [buffer.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-181) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14954)
+Source: [buffer.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-176) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14953) · [buffer.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-181) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14953)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3947,7 +3947,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evbuffer_new ( void )
 **Result:** a pointer to a newly allocated evbuffer struct, or NULL if an error
 occurred
 
-**Call shape [`evbuffer_new`](../net.lm2#L14286):**
+**Call shape [`evbuffer_new`](../net.lm2#L14285):**
 
 ```lm2
 net.event\libevent\evbuffer_new()
@@ -3955,7 +3955,7 @@ net.event\libevent\evbuffer_new()
 
 **C implementation:** [buffer.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-362)
 
-Source: [buffer.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-145) · [LMX adapter: net.lm2:14279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14279) · [buffer.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-152) · [LMX adapter: net.lm2:14279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14279)
+Source: [buffer.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-145) · [LMX adapter: net.lm2:14278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14278) · [buffer.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-152) · [LMX adapter: net.lm2:14278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14278)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -3973,20 +3973,20 @@ MoreSystemsEventSplitLines:
     return: int
     run:
         buffer :@net.event\libevent\struct_evbuffer net.event\libevent\evbuffer_new()
-        Standard\assert(buffer != 0)
-        Standard\assert(net.event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
+        standard.assert(buffer != 0)
+        standard.assert(net.event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
         length :size_t 0
-        Standard\assert(net.event\libevent\evbuffer_readln(buffer @length EventNative.EVBUFFER_EOL_CRLF_STRICT()) = 0)
-        Standard\assert(net.event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
-        line :@char net.event\libevent\evbuffer_readln(buffer @length EventNative.EVBUFFER_EOL_CRLF_STRICT())
-        Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
-        Standard\free(line)
-        line := net.event\libevent\evbuffer_readln(buffer @length EventNative.EVBUFFER_EOL_CRLF_STRICT())
-        Standard\assert(line != 0 && length = 4 && Standard\strcmp(line "beta") = 0)
-        Standard\free(line)
-        Standard\assert(net.event\libevent\evbuffer_get_length(buffer) = 0)
+        standard.assert(net.event\libevent\evbuffer_readln(buffer @length network_extra_libevent.EVBUFFER_EOL_CRLF_STRICT()) = 0)
+        standard.assert(net.event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
+        line :@char net.event\libevent\evbuffer_readln(buffer @length network_extra_libevent.EVBUFFER_EOL_CRLF_STRICT())
+        standard.assert(line != 0 && length = 5 && standard.strcmp(line "alpha") = 0)
+        standard.free(line)
+        line := net.event\libevent\evbuffer_readln(buffer @length network_extra_libevent.EVBUFFER_EOL_CRLF_STRICT())
+        standard.assert(line != 0 && length = 4 && standard.strcmp(line "beta") = 0)
+        standard.free(line)
+        standard.assert(net.event\libevent\evbuffer_get_length(buffer) = 0)
         net.event\libevent\evbuffer_free(buffer)
-        Standard\puts("buffered lines = alpha, beta; remaining = 0")
+        standard.puts("buffered lines = alpha, beta; remaining = 0")
         return: 0
 ```
 
@@ -4021,7 +4021,7 @@ if we didn't need all the evbuffer_iovecs we were given, or more
 than n_vec if we would need more to return all the data that was
 requested.
 
-**Call shape [`evbuffer_peek`](../net.lm2#L11482):**
+**Call shape [`evbuffer_peek`](../net.lm2#L11481):**
 
 ```lm2
 net.event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
@@ -4042,7 +4042,7 @@ the buffer does not have as much data as you asked to see).
 
 **C implementation:** [buffer.c:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2790)
 
-Source: [buffer.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-825) · [LMX adapter: net.lm2:11462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11462) · [buffer.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-854) · [LMX adapter: net.lm2:11462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11462)
+Source: [buffer.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-825) · [LMX adapter: net.lm2:11461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11461) · [buffer.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-854) · [LMX adapter: net.lm2:11461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11461)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4068,7 +4068,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend ( struct evbuffer * buf , const void *
 
 **Result:** 0 if successful, or -1 otherwise
 
-**Call shape [`evbuffer_prepend`](../net.lm2#L11401):**
+**Call shape [`evbuffer_prepend`](../net.lm2#L11400):**
 
 ```lm2
 net.event\libevent\evbuffer_prepend(input_buf input_data input_size)
@@ -4076,7 +4076,7 @@ net.event\libevent\evbuffer_prepend(input_buf input_data input_size)
 
 **C implementation:** [buffer.c:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1832)
 
-Source: [buffer.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-996) · [LMX adapter: net.lm2:11390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11390) · [buffer.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1006) · [LMX adapter: net.lm2:11390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11390)
+Source: [buffer.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-996) · [LMX adapter: net.lm2:11389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11389) · [buffer.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1006) · [LMX adapter: net.lm2:11389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11389)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4101,7 +4101,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend_buffer ( struct evbuffer * dst , struc
 
 **Result:** 0 if successful, or -1 otherwise
 
-**Call shape [`evbuffer_prepend_buffer`](../net.lm2#L14994):**
+**Call shape [`evbuffer_prepend_buffer`](../net.lm2#L14993):**
 
 ```lm2
 net.event\libevent\evbuffer_prepend_buffer(input_dst input_src)
@@ -4109,7 +4109,7 @@ net.event\libevent\evbuffer_prepend_buffer(input_dst input_src)
 
 **C implementation:** [buffer.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1060)
 
-Source: [buffer.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1008) · [LMX adapter: net.lm2:14986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14986) · [buffer.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1017) · [LMX adapter: net.lm2:14986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14986)
+Source: [buffer.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1008) · [LMX adapter: net.lm2:14985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14985) · [buffer.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1017) · [LMX adapter: net.lm2:14985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14985)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4136,7 +4136,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_ptr_set ( struct evbuffer * buffer , struct ev
 
 **Result:** 0 on success or -1 otherwise
 
-**Call shape [`evbuffer_ptr_set`](../net.lm2#L12088):**
+**Call shape [`evbuffer_ptr_set`](../net.lm2#L12087):**
 
 ```lm2
 net.event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
@@ -4161,7 +4161,7 @@ a position immediately after the end of the buffer.
 
 **C implementation:** [buffer.c:2628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2628)
 
-Source: [buffer.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-780) · [LMX adapter: net.lm2:12075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12075) · [buffer.h:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-803) · [LMX adapter: net.lm2:12075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12075)
+Source: [buffer.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-780) · [LMX adapter: net.lm2:12074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12074) · [buffer.h:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-803) · [LMX adapter: net.lm2:12074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12074)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4187,7 +4187,7 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_pullup ( struct evbuffer * buf , e
 **Result:** a pointer to the contiguous memory array, or NULL if param size
 requested more data than is present in the buffer.
 
-**Call shape [`evbuffer_pullup`](../net.lm2#L11437):**
+**Call shape [`evbuffer_pullup`](../net.lm2#L11436):**
 
 ```lm2
 net.event\libevent\evbuffer_pullup(input_buf input_size)
@@ -4195,7 +4195,7 @@ net.event\libevent\evbuffer_pullup(input_buf input_size)
 
 **C implementation:** [buffer.c:1355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1355)
 
-Source: [buffer.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-983) · [LMX adapter: net.lm2:11427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11427) · [buffer.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-994) · [LMX adapter: net.lm2:11427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11427)
+Source: [buffer.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-983) · [LMX adapter: net.lm2:11426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11426) · [buffer.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-994) · [LMX adapter: net.lm2:11426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11426)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4221,7 +4221,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_read ( struct evbuffer * buffer , evutil_socke
 
 **Result:** the number of bytes read, or -1 if an error occurred
 
-**Call shape [`evbuffer_read`](../net.lm2#L11776):**
+**Call shape [`evbuffer_read`](../net.lm2#L11775):**
 
 ```lm2
 net.event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
@@ -4239,7 +4239,7 @@ see: evbuffer_write()
 
 **C implementation:** [buffer.c:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2289)
 
-Source: [buffer.c:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2286) · [buffer.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-724) · [LMX adapter: net.lm2:11764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11764) · [buffer.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-735) · [LMX adapter: net.lm2:11764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11764)
+Source: [buffer.c:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2286) · [buffer.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-724) · [LMX adapter: net.lm2:11763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11763) · [buffer.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-735) · [LMX adapter: net.lm2:11763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11763)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4263,7 +4263,7 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readline ( struct evbuffer * buffer )
 
 **Result:** pointer to a single line, or NULL if an error occurred
 
-**Call shape [`evbuffer_readline`](../net.lm2#L14982):**
+**Call shape [`evbuffer_readline`](../net.lm2#L14981):**
 
 ```lm2
 net.event\libevent\evbuffer_readline(input_buffer)
@@ -4283,7 +4283,7 @@ evbuffer_readln().
 
 **C implementation:** [buffer.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1473)
 
-Source: [buffer.c:1468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1468) · [buffer_compat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-39) · [LMX adapter: net.lm2:14975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14975) · [buffer_compat.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-51) · [LMX adapter: net.lm2:14975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14975)
+Source: [buffer.c:1468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1468) · [buffer_compat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-39) · [LMX adapter: net.lm2:14974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14974) · [buffer_compat.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-51) · [LMX adapter: net.lm2:14974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14974)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4309,7 +4309,7 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readln ( struct evbuffer * buffer , size_t 
 
 **Result:** pointer to a single line, or NULL if an error occurred
 
-**Call shape [`evbuffer_readln`](../net.lm2#L11964):**
+**Call shape [`evbuffer_readln`](../net.lm2#L11963):**
 
 ```lm2
 net.event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
@@ -4326,7 +4326,7 @@ free the returned value.  The EOL is not included in the returned string.
 
 **C implementation:** [buffer.c:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1692)
 
-Source: [buffer.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-423) · [LMX adapter: net.lm2:11952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11952) · [buffer.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-438) · [LMX adapter: net.lm2:11952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11952)
+Source: [buffer.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-423) · [LMX adapter: net.lm2:11951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11951) · [buffer.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-438) · [LMX adapter: net.lm2:11951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11951)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4352,7 +4352,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove ( struct evbuffer * buf , void * data ,
 
 **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
-**Call shape [`evbuffer_remove`](../net.lm2#L11862):**
+**Call shape [`evbuffer_remove`](../net.lm2#L11861):**
 
 ```lm2
 net.event\libevent\evbuffer_remove(input_buf input_data input_datlen)
@@ -4370,7 +4370,7 @@ Reads data from an event buffer and drains the bytes read
 
 **C implementation:** [buffer.c:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1175)
 
-Source: [buffer.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1173) · [buffer.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-339) · [LMX adapter: net.lm2:11851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11851) · [buffer.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-351) · [LMX adapter: net.lm2:11851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11851)
+Source: [buffer.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1173) · [buffer.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-339) · [LMX adapter: net.lm2:11850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11850) · [buffer.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-351) · [LMX adapter: net.lm2:11850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11850)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4396,7 +4396,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_buffer ( struct evbuffer * src , struct
 
 **Result:** the number of bytes read
 
-**Call shape [`evbuffer_remove_buffer`](../net.lm2#L12104):**
+**Call shape [`evbuffer_remove_buffer`](../net.lm2#L12103):**
 
 ```lm2
 net.event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
@@ -4414,7 +4414,7 @@ XXXX should return ev_ssize_t
 
 **C implementation:** [buffer.c:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1265)
 
-Source: [buffer.c:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1263) · [buffer.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-382) · [LMX adapter: net.lm2:12093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12093) · [buffer.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-396) · [LMX adapter: net.lm2:12093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12093)
+Source: [buffer.c:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1263) · [buffer.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-382) · [LMX adapter: net.lm2:12092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12092) · [buffer.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-396) · [LMX adapter: net.lm2:12092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12092)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4441,7 +4441,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb ( struct evbuffer * buffer , evbuffe
 **Result:** 0 if a callback was removed, or -1 if no matching callback was
 found.
 
-**Call shape [`evbuffer_remove_cb`](../net.lm2#L11696):**
+**Call shape [`evbuffer_remove_cb`](../net.lm2#L11695):**
 
 ```lm2
 net.event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
@@ -4449,7 +4449,7 @@ net.event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
 
 **C implementation:** [buffer.c:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3365)
 
-Source: [buffer.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-921) · [LMX adapter: net.lm2:11685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11685) · [buffer.h:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-928) · [LMX adapter: net.lm2:11685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11685)
+Source: [buffer.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-921) · [LMX adapter: net.lm2:11684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11684) · [buffer.h:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-928) · [LMX adapter: net.lm2:11684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11684)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4475,7 +4475,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb_entry ( struct evbuffer * buffer , s
 **Result:** 0 if a callback was removed, or -1 if no matching callback was
 found.
 
-**Call shape [`evbuffer_remove_cb_entry`](../net.lm2#L11978):**
+**Call shape [`evbuffer_remove_cb_entry`](../net.lm2#L11977):**
 
 ```lm2
 net.event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
@@ -4490,7 +4490,7 @@ Calling this function invalidates the handle.
 
 **C implementation:** [buffer.c:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3354)
 
-Source: [buffer.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-909) · [LMX adapter: net.lm2:11969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11969) · [buffer.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-918) · [LMX adapter: net.lm2:11969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11969)
+Source: [buffer.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-909) · [LMX adapter: net.lm2:11968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11968) · [buffer.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-918) · [LMX adapter: net.lm2:11968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11968)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4517,7 +4517,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_reserve_space ( struct evbuffer * buf , ev_ssi
 
 **Result:** the number of provided extents, or -1 on error.
 
-**Call shape [`evbuffer_reserve_space`](../net.lm2#L11457):**
+**Call shape [`evbuffer_reserve_space`](../net.lm2#L11456):**
 
 ```lm2
 net.event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
@@ -4551,7 +4551,7 @@ see: evbuffer_commit_space()
 
 **C implementation:** [buffer.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-671)
 
-Source: [buffer.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-264) · [LMX adapter: net.lm2:11442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11442) · [buffer.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-299) · [LMX adapter: net.lm2:11442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11442)
+Source: [buffer.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-264) · [LMX adapter: net.lm2:11441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11441) · [buffer.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-299) · [LMX adapter: net.lm2:11441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11441)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4580,7 +4580,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search ( struct evbuffer * buf
 first occurrence of the string in the buffer after 'start'.  The 'pos'
 field of the result is -1 if the string was not found.
 
-**Call shape [`evbuffer_search`](../net.lm2#L11338):**
+**Call shape [`evbuffer_search`](../net.lm2#L11337):**
 
 ```lm2
 net.event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
@@ -4588,7 +4588,7 @@ net.event\libevent\evbuffer_search(input_buffer input_what input_len input_start
 
 **C implementation:** [buffer.c:2720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2720)
 
-Source: [buffer.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-737) · [LMX adapter: net.lm2:11324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11324) · [buffer.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-749) · [LMX adapter: net.lm2:11324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11324)
+Source: [buffer.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-737) · [LMX adapter: net.lm2:11323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11323) · [buffer.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-749) · [LMX adapter: net.lm2:11323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11323)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4617,7 +4617,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_eol ( struct evbuffer *
 first occurrence EOL in the buffer after 'start'.  The 'pos'
 field of the result is -1 if the string was not found.
 
-**Call shape [`evbuffer_search_eol`](../net.lm2#L12070):**
+**Call shape [`evbuffer_search_eol`](../net.lm2#L12069):**
 
 ```lm2
 net.event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
@@ -4625,7 +4625,7 @@ net.event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_ou
 
 **C implementation:** [buffer.c:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1602)
 
-Source: [buffer.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-806) · [LMX adapter: net.lm2:12056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12056) · [buffer.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-821) · [LMX adapter: net.lm2:12056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12056)
+Source: [buffer.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-806) · [LMX adapter: net.lm2:12055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12055) · [buffer.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-821) · [LMX adapter: net.lm2:12055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12055)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4655,7 +4655,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_range ( struct evbuffer
 first occurrence of the string in the buffer after 'start'.  The 'pos'
 field of the result is -1 if the string was not found.
 
-**Call shape [`evbuffer_search_range`](../net.lm2#L11319):**
+**Call shape [`evbuffer_search_range`](../net.lm2#L11318):**
 
 ```lm2
 net.event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
@@ -4663,7 +4663,7 @@ net.event\libevent\evbuffer_search_range(input_buffer input_what input_len input
 
 **C implementation:** [buffer.c:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2726)
 
-Source: [buffer.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-751) · [LMX adapter: net.lm2:11302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11302) · [buffer.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-766) · [LMX adapter: net.lm2:11302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11302)
+Source: [buffer.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-751) · [LMX adapter: net.lm2:11301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11301) · [buffer.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-766) · [LMX adapter: net.lm2:11301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11301)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4688,7 +4688,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_set_flags ( struct evbuffer * buf , ev_uint64_
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_set_flags`](../net.lm2#L11670):**
+**Call shape [`evbuffer_set_flags`](../net.lm2#L11669):**
 
 ```lm2
 net.event\libevent\evbuffer_set_flags(input_buf input_flags)
@@ -4696,7 +4696,7 @@ net.event\libevent\evbuffer_set_flags(input_buf input_flags)
 
 **C implementation:** [buffer.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-378)
 
-Source: [buffer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-208) · [LMX adapter: net.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11653) · [buffer.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-216) · [LMX adapter: net.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11653)
+Source: [buffer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-208) · [LMX adapter: net.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11652) · [buffer.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-216) · [LMX adapter: net.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11652)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4722,7 +4722,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_setcb ( struct evbuffer * buffer , evbuffer_cb
 
 **Result:** 0 if successful, or -1 on error
 
-**Call shape [`evbuffer_setcb`](../net.lm2#L11729):**
+**Call shape [`evbuffer_setcb`](../net.lm2#L11728):**
 
 ```lm2
 net.event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
@@ -4745,7 +4745,7 @@ interfering with callbacks set by others.
 
 **C implementation:** [buffer.c:3317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3317)
 
-Source: [buffer_compat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-75) · [LMX adapter: net.lm2:11717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11717) · [buffer_compat.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-96) · [LMX adapter: net.lm2:11717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11717)
+Source: [buffer_compat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-75) · [LMX adapter: net.lm2:11716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11716) · [buffer_compat.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-96) · [LMX adapter: net.lm2:11716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11716)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4770,7 +4770,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_unfreeze ( struct evbuffer * buf , int at_fron
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_unfreeze`](../net.lm2#L11814):**
+**Call shape [`evbuffer_unfreeze`](../net.lm2#L11813):**
 
 ```lm2
 net.event\libevent\evbuffer_unfreeze(input_buf input_at_front)
@@ -4778,7 +4778,7 @@ net.event\libevent\evbuffer_unfreeze(input_buf input_at_front)
 
 **C implementation:** [buffer.c:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3418)
 
-Source: [buffer.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1035) · [LMX adapter: net.lm2:11796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11796) · [buffer.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1044) · [LMX adapter: net.lm2:11796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11796)
+Source: [buffer.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1035) · [LMX adapter: net.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11795) · [buffer.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1044) · [LMX adapter: net.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11795)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4800,7 +4800,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_unlock ( struct evbuffer * buf )
 
 **Native result:** `void`.
 
-**Call shape [`evbuffer_unlock`](../net.lm2#L14971):**
+**Call shape [`evbuffer_unlock`](../net.lm2#L14970):**
 
 ```lm2
 net.event\libevent\evbuffer_unlock(input_buf)
@@ -4808,7 +4808,7 @@ net.event\libevent\evbuffer_unlock(input_buf)
 
 **C implementation:** [buffer.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-601)
 
-Source: [buffer.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-183) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14954) · [buffer.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-188) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14954)
+Source: [buffer.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-183) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14953) · [buffer.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-188) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14953)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4833,7 +4833,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write ( struct evbuffer * buffer , evutil_sock
 
 **Result:** the number of bytes written, or -1 if an error occurred
 
-**Call shape [`evbuffer_write`](../net.lm2#L11743):**
+**Call shape [`evbuffer_write`](../net.lm2#L11742):**
 
 ```lm2
 net.event\libevent\evbuffer_write(input_buffer input_fd)
@@ -4850,7 +4850,7 @@ see: evbuffer_read()
 
 **C implementation:** [buffer.c:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2577)
 
-Source: [buffer.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-695) · [LMX adapter: net.lm2:11734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11734) · [buffer.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-706) · [LMX adapter: net.lm2:11734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11734)
+Source: [buffer.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-695) · [LMX adapter: net.lm2:11733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11733) · [buffer.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-706) · [LMX adapter: net.lm2:11733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11733)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4876,7 +4876,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write_atmost ( struct evbuffer * buffer , evut
 
 **Result:** the number of bytes written, or -1 if an error occurred
 
-**Call shape [`evbuffer_write_atmost`](../net.lm2#L11759):**
+**Call shape [`evbuffer_write_atmost`](../net.lm2#L11758):**
 
 ```lm2
 net.event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
@@ -4893,7 +4893,7 @@ see: evbuffer_read()
 
 **C implementation:** [buffer.c:2529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2529)
 
-Source: [buffer.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-708) · [LMX adapter: net.lm2:11748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11748) · [buffer.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-721) · [LMX adapter: net.lm2:11748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11748)
+Source: [buffer.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-708) · [LMX adapter: net.lm2:11747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11747) · [buffer.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-721) · [LMX adapter: net.lm2:11747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11747)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4917,7 +4917,7 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_disable ( struct evconnlistener * lev )
 
 **Native result:** `int`.
 
-**Call shape [`evconnlistener_disable`](../net.lm2#L15055):**
+**Call shape [`evconnlistener_disable`](../net.lm2#L15054):**
 
 ```lm2
 net.event\libevent\evconnlistener_disable(input_lev)
@@ -4925,7 +4925,7 @@ net.event\libevent\evconnlistener_disable(input_lev)
 
 **C implementation:** [listener.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-307)
 
-Source: [listener.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-163) · [LMX adapter: net.lm2:15049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15049) · [listener.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-167) · [LMX adapter: net.lm2:15049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15049)
+Source: [listener.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-163) · [LMX adapter: net.lm2:15048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15048) · [listener.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-167) · [LMX adapter: net.lm2:15048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15048)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4949,7 +4949,7 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_enable ( struct evconnlistener * lev )
 
 **Native result:** `int`.
 
-**Call shape [`evconnlistener_enable`](../net.lm2#L15061):**
+**Call shape [`evconnlistener_enable`](../net.lm2#L15060):**
 
 ```lm2
 net.event\libevent\evconnlistener_enable(input_lev)
@@ -4970,7 +4970,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [listener.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-293)
 
-Source: [listener.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-158) · [LMX adapter: net.lm2:15049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15049) · [listener.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-162) · [LMX adapter: net.lm2:15049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15049)
+Source: [listener.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-158) · [LMX adapter: net.lm2:15048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15048) · [listener.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-162) · [LMX adapter: net.lm2:15048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15048)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -4992,7 +4992,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_free ( struct evconnlistener * lev )
 
 **Native result:** `void`.
 
-**Call shape [`evconnlistener_free`](../net.lm2#L15080):**
+**Call shape [`evconnlistener_free`](../net.lm2#L15079):**
 
 ```lm2
 net.event\libevent\evconnlistener_free(input_lev)
@@ -5000,7 +5000,7 @@ net.event\libevent\evconnlistener_free(input_lev)
 
 **C implementation:** [listener.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-270)
 
-Source: [listener.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-153) · [LMX adapter: net.lm2:15075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15075) · [listener.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-157) · [LMX adapter: net.lm2:15075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15075)
+Source: [listener.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-153) · [LMX adapter: net.lm2:15074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15074) · [listener.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-157) · [LMX adapter: net.lm2:15074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15074)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -5024,7 +5024,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * evconnlistener_get_base ( struct evconn
 
 **Native result:** `struct event_base *`.
 
-**Call shape [`evconnlistener_get_base`](../net.lm2#L15071):**
+**Call shape [`evconnlistener_get_base`](../net.lm2#L15070):**
 
 ```lm2
 net.event\libevent\evconnlistener_get_base(input_lev)
@@ -5032,7 +5032,7 @@ net.event\libevent\evconnlistener_get_base(input_lev)
 
 **C implementation:** [listener.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-352)
 
-Source: [listener.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-169) · [LMX adapter: net.lm2:15065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15065) · [listener.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-171) · [LMX adapter: net.lm2:15065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15065)
+Source: [listener.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-169) · [LMX adapter: net.lm2:15064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15064) · [listener.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-171) · [LMX adapter: net.lm2:15064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15064)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -5056,7 +5056,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evconnlistener_get_fd ( struct evconnlisten
 
 **Native result:** `evutil_socket_t`.
 
-**Call shape [`evconnlistener_get_fd`](../net.lm2#L15045):**
+**Call shape [`evconnlistener_get_fd`](../net.lm2#L15044):**
 
 ```lm2
 net.event\libevent\evconnlistener_get_fd(input_lev)
@@ -5064,7 +5064,7 @@ net.event\libevent\evconnlistener_get_fd(input_lev)
 
 **C implementation:** [listener.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-334)
 
-Source: [listener.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-173) · [LMX adapter: net.lm2:15039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15039) · [listener.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-175) · [LMX adapter: net.lm2:15039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15039)
+Source: [listener.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-173) · [LMX adapter: net.lm2:15038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15038) · [listener.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-175) · [LMX adapter: net.lm2:15038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15038)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -5093,7 +5093,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new ( struct event_b
 
 **Native result:** `struct evconnlistener *`.
 
-**Call shape [`evconnlistener_new`](../net.lm2#L12568):**
+**Call shape [`evconnlistener_new`](../net.lm2#L12567):**
 
 ```lm2
 net.event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
@@ -5113,7 +5113,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [listener.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-157)
 
-Source: [listener.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-113) · [LMX adapter: net.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12549) · [listener.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-131) · [LMX adapter: net.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12549)
+Source: [listener.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-113) · [LMX adapter: net.lm2:12548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12548) · [listener.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-131) · [LMX adapter: net.lm2:12548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12548)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -5143,7 +5143,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new_bind ( struct ev
 
 **Native result:** `struct evconnlistener *`.
 
-**Call shape [`evconnlistener_new_bind`](../net.lm2#L12593):**
+**Call shape [`evconnlistener_new_bind`](../net.lm2#L12592):**
 
 ```lm2
 net.event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
@@ -5151,7 +5151,7 @@ net.event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_f
 
 **C implementation:** [listener.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-211)
 
-Source: [listener.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-134) · [LMX adapter: net.lm2:12573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12573) · [listener.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-150) · [LMX adapter: net.lm2:12573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12573)
+Source: [listener.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-134) · [LMX adapter: net.lm2:12572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12572) · [listener.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-150) · [LMX adapter: net.lm2:12572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12572)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -5175,7 +5175,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_cb ( struct evconnlistener * lev , 
 
 **Native result:** `void`.
 
-**Call shape [`evconnlistener_set_cb`](../net.lm2#L12159):**
+**Call shape [`evconnlistener_set_cb`](../net.lm2#L12158):**
 
 ```lm2
 net.event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
@@ -5183,7 +5183,7 @@ net.event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
 
 **C implementation:** [listener.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-370)
 
-Source: [listener.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-177) · [LMX adapter: net.lm2:12150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12150) · [listener.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-180) · [LMX adapter: net.lm2:12150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12150)
+Source: [listener.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-177) · [LMX adapter: net.lm2:12149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12149) · [listener.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-180) · [LMX adapter: net.lm2:12149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12149)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -5206,7 +5206,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * 
 
 **Native result:** `void`.
 
-**Call shape [`evconnlistener_set_error_cb`](../net.lm2#L12171):**
+**Call shape [`evconnlistener_set_error_cb`](../net.lm2#L12170):**
 
 ```lm2
 net.event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
@@ -5214,7 +5214,7 @@ net.event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
 
 **C implementation:** [listener.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-385)
 
-Source: [listener.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-183) · [LMX adapter: net.lm2:12164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12164) · [listener.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-185) · [LMX adapter: net.lm2:12164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12164)
+Source: [listener.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-183) · [LMX adapter: net.lm2:12163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12163) · [listener.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-185) · [LMX adapter: net.lm2:12163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12163)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -5241,7 +5241,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port ( evutil_s
 
 **Native result:** `struct evdns_server_port *`.
 
-**Call shape [`evdns_add_server_port`](../net.lm2#L10501):**
+**Call shape [`evdns_add_server_port`](../net.lm2#L10500):**
 
 ```lm2
 net.event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
@@ -5258,7 +5258,7 @@ function is evdns_add_server_port_with_base().
 
 **C implementation:** [evdns.c:1757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1757)
 
-Source: [dns_compat.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-335) · [LMX adapter: net.lm2:10489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10489) · [dns_compat.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-345) · [LMX adapter: net.lm2:10489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10489)
+Source: [dns_compat.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-335) · [LMX adapter: net.lm2:10488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10488) · [dns_compat.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-345) · [LMX adapter: net.lm2:10488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10488)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5287,7 +5287,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port_with_base 
 **Result:** an evdns_server_port structure for this server port or NULL if
 an error occurred.
 
-**Call shape [`evdns_add_server_port_with_base`](../net.lm2#L12648):**
+**Call shape [`evdns_add_server_port_with_base`](../net.lm2#L12647):**
 
 ```lm2
 net.event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
@@ -5302,7 +5302,7 @@ exported function
 
 **C implementation:** [evdns.c:1726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1726)
 
-Source: [evdns.c:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1724) · [dns.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-643) · [LMX adapter: net.lm2:12633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12633) · [dns.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-655) · [LMX adapter: net.lm2:12633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12633)
+Source: [evdns.c:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1724) · [dns.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-643) · [LMX adapter: net.lm2:12632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12632) · [dns.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-655) · [LMX adapter: net.lm2:12632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12632)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5324,7 +5324,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_clear_host_addresses ( struct evdns_base * 
 
 **Native result:** `void`.
 
-**Call shape [`evdns_base_clear_host_addresses`](../net.lm2#L15127):**
+**Call shape [`evdns_base_clear_host_addresses`](../net.lm2#L15126):**
 
 ```lm2
 net.event\libevent\evdns_base_clear_host_addresses(input_base)
@@ -5332,7 +5332,7 @@ net.event\libevent\evdns_base_clear_host_addresses(input_base)
 
 **C implementation:** [evdns.c:4173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4173)
 
-Source: [dns.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-276) · [LMX adapter: net.lm2:15121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15121) · [dns.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-283) · [LMX adapter: net.lm2:15121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15121)
+Source: [dns.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-276) · [LMX adapter: net.lm2:15120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15120) · [dns.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-283) · [LMX adapter: net.lm2:15120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15120)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5356,7 +5356,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_clear_nameservers_and_suspend ( struct evdns
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L15103):**
+**Call shape [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L15102):**
 
 ```lm2
 net.event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
@@ -5375,7 +5375,7 @@ see: evdns_base_resume()
 
 **C implementation:** [evdns.c:2416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2416)
 
-Source: [evdns.c:2414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2414) · [dns.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-325) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15096) · [dns.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-335) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15096)
+Source: [evdns.c:2414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2414) · [dns.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-325) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15095) · [dns.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-335) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15095)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5399,7 +5399,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_config_windows_nameservers ( struct evdns_ba
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_config_windows_nameservers`](../net.lm2#L15092):**
+**Call shape [`evdns_base_config_windows_nameservers`](../net.lm2#L15091):**
 
 ```lm2
 net.event\libevent\evdns_base_config_windows_nameservers(input_arg1)
@@ -5418,7 +5418,7 @@ see: evdns_resolv_conf_parse()
 
 **C implementation:** [evdns.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3928)
 
-Source: [dns.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-515) · [LMX adapter: net.lm2:15085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15085) · [dns.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-526) · [LMX adapter: net.lm2:15085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15085) · [evdns.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3928)
+Source: [dns.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-515) · [LMX adapter: net.lm2:15084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15084) · [dns.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-526) · [LMX adapter: net.lm2:15084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15084) · [evdns.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3928)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5442,7 +5442,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_count_nameservers ( struct evdns_base * base
 
 **Result:** the number of configured nameservers
 
-**Call shape [`evdns_base_count_nameservers`](../net.lm2#L15110):**
+**Call shape [`evdns_base_count_nameservers`](../net.lm2#L15109):**
 
 ```lm2
 net.event\libevent\evdns_base_count_nameservers(input_base)
@@ -5477,7 +5477,7 @@ see: evdns_base_nameserver_add()
 
 **C implementation:** [evdns.c:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2390)
 
-Source: [evdns.c:2388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2388) · [dns.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-310) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15096) · [dns.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-323) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15096)
+Source: [evdns.c:2388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2388) · [dns.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-310) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15095) · [dns.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-323) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15095)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5500,7 +5500,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_free ( struct evdns_base * base , int fail_
 
 **Native result:** `void`.
 
-**Call shape [`evdns_base_free`](../net.lm2#L12300):**
+**Call shape [`evdns_base_free`](../net.lm2#L12299):**
 
 ```lm2
 net.event\libevent\evdns_base_free(input_base input_fail_requests)
@@ -5519,7 +5519,7 @@ see: evdns_base_new()
 
 **C implementation:** [evdns.c:4166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4166)
 
-Source: [dns.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-261) · [LMX adapter: net.lm2:12292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12292) · [dns.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-274) · [LMX adapter: net.lm2:12292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12292)
+Source: [dns.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-261) · [LMX adapter: net.lm2:12291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12291) · [dns.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-274) · [LMX adapter: net.lm2:12291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12291)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5548,7 +5548,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_get_nameserver_addr ( struct evdns_base * ba
 -1 if idx is greater than the number of configured nameservers, or a
 value greater than 'len' if len was not high enough.
 
-**Call shape [`evdns_base_get_nameserver_addr`](../net.lm2#L12336):**
+**Call shape [`evdns_base_get_nameserver_addr`](../net.lm2#L12335):**
 
 ```lm2
 net.event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
@@ -5556,7 +5556,7 @@ net.event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa 
 
 **C implementation:** [evdns.c:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2691)
 
-Source: [dns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-731) · [LMX adapter: net.lm2:12322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12322) · [dns.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-744) · [LMX adapter: net.lm2:12322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12322)
+Source: [dns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-731) · [LMX adapter: net.lm2:12321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12321) · [dns.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-744) · [LMX adapter: net.lm2:12321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12321)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5581,7 +5581,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_load_hosts ( struct evdns_base * base , cons
 
 **Native result:** `int`.
 
-**Call shape [`evdns_base_load_hosts`](../net.lm2#L12195):**
+**Call shape [`evdns_base_load_hosts`](../net.lm2#L12194):**
 
 ```lm2
 net.event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
@@ -5604,7 +5604,7 @@ Return 0 on success, negative on failure.
 
 **C implementation:** [evdns.c:4289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4289)
 
-Source: [dns.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-498) · [LMX adapter: net.lm2:12187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12187) · [dns.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-512) · [LMX adapter: net.lm2:12187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12187)
+Source: [dns.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-498) · [LMX adapter: net.lm2:12186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12186) · [dns.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-512) · [LMX adapter: net.lm2:12186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12186)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5629,7 +5629,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_add ( struct evdns_base * base , 
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_nameserver_add`](../net.lm2#L12419):**
+**Call shape [`evdns_base_nameserver_add`](../net.lm2#L12418):**
 
 ```lm2
 net.event\libevent\evdns_base_nameserver_add(input_base input_address)
@@ -5649,7 +5649,7 @@ see: evdns_base_nameserver_ip_add()
 
 **C implementation:** [evdns.c:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2605)
 
-Source: [evdns.c:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2603) · [dns.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-295) · [LMX adapter: net.lm2:12410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12410) · [dns.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-307) · [LMX adapter: net.lm2:12410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12410)
+Source: [evdns.c:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2603) · [dns.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-295) · [LMX adapter: net.lm2:12409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12409) · [dns.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-307) · [LMX adapter: net.lm2:12409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12409)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5674,7 +5674,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_ip_add ( struct evdns_base * base
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_nameserver_ip_add`](../net.lm2#L12208):**
+**Call shape [`evdns_base_nameserver_ip_add`](../net.lm2#L12207):**
 
 ```lm2
 net.event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
@@ -5701,7 +5701,7 @@ see: evdns_base_nameserver_add()
 
 **C implementation:** [evdns.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2650)
 
-Source: [evdns.c:2648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2648) · [dns.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-351) · [LMX adapter: net.lm2:12199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12199) · [dns.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-369) · [LMX adapter: net.lm2:12199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12199)
+Source: [evdns.c:2648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2648) · [dns.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-351) · [LMX adapter: net.lm2:12198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12198) · [dns.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-369) · [LMX adapter: net.lm2:12198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12198)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5728,7 +5728,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_sockaddr_add ( struct evdns_base 
 
 **Native result:** `int`.
 
-**Call shape [`evdns_base_nameserver_sockaddr_add`](../net.lm2#L12393):**
+**Call shape [`evdns_base_nameserver_sockaddr_add`](../net.lm2#L12392):**
 
 ```lm2
 net.event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
@@ -5736,7 +5736,7 @@ net.event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_
 
 **C implementation:** [evdns.c:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2679)
 
-Source: [dns.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-372) · [LMX adapter: net.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12381) · [dns.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-377) · [LMX adapter: net.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12381)
+Source: [dns.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-372) · [LMX adapter: net.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12380) · [dns.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-377) · [LMX adapter: net.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12380)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5761,7 +5761,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_base_new ( struct event_base * ev
 
 **Result:** evdns_base object if successful, or NULL if an error occurred.
 
-**Call shape [`evdns_base_new`](../net.lm2#L12770):**
+**Call shape [`evdns_base_new`](../net.lm2#L12769):**
 
 ```lm2
 net.event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
@@ -5780,7 +5780,7 @@ see: evdns_base_free()
 
 **C implementation:** [evdns.c:3966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3966)
 
-Source: [dns.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-244) · [LMX adapter: net.lm2:12761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12761) · [dns.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-258) · [LMX adapter: net.lm2:12761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12761)
+Source: [dns.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-244) · [LMX adapter: net.lm2:12760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12760) · [dns.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-258) · [LMX adapter: net.lm2:12760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12760)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5807,7 +5807,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_resolv_conf_parse ( struct evdns_base * base
 **Result:** 0 if successful, or various positive error codes if an error
 occurred (see above)
 
-**Call shape [`evdns_base_resolv_conf_parse`](../net.lm2#L12317):**
+**Call shape [`evdns_base_resolv_conf_parse`](../net.lm2#L12316):**
 
 ```lm2
 net.event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
@@ -5835,7 +5835,7 @@ see: resolv.conf(3), evdns_config_windows_nameservers()
 
 **C implementation:** [evdns.c:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3632)
 
-Source: [evdns.c:3630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3630) · [dns.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-473) · [LMX adapter: net.lm2:12305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12305) · [dns.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-496) · [LMX adapter: net.lm2:12305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12305)
+Source: [evdns.c:3630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3630) · [dns.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-473) · [LMX adapter: net.lm2:12304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12304) · [dns.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-496) · [LMX adapter: net.lm2:12304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12304)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5863,7 +5863,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv4 ( struct evd
 
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-**Call shape [`evdns_base_resolve_ipv4`](../net.lm2#L12264):**
+**Call shape [`evdns_base_resolve_ipv4`](../net.lm2#L12263):**
 
 ```lm2
 net.event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
@@ -5880,7 +5880,7 @@ see: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:2918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2918)
 
-Source: [evdns.c:2916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2916) · [dns.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-382) · [LMX adapter: net.lm2:12249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12249) · [dns.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-394) · [LMX adapter: net.lm2:12249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12249)
+Source: [evdns.c:2916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2916) · [dns.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-382) · [LMX adapter: net.lm2:12248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12248) · [dns.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-394) · [LMX adapter: net.lm2:12248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12248)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5908,7 +5908,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv6 ( struct evd
 
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-**Call shape [`evdns_base_resolve_ipv6`](../net.lm2#L12275):**
+**Call shape [`evdns_base_resolve_ipv6`](../net.lm2#L12274):**
 
 ```lm2
 net.event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
@@ -5925,7 +5925,7 @@ see: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:2955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2955)
 
-Source: [evdns.c:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2953) · [dns.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-396) · [LMX adapter: net.lm2:12249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12249) · [dns.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-408) · [LMX adapter: net.lm2:12249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12249)
+Source: [evdns.c:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2953) · [dns.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-396) · [LMX adapter: net.lm2:12248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12248) · [dns.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-408) · [LMX adapter: net.lm2:12248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12248)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5953,7 +5953,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse ( struct 
 
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-**Call shape [`evdns_base_resolve_reverse`](../net.lm2#L12376):**
+**Call shape [`evdns_base_resolve_reverse`](../net.lm2#L12375):**
 
 ```lm2
 net.event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
@@ -5968,7 +5968,7 @@ see: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
 **C implementation:** [evdns.c:2990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2990)
 
-Source: [dns.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-413) · [LMX adapter: net.lm2:12361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12361) · [dns.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-425) · [LMX adapter: net.lm2:12361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12361)
+Source: [dns.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-413) · [LMX adapter: net.lm2:12360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12360) · [dns.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-425) · [LMX adapter: net.lm2:12360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12360)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -5996,7 +5996,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse_ipv6 ( st
 
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-**Call shape [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L12356):**
+**Call shape [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L12355):**
 
 ```lm2
 net.event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
@@ -6011,7 +6011,7 @@ see: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
 **C implementation:** [evdns.c:3024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3024)
 
-Source: [dns.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-428) · [LMX adapter: net.lm2:12341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12341) · [dns.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-440) · [LMX adapter: net.lm2:12341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12341)
+Source: [dns.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-428) · [LMX adapter: net.lm2:12340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12340) · [dns.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-440) · [LMX adapter: net.lm2:12340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12340)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6035,7 +6035,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_resume ( struct evdns_base * base )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_resume`](../net.lm2#L15117):**
+**Call shape [`evdns_base_resume`](../net.lm2#L15116):**
 
 ```lm2
 net.event\libevent\evdns_base_resume(input_base)
@@ -6055,7 +6055,7 @@ see: evdns_base_clear_nameservers_and_suspend()
 
 **C implementation:** [evdns.c:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2489)
 
-Source: [evdns.c:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2487) · [dns.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-338) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15096) · [dns.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-349) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15096)
+Source: [evdns.c:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2487) · [dns.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-338) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15095) · [dns.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-349) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15095)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6078,7 +6078,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_add ( struct evdns_base * base , con
 
 **Native result:** `void`.
 
-**Call shape [`evdns_base_search_add`](../net.lm2#L12183):**
+**Call shape [`evdns_base_search_add`](../net.lm2#L12182):**
 
 ```lm2
 net.event\libevent\evdns_base_search_add(input_base input_domain)
@@ -6093,7 +6093,7 @@ exported function
 
 **C implementation:** [evdns.c:3175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3175)
 
-Source: [evdns.c:3173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3173) · [dns.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-538) · [LMX adapter: net.lm2:12176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12176) · [dns.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-544) · [LMX adapter: net.lm2:12176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12176)
+Source: [evdns.c:3173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3173) · [dns.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-538) · [LMX adapter: net.lm2:12175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12175) · [dns.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-544) · [LMX adapter: net.lm2:12175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12175)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6115,7 +6115,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_clear ( struct evdns_base * base )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_base_search_clear`](../net.lm2#L15133):**
+**Call shape [`evdns_base_search_clear`](../net.lm2#L15132):**
 
 ```lm2
 net.event\libevent\evdns_base_search_clear(input_base)
@@ -6130,7 +6130,7 @@ exported function
 
 **C implementation:** [evdns.c:3123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3123)
 
-Source: [evdns.c:3121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3121) · [dns.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-531) · [LMX adapter: net.lm2:15121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15121) · [dns.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-535) · [LMX adapter: net.lm2:15121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15121)
+Source: [evdns.c:3121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3121) · [dns.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-531) · [LMX adapter: net.lm2:15120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15120) · [dns.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-535) · [LMX adapter: net.lm2:15120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15120)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6153,7 +6153,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_ndots_set ( struct evdns_base * base
 
 **Native result:** `void`.
 
-**Call shape [`evdns_base_search_ndots_set`](../net.lm2#L12287):**
+**Call shape [`evdns_base_search_ndots_set`](../net.lm2#L12286):**
 
 ```lm2
 net.event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
@@ -6171,7 +6171,7 @@ exported function
 
 **C implementation:** [evdns.c:3187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3187)
 
-Source: [evdns.c:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3185) · [dns.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-547) · [LMX adapter: net.lm2:12280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12280) · [dns.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-556) · [LMX adapter: net.lm2:12280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12280)
+Source: [evdns.c:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3185) · [dns.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-547) · [LMX adapter: net.lm2:12279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12279) · [dns.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-556) · [LMX adapter: net.lm2:12279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12279)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6197,7 +6197,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_set_option ( struct evdns_base * base , cons
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_set_option`](../net.lm2#L12223):**
+**Call shape [`evdns_base_set_option`](../net.lm2#L12222):**
 
 ```lm2
 net.event\libevent\evdns_base_set_option(input_base input_option input_val)
@@ -6221,7 +6221,7 @@ exported function
 
 **C implementation:** [evdns.c:3461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3461)
 
-Source: [evdns.c:3459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3459) · [dns.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-452) · [LMX adapter: net.lm2:12213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12213) · [dns.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-470) · [LMX adapter: net.lm2:12213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12213)
+Source: [evdns.c:3459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3459) · [dns.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-452) · [LMX adapter: net.lm2:12212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12212) · [dns.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-470) · [LMX adapter: net.lm2:12212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12212)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6244,7 +6244,7 @@ EVENT2_EXPORT_SYMBOL void evdns_cancel_request ( struct evdns_base * base , stru
 
 **Native result:** `void`.
 
-**Call shape [`evdns_cancel_request`](../net.lm2#L12405):**
+**Call shape [`evdns_cancel_request`](../net.lm2#L12404):**
 
 ```lm2
 net.event\libevent\evdns_cancel_request(input_base input_req)
@@ -6261,7 +6261,7 @@ see: evdns_base_resolve_ipv4(), evdns_base_resolve_ipv6, evdns_base_resolve_reve
 
 **C implementation:** [evdns.c:2882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2882)
 
-Source: [evdns.c:2880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2880) · [dns.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-442) · [LMX adapter: net.lm2:12398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12398) · [dns.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-450) · [LMX adapter: net.lm2:12398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12398)
+Source: [evdns.c:2880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2880) · [dns.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-442) · [LMX adapter: net.lm2:12397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12397) · [dns.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-450) · [LMX adapter: net.lm2:12397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12397)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6283,7 +6283,7 @@ EVENT2_EXPORT_SYMBOL int evdns_clear_nameservers_and_suspend ( void )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_clear_nameservers_and_suspend`](../net.lm2#L14212):**
+**Call shape [`evdns_clear_nameservers_and_suspend`](../net.lm2#L14211):**
 
 ```lm2
 net.event\libevent\evdns_clear_nameservers_and_suspend()
@@ -6304,7 +6304,7 @@ see: evdns_resume()
 
 **C implementation:** [evdns.c:2481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2481)
 
-Source: [dns_compat.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-137) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199) · [dns_compat.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-150) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199)
+Source: [dns_compat.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-137) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198) · [dns_compat.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-150) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6326,7 +6326,7 @@ EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * p
 
 **Native result:** `void`.
 
-**Call shape [`evdns_close_server_port`](../net.lm2#L15154):**
+**Call shape [`evdns_close_server_port`](../net.lm2#L15153):**
 
 ```lm2
 net.event\libevent\evdns_close_server_port(input_port)
@@ -6341,7 +6341,7 @@ exported function
 
 **C implementation:** [evdns.c:1764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1764)
 
-Source: [evdns.c:1762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1762) · [dns.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-656) · [LMX adapter: net.lm2:15149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15149) · [dns.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-658) · [LMX adapter: net.lm2:15149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15149)
+Source: [evdns.c:1762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1762) · [dns.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-656) · [LMX adapter: net.lm2:15148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15148) · [dns.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-658) · [LMX adapter: net.lm2:15148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15148)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6361,7 +6361,7 @@ EVENT2_EXPORT_SYMBOL int evdns_config_windows_nameservers ( void )
 
 **Native result:** `int`.
 
-**Call shape [`evdns_config_windows_nameservers`](../net.lm2#L14217):**
+**Call shape [`evdns_config_windows_nameservers`](../net.lm2#L14216):**
 
 ```lm2
 net.event\libevent\evdns_config_windows_nameservers()
@@ -6369,7 +6369,7 @@ net.event\libevent\evdns_config_windows_nameservers()
 
 **C implementation:** [evdns.c:3954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3954)
 
-Source: [dns_compat.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-350) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199)
+Source: [dns_compat.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-350) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6391,7 +6391,7 @@ EVENT2_EXPORT_SYMBOL int evdns_count_nameservers ( void )
 
 **Result:** the number of configured nameservers
 
-**Call shape [`evdns_count_nameservers`](../net.lm2#L14224):**
+**Call shape [`evdns_count_nameservers`](../net.lm2#L14223):**
 
 ```lm2
 net.event\libevent\evdns_count_nameservers()
@@ -6415,7 +6415,7 @@ see: evdns_nameserver_add()
 
 **C implementation:** [evdns.c:2409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2409)
 
-Source: [dns_compat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-119) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199) · [dns_compat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-135) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199)
+Source: [dns_compat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-119) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198) · [dns_compat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-135) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6439,7 +6439,7 @@ EVENT2_EXPORT_SYMBOL const char * evdns_err_to_string ( int err )
 
 **Result:** a string containing an explanation of the error code
 
-**Call shape [`evdns_err_to_string`](../net.lm2#L10192):**
+**Call shape [`evdns_err_to_string`](../net.lm2#L10191):**
 
 ```lm2
 net.event\libevent\evdns_err_to_string(input_err)
@@ -6447,7 +6447,7 @@ net.event\libevent\evdns_err_to_string(input_err)
 
 **C implementation:** [evdns.c:4067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4067)
 
-Source: [dns.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-285) · [LMX adapter: net.lm2:10185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10185) · [dns.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-292) · [LMX adapter: net.lm2:10185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10185)
+Source: [dns.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-285) · [LMX adapter: net.lm2:10184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10184) · [dns.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-292) · [LMX adapter: net.lm2:10184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10184)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6469,7 +6469,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_get_global_base ( void )
 
 **Native result:** `struct evdns_base *`.
 
-**Call shape [`evdns_get_global_base`](../net.lm2#L14295):**
+**Call shape [`evdns_get_global_base`](../net.lm2#L14294):**
 
 ```lm2
 net.event\libevent\evdns_get_global_base()
@@ -6485,7 +6485,7 @@ evdns_base is error-prone.
 
 **C implementation:** [evdns.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-383)
 
-Source: [dns_compat.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-74) · [LMX adapter: net.lm2:14289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14289) · [dns_compat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-82) · [LMX adapter: net.lm2:14289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14289)
+Source: [dns_compat.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-74) · [LMX adapter: net.lm2:14288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14288) · [dns_compat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-82) · [LMX adapter: net.lm2:14288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14288)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6514,7 +6514,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_getaddrinfo_request * evdns_getaddrinfo ( stru
 
 **Native result:** `struct evdns_getaddrinfo_request *`.
 
-**Call shape [`evdns_getaddrinfo`](../net.lm2#L12244):**
+**Call shape [`evdns_getaddrinfo`](../net.lm2#L12243):**
 
 ```lm2
 net.event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
@@ -6542,7 +6542,7 @@ Limitations:
 
 **C implementation:** [evdns.c:4704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4704)
 
-Source: [dns.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-701) · [LMX adapter: net.lm2:12228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12228) · [dns.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-719) · [LMX adapter: net.lm2:12228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12228)
+Source: [dns.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-701) · [LMX adapter: net.lm2:12227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12227) · [dns.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-719) · [LMX adapter: net.lm2:12227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12227)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6564,7 +6564,7 @@ EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_re
 
 **Native result:** `void`.
 
-**Call shape [`evdns_getaddrinfo_cancel`](../net.lm2#L15144):**
+**Call shape [`evdns_getaddrinfo_cancel`](../net.lm2#L15143):**
 
 ```lm2
 net.event\libevent\evdns_getaddrinfo_cancel(input_req)
@@ -6585,7 +6585,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [evdns.c:4836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4836)
 
-Source: [dns.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-725) · [LMX adapter: net.lm2:15138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15138) · [dns.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-729) · [LMX adapter: net.lm2:15138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15138)
+Source: [dns.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-725) · [LMX adapter: net.lm2:15137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15137) · [dns.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-729) · [LMX adapter: net.lm2:15137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15137)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6607,7 +6607,7 @@ EVENT2_EXPORT_SYMBOL int evdns_init ( void )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_init`](../net.lm2#L14231):**
+**Call shape [`evdns_init`](../net.lm2#L14230):**
 
 ```lm2
 net.event\libevent\evdns_init()
@@ -6632,7 +6632,7 @@ see: evdns_shutdown()
 
 **C implementation:** [evdns.c:4055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4055)
 
-Source: [dns_compat.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-54) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199) · [dns_compat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-71) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199)
+Source: [dns_compat.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-54) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198) · [dns_compat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-71) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6656,7 +6656,7 @@ EVENT2_EXPORT_SYMBOL int evdns_nameserver_add ( unsigned long int address )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_nameserver_add`](../net.lm2#L15678):**
+**Call shape [`evdns_nameserver_add`](../net.lm2#L15677):**
 
 ```lm2
 net.event\libevent\evdns_nameserver_add(input_address)
@@ -6678,7 +6678,7 @@ see: evdns_nameserver_ip_add()
 
 **C implementation:** [evdns.c:2620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2620)
 
-Source: [dns_compat.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-102) · [LMX adapter: net.lm2:15671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15671) · [dns_compat.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-117) · [LMX adapter: net.lm2:15671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15671)
+Source: [dns_compat.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-102) · [LMX adapter: net.lm2:15670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15670) · [dns_compat.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-117) · [LMX adapter: net.lm2:15670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15670)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6702,7 +6702,7 @@ EVENT2_EXPORT_SYMBOL int evdns_nameserver_ip_add ( const char * ip_as_string )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_nameserver_ip_add`](../net.lm2#L9964):**
+**Call shape [`evdns_nameserver_ip_add`](../net.lm2#L9963):**
 
 ```lm2
 net.event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
@@ -6724,7 +6724,7 @@ see: evdns_nameserver_add()
 
 **C implementation:** [evdns.c:2672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2672)
 
-Source: [dns_compat.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-168) · [LMX adapter: net.lm2:9957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9957) · [dns_compat.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-182) · [LMX adapter: net.lm2:9957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9957)
+Source: [dns_compat.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-168) · [LMX adapter: net.lm2:9956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9956) · [dns_compat.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-182) · [LMX adapter: net.lm2:9956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9956)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6750,7 +6750,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolv_conf_parse ( int flags , const char * cons
 **Result:** 0 if successful, or various positive error codes if an error
 occurred (see above)
 
-**Call shape [`evdns_resolv_conf_parse`](../net.lm2#L10534):**
+**Call shape [`evdns_resolv_conf_parse`](../net.lm2#L10533):**
 
 ```lm2
 net.event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
@@ -6780,7 +6780,7 @@ see: resolv.conf(3), evdns_config_windows_nameservers()
 
 **C implementation:** [evdns.c:3728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3728)
 
-Source: [dns_compat.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-270) · [LMX adapter: net.lm2:10525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10525) · [dns_compat.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-296) · [LMX adapter: net.lm2:10525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10525)
+Source: [dns_compat.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-270) · [LMX adapter: net.lm2:10524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10524) · [dns_compat.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-296) · [LMX adapter: net.lm2:10524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10524)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6807,7 +6807,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv4 ( const char * name , int flags , ev
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_resolve_ipv4`](../net.lm2#L10327):**
+**Call shape [`evdns_resolve_ipv4`](../net.lm2#L10326):**
 
 ```lm2
 net.event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
@@ -6826,7 +6826,7 @@ see: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:2945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2945)
 
-Source: [dns_compat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-184) · [LMX adapter: net.lm2:10314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10314) · [dns_compat.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-199) · [LMX adapter: net.lm2:10314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10314)
+Source: [dns_compat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-184) · [LMX adapter: net.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10313) · [dns_compat.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-199) · [LMX adapter: net.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10313)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6853,7 +6853,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv6 ( const char * name , int flags , ev
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_resolve_ipv6`](../net.lm2#L10337):**
+**Call shape [`evdns_resolve_ipv6`](../net.lm2#L10336):**
 
 ```lm2
 net.event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
@@ -6868,7 +6868,7 @@ see: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2983)
 
-Source: [dns_compat.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-201) · [LMX adapter: net.lm2:10314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10314) · [dns_compat.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-212) · [LMX adapter: net.lm2:10314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10314)
+Source: [dns_compat.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-201) · [LMX adapter: net.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10313) · [dns_compat.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-212) · [LMX adapter: net.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10313)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6895,7 +6895,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse ( const struct in_addr * in , int
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_resolve_reverse`](../net.lm2#L10835):**
+**Call shape [`evdns_resolve_reverse`](../net.lm2#L10834):**
 
 ```lm2
 net.event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
@@ -6914,7 +6914,7 @@ see: evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:3018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3018)
 
-Source: [dns_compat.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-217) · [LMX adapter: net.lm2:10822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10822) · [dns_compat.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-232) · [LMX adapter: net.lm2:10822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10822)
+Source: [dns_compat.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-217) · [LMX adapter: net.lm2:10821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10821) · [dns_compat.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-232) · [LMX adapter: net.lm2:10821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10821)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6941,7 +6941,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse_ipv6 ( const struct in6_addr * in
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_resolve_reverse_ipv6`](../net.lm2#L10817):**
+**Call shape [`evdns_resolve_reverse_ipv6`](../net.lm2#L10816):**
 
 ```lm2
 net.event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
@@ -6960,7 +6960,7 @@ see: evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3058)
 
-Source: [dns_compat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-234) · [LMX adapter: net.lm2:10804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10804) · [dns_compat.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-249) · [LMX adapter: net.lm2:10804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10804)
+Source: [dns_compat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-234) · [LMX adapter: net.lm2:10803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10803) · [dns_compat.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-249) · [LMX adapter: net.lm2:10803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10803)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -6982,7 +6982,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resume ( void )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_resume`](../net.lm2#L14238):**
+**Call shape [`evdns_resume`](../net.lm2#L14237):**
 
 ```lm2
 net.event\libevent\evdns_resume()
@@ -7004,7 +7004,7 @@ see: evdns_clear_nameservers_and_suspend()
 
 **C implementation:** [evdns.c:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2499)
 
-Source: [dns_compat.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-152) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199) · [dns_compat.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-166) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199)
+Source: [dns_compat.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-152) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198) · [dns_compat.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-166) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7026,7 +7026,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_add ( const char * domain )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_search_add`](../net.lm2#L9942):**
+**Call shape [`evdns_search_add`](../net.lm2#L9941):**
 
 ```lm2
 net.event\libevent\evdns_search_add(input_domain)
@@ -7043,7 +7043,7 @@ function is evdns_base_search_add().
 
 **C implementation:** [evdns.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3181)
 
-Source: [dns_compat.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-308) · [LMX adapter: net.lm2:9937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9937) · [dns_compat.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-318) · [LMX adapter: net.lm2:9937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9937)
+Source: [dns_compat.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-308) · [LMX adapter: net.lm2:9936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9936) · [dns_compat.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-318) · [LMX adapter: net.lm2:9936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9936)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7063,7 +7063,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_clear ( void )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_search_clear`](../net.lm2#L14366):**
+**Call shape [`evdns_search_clear`](../net.lm2#L14365):**
 
 ```lm2
 net.event\libevent\evdns_search_clear()
@@ -7080,7 +7080,7 @@ function is evdns_base_search_clear().
 
 **C implementation:** [evdns.c:3131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3131)
 
-Source: [dns_compat.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-298) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353) · [dns_compat.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-306) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353)
+Source: [dns_compat.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-298) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352) · [dns_compat.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-306) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7102,7 +7102,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_ndots_set ( const int ndots )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_search_ndots_set`](../net.lm2#L10022):**
+**Call shape [`evdns_search_ndots_set`](../net.lm2#L10021):**
 
 ```lm2
 net.event\libevent\evdns_search_ndots_set(input_ndots)
@@ -7122,7 +7122,7 @@ function is evdns_base_search_ndots_set().
 
 **C implementation:** [evdns.c:3195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3195)
 
-Source: [dns_compat.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-320) · [LMX adapter: net.lm2:10017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10017) · [dns_compat.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-333) · [LMX adapter: net.lm2:10017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10017)
+Source: [dns_compat.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-320) · [LMX adapter: net.lm2:10016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10016) · [dns_compat.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-333) · [LMX adapter: net.lm2:10016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10016)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7150,7 +7150,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_a_reply ( struct evdns_server_
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_add_a_reply`](../net.lm2#L12454):**
+**Call shape [`evdns_server_request_add_a_reply`](../net.lm2#L12453):**
 
 ```lm2
 net.event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
@@ -7158,7 +7158,7 @@ net.event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n
 
 **C implementation:** [evdns.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1851)
 
-Source: [evdns.c:1849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1849) · [dns.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-671) · [LMX adapter: net.lm2:12440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12440)
+Source: [evdns.c:1849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1849) · [dns.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-671) · [LMX adapter: net.lm2:12439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12439)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7186,7 +7186,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_aaaa_reply ( struct evdns_serv
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_add_aaaa_reply`](../net.lm2#L12464):**
+**Call shape [`evdns_server_request_add_aaaa_reply`](../net.lm2#L12463):**
 
 ```lm2
 net.event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
@@ -7194,7 +7194,7 @@ net.event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name inpu
 
 **C implementation:** [evdns.c:1860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1860)
 
-Source: [evdns.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1858) · [dns.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-673) · [LMX adapter: net.lm2:12440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12440)
+Source: [evdns.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1858) · [dns.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-673) · [LMX adapter: net.lm2:12439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12439)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7221,7 +7221,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_cname_reply ( struct evdns_ser
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_add_cname_reply`](../net.lm2#L12435):**
+**Call shape [`evdns_server_request_add_cname_reply`](../net.lm2#L12434):**
 
 ```lm2
 net.event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
@@ -7229,7 +7229,7 @@ net.event\libevent\evdns_server_request_add_cname_reply(input_req input_name inp
 
 **C implementation:** [evdns.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1893)
 
-Source: [evdns.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1891) · [dns.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-677) · [LMX adapter: net.lm2:12424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12424)
+Source: [evdns.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1891) · [dns.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-677) · [LMX adapter: net.lm2:12423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12423)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7257,7 +7257,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_ptr_reply ( struct evdns_serve
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_add_ptr_reply`](../net.lm2#L12529):**
+**Call shape [`evdns_server_request_add_ptr_reply`](../net.lm2#L12528):**
 
 ```lm2
 net.event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
@@ -7265,7 +7265,7 @@ net.event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_i
 
 **C implementation:** [evdns.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1869)
 
-Source: [evdns.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1867) · [dns.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-675) · [LMX adapter: net.lm2:12516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12516)
+Source: [evdns.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1867) · [dns.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-675) · [LMX adapter: net.lm2:12515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12515)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7297,7 +7297,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_reply ( struct evdns_server_re
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_add_reply`](../net.lm2#L12511):**
+**Call shape [`evdns_server_request_add_reply`](../net.lm2#L12510):**
 
 ```lm2
 net.event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
@@ -7312,7 +7312,7 @@ exported function
 
 **C implementation:** [evdns.c:1778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1778)
 
-Source: [evdns.c:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1776) · [dns.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-666) · [LMX adapter: net.lm2:12493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12493) · [dns.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-669) · [LMX adapter: net.lm2:12493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12493)
+Source: [evdns.c:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1776) · [dns.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-666) · [LMX adapter: net.lm2:12492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12492) · [dns.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-669) · [LMX adapter: net.lm2:12492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12492)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7336,7 +7336,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_drop ( struct evdns_server_request
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_drop`](../net.lm2#L15165):**
+**Call shape [`evdns_server_request_drop`](../net.lm2#L15164):**
 
 ```lm2
 net.event\libevent\evdns_server_request_drop(input_req)
@@ -7364,7 +7364,7 @@ exported function
 
 **C implementation:** [evdns.c:2156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2156)
 
-Source: [evdns.c:2154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2154) · [dns.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-684) · [LMX adapter: net.lm2:15159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15159) · [dns.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-688) · [LMX adapter: net.lm2:15159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15159)
+Source: [evdns.c:2154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2154) · [dns.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-684) · [LMX adapter: net.lm2:15158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15158) · [dns.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-688) · [LMX adapter: net.lm2:15158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15158)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7390,7 +7390,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_get_requesting_addr ( struct evdns
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_get_requesting_addr`](../net.lm2#L12544):**
+**Call shape [`evdns_server_request_get_requesting_addr`](../net.lm2#L12543):**
 
 ```lm2
 net.event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
@@ -7405,7 +7405,7 @@ exported function
 
 **C implementation:** [evdns.c:2165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2165)
 
-Source: [evdns.c:2163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2163) · [dns.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-690) · [LMX adapter: net.lm2:12534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12534) · [dns.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-694) · [LMX adapter: net.lm2:12534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12534)
+Source: [evdns.c:2163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2163) · [dns.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-690) · [LMX adapter: net.lm2:12533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12533) · [dns.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-694) · [LMX adapter: net.lm2:12533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12533)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7430,7 +7430,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_respond ( struct evdns_server_requ
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_respond`](../net.lm2#L12477):**
+**Call shape [`evdns_server_request_respond`](../net.lm2#L12476):**
 
 ```lm2
 net.event\libevent\evdns_server_request_respond(input_req input_err)
@@ -7445,7 +7445,7 @@ exported function
 
 **C implementation:** [evdns.c:2008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2008)
 
-Source: [evdns.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2006) · [dns.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-679) · [LMX adapter: net.lm2:12469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12469) · [dns.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-683) · [LMX adapter: net.lm2:12469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12469)
+Source: [evdns.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2006) · [dns.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-679) · [LMX adapter: net.lm2:12468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12468) · [dns.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-683) · [LMX adapter: net.lm2:12468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12468)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7468,7 +7468,7 @@ EVENT2_EXPORT_SYMBOL void evdns_server_request_set_flags ( struct evdns_server_r
 
 **Native result:** `void`.
 
-**Call shape [`evdns_server_request_set_flags`](../net.lm2#L12488):**
+**Call shape [`evdns_server_request_set_flags`](../net.lm2#L12487):**
 
 ```lm2
 net.event\libevent\evdns_server_request_set_flags(input_req input_flags)
@@ -7483,7 +7483,7 @@ exported function
 
 **C implementation:** [evdns.c:1902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1902)
 
-Source: [evdns.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1900) · [dns.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-660) · [LMX adapter: net.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12481) · [dns.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-664) · [LMX adapter: net.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12481)
+Source: [evdns.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1900) · [dns.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-660) · [LMX adapter: net.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12480) · [dns.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-664) · [LMX adapter: net.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12480)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7505,7 +7505,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_log_fn ( evdns_debug_log_fn_type fn )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_set_log_fn`](../net.lm2#L10045):**
+**Call shape [`evdns_set_log_fn`](../net.lm2#L10044):**
 
 ```lm2
 net.event\libevent\evdns_set_log_fn(input_fn)
@@ -7513,7 +7513,7 @@ net.event\libevent\evdns_set_log_fn(input_fn)
 
 **C implementation:** [evdns.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-439)
 
-Source: [dns.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-567) · [LMX adapter: net.lm2:10039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10039) · [dns.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-575) · [LMX adapter: net.lm2:10039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10039)
+Source: [dns.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-567) · [LMX adapter: net.lm2:10038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10038) · [dns.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-575) · [LMX adapter: net.lm2:10038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10038)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7539,7 +7539,7 @@ EVENT2_EXPORT_SYMBOL int evdns_set_option ( const char * option , const char * v
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_set_option`](../net.lm2#L10232):**
+**Call shape [`evdns_set_option`](../net.lm2#L10231):**
 
 ```lm2
 net.event\libevent\evdns_set_option(input_option input_val input_flags)
@@ -7560,7 +7560,7 @@ function is evdns_base_set_option().
 
 **C implementation:** [evdns.c:3576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3576)
 
-Source: [dns_compat.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-251) · [LMX adapter: net.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10222) · [dns_compat.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-268) · [LMX adapter: net.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10222)
+Source: [dns_compat.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-251) · [LMX adapter: net.lm2:10221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10221) · [dns_compat.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-268) · [LMX adapter: net.lm2:10221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10221)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7582,7 +7582,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , s
 
 **Native result:** `void`.
 
-**Call shape [`evdns_set_random_bytes_fn`](../net.lm2#L10057):**
+**Call shape [`evdns_set_random_bytes_fn`](../net.lm2#L10056):**
 
 ```lm2
 net.event\libevent\evdns_set_random_bytes_fn(input_fn)
@@ -7598,7 +7598,7 @@ since Libevent now provides its own secure RNG.
 
 **C implementation:** [evdns.c:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1327)
 
-Source: [dns.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-590) · [LMX adapter: net.lm2:10050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10050) · [dns.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-600) · [LMX adapter: net.lm2:10050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10050)
+Source: [dns.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-590) · [LMX adapter: net.lm2:10049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10049) · [dns.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-600) · [LMX adapter: net.lm2:10049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10049)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7620,7 +7620,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_transaction_id_fn ( ev_uint16_t ( * fn ) ( v
 
 **Native result:** `void`.
 
-**Call shape [`evdns_set_transaction_id_fn`](../net.lm2#L10069):**
+**Call shape [`evdns_set_transaction_id_fn`](../net.lm2#L10068):**
 
 ```lm2
 net.event\libevent\evdns_set_transaction_id_fn(input_fn)
@@ -7628,7 +7628,7 @@ net.event\libevent\evdns_set_transaction_id_fn(input_fn)
 
 **C implementation:** [evdns.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1322)
 
-Source: [dns.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-577) · [LMX adapter: net.lm2:10062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10062) · [dns.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-588) · [LMX adapter: net.lm2:10062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10062)
+Source: [dns.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-577) · [LMX adapter: net.lm2:10061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10061) · [dns.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-588) · [LMX adapter: net.lm2:10061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10061)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7650,7 +7650,7 @@ EVENT2_EXPORT_SYMBOL void evdns_shutdown ( int fail_requests )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_shutdown`](../net.lm2#L10217):**
+**Call shape [`evdns_shutdown`](../net.lm2#L10216):**
 
 ```lm2
 net.event\libevent\evdns_shutdown(input_fail_requests)
@@ -7673,7 +7673,7 @@ see: evdns_init()
 
 **C implementation:** [evdns.c:4185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4185)
 
-Source: [dns_compat.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-84) · [LMX adapter: net.lm2:10211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10211) · [dns_compat.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-100) · [LMX adapter: net.lm2:10211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10211)
+Source: [dns_compat.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-84) · [LMX adapter: net.lm2:10210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10210) · [dns_compat.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-100) · [LMX adapter: net.lm2:10210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10210)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -7697,7 +7697,7 @@ EVENT2_EXPORT_SYMBOL void event_active ( struct event * ev , int res , short nca
 
 **Native result:** `void`.
 
-**Call shape [`event_active`](../net.lm2#L13120):**
+**Call shape [`event_active`](../net.lm2#L13119):**
 
 ```lm2
 net.event\libevent\active(input_ev input_res input_ncalls)
@@ -7717,7 +7717,7 @@ event_base_loop() from another thread.
 
 **C implementation:** [event.c:2915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2915)
 
-Source: [event.h:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1276) · [LMX adapter: net.lm2:13111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13111) · [event.h:1291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1291) · [LMX adapter: net.lm2:13111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13111)
+Source: [event.h:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1276) · [LMX adapter: net.lm2:13110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13110) · [event.h:1291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1291) · [LMX adapter: net.lm2:13110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13110)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -7742,7 +7742,7 @@ EVENT2_EXPORT_SYMBOL int event_add ( struct event * ev , const struct timeval * 
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_add`](../net.lm2#L13134):**
+**Call shape [`event_add`](../net.lm2#L13133):**
 
 ```lm2
 net.event\libevent\add(input_ev input_timeout)
@@ -7769,7 +7769,7 @@ see: event_del(), event_assign(), event_new()
 
 **C implementation:** [event.c:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2498)
 
-Source: [event.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1211) · [LMX adapter: net.lm2:13125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13125) · [event.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1233) · [LMX adapter: net.lm2:13125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13125)
+Source: [event.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1211) · [LMX adapter: net.lm2:13124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13124) · [event.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1233) · [LMX adapter: net.lm2:13124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13124)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -7798,7 +7798,7 @@ EVENT2_EXPORT_SYMBOL int event_assign ( struct event * , struct event_base * , e
 
 **Result:** 0 if success, or -1 on invalid arguments.
 
-**Call shape [`event_assign`](../net.lm2#L13156):**
+**Call shape [`event_assign`](../net.lm2#L13155):**
 
 ```lm2
 net.event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -7837,7 +7837,7 @@ event_get_struct_event_size()
 
 **C implementation:** [event.c:2127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2127)
 
-Source: [event.h:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1093) · [LMX adapter: net.lm2:13139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13139) · [event.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1132) · [LMX adapter: net.lm2:13139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13139)
+Source: [event.h:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1093) · [LMX adapter: net.lm2:13138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13138) · [event.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1132) · [LMX adapter: net.lm2:13138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13138)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -7861,7 +7861,7 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_fd ( struct event_base * base , e
 
 **Native result:** `void`.
 
-**Call shape [`event_base_active_by_fd`](../net.lm2#L12682):**
+**Call shape [`event_base_active_by_fd`](../net.lm2#L12681):**
 
 ```lm2
 net.event\libevent\base_active_by_fd(input_base input_fd input_events)
@@ -7877,7 +7877,7 @@ added will not become active.
 
 **C implementation:** [event.c:3840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3840)
 
-Source: [event.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1562) · [LMX adapter: net.lm2:12673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12673) · [event.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1573) · [LMX adapter: net.lm2:12673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12673)
+Source: [event.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1562) · [LMX adapter: net.lm2:12672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12672) · [event.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1573) · [LMX adapter: net.lm2:12672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12672)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -7900,7 +7900,7 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_signal ( struct event_base * base
 
 **Native result:** `void`.
 
-**Call shape [`event_base_active_by_signal`](../net.lm2#L12757):**
+**Call shape [`event_base_active_by_signal`](../net.lm2#L12756):**
 
 ```lm2
 net.event\libevent\base_active_by_signal(input_base input_sig)
@@ -7929,7 +7929,7 @@ added will not become active.
 
 **C implementation:** [event.c:3876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3876)
 
-Source: [event.h:1575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1575) · [LMX adapter: net.lm2:12750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12750) · [event.h:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1585) · [LMX adapter: net.lm2:12750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12750)
+Source: [event.h:1575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1575) · [LMX adapter: net.lm2:12749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12749) · [event.h:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1585) · [LMX adapter: net.lm2:12749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12749)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -7954,7 +7954,7 @@ EVENT2_EXPORT_SYMBOL int event_base_dispatch ( struct event_base * )
 **Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
 no events were pending or active.
 
-**Call shape [`event_base_dispatch`](../net.lm2#L15230):**
+**Call shape [`event_base_dispatch`](../net.lm2#L15229):**
 
 ```lm2
 net.event\libevent\base_dispatch(input_arg1)
@@ -7973,7 +7973,7 @@ see: event_base_loop()
 
 **C implementation:** [event.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1829)
 
-Source: [event.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-359) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15223) · [event.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-373) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15223) · [event.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1829)
+Source: [event.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-359) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15222) · [event.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-373) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15222) · [event.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1829)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -7996,7 +7996,7 @@ EVENT2_EXPORT_SYMBOL void event_base_dump_events ( struct event_base * , FILE * 
 
 **Native result:** `void`.
 
-**Call shape [`event_base_dump_events`](../net.lm2#L12799):**
+**Call shape [`event_base_dump_events`](../net.lm2#L12798):**
 
 ```lm2
 net.event\libevent\base_dump_events(input_arg1 input_arg2)
@@ -8012,7 +8012,7 @@ between libevent versions.
 
 **C implementation:** [event.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3828)
 
-Source: [event.h:1548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1548) · [LMX adapter: net.lm2:12792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12792) · [event.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1559) · [LMX adapter: net.lm2:12792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12792) · [event.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3828)
+Source: [event.h:1548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1548) · [LMX adapter: net.lm2:12791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12791) · [event.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1559) · [LMX adapter: net.lm2:12791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12791) · [event.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3828)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8039,7 +8039,7 @@ EVENT2_EXPORT_SYMBOL int event_base_foreach_event ( struct event_base * base , e
 **Result:** 0 if we iterated over every event, or the value returned by the
 callback function if the loop exited early.
 
-**Call shape [`event_base_foreach_event`](../net.lm2#L12610):**
+**Call shape [`event_base_foreach_event`](../net.lm2#L12609):**
 
 ```lm2
 net.event\libevent\base_foreach_event(input_base input_fn input_arg)
@@ -8067,7 +8067,7 @@ integer to stop iterating.
 
 **C implementation:** [event.c:3813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3813)
 
-Source: [event.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1592) · [LMX adapter: net.lm2:12598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12598) · [event.h:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1618) · [LMX adapter: net.lm2:12598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12598)
+Source: [event.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1592) · [LMX adapter: net.lm2:12597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12597) · [event.h:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1618) · [LMX adapter: net.lm2:12597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12597)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8089,7 +8089,7 @@ EVENT2_EXPORT_SYMBOL void event_base_free ( struct event_base * )
 
 **Native result:** `void`.
 
-**Call shape [`event_base_free`](../net.lm2#L15267):**
+**Call shape [`event_base_free`](../net.lm2#L15266):**
 
 ```lm2
 net.event\libevent\base_free(input_arg1)
@@ -8108,7 +8108,7 @@ them.
 
 **C implementation:** [event.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-955)
 
-Source: [event.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-680) · [LMX adapter: net.lm2:15262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15262) · [event.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-692) · [LMX adapter: net.lm2:15262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15262) · [event.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-955)
+Source: [event.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-680) · [LMX adapter: net.lm2:15261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15261) · [event.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-692) · [LMX adapter: net.lm2:15261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15261) · [event.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-955)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8130,7 +8130,7 @@ EVENT2_EXPORT_SYMBOL void event_base_free_nofinalize ( struct event_base * )
 
 **Native result:** `void`.
 
-**Call shape [`event_base_free_nofinalize`](../net.lm2#L15273):**
+**Call shape [`event_base_free_nofinalize`](../net.lm2#L15272):**
 
 ```lm2
 net.event\libevent\base_free_nofinalize(input_arg1)
@@ -8138,7 +8138,7 @@ net.event\libevent\base_free_nofinalize(input_arg1)
 
 **C implementation:** [event.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-949)
 
-Source: [event.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-694) · [LMX adapter: net.lm2:15262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15262) · [event.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-698) · [LMX adapter: net.lm2:15262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15262) · [event.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-949)
+Source: [event.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-694) · [LMX adapter: net.lm2:15261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15261) · [event.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-698) · [LMX adapter: net.lm2:15261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15261) · [event.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-949)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8162,7 +8162,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_features ( const struct event_base * bas
 
 **Native result:** `int`.
 
-**Call shape [`event_base_get_features`](../net.lm2#L14545):**
+**Call shape [`event_base_get_features`](../net.lm2#L14544):**
 
 ```lm2
 net.event\libevent\base_get_features(input_base)
@@ -8177,7 +8177,7 @@ see: event_method_feature
 
 **C implementation:** [event.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-564)
 
-Source: [event.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-576) · [LMX adapter: net.lm2:14538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14538) · [event.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-584) · [LMX adapter: net.lm2:14538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14538)
+Source: [event.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-576) · [LMX adapter: net.lm2:14537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14537) · [event.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-584) · [LMX adapter: net.lm2:14537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14537)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8203,7 +8203,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_max_events ( struct event_base * , unsig
 
 **Result:** the number of events specified in the flags
 
-**Call shape [`event_base_get_max_events`](../net.lm2#L12993):**
+**Call shape [`event_base_get_max_events`](../net.lm2#L12992):**
 
 ```lm2
 net.event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
@@ -8211,7 +8211,7 @@ net.event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [event.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1315)
 
-Source: [event.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-443) · [LMX adapter: net.lm2:12982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12982) · [event.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-454) · [LMX adapter: net.lm2:12982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12982) · [event.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1315)
+Source: [event.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-443) · [LMX adapter: net.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12981) · [event.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-454) · [LMX adapter: net.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12981) · [event.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1315)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8235,7 +8235,7 @@ EVENT2_EXPORT_SYMBOL const char * event_base_get_method ( const struct event_bas
 
 **Result:** a string identifying the kernel event mechanism (kqueue, epoll, etc.)
 
-**Call shape [`event_base_get_method`](../net.lm2#L14534):**
+**Call shape [`event_base_get_method`](../net.lm2#L14533):**
 
 ```lm2
 net.event\libevent\base_get_method(input_arg1)
@@ -8243,7 +8243,7 @@ net.event\libevent\base_get_method(input_arg1)
 
 **C implementation:** [event.c:1835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1835)
 
-Source: [event.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-375) · [LMX adapter: net.lm2:14527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14527) · [event.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-382) · [LMX adapter: net.lm2:14527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14527) · [event.c:1835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1835)
+Source: [event.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-375) · [LMX adapter: net.lm2:14526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14526) · [event.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-382) · [LMX adapter: net.lm2:14526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14526) · [event.c:1835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1835)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8267,7 +8267,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_npriorities ( struct event_base * eb )
 
 **Result:** Number of different event priorities
 
-**Call shape [`event_base_get_npriorities`](../net.lm2#L15342):**
+**Call shape [`event_base_get_npriorities`](../net.lm2#L15341):**
 
 ```lm2
 net.event\libevent\base_get_npriorities(input_eb)
@@ -8282,7 +8282,7 @@ see: event_base_priority_init()
 
 **C implementation:** [event.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1280)
 
-Source: [event.h:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1471) · [LMX adapter: net.lm2:15335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15335) · [event.h:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1479) · [LMX adapter: net.lm2:15335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15335)
+Source: [event.h:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1471) · [LMX adapter: net.lm2:15334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15334) · [event.h:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1479) · [LMX adapter: net.lm2:15334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15334)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8307,7 +8307,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_num_events ( struct event_base * , unsig
 
 **Result:** the number of events specified in the flags
 
-**Call shape [`event_base_get_num_events`](../net.lm2#L12977):**
+**Call shape [`event_base_get_num_events`](../net.lm2#L12976):**
 
 ```lm2
 net.event\libevent\base_get_num_events(input_arg1 input_arg2)
@@ -8343,7 +8343,7 @@ the future.
 
 **C implementation:** [event.c:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1294)
 
-Source: [event.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-422) · [LMX adapter: net.lm2:12968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12968) · [event.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-441) · [LMX adapter: net.lm2:12968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12968) · [event.c:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1294)
+Source: [event.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-422) · [LMX adapter: net.lm2:12967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12967) · [event.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-441) · [LMX adapter: net.lm2:12967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12967) · [event.c:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1294)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8367,7 +8367,7 @@ EVENT2_EXPORT_SYMBOL struct event * event_base_get_running_event ( struct event_
 
 **Native result:** `struct event *`.
 
-**Call shape [`event_base_get_running_event`](../net.lm2#L15308):**
+**Call shape [`event_base_get_running_event`](../net.lm2#L15307):**
 
 ```lm2
 net.event\libevent\base_get_running_event(input_base)
@@ -8383,7 +8383,7 @@ callback function for an event.
 
 **C implementation:** [event.c:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2208)
 
-Source: [event.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1309) · [LMX adapter: net.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15302) · [event.h:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1316) · [LMX adapter: net.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15302)
+Source: [event.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1309) · [LMX adapter: net.lm2:15301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15301) · [event.h:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1316) · [LMX adapter: net.lm2:15301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15301)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8408,7 +8408,7 @@ EVENT2_EXPORT_SYMBOL int event_base_gettimeofday_cached ( struct event_base * ba
 
 **Native result:** `int`.
 
-**Call shape [`event_base_gettimeofday_cached`](../net.lm2#L12963):**
+**Call shape [`event_base_gettimeofday_cached`](../net.lm2#L12962):**
 
 ```lm2
 net.event\libevent\base_gettimeofday_cached(input_base input_tv)
@@ -8427,7 +8427,7 @@ Returns 0 on success, negative on failure.
 
 **C implementation:** [event.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-438)
 
-Source: [event.h:1621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1621) · [LMX adapter: net.lm2:12954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12954) · [event.h:1633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1633) · [LMX adapter: net.lm2:12954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12954)
+Source: [event.h:1621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1621) · [LMX adapter: net.lm2:12953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12953) · [event.h:1633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1633) · [LMX adapter: net.lm2:12953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12953)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8452,7 +8452,7 @@ EVENT2_EXPORT_SYMBOL int event_base_got_break ( struct event_base * )
 **Result:** true if event_base_loopbreak() was called on this event base,
 or 0 otherwise
 
-**Call shape [`event_base_got_break`](../net.lm2#L15237):**
+**Call shape [`event_base_got_break`](../net.lm2#L15236):**
 
 ```lm2
 net.event\libevent\base_got_break(input_arg1)
@@ -8471,7 +8471,7 @@ see: event_base_got_exit()
 
 **C implementation:** [event.c:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1909)
 
-Source: [event.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-897) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15223) · [event.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-910) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15223) · [event.c:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1909)
+Source: [event.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-897) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15222) · [event.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-910) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15222) · [event.c:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1909)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8496,7 +8496,7 @@ EVENT2_EXPORT_SYMBOL int event_base_got_exit ( struct event_base * )
 **Result:** true if event_base_loopexit() was called on this event base,
 or 0 otherwise
 
-**Call shape [`event_base_got_exit`](../net.lm2#L15244):**
+**Call shape [`event_base_got_exit`](../net.lm2#L15243):**
 
 ```lm2
 net.event\libevent\base_got_exit(input_arg1)
@@ -8515,7 +8515,7 @@ see: event_base_got_break()
 
 **C implementation:** [event.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1919)
 
-Source: [event.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-882) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15223) · [event.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-895) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15223) · [event.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1919)
+Source: [event.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-882) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15222) · [event.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-895) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15222) · [event.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1919)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8540,7 +8540,7 @@ EVENT2_EXPORT_SYMBOL const struct timeval * event_base_init_common_timeout ( str
 
 **Native result:** `const struct timeval *`.
 
-**Call shape [`event_base_init_common_timeout`](../net.lm2#L12844):**
+**Call shape [`event_base_init_common_timeout`](../net.lm2#L12843):**
 
 ```lm2
 net.event\libevent\base_init_common_timeout(input_base input_duration)
@@ -8568,7 +8568,7 @@ or tens of thousands of events with the same timeout.)
 
 **C implementation:** [event.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1501)
 
-Source: [event.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1492) · [LMX adapter: net.lm2:12836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12836) · [event.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1512) · [LMX adapter: net.lm2:12836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12836)
+Source: [event.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1492) · [LMX adapter: net.lm2:12835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12835) · [event.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1512) · [LMX adapter: net.lm2:12835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12835)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8594,7 +8594,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loop ( struct event_base * , int )
 **Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
 no events were pending or active.
 
-**Call shape [`event_base_loop`](../net.lm2#L12738):**
+**Call shape [`event_base_loop`](../net.lm2#L12737):**
 
 ```lm2
 net.event\libevent\base_loop(input_arg1 input_arg2)
@@ -8617,7 +8617,7 @@ EVLOOP_NONBLOCK
 
 **C implementation:** [event.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1937)
 
-Source: [event.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-807) · [LMX adapter: net.lm2:12729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12729) · [event.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-826) · [LMX adapter: net.lm2:12729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12729) · [event.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1937)
+Source: [event.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-807) · [LMX adapter: net.lm2:12728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12728) · [event.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-826) · [LMX adapter: net.lm2:12728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12728) · [event.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1937)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8641,7 +8641,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopbreak ( struct event_base * )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_base_loopbreak`](../net.lm2#L15251):**
+**Call shape [`event_base_loopbreak`](../net.lm2#L15250):**
 
 ```lm2
 net.event\libevent\base_loopbreak(input_arg1)
@@ -8662,7 +8662,7 @@ see: event_base_loopexit()
 
 **C implementation:** [event.c:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1871)
 
-Source: [event.h:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-846) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15223) · [event.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-860) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15223) · [event.c:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1871)
+Source: [event.h:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-846) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15222) · [event.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-860) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15222) · [event.c:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1871)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8686,7 +8686,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopcontinue ( struct event_base * )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_base_loopcontinue`](../net.lm2#L15258):**
+**Call shape [`event_base_loopcontinue`](../net.lm2#L15257):**
 
 ```lm2
 net.event\libevent\base_loopcontinue(input_arg1)
@@ -8711,7 +8711,7 @@ see: event_base_loopbreak()
 
 **C implementation:** [event.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1890)
 
-Source: [event.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-862) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15223) · [event.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-880) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15223) · [event.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1890)
+Source: [event.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-862) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15222) · [event.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-880) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15222) · [event.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1890)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8736,7 +8736,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopexit ( struct event_base * , const struc
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_base_loopexit`](../net.lm2#L12832):**
+**Call shape [`event_base_loopexit`](../net.lm2#L12831):**
 
 ```lm2
 net.event\libevent\base_loopexit(input_arg1 input_arg2)
@@ -8757,7 +8757,7 @@ see: event_base_loopbreak()
 
 **C implementation:** [event.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1858)
 
-Source: [event.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-828) · [LMX adapter: net.lm2:12822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12822) · [event.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-844) · [LMX adapter: net.lm2:12822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12822) · [event.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1858)
+Source: [event.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-828) · [LMX adapter: net.lm2:12821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12821) · [event.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-844) · [LMX adapter: net.lm2:12821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12821) · [event.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1858)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8779,7 +8779,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new ( void )
 
 **Result:** a new event_base on success, or NULL on failure.
 
-**Call shape [`event_base_new`](../net.lm2#L14305):**
+**Call shape [`event_base_new`](../net.lm2#L14304):**
 
 ```lm2
 net.event\libevent\base_new()
@@ -8794,7 +8794,7 @@ see: event_base_free(), event_base_new_with_config()
 
 **C implementation:** [event.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-520)
 
-Source: [event.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-336) · [LMX adapter: net.lm2:14298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14298) · [event.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-344) · [LMX adapter: net.lm2:14298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14298)
+Source: [event.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-336) · [LMX adapter: net.lm2:14297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14297) · [event.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-344) · [LMX adapter: net.lm2:14297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14297)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8819,7 +8819,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new_with_config ( const stru
 **Result:** an initialized event_base that can be used to registering events,
 or NULL if no event base can be created with the requested event_config.
 
-**Call shape [`event_base_new_with_config`](../net.lm2#L14559):**
+**Call shape [`event_base_new_with_config`](../net.lm2#L14558):**
 
 ```lm2
 net.event\libevent\base_new_with_config(input_arg1)
@@ -8838,7 +8838,7 @@ see: event_base_new(), event_base_free(), event_init(), event_assign()
 
 **C implementation:** [event.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-605)
 
-Source: [event.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-665) · [LMX adapter: net.lm2:14550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14550) · [event.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-678) · [LMX adapter: net.lm2:14550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14550) · [event.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-605)
+Source: [event.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-665) · [LMX adapter: net.lm2:14549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14549) · [event.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-678) · [LMX adapter: net.lm2:14549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14549) · [event.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-605)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8867,7 +8867,7 @@ EVENT2_EXPORT_SYMBOL int event_base_once ( struct event_base * , evutil_socket_t
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_base_once`](../net.lm2#L12704):**
+**Call shape [`event_base_once`](../net.lm2#L12703):**
 
 ```lm2
 net.event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -8890,7 +8890,7 @@ case--you'll need to free that on your own if you want it to go away.
 
 **C implementation:** [event.c:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2065)
 
-Source: [event.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1184) · [LMX adapter: net.lm2:12687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12687) · [event.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1209) · [LMX adapter: net.lm2:12687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12687)
+Source: [event.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1184) · [LMX adapter: net.lm2:12686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12686) · [event.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1209) · [LMX adapter: net.lm2:12686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12686)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8915,7 +8915,7 @@ EVENT2_EXPORT_SYMBOL int event_base_priority_init ( struct event_base * , int )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_base_priority_init`](../net.lm2#L12746):**
+**Call shape [`event_base_priority_init`](../net.lm2#L12745):**
 
 ```lm2
 net.event\libevent\base_priority_init(input_arg1 input_arg2)
@@ -8949,7 +8949,7 @@ see: event_priority_set()
 
 **C implementation:** [event.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1240)
 
-Source: [event.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1441) · [LMX adapter: net.lm2:12729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12729) · [event.h:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1469) · [LMX adapter: net.lm2:12729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12729) · [event.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1240)
+Source: [event.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1441) · [LMX adapter: net.lm2:12728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12728) · [event.h:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1469) · [LMX adapter: net.lm2:12728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12728) · [event.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1240)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -8974,7 +8974,7 @@ EVENT2_EXPORT_SYMBOL int event_base_set ( struct event_base * , struct event * )
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`event_base_set`](../net.lm2#L12937):**
+**Call shape [`event_base_set`](../net.lm2#L12936):**
 
 ```lm2
 net.event\libevent\base_set(input_arg1 input_arg2)
@@ -8989,7 +8989,7 @@ The event to be associated must not be currently active or pending.
 
 **C implementation:** [event.c:2178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2178)
 
-Source: [event.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-777) · [LMX adapter: net.lm2:12928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12928) · [event.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-787) · [LMX adapter: net.lm2:12928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12928) · [event.c:2178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2178)
+Source: [event.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-777) · [LMX adapter: net.lm2:12927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12927) · [event.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-787) · [LMX adapter: net.lm2:12927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12927) · [event.c:2178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2178)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9013,7 +9013,7 @@ EVENT2_EXPORT_SYMBOL int event_base_update_cache_time ( struct event_base * base
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`event_base_update_cache_time`](../net.lm2#L15284):**
+**Call shape [`event_base_update_cache_time`](../net.lm2#L15283):**
 
 ```lm2
 net.event\libevent\base_update_cache_time(input_base)
@@ -9034,7 +9034,7 @@ EVENT_BASE_FLAG_NO_CACHE_TIME.
 
 **C implementation:** [event.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-475)
 
-Source: [event.h:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1636) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15277) · [event.h:1649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1649) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15277)
+Source: [event.h:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1636) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15276) · [event.h:1649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1649) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15276)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9059,7 +9059,7 @@ EVENT2_EXPORT_SYMBOL int event_config_avoid_method ( struct event_config * cfg ,
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`event_config_avoid_method`](../net.lm2#L13007):**
+**Call shape [`event_config_avoid_method`](../net.lm2#L13006):**
 
 ```lm2
 net.event\libevent\config_avoid_method(input_cfg input_method)
@@ -9077,7 +9077,7 @@ accommodate incompatible file descriptor types.
 
 **C implementation:** [event.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1181)
 
-Source: [event.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-477) · [LMX adapter: net.lm2:12998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12998) · [event.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-490) · [LMX adapter: net.lm2:12998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12998)
+Source: [event.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-477) · [LMX adapter: net.lm2:12997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12997) · [event.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-490) · [LMX adapter: net.lm2:12997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12997)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9099,7 +9099,7 @@ EVENT2_EXPORT_SYMBOL void event_config_free ( struct event_config * cfg )
 
 **Native result:** `void`.
 
-**Call shape [`event_config_free`](../net.lm2#L15352):**
+**Call shape [`event_config_free`](../net.lm2#L15351):**
 
 ```lm2
 net.event\libevent\config_free(input_cfg)
@@ -9107,7 +9107,7 @@ net.event\libevent\config_free(input_cfg)
 
 **C implementation:** [event.c:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1160)
 
-Source: [event.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-469) · [LMX adapter: net.lm2:15347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15347) · [event.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-475) · [LMX adapter: net.lm2:15347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15347)
+Source: [event.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-469) · [LMX adapter: net.lm2:15346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15346) · [event.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-475) · [LMX adapter: net.lm2:15346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15346)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9130,7 +9130,7 @@ EVENT2_EXPORT_SYMBOL struct event_config * event_config_new ( void )
 **Result:** an event_config object that can be used to store configuration, or
 NULL if an error is encountered.
 
-**Call shape [`event_config_new`](../net.lm2#L14321):**
+**Call shape [`event_config_new`](../net.lm2#L14320):**
 
 ```lm2
 net.event\libevent\config_new()
@@ -9148,7 +9148,7 @@ see: event_base_new_with_config(), event_config_free(), event_config
 
 **C implementation:** [event.c:1136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1136)
 
-Source: [event.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-456) · [LMX adapter: net.lm2:14314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14314) · [event.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-467) · [LMX adapter: net.lm2:14314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14314)
+Source: [event.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-456) · [LMX adapter: net.lm2:14313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14313) · [event.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-467) · [LMX adapter: net.lm2:14313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14313)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9173,7 +9173,7 @@ EVENT2_EXPORT_SYMBOL int event_config_require_features ( struct event_config * c
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`event_config_require_features`](../net.lm2#L13036):**
+**Call shape [`event_config_require_features`](../net.lm2#L13035):**
 
 ```lm2
 net.event\libevent\config_require_features(input_cfg input_feature)
@@ -9200,7 +9200,7 @@ see: event_method_feature, event_base_new_with_config()
 
 **C implementation:** [event.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1198)
 
-Source: [event.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-586) · [LMX adapter: net.lm2:13026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13026) · [event.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-609) · [LMX adapter: net.lm2:13026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13026)
+Source: [event.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-586) · [LMX adapter: net.lm2:13025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13025) · [event.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-609) · [LMX adapter: net.lm2:13025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13025)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9225,7 +9225,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_flag ( struct event_config * cfg , int
 
 **Native result:** `int`.
 
-**Call shape [`event_config_set_flag`](../net.lm2#L13050):**
+**Call shape [`event_config_set_flag`](../net.lm2#L13049):**
 
 ```lm2
 net.event\libevent\config_set_flag(input_cfg input_flag)
@@ -9240,7 +9240,7 @@ see: event_base_config_flags, event_base_new_with_config()
 
 **C implementation:** [event.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1172)
 
-Source: [event.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-611) · [LMX adapter: net.lm2:13040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13040) · [event.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-618) · [LMX adapter: net.lm2:13040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13040)
+Source: [event.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-611) · [LMX adapter: net.lm2:13039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13039) · [event.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-618) · [LMX adapter: net.lm2:13039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13039)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9267,7 +9267,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_max_dispatch_interval ( struct event_c
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`event_config_set_max_dispatch_interval`](../net.lm2#L13074):**
+**Call shape [`event_config_set_max_dispatch_interval`](../net.lm2#L13073):**
 
 ```lm2
 net.event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
@@ -9285,7 +9285,7 @@ the throughput.  Use it with caution!
 
 **C implementation:** [event.c:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1217)
 
-Source: [event.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-632) · [LMX adapter: net.lm2:13055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13055) · [event.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-661) · [LMX adapter: net.lm2:13055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13055)
+Source: [event.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-632) · [LMX adapter: net.lm2:13054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13054) · [event.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-661) · [LMX adapter: net.lm2:13054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13054)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9310,7 +9310,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_num_cpus_hint ( struct event_config * 
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`event_config_set_num_cpus_hint`](../net.lm2#L13022):**
+**Call shape [`event_config_set_num_cpus_hint`](../net.lm2#L13021):**
 
 ```lm2
 net.event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
@@ -9318,7 +9318,7 @@ net.event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
 
 **C implementation:** [event.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1208)
 
-Source: [event.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-620) · [LMX adapter: net.lm2:13012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13012) · [event.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-630) · [LMX adapter: net.lm2:13012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13012)
+Source: [event.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-620) · [LMX adapter: net.lm2:13011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13011) · [event.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-630) · [LMX adapter: net.lm2:13011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13011)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9340,7 +9340,7 @@ EVENT2_EXPORT_SYMBOL void event_debug_unassign ( struct event * )
 
 **Native result:** `void`.
 
-**Call shape [`event_debug_unassign`](../net.lm2#L15187):**
+**Call shape [`event_debug_unassign`](../net.lm2#L15186):**
 
 ```lm2
 net.event\libevent\debug_unassign(input_arg1)
@@ -9357,7 +9357,7 @@ see: event_enable_debug_mode()
 
 **C implementation:** [event.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2251)
 
-Source: [event.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-324) · [LMX adapter: net.lm2:15181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15181) · [event.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-334) · [LMX adapter: net.lm2:15181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15181) · [event.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2251)
+Source: [event.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-324) · [LMX adapter: net.lm2:15180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15180) · [event.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-334) · [LMX adapter: net.lm2:15180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15180) · [event.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2251)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9381,7 +9381,7 @@ EVENT2_EXPORT_SYMBOL int event_del ( struct event * )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_del`](../net.lm2#L15177):**
+**Call shape [`event_del`](../net.lm2#L15176):**
 
 ```lm2
 net.event\libevent\del(input_arg1)
@@ -9400,7 +9400,7 @@ see: event_add()
 
 **C implementation:** [event.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2801)
 
-Source: [event.h:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1247) · [LMX adapter: net.lm2:15170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15170) · [event.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1259) · [LMX adapter: net.lm2:15170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15170) · [event.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2801)
+Source: [event.h:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1247) · [LMX adapter: net.lm2:15169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15169) · [event.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1259) · [LMX adapter: net.lm2:15169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15169) · [event.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2801)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9424,7 +9424,7 @@ EVENT2_EXPORT_SYMBOL int event_del_block ( struct event * ev )
 
 **Native result:** `int`.
 
-**Call shape [`event_del_block`](../net.lm2#L15204):**
+**Call shape [`event_del_block`](../net.lm2#L15203):**
 
 ```lm2
 net.event\libevent\del_block(input_ev)
@@ -9432,7 +9432,7 @@ net.event\libevent\del_block(input_ev)
 
 **C implementation:** [event.c:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2807)
 
-Source: [event.h:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1268) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15197) · [event.h:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1274) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15197)
+Source: [event.h:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1268) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15196) · [event.h:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1274) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15196)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9456,7 +9456,7 @@ EVENT2_EXPORT_SYMBOL int event_del_noblock ( struct event * ev )
 
 **Native result:** `int`.
 
-**Call shape [`event_del_noblock`](../net.lm2#L15211):**
+**Call shape [`event_del_noblock`](../net.lm2#L15210):**
 
 ```lm2
 net.event\libevent\del_noblock(input_ev)
@@ -9464,7 +9464,7 @@ net.event\libevent\del_noblock(input_ev)
 
 **C implementation:** [event.c:2813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2813)
 
-Source: [event.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1261) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15197) · [event.h:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1267) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15197)
+Source: [event.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1261) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15196) · [event.h:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1267) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15196)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9486,7 +9486,7 @@ EVENT2_EXPORT_SYMBOL int event_dispatch ( void )
 
 **Native result:** `int`.
 
-**Call shape [`event_dispatch`](../net.lm2#L14205):**
+**Call shape [`event_dispatch`](../net.lm2#L14204):**
 
 ```lm2
 net.event\libevent\dispatch()
@@ -9509,7 +9509,7 @@ see: event_base_dispatch(), event_init()
 
 **C implementation:** [event.c:1823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1823)
 
-Source: [event.c:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1818) · [event_compat.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-77) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199) · [event_compat.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-89) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199)
+Source: [event.c:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1818) · [event_compat.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-77) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198) · [event_compat.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-89) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9531,7 +9531,7 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_logging ( ev_uint32_t which )
 
 **Native result:** `void`.
 
-**Call shape [`event_enable_debug_logging`](../net.lm2#L10034):**
+**Call shape [`event_enable_debug_logging`](../net.lm2#L10033):**
 
 ```lm2
 net.event\libevent\enable_debug_logging(input_which)
@@ -9550,7 +9550,7 @@ Debug logs are verbose.
 
 **C implementation:** [log.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-76)
 
-Source: [event.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-760) · [LMX adapter: net.lm2:10027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10027) · [event.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-775) · [LMX adapter: net.lm2:10027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10027)
+Source: [event.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-760) · [LMX adapter: net.lm2:10026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10026) · [event.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-775) · [LMX adapter: net.lm2:10026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10026)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9570,7 +9570,7 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_mode ( void )
 
 **Native result:** `void`.
 
-**Call shape [`event_enable_debug_mode`](../net.lm2#L14360):**
+**Call shape [`event_enable_debug_mode`](../net.lm2#L14359):**
 
 ```lm2
 net.event\libevent\enable_debug_mode()
@@ -9596,7 +9596,7 @@ see: event_debug_unassign()
 
 **C implementation:** [event.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-570)
 
-Source: [event.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-301) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353) · [event.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-322) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353)
+Source: [event.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-301) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352) · [event.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-322) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9620,7 +9620,7 @@ EVENT2_EXPORT_SYMBOL int event_finalize ( unsigned , struct event * , event_fina
 
 **Native result:** `int`.
 
-**Call shape [`event_finalize`](../net.lm2#L14152):**
+**Call shape [`event_finalize`](../net.lm2#L14151):**
 
 ```lm2
 net.event\libevent\finalize(input_arg1 input_arg2 input_arg3)
@@ -9628,7 +9628,7 @@ net.event\libevent\finalize(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [event.c:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2291)
 
-Source: [event.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1179) · [LMX adapter: net.lm2:14143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14143) · [event.c:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2291)
+Source: [event.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1179) · [LMX adapter: net.lm2:14142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14142) · [event.c:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2291)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9650,7 +9650,7 @@ EVENT2_EXPORT_SYMBOL void event_free ( struct event * )
 
 **Native result:** `void`.
 
-**Call shape [`event_free`](../net.lm2#L15193):**
+**Call shape [`event_free`](../net.lm2#L15192):**
 
 ```lm2
 net.event\libevent\free(input_arg1)
@@ -9666,7 +9666,7 @@ and non-active first.
 
 **C implementation:** [event.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2237)
 
-Source: [event.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1134) · [LMX adapter: net.lm2:15181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15181) · [event.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1141) · [LMX adapter: net.lm2:15181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15181) · [event.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2237)
+Source: [event.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1134) · [LMX adapter: net.lm2:15180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15180) · [event.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1141) · [LMX adapter: net.lm2:15180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15180) · [event.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2237)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9690,7 +9690,7 @@ EVENT2_EXPORT_SYMBOL int event_free_finalize ( unsigned , struct event * , event
 
 **Native result:** `int`.
 
-**Call shape [`event_free_finalize`](../net.lm2#L14159):**
+**Call shape [`event_free_finalize`](../net.lm2#L14158):**
 
 ```lm2
 net.event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
@@ -9698,7 +9698,7 @@ net.event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [event.c:2297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2297)
 
-Source: [event.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1181) · [LMX adapter: net.lm2:14143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14143) · [event.c:2297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2297)
+Source: [event.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1181) · [LMX adapter: net.lm2:14142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14142) · [event.c:2297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2297)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9725,7 +9725,7 @@ EVENT2_EXPORT_SYMBOL void event_get_assignment ( const struct event * event , st
 
 **Native result:** `void`.
 
-**Call shape [`event_get_assignment`](../net.lm2#L10767):**
+**Call shape [`event_get_assignment`](../net.lm2#L10766):**
 
 ```lm2
 net.event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
@@ -9740,7 +9740,7 @@ If any of the "_out" arguments is NULL, it will be ignored.
 
 **C implementation:** [event.c:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2433)
 
-Source: [event.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1379) · [LMX adapter: net.lm2:10751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10751) · [event.h:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1387) · [LMX adapter: net.lm2:10751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10751)
+Source: [event.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1379) · [LMX adapter: net.lm2:10750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10750) · [event.h:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1387) · [LMX adapter: net.lm2:10750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10750)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9764,7 +9764,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_get_base ( const struct event * e
 
 **Native result:** `struct event_base *`.
 
-**Call shape [`event_get_base`](../net.lm2#L14512):**
+**Call shape [`event_get_base`](../net.lm2#L14511):**
 
 ```lm2
 net.event\libevent\get_base(input_ev)
@@ -9772,7 +9772,7 @@ net.event\libevent\get_base(input_ev)
 
 **C implementation:** [event.c:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2463)
 
-Source: [event.h:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1348) · [LMX adapter: net.lm2:14506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14506) · [event.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1352) · [LMX adapter: net.lm2:14506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14506)
+Source: [event.h:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1348) · [LMX adapter: net.lm2:14505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14505) · [event.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1352) · [LMX adapter: net.lm2:14505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14505)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9796,7 +9796,7 @@ EVENT2_EXPORT_SYMBOL event_callback_fn event_get_callback ( const struct event *
 
 **Native result:** `event_callback_fn`.
 
-**Call shape [`event_get_callback`](../net.lm2#L14465):**
+**Call shape [`event_get_callback`](../net.lm2#L14464):**
 
 ```lm2
 net.event\libevent\get_callback(input_ev)
@@ -9804,7 +9804,7 @@ net.event\libevent\get_callback(input_ev)
 
 **C implementation:** [event.c:2477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2477)
 
-Source: [event.h:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1360) · [LMX adapter: net.lm2:14459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14459) · [event.h:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1364) · [LMX adapter: net.lm2:14459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14459)
+Source: [event.h:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1360) · [LMX adapter: net.lm2:14458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14458) · [event.h:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1364) · [LMX adapter: net.lm2:14458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14458)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9828,7 +9828,7 @@ EVENT2_EXPORT_SYMBOL void * event_get_callback_arg ( const struct event * ev )
 
 **Native result:** `void *`.
 
-**Call shape [`event_get_callback_arg`](../net.lm2#L14502):**
+**Call shape [`event_get_callback_arg`](../net.lm2#L14501):**
 
 ```lm2
 net.event\libevent\get_callback_arg(input_ev)
@@ -9836,7 +9836,7 @@ net.event\libevent\get_callback_arg(input_ev)
 
 **C implementation:** [event.c:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2484)
 
-Source: [event.h:1366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1366) · [LMX adapter: net.lm2:14496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14496) · [event.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1370) · [LMX adapter: net.lm2:14496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14496)
+Source: [event.h:1366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1366) · [LMX adapter: net.lm2:14495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14495) · [event.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1370) · [LMX adapter: net.lm2:14495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14495)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9860,7 +9860,7 @@ EVENT2_EXPORT_SYMBOL short event_get_events ( const struct event * ev )
 
 **Native result:** `short`.
 
-**Call shape [`event_get_events`](../net.lm2#L14522):**
+**Call shape [`event_get_events`](../net.lm2#L14521):**
 
 ```lm2
 net.event\libevent\get_events(input_ev)
@@ -9868,7 +9868,7 @@ net.event\libevent\get_events(input_ev)
 
 **C implementation:** [event.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2470)
 
-Source: [event.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1354) · [LMX adapter: net.lm2:14516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14516) · [event.h:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1358) · [LMX adapter: net.lm2:14516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14516)
+Source: [event.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1354) · [LMX adapter: net.lm2:14515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14515) · [event.h:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1358) · [LMX adapter: net.lm2:14515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14515)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9892,7 +9892,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t event_get_fd ( const struct event * ev )
 
 **Native result:** `evutil_socket_t`.
 
-**Call shape [`event_get_fd`](../net.lm2#L14475):**
+**Call shape [`event_get_fd`](../net.lm2#L14474):**
 
 ```lm2
 net.event\libevent\get_fd(input_ev)
@@ -9900,7 +9900,7 @@ net.event\libevent\get_fd(input_ev)
 
 **C implementation:** [event.c:2456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2456)
 
-Source: [event.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1341) · [LMX adapter: net.lm2:14469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14469) · [event.h:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1346) · [LMX adapter: net.lm2:14469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14469)
+Source: [event.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1341) · [LMX adapter: net.lm2:14468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14468) · [event.h:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1346) · [LMX adapter: net.lm2:14468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14468)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9922,7 +9922,7 @@ EVENT2_EXPORT_SYMBOL const char * event_get_method ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`event_get_method`](../net.lm2#L14169):**
+**Call shape [`event_get_method`](../net.lm2#L14168):**
 
 ```lm2
 net.event\libevent\get_method()
@@ -9944,7 +9944,7 @@ see: event_base_get_method()
 
 **C implementation:** [event.c:3487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3487)
 
-Source: [event.c:3481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3481) · [event_compat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-151) · [LMX adapter: net.lm2:14163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14163) · [event_compat.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-161) · [LMX adapter: net.lm2:14163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14163)
+Source: [event.c:3481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3481) · [event_compat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-151) · [LMX adapter: net.lm2:14162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14162) · [event_compat.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-161) · [LMX adapter: net.lm2:14162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14162)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -9968,7 +9968,7 @@ EVENT2_EXPORT_SYMBOL int event_get_priority ( const struct event * ev )
 
 **Native result:** `int`.
 
-**Call shape [`event_get_priority`](../net.lm2#L14485):**
+**Call shape [`event_get_priority`](../net.lm2#L14484):**
 
 ```lm2
 net.event\libevent\get_priority(input_ev)
@@ -9983,7 +9983,7 @@ see: event_priority_init(), event_get_priority()
 
 **C implementation:** [event.c:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2491)
 
-Source: [event.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1372) · [LMX adapter: net.lm2:14479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14479) · [event.h:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1377) · [LMX adapter: net.lm2:14479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14479)
+Source: [event.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1372) · [LMX adapter: net.lm2:14478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14478) · [event.h:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1377) · [LMX adapter: net.lm2:14478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14478)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10005,7 +10005,7 @@ EVENT2_EXPORT_SYMBOL size_t event_get_struct_event_size ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`event_get_struct_event_size`](../net.lm2#L14350):**
+**Call shape [`event_get_struct_event_size`](../net.lm2#L14349):**
 
 ```lm2
 net.event\libevent\get_struct_event_size()
@@ -10027,7 +10027,7 @@ versions of Libevent.
 
 **C implementation:** [event.c:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2450)
 
-Source: [event.h:1391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1391) · [LMX adapter: net.lm2:14344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14344) · [event.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1405) · [LMX adapter: net.lm2:14344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14344)
+Source: [event.h:1391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1391) · [LMX adapter: net.lm2:14343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14343) · [event.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1405) · [LMX adapter: net.lm2:14343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14343)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10051,7 +10051,7 @@ EVENT2_EXPORT_SYMBOL const char * * event_get_supported_methods ( void )
 The end of the array is indicated by a NULL pointer.  If an
 error is encountered NULL is returned.
 
-**Call shape [`event_get_supported_methods`](../net.lm2#L14187):**
+**Call shape [`event_get_supported_methods`](../net.lm2#L14186):**
 
 ```lm2
 net.event\libevent\get_supported_methods()
@@ -10069,7 +10069,7 @@ your OS to see whether it has the required resources.
 
 **C implementation:** [event.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1104)
 
-Source: [event.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-384) · [LMX adapter: net.lm2:14179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14179) · [event.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-397) · [LMX adapter: net.lm2:14179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14179)
+Source: [event.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-384) · [LMX adapter: net.lm2:14178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14178) · [event.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-397) · [LMX adapter: net.lm2:14178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14178)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10091,7 +10091,7 @@ EVENT2_EXPORT_SYMBOL const char * event_get_version ( void )
 
 **Result:** a string containing the version number of Libevent
 
-**Call shape [`event_get_version`](../net.lm2#L14176):**
+**Call shape [`event_get_version`](../net.lm2#L14175):**
 
 ```lm2
 net.event\libevent\get_version()
@@ -10122,7 +10122,7 @@ Functions for debugging
 
 **C implementation:** [event.c:3470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3470)
 
-Source: [event.c:3467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3467) · [event.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1407) · [LMX adapter: net.lm2:14163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14163) · [event.h:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1417) · [LMX adapter: net.lm2:14163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14163)
+Source: [event.c:3467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3467) · [event.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1407) · [LMX adapter: net.lm2:14162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14162) · [event.h:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1417) · [LMX adapter: net.lm2:14162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14162)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10144,7 +10144,7 @@ EVENT2_EXPORT_SYMBOL ev_uint32_t event_get_version_number ( void )
 
 **Native result:** `ev_uint32_t`.
 
-**Call shape [`event_get_version_number`](../net.lm2#L14196):**
+**Call shape [`event_get_version_number`](../net.lm2#L14195):**
 
 ```lm2
 net.event\libevent\get_version_number()
@@ -10165,7 +10165,7 @@ the version number.  The low-order byte is unused.  For example, version
 
 **C implementation:** [event.c:3476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3476)
 
-Source: [event.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1419) · [LMX adapter: net.lm2:14190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14190) · [event.h:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1431) · [LMX adapter: net.lm2:14190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14190)
+Source: [event.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1419) · [LMX adapter: net.lm2:14189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14189) · [event.h:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1431) · [LMX adapter: net.lm2:14189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14189)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10190,7 +10190,7 @@ EVENT2_EXPORT_SYMBOL int event_gettime_monotonic ( struct event_base * base , st
 
 **Native result:** `int`.
 
-**Call shape [`event_gettime_monotonic`](../net.lm2#L12950):**
+**Call shape [`event_gettime_monotonic`](../net.lm2#L12949):**
 
 ```lm2
 net.event\libevent\gettime_monotonic(input_base input_tp)
@@ -10205,7 +10205,7 @@ Get the monotonic time for this event_base' timer
 
 **C implementation:** [event.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1090)
 
-Source: [event.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1088) · [event.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-399) · [LMX adapter: net.lm2:12942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12942) · [event.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-403) · [LMX adapter: net.lm2:12942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12942)
+Source: [event.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1088) · [event.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-399) · [LMX adapter: net.lm2:12941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12941) · [event.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-403) · [LMX adapter: net.lm2:12941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12941)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10227,7 +10227,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_init ( void )
 
 **Native result:** `struct event_base *`.
 
-**Call shape [`event_init`](../net.lm2#L14311):**
+**Call shape [`event_init`](../net.lm2#L14310):**
 
 ```lm2
 net.event\libevent\init()
@@ -10250,7 +10250,7 @@ see: event_base_set(), event_base_new()
 
 **C implementation:** [event.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-505)
 
-Source: [event_compat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-61) · [LMX adapter: net.lm2:14298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14298) · [event_compat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-75) · [LMX adapter: net.lm2:14298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14298)
+Source: [event_compat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-61) · [LMX adapter: net.lm2:14297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14297) · [event_compat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-75) · [LMX adapter: net.lm2:14297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14297)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10275,7 +10275,7 @@ EVENT2_EXPORT_SYMBOL int event_initialized ( const struct event * ev )
 **Result:** 1 if the structure might be initialized, or 0 if it has not been
 initialized
 
-**Call shape [`event_initialized`](../net.lm2#L14492):**
+**Call shape [`event_initialized`](../net.lm2#L14491):**
 
 ```lm2
 net.event\libevent\initialized(input_ev)
@@ -10296,7 +10296,7 @@ initialized event from zero.
 
 **C implementation:** [event.c:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2424)
 
-Source: [event.h:1318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1318) · [LMX adapter: net.lm2:14479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14479) · [event.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1334) · [LMX adapter: net.lm2:14479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14479)
+Source: [event.h:1318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1318) · [LMX adapter: net.lm2:14478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14478) · [event.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1334) · [LMX adapter: net.lm2:14478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14478)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10320,7 +10320,7 @@ EVENT2_EXPORT_SYMBOL int event_loop ( int )
 
 **Native result:** `int`.
 
-**Call shape [`event_loop`](../net.lm2#L10175):**
+**Call shape [`event_loop`](../net.lm2#L10174):**
 
 ```lm2
 net.event\libevent\loop(input_arg1)
@@ -10343,7 +10343,7 @@ see: event_base_loop(), event_init()
 
 **C implementation:** [event.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1931)
 
-Source: [event.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1928) · [event_compat.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-91) · [LMX adapter: net.lm2:10169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10169) · [event_compat.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-103) · [LMX adapter: net.lm2:10169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10169) · [event.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1931)
+Source: [event.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1928) · [event_compat.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-91) · [LMX adapter: net.lm2:10168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10168) · [event_compat.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-103) · [LMX adapter: net.lm2:10168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10168) · [event.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1931)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10365,7 +10365,7 @@ EVENT2_EXPORT_SYMBOL int event_loopbreak ( void )
 
 **Native result:** `int`.
 
-**Call shape [`event_loopbreak`](../net.lm2#L14266):**
+**Call shape [`event_loopbreak`](../net.lm2#L14265):**
 
 ```lm2
 net.event\libevent\loopbreak()
@@ -10387,7 +10387,7 @@ see: event_base_loopbreak(), event_init()
 
 **C implementation:** [event.c:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1865)
 
-Source: [event_compat.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-122) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199) · [event_compat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-135) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199)
+Source: [event_compat.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-122) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198) · [event_compat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-135) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10411,7 +10411,7 @@ EVENT2_EXPORT_SYMBOL int event_loopexit ( const struct timeval * )
 
 **Native result:** `int`.
 
-**Call shape [`event_loopexit`](../net.lm2#L14696):**
+**Call shape [`event_loopexit`](../net.lm2#L14695):**
 
 ```lm2
 net.event\libevent\loopexit(input_arg1)
@@ -10433,7 +10433,7 @@ see: event_init, event_base_loopexit()
 
 **C implementation:** [event.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1851)
 
-Source: [event_compat.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-106) · [LMX adapter: net.lm2:14689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14689) · [event_compat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-119) · [LMX adapter: net.lm2:14689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14689) · [event.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1851)
+Source: [event_compat.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-106) · [LMX adapter: net.lm2:14688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14688) · [event_compat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-119) · [LMX adapter: net.lm2:14688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14688) · [event.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1851)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10462,7 +10462,7 @@ EVENT2_EXPORT_SYMBOL struct event * event_new ( struct event_base * , evutil_soc
 **Result:** a newly allocated struct event that must later be freed with
 event_free() or NULL if an error occurred.
 
-**Call shape [`event_new`](../net.lm2#L12724):**
+**Call shape [`event_new`](../net.lm2#L12723):**
 
 ```lm2
 net.event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -10511,7 +10511,7 @@ see: event_free(), event_add(), event_del(), event_assign()
 
 **C implementation:** [event.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2222)
 
-Source: [event.h:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1041) · [LMX adapter: net.lm2:12709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12709) · [event.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1090) · [LMX adapter: net.lm2:12709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12709)
+Source: [event.h:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1041) · [LMX adapter: net.lm2:12708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12708) · [event.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1090) · [LMX adapter: net.lm2:12708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12708)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10539,7 +10539,7 @@ EVENT2_EXPORT_SYMBOL int event_once ( evutil_socket_t , short , void ( * ) ( evu
 
 **Native result:** `int`.
 
-**Call shape [`event_once`](../net.lm2#L10520):**
+**Call shape [`event_once`](../net.lm2#L10519):**
 
 ```lm2
 net.event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -10560,7 +10560,7 @@ see: event_base_once()
 
 **C implementation:** [event.c:2056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2056)
 
-Source: [event.c:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2054) · [event_compat.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-137) · [LMX adapter: net.lm2:10506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10506) · [event_compat.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-147) · [LMX adapter: net.lm2:10506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10506) · [event.c:2056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2056)
+Source: [event.c:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2054) · [event_compat.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-137) · [LMX adapter: net.lm2:10505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10505) · [event_compat.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-147) · [LMX adapter: net.lm2:10505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10505) · [event.c:2056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2056)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10587,7 +10587,7 @@ EVENT2_EXPORT_SYMBOL int event_pending ( const struct event * ev , short events 
 **Result:** true if the event is pending on any of the events in 'what', (that
 is to say, it has been added), or 0 if the event is not added.
 
-**Call shape [`event_pending`](../net.lm2#L10785):**
+**Call shape [`event_pending`](../net.lm2#L10784):**
 
 ```lm2
 net.event\libevent\pending(input_ev input_events input_tv)
@@ -10595,7 +10595,7 @@ net.event\libevent\pending(input_ev input_events input_tv)
 
 **C implementation:** [event.c:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2389)
 
-Source: [event.h:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1293) · [LMX adapter: net.lm2:10772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10772) · [event.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1307) · [LMX adapter: net.lm2:10772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10772)
+Source: [event.h:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1293) · [LMX adapter: net.lm2:10771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10771) · [event.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1307) · [LMX adapter: net.lm2:10771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10771)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10619,7 +10619,7 @@ EVENT2_EXPORT_SYMBOL int event_priority_init ( int )
 
 **Native result:** `int`.
 
-**Call shape [`event_priority_init`](../net.lm2#L10181):**
+**Call shape [`event_priority_init`](../net.lm2#L10180):**
 
 ```lm2
 net.event\libevent\priority_init(input_arg1)
@@ -10638,7 +10638,7 @@ see: event_base_priority_init()
 
 **C implementation:** [event.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1234)
 
-Source: [event_compat.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-164) · [LMX adapter: net.lm2:10169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10169) · [event_compat.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-174) · [LMX adapter: net.lm2:10169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10169) · [event.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1234)
+Source: [event_compat.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-164) · [LMX adapter: net.lm2:10168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10168) · [event_compat.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-174) · [LMX adapter: net.lm2:10168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10168) · [event.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1234)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10663,7 +10663,7 @@ EVENT2_EXPORT_SYMBOL int event_priority_set ( struct event * , int )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_priority_set`](../net.lm2#L13106):**
+**Call shape [`event_priority_set`](../net.lm2#L13105):**
 
 ```lm2
 net.event\libevent\priority_set(input_arg1 input_arg2)
@@ -10681,7 +10681,7 @@ see: event_priority_init(), event_get_priority()
 
 **C implementation:** [event.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2370)
 
-Source: [event.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2364) · [event.h:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1481) · [LMX adapter: net.lm2:13097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13097) · [event.h:1490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1490) · [LMX adapter: net.lm2:13097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13097) · [event.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2370)
+Source: [event.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2364) · [event.h:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1481) · [LMX adapter: net.lm2:13096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13096) · [event.h:1490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1490) · [LMX adapter: net.lm2:13096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13096) · [event.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2370)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10705,7 +10705,7 @@ EVENT2_EXPORT_SYMBOL int event_reinit ( struct event_base * base )
 
 **Result:** 0 if successful, or -1 if some events could not be re-added.
 
-**Call shape [`event_reinit`](../net.lm2#L15298):**
+**Call shape [`event_reinit`](../net.lm2#L15297):**
 
 ```lm2
 net.event\libevent\reinit(input_base)
@@ -10725,7 +10725,7 @@ see: event_base_new()
 
 **C implementation:** [event.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-981)
 
-Source: [event.c:979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-979) · [event.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-346) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15277) · [event.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-357) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15277)
+Source: [event.c:979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-979) · [event.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-346) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15276) · [event.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-357) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15276)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10749,7 +10749,7 @@ EVENT2_EXPORT_SYMBOL int event_remove_timer ( struct event * ev )
 
 **Result:** 0 on success, or -1 if an error occurred.
 
-**Call shape [`event_remove_timer`](../net.lm2#L15218):**
+**Call shape [`event_remove_timer`](../net.lm2#L15217):**
 
 ```lm2
 net.event\libevent\remove_timer(input_ev)
@@ -10776,7 +10776,7 @@ leaves the event otherwise pending.
 
 **C implementation:** [event.c:2588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2588)
 
-Source: [event.h:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1235) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15197) · [event.h:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1245) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15197)
+Source: [event.h:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1235) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15196) · [event.h:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1245) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15196)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10799,7 +10799,7 @@ EVENT2_EXPORT_SYMBOL void * event_self_cbarg ( void )
 **Result:** a value to be passed as the callback argument to event_new() or
 event_assign().
 
-**Call shape [`event_self_cbarg`](../net.lm2#L14276):**
+**Call shape [`event_self_cbarg`](../net.lm2#L14275):**
 
 ```lm2
 net.event\libevent\self_cbarg()
@@ -10828,7 +10828,7 @@ see: event_new(), event_assign()
 
 **C implementation:** [event.c:2202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2202)
 
-Source: [event.h:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1016) · [LMX adapter: net.lm2:14269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14269) · [event.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1039) · [LMX adapter: net.lm2:14269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14269)
+Source: [event.h:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1016) · [LMX adapter: net.lm2:14268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14268) · [event.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1039) · [LMX adapter: net.lm2:14268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14268)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10854,7 +10854,7 @@ EVENT2_EXPORT_SYMBOL void event_set ( struct event * , evutil_socket_t , short ,
 
 **Native result:** `void`.
 
-**Call shape [`event_set`](../net.lm2#L13092):**
+**Call shape [`event_set`](../net.lm2#L13091):**
 
 ```lm2
 net.event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -10871,7 +10871,7 @@ Use event_assign() or event_new() instead.
 
 **C implementation:** [event.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2193)
 
-Source: [event_compat.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-176) · [LMX adapter: net.lm2:13079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13079) · [event_compat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-184) · [LMX adapter: net.lm2:13079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13079) · [event.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2193)
+Source: [event_compat.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-176) · [LMX adapter: net.lm2:13078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13078) · [event_compat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-184) · [LMX adapter: net.lm2:13078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13078) · [event.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2193)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10893,7 +10893,7 @@ EVENT2_EXPORT_SYMBOL void event_set_fatal_callback ( event_fatal_cb cb )
 
 **Native result:** `void`.
 
-**Call shape [`event_set_fatal_callback`](../net.lm2#L10079):**
+**Call shape [`event_set_fatal_callback`](../net.lm2#L10078):**
 
 ```lm2
 net.event\libevent\set_fatal_callback(input_cb)
@@ -10915,7 +10915,7 @@ this function; look at the last log message to see why Libevent has died.
 
 **C implementation:** [log.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-84)
 
-Source: [event.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-742) · [LMX adapter: net.lm2:10074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10074) · [event.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-755) · [LMX adapter: net.lm2:10074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10074)
+Source: [event.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-742) · [LMX adapter: net.lm2:10073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10073) · [event.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-755) · [LMX adapter: net.lm2:10073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10073)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10937,7 +10937,7 @@ EVENT2_EXPORT_SYMBOL void event_set_log_callback ( event_log_cb cb )
 
 **Native result:** `void`.
 
-**Call shape [`event_set_log_callback`](../net.lm2#L10091):**
+**Call shape [`event_set_log_callback`](../net.lm2#L10090):**
 
 ```lm2
 net.event\libevent\set_log_callback(input_cb)
@@ -10945,7 +10945,7 @@ net.event\libevent\set_log_callback(input_cb)
 
 **C implementation:** [log.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-213)
 
-Source: [event.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-722) · [LMX adapter: net.lm2:10084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10084) · [event.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-733) · [LMX adapter: net.lm2:10084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10084)
+Source: [event.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-722) · [LMX adapter: net.lm2:10083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10083) · [event.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-733) · [LMX adapter: net.lm2:10083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10083)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -10969,7 +10969,7 @@ EVENT2_EXPORT_SYMBOL void event_set_mem_functions ( void * ( * malloc_fn ) ( siz
 
 **Native result:** `void`.
 
-**Call shape [`event_set_mem_functions`](../net.lm2#L10449):**
+**Call shape [`event_set_mem_functions`](../net.lm2#L10448):**
 
 ```lm2
 net.event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
@@ -10997,7 +10997,7 @@ then later free it using your provided free_fn.
 
 **C implementation:** [event.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3585)
 
-Source: [event.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1516) · [LMX adapter: net.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10440) · [event.h:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1539) · [LMX adapter: net.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10440)
+Source: [event.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1516) · [LMX adapter: net.lm2:10439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10439) · [event.h:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1539) · [LMX adapter: net.lm2:10439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10439)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -11022,7 +11022,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_accept_socket ( struct evhttp * http , evutil_so
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evhttp_accept_socket`](../net.lm2#L13519):**
+**Call shape [`evhttp_accept_socket`](../net.lm2#L13518):**
 
 ```lm2
 net.event\libevent\evhttp_accept_socket(input_http input_fd)
@@ -11045,7 +11045,7 @@ see: evhttp_bind_socket()
 
 **C implementation:** [http.c:3750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3750)
 
-Source: [http.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-117) · [LMX adapter: net.lm2:13510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13510) · [http.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-134) · [LMX adapter: net.lm2:13510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13510)
+Source: [http.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-117) · [LMX adapter: net.lm2:13509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13509) · [http.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-134) · [LMX adapter: net.lm2:13509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13509)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11070,7 +11070,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_accept_socket_with_hand
 
 **Result:** Handle for the socket on success, NULL on failure.
 
-**Call shape [`evhttp_accept_socket_with_handle`](../net.lm2#L13532):**
+**Call shape [`evhttp_accept_socket_with_handle`](../net.lm2#L13531):**
 
 ```lm2
 net.event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
@@ -11087,7 +11087,7 @@ see: evhttp_accept_socket(), evhttp_del_accept_socket()
 
 **C implementation:** [http.c:3771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3771)
 
-Source: [http.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-136) · [LMX adapter: net.lm2:13523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13523) · [http.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-147) · [LMX adapter: net.lm2:13523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13523)
+Source: [http.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-136) · [LMX adapter: net.lm2:13522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13522) · [http.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-147) · [LMX adapter: net.lm2:13522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13522)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11113,7 +11113,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_header ( struct evkeyvalq * headers , const 
 
 **Result:** 0 on success, -1  otherwise.
 
-**Call shape [`evhttp_add_header`](../net.lm2#L13886):**
+**Call shape [`evhttp_add_header`](../net.lm2#L13885):**
 
 ```lm2
 net.event\libevent\evhttp_add_header(input_headers input_key input_value)
@@ -11128,7 +11128,7 @@ see: evhttp_find_header(), evhttp_clear_headers()
 
 **C implementation:** [http.c:2002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2002)
 
-Source: [http.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-877) · [LMX adapter: net.lm2:13876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13876) · [http.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-887) · [LMX adapter: net.lm2:13876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13876)
+Source: [http.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-877) · [LMX adapter: net.lm2:13875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13875) · [http.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-887) · [LMX adapter: net.lm2:13875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13875)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11153,7 +11153,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_server_alias ( struct evhttp * http , const 
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_add_server_alias`](../net.lm2#L13355):**
+**Call shape [`evhttp_add_server_alias`](../net.lm2#L13354):**
 
 ```lm2
 net.event\libevent\evhttp_add_server_alias(input_http input_alias)
@@ -11168,7 +11168,7 @@ see: evhttp_add_remove_alias()
 
 **C implementation:** [http.c:3972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3972)
 
-Source: [http.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-338) · [LMX adapter: net.lm2:13347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13347) · [http.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-347) · [LMX adapter: net.lm2:13347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13347)
+Source: [http.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-338) · [LMX adapter: net.lm2:13346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13346) · [http.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-347) · [LMX adapter: net.lm2:13346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13346)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11194,7 +11194,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_virtual_host ( struct evhttp * http , const 
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evhttp_add_virtual_host`](../net.lm2#L13441):**
+**Call shape [`evhttp_add_virtual_host`](../net.lm2#L13440):**
 
 ```lm2
 net.event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
@@ -11220,7 +11220,7 @@ see: evhttp_remove_virtual_host()
 
 **C implementation:** [http.c:3940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3940)
 
-Source: [http.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-301) · [LMX adapter: net.lm2:13429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13429) · [http.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-324) · [LMX adapter: net.lm2:13429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13429)
+Source: [http.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-301) · [LMX adapter: net.lm2:13428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13428) · [http.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-324) · [LMX adapter: net.lm2:13428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13428)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11245,7 +11245,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_listener ( struct 
 
 **Native result:** `struct evhttp_bound_socket *`.
 
-**Call shape [`evhttp_bind_listener`](../net.lm2#L13598):**
+**Call shape [`evhttp_bind_listener`](../net.lm2#L13597):**
 
 ```lm2
 net.event\libevent\evhttp_bind_listener(input_http input_listener)
@@ -11253,7 +11253,7 @@ net.event\libevent\evhttp_bind_listener(input_http input_listener)
 
 **C implementation:** [http.c:3794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3794)
 
-Source: [http.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-149) · [LMX adapter: net.lm2:13589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13589) · [http.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-155) · [LMX adapter: net.lm2:13589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13589)
+Source: [http.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-149) · [LMX adapter: net.lm2:13588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13588) · [http.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-155) · [LMX adapter: net.lm2:13588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13588)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11279,7 +11279,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_bind_socket ( struct evhttp * http , const char 
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evhttp_bind_socket`](../net.lm2#L13390):**
+**Call shape [`evhttp_bind_socket`](../net.lm2#L13389):**
 
 ```lm2
 net.event\libevent\evhttp_bind_socket(input_http input_address input_port)
@@ -11297,7 +11297,7 @@ see: evhttp_accept_socket()
 
 **C implementation:** [http.c:3711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3711)
 
-Source: [http.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-88) · [LMX adapter: net.lm2:13379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13379) · [http.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-101) · [LMX adapter: net.lm2:13379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13379)
+Source: [http.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-88) · [LMX adapter: net.lm2:13378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13378) · [http.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-101) · [LMX adapter: net.lm2:13378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13378)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11323,7 +11323,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_socket_with_handle
 
 **Result:** Handle for the socket on success, NULL on failure.
 
-**Call shape [`evhttp_bind_socket_with_handle`](../net.lm2#L13405):**
+**Call shape [`evhttp_bind_socket_with_handle`](../net.lm2#L13404):**
 
 ```lm2
 net.event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
@@ -11340,7 +11340,7 @@ see: evhttp_bind_socket(), evhttp_del_accept_socket()
 
 **C implementation:** [http.c:3721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3721)
 
-Source: [http.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-103) · [LMX adapter: net.lm2:13394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13394) · [http.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-115) · [LMX adapter: net.lm2:13394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13394)
+Source: [http.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-103) · [LMX adapter: net.lm2:13393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13393) · [http.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-115) · [LMX adapter: net.lm2:13393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13393)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11364,7 +11364,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evhttp_bound_socket_get_fd ( struct evhttp_
 
 **Result:** the file descriptor used by the bound socket
 
-**Call shape [`evhttp_bound_socket_get_fd`](../net.lm2#L15397):**
+**Call shape [`evhttp_bound_socket_get_fd`](../net.lm2#L15396):**
 
 ```lm2
 net.event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
@@ -11379,7 +11379,7 @@ see: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
 
 **C implementation:** [http.c:3810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3810)
 
-Source: [http.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-197) · [LMX adapter: net.lm2:15390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15390) · [http.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-205) · [LMX adapter: net.lm2:15390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15390)
+Source: [http.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-197) · [LMX adapter: net.lm2:15389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15389) · [http.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-205) · [LMX adapter: net.lm2:15389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15389)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11403,7 +11403,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evhttp_bound_socket_get_listener ( 
 
 **Native result:** `struct evconnlistener *`.
 
-**Call shape [`evhttp_bound_socket_get_listener`](../net.lm2#L15407):**
+**Call shape [`evhttp_bound_socket_get_listener`](../net.lm2#L15406):**
 
 ```lm2
 net.event\libevent\evhttp_bound_socket_get_listener(input_bound)
@@ -11411,7 +11411,7 @@ net.event\libevent\evhttp_bound_socket_get_listener(input_bound)
 
 **C implementation:** [http.c:3816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3816)
 
-Source: [http.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-157) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401) · [http.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-161) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401)
+Source: [http.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-157) · [LMX adapter: net.lm2:15400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15400) · [http.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-161) · [LMX adapter: net.lm2:15400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15400)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11433,7 +11433,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_cancel_request ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_cancel_request`](../net.lm2#L15539):**
+**Call shape [`evhttp_cancel_request`](../net.lm2#L15538):**
 
 ```lm2
 net.event\libevent\evhttp_cancel_request(input_req)
@@ -11454,7 +11454,7 @@ may be canceled reentrantly from its chunked callback.
 
 **C implementation:** [http.c:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2870)
 
-Source: [http.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-796) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15534) · [http.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-810) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15534)
+Source: [http.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-796) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15533) · [http.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-810) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15533)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11476,7 +11476,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_clear_headers ( struct evkeyvalq * headers )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_clear_headers`](../net.lm2#L15577):**
+**Call shape [`evhttp_clear_headers`](../net.lm2#L15576):**
 
 ```lm2
 net.event\libevent\evhttp_clear_headers(input_headers)
@@ -11484,7 +11484,7 @@ net.event\libevent\evhttp_clear_headers(input_headers)
 
 **C implementation:** [http.c:1947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1947)
 
-Source: [http.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-889) · [LMX adapter: net.lm2:15572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15572) · [http.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-895) · [LMX adapter: net.lm2:15572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15572)
+Source: [http.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-889) · [LMX adapter: net.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15571) · [http.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-895) · [LMX adapter: net.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15571)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11513,7 +11513,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_buffereve
 **Result:** an evhttp_connection object that can be used for making requests or
 NULL on error
 
-**Call shape [`evhttp_connection_base_bufferevent_new`](../net.lm2#L12923):**
+**Call shape [`evhttp_connection_base_bufferevent_new`](../net.lm2#L12922):**
 
 ```lm2
 net.event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
@@ -11521,7 +11521,7 @@ net.event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsba
 
 **C implementation:** [http.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2545)
 
-Source: [http.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-507) · [LMX adapter: net.lm2:12904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12904) · [http.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-524) · [LMX adapter: net.lm2:12904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12904)
+Source: [http.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-507) · [LMX adapter: net.lm2:12903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12903) · [http.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-524) · [LMX adapter: net.lm2:12903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12903)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11549,7 +11549,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_new ( str
 **Result:** an evhttp_connection object that can be used for making requests or
 NULL on error
 
-**Call shape [`evhttp_connection_base_new`](../net.lm2#L12899):**
+**Call shape [`evhttp_connection_base_new`](../net.lm2#L12898):**
 
 ```lm2
 net.event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
@@ -11557,7 +11557,7 @@ net.event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_add
 
 **C implementation:** [http.c:2621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2621)
 
-Source: [http.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-631) · [LMX adapter: net.lm2:12884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12884) · [http.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-645) · [LMX adapter: net.lm2:12884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12884)
+Source: [http.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-631) · [LMX adapter: net.lm2:12883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12883) · [http.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-645) · [LMX adapter: net.lm2:12883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12883)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11579,7 +11579,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free ( struct evhttp_connection * ev
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_free`](../net.lm2#L15449):**
+**Call shape [`evhttp_connection_free`](../net.lm2#L15448):**
 
 ```lm2
 net.event\libevent\evhttp_connection_free(input_evcon)
@@ -11594,7 +11594,7 @@ Clean up a connection object
 
 **C implementation:** [http.c:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1230)
 
-Source: [http.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1225) · [http.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-712) · [LMX adapter: net.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15444) · [http.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-714) · [LMX adapter: net.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15444)
+Source: [http.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1225) · [http.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-712) · [LMX adapter: net.lm2:15443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15443) · [http.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-714) · [LMX adapter: net.lm2:15443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15443)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11616,7 +11616,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free_on_completion ( struct evhttp_c
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_free_on_completion`](../net.lm2#L15455):**
+**Call shape [`evhttp_connection_free_on_completion`](../net.lm2#L15454):**
 
 ```lm2
 net.event\libevent\evhttp_connection_free_on_completion(input_evcon)
@@ -11632,7 +11632,7 @@ the last request has completed or failed.
 
 **C implementation:** [http.c:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1288)
 
-Source: [http.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-716) · [LMX adapter: net.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15444) · [http.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-722) · [LMX adapter: net.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15444)
+Source: [http.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-716) · [LMX adapter: net.lm2:15443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15443) · [http.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-722) · [LMX adapter: net.lm2:15443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15443)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11658,7 +11658,7 @@ EVENT2_EXPORT_SYMBOL const struct sockaddr * evhttp_connection_get_addr ( struct
 or connection is not connected,
 otherwise it return pointer to struct sockaddr_storage
 
-**Call shape [`evhttp_connection_get_addr`](../net.lm2#L15420):**
+**Call shape [`evhttp_connection_get_addr`](../net.lm2#L15419):**
 
 ```lm2
 net.event\libevent\evhttp_connection_get_addr(input_evcon)
@@ -11666,7 +11666,7 @@ net.event\libevent\evhttp_connection_get_addr(input_evcon)
 
 **C implementation:** [http.c:2724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2724)
 
-Source: [http.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-768) · [LMX adapter: net.lm2:15412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15412) · [http.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-776) · [LMX adapter: net.lm2:15412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15412)
+Source: [http.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-768) · [LMX adapter: net.lm2:15411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15411) · [http.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-776) · [LMX adapter: net.lm2:15411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15411)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11690,7 +11690,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * evhttp_connection_get_base ( struct evh
 
 **Native result:** `struct event_base *`.
 
-**Call shape [`evhttp_connection_get_base`](../net.lm2#L15465):**
+**Call shape [`evhttp_connection_get_base`](../net.lm2#L15464):**
 
 ```lm2
 net.event\libevent\evhttp_connection_get_base(input_req)
@@ -11698,7 +11698,7 @@ net.event\libevent\evhttp_connection_get_base(input_req)
 
 **C implementation:** [http.c:4247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4247)
 
-Source: [http.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-698) · [LMX adapter: net.lm2:15459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15459) · [http.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-702) · [LMX adapter: net.lm2:15459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15459)
+Source: [http.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-698) · [LMX adapter: net.lm2:15458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15458) · [http.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-702) · [LMX adapter: net.lm2:15458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15458)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11722,7 +11722,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * evhttp_connection_get_bufferevent ( st
 
 **Native result:** `struct bufferevent *`.
 
-**Call shape [`evhttp_connection_get_bufferevent`](../net.lm2#L15430):**
+**Call shape [`evhttp_connection_get_bufferevent`](../net.lm2#L15429):**
 
 ```lm2
 net.event\libevent\evhttp_connection_get_bufferevent(input_evcon)
@@ -11730,7 +11730,7 @@ net.event\libevent\evhttp_connection_get_bufferevent(input_evcon)
 
 **C implementation:** [http.c:2609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2609)
 
-Source: [http.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-527) · [LMX adapter: net.lm2:15424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15424) · [http.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-531) · [LMX adapter: net.lm2:15424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15424)
+Source: [http.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-527) · [LMX adapter: net.lm2:15423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15423) · [http.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-531) · [LMX adapter: net.lm2:15423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15423)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11754,7 +11754,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_get_peer`](../net.lm2#L13299):**
+**Call shape [`evhttp_connection_get_peer`](../net.lm2#L13298):**
 
 ```lm2
 net.event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
@@ -11762,7 +11762,7 @@ net.event\libevent\evhttp_connection_get_peer(input_evcon input_address input_po
 
 **C implementation:** [http.c:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2716)
 
-Source: [http.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-763) · [LMX adapter: net.lm2:13290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13290) · [http.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-765) · [LMX adapter: net.lm2:13290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13290)
+Source: [http.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-763) · [LMX adapter: net.lm2:13289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13289) · [http.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-765) · [LMX adapter: net.lm2:13289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13289)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11786,7 +11786,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_connection_get_server ( struct evhtt
 
 **Native result:** `struct evhttp *`.
 
-**Call shape [`evhttp_connection_get_server`](../net.lm2#L15440):**
+**Call shape [`evhttp_connection_get_server`](../net.lm2#L15439):**
 
 ```lm2
 net.event\libevent\evhttp_connection_get_server(input_evcon)
@@ -11794,7 +11794,7 @@ net.event\libevent\evhttp_connection_get_server(input_evcon)
 
 **C implementation:** [http.c:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2615)
 
-Source: [http.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-533) · [LMX adapter: net.lm2:15434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15434) · [http.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-537) · [LMX adapter: net.lm2:15434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15434)
+Source: [http.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-533) · [LMX adapter: net.lm2:15433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15433) · [http.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-537) · [LMX adapter: net.lm2:15433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15433)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11819,7 +11819,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_new ( const ch
 
 **Native result:** `struct evhttp_connection *`.
 
-**Call shape [`evhttp_connection_new`](../net.lm2#L10309):**
+**Call shape [`evhttp_connection_new`](../net.lm2#L10308):**
 
 ```lm2
 net.event\libevent\evhttp_connection_new(input_address input_port)
@@ -11842,7 +11842,7 @@ deprecated: It does not allow an event base to be specified
 
 **C implementation:** [http.c:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2539)
 
-Source: [http.c:2528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2528) · [http_compat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-65) · [LMX adapter: net.lm2:10300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10300) · [http_compat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-73) · [LMX adapter: net.lm2:10300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10300)
+Source: [http.c:2528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2528) · [http_compat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-65) · [LMX adapter: net.lm2:10299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10299) · [http_compat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-73) · [LMX adapter: net.lm2:10299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10299)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11865,7 +11865,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_base ( struct evhttp_connection 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_base`](../net.lm2#L13312):**
+**Call shape [`evhttp_connection_set_base`](../net.lm2#L13311):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_base(input_evcon input_base)
@@ -11880,7 +11880,7 @@ deprecated: XXXX Why?
 
 **C implementation:** [http.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2650)
 
-Source: [http_compat.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-76) · [LMX adapter: net.lm2:13304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13304) · [http_compat.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-83) · [LMX adapter: net.lm2:13304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13304)
+Source: [http_compat.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-76) · [LMX adapter: net.lm2:13303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13303) · [http_compat.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-83) · [LMX adapter: net.lm2:13303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13303)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11904,7 +11904,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_closecb ( struct evhttp_connecti
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_closecb`](../net.lm2#L13215):**
+**Call shape [`evhttp_connection_set_closecb`](../net.lm2#L13214):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
@@ -11912,7 +11912,7 @@ net.event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_ar
 
 **C implementation:** [http.c:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2708)
 
-Source: [http.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-758) · [LMX adapter: net.lm2:13206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13206) · [http.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-760) · [LMX adapter: net.lm2:13206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13206) · [http.c:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2708)
+Source: [http.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-758) · [LMX adapter: net.lm2:13205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13205) · [http.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-760) · [LMX adapter: net.lm2:13205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13205) · [http.c:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2708)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11935,7 +11935,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_family ( struct evhttp_connectio
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_family`](../net.lm2#L13227):**
+**Call shape [`evhttp_connection_set_family`](../net.lm2#L13226):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_family(input_evcon input_family)
@@ -11943,7 +11943,7 @@ net.event\libevent\evhttp_connection_set_family(input_evcon input_family)
 
 **C implementation:** [http.c:2627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2627)
 
-Source: [http.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-649) · [LMX adapter: net.lm2:13220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13220) · [http.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-653) · [LMX adapter: net.lm2:13220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13220)
+Source: [http.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-649) · [LMX adapter: net.lm2:13219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13219) · [http.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-653) · [LMX adapter: net.lm2:13219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13219)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -11969,7 +11969,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_connection_set_flags ( struct evhttp_connection 
 **Result:** 0 on success, otherwise non zero (for example if flag doesn't
 supported).
 
-**Call shape [`evhttp_connection_set_flags`](../net.lm2#L13240):**
+**Call shape [`evhttp_connection_set_flags`](../net.lm2#L13239):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
@@ -11984,7 +11984,7 @@ see: EVHTTP_CON_*
 
 **C implementation:** [http.c:2633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2633)
 
-Source: [http.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-666) · [LMX adapter: net.lm2:13231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13231) · [http.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-674) · [LMX adapter: net.lm2:13231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13231)
+Source: [http.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-666) · [LMX adapter: net.lm2:13230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13230) · [http.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-674) · [LMX adapter: net.lm2:13230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13230)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12007,7 +12007,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_initial_retry_tv`](../net.lm2#L13277):**
+**Call shape [`evhttp_connection_set_initial_retry_tv`](../net.lm2#L13276):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
@@ -12015,7 +12015,7 @@ net.event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
 
 **C implementation:** [http.c:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2689)
 
-Source: [http.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-745) · [LMX adapter: net.lm2:13267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13267) · [http.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-750) · [LMX adapter: net.lm2:13267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13267)
+Source: [http.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-745) · [LMX adapter: net.lm2:13266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13266) · [http.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-750) · [LMX adapter: net.lm2:13266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13266)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12038,7 +12038,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_co
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_local_address`](../net.lm2#L13168):**
+**Call shape [`evhttp_connection_set_local_address`](../net.lm2#L13167):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
@@ -12046,7 +12046,7 @@ net.event\libevent\evhttp_connection_set_local_address(input_evcon input_address
 
 **C implementation:** [http.c:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1293)
 
-Source: [http.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-724) · [LMX adapter: net.lm2:13161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13161) · [http.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-726) · [LMX adapter: net.lm2:13161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13161)
+Source: [http.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-724) · [LMX adapter: net.lm2:13160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13160) · [http.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-726) · [LMX adapter: net.lm2:13160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13160)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12069,7 +12069,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_port ( struct evhttp_conne
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_local_port`](../net.lm2#L13201):**
+**Call shape [`evhttp_connection_set_local_port`](../net.lm2#L13200):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
@@ -12077,7 +12077,7 @@ net.event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
 
 **C implementation:** [http.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1304)
 
-Source: [http.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-729) · [LMX adapter: net.lm2:13194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13194) · [http.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-731) · [LMX adapter: net.lm2:13194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13194)
+Source: [http.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-729) · [LMX adapter: net.lm2:13193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13193) · [http.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-731) · [LMX adapter: net.lm2:13193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13193)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12098,7 +12098,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_body_size ( struct evhttp_co
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_max_body_size`](../net.lm2#L13179):**
+**Call shape [`evhttp_connection_set_max_body_size`](../net.lm2#L13178):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
@@ -12106,7 +12106,7 @@ net.event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max
 
 **C implementation:** [http.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-652)
 
-Source: [http.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-709) · [LMX adapter: net.lm2:13173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13173)
+Source: [http.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-709) · [LMX adapter: net.lm2:13172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13172)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12127,7 +12127,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_headers_size ( struct evhttp
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_max_headers_size`](../net.lm2#L13189):**
+**Call shape [`evhttp_connection_set_max_headers_size`](../net.lm2#L13188):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
@@ -12135,7 +12135,7 @@ net.event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_
 
 **C implementation:** [http.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-643)
 
-Source: [http.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-705) · [LMX adapter: net.lm2:13183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13183)
+Source: [http.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-705) · [LMX adapter: net.lm2:13182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13182)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12158,7 +12158,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_retries ( struct evhttp_connecti
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_retries`](../net.lm2#L13251):**
+**Call shape [`evhttp_connection_set_retries`](../net.lm2#L13250):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
@@ -12166,7 +12166,7 @@ net.event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
 
 **C implementation:** [http.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2701)
 
-Source: [http.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-753) · [LMX adapter: net.lm2:13244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13244) · [http.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-755) · [LMX adapter: net.lm2:13244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13244)
+Source: [http.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-753) · [LMX adapter: net.lm2:13243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13243) · [http.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-755) · [LMX adapter: net.lm2:13243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13243)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12189,7 +12189,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout ( struct evhttp_connecti
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_timeout`](../net.lm2#L13262):**
+**Call shape [`evhttp_connection_set_timeout`](../net.lm2#L13261):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
@@ -12197,7 +12197,7 @@ net.event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_se
 
 **C implementation:** [http.c:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2660)
 
-Source: [http.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-734) · [LMX adapter: net.lm2:13255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13255) · [http.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-736) · [LMX adapter: net.lm2:13255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13255)
+Source: [http.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-734) · [LMX adapter: net.lm2:13254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13254) · [http.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-736) · [LMX adapter: net.lm2:13254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13254)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12220,7 +12220,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_conne
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_timeout_tv`](../net.lm2#L13285):**
+**Call shape [`evhttp_connection_set_timeout_tv`](../net.lm2#L13284):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
@@ -12228,7 +12228,7 @@ net.event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
 
 **C implementation:** [http.c:2674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2674)
 
-Source: [http.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-739) · [LMX adapter: net.lm2:13267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13267) · [http.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-742) · [LMX adapter: net.lm2:13267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13267)
+Source: [http.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-739) · [LMX adapter: net.lm2:13266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13266) · [http.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-742) · [LMX adapter: net.lm2:13266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13266)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12252,7 +12252,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_decode_uri ( const char * uri )
 
 **Result:** a newly allocated unencoded URI or NULL on failure
 
-**Call shape [`evhttp_decode_uri`](../net.lm2#L10012):**
+**Call shape [`evhttp_decode_uri`](../net.lm2#L10011):**
 
 ```lm2
 net.event\libevent\evhttp_decode_uri(input_uri)
@@ -12272,7 +12272,7 @@ evhttp_uridecode instead.
 
 **C implementation:** [http.c:3371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3371)
 
-Source: [http.c:3369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3369) · [http.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-931) · [LMX adapter: net.lm2:10003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10003) · [http.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-946) · [LMX adapter: net.lm2:10003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10003)
+Source: [http.c:3369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3369) · [http.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-931) · [LMX adapter: net.lm2:10002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10002) · [http.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-946) · [LMX adapter: net.lm2:10002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10002)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12295,7 +12295,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_del_accept_socket ( struct evhttp * http , stru
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_del_accept_socket`](../net.lm2#L13610):**
+**Call shape [`evhttp_del_accept_socket`](../net.lm2#L13609):**
 
 ```lm2
 net.event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
@@ -12320,7 +12320,7 @@ see: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
 
 **C implementation:** [http.c:3822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3822)
 
-Source: [http.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-177) · [LMX adapter: net.lm2:13603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13603) · [http.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-195) · [LMX adapter: net.lm2:13603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13603)
+Source: [http.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-177) · [LMX adapter: net.lm2:13602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13602) · [http.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-195) · [LMX adapter: net.lm2:13602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13602)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12345,7 +12345,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_del_cb ( struct evhttp * , const char * )
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_del_cb`](../net.lm2#L13343):**
+**Call shape [`evhttp_del_cb`](../net.lm2#L13342):**
 
 ```lm2
 net.event\libevent\evhttp_del_cb(input_arg1 input_arg2)
@@ -12353,7 +12353,7 @@ net.event\libevent\evhttp_del_cb(input_arg1 input_arg2)
 
 **C implementation:** [http.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4106)
 
-Source: [http.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-264) · [LMX adapter: net.lm2:13335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13335) · [http.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-266) · [LMX adapter: net.lm2:13335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13335) · [http.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4106)
+Source: [http.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-264) · [LMX adapter: net.lm2:13334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13334) · [http.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-266) · [LMX adapter: net.lm2:13334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13334) · [http.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4106)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12377,7 +12377,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_encode_uri ( const char * str )
 
 **Result:** a newly allocated URI-encoded string or NULL on failure
 
-**Call shape [`evhttp_encode_uri`](../net.lm2#L9999):**
+**Call shape [`evhttp_encode_uri`](../net.lm2#L9998):**
 
 ```lm2
 net.event\libevent\evhttp_encode_uri(input_str)
@@ -12392,7 +12392,7 @@ The returned string must be freed by the caller.
 
 **C implementation:** [http.c:3326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3326)
 
-Source: [http.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-900) · [LMX adapter: net.lm2:9990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9990) · [http.h:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-912) · [LMX adapter: net.lm2:9990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9990)
+Source: [http.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-900) · [LMX adapter: net.lm2:9989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9989) · [http.h:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-912) · [LMX adapter: net.lm2:9989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9989)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12418,7 +12418,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_find_header ( const struct evkeyvalq * 
 **Result:** a pointer to the value for the header or NULL if the header
 could not be found.
 
-**Call shape [`evhttp_find_header`](../net.lm2#L10799):**
+**Call shape [`evhttp_find_header`](../net.lm2#L10798):**
 
 ```lm2
 net.event\libevent\evhttp_find_header(input_headers input_key)
@@ -12433,7 +12433,7 @@ see: evhttp_add_header(), evhttp_remove_header()
 
 **C implementation:** [http.c:1908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1908)
 
-Source: [http.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-853) · [LMX adapter: net.lm2:10790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10790) · [http.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-863) · [LMX adapter: net.lm2:10790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10790)
+Source: [http.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-853) · [LMX adapter: net.lm2:10789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10789) · [http.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-863) · [LMX adapter: net.lm2:10789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10789)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12457,7 +12457,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_foreach_bound_socket ( struct evhttp * http , e
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_foreach_bound_socket`](../net.lm2#L13584):**
+**Call shape [`evhttp_foreach_bound_socket`](../net.lm2#L13583):**
 
 ```lm2
 net.event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
@@ -12465,7 +12465,7 @@ net.event\libevent\evhttp_foreach_bound_socket(input_http input_function input_a
 
 **C implementation:** [http.c:3760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3760)
 
-Source: [http.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-164) · [LMX adapter: net.lm2:13574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13574) · [http.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-175) · [LMX adapter: net.lm2:13574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13574)
+Source: [http.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-164) · [LMX adapter: net.lm2:13573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13573) · [http.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-175) · [LMX adapter: net.lm2:13573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13573)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12487,7 +12487,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_free ( struct evhttp * http )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_free`](../net.lm2#L15362):**
+**Call shape [`evhttp_free`](../net.lm2#L15361):**
 
 ```lm2
 net.event\libevent\evhttp_free(input_http)
@@ -12504,7 +12504,7 @@ see: evhttp_start()
 
 **C implementation:** [http.c:3893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3893)
 
-Source: [http.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-207) · [LMX adapter: net.lm2:15357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15357) · [http.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-216) · [LMX adapter: net.lm2:15357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15357)
+Source: [http.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-207) · [LMX adapter: net.lm2:15356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15356) · [http.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-216) · [LMX adapter: net.lm2:15356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15356)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12528,7 +12528,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_htmlescape ( const char * html )
 
 **Result:** an escaped HTML string or NULL on error
 
-**Call shape [`evhttp_htmlescape`](../net.lm2#L9953):**
+**Call shape [`evhttp_htmlescape`](../net.lm2#L9952):**
 
 ```lm2
 net.event\libevent\evhttp_htmlescape(input_html)
@@ -12551,7 +12551,7 @@ The returned string needs to be freed by the caller.
 
 **C implementation:** [http.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-270)
 
-Source: [http.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-262) · [http.h:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1009) · [LMX adapter: net.lm2:9946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9946) · [http.h:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1021) · [LMX adapter: net.lm2:9946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9946)
+Source: [http.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-262) · [http.h:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1009) · [LMX adapter: net.lm2:9945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9945) · [http.h:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1021) · [LMX adapter: net.lm2:9945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9945)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12578,7 +12578,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_make_request ( struct evhttp_connection * evcon 
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evhttp_make_request`](../net.lm2#L13330):**
+**Call shape [`evhttp_make_request`](../net.lm2#L13329):**
 
 ```lm2
 net.event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
@@ -12600,7 +12600,7 @@ see: evhttp_cancel_request()
 
 **C implementation:** [http.c:2814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2814)
 
-Source: [http.c:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2807) · [http.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-778) · [LMX adapter: net.lm2:13317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13317) · [http.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-792) · [LMX adapter: net.lm2:13317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13317)
+Source: [http.c:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2807) · [http.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-778) · [LMX adapter: net.lm2:13316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13316) · [http.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-792) · [LMX adapter: net.lm2:13316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13316)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12625,7 +12625,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_new ( struct event_base * base )
 **Result:** a pointer to a newly initialized evhttp server structure or NULL
 on error
 
-**Call shape [`evhttp_new`](../net.lm2#L15319):**
+**Call shape [`evhttp_new`](../net.lm2#L15318):**
 
 ```lm2
 net.event\libevent\evhttp_new(input_base)
@@ -12640,7 +12640,7 @@ see: evhttp_free()
 
 **C implementation:** [http.c:3860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3860)
 
-Source: [http.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-77) · [LMX adapter: net.lm2:15312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15312) · [http.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-86) · [LMX adapter: net.lm2:15312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15312)
+Source: [http.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-77) · [LMX adapter: net.lm2:15311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15311) · [http.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-86) · [LMX adapter: net.lm2:15311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15311)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12665,7 +12665,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_parse_query ( const char * uri , struct evkeyval
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evhttp_parse_query`](../net.lm2#L10382):**
+**Call shape [`evhttp_parse_query`](../net.lm2#L10381):**
 
 ```lm2
 net.event\libevent\evhttp_parse_query(input_uri input_headers)
@@ -12690,7 +12690,7 @@ evhttp_uri_parse and evhttp_parse_query_str instead.
 
 **C implementation:** [http.c:3486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3486)
 
-Source: [http.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-967) · [LMX adapter: net.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10373) · [http.h:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-987) · [LMX adapter: net.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10373)
+Source: [http.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-967) · [LMX adapter: net.lm2:10372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10372) · [http.h:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-987) · [LMX adapter: net.lm2:10372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10372)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12715,7 +12715,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_parse_query_str ( const char * uri , struct evke
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evhttp_parse_query_str`](../net.lm2#L10390):**
+**Call shape [`evhttp_parse_query_str`](../net.lm2#L10389):**
 
 ```lm2
 net.event\libevent\evhttp_parse_query_str(input_uri input_headers)
@@ -12737,7 +12737,7 @@ The second entry is: key="s", value="some thing"
 
 **C implementation:** [http.c:3491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3491)
 
-Source: [http.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-989) · [LMX adapter: net.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10373) · [http.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1007) · [LMX adapter: net.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10373)
+Source: [http.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-989) · [LMX adapter: net.lm2:10372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10372) · [http.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1007) · [LMX adapter: net.lm2:10372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10372)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12762,7 +12762,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_header ( struct evkeyvalq * headers , con
 
 **Result:** 0 if the header was removed, -1  otherwise.
 
-**Call shape [`evhttp_remove_header`](../net.lm2#L13871):**
+**Call shape [`evhttp_remove_header`](../net.lm2#L13870):**
 
 ```lm2
 net.event\libevent\evhttp_remove_header(input_headers input_key)
@@ -12780,7 +12780,7 @@ see: evhttp_find_header(), evhttp_add_header()
 
 **C implementation:** [http.c:1967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1967)
 
-Source: [http.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1961) · [http.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-866) · [LMX adapter: net.lm2:13862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13862) · [http.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-875) · [LMX adapter: net.lm2:13862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13862)
+Source: [http.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1961) · [http.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-866) · [LMX adapter: net.lm2:13861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13861) · [http.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-875) · [LMX adapter: net.lm2:13861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13861)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12805,7 +12805,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_server_alias ( struct evhttp * http , con
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_remove_server_alias`](../net.lm2#L13362):**
+**Call shape [`evhttp_remove_server_alias`](../net.lm2#L13361):**
 
 ```lm2
 net.event\libevent\evhttp_remove_server_alias(input_http input_alias)
@@ -12820,7 +12820,7 @@ see: evhttp_add_server_alias()
 
 **C implementation:** [http.c:3992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3992)
 
-Source: [http.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-349) · [LMX adapter: net.lm2:13347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13347) · [http.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-357) · [LMX adapter: net.lm2:13347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13347)
+Source: [http.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-349) · [LMX adapter: net.lm2:13346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13346) · [http.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-357) · [LMX adapter: net.lm2:13346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13346)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12845,7 +12845,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_virtual_host ( struct evhttp * http , str
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evhttp_remove_virtual_host`](../net.lm2#L15374):**
+**Call shape [`evhttp_remove_virtual_host`](../net.lm2#L15373):**
 
 ```lm2
 net.event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
@@ -12860,7 +12860,7 @@ see: evhttp_add_virtual_host()
 
 **C implementation:** [http.c:3958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3958)
 
-Source: [http.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-327) · [LMX adapter: net.lm2:15366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15366) · [http.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-336) · [LMX adapter: net.lm2:15366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15366)
+Source: [http.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-327) · [LMX adapter: net.lm2:15365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15365) · [http.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-336) · [LMX adapter: net.lm2:15365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15365)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12882,7 +12882,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_free ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_free`](../net.lm2#L15545):**
+**Call shape [`evhttp_request_free`](../net.lm2#L15544):**
 
 ```lm2
 net.event\libevent\evhttp_request_free(input_req)
@@ -12890,7 +12890,7 @@ net.event\libevent\evhttp_request_free(input_req)
 
 **C implementation:** [http.c:4195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4195)
 
-Source: [http.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-627) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15534) · [http.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-629) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15534)
+Source: [http.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-627) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15533) · [http.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-629) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15533)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12914,7 +12914,7 @@ EVENT2_EXPORT_SYMBOL enum evhttp_cmd_type evhttp_request_get_command ( const str
 
 **Native result:** `enum evhttp_cmd_type`.
 
-**Call shape [`evhttp_request_get_command`](../net.lm2#L14585):**
+**Call shape [`evhttp_request_get_command`](../net.lm2#L14584):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_command(input_req)
@@ -12922,7 +12922,7 @@ net.event\libevent\evhttp_request_get_command(input_req)
 
 **C implementation:** [http.c:4339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4339)
 
-Source: [http.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-823) · [LMX adapter: net.lm2:14579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14579) · [http.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-825) · [LMX adapter: net.lm2:14579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14579)
+Source: [http.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-823) · [LMX adapter: net.lm2:14578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14578) · [http.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-825) · [LMX adapter: net.lm2:14578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14578)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12946,7 +12946,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_request_get_connection ( 
 
 **Native result:** `struct evhttp_connection *`.
 
-**Call shape [`evhttp_request_get_connection`](../net.lm2#L15514):**
+**Call shape [`evhttp_request_get_connection`](../net.lm2#L15513):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_connection(input_req)
@@ -12962,7 +12962,7 @@ evhttp_send_reply_end().
 
 **C implementation:** [http.c:4241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4241)
 
-Source: [http.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-689) · [LMX adapter: net.lm2:15508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15508) · [http.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-696) · [LMX adapter: net.lm2:15508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15508)
+Source: [http.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-689) · [LMX adapter: net.lm2:15507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15507) · [http.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-696) · [LMX adapter: net.lm2:15507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15507)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -12986,7 +12986,7 @@ EVENT2_EXPORT_SYMBOL const struct evhttp_uri * evhttp_request_get_evhttp_uri ( c
 
 **Native result:** `const struct evhttp_uri *`.
 
-**Call shape [`evhttp_request_get_evhttp_uri`](../net.lm2#L14604):**
+**Call shape [`evhttp_request_get_evhttp_uri`](../net.lm2#L14603):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_evhttp_uri(input_req)
@@ -12994,7 +12994,7 @@ net.event\libevent\evhttp_request_get_evhttp_uri(input_req)
 
 **C implementation:** [http.c:4293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4293)
 
-Source: [http.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-820) · [LMX adapter: net.lm2:14598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14598) · [http.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-822) · [LMX adapter: net.lm2:14598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14598)
+Source: [http.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-820) · [LMX adapter: net.lm2:14597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14597) · [http.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-822) · [LMX adapter: net.lm2:14597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14597)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13018,7 +13018,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_host ( struct evhttp_reques
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_request_get_host`](../net.lm2#L15478):**
+**Call shape [`evhttp_request_get_host`](../net.lm2#L15477):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_host(input_req)
@@ -13026,7 +13026,7 @@ net.event\libevent\evhttp_request_get_host(input_req)
 
 **C implementation:** [http.c:4301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4301)
 
-Source: [http.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-844) · [LMX adapter: net.lm2:15470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15470) · [http.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-849) · [LMX adapter: net.lm2:15470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15470)
+Source: [http.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-844) · [LMX adapter: net.lm2:15469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15469) · [http.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-849) · [LMX adapter: net.lm2:15469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15469)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13050,7 +13050,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_input_buffer ( struct 
 
 **Native result:** `struct evbuffer *`.
 
-**Call shape [`evhttp_request_get_input_buffer`](../net.lm2#L15498):**
+**Call shape [`evhttp_request_get_input_buffer`](../net.lm2#L15497):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_input_buffer(input_req)
@@ -13058,7 +13058,7 @@ net.event\libevent\evhttp_request_get_input_buffer(input_req)
 
 **C implementation:** [http.c:4368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4368)
 
-Source: [http.c:4367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4367) · [http.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-838) · [LMX adapter: net.lm2:15492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15492) · [http.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-840) · [LMX adapter: net.lm2:15492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15492)
+Source: [http.c:4367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4367) · [http.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-838) · [LMX adapter: net.lm2:15491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15491) · [http.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-840) · [LMX adapter: net.lm2:15491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15491)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13082,7 +13082,7 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_input_headers ( struc
 
 **Native result:** `struct evkeyvalq *`.
 
-**Call shape [`evhttp_request_get_input_headers`](../net.lm2#L15524):**
+**Call shape [`evhttp_request_get_input_headers`](../net.lm2#L15523):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_input_headers(input_req)
@@ -13090,7 +13090,7 @@ net.event\libevent\evhttp_request_get_input_headers(input_req)
 
 **C implementation:** [http.c:4356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4356)
 
-Source: [http.c:4355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4355) · [http.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-832) · [LMX adapter: net.lm2:15518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15518) · [http.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-834) · [LMX adapter: net.lm2:15518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15518)
+Source: [http.c:4355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4355) · [http.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-832) · [LMX adapter: net.lm2:15517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15517) · [http.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-834) · [LMX adapter: net.lm2:15517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15517)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13114,7 +13114,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_output_buffer ( struct
 
 **Native result:** `struct evbuffer *`.
 
-**Call shape [`evhttp_request_get_output_buffer`](../net.lm2#L15504):**
+**Call shape [`evhttp_request_get_output_buffer`](../net.lm2#L15503):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_output_buffer(input_req)
@@ -13122,7 +13122,7 @@ net.event\libevent\evhttp_request_get_output_buffer(input_req)
 
 **C implementation:** [http.c:4374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4374)
 
-Source: [http.c:4373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4373) · [http.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-841) · [LMX adapter: net.lm2:15492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15492) · [http.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-843) · [LMX adapter: net.lm2:15492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15492)
+Source: [http.c:4373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4373) · [http.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-841) · [LMX adapter: net.lm2:15491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15491) · [http.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-843) · [LMX adapter: net.lm2:15491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15491)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13146,7 +13146,7 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_output_headers ( stru
 
 **Native result:** `struct evkeyvalq *`.
 
-**Call shape [`evhttp_request_get_output_headers`](../net.lm2#L15530):**
+**Call shape [`evhttp_request_get_output_headers`](../net.lm2#L15529):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_output_headers(input_req)
@@ -13154,7 +13154,7 @@ net.event\libevent\evhttp_request_get_output_headers(input_req)
 
 **C implementation:** [http.c:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4362)
 
-Source: [http.c:4361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4361) · [http.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-835) · [LMX adapter: net.lm2:15518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15518) · [http.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-837) · [LMX adapter: net.lm2:15518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15518)
+Source: [http.c:4361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4361) · [http.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-835) · [LMX adapter: net.lm2:15517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15517) · [http.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-837) · [LMX adapter: net.lm2:15517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15517)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13176,7 +13176,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_get_response_code ( const struct evhttp_
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_request_get_response_code`](../net.lm2#L14594):**
+**Call shape [`evhttp_request_get_response_code`](../net.lm2#L14593):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_response_code(input_req)
@@ -13184,7 +13184,7 @@ net.event\libevent\evhttp_request_get_response_code(input_req)
 
 **C implementation:** [http.c:4344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4344)
 
-Source: [http.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-828) · [LMX adapter: net.lm2:14589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14589)
+Source: [http.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-828) · [LMX adapter: net.lm2:14588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14588)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13206,7 +13206,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_response_code_line ( const 
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_request_get_response_code_line`](../net.lm2#L14569):**
+**Call shape [`evhttp_request_get_response_code_line`](../net.lm2#L14568):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_response_code_line(input_req)
@@ -13214,7 +13214,7 @@ net.event\libevent\evhttp_request_get_response_code_line(input_req)
 
 **C implementation:** [http.c:4350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4350)
 
-Source: [http.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-830) · [LMX adapter: net.lm2:14564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14564)
+Source: [http.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-830) · [LMX adapter: net.lm2:14563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14563)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13238,7 +13238,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_uri ( const struct evhttp_r
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_request_get_uri`](../net.lm2#L14575):**
+**Call shape [`evhttp_request_get_uri`](../net.lm2#L14574):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_uri(input_req)
@@ -13253,7 +13253,7 @@ Allows for inspection of the request URI
 
 **C implementation:** [http.c:4286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4286)
 
-Source: [http.c:4281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4281) · [http.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-817) · [LMX adapter: net.lm2:14564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14564) · [http.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-819) · [LMX adapter: net.lm2:14564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14564)
+Source: [http.c:4281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4281) · [http.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-817) · [LMX adapter: net.lm2:14563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14563) · [http.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-819) · [LMX adapter: net.lm2:14563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14563)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13277,7 +13277,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_is_owned ( struct evhttp_request * req )
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_request_is_owned`](../net.lm2#L15488):**
+**Call shape [`evhttp_request_is_owned`](../net.lm2#L15487):**
 
 ```lm2
 net.event\libevent\evhttp_request_is_owned(input_req)
@@ -13298,7 +13298,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [http.c:4235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4235)
 
-Source: [http.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-685) · [LMX adapter: net.lm2:15482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15482) · [http.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-687) · [LMX adapter: net.lm2:15482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15482)
+Source: [http.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-685) · [LMX adapter: net.lm2:15481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15481) · [http.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-687) · [LMX adapter: net.lm2:15481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15481)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13323,7 +13323,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_request * evhttp_request_new ( void ( * cb ) 
 
 **Native result:** `struct evhttp_request *`.
 
-**Call shape [`evhttp_request_new`](../net.lm2#L10463):**
+**Call shape [`evhttp_request_new`](../net.lm2#L10462):**
 
 ```lm2
 net.event\libevent\evhttp_request_new(input_cb input_arg)
@@ -13338,7 +13338,7 @@ Request related functions
 
 **C implementation:** [http.c:4145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4145)
 
-Source: [http.c:4140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4140) · [http.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-539) · [LMX adapter: net.lm2:10454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10454) · [http.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-545) · [LMX adapter: net.lm2:10454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10454)
+Source: [http.c:4140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4140) · [http.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-539) · [LMX adapter: net.lm2:10453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10453) · [http.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-545) · [LMX adapter: net.lm2:10453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10453)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13360,7 +13360,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_own ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_own`](../net.lm2#L15551):**
+**Call shape [`evhttp_request_own`](../net.lm2#L15550):**
 
 ```lm2
 net.event\libevent\evhttp_request_own(input_req)
@@ -13376,7 +13376,7 @@ evhttp_request_free() is explicitly called by the user.
 
 **C implementation:** [http.c:4229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4229)
 
-Source: [http.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-677) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15534) · [http.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-683) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15534)
+Source: [http.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-677) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15533) · [http.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-683) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15533)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13399,7 +13399,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_chunked_cb ( struct evhttp_request 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_set_chunked_cb`](../net.lm2#L13624):**
+**Call shape [`evhttp_request_set_chunked_cb`](../net.lm2#L13623):**
 
 ```lm2
 net.event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
@@ -13407,7 +13407,7 @@ net.event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
 
 **C implementation:** [http.c:4253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4253)
 
-Source: [http.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-548) · [LMX adapter: net.lm2:13615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13615) · [http.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-556) · [LMX adapter: net.lm2:13615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13615) · [http.c:4253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4253)
+Source: [http.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-548) · [LMX adapter: net.lm2:13614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13614) · [http.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-556) · [LMX adapter: net.lm2:13614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13614) · [http.c:4253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4253)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13430,7 +13430,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_error_cb ( struct evhttp_request * 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_set_error_cb`](../net.lm2#L13636):**
+**Call shape [`evhttp_request_set_error_cb`](../net.lm2#L13635):**
 
 ```lm2
 net.event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
@@ -13448,7 +13448,7 @@ error callback is called before the regular callback.
 
 **C implementation:** [http.c:4267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4267)
 
-Source: [http.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-600) · [LMX adapter: net.lm2:13629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13629) · [http.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-608) · [LMX adapter: net.lm2:13629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13629) · [http.c:4267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4267)
+Source: [http.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-600) · [LMX adapter: net.lm2:13628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13628) · [http.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-608) · [LMX adapter: net.lm2:13628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13628) · [http.c:4267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4267)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13471,7 +13471,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_header_cb ( struct evhttp_request *
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_set_header_cb`](../net.lm2#L13649):**
+**Call shape [`evhttp_request_set_header_cb`](../net.lm2#L13648):**
 
 ```lm2
 net.event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
@@ -13479,7 +13479,7 @@ net.event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
 
 **C implementation:** [http.c:4260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4260)
 
-Source: [http.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-559) · [LMX adapter: net.lm2:13641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13641) · [http.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-566) · [LMX adapter: net.lm2:13641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13641) · [http.c:4260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4260)
+Source: [http.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-559) · [LMX adapter: net.lm2:13640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13640) · [http.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-566) · [LMX adapter: net.lm2:13640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13640) · [http.c:4260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4260)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13503,7 +13503,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_on_complete_cb ( struct evhttp_requ
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_set_on_complete_cb`](../net.lm2#L13664):**
+**Call shape [`evhttp_request_set_on_complete_cb`](../net.lm2#L13663):**
 
 ```lm2
 net.event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
@@ -13521,7 +13521,7 @@ request (ex: timing metrics).
 
 **C implementation:** [http.c:4274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4274)
 
-Source: [http.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-611) · [LMX adapter: net.lm2:13654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13654) · [http.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-624) · [LMX adapter: net.lm2:13654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13654)
+Source: [http.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-611) · [LMX adapter: net.lm2:13653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13653) · [http.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-624) · [LMX adapter: net.lm2:13653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13653)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13545,7 +13545,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_error ( struct evhttp_request * req , int 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_error`](../net.lm2#L13692):**
+**Call shape [`evhttp_send_error`](../net.lm2#L13691):**
 
 ```lm2
 net.event\libevent\evhttp_send_error(input_req input_error input_reason)
@@ -13560,7 +13560,7 @@ Returns an error page.
 
 **C implementation:** [http.c:2967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2967)
 
-Source: [http.c:2962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2962) · [http.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-392) · [LMX adapter: net.lm2:13682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13682) · [http.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-401) · [LMX adapter: net.lm2:13682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13682)
+Source: [http.c:2962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2962) · [http.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-392) · [LMX adapter: net.lm2:13681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13681) · [http.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-401) · [LMX adapter: net.lm2:13681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13681)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13585,7 +13585,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply ( struct evhttp_request * req , int 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_reply`](../net.lm2#L13708):**
+**Call shape [`evhttp_send_reply`](../net.lm2#L13707):**
 
 ```lm2
 net.event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
@@ -13603,7 +13603,7 @@ necessary.
 
 **C implementation:** [http.c:3024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3024)
 
-Source: [http.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-404) · [LMX adapter: net.lm2:13697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13697) · [http.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-418) · [LMX adapter: net.lm2:13697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13697)
+Source: [http.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-404) · [LMX adapter: net.lm2:13696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13696) · [http.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-418) · [LMX adapter: net.lm2:13696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13696)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13626,7 +13626,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk ( struct evhttp_request * req 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_reply_chunk`](../net.lm2#L13720):**
+**Call shape [`evhttp_send_reply_chunk`](../net.lm2#L13719):**
 
 ```lm2
 net.event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
@@ -13644,7 +13644,7 @@ if necessary.
 
 **C implementation:** [http.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3087)
 
-Source: [http.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-441) · [LMX adapter: net.lm2:13713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13713) · [http.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-453) · [LMX adapter: net.lm2:13713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13713)
+Source: [http.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-441) · [LMX adapter: net.lm2:13712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13712) · [http.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-453) · [LMX adapter: net.lm2:13712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13712)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13669,7 +13669,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk_with_cb ( struct evhttp_reques
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L13736):**
+**Call shape [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L13735):**
 
 ```lm2
 net.event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
@@ -13687,7 +13687,7 @@ if necessary.
 
 **C implementation:** [http.c:3060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3060)
 
-Source: [http.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-456) · [LMX adapter: net.lm2:13725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13725) · [http.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-470) · [LMX adapter: net.lm2:13725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13725) · [http.c:3060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3060)
+Source: [http.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-456) · [LMX adapter: net.lm2:13724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13724) · [http.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-470) · [LMX adapter: net.lm2:13724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13724) · [http.c:3060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3060)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13709,7 +13709,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_end ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_reply_end`](../net.lm2#L15557):**
+**Call shape [`evhttp_send_reply_end`](../net.lm2#L15556):**
 
 ```lm2
 net.event\libevent\evhttp_send_reply_end(input_req)
@@ -13717,7 +13717,7 @@ net.event\libevent\evhttp_send_reply_end(input_req)
 
 **C implementation:** [http.c:3092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3092)
 
-Source: [http.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-473) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15534) · [http.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-479) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15534)
+Source: [http.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-473) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15533) · [http.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-479) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15533)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13741,7 +13741,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_start ( struct evhttp_request * req 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_reply_start`](../net.lm2#L13678):**
+**Call shape [`evhttp_send_reply_start`](../net.lm2#L13677):**
 
 ```lm2
 net.event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
@@ -13761,7 +13761,7 @@ and complete the reply by calling evhttp_send_reply_end().
 
 **C implementation:** [http.c:3033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3033)
 
-Source: [http.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-423) · [LMX adapter: net.lm2:13669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13669) · [http.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-438) · [LMX adapter: net.lm2:13669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13669)
+Source: [http.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-423) · [LMX adapter: net.lm2:13668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13668) · [http.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-438) · [LMX adapter: net.lm2:13668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13668)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13784,7 +13784,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_allowed_methods ( struct evhttp * http , ev
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_allowed_methods`](../net.lm2#L13476):**
+**Call shape [`evhttp_set_allowed_methods`](../net.lm2#L13475):**
 
 ```lm2
 net.event\libevent\evhttp_set_allowed_methods(input_http input_methods)
@@ -13801,7 +13801,7 @@ By default this includes the following methods: GET, POST, HEAD, PUT, DELETE
 
 **C implementation:** [http.c:4070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4070)
 
-Source: [http.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-237) · [LMX adapter: net.lm2:13469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13469) · [http.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-249) · [LMX adapter: net.lm2:13469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13469)
+Source: [http.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-237) · [LMX adapter: net.lm2:13468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13468) · [http.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-249) · [LMX adapter: net.lm2:13468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13468)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13825,7 +13825,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_bevcb ( struct evhttp * http , struct buffe
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_bevcb`](../net.lm2#L13491):**
+**Call shape [`evhttp_set_bevcb`](../net.lm2#L13490):**
 
 ```lm2
 net.event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
@@ -13844,7 +13844,7 @@ New bufferevents must be allocated with no fd set on them.
 
 **C implementation:** [http.c:4133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4133)
 
-Source: [http.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-283) · [LMX adapter: net.lm2:13481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13481) · [http.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-298) · [LMX adapter: net.lm2:13481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13481)
+Source: [http.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-283) · [LMX adapter: net.lm2:13480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13480) · [http.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-298) · [LMX adapter: net.lm2:13480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13480)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13871,7 +13871,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_cb ( struct evhttp * http , const char * pat
 
 **Result:** 0 on success, -1 if the callback existed already, -2 on failure
 
-**Call shape [`evhttp_set_cb`](../net.lm2#L13424):**
+**Call shape [`evhttp_set_cb`](../net.lm2#L13423):**
 
 ```lm2
 net.event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
@@ -13879,7 +13879,7 @@ net.event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
 
 **C implementation:** [http.c:4076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4076)
 
-Source: [http.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-251) · [LMX adapter: net.lm2:13410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13410) · [http.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-261) · [LMX adapter: net.lm2:13410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13410)
+Source: [http.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-251) · [LMX adapter: net.lm2:13409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13409) · [http.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-261) · [LMX adapter: net.lm2:13409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13409)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13902,7 +13902,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_default_content_type ( struct evhttp * http
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_default_content_type`](../net.lm2#L13374):**
+**Call shape [`evhttp_set_default_content_type`](../net.lm2#L13373):**
 
 ```lm2
 net.event\libevent\evhttp_set_default_content_type(input_http input_content_type)
@@ -13910,7 +13910,7 @@ net.event\libevent\evhttp_set_default_content_type(input_http input_content_type
 
 **C implementation:** [http.c:4064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4064)
 
-Source: [http.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-225) · [LMX adapter: net.lm2:13366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13366) · [http.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-234) · [LMX adapter: net.lm2:13366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13366)
+Source: [http.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-225) · [LMX adapter: net.lm2:13365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13365) · [http.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-234) · [LMX adapter: net.lm2:13365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13365)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13936,7 +13936,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_flags ( struct evhttp * http , int flags )
 **Result:** 0 on success, otherwise non zero (for example if flag doesn't
 supported).
 
-**Call shape [`evhttp_set_flags`](../net.lm2#L13546):**
+**Call shape [`evhttp_set_flags`](../net.lm2#L13545):**
 
 ```lm2
 net.event\libevent\evhttp_set_flags(input_http input_flags)
@@ -13951,7 +13951,7 @@ see: EVHTTP_SERVER_*
 
 **C implementation:** [http.c:4031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4031)
 
-Source: [http.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-380) · [LMX adapter: net.lm2:13537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13537) · [http.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-388) · [LMX adapter: net.lm2:13537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13537)
+Source: [http.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-380) · [LMX adapter: net.lm2:13536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13536) · [http.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-388) · [LMX adapter: net.lm2:13536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13536)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -13975,7 +13975,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_gencb ( struct evhttp * http , void ( * cb 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_gencb`](../net.lm2#L13505):**
+**Call shape [`evhttp_set_gencb`](../net.lm2#L13504):**
 
 ```lm2
 net.event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
@@ -13992,7 +13992,7 @@ specifically configured with evhttp_set_cb().
 
 **C implementation:** [http.c:4125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4125)
 
-Source: [http.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-268) · [LMX adapter: net.lm2:13496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13496) · [http.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-280) · [LMX adapter: net.lm2:13496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13496)
+Source: [http.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-268) · [LMX adapter: net.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13495) · [http.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-280) · [LMX adapter: net.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13495)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14015,7 +14015,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_s
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_max_body_size`](../net.lm2#L13453):**
+**Call shape [`evhttp_set_max_body_size`](../net.lm2#L13452):**
 
 ```lm2
 net.event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
@@ -14036,7 +14036,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [http.c:4055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4055)
 
-Source: [http.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-221) · [LMX adapter: net.lm2:13446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13446) · [http.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-223) · [LMX adapter: net.lm2:13446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13446)
+Source: [http.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-221) · [LMX adapter: net.lm2:13445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13445) · [http.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-223) · [LMX adapter: net.lm2:13445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13445)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14059,7 +14059,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , e
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_max_headers_size`](../net.lm2#L13464):**
+**Call shape [`evhttp_set_max_headers_size`](../net.lm2#L13463):**
 
 ```lm2
 net.event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
@@ -14080,7 +14080,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [http.c:4046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4046)
 
-Source: [http.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-218) · [LMX adapter: net.lm2:13457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13457) · [http.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-220) · [LMX adapter: net.lm2:13457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13457)
+Source: [http.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-218) · [LMX adapter: net.lm2:13456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13456) · [http.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-220) · [LMX adapter: net.lm2:13456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13456)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14103,7 +14103,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout ( struct evhttp * http , int timeou
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_timeout`](../net.lm2#L13557):**
+**Call shape [`evhttp_set_timeout`](../net.lm2#L13556):**
 
 ```lm2
 net.event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
@@ -14111,7 +14111,7 @@ net.event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
 
 **C implementation:** [http.c:4009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4009)
 
-Source: [http.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-359) · [LMX adapter: net.lm2:13550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13550) · [http.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-366) · [LMX adapter: net.lm2:13550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13550)
+Source: [http.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-359) · [LMX adapter: net.lm2:13549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13549) · [http.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-366) · [LMX adapter: net.lm2:13549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13549)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14134,7 +14134,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout_tv ( struct evhttp * http , const s
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_timeout_tv`](../net.lm2#L13569):**
+**Call shape [`evhttp_set_timeout_tv`](../net.lm2#L13568):**
 
 ```lm2
 net.event\libevent\evhttp_set_timeout_tv(input_http input_tv)
@@ -14142,7 +14142,7 @@ net.event\libevent\evhttp_set_timeout_tv(input_http input_tv)
 
 **C implementation:** [http.c:4022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4022)
 
-Source: [http.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-368) · [LMX adapter: net.lm2:13562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13562) · [http.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-375) · [LMX adapter: net.lm2:13562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13562)
+Source: [http.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-368) · [LMX adapter: net.lm2:13561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13561) · [http.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-375) · [LMX adapter: net.lm2:13561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13561)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14168,7 +14168,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_start ( const char * address , ev_ui
 **Result:** a pointer to a newly initialized evhttp server structure
 or NULL on error
 
-**Call shape [`evhttp_start`](../net.lm2#L10296):**
+**Call shape [`evhttp_start`](../net.lm2#L10295):**
 
 ```lm2
 net.event\libevent\evhttp_start(input_address input_port)
@@ -14185,7 +14185,7 @@ deprecated: It does not allow an event base to be specified
 
 **C implementation:** [http.c:3877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3877)
 
-Source: [http.c:3872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3872) · [http_compat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-52) · [LMX adapter: net.lm2:10287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10287) · [http_compat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-63) · [LMX adapter: net.lm2:10287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10287)
+Source: [http.c:3872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3872) · [http_compat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-52) · [LMX adapter: net.lm2:10286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10286) · [http_compat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-63) · [LMX adapter: net.lm2:10286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10286)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14207,7 +14207,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_free ( struct evhttp_uri * uri )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_uri_free`](../net.lm2#L15567):**
+**Call shape [`evhttp_uri_free`](../net.lm2#L15566):**
 
 ```lm2
 net.event\libevent\evhttp_uri_free(input_uri)
@@ -14222,7 +14222,7 @@ see: evhttp_uri_parse()
 
 **C implementation:** [http.c:5093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5093)
 
-Source: [http.h:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1162) · [LMX adapter: net.lm2:15562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15562) · [http.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1170) · [LMX adapter: net.lm2:15562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15562)
+Source: [http.h:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1162) · [LMX adapter: net.lm2:15561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15561) · [http.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1170) · [LMX adapter: net.lm2:15561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15561)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14246,7 +14246,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_fragment ( const struct evhttp_
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_fragment`](../net.lm2#L14615):**
+**Call shape [`evhttp_uri_get_fragment`](../net.lm2#L14614):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_fragment(input_uri)
@@ -14254,7 +14254,7 @@ net.event\libevent\evhttp_uri_get_fragment(input_uri)
 
 **C implementation:** [http.c:5206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5206)
 
-Source: [http.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1070) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609) · [http.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1073) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609)
+Source: [http.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1070) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608) · [http.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1073) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14278,7 +14278,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_host ( const struct evhttp_uri 
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_host`](../net.lm2#L14623):**
+**Call shape [`evhttp_uri_get_host`](../net.lm2#L14622):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_host(input_uri)
@@ -14297,7 +14297,7 @@ has a host of "".
 
 **C implementation:** [http.c:5186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5186)
 
-Source: [http.h:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1046) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609) · [http.h:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1059) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609)
+Source: [http.h:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1046) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608) · [http.h:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1059) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14321,7 +14321,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_path ( const struct evhttp_uri 
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_path`](../net.lm2#L14629):**
+**Call shape [`evhttp_uri_get_path`](../net.lm2#L14628):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_path(input_uri)
@@ -14329,7 +14329,7 @@ net.event\libevent\evhttp_uri_get_path(input_uri)
 
 **C implementation:** [http.c:5196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5196)
 
-Source: [http.h:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1063) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609) · [http.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1065) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609)
+Source: [http.h:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1063) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608) · [http.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1065) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14353,7 +14353,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_get_port ( const struct evhttp_uri * uri )
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_get_port`](../net.lm2#L14658):**
+**Call shape [`evhttp_uri_get_port`](../net.lm2#L14657):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_port(input_uri)
@@ -14361,7 +14361,7 @@ net.event\libevent\evhttp_uri_get_port(input_uri)
 
 **C implementation:** [http.c:5191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5191)
 
-Source: [http.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1060) · [LMX adapter: net.lm2:14652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14652) · [http.h:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1062) · [LMX adapter: net.lm2:14652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14652)
+Source: [http.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1060) · [LMX adapter: net.lm2:14651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14651) · [http.h:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1062) · [LMX adapter: net.lm2:14651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14651)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14385,7 +14385,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_query ( const struct evhttp_uri
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_query`](../net.lm2#L14635):**
+**Call shape [`evhttp_uri_get_query`](../net.lm2#L14634):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_query(input_uri)
@@ -14393,7 +14393,7 @@ net.event\libevent\evhttp_uri_get_query(input_uri)
 
 **C implementation:** [http.c:5201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5201)
 
-Source: [http.h:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1066) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609) · [http.h:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1069) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609)
+Source: [http.h:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1066) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608) · [http.h:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1069) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14417,7 +14417,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_scheme ( const struct evhttp_ur
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_scheme`](../net.lm2#L14642):**
+**Call shape [`evhttp_uri_get_scheme`](../net.lm2#L14641):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_scheme(input_uri)
@@ -14425,7 +14425,7 @@ net.event\libevent\evhttp_uri_get_scheme(input_uri)
 
 **C implementation:** [http.c:5176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5176)
 
-Source: [http.h:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1036) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609) · [http.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1039) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609)
+Source: [http.h:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1036) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608) · [http.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1039) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14449,7 +14449,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_userinfo ( const struct evhttp_
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_userinfo`](../net.lm2#L14648):**
+**Call shape [`evhttp_uri_get_userinfo`](../net.lm2#L14647):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_userinfo(input_uri)
@@ -14457,7 +14457,7 @@ net.event\libevent\evhttp_uri_get_userinfo(input_uri)
 
 **C implementation:** [http.c:5181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5181)
 
-Source: [http.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1040) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609) · [http.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1045) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14609)
+Source: [http.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1040) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608) · [http.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1045) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14608)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14483,7 +14483,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uri_join ( struct evhttp_uri * uri , char * b
 
 **Result:** an joined uri as string or NULL on error
 
-**Call shape [`evhttp_uri_join`](../net.lm2#L13845):**
+**Call shape [`evhttp_uri_join`](../net.lm2#L13844):**
 
 ```lm2
 net.event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
@@ -14502,7 +14502,7 @@ see: evhttp_uri_parse()
 
 **C implementation:** [http.c:5112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5112)
 
-Source: [http.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1172) · [LMX adapter: net.lm2:13834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13834) · [http.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1186) · [LMX adapter: net.lm2:13834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13834)
+Source: [http.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1172) · [LMX adapter: net.lm2:13833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13833) · [http.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1186) · [LMX adapter: net.lm2:13833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13833)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14524,7 +14524,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_new ( void )
 
 **Native result:** `struct evhttp_uri *`.
 
-**Call shape [`evhttp_uri_new`](../net.lm2#L14330):**
+**Call shape [`evhttp_uri_new`](../net.lm2#L14329):**
 
 ```lm2
 net.event\libevent\evhttp_uri_new()
@@ -14532,7 +14532,7 @@ net.event\libevent\evhttp_uri_new()
 
 **C implementation:** [http.c:4656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4656)
 
-Source: [http.h:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1023) · [LMX adapter: net.lm2:14324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14324) · [http.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1027) · [LMX adapter: net.lm2:14324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14324)
+Source: [http.h:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1023) · [LMX adapter: net.lm2:14323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14323) · [http.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1027) · [LMX adapter: net.lm2:14323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14323)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14556,7 +14556,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse ( const char * source_
 
 **Native result:** `struct evhttp_uri *`.
 
-**Call shape [`evhttp_uri_parse`](../net.lm2#L9974):**
+**Call shape [`evhttp_uri_parse`](../net.lm2#L9973):**
 
 ```lm2
 net.event\libevent\evhttp_uri_parse(input_source_uri)
@@ -14564,7 +14564,7 @@ net.event\libevent\evhttp_uri_parse(input_source_uri)
 
 **C implementation:** [http.c:4929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4929)
 
-Source: [http.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1158) · [LMX adapter: net.lm2:9968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9968) · [http.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1160) · [LMX adapter: net.lm2:9968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9968)
+Source: [http.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1158) · [LMX adapter: net.lm2:9967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9967) · [http.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1160) · [LMX adapter: net.lm2:9967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9967)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14589,7 +14589,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse_with_flags ( const cha
 
 **Result:** uri container to hold parsed data, or NULL if there is error
 
-**Call shape [`evhttp_uri_parse_with_flags`](../net.lm2#L10435):**
+**Call shape [`evhttp_uri_parse_with_flags`](../net.lm2#L10434):**
 
 ```lm2
 net.event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
@@ -14629,7 +14629,7 @@ see: evhttp_uri_free()
 
 **C implementation:** [http.c:4935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4935)
 
-Source: [http.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1106) · [LMX adapter: net.lm2:10426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10426) · [http.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1141) · [LMX adapter: net.lm2:10426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10426)
+Source: [http.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1106) · [LMX adapter: net.lm2:10425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10425) · [http.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1141) · [LMX adapter: net.lm2:10425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10425)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14652,7 +14652,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsig
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_uri_set_flags`](../net.lm2#L13857):**
+**Call shape [`evhttp_uri_set_flags`](../net.lm2#L13856):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_flags(input_uri input_flags)
@@ -14660,7 +14660,7 @@ net.event\libevent\evhttp_uri_set_flags(input_uri input_flags)
 
 **C implementation:** [http.c:4665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4665)
 
-Source: [http.h:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1029) · [LMX adapter: net.lm2:13850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13850) · [http.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1034) · [LMX adapter: net.lm2:13850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13850)
+Source: [http.h:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1029) · [LMX adapter: net.lm2:13849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13849) · [http.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1034) · [LMX adapter: net.lm2:13849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13849)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14685,7 +14685,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_fragment ( struct evhttp_uri * uri , con
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_fragment`](../net.lm2#L13750):**
+**Call shape [`evhttp_uri_set_fragment`](../net.lm2#L13749):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
@@ -14693,7 +14693,7 @@ net.event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
 
 **C implementation:** [http.c:5286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5286)
 
-Source: [http.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1100) · [LMX adapter: net.lm2:13741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13741) · [http.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1104) · [LMX adapter: net.lm2:13741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13741)
+Source: [http.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1100) · [LMX adapter: net.lm2:13740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13740) · [http.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1104) · [LMX adapter: net.lm2:13740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13740)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14718,7 +14718,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_host ( struct evhttp_uri * uri , const c
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_host`](../net.lm2#L13763):**
+**Call shape [`evhttp_uri_set_host`](../net.lm2#L13762):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_host(input_uri input_host)
@@ -14726,7 +14726,7 @@ net.event\libevent\evhttp_uri_set_host(input_uri input_host)
 
 **C implementation:** [http.c:5242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5242)
 
-Source: [http.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1083) · [LMX adapter: net.lm2:13754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13754) · [http.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1086) · [LMX adapter: net.lm2:13754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13754)
+Source: [http.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1083) · [LMX adapter: net.lm2:13753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13753) · [http.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1086) · [LMX adapter: net.lm2:13753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13753)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14751,7 +14751,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_path ( struct evhttp_uri * uri , const c
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_path`](../net.lm2#L13776):**
+**Call shape [`evhttp_uri_set_path`](../net.lm2#L13775):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_path(input_uri input_path)
@@ -14759,7 +14759,7 @@ net.event\libevent\evhttp_uri_set_path(input_uri input_path)
 
 **C implementation:** [http.c:5269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5269)
 
-Source: [http.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1091) · [LMX adapter: net.lm2:13767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13767) · [http.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1094) · [LMX adapter: net.lm2:13767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13767)
+Source: [http.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1091) · [LMX adapter: net.lm2:13766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13766) · [http.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1094) · [LMX adapter: net.lm2:13766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13766)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14784,7 +14784,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_port ( struct evhttp_uri * uri , int por
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_port`](../net.lm2#L13829):**
+**Call shape [`evhttp_uri_set_port`](../net.lm2#L13828):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_port(input_uri input_port)
@@ -14792,7 +14792,7 @@ net.event\libevent\evhttp_uri_set_port(input_uri input_port)
 
 **C implementation:** [http.c:5258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5258)
 
-Source: [http.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1087) · [LMX adapter: net.lm2:13820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13820) · [http.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1090) · [LMX adapter: net.lm2:13820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13820)
+Source: [http.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1087) · [LMX adapter: net.lm2:13819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13819) · [http.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1090) · [LMX adapter: net.lm2:13819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13819)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14817,7 +14817,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_query ( struct evhttp_uri * uri , const 
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_query`](../net.lm2#L13789):**
+**Call shape [`evhttp_uri_set_query`](../net.lm2#L13788):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_query(input_uri input_query)
@@ -14825,7 +14825,7 @@ net.event\libevent\evhttp_uri_set_query(input_uri input_query)
 
 **C implementation:** [http.c:5278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5278)
 
-Source: [http.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1095) · [LMX adapter: net.lm2:13780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13780) · [http.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1099) · [LMX adapter: net.lm2:13780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13780)
+Source: [http.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1095) · [LMX adapter: net.lm2:13779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13779) · [http.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1099) · [LMX adapter: net.lm2:13779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13779)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14850,7 +14850,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_scheme ( struct evhttp_uri * uri , const
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_scheme`](../net.lm2#L13802):**
+**Call shape [`evhttp_uri_set_scheme`](../net.lm2#L13801):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
@@ -14858,7 +14858,7 @@ net.event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
 
 **C implementation:** [http.c:5225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5225)
 
-Source: [http.h:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1075) · [LMX adapter: net.lm2:13793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13793) · [http.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1078) · [LMX adapter: net.lm2:13793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13793)
+Source: [http.h:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1075) · [LMX adapter: net.lm2:13792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13792) · [http.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1078) · [LMX adapter: net.lm2:13792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13792)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14883,7 +14883,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_userinfo ( struct evhttp_uri * uri , con
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_userinfo`](../net.lm2#L13815):**
+**Call shape [`evhttp_uri_set_userinfo`](../net.lm2#L13814):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
@@ -14891,7 +14891,7 @@ net.event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
 
 **C implementation:** [http.c:5234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5234)
 
-Source: [http.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1079) · [LMX adapter: net.lm2:13806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13806) · [http.h:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1082) · [LMX adapter: net.lm2:13806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13806)
+Source: [http.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1079) · [LMX adapter: net.lm2:13805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13805) · [http.h:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1082) · [LMX adapter: net.lm2:13805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13805)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14917,7 +14917,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uridecode ( const char * uri , int decode_plu
 
 **Result:** a newly allocated unencoded URI or NULL on failure
 
-**Call shape [`evhttp_uridecode`](../net.lm2#L10353):**
+**Call shape [`evhttp_uridecode`](../net.lm2#L10352):**
 
 ```lm2
 net.event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
@@ -14936,7 +14936,7 @@ The returned string must be freed by the caller.
 
 **C implementation:** [http.c:3388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3388)
 
-Source: [http.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-948) · [LMX adapter: net.lm2:10342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10342) · [http.h:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-964) · [LMX adapter: net.lm2:10342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10342)
+Source: [http.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-948) · [LMX adapter: net.lm2:10341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10341) · [http.h:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-964) · [LMX adapter: net.lm2:10341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10341)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -14962,7 +14962,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uriencode ( const char * str , ev_ssize_t siz
 
 **Result:** a newly allocate URI-encoded string, or NULL on failure.
 
-**Call shape [`evhttp_uriencode`](../net.lm2#L10282):**
+**Call shape [`evhttp_uriencode`](../net.lm2#L10281):**
 
 ```lm2
 net.event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
@@ -14980,7 +14980,7 @@ The returned string must be freed by the caller.
 
 **C implementation:** [http.c:3276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3276)
 
-Source: [http.c:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3271) · [http.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-914) · [LMX adapter: net.lm2:10270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10270) · [http.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-929) · [LMX adapter: net.lm2:10270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10270)
+Source: [http.c:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3271) · [http.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-914) · [LMX adapter: net.lm2:10269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10269) · [http.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-929) · [LMX adapter: net.lm2:10269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10269)
 
 [Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
@@ -15007,7 +15007,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_add_hook ( void * vbase , enum EVRPC_HOOK_TYPE
 
 **Result:** a handle to the hook so it can be removed later
 
-**Call shape [`evrpc_add_hook`](../net.lm2#L10669):**
+**Call shape [`evrpc_add_hook`](../net.lm2#L10668):**
 
 ```lm2
 net.event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
@@ -15029,7 +15029,7 @@ see: evrpc_remove_hook()
 
 **C implementation:** [evrpc.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-120)
 
-Source: [rpc.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-496) · [LMX adapter: net.lm2:10655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10655) · [rpc.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-513) · [LMX adapter: net.lm2:10655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10655)
+Source: [rpc.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-496) · [LMX adapter: net.lm2:10654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10654) · [rpc.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-513) · [LMX adapter: net.lm2:10654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10654)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15051,7 +15051,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_free ( struct evrpc_base * base )
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_free`](../net.lm2#L15587):**
+**Call shape [`evrpc_free`](../net.lm2#L15586):**
 
 ```lm2
 net.event\libevent\evrpc_free(input_base)
@@ -15081,7 +15081,7 @@ see: evrpc_init
 
 **C implementation:** [evrpc.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-93)
 
-Source: [rpc.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-303) · [LMX adapter: net.lm2:15582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15582) · [rpc.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-312) · [LMX adapter: net.lm2:15582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15582)
+Source: [rpc.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-303) · [LMX adapter: net.lm2:15581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15581) · [rpc.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-312) · [LMX adapter: net.lm2:15581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15581)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15103,7 +15103,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_reply ( struct evrpc_req_generic * req )
 
 **Native result:** `void *`.
 
-**Call shape [`evrpc_get_reply`](../net.lm2#L15607):**
+**Call shape [`evrpc_get_reply`](../net.lm2#L15606):**
 
 ```lm2
 net.event\libevent\evrpc_get_reply(input_req)
@@ -15111,7 +15111,7 @@ net.event\libevent\evrpc_get_reply(input_req)
 
 **C implementation:** [evrpc.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-468)
 
-Source: [rpc.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-273) · [LMX adapter: net.lm2:15602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15602)
+Source: [rpc.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-273) · [LMX adapter: net.lm2:15601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15601)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15135,7 +15135,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_request ( struct evrpc_req_generic * req )
 
 **Native result:** `void *`.
 
-**Call shape [`evrpc_get_request`](../net.lm2#L15613):**
+**Call shape [`evrpc_get_request`](../net.lm2#L15612):**
 
 ```lm2
 net.event\libevent\evrpc_get_request(input_req)
@@ -15143,7 +15143,7 @@ net.event\libevent\evrpc_get_request(input_req)
 
 **C implementation:** [evrpc.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-462)
 
-Source: [rpc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-269) · [LMX adapter: net.lm2:15602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15602) · [rpc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-271) · [LMX adapter: net.lm2:15602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15602)
+Source: [rpc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-269) · [LMX adapter: net.lm2:15601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15601) · [rpc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-271) · [LMX adapter: net.lm2:15601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15601)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15168,7 +15168,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_hook_add_meta ( void * ctx , const char * key , 
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_hook_add_meta`](../net.lm2#L10632):**
+**Call shape [`evrpc_hook_add_meta`](../net.lm2#L10631):**
 
 ```lm2
 net.event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
@@ -15187,7 +15187,7 @@ Adds meta data
 
 **C implementation:** [evrpc.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1029)
 
-Source: [evrpc.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1027) · [rpc.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-539) · [LMX adapter: net.lm2:10621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10621) · [rpc.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-551) · [LMX adapter: net.lm2:10621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10621)
+Source: [evrpc.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1027) · [rpc.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-539) · [LMX adapter: net.lm2:10620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10620) · [rpc.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-551) · [LMX adapter: net.lm2:10620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10620)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15214,7 +15214,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_hook_find_meta ( void * ctx , const char * key , 
 
 **Result:** 0 on success or -1 on failure
 
-**Call shape [`evrpc_hook_find_meta`](../net.lm2#L10650):**
+**Call shape [`evrpc_hook_find_meta`](../net.lm2#L10649):**
 
 ```lm2
 net.event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
@@ -15230,7 +15230,7 @@ request by a previous hook.
 
 **C implementation:** [evrpc.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1052)
 
-Source: [rpc.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-554) · [LMX adapter: net.lm2:10637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10637) · [rpc.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-565) · [LMX adapter: net.lm2:10637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10637)
+Source: [rpc.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-554) · [LMX adapter: net.lm2:10636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10636) · [rpc.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-565) · [LMX adapter: net.lm2:10636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10636)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15255,7 +15255,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evrpc_hook_get_connection ( void
 **Result:** a pointer to the evhttp_connection object or NULL if an error
 occurred
 
-**Call shape [`evrpc_hook_get_connection`](../net.lm2#L14404):**
+**Call shape [`evrpc_hook_get_connection`](../net.lm2#L14403):**
 
 ```lm2
 net.event\libevent\evrpc_hook_get_connection(input_ctx)
@@ -15275,7 +15275,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [evrpc.c:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1072)
 
-Source: [rpc.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-568) · [LMX adapter: net.lm2:14397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14397) · [rpc.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-576) · [LMX adapter: net.lm2:14397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14397)
+Source: [rpc.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-568) · [LMX adapter: net.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14396) · [rpc.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-576) · [LMX adapter: net.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14396)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15299,7 +15299,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_base * evrpc_init ( struct evhttp * server )
 
 **Result:** a newly allocated evrpc_base struct or NULL if an error occurred
 
-**Call shape [`evrpc_init`](../net.lm2#L15385):**
+**Call shape [`evrpc_init`](../net.lm2#L15384):**
 
 ```lm2
 net.event\libevent\evrpc_init(input_server)
@@ -15326,7 +15326,7 @@ see: evrpc_free()
 
 **C implementation:** [evrpc.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-72)
 
-Source: [rpc.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-294) · [LMX adapter: net.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15378) · [rpc.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-301) · [LMX adapter: net.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15378)
+Source: [rpc.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-294) · [LMX adapter: net.lm2:15377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15377) · [rpc.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-301) · [LMX adapter: net.lm2:15377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15377)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15350,7 +15350,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_make_request ( struct evrpc_request_wrapper * ctx
 
 **Result:** 0 on success, -1 otherwise.
 
-**Call shape [`evrpc_make_request`](../net.lm2#L15634):**
+**Call shape [`evrpc_make_request`](../net.lm2#L15633):**
 
 ```lm2
 net.event\libevent\evrpc_make_request(input_ctx)
@@ -15380,7 +15380,7 @@ see: EVRPC_MAKE_REQUEST(), EVRPC_MAKE_CTX()
 
 **C implementation:** [evrpc.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-800)
 
-Source: [rpc.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-390) · [LMX adapter: net.lm2:15627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15627) · [rpc.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-402) · [LMX adapter: net.lm2:15627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15627)
+Source: [rpc.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-390) · [LMX adapter: net.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15626) · [rpc.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-402) · [LMX adapter: net.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15626)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15412,7 +15412,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_request_wrapper * evrpc_make_request_ctx ( str
 
 **Native result:** `struct evrpc_request_wrapper *`.
 
-**Call shape [`evrpc_make_request_ctx`](../net.lm2#L14002):**
+**Call shape [`evrpc_make_request_ctx`](../net.lm2#L14001):**
 
 ```lm2
 net.event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
@@ -15420,7 +15420,7 @@ net.event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply i
 
 **C implementation:** [evrpc.c:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-823)
 
-Source: [rpc.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-194) · [LMX adapter: net.lm2:13978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13978) · [rpc.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-196) · [LMX adapter: net.lm2:13978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13978)
+Source: [rpc.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-194) · [LMX adapter: net.lm2:13977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13977) · [rpc.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-196) · [LMX adapter: net.lm2:13977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13977)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15443,7 +15443,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_add_connection ( struct evrpc_pool * pool ,
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_pool_add_connection`](../net.lm2#L14043):**
+**Call shape [`evrpc_pool_add_connection`](../net.lm2#L14042):**
 
 ```lm2
 net.event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
@@ -15461,7 +15461,7 @@ may use any available connection.
 
 **C implementation:** [evrpc.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-580)
 
-Source: [evrpc.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-574) · [rpc.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-425) · [LMX adapter: net.lm2:14036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14036) · [rpc.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-434) · [LMX adapter: net.lm2:14036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14036)
+Source: [evrpc.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-574) · [rpc.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-425) · [LMX adapter: net.lm2:14035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14035) · [rpc.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-434) · [LMX adapter: net.lm2:14035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14035)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15483,7 +15483,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_free ( struct evrpc_pool * pool )
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_pool_free`](../net.lm2#L15597):**
+**Call shape [`evrpc_pool_free`](../net.lm2#L15596):**
 
 ```lm2
 net.event\libevent\evrpc_pool_free(input_pool)
@@ -15498,7 +15498,7 @@ see: evrpc_pool_new()
 
 **C implementation:** [evrpc.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-538)
 
-Source: [rpc.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-417) · [LMX adapter: net.lm2:15592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15592) · [rpc.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-423) · [LMX adapter: net.lm2:15592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15592)
+Source: [rpc.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-417) · [LMX adapter: net.lm2:15591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15591) · [rpc.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-423) · [LMX adapter: net.lm2:15591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15591)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15523,7 +15523,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_pool_new ( struct event_base * ba
 **Result:** a newly allocated struct evrpc_pool object or NULL if an error
 occurred
 
-**Call shape [`evrpc_pool_new`](../net.lm2#L15331):**
+**Call shape [`evrpc_pool_new`](../net.lm2#L15330):**
 
 ```lm2
 net.event\libevent\evrpc_pool_new(input_base)
@@ -15541,7 +15541,7 @@ see: evrpc_pool_free()
 
 **C implementation:** [evrpc.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-508)
 
-Source: [rpc.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-404) · [LMX adapter: net.lm2:15323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15323) · [rpc.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-416) · [LMX adapter: net.lm2:15323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15323)
+Source: [rpc.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-404) · [LMX adapter: net.lm2:15322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15322) · [rpc.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-416) · [LMX adapter: net.lm2:15322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15322)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15564,7 +15564,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_remove_connection ( struct evrpc_pool * poo
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_pool_remove_connection`](../net.lm2#L14050):**
+**Call shape [`evrpc_pool_remove_connection`](../net.lm2#L14049):**
 
 ```lm2
 net.event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
@@ -15579,7 +15579,7 @@ The connection object must have been newly created.
 
 **C implementation:** [evrpc.c:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-613)
 
-Source: [rpc.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-437) · [LMX adapter: net.lm2:14036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14036) · [rpc.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-446) · [LMX adapter: net.lm2:14036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14036)
+Source: [rpc.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-437) · [LMX adapter: net.lm2:14035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14035) · [rpc.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-446) · [LMX adapter: net.lm2:14035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14035)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15602,7 +15602,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_set_timeout ( struct evrpc_pool * pool , in
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_pool_set_timeout`](../net.lm2#L13973):**
+**Call shape [`evrpc_pool_set_timeout`](../net.lm2#L13972):**
 
 ```lm2
 net.event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
@@ -15633,7 +15633,7 @@ for the connection itself.
 
 **C implementation:** [evrpc.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-620)
 
-Source: [rpc.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-449) · [LMX adapter: net.lm2:13963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13963) · [rpc.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-465) · [LMX adapter: net.lm2:13963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13963)
+Source: [rpc.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-449) · [LMX adapter: net.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13962) · [rpc.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-465) · [LMX adapter: net.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13962)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15669,7 +15669,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_register_generic ( struct evrpc_base * base , con
 
 **Native result:** `int`.
 
-**Call shape [`evrpc_register_generic`](../net.lm2#L13939):**
+**Call shape [`evrpc_register_generic`](../net.lm2#L13938):**
 
 ```lm2
 net.event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
@@ -15686,7 +15686,7 @@ see: EVRPC_REGISTER()
 
 **C implementation:** [evrpc.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1132)
 
-Source: [rpc.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-595) · [LMX adapter: net.lm2:13905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13905) · [rpc.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-603) · [LMX adapter: net.lm2:13905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13905)
+Source: [rpc.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-595) · [LMX adapter: net.lm2:13904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13904) · [rpc.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-603) · [LMX adapter: net.lm2:13904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13904)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15713,7 +15713,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_register_rpc ( struct evrpc_base * , struct evrpc
 
 **Native result:** `int`.
 
-**Call shape [`evrpc_register_rpc`](../net.lm2#L13958):**
+**Call shape [`evrpc_register_rpc`](../net.lm2#L13957):**
 
 ```lm2
 net.event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -15730,7 +15730,7 @@ see: EVRPC_REGISTER()
 
 **C implementation:** [evrpc.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-228)
 
-Source: [rpc.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-341) · [LMX adapter: net.lm2:13944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13944) · [rpc.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-349) · [LMX adapter: net.lm2:13944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13944) · [evrpc.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-228)
+Source: [rpc.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-341) · [LMX adapter: net.lm2:13943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13943) · [rpc.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-349) · [LMX adapter: net.lm2:13943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13943) · [evrpc.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-228)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15756,7 +15756,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_remove_hook ( void * vbase , enum EVRPC_HOOK_TYPE
 
 **Result:** 1 on success or 0 on failure
 
-**Call shape [`evrpc_remove_hook`](../net.lm2#L10685):**
+**Call shape [`evrpc_remove_hook`](../net.lm2#L10684):**
 
 ```lm2
 net.event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
@@ -15773,7 +15773,7 @@ see: evrpc_add_hook()
 
 **C implementation:** [evrpc.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-169)
 
-Source: [evrpc.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-164) · [rpc.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-518) · [LMX adapter: net.lm2:10674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10674) · [rpc.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-527) · [LMX adapter: net.lm2:10674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10674)
+Source: [evrpc.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-164) · [rpc.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-518) · [LMX adapter: net.lm2:10673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10673) · [rpc.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-527) · [LMX adapter: net.lm2:10673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10673)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15795,7 +15795,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_request_done`](../net.lm2#L15622):**
+**Call shape [`evrpc_request_done`](../net.lm2#L15621):**
 
 ```lm2
 net.event\libevent\evrpc_request_done(input_req)
@@ -15803,7 +15803,7 @@ net.event\libevent\evrpc_request_done(input_req)
 
 **C implementation:** [evrpc.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-404)
 
-Source: [rpc.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-265) · [LMX adapter: net.lm2:15617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15617) · [rpc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-267) · [LMX adapter: net.lm2:15617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15617)
+Source: [rpc.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-265) · [LMX adapter: net.lm2:15616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15616) · [rpc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-267) · [LMX adapter: net.lm2:15616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15616)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15827,7 +15827,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_request_get_pool ( struct evrpc_r
 
 **Native result:** `struct evrpc_pool *`.
 
-**Call shape [`evrpc_request_get_pool`](../net.lm2#L15645):**
+**Call shape [`evrpc_request_get_pool`](../net.lm2#L15644):**
 
 ```lm2
 net.event\libevent\evrpc_request_get_pool(input_ctx)
@@ -15835,7 +15835,7 @@ net.event\libevent\evrpc_request_get_pool(input_ctx)
 
 **C implementation:** [evrpc.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1152)
 
-Source: [evrpc.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1150) · [rpc.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-611) · [LMX adapter: net.lm2:15638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15638) · [rpc.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-613) · [LMX adapter: net.lm2:15638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15638)
+Source: [evrpc.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1150) · [rpc.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-611) · [LMX adapter: net.lm2:15637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15637) · [rpc.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-613) · [LMX adapter: net.lm2:15637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15637)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15857,7 +15857,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_set_cb ( struct evrpc_request_wrapper * 
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_request_set_cb`](../net.lm2#L14065):**
+**Call shape [`evrpc_request_set_cb`](../net.lm2#L14064):**
 
 ```lm2
 net.event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
@@ -15865,7 +15865,7 @@ net.event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
 
 **C implementation:** [evrpc.c:1165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1165)
 
-Source: [rpc.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-618) · [LMX adapter: net.lm2:14055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14055)
+Source: [rpc.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-618) · [LMX adapter: net.lm2:14054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14054)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15886,7 +15886,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_set_pool ( struct evrpc_request_wrapper 
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_request_set_pool`](../net.lm2#L14077):**
+**Call shape [`evrpc_request_set_pool`](../net.lm2#L14076):**
 
 ```lm2
 net.event\libevent\evrpc_request_set_pool(input_ctx input_pool)
@@ -15894,7 +15894,7 @@ net.event\libevent\evrpc_request_set_pool(input_ctx input_pool)
 
 **C implementation:** [evrpc.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1158)
 
-Source: [rpc.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-615) · [LMX adapter: net.lm2:14070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14070)
+Source: [rpc.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-615) · [LMX adapter: net.lm2:14069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14069)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15920,7 +15920,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_resume_request ( void * vbase , void * ctx , enum
 
 **Native result:** `int`.
 
-**Call shape [`evrpc_resume_request`](../net.lm2#L10699):**
+**Call shape [`evrpc_resume_request`](../net.lm2#L10698):**
 
 ```lm2
 net.event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
@@ -15928,7 +15928,7 @@ net.event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
 
 **C implementation:** [evrpc.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-779)
 
-Source: [rpc.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-531) · [LMX adapter: net.lm2:10690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10690) · [rpc.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-537) · [LMX adapter: net.lm2:10690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10690)
+Source: [rpc.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-531) · [LMX adapter: net.lm2:10689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10689) · [rpc.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-537) · [LMX adapter: net.lm2:10689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10689)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -15960,7 +15960,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_send_request_generic ( struct evrpc_pool * pool ,
 
 **Native result:** `int`.
 
-**Call shape [`evrpc_send_request_generic`](../net.lm2#L14031):**
+**Call shape [`evrpc_send_request_generic`](../net.lm2#L14030):**
 
 ```lm2
 net.event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
@@ -15977,7 +15977,7 @@ see: EVRPC_MAKE_REQUEST()
 
 **C implementation:** [evrpc.c:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1079)
 
-Source: [rpc.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-578) · [LMX adapter: net.lm2:14007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14007) · [rpc.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-586) · [LMX adapter: net.lm2:14007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14007)
+Source: [rpc.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-578) · [LMX adapter: net.lm2:14006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14006) · [rpc.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-586) · [LMX adapter: net.lm2:14006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14006)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16002,7 +16002,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_unregister_rpc ( struct evrpc_base * base , const
 
 **Result:** -1 on error or 0 when successful.
 
-**Call shape [`evrpc_unregister_rpc`](../net.lm2#L13900):**
+**Call shape [`evrpc_unregister_rpc`](../net.lm2#L13899):**
 
 ```lm2
 net.event\libevent\evrpc_unregister_rpc(input_base input_name)
@@ -16017,7 +16017,7 @@ see: EVRPC_REGISTER()
 
 **C implementation:** [evrpc.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-250)
 
-Source: [rpc.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-352) · [LMX adapter: net.lm2:13891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13891) · [rpc.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-363) · [LMX adapter: net.lm2:13891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13891)
+Source: [rpc.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-352) · [LMX adapter: net.lm2:13890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13890) · [rpc.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-363) · [LMX adapter: net.lm2:13890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13890)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16039,7 +16039,7 @@ EVENT2_EXPORT_SYMBOL int evtag_consume ( struct evbuffer * evbuf )
 
 **Native result:** `int`.
 
-**Call shape [`evtag_consume`](../net.lm2#L15003):**
+**Call shape [`evtag_consume`](../net.lm2#L15002):**
 
 ```lm2
 net.event\libevent\evtag_consume(input_evbuf)
@@ -16047,7 +16047,7 @@ net.event\libevent\evtag_consume(input_evbuf)
 
 **C implementation:** [event_tagging.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-459)
 
-Source: [tag.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-123) · [LMX adapter: net.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14998)
+Source: [tag.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-123) · [LMX adapter: net.lm2:14997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14997)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16070,7 +16070,7 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int ( struct evbuffer * evbuf , ev_uint32
 
 **Native result:** `void`.
 
-**Call shape [`evtag_encode_int`](../net.lm2#L11494):**
+**Call shape [`evtag_encode_int`](../net.lm2#L11493):**
 
 ```lm2
 net.event\libevent\evtag_encode_int(input_evbuf input_number)
@@ -16087,7 +16087,7 @@ integers.  This function is byte-order independent.
 
 **C implementation:** [event_tagging.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-157)
 
-Source: [tag.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-83) · [LMX adapter: net.lm2:11487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11487) · [tag.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-94) · [LMX adapter: net.lm2:11487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11487)
+Source: [tag.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-83) · [LMX adapter: net.lm2:11486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11486) · [tag.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-94) · [LMX adapter: net.lm2:11486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11486)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16108,7 +16108,7 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int64 ( struct evbuffer * evbuf , ev_uint
 
 **Native result:** `void`.
 
-**Call shape [`evtag_encode_int64`](../net.lm2#L11680):**
+**Call shape [`evtag_encode_int64`](../net.lm2#L11679):**
 
 ```lm2
 net.event\libevent\evtag_encode_int64(input_evbuf input_number)
@@ -16116,7 +16116,7 @@ net.event\libevent\evtag_encode_int64(input_evbuf input_number)
 
 **C implementation:** [event_tagging.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-165)
 
-Source: [tag.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-96) · [LMX adapter: net.lm2:11674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11674)
+Source: [tag.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-96) · [LMX adapter: net.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11673)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16136,7 +16136,7 @@ EVENT2_EXPORT_SYMBOL void evtag_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`evtag_init`](../net.lm2#L14373):**
+**Call shape [`evtag_init`](../net.lm2#L14372):**
 
 ```lm2
 net.event\libevent\evtag_init()
@@ -16144,7 +16144,7 @@ net.event\libevent\evtag_init()
 
 **C implementation:** [event_tagging.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-106)
 
-Source: [tag.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-55) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353) · [tag.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-62) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353)
+Source: [tag.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-55) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352) · [tag.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-62) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16169,7 +16169,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t 
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal`](../net.lm2#L11523):**
+**Call shape [`evtag_marshal`](../net.lm2#L11522):**
 
 ```lm2
 net.event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
@@ -16184,7 +16184,7 @@ tag number: one byte; length: var bytes; payload: var bytes
 
 **C implementation:** [event_tagging.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-262)
 
-Source: [event_tagging.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-255) · [tag.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-77) · [LMX adapter: net.lm2:11512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11512)
+Source: [event_tagging.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-255) · [tag.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-77) · [LMX adapter: net.lm2:11511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11511)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16206,7 +16206,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_buffer ( struct evbuffer * evbuf , ev_ui
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal_buffer`](../net.lm2#L11622):**
+**Call shape [`evtag_marshal_buffer`](../net.lm2#L11621):**
 
 ```lm2
 net.event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
@@ -16214,7 +16214,7 @@ net.event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
 
 **C implementation:** [event_tagging.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-271)
 
-Source: [tag.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-80) · [LMX adapter: net.lm2:11614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11614)
+Source: [tag.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-80) · [LMX adapter: net.lm2:11613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11613)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16238,7 +16238,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint3
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal_int`](../net.lm2#L11536):**
+**Call shape [`evtag_marshal_int`](../net.lm2#L11535):**
 
 ```lm2
 net.event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
@@ -16246,7 +16246,7 @@ net.event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
 
 **C implementation:** [event_tagging.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-282)
 
-Source: [event_tagging.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-280) · [tag.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-99) · [LMX adapter: net.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11528)
+Source: [event_tagging.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-280) · [tag.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-99) · [LMX adapter: net.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11527)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16268,7 +16268,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int64 ( struct evbuffer * evbuf , ev_uin
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal_int64`](../net.lm2#L11549):**
+**Call shape [`evtag_marshal_int64`](../net.lm2#L11548):**
 
 ```lm2
 net.event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
@@ -16276,7 +16276,7 @@ net.event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
 
 **C implementation:** [event_tagging.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-293)
 
-Source: [tag.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-102) · [LMX adapter: net.lm2:11541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11541)
+Source: [tag.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-102) · [LMX adapter: net.lm2:11540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11540)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16298,7 +16298,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_string ( struct evbuffer * buf , ev_uint
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal_string`](../net.lm2#L11507):**
+**Call shape [`evtag_marshal_string`](../net.lm2#L11506):**
 
 ```lm2
 net.event\libevent\evtag_marshal_string(input_buf input_tag input_string)
@@ -16306,7 +16306,7 @@ net.event\libevent\evtag_marshal_string(input_buf input_tag input_string)
 
 **C implementation:** [event_tagging.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-305)
 
-Source: [tag.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-106) · [LMX adapter: net.lm2:11499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11499)
+Source: [tag.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-106) · [LMX adapter: net.lm2:11498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11498)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16328,7 +16328,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_timeval ( struct evbuffer * evbuf , ev_u
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal_timeval`](../net.lm2#L11648):**
+**Call shape [`evtag_marshal_timeval`](../net.lm2#L11647):**
 
 ```lm2
 net.event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
@@ -16336,7 +16336,7 @@ net.event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
 
 **C implementation:** [event_tagging.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-312)
 
-Source: [tag.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-110) · [LMX adapter: net.lm2:11640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11640)
+Source: [tag.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-110) · [LMX adapter: net.lm2:11639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11639)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16359,7 +16359,7 @@ EVENT2_EXPORT_SYMBOL int evtag_payload_length ( struct evbuffer * evbuf , ev_uin
 
 **Native result:** `int`.
 
-**Call shape [`evtag_payload_length`](../net.lm2#L11907):**
+**Call shape [`evtag_payload_length`](../net.lm2#L11906):**
 
 ```lm2
 net.event\libevent\evtag_payload_length(input_evbuf input_plength)
@@ -16367,7 +16367,7 @@ net.event\libevent\evtag_payload_length(input_evbuf input_plength)
 
 **C implementation:** [event_tagging.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-425)
 
-Source: [tag.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-121) · [LMX adapter: net.lm2:11900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11900)
+Source: [tag.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-121) · [LMX adapter: net.lm2:11899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11899)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16390,7 +16390,7 @@ EVENT2_EXPORT_SYMBOL int evtag_peek ( struct evbuffer * evbuf , ev_uint32_t * pt
 
 **Native result:** `int`.
 
-**Call shape [`evtag_peek`](../net.lm2#L11924):**
+**Call shape [`evtag_peek`](../net.lm2#L11923):**
 
 ```lm2
 net.event\libevent\evtag_peek(input_evbuf input_ptag)
@@ -16398,7 +16398,7 @@ net.event\libevent\evtag_peek(input_evbuf input_ptag)
 
 **C implementation:** [event_tagging.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-401)
 
-Source: [tag.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-117) · [LMX adapter: net.lm2:11917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11917)
+Source: [tag.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-117) · [LMX adapter: net.lm2:11916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11916)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16421,7 +16421,7 @@ EVENT2_EXPORT_SYMBOL int evtag_peek_length ( struct evbuffer * evbuf , ev_uint32
 
 **Native result:** `int`.
 
-**Call shape [`evtag_peek_length`](../net.lm2#L11913):**
+**Call shape [`evtag_peek_length`](../net.lm2#L11912):**
 
 ```lm2
 net.event\libevent\evtag_peek_length(input_evbuf input_plength)
@@ -16429,7 +16429,7 @@ net.event\libevent\evtag_peek_length(input_evbuf input_plength)
 
 **C implementation:** [event_tagging.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-407)
 
-Source: [tag.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-119) · [LMX adapter: net.lm2:11900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11900)
+Source: [tag.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-119) · [LMX adapter: net.lm2:11899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11899)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16455,7 +16455,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal ( struct evbuffer * src , ev_uint32_t *
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal`](../net.lm2#L11947):**
+**Call shape [`evtag_unmarshal`](../net.lm2#L11946):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
@@ -16463,7 +16463,7 @@ net.event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
 
 **C implementation:** [event_tagging.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-472)
 
-Source: [event_tagging.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-469) · [tag.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-114) · [LMX adapter: net.lm2:11937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11937)
+Source: [event_tagging.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-469) · [tag.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-114) · [LMX adapter: net.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11936)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16490,7 +16490,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_fixed ( struct evbuffer * src , ev_uint
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal_fixed`](../net.lm2#L11566):**
+**Call shape [`evtag_unmarshal_fixed`](../net.lm2#L11565):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
@@ -16498,7 +16498,7 @@ net.event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data inp
 
 **C implementation:** [event_tagging.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-544)
 
-Source: [event_tagging.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-541) · [tag.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-133) · [LMX adapter: net.lm2:11554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11554)
+Source: [event_tagging.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-541) · [tag.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-133) · [LMX adapter: net.lm2:11553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11553)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16523,7 +16523,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_header ( struct evbuffer * evbuf , ev_u
 
 **Result:** -1 on failure or the number of bytes in the remaining payload.
 
-**Call shape [`evtag_unmarshal_header`](../net.lm2#L11932):**
+**Call shape [`evtag_unmarshal_header`](../net.lm2#L11931):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
@@ -16540,7 +16540,7 @@ just unmarshals the header and returns the length of the remaining data
 
 **C implementation:** [event_tagging.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-443)
 
-Source: [event_tagging.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-440) · [tag.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-64) · [LMX adapter: net.lm2:11917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11917) · [tag.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-74) · [LMX adapter: net.lm2:11917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11917)
+Source: [event_tagging.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-440) · [tag.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-64) · [LMX adapter: net.lm2:11916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11916) · [tag.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-74) · [LMX adapter: net.lm2:11916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11916)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16566,7 +16566,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int ( struct evbuffer * evbuf , ev_uint
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal_int`](../net.lm2#L11581):**
+**Call shape [`evtag_unmarshal_int`](../net.lm2#L11580):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
@@ -16574,7 +16574,7 @@ net.event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger
 
 **C implementation:** [event_tagging.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-490)
 
-Source: [event_tagging.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-487) · [tag.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-126) · [LMX adapter: net.lm2:11571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11571)
+Source: [event_tagging.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-487) · [tag.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-126) · [LMX adapter: net.lm2:11570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11570)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16598,7 +16598,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int64 ( struct evbuffer * evbuf , ev_ui
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal_int64`](../net.lm2#L11595):**
+**Call shape [`evtag_unmarshal_int64`](../net.lm2#L11594):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
@@ -16606,7 +16606,7 @@ net.event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteg
 
 **C implementation:** [event_tagging.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-516)
 
-Source: [tag.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-129) · [LMX adapter: net.lm2:11586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11586)
+Source: [tag.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-129) · [LMX adapter: net.lm2:11585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11585)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16630,7 +16630,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_string ( struct evbuffer * evbuf , ev_u
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal_string`](../net.lm2#L11609):**
+**Call shape [`evtag_unmarshal_string`](../net.lm2#L11608):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
@@ -16638,7 +16638,7 @@ net.event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstri
 
 **C implementation:** [event_tagging.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-563)
 
-Source: [tag.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-137) · [LMX adapter: net.lm2:11600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11600)
+Source: [tag.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-137) · [LMX adapter: net.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11599)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16662,7 +16662,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_timeval ( struct evbuffer * evbuf , ev_
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal_timeval`](../net.lm2#L11636):**
+**Call shape [`evtag_unmarshal_timeval`](../net.lm2#L11635):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
@@ -16670,7 +16670,7 @@ net.event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
 
 **C implementation:** [event_tagging.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-585)
 
-Source: [tag.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-141) · [LMX adapter: net.lm2:11627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11627)
+Source: [tag.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-141) · [LMX adapter: net.lm2:11626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11626)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16690,7 +16690,7 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debugging ( void )
 
 **Native result:** `void`.
 
-**Call shape [`evthread_enable_lock_debugging`](../net.lm2#L14380):**
+**Call shape [`evthread_enable_lock_debugging`](../net.lm2#L14379):**
 
 ```lm2
 net.event\libevent\evthread_enable_lock_debugging()
@@ -16706,7 +16706,7 @@ allocated.
 
 **C implementation:** [evthread.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-318)
 
-Source: [thread.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-221) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353) · [thread.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-228) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353)
+Source: [thread.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-221) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352) · [thread.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-228) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16726,7 +16726,7 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debuging ( void )
 
 **Native result:** `void`.
 
-**Call shape [`evthread_enable_lock_debuging`](../net.lm2#L14386):**
+**Call shape [`evthread_enable_lock_debuging`](../net.lm2#L14385):**
 
 ```lm2
 net.event\libevent\evthread_enable_lock_debuging()
@@ -16741,7 +16741,7 @@ misspelled version for backward compatibility
 
 **C implementation:** [evthread.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-312)
 
-Source: [evthread.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-310) · [thread.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-230) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353) · [thread.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-233) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353)
+Source: [evthread.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-310) · [thread.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-230) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352) · [thread.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-233) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16765,7 +16765,7 @@ EVENT2_EXPORT_SYMBOL int evthread_make_base_notifiable ( struct event_base * bas
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evthread_make_base_notifiable`](../net.lm2#L15291):**
+**Call shape [`evthread_make_base_notifiable`](../net.lm2#L15290):**
 
 ```lm2
 net.event\libevent\evthread_make_base_notifiable(input_base)
@@ -16794,7 +16794,7 @@ support should be necessary and sufficient.
 
 **C implementation:** [event.c:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3632)
 
-Source: [thread.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-238) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15277) · [thread.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-247) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15277)
+Source: [thread.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-238) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15276) · [thread.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-247) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15276)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16818,7 +16818,7 @@ EVENT2_EXPORT_SYMBOL int evthread_set_condition_callbacks ( const struct evthrea
 
 **Native result:** `int`.
 
-**Call shape [`evthread_set_condition_callbacks`](../net.lm2#L14671):**
+**Call shape [`evthread_set_condition_callbacks`](../net.lm2#L14670):**
 
 ```lm2
 net.event\libevent\evthread_set_condition_callbacks(input_arg1)
@@ -16835,7 +16835,7 @@ evthread_use_windows_threads() or evthread_use_pthreads() if you can.
 
 **C implementation:** [evthread.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-136)
 
-Source: [thread.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-172) · [LMX adapter: net.lm2:14663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14663) · [thread.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-181) · [LMX adapter: net.lm2:14663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14663) · [evthread.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-136)
+Source: [thread.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-172) · [LMX adapter: net.lm2:14662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14662) · [thread.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-181) · [LMX adapter: net.lm2:14662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14662) · [evthread.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-136)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16857,7 +16857,7 @@ EVENT2_EXPORT_SYMBOL void evthread_set_id_callback ( unsigned long ( * id_fn ) (
 
 **Native result:** `void`.
 
-**Call shape [`evthread_set_id_callback`](../net.lm2#L10102):**
+**Call shape [`evthread_set_id_callback`](../net.lm2#L10101):**
 
 ```lm2
 net.event\libevent\evthread_set_id_callback(input_id_fn)
@@ -16865,7 +16865,7 @@ net.event\libevent\evthread_set_id_callback(input_id_fn)
 
 **C implementation:** [evthread.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-72)
 
-Source: [thread.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-184) · [LMX adapter: net.lm2:10096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10096) · [thread.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-192) · [LMX adapter: net.lm2:10096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10096)
+Source: [thread.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-184) · [LMX adapter: net.lm2:10095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10095) · [thread.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-192) · [LMX adapter: net.lm2:10095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10095)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16889,7 +16889,7 @@ EVENT2_EXPORT_SYMBOL int evthread_set_lock_callbacks ( const struct evthread_loc
 
 **Native result:** `int`.
 
-**Call shape [`evthread_set_lock_callbacks`](../net.lm2#L14684):**
+**Call shape [`evthread_set_lock_callbacks`](../net.lm2#L14683):**
 
 ```lm2
 net.event\libevent\evthread_set_lock_callbacks(input_arg1)
@@ -16906,7 +16906,7 @@ evthread_use_windows_threads() or evthread_use_posix_threads() if you can.
 
 **C implementation:** [evthread.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-93)
 
-Source: [thread.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-121) · [LMX adapter: net.lm2:14676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14676) · [thread.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-130) · [LMX adapter: net.lm2:14676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14676) · [evthread.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-93)
+Source: [thread.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-121) · [LMX adapter: net.lm2:14675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14675) · [thread.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-130) · [LMX adapter: net.lm2:14675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14675) · [evthread.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-93)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16928,7 +16928,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_pthreads ( void )
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evthread_use_pthreads`](../net.lm2#L14246):**
+**Call shape [`evthread_use_pthreads`](../net.lm2#L14245):**
 
 ```lm2
 net.event\libevent\evthread_use_pthreads()
@@ -16936,7 +16936,7 @@ net.event\libevent\evthread_use_pthreads()
 
 **C implementation:** [evthread_pthread.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_pthread.c&lang=en#line-164)
 
-Source: [thread.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-209) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199) · [thread.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-215) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199)
+Source: [thread.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-209) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198) · [thread.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-215) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16958,7 +16958,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_windows_threads ( void )
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evthread_use_windows_threads`](../net.lm2#L14254):**
+**Call shape [`evthread_use_windows_threads`](../net.lm2#L14253):**
 
 ```lm2
 net.event\libevent\evthread_use_windows_threads()
@@ -16966,7 +16966,7 @@ net.event\libevent\evthread_use_windows_threads()
 
 **C implementation:** [evthread_win32.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_win32.c&lang=en#line-300)
 
-Source: [thread.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-196) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199) · [thread.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-201) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199)
+Source: [thread.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-196) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198) · [thread.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-201) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -16991,7 +16991,7 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strcasecmp ( const char * str1 , const cha
 
 **Native result:** `int`.
 
-**Call shape [`evutil_ascii_strcasecmp`](../net.lm2#L9986):**
+**Call shape [`evutil_ascii_strcasecmp`](../net.lm2#L9985):**
 
 ```lm2
 net.event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
@@ -16999,7 +16999,7 @@ net.event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
 
 **C implementation:** [evutil.c:2394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2394)
 
-Source: [util.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-658) · [LMX adapter: net.lm2:9978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9978) · [util.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-662) · [LMX adapter: net.lm2:9978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9978)
+Source: [util.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-658) · [LMX adapter: net.lm2:9977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9977) · [util.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-662) · [LMX adapter: net.lm2:9977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9977)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17025,7 +17025,7 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strncasecmp ( const char * str1 , const ch
 
 **Native result:** `int`.
 
-**Call shape [`evutil_ascii_strncasecmp`](../net.lm2#L10265):**
+**Call shape [`evutil_ascii_strncasecmp`](../net.lm2#L10264):**
 
 ```lm2
 net.event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
@@ -17033,7 +17033,7 @@ net.event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
 
 **C implementation:** [evutil.c:2408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2408)
 
-Source: [util.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-663) · [LMX adapter: net.lm2:10255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10255) · [util.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-667) · [LMX adapter: net.lm2:10255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10255)
+Source: [util.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-663) · [LMX adapter: net.lm2:10254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10254) · [util.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-667) · [LMX adapter: net.lm2:10254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10254)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17058,7 +17058,7 @@ EVENT2_EXPORT_SYMBOL int evutil_closesocket ( evutil_socket_t sock )
 **Result:** 0 on success (whether the operation is supported or not),
 -1 on failure
 
-**Call shape [`evutil_closesocket`](../net.lm2#L10114):**
+**Call shape [`evutil_closesocket`](../net.lm2#L10113):**
 
 ```lm2
 net.event\libevent\evutil_closesocket(input_sock)
@@ -17077,7 +17077,7 @@ Success gives 1. On failure `status` retains the original diagnostic code.
 
 **C implementation:** [evutil.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-455)
 
-Source: [util.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-447) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107) · [util.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-455) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107)
+Source: [util.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-447) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106) · [util.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-455) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -17102,7 +17102,7 @@ EVENT2_EXPORT_SYMBOL int evutil_configure_monotonic_time ( struct evutil_monoton
 
 **Native result:** `int`.
 
-**Call shape [`evutil_configure_monotonic_time`](../net.lm2#L14091):**
+**Call shape [`evutil_configure_monotonic_time`](../net.lm2#L14090):**
 
 ```lm2
 net.event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
@@ -17130,7 +17130,7 @@ Set up a struct evutil_monotonic_timer for initial use
 
 **C implementation:** [evutil_time.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-279)
 
-Source: [evutil_time.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-275) · [util.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-357) · [LMX adapter: net.lm2:14082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14082) · [util.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-361) · [LMX adapter: net.lm2:14082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14082)
+Source: [evutil_time.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-275) · [util.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-357) · [LMX adapter: net.lm2:14081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14081) · [util.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-361) · [LMX adapter: net.lm2:14081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14081)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17156,7 +17156,7 @@ EVENT2_EXPORT_SYMBOL int evutil_date_rfc1123 ( char * date , const size_t datele
 
 **Native result:** `int`.
 
-**Call shape [`evutil_date_rfc1123`](../net.lm2#L10728):**
+**Call shape [`evutil_date_rfc1123`](../net.lm2#L10727):**
 
 ```lm2
 net.event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
@@ -17164,7 +17164,7 @@ net.event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
 
 **C implementation:** [evutil_time.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-184)
 
-Source: [util.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-334) · [LMX adapter: net.lm2:10716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10716) · [util.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-341) · [LMX adapter: net.lm2:10716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10716)
+Source: [util.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-334) · [LMX adapter: net.lm2:10715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10715) · [util.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-341) · [LMX adapter: net.lm2:10715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10715)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17186,7 +17186,7 @@ EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
 
 **Native result:** `void`.
 
-**Call shape [`evutil_freeaddrinfo`](../net.lm2#L15655):**
+**Call shape [`evutil_freeaddrinfo`](../net.lm2#L15654):**
 
 ```lm2
 net.event\libevent\evutil_freeaddrinfo(input_ai)
@@ -17194,7 +17194,7 @@ net.event\libevent\evutil_freeaddrinfo(input_ai)
 
 **C implementation:** [evutil.c:1577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1577)
 
-Source: [util.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-811) · [LMX adapter: net.lm2:15650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15650) · [util.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-813) · [LMX adapter: net.lm2:15650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15650)
+Source: [util.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-811) · [LMX adapter: net.lm2:15649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15649) · [util.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-813) · [LMX adapter: net.lm2:15649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15649)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -17216,7 +17216,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_gai_strerror ( int err )
 
 **Native result:** `const char *`.
 
-**Call shape [`evutil_gai_strerror`](../net.lm2#L10197):**
+**Call shape [`evutil_gai_strerror`](../net.lm2#L10196):**
 
 ```lm2
 net.event\libevent\evutil_gai_strerror(input_err)
@@ -17224,7 +17224,7 @@ net.event\libevent\evutil_gai_strerror(input_err)
 
 **C implementation:** [evutil.c:1640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1640)
 
-Source: [util.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-816) · [LMX adapter: net.lm2:10185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10185)
+Source: [util.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-816) · [LMX adapter: net.lm2:10184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10184)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17251,7 +17251,7 @@ EVENT2_EXPORT_SYMBOL int evutil_getaddrinfo ( const char * nodename , const char
 
 **Native result:** `int`.
 
-**Call shape [`evutil_getaddrinfo`](../net.lm2#L10250):**
+**Call shape [`evutil_getaddrinfo`](../net.lm2#L10249):**
 
 ```lm2
 net.event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
@@ -17271,7 +17271,7 @@ For a nonblocking variant, see evdns_getaddrinfo.
 
 **C implementation:** [evutil.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1386)
 
-Source: [util.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-796) · [LMX adapter: net.lm2:10237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10237) · [util.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-808) · [LMX adapter: net.lm2:10237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10237)
+Source: [util.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-796) · [LMX adapter: net.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10236) · [util.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-808) · [LMX adapter: net.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10236)
 
 [Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
@@ -17296,7 +17296,7 @@ EVENT2_EXPORT_SYMBOL int evutil_gettime_monotonic ( struct evutil_monotonic_time
 
 **Native result:** `int`.
 
-**Call shape [`evutil_gettime_monotonic`](../net.lm2#L14108):**
+**Call shape [`evutil_gettime_monotonic`](../net.lm2#L14107):**
 
 ```lm2
 net.event\libevent\evutil_gettime_monotonic(input_timer input_tp)
@@ -17314,7 +17314,7 @@ Query the current monotonic time
 
 **C implementation:** [evutil_time.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-289)
 
-Source: [evutil_time.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-285) · [util.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-364) · [LMX adapter: net.lm2:14096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14096) · [util.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-375) · [LMX adapter: net.lm2:14096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14096)
+Source: [evutil_time.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-285) · [util.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-364) · [LMX adapter: net.lm2:14095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14095) · [util.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-375) · [LMX adapter: net.lm2:14095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14095)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17337,7 +17337,7 @@ EVENT2_EXPORT_SYMBOL int evutil_gettimeofday ( struct timeval * tv , struct time
 
 **Native result:** `int`.
 
-**Call shape [`evutil_gettimeofday`](../net.lm2#L14120):**
+**Call shape [`evutil_gettimeofday`](../net.lm2#L14119):**
 
 ```lm2
 net.event\libevent\evutil_gettimeofday(input_tv input_tz)
@@ -17345,7 +17345,7 @@ net.event\libevent\evutil_gettimeofday(input_tv input_tz)
 
 **C implementation:** [evutil_time.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-72)
 
-Source: [util.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-590) · [LMX adapter: net.lm2:14113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14113)
+Source: [util.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-590) · [LMX adapter: net.lm2:14112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14112)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17372,7 +17372,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_inet_ntop ( int af , const void * src ,
 
 **Native result:** `const char *`.
 
-**Call shape [`evutil_inet_ntop`](../net.lm2#L10583):**
+**Call shape [`evutil_inet_ntop`](../net.lm2#L10582):**
 
 ```lm2
 net.event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
@@ -17380,7 +17380,7 @@ net.event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
 
 **C implementation:** [evutil.c:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1897)
 
-Source: [util.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-612) · [LMX adapter: net.lm2:10571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10571) · [util.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-614) · [LMX adapter: net.lm2:10571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10571)
+Source: [util.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-612) · [LMX adapter: net.lm2:10570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10570) · [util.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-614) · [LMX adapter: net.lm2:10570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10570)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17406,7 +17406,7 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton ( int af , const char * src , void * d
 
 **Native result:** `int`.
 
-**Call shape [`evutil_inet_pton`](../net.lm2#L10549):**
+**Call shape [`evutil_inet_pton`](../net.lm2#L10548):**
 
 ```lm2
 net.event\libevent\evutil_inet_pton(input_af input_src input_dst)
@@ -17414,7 +17414,7 @@ net.event\libevent\evutil_inet_pton(input_af input_src input_dst)
 
 **C implementation:** [evutil.c:2029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2029)
 
-Source: [util.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-621) · [LMX adapter: net.lm2:10539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10539) · [util.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-623) · [LMX adapter: net.lm2:10539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10539)
+Source: [util.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-621) · [LMX adapter: net.lm2:10538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10538) · [util.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-623) · [LMX adapter: net.lm2:10538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10538)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17441,7 +17441,7 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton_scope ( int af , const char * src , vo
 
 **Native result:** `int`.
 
-**Call shape [`evutil_inet_pton_scope`](../net.lm2#L10566):**
+**Call shape [`evutil_inet_pton_scope`](../net.lm2#L10565):**
 
 ```lm2
 net.event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
@@ -17449,7 +17449,7 @@ net.event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_ind
 
 **C implementation:** [evutil.c:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1993)
 
-Source: [util.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-615) · [LMX adapter: net.lm2:10554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10554) · [util.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-619) · [LMX adapter: net.lm2:10554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10554)
+Source: [util.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-615) · [LMX adapter: net.lm2:10553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10553) · [util.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-619) · [LMX adapter: net.lm2:10553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10553)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17473,7 +17473,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_ipv6only ( evutil_socket_t so
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evutil_make_listen_socket_ipv6only`](../net.lm2#L10121):**
+**Call shape [`evutil_make_listen_socket_ipv6only`](../net.lm2#L10120):**
 
 ```lm2
 net.event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
@@ -17490,7 +17490,7 @@ to bind same port from different IPv4 and IPv6 handlers.
 
 **C implementation:** [evutil.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-395)
 
-Source: [util.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-426) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107) · [util.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-436) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107)
+Source: [util.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-426) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106) · [util.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-436) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -17514,7 +17514,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable ( evutil_socket_t s
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evutil_make_listen_socket_reuseable`](../net.lm2#L10128):**
+**Call shape [`evutil_make_listen_socket_reuseable`](../net.lm2#L10127):**
 
 ```lm2
 net.event\libevent\evutil_make_listen_socket_reuseable(input_sock)
@@ -17533,7 +17533,7 @@ allows multiple listeners to bind the same address at the same time.
 
 **C implementation:** [evutil.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-366)
 
-Source: [util.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-399) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107) · [util.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-411) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107)
+Source: [util.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-399) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106) · [util.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-411) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -17557,7 +17557,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable_port ( evutil_socke
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L10135):**
+**Call shape [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L10134):**
 
 ```lm2
 net.event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
@@ -17575,7 +17575,7 @@ This is a feature available only to Linux 3.9+
 
 **C implementation:** [evutil.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-381)
 
-Source: [util.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-413) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107) · [util.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-424) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107)
+Source: [util.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-413) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106) · [util.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-424) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -17599,7 +17599,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_closeonexec ( evutil_socket_t sock )
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evutil_make_socket_closeonexec`](../net.lm2#L10143):**
+**Call shape [`evutil_make_socket_closeonexec`](../net.lm2#L10142):**
 
 ```lm2
 net.event\libevent\evutil_make_socket_closeonexec(input_sock)
@@ -17607,7 +17607,7 @@ net.event\libevent\evutil_make_socket_closeonexec(input_sock)
 
 **C implementation:** [evutil.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-420)
 
-Source: [util.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-438) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107) · [util.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-445) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107)
+Source: [util.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-438) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106) · [util.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-445) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -17631,7 +17631,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_nonblocking ( evutil_socket_t sock )
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evutil_make_socket_nonblocking`](../net.lm2#L10150):**
+**Call shape [`evutil_make_socket_nonblocking`](../net.lm2#L10149):**
 
 ```lm2
 net.event\libevent\evutil_make_socket_nonblocking(input_sock)
@@ -17652,7 +17652,7 @@ Success gives 1. On failure `status` retains the original diagnostic code.
 
 **C implementation:** [evutil.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-319)
 
-Source: [util.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-391) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107) · [util.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-397) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107)
+Source: [util.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-391) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106) · [util.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-397) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -17677,7 +17677,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_tcp_listen_socket_deferred ( evutil_socket_
 **Result:** 0 on success (whether the operation is supported or not),
 -1 on failure
 
-**Call shape [`evutil_make_tcp_listen_socket_deferred`](../net.lm2#L10158):**
+**Call shape [`evutil_make_tcp_listen_socket_deferred`](../net.lm2#L10157):**
 
 ```lm2
 net.event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
@@ -17694,7 +17694,7 @@ client transmits before the server needs to respond.
 
 **C implementation:** [evutil.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-406)
 
-Source: [util.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-458) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107) · [util.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-470) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107)
+Source: [util.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-458) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106) · [util.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-470) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -17716,7 +17716,7 @@ EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_
 
 **Native result:** `void`.
 
-**Call shape [`evutil_monotonic_timer_free`](../net.lm2#L15666):**
+**Call shape [`evutil_monotonic_timer_free`](../net.lm2#L15665):**
 
 ```lm2
 net.event\libevent\evutil_monotonic_timer_free(input_timer)
@@ -17731,7 +17731,7 @@ Free a struct evutil_monotonic_timer
 
 **C implementation:** [evutil_time.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-268)
 
-Source: [evutil_time.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-264) · [util.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-351) · [LMX adapter: net.lm2:15660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15660) · [util.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-355) · [LMX adapter: net.lm2:15660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15660)
+Source: [evutil_time.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-264) · [util.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-351) · [LMX adapter: net.lm2:15659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15659) · [util.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-355) · [LMX adapter: net.lm2:15659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15659)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17753,7 +17753,7 @@ EVENT2_EXPORT_SYMBOL struct evutil_monotonic_timer * evutil_monotonic_timer_new 
 
 **Native result:** `struct evutil_monotonic_timer *`.
 
-**Call shape [`evutil_monotonic_timer_new`](../net.lm2#L14341):**
+**Call shape [`evutil_monotonic_timer_new`](../net.lm2#L14340):**
 
 ```lm2
 net.event\libevent\evutil_monotonic_timer_new()
@@ -17768,7 +17768,7 @@ Allocate a new struct evutil_monotonic_timer
 
 **C implementation:** [evutil_time.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-251)
 
-Source: [evutil_time.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-247) · [util.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-343) · [LMX adapter: net.lm2:14333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14333) · [util.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-349) · [LMX adapter: net.lm2:14333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14333)
+Source: [evutil_time.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-247) · [util.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-343) · [LMX adapter: net.lm2:14332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14332) · [util.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-349) · [LMX adapter: net.lm2:14332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14332)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17796,7 +17796,7 @@ EVENT2_EXPORT_SYMBOL int evutil_parse_sockaddr_port ( const char * str , struct 
 or if out is not large enough to hold the result.  Otherwise returns
 0 on success.
 
-**Call shape [`evutil_parse_sockaddr_port`](../net.lm2#L10409):**
+**Call shape [`evutil_parse_sockaddr_port`](../net.lm2#L10408):**
 
 ```lm2
 net.event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
@@ -17831,7 +17831,7 @@ If no port is specified, the port in the output is set to 0.
 
 **C implementation:** [evutil.c:2141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2141)
 
-Source: [util.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-626) · [LMX adapter: net.lm2:10395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10395) · [util.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-647) · [LMX adapter: net.lm2:10395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10395)
+Source: [util.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-626) · [LMX adapter: net.lm2:10394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10394) · [util.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-647) · [LMX adapter: net.lm2:10394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10394)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17854,7 +17854,7 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_add_bytes ( const char * dat , size_
 
 **Native result:** `void`.
 
-**Call shape [`evutil_secure_rng_add_bytes`](../net.lm2#L10421):**
+**Call shape [`evutil_secure_rng_add_bytes`](../net.lm2#L10420):**
 
 ```lm2
 net.event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
@@ -17876,7 +17876,7 @@ notoriously hard: most people who try get it wrong.  Watch out!
 
 **C implementation:** [evutil_rand.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-195)
 
-Source: [util.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-866) · [LMX adapter: net.lm2:10414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10414) · [util.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-881) · [LMX adapter: net.lm2:10414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10414)
+Source: [util.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-866) · [LMX adapter: net.lm2:10413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10413) · [util.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-881) · [LMX adapter: net.lm2:10413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10413)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17899,7 +17899,7 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_get_bytes ( void * buf , size_t n )
 
 **Native result:** `void`.
 
-**Call shape [`evutil_secure_rng_get_bytes`](../net.lm2#L10711):**
+**Call shape [`evutil_secure_rng_get_bytes`](../net.lm2#L10710):**
 
 ```lm2
 net.event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
@@ -17932,7 +17932,7 @@ use this for serious cryptographic applications.
 
 **C implementation:** [evutil_rand.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-188)
 
-Source: [util.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-818) · [LMX adapter: net.lm2:10704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10704) · [util.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-828) · [LMX adapter: net.lm2:10704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10704)
+Source: [util.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-818) · [LMX adapter: net.lm2:10703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10703) · [util.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-828) · [LMX adapter: net.lm2:10703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10703)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -17954,7 +17954,7 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_init ( void )
 
 **Native result:** `int`.
 
-**Call shape [`evutil_secure_rng_init`](../net.lm2#L14260):**
+**Call shape [`evutil_secure_rng_init`](../net.lm2#L14259):**
 
 ```lm2
 net.event\libevent\evutil_secure_rng_init()
@@ -17979,7 +17979,7 @@ program loses the ability to do it.
 
 **C implementation — source variants:** [evutil_rand.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-53) · [evutil_rand.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-169)
 
-Source: [util.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-830) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199) · [util.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-847) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14199)
+Source: [util.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-830) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198) · [util.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-847) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14198)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -18003,7 +18003,7 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_set_urandom_device_file ( char * fnam
 
 **Native result:** `int`.
 
-**Call shape [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L14415):**
+**Call shape [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L14414):**
 
 ```lm2
 net.event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
@@ -18032,7 +18032,7 @@ so that other people can rip it out and use it for whatever.
 
 **C implementation — source variants:** [evutil_rand.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-47) · [evutil_rand.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-158)
 
-Source: [evutil_rand.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-27) · [util.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-849) · [LMX adapter: net.lm2:14409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14409) · [util.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-863) · [LMX adapter: net.lm2:14409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14409)
+Source: [evutil_rand.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-27) · [util.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-849) · [LMX adapter: net.lm2:14408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14408) · [util.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-863) · [LMX adapter: net.lm2:14408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14408)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -18091,7 +18091,7 @@ EVENT2_EXPORT_SYMBOL int evutil_sockaddr_cmp ( const struct sockaddr * sa1 , con
 
 **Native result:** `int`.
 
-**Call shape [`evutil_sockaddr_cmp`](../net.lm2#L10851):**
+**Call shape [`evutil_sockaddr_cmp`](../net.lm2#L10850):**
 
 ```lm2
 net.event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
@@ -18099,7 +18099,7 @@ net.event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
 
 **C implementation:** [evutil.c:2277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2277)
 
-Source: [util.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-649) · [LMX adapter: net.lm2:10840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10840) · [util.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-655) · [LMX adapter: net.lm2:10840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10840)
+Source: [util.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-649) · [LMX adapter: net.lm2:10839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10839) · [util.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-655) · [LMX adapter: net.lm2:10839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10839)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -18123,7 +18123,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_socket_error_to_string ( int errcode )
 
 **Native result:** `const char *`.
 
-**Call shape [`evutil_socket_error_to_string`](../net.lm2#L10207):**
+**Call shape [`evutil_socket_error_to_string`](../net.lm2#L10206):**
 
 ```lm2
 net.event\libevent\evutil_socket_error_to_string(input_errcode)
@@ -18138,7 +18138,7 @@ Equivalent to strerror, but for windows socket errors.
 
 **C implementation:** [evutil.c:1758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1758)
 
-Source: [evutil.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1756) · [util.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-481) · [LMX adapter: net.lm2:10201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10201) · [util.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-483) · [LMX adapter: net.lm2:10201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10201)
+Source: [evutil.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1756) · [util.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-481) · [LMX adapter: net.lm2:10200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10200) · [util.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-483) · [LMX adapter: net.lm2:10200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10200)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -18162,7 +18162,7 @@ EVENT2_EXPORT_SYMBOL int evutil_socket_geterror ( evutil_socket_t sock )
 
 **Native result:** `int`.
 
-**Call shape [`evutil_socket_geterror`](../net.lm2#L10164):**
+**Call shape [`evutil_socket_geterror`](../net.lm2#L10163):**
 
 ```lm2
 net.event\libevent\evutil_socket_geterror(input_sock)
@@ -18183,7 +18183,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [evutil.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-526)
 
-Source: [util.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-478) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107) · [util.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-480) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10107)
+Source: [util.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-478) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106) · [util.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-480) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10106)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -18210,7 +18210,7 @@ EVENT2_EXPORT_SYMBOL int evutil_socketpair ( int d , int type , int protocol , e
 
 **Native result:** `int`.
 
-**Call shape [`evutil_socketpair`](../net.lm2#L10616):**
+**Call shape [`evutil_socketpair`](../net.lm2#L10615):**
 
 ```lm2
 net.event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
@@ -18232,7 +18232,7 @@ Parameters and return values are as for socketpair()
 
 **C implementation:** [evutil.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-203)
 
-Source: [util.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-378) · [LMX adapter: net.lm2:10606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10606) · [util.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-390) · [LMX adapter: net.lm2:10606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10606)
+Source: [util.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-378) · [LMX adapter: net.lm2:10605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10605) · [util.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-390) · [LMX adapter: net.lm2:10605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10605)
 
 [Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
@@ -18258,7 +18258,7 @@ EVENT2_EXPORT_SYMBOL ev_int64_t evutil_strtoll ( const char * s , char * * endpt
 
 **Native result:** `ev_int64_t`.
 
-**Call shape [`evutil_strtoll`](../net.lm2#L10368):**
+**Call shape [`evutil_strtoll`](../net.lm2#L10367):**
 
 ```lm2
 net.event\libevent\evutil_strtoll(input_s input_endptr input_base)
@@ -18266,7 +18266,7 @@ net.event\libevent\evutil_strtoll(input_s input_endptr input_base)
 
 **C implementation:** [evutil.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-465)
 
-Source: [util.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-580) · [LMX adapter: net.lm2:10358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10358) · [util.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-582) · [LMX adapter: net.lm2:10358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10358)
+Source: [util.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-580) · [LMX adapter: net.lm2:10357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10357) · [util.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-582) · [LMX adapter: net.lm2:10357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10357)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -18293,7 +18293,7 @@ EVENT2_EXPORT_SYMBOL int evutil_vsnprintf ( char * buf , size_t buflen , const c
 
 **Native result:** `int`.
 
-**Call shape [`evutil_vsnprintf`](../net.lm2#L10746):**
+**Call shape [`evutil_vsnprintf`](../net.lm2#L10745):**
 
 ```lm2
 net.event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
@@ -18301,7 +18301,7 @@ net.event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap
 
 **C implementation:** [evutil.c:1870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1870)
 
-Source: [util.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-602) · [LMX adapter: net.lm2:10733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10733) · [util.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-606) · [LMX adapter: net.lm2:10733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10733)
+Source: [util.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-602) · [LMX adapter: net.lm2:10732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10732) · [util.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-606) · [LMX adapter: net.lm2:10732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10732)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
@@ -18321,7 +18321,7 @@ EVENT2_EXPORT_SYMBOL void libevent_global_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape [`libevent_global_shutdown`](../net.lm2#L14392):**
+**Call shape [`libevent_global_shutdown`](../net.lm2#L14391):**
 
 ```lm2
 net.event\libevent\libevent_global_shutdown()
@@ -18346,6 +18346,6 @@ be invoked -- e.g., when cleanly exiting a program.
 
 **C implementation:** [event.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3946)
 
-Source: [event.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1651) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353) · [event.h:1666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1666) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14353)
+Source: [event.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1651) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352) · [event.h:1666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1666) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14352)
 
 [Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)

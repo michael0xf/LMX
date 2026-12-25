@@ -68,7 +68,7 @@ double c99_quad_dqagi ( c99_quad_1d_func func , double bound , int inf , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`c99_quad_dqagi`](../math.lm2#L2938):**
+**Форма вызова [`c99_quad_dqagi`](../math.lm2#L2937):**
 
 ```lm2
 math.integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier)
@@ -76,7 +76,7 @@ math.integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_e
 
 **Реализация C:** [quadrature_api.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fquadrature_api.c&lang=ru#line-35)
 
-Источник: [c99_quad.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-22) · [LMX adapter: math.lm2:2920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2920) · [c99_quad.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-23) · [LMX adapter: math.lm2:2920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2920)
+Источник: [c99_quad.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-22) · [LMX adapter: math.lm2:2919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2919) · [c99_quad.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-23) · [LMX adapter: math.lm2:2919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2919)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -107,7 +107,7 @@ double c99_quad_dqags ( c99_quad_1d_func func , double a , double b , double eps
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`c99_quad_dqags`](../math.lm2#L2897):**
+**Форма вызова [`c99_quad_dqags`](../math.lm2#L2896):**
 
 ```lm2
 math.integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier)
@@ -115,7 +115,7 @@ math.integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs 
 
 **Реализация C:** [quadrature_api.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fquadrature_api.c&lang=ru#line-24)
 
-Источник: [c99_quad.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-17) · [LMX adapter: math.lm2:2880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2880) · [c99_quad.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-20) · [LMX adapter: math.lm2:2880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2880)
+Источник: [c99_quad.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-17) · [LMX adapter: math.lm2:2879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2879) · [c99_quad.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-20) · [LMX adapter: math.lm2:2879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2879)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -144,7 +144,7 @@ double c99_quad_dqk21 ( c99_quad_1d_func func , double a , double b , double * a
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`c99_quad_dqk21`](../math.lm2#L2915):**
+**Форма вызова [`c99_quad_dqk21`](../math.lm2#L2914):**
 
 ```lm2
 math.integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr input_resabs input_resasc)
@@ -152,7 +152,7 @@ math.integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr 
 
 **Реализация C:** [quadrature_api.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fquadrature_api.c&lang=ru#line-46)
 
-Источник: [c99_quad.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-25) · [LMX adapter: math.lm2:2902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2902) · [c99_quad.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-26) · [LMX adapter: math.lm2:2902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2902)
+Источник: [c99_quad.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-25) · [LMX adapter: math.lm2:2901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2901) · [c99_quad.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-26) · [LMX adapter: math.lm2:2901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2901)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -179,7 +179,7 @@ double c99_quad_qmc_sobol ( c99_quad_nd_func func , int dim , int num_samples , 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`c99_quad_qmc_sobol`](../math.lm2#L2956):**
+**Форма вызова [`c99_quad_qmc_sobol`](../math.lm2#L2955):**
 
 ```lm2
 math.integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_samples input_userdata)
@@ -200,7 +200,7 @@ double:
 
 **Реализация C:** [quadrature_api.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fquadrature_api.c&lang=ru#line-59)
 
-Источник: [c99_quad.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-29) · [LMX adapter: math.lm2:2943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2943) · [c99_quad.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-34) · [LMX adapter: math.lm2:2943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2943)
+Источник: [c99_quad.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-29) · [LMX adapter: math.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2942) · [c99_quad.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-34) · [LMX adapter: math.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2942)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -230,7 +230,7 @@ double lmx_quadpack_G_K15 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K15`](../math.lm2#L3451):**
+**Форма вызова [`lmx_quadpack_G_K15`](../math.lm2#L3450):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -238,7 +238,7 @@ math.integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr
 
 **Реализация C:** [dqk15.c:3 (G_K15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk15.c&lang=ru#line-3)
 
-Источник: [lmx_quadpack.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-11) · [LMX adapter: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436) · [lmx_quadpack.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-12) · [LMX adapter: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
+Источник: [lmx_quadpack.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-11) · [LMX adapter: math.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3435) · [lmx_quadpack.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-12) · [LMX adapter: math.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3435)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -270,7 +270,7 @@ double lmx_quadpack_G_K15I ( lmx_quadpack_dq_function_type f , double boun , int
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K15I`](../math.lm2#L3554):**
+**Форма вызова [`lmx_quadpack_G_K15I`](../math.lm2#L3553):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -278,7 +278,7 @@ math.integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_
 
 **Реализация C:** [dqk15i.c:3 (G_K15I)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk15i.c&lang=ru#line-3)
 
-Источник: [lmx_quadpack.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-25) · [LMX adapter: math.lm2:3535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3535) · [lmx_quadpack.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-26) · [LMX adapter: math.lm2:3535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3535)
+Источник: [lmx_quadpack.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-25) · [LMX adapter: math.lm2:3534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3534) · [lmx_quadpack.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-26) · [LMX adapter: math.lm2:3534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3534)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -314,7 +314,7 @@ double lmx_quadpack_G_K15W ( lmx_quadpack_dq_function_type f , double w ( ) , do
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K15W`](../math.lm2#L3584):**
+**Форма вызова [`lmx_quadpack_G_K15W`](../math.lm2#L3583):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 input_p3 input_p4 input_kp input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -322,7 +322,7 @@ math.integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 i
 
 **Реализация C:** [dqk15w.c:3 (G_K15W)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk15w.c&lang=ru#line-3)
 
-Источник: [lmx_quadpack.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-29) · [LMX adapter: math.lm2:3559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3559) · [lmx_quadpack.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-30) · [LMX adapter: math.lm2:3559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3559)
+Источник: [lmx_quadpack.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-29) · [LMX adapter: math.lm2:3558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3558) · [lmx_quadpack.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-30) · [LMX adapter: math.lm2:3558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3558)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -350,7 +350,7 @@ double lmx_quadpack_G_K21 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K21`](../math.lm2#L3462):**
+**Форма вызова [`lmx_quadpack_G_K21`](../math.lm2#L3461):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -358,7 +358,7 @@ math.integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr
 
 **Реализация C:** [dqk21.c:3 (G_K21)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk21.c&lang=ru#line-3)
 
-Источник: [lmx_quadpack.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-14) · [LMX adapter: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
+Источник: [lmx_quadpack.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-14) · [LMX adapter: math.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3435)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -386,7 +386,7 @@ double lmx_quadpack_G_K31 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K31`](../math.lm2#L3473):**
+**Форма вызова [`lmx_quadpack_G_K31`](../math.lm2#L3472):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -394,7 +394,7 @@ math.integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr
 
 **Реализация C:** [dqk31.c:3 (G_K31)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk31.c&lang=ru#line-3)
 
-Источник: [lmx_quadpack.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-16) · [LMX adapter: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
+Источник: [lmx_quadpack.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-16) · [LMX adapter: math.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3435)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -422,7 +422,7 @@ double lmx_quadpack_G_K41 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K41`](../math.lm2#L3484):**
+**Форма вызова [`lmx_quadpack_G_K41`](../math.lm2#L3483):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -430,7 +430,7 @@ math.integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr
 
 **Реализация C:** [dqk41.c:5 (G_K41)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk41.c&lang=ru#line-5)
 
-Источник: [lmx_quadpack.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-18) · [LMX adapter: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
+Источник: [lmx_quadpack.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-18) · [LMX adapter: math.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3435)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -458,7 +458,7 @@ double lmx_quadpack_G_K51 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K51`](../math.lm2#L3495):**
+**Форма вызова [`lmx_quadpack_G_K51`](../math.lm2#L3494):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -466,7 +466,7 @@ math.integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr
 
 **Реализация C:** [dqk51.c:5 (G_K51)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk51.c&lang=ru#line-5)
 
-Источник: [lmx_quadpack.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-20) · [LMX adapter: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
+Источник: [lmx_quadpack.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-20) · [LMX adapter: math.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3435)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -494,7 +494,7 @@ double lmx_quadpack_G_K61 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K61`](../math.lm2#L3506):**
+**Форма вызова [`lmx_quadpack_G_K61`](../math.lm2#L3505):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -502,7 +502,7 @@ math.integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr
 
 **Реализация C:** [dqk61.c:5 (G_K61)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqk61.c&lang=ru#line-5)
 
-Источник: [lmx_quadpack.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-22) · [LMX adapter: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
+Источник: [lmx_quadpack.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-22) · [LMX adapter: math.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3435)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -533,7 +533,7 @@ double lmx_quadpack_dqag ( lmx_quadpack_dq_function_type f , double a , double b
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqag`](../math.lm2#L3131):**
+**Форма вызова [`lmx_quadpack_dqag`](../math.lm2#L3130):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_user_data)
@@ -541,7 +541,7 @@ math.integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs 
 
 **Реализация C:** [dqag.c:37 (dqag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqag.c&lang=ru#line-37)
 
-Источник: [lmx_quadpack.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-45) · [LMX adapter: math.lm2:3112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3112)
+Источник: [lmx_quadpack.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-45) · [LMX adapter: math.lm2:3111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3111)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -573,7 +573,7 @@ double lmx_quadpack_dqage ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqage`](../math.lm2#L3156):**
+**Форма вызова [`lmx_quadpack_dqage`](../math.lm2#L3155):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_last input_user_data)
@@ -581,7 +581,7 @@ math.integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs
 
 **Реализация C:** [dqage.c:29 (dqage)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqage.c&lang=ru#line-29)
 
-Источник: [lmx_quadpack.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-47) · [LMX adapter: math.lm2:3136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3136)
+Источник: [lmx_quadpack.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-47) · [LMX adapter: math.lm2:3135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3135)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -611,7 +611,7 @@ double lmx_quadpack_dqagi ( lmx_quadpack_dq_function_type f , double bound , int
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqagi`](../math.lm2#L3530):**
+**Форма вызова [`lmx_quadpack_dqagi`](../math.lm2#L3529):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -619,7 +619,7 @@ math.integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_
 
 **Реализация C:** [dqagi.c:38 (dqagi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqagi.c&lang=ru#line-38)
 
-Источник: [lmx_quadpack.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-37) · [LMX adapter: math.lm2:3511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3511)
+Источник: [lmx_quadpack.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-37) · [LMX adapter: math.lm2:3510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3510)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -637,10 +637,10 @@ InfiniteDecayIntegral:
     run:
         error :double
         int: evaluations status
-        integral :double math.integrate\lmx_quadpack_dqagi(QuadpackNative.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
-        Standard\assert(status = 0 && evaluations > 0)
-        Standard\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
-        Standard\puts("integral exp(-x) on [0,+infinity) = 1 within 1e-9")
+        integral :double math.integrate\lmx_quadpack_dqagi(base_cquadpack.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)
+        standard.assert(status = 0 && evaluations > 0)
+        standard.assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)
+        standard.puts("integral exp(-x) on [0,+infinity) = 1 within 1e-9")
         return: 0
 ```
 
@@ -676,7 +676,7 @@ double lmx_quadpack_dqagp ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqagp`](../math.lm2#L3431):**
+**Форма вызова [`lmx_quadpack_dqagp`](../math.lm2#L3430):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 input_points input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -684,7 +684,7 @@ math.integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 
 
 **Реализация C:** [dqagp.c:35 (dqagp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqagp.c&lang=ru#line-35)
 
-Источник: [lmx_quadpack.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-41) · [LMX adapter: math.lm2:3409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3409)
+Источник: [lmx_quadpack.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-41) · [LMX adapter: math.lm2:3408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3408)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -714,7 +714,7 @@ double lmx_quadpack_dqags ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqags`](../math.lm2#L3221):**
+**Форма вызова [`lmx_quadpack_dqags`](../math.lm2#L3220):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -722,7 +722,7 @@ math.integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs
 
 **Реализация C:** [dqags.c:29 (dqags)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqags.c&lang=ru#line-29)
 
-Источник: [lmx_quadpack.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-39) · [LMX adapter: math.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3204)
+Источник: [lmx_quadpack.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-39) · [LMX adapter: math.lm2:3203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3203)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -753,7 +753,7 @@ double lmx_quadpack_dqawc ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawc`](../math.lm2#L3062):**
+**Форма вызова [`lmx_quadpack_dqawc`](../math.lm2#L3061):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -761,7 +761,7 @@ math.integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c inpu
 
 **Реализация C:** [dqawc.c:25 (dqawc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawc.c&lang=ru#line-25)
 
-Источник: [lmx_quadpack.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-82) · [LMX adapter: math.lm2:3044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3044)
+Источник: [lmx_quadpack.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-82) · [LMX adapter: math.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3043)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -792,7 +792,7 @@ double lmx_quadpack_dqawce ( lmx_quadpack_dq_function_type f , double a , double
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawce`](../math.lm2#L3076):**
+**Форма вызова [`lmx_quadpack_dqawce`](../math.lm2#L3075):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -800,7 +800,7 @@ math.integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c inp
 
 **Реализация C:** [dqawce.c:25 (dqawce)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawce.c&lang=ru#line-25)
 
-Источник: [lmx_quadpack.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-84) · [LMX adapter: math.lm2:3044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3044)
+Источник: [lmx_quadpack.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-84) · [LMX adapter: math.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3043)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -830,7 +830,7 @@ double lmx_quadpack_dqawf ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawf`](../math.lm2#L3404):**
+**Форма вызова [`lmx_quadpack_dqawf`](../math.lm2#L3403):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_integr input_epsabs input_abserr input_neval input_ier input_user_data)
@@ -838,7 +838,7 @@ math.integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_in
 
 **Реализация C:** [dqawf.c:26 (dqawf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawf.c&lang=ru#line-26)
 
-Источник: [lmx_quadpack.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-66) · [LMX adapter: math.lm2:3385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3385)
+Источник: [lmx_quadpack.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-66) · [LMX adapter: math.lm2:3384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3384)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -874,7 +874,7 @@ double lmx_quadpack_dqawfe ( lmx_quadpack_dq_function_type f , double a , double
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawfe`](../math.lm2#L3380):**
+**Форма вызова [`lmx_quadpack_dqawfe`](../math.lm2#L3379):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_integr input_epsabs input_limlst input_maxp1 input_abserr input_neval input_ier input_rslst input_erlist input_ierlst input_chebmo input_user_data)
@@ -882,7 +882,7 @@ math.integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_i
 
 **Реализация C:** [dqawfe.c:29 (dqawfe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawfe.c&lang=ru#line-29)
 
-Источник: [lmx_quadpack.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-63) · [LMX adapter: math.lm2:3351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3351)
+Источник: [lmx_quadpack.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-63) · [LMX adapter: math.lm2:3350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3350)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -914,7 +914,7 @@ double lmx_quadpack_dqawo ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawo`](../math.lm2#L3292):**
+**Форма вызова [`lmx_quadpack_dqawo`](../math.lm2#L3291):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -922,7 +922,7 @@ math.integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega 
 
 **Реализация C:** [dqawo.c:6 (dqawo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawo.c&lang=ru#line-6)
 
-Источник: [lmx_quadpack.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-68) · [LMX adapter: math.lm2:3271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3271)
+Источник: [lmx_quadpack.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-68) · [LMX adapter: math.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3270)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -955,7 +955,7 @@ double lmx_quadpack_dqaws ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqaws`](../math.lm2#L3183):**
+**Форма вызова [`lmx_quadpack_dqaws`](../math.lm2#L3182):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -963,7 +963,7 @@ math.integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa i
 
 **Реализация C:** [dqaws.c:29 (dqaws)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqaws.c&lang=ru#line-29)
 
-Источник: [lmx_quadpack.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-70) · [LMX adapter: math.lm2:3161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3161)
+Источник: [lmx_quadpack.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-70) · [LMX adapter: math.lm2:3160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3160)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -996,7 +996,7 @@ double lmx_quadpack_dqawse ( lmx_quadpack_dq_function_type f , double a , double
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawse`](../math.lm2#L3199):**
+**Форма вызова [`lmx_quadpack_dqawse`](../math.lm2#L3198):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -1004,7 +1004,7 @@ math.integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa 
 
 **Реализация C:** [dqawse.c:29 (dqawse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqawse.c&lang=ru#line-29)
 
-Источник: [lmx_quadpack.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-72) · [LMX adapter: math.lm2:3161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3161)
+Источник: [lmx_quadpack.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-72) · [LMX adapter: math.lm2:3160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3160)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1033,7 +1033,7 @@ double lmx_quadpack_dqc25c ( lmx_quadpack_dq_function_type f , double a , double
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqc25c`](../math.lm2#L3346):**
+**Форма вызова [`lmx_quadpack_dqc25c`](../math.lm2#L3345):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c input_abserr input_krul input_neval input_user_data)
@@ -1041,7 +1041,7 @@ math.integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c inp
 
 **Реализация C:** [dqc25c.c:23 (dqc25c)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqc25c.c&lang=ru#line-23)
 
-Источник: [lmx_quadpack.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-80) · [LMX adapter: math.lm2:3329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3329)
+Источник: [lmx_quadpack.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-80) · [LMX adapter: math.lm2:3328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3328)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1077,7 +1077,7 @@ double lmx_quadpack_dqc25o ( lmx_quadpack_dq_function_type f , double a , double
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqc25o`](../math.lm2#L3324):**
+**Форма вызова [`lmx_quadpack_dqc25o`](../math.lm2#L3323):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega input_integr input_nrmom input_maxp1 input_ksave input_abserr input_neval input_resabs input_resasc input_momcom input_chebmo input_user_data)
@@ -1085,7 +1085,7 @@ math.integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega
 
 **Реализация C:** [dqc25o.c:5 (dqc25o)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqc25o.c&lang=ru#line-5)
 
-Источник: [lmx_quadpack.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-56) · [LMX adapter: math.lm2:3297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3297)
+Источник: [lmx_quadpack.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-56) · [LMX adapter: math.lm2:3296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3296)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1122,7 +1122,7 @@ double lmx_quadpack_dqc25s ( lmx_quadpack_dq_function_type f , double a , double
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqc25s`](../math.lm2#L3107):**
+**Форма вызова [`lmx_quadpack_dqc25s`](../math.lm2#L3106):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqc25s(input_f input_a input_b input_bl input_br input_alfa input_beta input_ri input_rj input_rg input_rh input_abserr input_resasc input_wgtfunc input_nev input_user_data)
@@ -1130,7 +1130,7 @@ math.integrate\cquadpack\lmx_quadpack_dqc25s(input_f input_a input_b input_bl in
 
 **Реализация C:** [dqc25s.c:3 (dqc25s)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqc25s.c&lang=ru#line-3)
 
-Источник: [lmx_quadpack.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-77) · [LMX adapter: math.lm2:3081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3081)
+Источник: [lmx_quadpack.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-77) · [LMX adapter: math.lm2:3080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3080)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1153,7 +1153,7 @@ void lmx_quadpack_dqcheb ( double * x , double * fval , double * cheb12 , double
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_quadpack_dqcheb`](../math.lm2#L3615):**
+**Форма вызова [`lmx_quadpack_dqcheb`](../math.lm2#L3614):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 input_cheb24)
@@ -1161,7 +1161,7 @@ math.integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 inp
 
 **Реализация C:** [dqcheb.c:3 (dqcheb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqcheb.c&lang=ru#line-3)
 
-Источник: [lmx_quadpack.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-55) · [LMX adapter: math.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3607)
+Источник: [lmx_quadpack.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-55) · [LMX adapter: math.lm2:3606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3606)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1187,7 +1187,7 @@ double lmx_quadpack_dqext ( int * n , double epstab [ ] , double * abserr , doub
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqext`](../math.lm2#L3602):**
+**Форма вызова [`lmx_quadpack_dqext`](../math.lm2#L3601):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr input_res3la input_nres)
@@ -1195,7 +1195,7 @@ math.integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr in
 
 **Реализация C:** [dqext.c:4 (dqext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqext.c&lang=ru#line-4)
 
-Источник: [lmx_quadpack.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-33) · [LMX adapter: math.lm2:3589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3589) · [dqext.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqext.c&lang=ru#line-4)
+Источник: [lmx_quadpack.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-33) · [LMX adapter: math.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3588) · [dqext.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqext.c&lang=ru#line-4)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1231,7 +1231,7 @@ double lmx_quadpack_dqfour ( lmx_quadpack_dq_function_type f , double a , double
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqfour`](../math.lm2#L3266):**
+**Форма вызова [`lmx_quadpack_dqfour`](../math.lm2#L3265):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqfour(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_icall input_maxp1 input_abserr input_neval input_ier input_momcom input_chebmo input_user_data)
@@ -1239,7 +1239,7 @@ math.integrate\cquadpack\lmx_quadpack_dqfour(input_f input_a input_b input_omega
 
 **Реализация C:** [dqfour.c:33 (dqfour)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqfour.c&lang=ru#line-33)
 
-Источник: [lmx_quadpack.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-59) · [LMX adapter: math.lm2:3239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3239)
+Источник: [lmx_quadpack.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-59) · [LMX adapter: math.lm2:3238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3238)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1265,7 +1265,7 @@ void lmx_quadpack_dqmomo ( double alfa , double beta , double ri [ ] , double rj
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_quadpack_dqmomo`](../math.lm2#L2973):**
+**Форма вызова [`lmx_quadpack_dqmomo`](../math.lm2#L2972):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri input_rj input_rg input_rh input_wgtfunc)
@@ -1273,7 +1273,7 @@ math.integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri inpu
 
 **Реализация C:** [dqmomo.c:5 (dqmomo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqmomo.c&lang=ru#line-5)
 
-Источник: [lmx_quadpack.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-75) · [LMX adapter: math.lm2:2961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2961)
+Источник: [lmx_quadpack.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-75) · [LMX adapter: math.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2960)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1303,7 +1303,7 @@ double lmx_quadpack_dqng ( lmx_quadpack_dq_function_type f , double a , double b
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqng`](../math.lm2#L3234):**
+**Форма вызова [`lmx_quadpack_dqng`](../math.lm2#L3233):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -1311,7 +1311,7 @@ math.integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs 
 
 **Реализация C:** [dqng.c:5 (dqng)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqng.c&lang=ru#line-5)
 
-Источник: [lmx_quadpack.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-43) · [LMX adapter: math.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3204)
+Источник: [lmx_quadpack.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-43) · [LMX adapter: math.lm2:3203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3203)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1337,7 +1337,7 @@ void lmx_quadpack_dqsort ( int limit , int last , int * maxerr , double * ermax 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_quadpack_dqsort`](../math.lm2#L3039):**
+**Форма вызова [`lmx_quadpack_dqsort`](../math.lm2#L3038):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqsort(input_limit input_last input_maxerr input_ermax input_elist input_iord input_nrmax)
@@ -1345,7 +1345,7 @@ math.integrate\cquadpack\lmx_quadpack_dqsort(input_limit input_last input_maxerr
 
 **Реализация C:** [dqsort.c:5 (dqsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqsort.c&lang=ru#line-5)
 
-Источник: [lmx_quadpack.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-35) · [LMX adapter: math.lm2:3024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3024)
+Источник: [lmx_quadpack.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-35) · [LMX adapter: math.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3023)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1380,7 +1380,7 @@ math.integrate\cquadpack\lmx_quadpack_dqwgtc(3.0 1.0 0.0 0.0 0.0 0)
 
 Ожидаемый результат — `0.5`.
 
-**Форма вызова [`lmx_quadpack_dqwgtc`](../math.lm2#L3004):**
+**Форма вызова [`lmx_quadpack_dqwgtc`](../math.lm2#L3003):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 input_p4 input_kp)
@@ -1388,7 +1388,7 @@ math.integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 i
 
 **Реализация C:** [dqwgt.c:5 (dqwgtc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqwgt.c&lang=ru#line-5)
 
-Источник: [lmx_quadpack.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-49) · [LMX adapter: math.lm2:2993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2993)
+Источник: [lmx_quadpack.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-49) · [LMX adapter: math.lm2:2992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2992)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1415,7 +1415,7 @@ double lmx_quadpack_dqwgto ( double x , double omega , double p2 , double p3 , d
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqwgto`](../math.lm2#L3019):**
+**Форма вызова [`lmx_quadpack_dqwgto`](../math.lm2#L3018):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_p3 input_p4 input_integr)
@@ -1423,7 +1423,7 @@ math.integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_
 
 **Реализация C:** [dqwgt.c:10 (dqwgto)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqwgt.c&lang=ru#line-10)
 
-Источник: [lmx_quadpack.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-51) · [LMX adapter: math.lm2:3008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3008)
+Источник: [lmx_quadpack.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-51) · [LMX adapter: math.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3007)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
@@ -1450,7 +1450,7 @@ double lmx_quadpack_dqwgts ( double x , double a , double b , double alpha , dou
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqwgts`](../math.lm2#L2989):**
+**Форма вызова [`lmx_quadpack_dqwgts`](../math.lm2#L2988):**
 
 ```lm2
 math.integrate\cquadpack\lmx_quadpack_dqwgts(input_x input_a input_b input_alpha input_beta input_integr)
@@ -1458,6 +1458,6 @@ math.integrate\cquadpack\lmx_quadpack_dqwgts(input_x input_a input_b input_alpha
 
 **Реализация C:** [dqwgt.c:21 (dqwgts)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqwgt.c&lang=ru#line-21)
 
-Источник: [lmx_quadpack.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-53) · [LMX adapter: math.lm2:2978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2978)
+Источник: [lmx_quadpack.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-53) · [LMX adapter: math.lm2:2977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2977)
 
 [По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)

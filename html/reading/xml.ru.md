@@ -145,7 +145,7 @@ root — разобранный XML element `<sky><moon name="Io"/></sky>`; chil
 ```lmx
 source :[]char "<sky><moon name=\"Io\"/></sky>\0"
 child_name :[]char "moon\0"
-root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] standard.strlen(@source[0]))
 document.markup\ezxml\ezxml_child(root @child_name[0])
 ```
 
@@ -167,7 +167,7 @@ moon — ненулевой child из предыдущего шага; attribut
 source :[]char "<sky><moon name=\"Io\"/></sky>\0"
 child_name :[]char "moon\0"
 attribute_name :[]char "name\0"
-root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] standard.strlen(@source[0]))
 moon :document.markup\ezxml\ezxml_t document.markup\ezxml_child(root @child_name[0])
 document.markup\ezxml\ezxml_attr(moon @attribute_name[0])
 ```
@@ -200,7 +200,7 @@ root — handle, возвращённый parser; проверка ошибок 
 
 ```lmx
 source :[]char "<sky><moon name=\"Io\"/></sky>\0"
-root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] standard.strlen(@source[0]))
 document.markup\ezxml\ezxml_error(root)
 ```
 

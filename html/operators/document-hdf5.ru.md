@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39488) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39487) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Операции по назначению
 
@@ -43,7 +43,7 @@ Dataspace описывает размерности и выбранные эле
 | `start`, `op`, `stride`, `count`, `block` | Start, stride, count и block задают начало, шаг, число блоков и их размер по каждой оси. Op выбирает замену, объединение или пересечение с существующей выборкой. |
 | `spaceid`, `buf`, `space1_id`, `space2_id`, `src_id`, `dst_id`, `nalloc`, `offset` | Dataspace или два пространства для сравнения/копирования. Buf/nalloc используется для сериализации описания, elmt_size задаёт размер элемента итератора в байтах. |
 
-- [`document.hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42591)
+- [`document.hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42590)
 
   Подпрограмма 1.4.0 Fortran, представленная в этом выпуске.
 
@@ -51,7 +51,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42591):**
+  **Форма вызова [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42590):**
 
   ```lm2
   document.hdf5\hdf5\H5Sclose(input_space_id)
@@ -71,7 +71,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-474)
 
-  Источник: [H5S.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-464) · [H5Spublic.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-174) · [LMX adapter: document.lm2:42583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42583)
+  Источник: [H5S.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-464) · [H5Spublic.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-174) · [LMX adapter: document.lm2:42582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42582)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_78d990f6eeb33c54).
 
@@ -79,13 +79,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46124)
+- [`document.hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46123)
 
   H5Scombine_hyperslab() объединяет выбор гиперслоя, заданный `start`, `stride`, `count`  и `block`, с текущим выбором для dataspace `space_id`, создавая новое dataspace для возврата сгенерированного выбора. Если текущий выбор не является гиперплитой, он освобождается, и переданные parameter гиперплиты объединяются с гиперплитой #H5S_SEL_ALL (т. е. выделением, составляющим весь текущий экстент). Если `stride` или блок — NULL, то ему будет присвоено значение `1.`.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46124):**
+  **Форма вызова [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46123):**
 
   ```lm2
   document.hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
@@ -119,7 +119,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:10667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10667)
 
-  Источник: [H5Shyper.c:10637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10637) · [H5Spublic.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-192) · [LMX adapter: document.lm2:46107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46107)
+  Источник: [H5Shyper.c:10637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10637) · [H5Spublic.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-192) · [LMX adapter: document.lm2:46106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f7b275027135e0a8).
 
@@ -127,13 +127,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46161)
+- [`document.hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46160)
 
   H5Scombine_select() объединяет два выбора гиперслоев space1_id и `space2_id` с операцией, возвращающей новое dataspace с результирующим выбором. Экстент dataspace из `space1_id` копируется в экстент dataspace вновь созданного dataspace.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46161):**
+  **Форма вызова [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46160):**
 
   ```lm2
   document.hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
@@ -170,7 +170,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:10787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10787)
 
-  Источник: [H5Shyper.c:10764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10764) · [H5Spublic.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-223) · [LMX adapter: document.lm2:46148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46148)
+  Источник: [H5Shyper.c:10764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10764) · [H5Spublic.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-223) · [LMX adapter: document.lm2:46147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1d21b348928b9e05).
 
@@ -178,7 +178,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42567)
+- [`document.hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42566)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -188,7 +188,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42567):**
+  **Форма вызова [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42566):**
 
   ```lm2
   document.hdf5\hdf5\H5Scopy(input_space_id)
@@ -208,7 +208,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-504)
 
-  Источник: [H5S.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-492) · [H5Spublic.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-247) · [LMX adapter: document.lm2:42559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42559)
+  Источник: [H5S.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-492) · [H5Spublic.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-247) · [LMX adapter: document.lm2:42558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42558)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_80fd6c12dfd19803).
 
@@ -216,13 +216,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41215)
+- [`document.hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41214)
 
   H5Screate() создает новое dataspace определенного type. В настоящее время поддерживаются type #H5S_SCALAR, #H5S_SIMPLE и #H5S_NULL.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41215):**
+  **Форма вызова [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41214):**
 
   ```lm2
   document.hdf5\hdf5\H5Screate(input_type)
@@ -255,7 +255,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-371)
 
-  Источник: [H5S.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-352) · [H5Spublic.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-266) · [LMX adapter: document.lm2:41207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41207)
+  Источник: [H5S.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-352) · [H5Spublic.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-266) · [LMX adapter: document.lm2:41206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9472f5262db4092c).
 
@@ -263,13 +263,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56130)
+- [`document.hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56129)
 
   H5Screate_simple() создает новое простое dataspace и открывает его для доступа, возвращая идентификатор dataspace.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56130):**
+  **Форма вызова [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56129):**
 
   ```lm2
   document.hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
@@ -303,7 +303,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1335)
 
-  Источник: [H5Spublic.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-298) · [LMX adapter: document.lm2:56120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56120) · [H5Spublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-350) · [LMX adapter: document.lm2:56120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56120)
+  Источник: [H5Spublic.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-298) · [LMX adapter: document.lm2:56119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56119) · [H5Spublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-350) · [LMX adapter: document.lm2:56119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c2d5abe6aea0eeb0).
 
@@ -311,7 +311,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41383)
+- [`document.hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41382)
 
   Учитывая объектное описание dataspace в двоичном виде в buffer, H5Sdecode() реконструирует object datatype HDF5 и возвращает для него новый handle object. Бинарное описание object кодируется function H5Sencode(). Пользователь несет ответственность за передачу правильного buffer. type dataspace, адресуемые в этой function, — это нулевое, скалярное и простое пространство. Для простого dataspace информация выбора (например, выбор гиперслоя) также кодируется и декодируется. В библиотеке не реализовано сложное dataspace.
 
@@ -323,7 +323,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41383):**
+  **Форма вызова [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41382):**
 
   ```lm2
   document.hdf5\hdf5\H5Sdecode(input_buf)
@@ -343,7 +343,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1532)
 
-  Источник: [H5S.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1519) · [H5Spublic.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-351) · [LMX adapter: document.lm2:41363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41363)
+  Источник: [H5S.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1519) · [H5Spublic.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-351) · [LMX adapter: document.lm2:41362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a855b06ceb90d6bf).
 
@@ -351,7 +351,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52753)
+- [`document.hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52752)
 
   Учитывая идентификатор dataspace `obj_id`, H5Sencode1() преобразует описание dataspace в двоичную форму в buffer. Используя эту двоичную форму в buffer, object dataspace можно реконструировать с помощью H5Sdecode(), чтобы вернуть новый handle object (`hid_t`) для этого dataspace.
 
@@ -362,7 +362,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52753):**
+  **Форма вызова [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52752):**
 
   ```lm2
   document.hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
@@ -392,7 +392,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sdeprec.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sdeprec.c&lang=ru#line-82)
 
-  Источник: [H5Sdeprec.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sdeprec.c&lang=ru#line-70) · [H5Spublic.h:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1401) · [LMX adapter: document.lm2:52738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52738)
+  Источник: [H5Sdeprec.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sdeprec.c&lang=ru#line-70) · [H5Spublic.h:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1401) · [LMX adapter: document.lm2:52737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52737)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_03ed1e4ceab4a1f7).
 
@@ -400,7 +400,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52803)
+- [`document.hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52802)
 
   Учитывая идентификатор dataspace `obj_id`, H5Sencode2() преобразует описание dataspace в двоичную форму в buffer. Используя эту двоичную форму в buffer, object dataspace можно реконструировать с помощью H5Sdecode(), чтобы вернуть новый handle object (#hid_t) для этого dataspace.
 
@@ -411,7 +411,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52803):**
+  **Форма вызова [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52802):**
 
   ```lm2
   document.hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
@@ -442,7 +442,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1424)
 
-  Источник: [H5S.c:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1410) · [H5Spublic.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-375) · [LMX adapter: document.lm2:52786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52786)
+  Источник: [H5S.c:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1410) · [H5Spublic.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-375) · [LMX adapter: document.lm2:52785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d559aba8e881d2ae).
 
@@ -450,7 +450,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41715)
+- [`document.hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41714)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
@@ -458,7 +458,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41715):**
+  **Форма вызова [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41714):**
 
   ```lm2
   document.hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
@@ -478,7 +478,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-542)
 
-  Источник: [H5S.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-532) · [H5Spublic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-427) · [LMX adapter: document.lm2:41706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41706)
+  Источник: [H5S.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-532) · [H5Spublic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-427) · [LMX adapter: document.lm2:41705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41705)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c4b2f5a0fc0e9ce9).
 
@@ -486,7 +486,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42545)
+- [`document.hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42544)
 
   ------------------------------------------------------------------------- function: H5Sextent_equal
 
@@ -496,7 +496,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42545):**
+  **Форма вызова [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42544):**
 
   ```lm2
   document.hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
@@ -511,7 +511,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1878)
 
-  Источник: [H5S.c:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1866) · [H5Spublic.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-445) · [LMX adapter: document.lm2:42536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42536)
+  Источник: [H5S.c:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1866) · [H5Spublic.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-445) · [LMX adapter: document.lm2:42535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42535)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_23ebf0dee9cd3045).
 
@@ -519,13 +519,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51357)
+- [`document.hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51356)
 
   H5Sget_regular_hyperslab() принимает идентификатор dataspace spaceid и извлекает значения `start`, `stride`, count и `block` для обычного выбора гиперслоя.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51357):**
+  **Форма вызова [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51356):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
@@ -546,7 +546,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:12473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-12473)
 
-  Источник: [H5Spublic.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-462) · [LMX adapter: document.lm2:51344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51344) · [H5Spublic.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-496) · [LMX adapter: document.lm2:51344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51344)
+  Источник: [H5Spublic.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-462) · [LMX adapter: document.lm2:51343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51343) · [H5Spublic.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-496) · [LMX adapter: document.lm2:51343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a4639dfa3bf2c104).
 
@@ -554,13 +554,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51339)
+- [`document.hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51338)
 
   H5Sget_select_bounds() извлекает координаты ограничивающего прямоугольника, содержащего текущий выбор, и помещает их в buffer, предоставленные пользователем.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51339):**
+  **Форма вызова [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51338):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
@@ -586,7 +586,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-613)
 
-  Источник: [H5Spublic.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-498) · [LMX adapter: document.lm2:51327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51327) · [H5Spublic.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-533) · [LMX adapter: document.lm2:51327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51327)
+  Источник: [H5Spublic.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-498) · [LMX adapter: document.lm2:51326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51326) · [H5Spublic.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-533) · [LMX adapter: document.lm2:51326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8b682029da92001f).
 
@@ -594,11 +594,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42674)
+- [`document.hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42673)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_elem_npoints  Цель Получить количество точек в текущем выборе элемента USAGE hssize_t H5Sget_select_elem_npoints(dsid) hid_t dsid; IN: dataspace ID выбора для запроса RETURNS Число точек элемента в выборе в случае успеха, отрицательное значение в случае неудачи. Описание Возвращает количество точек элемента в текущем выборе для dataspace. GLOBAL VARIABLES комментарии, ошибки, предположения примеры ревизии LOG --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42674):**
+  **Форма вызова [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42673):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
@@ -606,7 +606,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Spoint.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-1001)
 
-  Источник: [H5Spoint.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-983) · [H5Spublic.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-534) · [LMX adapter: document.lm2:42665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42665)
+  Источник: [H5Spoint.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-983) · [H5Spublic.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-534) · [LMX adapter: document.lm2:42664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42664)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dfe8711702771f3c).
 
@@ -614,13 +614,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51450)
+- [`document.hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51449)
 
   H5Sget_select_elem_pointlist() возвращает список точек элементов в текущем выборе dataspace. `space_id.` Начиная с `startpoint` в списке точек, точки `numpoints` помещаются в пользовательский buffer. Если buffer пользователя заполнится до того, как будут вставлены точки `numpoints`, buffer будет содержать только столько точек, сколько поместится.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51450):**
+  **Форма вызова [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51449):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
@@ -639,7 +639,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Spoint.c:1649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-1649)
 
-  Источник: [H5Spublic.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-561) · [LMX adapter: document.lm2:51435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51435) · [H5Spublic.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-594) · [LMX adapter: document.lm2:51435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51435)
+  Источник: [H5Spublic.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-561) · [LMX adapter: document.lm2:51434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51434) · [H5Spublic.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-594) · [LMX adapter: document.lm2:51434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_99f039b108968290).
 
@@ -647,13 +647,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51431)
+- [`document.hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51430)
 
   H5Sget_select_hyper_blocklist() возвращает список выбранных в данный момент блоков гиперплиты. Начиная с `startblock`-го блока в списке блоков, блоки `numblocks` помещаются в пользовательский buffer. Если buffer пользователя заполнится до того, как будут вставлены блоки `numblocks`, buffer будет содержать ровно столько блоков, сколько поместится.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51431):**
+  **Форма вызова [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51430):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
@@ -670,7 +670,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:4864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-4864)
 
-  Источник: [H5Spublic.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-596) · [LMX adapter: document.lm2:51417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51417) · [H5Spublic.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-627) · [LMX adapter: document.lm2:51417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51417)
+  Источник: [H5Spublic.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-596) · [LMX adapter: document.lm2:51416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51416) · [H5Spublic.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-627) · [LMX adapter: document.lm2:51416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51416)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1b8a0befd3b4b76d).
 
@@ -678,11 +678,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42683)
+- [`document.hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42682)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_hyper_nblocks  Цель Получить количество блоков гиперплиты в текущем выборе гиперплиты USAGE hssize_t H5Sget_select_hyper_nblocks(dsid) hid_t dsid; IN: dataspace ID выбора для запроса RETURNS Число блоков гиперслоев в выборе в случае успеха, отрицательное значение в случае неудачи.
 
-  **Форма вызова [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42683):**
+  **Форма вызова [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42682):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
@@ -697,7 +697,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:3503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-3503)
 
-  Источник: [H5Shyper.c:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-3485) · [H5Spublic.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-629) · [LMX adapter: document.lm2:42665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42665)
+  Источник: [H5Shyper.c:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-3485) · [H5Spublic.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-629) · [LMX adapter: document.lm2:42664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42664)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_81516fe56d2ba413).
 
@@ -705,11 +705,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42689)
+- [`document.hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42688)
 
   Подпрограмма 1.4.0 Fortran, представленная в этом выпуске.
 
-  **Форма вызова [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42689):**
+  **Форма вызова [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42688):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
@@ -732,7 +732,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-374)
 
-  Источник: [H5Sselect.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-356) · [H5Spublic.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-646) · [LMX adapter: document.lm2:42665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42665)
+  Источник: [H5Sselect.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-356) · [H5Spublic.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-646) · [LMX adapter: document.lm2:42664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42664)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a2c02a068cda5ba1).
 
@@ -740,11 +740,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42645)
+- [`document.hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42644)
 
   ------------------------------------------------------------------------- NAME H5Sget_select_type  Цель Получить type выбора в dataspace USAGE H5S_sel_type H5Sget_select_type(space_id) hid_t space_id; IN:  object Dataspace для запроса RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи. return value — из набора значений перечислимого type H5S_sel_type. описание Эта function извлекает type выбора, определенный в данный момент для dataspace. --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42645):**
+  **Форма вызова [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42644):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_select_type(input_spaceid)
@@ -752,7 +752,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1547)
 
-  Источник: [H5Sselect.c:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1531) · [H5Spublic.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-666) · [LMX adapter: document.lm2:42636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42636)
+  Источник: [H5Sselect.c:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1531) · [H5Spublic.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-666) · [LMX adapter: document.lm2:42635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6a673b778525bc06).
 
@@ -760,13 +760,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51323)
+- [`document.hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51322)
 
   H5Sget_simple_extent_dims() возвращает размер и максимальные размеры каждого измерения dataspace `space_id` через parameter `dims` и `maxdims`.
 
   **Результат:** Возвращает количество измерений в dataspace в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51323):**
+  **Форма вызова [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51322):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
@@ -788,7 +788,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-918)
 
-  Источник: [H5Spublic.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-705) · [LMX adapter: document.lm2:51312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51312) · [H5Spublic.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-731) · [LMX adapter: document.lm2:51312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51312)
+  Источник: [H5Spublic.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-705) · [LMX adapter: document.lm2:51311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51311) · [H5Spublic.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-731) · [LMX adapter: document.lm2:51311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64382d68f400784b).
 
@@ -796,7 +796,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42632)
+- [`document.hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42631)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -805,7 +805,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42632):**
+  **Форма вызова [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42631):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
@@ -825,7 +825,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-844)
 
-  Источник: [H5S.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-833) · [H5Spublic.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-732) · [LMX adapter: document.lm2:42624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42624)
+  Источник: [H5S.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-833) · [H5Spublic.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-732) · [LMX adapter: document.lm2:42623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a56b9a8f246aec52).
 
@@ -833,7 +833,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42610)
+- [`document.hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42609)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -842,7 +842,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42610):**
+  **Форма вызова [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42609):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
@@ -862,7 +862,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-755)
 
-  Источник: [H5S.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-744) · [H5Spublic.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-750) · [LMX adapter: document.lm2:42602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42602)
+  Источник: [H5S.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-744) · [H5Spublic.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-750) · [LMX adapter: document.lm2:42601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42601)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca1d117fae20616d).
 
@@ -870,7 +870,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42579)
+- [`document.hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42578)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
@@ -880,7 +880,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42579):**
+  **Форма вызова [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42578):**
 
   ```lm2
   document.hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
@@ -915,7 +915,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1699)
 
-  Источник: [H5S.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1687) · [H5Spublic.h:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-769) · [LMX adapter: document.lm2:42571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42571)
+  Источник: [H5S.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1687) · [H5Spublic.h:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-769) · [LMX adapter: document.lm2:42570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42570)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_27e0aa890a1b54c7).
 
@@ -923,11 +923,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42699)
+- [`document.hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42698)
 
   spaceid и запрашивает type выбора гиперплиты.
 
-  **Форма вызова [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42699):**
+  **Форма вызова [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42698):**
 
   ```lm2
   document.hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
@@ -955,7 +955,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:12427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-12427)
 
-  Источник: [H5Shyper.c:12406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-12406) · [H5Spublic.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-787) · [LMX adapter: document.lm2:42693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42693)
+  Источник: [H5Shyper.c:12406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-12406) · [H5Spublic.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-787) · [LMX adapter: document.lm2:42692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42692)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b39c64de88cc0829).
 
@@ -963,11 +963,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42620)
+- [`document.hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42619)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
-  **Форма вызова [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42620):**
+  **Форма вызова [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42619):**
 
   ```lm2
   document.hdf5\hdf5\H5Sis_simple(input_space_id)
@@ -989,7 +989,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1164)
 
-  Источник: [H5S.c:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1149) · [H5Spublic.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-809) · [LMX adapter: document.lm2:42614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42614)
+  Источник: [H5S.c:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1149) · [H5Spublic.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-809) · [LMX adapter: document.lm2:42613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_383814e7929d7e5c).
 
@@ -997,13 +997,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46178)
+- [`document.hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46177)
 
   H5Smodify_select() уточняет существующий выбор гиперплиты space1_id с помощью операции `op`, используя вторую гиперплиту space2_id. Первый выбор изменен и теперь содержит результат `space1_id`, обработанный `space2_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46178):**
+  **Форма вызова [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46177):**
 
   ```lm2
   document.hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
@@ -1035,7 +1035,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:10917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10917)
 
-  Источник: [H5Shyper.c:10894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10894) · [H5Spublic.h:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-829) · [LMX adapter: document.lm2:46165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46165)
+  Источник: [H5Shyper.c:10894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10894) · [H5Spublic.h:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-829) · [LMX adapter: document.lm2:46164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9331efddb8c28abc).
 
@@ -1043,13 +1043,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53282)
+- [`document.hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53281)
 
   H5Soffset_simple() устанавливает offset простого dataspace space_id. array offset должен содержать то же количество элементов, что и количество измерений dataspace. Если для array offset установлено значение NULL, offset для dataspace сбрасывается до 0 во всех измерениях.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53282):**
+  **Форма вызова [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53281):**
 
   ```lm2
   document.hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
@@ -1077,7 +1077,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-125)
 
-  Источник: [H5Sselect.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-108) · [H5Spublic.h:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-852) · [LMX adapter: document.lm2:53271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53271)
+  Источник: [H5Sselect.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-108) · [H5Spublic.h:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-852) · [LMX adapter: document.lm2:53270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5726f29806f151c7).
 
@@ -1085,13 +1085,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42532)
+- [`document.hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42531)
 
   H5Ssel_iter_close() закрывает iterator выбора dataspace, указанный `sel_iter_id`, освобождая его состояние.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42532):**
+  **Форма вызова [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42531):**
 
   ```lm2
   document.hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
@@ -1116,7 +1116,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-3152)
 
-  Источник: [H5Sselect.c:3133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-3133) · [H5Spublic.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-881) · [LMX adapter: document.lm2:42525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42525)
+  Источник: [H5Sselect.c:3133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-3133) · [H5Spublic.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-881) · [LMX adapter: document.lm2:42524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42524)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3cc6e824f4c48df).
 
@@ -1124,13 +1124,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55310)
+- [`document.hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55309)
 
   `H5S_SEL_ITER_GET_SEQ_LIST_SORTED` `H5S_SEL_ITER_SHARE_WITH_DATASPACE` H5Ssel_iter_create()  создает iterator выбора и инициализирует его, начиная с первого элемента, выбранного в dataspace.
 
   **Результат:** \hid_t{действительный iterator выбора dataspace}
 
-  **Форма вызова [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55310):**
+  **Форма вызова [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55309):**
 
   ```lm2
   document.hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
@@ -1156,7 +1156,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2834)
 
-  Источник: [H5Sselect.c:2814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2814) · [H5Spublic.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-897) · [LMX adapter: document.lm2:55298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55298)
+  Источник: [H5Sselect.c:2814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2814) · [H5Spublic.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-897) · [LMX adapter: document.lm2:55297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55297)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7a701e47c73a9d0c).
 
@@ -1164,13 +1164,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55254)
+- [`document.hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55253)
 
   H5Ssel_iter_get_seq_list() извлекает список пар offset/длины (список "sequences"), соответствующих выбранным элементам для iterator `sel_iter_id`, в соответствии с порядком итерации для iterator. Возвращаемые длины указаны в byte, а не в элементах.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55254):**
+  **Форма вызова [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55253):**
 
   ```lm2
   document.hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
@@ -1194,7 +1194,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:2916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2916)
 
-  Источник: [H5Spublic.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-915) · [LMX adapter: document.lm2:55235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55235) · [H5Spublic.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-961) · [LMX adapter: document.lm2:55235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55235)
+  Источник: [H5Spublic.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-915) · [LMX adapter: document.lm2:55234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55234) · [H5Spublic.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-961) · [LMX adapter: document.lm2:55234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55234)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f185b22ff9e9a082).
 
@@ -1202,13 +1202,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42521)
+- [`document.hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42520)
 
   H5Ssel_iter_reset() сбрасывает iterator выбора dataspace обратно в исходное состояние, чтобы iterator можно было снова использовать для итерации.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42521):**
+  **Форма вызова [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42520):**
 
   ```lm2
   document.hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
@@ -1233,7 +1233,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:3047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-3047)
 
-  Источник: [H5Sselect.c:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-3025) · [H5Spublic.h:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-963) · [LMX adapter: document.lm2:42512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42512)
+  Источник: [H5Sselect.c:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-3025) · [H5Spublic.h:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-963) · [LMX adapter: document.lm2:42511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_89753ec61e4e2262).
 
@@ -1241,13 +1241,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53295)
+- [`document.hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53294)
 
   H5Sselect_adjust() сдвигает выбранное dataspace на указанное логическое offset в пределах экстента dataspace.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53295):**
+  **Форма вызова [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53294):**
 
   ```lm2
   document.hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
@@ -1272,7 +1272,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1000)
 
-  Источник: [H5Sselect.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-981) · [H5Spublic.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-983) · [LMX adapter: document.lm2:53286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53286)
+  Источник: [H5Sselect.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-981) · [H5Spublic.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-983) · [LMX adapter: document.lm2:53285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8a6ed12b759487fc).
 
@@ -1280,11 +1280,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42655)
+- [`document.hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42654)
 
   dspace_id.
 
-  **Форма вызова [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42655):**
+  **Форма вызова [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42654):**
 
   ```lm2
   document.hdf5\hdf5\H5Sselect_all(input_spaceid)
@@ -1310,7 +1310,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sall.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sall.c&lang=ru#line-1159)
 
-  Источник: [H5Sall.c:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sall.c&lang=ru#line-1141) · [H5Spublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1001) · [LMX adapter: document.lm2:42649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42649)
+  Источник: [H5Sall.c:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sall.c&lang=ru#line-1141) · [H5Spublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1001) · [LMX adapter: document.lm2:42648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42648)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_470224b972a5ca75).
 
@@ -1318,11 +1318,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41724)
+- [`document.hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41723)
 
   ---------------------------------------------------------- NAME H5Sselect_copy  Цель Копировать выделенный фрагмент из одного dataspace в другое USAGE herr_t H5Sselect_copy(dst, src) hid_t dst; OUT: ID  dataspace назначения hid_t src; IN: ID из исходного dataspace
 
-  **Форма вызова [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41724):**
+  **Форма вызова [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41723):**
 
   ```lm2
   document.hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
@@ -1341,7 +1341,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-171)
 
-  Источник: [H5Sselect.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-149) · [H5Spublic.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1021) · [LMX adapter: document.lm2:41706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41706)
+  Источник: [H5Sselect.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-149) · [H5Spublic.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1021) · [LMX adapter: document.lm2:41705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41705)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cae7f2761d4761a9).
 
@@ -1349,13 +1349,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46199)
+- [`document.hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46198)
 
   H5Sselect_elements() выбирает элементы array, которые будут включены в выборку для dataspace `space_id`. Это называется выбором точки.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46199):**
+  **Форма вызова [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46198):**
 
   ```lm2
   document.hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
@@ -1435,7 +1435,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Spoint.c:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-2458)
 
-  Источник: [H5Spoint.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-2427) · [H5Spublic.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1039) · [LMX adapter: document.lm2:46183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46183)
+  Источник: [H5Spoint.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-2427) · [H5Spublic.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1039) · [LMX adapter: document.lm2:46182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fe7457cb56a543ce).
 
@@ -1443,13 +1443,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46143)
+- [`document.hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46142)
 
   H5Sselect_hyperslab() выбирает область гиперслоя для добавления к текущей выбранной области для dataspace, указанного space_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46143):**
+  **Форма вызова [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46142):**
 
   ```lm2
   document.hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
@@ -1536,7 +1536,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:10344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10344)
 
-  Источник: [H5Shyper.c:10317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10317) · [H5Spublic.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1138) · [LMX adapter: document.lm2:46128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46128)
+  Источник: [H5Shyper.c:10317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10317) · [H5Spublic.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1138) · [LMX adapter: document.lm2:46127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_35fdb579fa434aac).
 
@@ -1544,13 +1544,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53204)
+- [`document.hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53203)
 
   H5Sselect_intersect_block() проверяет, пересекается ли текущий выбор `space_id` в dataspace с блоком, указанным `start` и `end.`.
 
   **Результат:** \htri_t
 
-  **Форма вызова [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53204):**
+  **Форма вызова [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53203):**
 
   ```lm2
   document.hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
@@ -1579,7 +1579,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2006)
 
-  Источник: [H5Sselect.c:1983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1983) · [H5Spublic.h:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1247) · [LMX adapter: document.lm2:53193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53193)
+  Источник: [H5Sselect.c:1983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1983) · [H5Spublic.h:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1247) · [LMX adapter: document.lm2:53192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4c2d7946fb4256db).
 
@@ -1587,11 +1587,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42661)
+- [`document.hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42660)
 
   space_id, чтобы не включать элементы.
 
-  **Форма вызова [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42661):**
+  **Форма вызова [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42660):**
 
   ```lm2
   document.hdf5\hdf5\H5Sselect_none(input_spaceid)
@@ -1614,7 +1614,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Snone.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Snone.c&lang=ru#line-1060)
 
-  Источник: [H5Snone.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Snone.c&lang=ru#line-1042) · [H5Spublic.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1269) · [LMX adapter: document.lm2:42649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42649)
+  Источник: [H5Snone.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Snone.c&lang=ru#line-1042) · [H5Spublic.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1269) · [LMX adapter: document.lm2:42648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42648)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4b996cfc3a7b767f).
 
@@ -1622,11 +1622,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42733)
+- [`document.hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42732)
 
   src_intersect_space_id и `src_space_id` проецируются от src_space до `dst_space` в случае успеха, отрицательные в случае неудачи.
 
-  **Форма вызова [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42733):**
+  **Форма вызова [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42732):**
 
   ```lm2
   document.hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
@@ -1663,7 +1663,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2683)
 
-  Источник: [H5Sselect.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2650) · [H5Spublic.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1285) · [LMX adapter: document.lm2:42722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42722)
+  Источник: [H5Sselect.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2650) · [H5Spublic.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1285) · [LMX adapter: document.lm2:42721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_80450fca1855570c).
 
@@ -1671,11 +1671,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42555)
+- [`document.hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42554)
 
   ------------------------------------------------------------------------- NAME H5Sselect_shape_same  Цель Проверить, имеют ли два выбора одинаковую форму USAGE htri_t H5Sselect_shape_same(space1_id, space2_id) hid_t space1_id; IN: ID of 1-й pointer dataspace для сравнения hid_t space2_id; IN: ID of 2-й pointer dataspace для сравнения RETURNS true/false/FAIL описание Проверяет, находится ли текущий выбор в dataspace имеют одинаковую размерность и форму.
 
-  **Форма вызова [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42555):**
+  **Форма вызова [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42554):**
 
   ```lm2
   document.hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
@@ -1690,7 +1690,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1904)
 
-  Источник: [H5Sselect.c:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1883) · [H5Spublic.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1309) · [LMX adapter: document.lm2:42536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42536)
+  Источник: [H5Sselect.c:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1883) · [H5Spublic.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1309) · [LMX adapter: document.lm2:42535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42535)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0ea4eb14e5a5063f).
 
@@ -1698,11 +1698,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42705)
+- [`document.hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42704)
 
   space_id находится в пределах dataspace, если используется текущее offset dataspace.
 
-  **Форма вызова [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42705):**
+  **Форма вызова [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42704):**
 
   ```lm2
   document.hdf5\hdf5\H5Sselect_valid(input_spaceid)
@@ -1730,7 +1730,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-443)
 
-  Источник: [H5Sselect.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-422) · [H5Spublic.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1329) · [LMX adapter: document.lm2:42693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42693)
+  Источник: [H5Sselect.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-422) · [H5Spublic.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1329) · [LMX adapter: document.lm2:42692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42692)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_30314a405f30a16a).
 
@@ -1738,11 +1738,11 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42598)
+- [`document.hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42597)
 
   1.10.7, 1.12.1 Поведение function изменилось. Предыдущее поведение заключалось в установке class #H5S_NO_CLASS. 1.4.0 Fortran. Была введена подпрограмма.
 
-  **Форма вызова [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42598):**
+  **Форма вызова [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42597):**
 
   ```lm2
   document.hdf5\hdf5\H5Sset_extent_none(input_space_id)
@@ -1765,7 +1765,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1731)
 
-  Источник: [H5S.c:1716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1716) · [H5Spublic.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1347) · [LMX adapter: document.lm2:42583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42583)
+  Источник: [H5S.c:1716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1716) · [H5Spublic.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1347) · [LMX adapter: document.lm2:42582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42582)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_432941369edf0c84).
 
@@ -1773,13 +1773,13 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51525)
+- [`document.hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51524)
 
   H5Sset_extent_simple() устанавливает или сбрасывает размер существующего dataspace.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51525):**
+  **Форма вызова [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51524):**
 
   ```lm2
   document.hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
@@ -1800,7 +1800,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1208)
 
-  Источник: [H5Spublic.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1366) · [LMX adapter: document.lm2:51513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51513) · [H5Spublic.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1392) · [LMX adapter: document.lm2:51513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51513)
+  Источник: [H5Spublic.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1366) · [LMX adapter: document.lm2:51512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51512) · [H5Spublic.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1392) · [LMX adapter: document.lm2:51512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec6983e79dbfb335).
 
@@ -1808,7 +1808,7 @@ Dataspace описывает размерности и выбранные эле
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43124)
+- [`document.hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43123)
 
   H5set_free_list_limits() устанавливает ограничения на размер всех type свободных списков. Библиотека HDF5 использует свободные списки для управления memory. Используемые type списков свободных: Обычные списки свободных управляют memory для отдельных внутренних structure данных. Списки свободных array управляют memory для array внутренних structure данных. Списки свободных блоков управляют memory для блоков byte произвольного размера. Фабричные свободные списки управляют memory для блоков byte фиксированного размера.
 
@@ -1820,7 +1820,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43124):**
+  **Форма вызова [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43123):**
 
   ```lm2
   document.hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
@@ -1854,7 +1854,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-603)
 
-  Источник: [H5.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-575) · [H5public.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-627) · [LMX adapter: document.lm2:43104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43104)
+  Источник: [H5.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-575) · [H5public.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-627) · [LMX adapter: document.lm2:43103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2890725324989596).
 
@@ -1898,7 +1898,7 @@ DataPoints:
 | `op_data`, `func`, `ctx` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `idx_type`, `order`, `n`, `buf`, `idx`, `ainfo`, `size` | Вид индекса, порядок обхода и позиция n выбирают объект. Структура info или буфер заданной ёмкости получает его метаданные/имя; fields выбирает состав сведений. |
 
-- [`document.hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41457)
+- [`document.hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41456)
 
   attr_id и освобождает идентификатор.
 
@@ -1906,7 +1906,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41457):**
+  **Форма вызова [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41456):**
 
   ```lm2
   document.hdf5\hdf5\H5Aclose(input_attr_id)
@@ -1930,7 +1930,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2242)
 
-  Источник: [H5A.c:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2230) · [H5Apublic.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-76) · [LMX adapter: document.lm2:41450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41450)
+  Источник: [H5A.c:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2230) · [H5Apublic.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-76) · [LMX adapter: document.lm2:41449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a0fd26888871d49e).
 
@@ -1938,7 +1938,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44483)
+- [`document.hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44482)
 
   ------------------------------------------------------------------------- function: H5Aclose_async
 
@@ -1946,7 +1946,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44483):**
+  **Форма вызова [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44482):**
 
   ```lm2
   document.hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
@@ -1961,7 +1961,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2272)
 
-  Источник: [H5A.c:2262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2262) · [H5Apublic.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-97) · [LMX adapter: document.lm2:44467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44467)
+  Источник: [H5A.c:2262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2262) · [H5Apublic.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-97) · [LMX adapter: document.lm2:44466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44466)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_71a0162bffe3ebb8).
 
@@ -1969,7 +1969,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49170)
+- [`document.hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49169)
 
   H5Acreate1() создает атрибут `name`, который прикрепляется к object, указанному идентификатором `loc_id.`.
 
@@ -1979,7 +1979,7 @@ DataPoints:
 
   \plist_unused{acpl}
 
-  **Форма вызова [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49170):**
+  **Форма вызова [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49169):**
 
   ```lm2
   document.hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
@@ -2015,7 +2015,7 @@ DataPoints:
 
   **Реализация C:** [H5Adeprec.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-103)
 
-  Источник: [H5Adeprec.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-75) · [H5Apublic.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1115) · [LMX adapter: document.lm2:49157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49157)
+  Источник: [H5Adeprec.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-75) · [H5Apublic.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1115) · [LMX adapter: document.lm2:49156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49156)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fe298019fa21641b).
 
@@ -2023,7 +2023,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49215)
+- [`document.hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49214)
 
   H5Acreate2() создает атрибут `attr_name`, который прикрепляется к object, указанному идентификатором `loc_id.`.
 
@@ -2035,7 +2035,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49215):**
+  **Форма вызова [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49214):**
 
   ```lm2
   document.hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
@@ -2079,7 +2079,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-224)
 
-  Источник: [H5A.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-190) · [H5Apublic.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-108) · [LMX adapter: document.lm2:49199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49199)
+  Источник: [H5A.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-190) · [H5Apublic.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-108) · [LMX adapter: document.lm2:49198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5f674b5a598ecd95).
 
@@ -2087,7 +2087,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44045)
+- [`document.hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44044)
 
   ------------------------------------------------------------------------- function: H5Acreate_sync
 
@@ -2096,7 +2096,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44045):**
+  **Форма вызова [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44044):**
 
   ```lm2
   document.hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
@@ -2111,7 +2111,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-250)
 
-  Источник: [H5A.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-239) · [H5Apublic.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-149) · [LMX adapter: document.lm2:44019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44019)
+  Источник: [H5A.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-239) · [H5Apublic.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-149) · [LMX adapter: document.lm2:44018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_02345c5862070583).
 
@@ -2119,13 +2119,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48414)
+- [`document.hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48413)
 
   H5Acreate_by_name() создает атрибут `attr_name`, который прикрепляется к object, указанному `loc_id` и `obj_name.`.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48414):**
+  **Форма вызова [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48413):**
 
   ```lm2
   document.hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
@@ -2167,7 +2167,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-372)
 
-  Источник: [H5A.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-341) · [H5Apublic.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-163) · [LMX adapter: document.lm2:48397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48397)
+  Источник: [H5A.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-341) · [H5Apublic.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-163) · [LMX adapter: document.lm2:48396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0514ae6409386204).
 
@@ -2175,7 +2175,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43797)
+- [`document.hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43796)
 
   ------------------------------------------------------------------------- function: H5Acreate_by_name_async
 
@@ -2184,7 +2184,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43797):**
+  **Форма вызова [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43796):**
 
   ```lm2
   document.hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
@@ -2199,7 +2199,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-399)
 
-  Источник: [H5A.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-388) · [H5Apublic.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-203) · [LMX adapter: document.lm2:43769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43769)
+  Источник: [H5A.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-388) · [H5Apublic.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-203) · [LMX adapter: document.lm2:43768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43768)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_efc2a4fcaf713b69).
 
@@ -2207,13 +2207,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46918)
+- [`document.hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46917)
 
   H5Adelete() удаляет атрибут, указанный по его имени, attr_name, из файла, dataset, группы или именованного datatype.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46918):**
+  **Форма вызова [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46917):**
 
   ```lm2
   document.hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
@@ -2236,7 +2236,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2047)
 
-  Источник: [H5A.c:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2032) · [H5Apublic.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-219) · [LMX adapter: document.lm2:46908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46908)
+  Источник: [H5A.c:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2032) · [H5Apublic.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-219) · [LMX adapter: document.lm2:46907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46907)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b4f05fd1e24a02c6).
 
@@ -2244,13 +2244,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47484)
+- [`document.hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47483)
 
   H5Adelete_by_idx() удаляет из object атрибут, указанный его местоположением в index.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47484):**
+  **Форма вызова [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47483):**
 
   ```lm2
   document.hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
@@ -2297,7 +2297,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2179)
 
-  Источник: [H5A.c:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2154) · [H5Apublic.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-245) · [LMX adapter: document.lm2:47467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47467)
+  Источник: [H5A.c:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2154) · [H5Apublic.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-245) · [LMX adapter: document.lm2:47466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47466)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_84035a3dda762a92).
 
@@ -2305,13 +2305,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48354)
+- [`document.hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48353)
 
   H5Adelete_by_name() удаляет атрибут `attr_name` из object, указанного местоположением и именем, `loc_id` и obj_name соответственно.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48354):**
+  **Форма вызова [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48353):**
 
   ```lm2
   document.hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
@@ -2345,7 +2345,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2108)
 
-  Источник: [H5A.c:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2091) · [H5Apublic.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-285) · [LMX adapter: document.lm2:48341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48341)
+  Источник: [H5A.c:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2091) · [H5Apublic.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-285) · [LMX adapter: document.lm2:48340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48340)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1646fdc13000b899).
 
@@ -2353,7 +2353,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47049)
+- [`document.hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47048)
 
   H5Aexists() определяет, существует ли атрибут `attr_name` для object, указанного `obj_id.`.
 
@@ -2364,7 +2364,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47049):**
+  **Форма вызова [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47048):**
 
   ```lm2
   document.hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
@@ -2384,7 +2384,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2415)
 
-  Источник: [H5A.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2403) · [H5Apublic.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-311) · [LMX adapter: document.lm2:47038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47038)
+  Источник: [H5A.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2403) · [H5Apublic.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-311) · [LMX adapter: document.lm2:47037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0e84712e82e06700).
 
@@ -2392,11 +2392,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44437)
+- [`document.hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44436)
 
   ------------------------------------------------------------------------- Имя H5Aexists_async Назначение Асинхронная версия H5Aexists Результат Неотрицательное значение в случае успеха/Отрицательное значение в случае неудачи --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44437):**
+  **Форма вызова [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44436):**
 
   ```lm2
   document.hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
@@ -2404,7 +2404,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2443)
 
-  Источник: [H5A.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2434) · [H5Apublic.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-330) · [LMX adapter: document.lm2:44418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44418)
+  Источник: [H5A.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2434) · [H5Apublic.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-330) · [LMX adapter: document.lm2:44417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fcf0d63c7ff3dd8d).
 
@@ -2412,7 +2412,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48373)
+- [`document.hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48372)
 
   H5Aexists_by_name() определяет, существует ли атрибут attr_name у object. Этот object определяется его местоположением и именем `loc_id` и `obj_name` соответственно.
 
@@ -2423,7 +2423,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48373):**
+  **Форма вызова [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48372):**
 
   ```lm2
   document.hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
@@ -2448,7 +2448,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2528)
 
-  Источник: [H5A.c:2517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2517) · [H5Apublic.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-342) · [LMX adapter: document.lm2:48358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48358)
+  Источник: [H5A.c:2517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2517) · [H5Apublic.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-342) · [LMX adapter: document.lm2:48357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48357)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4c7f9d006f5c4bdc).
 
@@ -2456,11 +2456,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43852)
+- [`document.hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43851)
 
   ------------------------------------------------------------------------- NAME H5Aexists_by_name_async Назначение Асинхронная версия H5Aexists_by_name RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43852):**
+  **Форма вызова [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43851):**
 
   ```lm2
   document.hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
@@ -2468,7 +2468,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2556)
 
-  Источник: [H5A.c:2547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2547) · [H5Apublic.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-373) · [LMX adapter: document.lm2:43831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43831)
+  Источник: [H5A.c:2547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2547) · [H5Apublic.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-373) · [LMX adapter: document.lm2:43830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43830)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a758938329d7163b).
 
@@ -2476,11 +2476,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41430)
+- [`document.hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41429)
 
   ------------------------------------------------------------------------- NAME H5Aget_create_plist function Получает копию списка свойств создания для атрибута USAGE hssize_t H5Aget_create_plist (attr_id, buf_size, buf) hid_t attr_id; IN: Attribute для получения имени RETURNS Эта function возвращает ID копии списка свойств создания атрибута, или H5I_INVALID_HID при сбое.
 
-  **Форма вызова [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41430):**
+  **Форма вызова [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41429):**
 
   ```lm2
   document.hdf5\hdf5\H5Aget_create_plist(input_attr_id)
@@ -2498,7 +2498,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1190)
 
-  Источник: [H5A.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1170) · [H5Apublic.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-387) · [LMX adapter: document.lm2:41422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41422)
+  Источник: [H5A.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1170) · [H5Apublic.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-387) · [LMX adapter: document.lm2:41421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41421)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6bad3d29eebdb24e).
 
@@ -2506,13 +2506,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51955)
+- [`document.hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51954)
 
   H5Aget_info() извлекает информацию об атрибуте, находя атрибут с идентификатором атрибута `attr_id.`. Информация об атрибуте возвращается в структуре `ainfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51955):**
+  **Форма вызова [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51954):**
 
   ```lm2
   document.hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
@@ -2527,7 +2527,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1423)
 
-  Источник: [H5Apublic.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-408) · [LMX adapter: document.lm2:51945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51945) · [H5Apublic.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-425) · [LMX adapter: document.lm2:51945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51945)
+  Источник: [H5Apublic.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-408) · [LMX adapter: document.lm2:51944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51944) · [H5Apublic.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-425) · [LMX adapter: document.lm2:51944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51944)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fe0997a5589d0065).
 
@@ -2535,13 +2535,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47535)
+- [`document.hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47534)
 
   H5Aget_info_by_idx() извлекает информацию для атрибута, прикрепленного к object, который определяется его местоположением и именем, `loc_id` и `obj_name` соответственно. Атрибут находится по его индексной позиции, а информация об атрибуте возвращается в структуре `ainfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47535):**
+  **Форма вызова [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47534):**
 
   ```lm2
   document.hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
@@ -2560,7 +2560,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1522)
 
-  Источник: [H5Apublic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-427) · [LMX adapter: document.lm2:47513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47513) · [H5Apublic.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-460) · [LMX adapter: document.lm2:47513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47513)
+  Источник: [H5Apublic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-427) · [LMX adapter: document.lm2:47512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47512) · [H5Apublic.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-460) · [LMX adapter: document.lm2:47512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4d4120c7e31283ee).
 
@@ -2568,13 +2568,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48480)
+- [`document.hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48479)
 
   H5Aget_info_by_name() извлекает информацию для атрибута attr_name, который прикреплен к object, указанному его местоположением и именем, `loc_id` и `obj_name` соответственно. Информация об атрибуте возвращается в структуре `ainfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48480):**
+  **Форма вызова [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48479):**
 
   ```lm2
   document.hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
@@ -2591,7 +2591,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1463)
 
-  Источник: [H5Apublic.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-463) · [LMX adapter: document.lm2:48463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48463) · [H5Apublic.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-489) · [LMX adapter: document.lm2:48463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48463)
+  Источник: [H5Apublic.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-463) · [LMX adapter: document.lm2:48462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48462) · [H5Apublic.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-489) · [LMX adapter: document.lm2:48462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48462)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6dac06d814b2b705).
 
@@ -2599,13 +2599,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55070)
+- [`document.hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55069)
 
   H5Aget_name() извлекает имя атрибута, указанного идентификатором `attr_id.`.
 
   **Результат:** Возвращает длину имени атрибута, которая в случае успеха может быть длиннее `buf_size`. В противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55070):**
+  **Форма вызова [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55069):**
 
   ```lm2
   document.hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
@@ -2622,7 +2622,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1243)
 
-  Источник: [H5Apublic.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-492) · [LMX adapter: document.lm2:55058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55058) · [H5Apublic.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-513) · [LMX adapter: document.lm2:55058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55058)
+  Источник: [H5Apublic.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-492) · [LMX adapter: document.lm2:55057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55057) · [H5Apublic.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-513) · [LMX adapter: document.lm2:55057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55057)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_20576538e4077374).
 
@@ -2630,13 +2630,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47800)
+- [`document.hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47799)
 
   H5Aget_name_by_idx() извлекает имя атрибута, прикрепленного к object, которое определяется его местоположением и именем, `loc_id` и `obj_name` соответственно. Атрибут располагается по его индексной позиции, размер имени указывается в `size`, а имя атрибута возвращается в `name.`.
 
   **Результат:** Возвращает размер имени атрибута в byte в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47800):**
+  **Форма вызова [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47799):**
 
   ```lm2
   document.hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
@@ -2657,7 +2657,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1308)
 
-  Источник: [H5Apublic.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-515) · [LMX adapter: document.lm2:47777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47777) · [H5Apublic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-552) · [LMX adapter: document.lm2:47777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47777)
+  Источник: [H5Apublic.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-515) · [LMX adapter: document.lm2:47776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47776) · [H5Apublic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-552) · [LMX adapter: document.lm2:47776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47776)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d6885fa998466fa).
 
@@ -2665,11 +2665,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42119)
+- [`document.hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42118)
 
   ------------------------------------------------------------------------- NAME H5Aget_num_attrs  Цель Определяет количество атрибутов, прикрепленных к object.
 
-  **Форма вызова [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42119):**
+  **Форма вызова [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42118):**
 
   ```lm2
   document.hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
@@ -2684,7 +2684,7 @@ DataPoints:
 
   **Реализация C:** [H5Adeprec.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-312)
 
-  Источник: [H5Adeprec.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-293) · [H5Apublic.h:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1150) · [LMX adapter: document.lm2:42110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42110)
+  Источник: [H5Adeprec.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-293) · [H5Apublic.h:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1150) · [LMX adapter: document.lm2:42109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_975f49262a29152c).
 
@@ -2692,11 +2692,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41438)
+- [`document.hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41437)
 
   ------------------------------------------------------------------------- NAME H5Aget_space  Цель Получает копию dataspace для атрибута USAGE hid_t H5Aget_space (attr_id) hid_t attr_id; IN: Attribute для получения dataspace RETURNS dataspace ID в случае успеха, H5I_INVALID_HID в случае сбоя
 
-  **Форма вызова [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41438):**
+  **Форма вызова [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41437):**
 
   ```lm2
   document.hdf5\hdf5\H5Aget_space(input_attr_id)
@@ -2713,7 +2713,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1099)
 
-  Источник: [H5A.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1082) · [H5Apublic.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-556) · [LMX adapter: document.lm2:41422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41422)
+  Источник: [H5A.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1082) · [H5Apublic.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-556) · [LMX adapter: document.lm2:41421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41421)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8bbcf81a661432e0).
 
@@ -2721,7 +2721,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41469)
+- [`document.hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41468)
 
   ------------------------------------------------------------------------- function: H5Aget_storage_size
 
@@ -2731,7 +2731,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41469):**
+  **Форма вызова [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41468):**
 
   ```lm2
   document.hdf5\hdf5\H5Aget_storage_size(input_attr_id)
@@ -2761,7 +2761,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1384)
 
-  Источник: [H5A.c:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1369) · [H5Apublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-575) · [LMX adapter: document.lm2:41461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41461)
+  Источник: [H5A.c:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1369) · [H5Apublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-575) · [LMX adapter: document.lm2:41460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41460)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5356d9e14626f9b1).
 
@@ -2769,11 +2769,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41446)
+- [`document.hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41445)
 
   ------------------------------------------------------------------------- NAME H5Aget_type  Цель Получает копию datatype для атрибута USAGE hid_t H5Aget_type (attr_id) hid_t attr_id; IN: Attribute для получения datatype RETURNS datatype ID в случае успеха, H5I_INVALID_HID в случае неудачи
 
-  **Форма вызова [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41446):**
+  **Форма вызова [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41445):**
 
   ```lm2
   document.hdf5\hdf5\H5Aget_type(input_attr_id)
@@ -2790,7 +2790,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1143)
 
-  Источник: [H5A.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1126) · [H5Apublic.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-593) · [LMX adapter: document.lm2:41422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41422)
+  Источник: [H5A.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1126) · [H5Apublic.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-593) · [LMX adapter: document.lm2:41421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41421)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b7cbf7e27b1750ae).
 
@@ -2798,7 +2798,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54643)
+- [`document.hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54642)
 
   H5Aiterate1() перебирает атрибуты object, указанные его идентификатором `loc_id.`. object может быть группой, dataset или именованным datatype. Для каждого атрибута object операторной function `op.` передаются `op_data` и некоторая дополнительная информация, указанная ниже. Итерация начинается с атрибута, указанного его index `idx`; index следующего атрибута, который будет обработан operator op, возвращается в `idx.`. Если `idx` является null pointer, то обрабатываются все атрибуты.
 
@@ -2806,7 +2806,7 @@ DataPoints:
 
   \deprecation_note{H5Aiterate2()}
 
-  **Форма вызова [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54643):**
+  **Форма вызова [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54642):**
 
   ```lm2
   document.hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
@@ -2827,7 +2827,7 @@ DataPoints:
 
   **Реализация C:** [H5Adeprec.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-387)
 
-  Источник: [H5Apublic.h:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1170) · [LMX adapter: document.lm2:54628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54628) · [H5Apublic.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1205) · [LMX adapter: document.lm2:54628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54628)
+  Источник: [H5Apublic.h:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1170) · [LMX adapter: document.lm2:54627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54627) · [H5Apublic.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1205) · [LMX adapter: document.lm2:54627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9d0781221bf87a8a).
 
@@ -2835,13 +2835,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46704)
+- [`document.hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46703)
 
   H5Aiterate2() выполняет итерацию по атрибутам, прикрепленным к dataset, именованному datatype или группе, как указано в `loc_id.`. Для каждого атрибута предоставленные пользователем данные `op_data` с дополнительной информацией, как определено ниже, передаются пользовательской function `op`, которая работает с этим атрибутом.
 
   **Результат:** \herr_t Далее обратите внимание, что эта function возвращает return value последнего operator, если оно было ненулевым, что может быть отрицательным значением, нулевым, если были обработаны все атрибуты, или положительным значением, указывающим на успех короткого замыкания.
 
-  **Форма вызова [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46704):**
+  **Форма вызова [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46703):**
 
   ```lm2
   document.hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
@@ -2870,7 +2870,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1884)
 
-  Источник: [H5Apublic.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-615) · [LMX adapter: document.lm2:46683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46683) · [H5Apublic.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-671) · [LMX adapter: document.lm2:46683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46683)
+  Источник: [H5Apublic.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-615) · [LMX adapter: document.lm2:46682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46682) · [H5Apublic.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-671) · [LMX adapter: document.lm2:46682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1ac777da486ea72a).
 
@@ -2878,13 +2878,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47865)
+- [`document.hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47864)
 
   H5Aiterate_by_name() выполняет итерацию по атрибутам, прикрепленным к dataset или группе, указанным с помощью `loc_id` и `obj_name.`. Для каждого атрибута предоставленные пользователем данные `op_data` с дополнительной информацией, как определено ниже, передаются пользовательской function `op`, которая работает с этим атрибутом.
 
   **Результат:** \herr_t Далее обратите внимание, что эта function возвращает return value последнего operator, если оно не равно нулю, что может быть отрицательным значением, нулем, если были обработаны все атрибуты, или положительным значением, указывающим на успех короткого замыкания.
 
-  **Форма вызова [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47865):**
+  **Форма вызова [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47864):**
 
   ```lm2
   document.hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
@@ -2911,7 +2911,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1976)
 
-  Источник: [H5Apublic.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-674) · [LMX adapter: document.lm2:47839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47839) · [H5Apublic.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-731) · [LMX adapter: document.lm2:47839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47839)
+  Источник: [H5Apublic.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-674) · [LMX adapter: document.lm2:47838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47838) · [H5Apublic.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-731) · [LMX adapter: document.lm2:47838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47838)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6d524909ba995f2a).
 
@@ -2919,13 +2919,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48984)
+- [`document.hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48983)
 
   H5Aopen() открывает существующий атрибут `attr_name`, прикрепленный к object, указанному идентификатором object `obj_id.`.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48984):**
+  **Форма вызова [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48983):**
 
   ```lm2
   document.hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
@@ -2960,7 +2960,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-540)
 
-  Источник: [H5A.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-520) · [H5Apublic.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-735) · [LMX adapter: document.lm2:48972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48972)
+  Источник: [H5A.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-520) · [H5Apublic.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-735) · [LMX adapter: document.lm2:48971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48971)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f1808fe2c82132a8).
 
@@ -2968,11 +2968,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44306)
+- [`document.hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44305)
 
   -------------------------------------------------------------------------- NAME H5Aopen_async Назначение Асинхронная версия H5Aopen
 
-  **Форма вызова [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44306):**
+  **Форма вызова [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44305):**
 
   ```lm2
   document.hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
@@ -2990,7 +2990,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-565)
 
-  Источник: [H5A.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-554) · [H5Apublic.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-768) · [LMX adapter: document.lm2:44284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44284)
+  Источник: [H5A.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-554) · [H5Apublic.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-768) · [LMX adapter: document.lm2:44283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44283)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_caecdb2af59f269f).
 
@@ -2998,13 +2998,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47508)
+- [`document.hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47507)
 
   H5Aopen_by_idx() открывает существующий атрибут, прикрепленный к object, указанному по местоположению и имени, `loc_id` и obj_name соответственно.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47508):**
+  **Форма вызова [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47507):**
 
   ```lm2
   document.hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
@@ -3042,7 +3042,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-807)
 
-  Источник: [H5A.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-782) · [H5Apublic.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-779) · [LMX adapter: document.lm2:47489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47489)
+  Источник: [H5A.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-782) · [H5Apublic.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-779) · [LMX adapter: document.lm2:47488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47488)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_42e6dc3d3606a4c5).
 
@@ -3050,11 +3050,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43764)
+- [`document.hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43763)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_idx_async Назначение Асинхронная версия H5Aopen_by_idx
 
-  **Форма вызова [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43764):**
+  **Форма вызова [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43763):**
 
   ```lm2
   document.hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
@@ -3072,7 +3072,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-834)
 
-  Источник: [H5A.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-823) · [H5Apublic.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-822) · [LMX adapter: document.lm2:43736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43736)
+  Источник: [H5A.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-823) · [H5Apublic.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-822) · [LMX adapter: document.lm2:43735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43735)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_59bbf1539650f46c).
 
@@ -3080,13 +3080,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48392)
+- [`document.hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48391)
 
   H5Aopen_by_name() открывает существующий атрибут `attr_name`, прикрепленный к object, указанному по местоположению и имени loc_id и `obj_name` соответственно.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48392):**
+  **Форма вызова [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48391):**
 
   ```lm2
   document.hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
@@ -3122,7 +3122,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-669)
 
-  Источник: [H5A.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-647) · [H5Apublic.h:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-836) · [LMX adapter: document.lm2:48378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48378)
+  Источник: [H5A.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-647) · [H5Apublic.h:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-836) · [LMX adapter: document.lm2:48377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c8ba96003418b7bd).
 
@@ -3130,11 +3130,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43826)
+- [`document.hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43825)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_name_async Назначение Асинхронная версия H5Aopen_by_name
 
-  **Форма вызова [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43826):**
+  **Форма вызова [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43825):**
 
   ```lm2
   document.hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
@@ -3152,7 +3152,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-695)
 
-  Источник: [H5A.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-684) · [H5Apublic.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-877) · [LMX adapter: document.lm2:43802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43802)
+  Источник: [H5A.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-684) · [H5Apublic.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-877) · [LMX adapter: document.lm2:43801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d4f5e924bb13d793).
 
@@ -3160,7 +3160,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55441)
+- [`document.hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55440)
 
   H5Aopen_idx() открывает атрибут, прикрепленный к object, указанному с помощью `loc_id.`. object местоположения может быть группой, dataset или именованным datatype, каждый из которых может иметь атрибут любого типа. Атрибут, указанный index, idx, указывает атрибут, к которому осуществляется доступ. Значение `idx` представляет собой неотрицательное integer на основе 0. Идентификатор атрибута, возвращаемый этой function, должен быть освобожден с помощью H5Aclose(), иначе произойдет утечка ресурсов.
 
@@ -3168,7 +3168,7 @@ DataPoints:
 
   \deprecation_note{H5Aopen_by_idx()}
 
-  **Форма вызова [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55441):**
+  **Форма вызова [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55440):**
 
   ```lm2
   document.hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
@@ -3194,7 +3194,7 @@ DataPoints:
 
   **Реализация C:** [H5Adeprec.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-246)
 
-  Источник: [H5Adeprec.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-223) · [H5Apublic.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1207) · [LMX adapter: document.lm2:55430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55430)
+  Источник: [H5Adeprec.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-223) · [H5Apublic.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1207) · [LMX adapter: document.lm2:55429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55429)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c31f27082c7852cb).
 
@@ -3202,7 +3202,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46951)
+- [`document.hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46950)
 
   H5Aopen_name() открывает атрибут, указанный его именем, name, который прикреплен к object, указанному с помощью loc_id. object местоположения может быть группа, dataset или именованный datatype, который может иметь атрибут любого типа. Идентификатор атрибута, возвращаемый этой function, должен быть освобожден с помощью H5Aclose(), иначе произойдет утечка ресурсов.
 
@@ -3210,7 +3210,7 @@ DataPoints:
 
   \deprecation_note{H5Aopen_by_name()}
 
-  **Форма вызова [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46951):**
+  **Форма вызова [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46950):**
 
   ```lm2
   document.hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
@@ -3237,7 +3237,7 @@ DataPoints:
 
   **Реализация C:** [H5Adeprec.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-179)
 
-  Источник: [H5Adeprec.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-156) · [H5Apublic.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1233) · [LMX adapter: document.lm2:46939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46939)
+  Источник: [H5Adeprec.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-156) · [H5Apublic.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1233) · [LMX adapter: document.lm2:46938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46938)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9624f2cc0d69aab3).
 
@@ -3245,13 +3245,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50861)
+- [`document.hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50860)
 
   H5Aread() считывает атрибут, указанный с помощью `attr_id.`. datatype атрибута в memory указывается с помощью `type_id.`. Весь атрибут считывается в `buf` из файла.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50861):**
+  **Форма вызова [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50860):**
 
   ```lm2
   document.hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
@@ -3275,7 +3275,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1029)
 
-  Источник: [H5Apublic.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-891) · [LMX adapter: document.lm2:50850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50850) · [H5Apublic.h:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-920) · [LMX adapter: document.lm2:50850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50850)
+  Источник: [H5Apublic.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-891) · [LMX adapter: document.lm2:50849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50849) · [H5Apublic.h:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-920) · [LMX adapter: document.lm2:50849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50849)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8ea3087ced3ad214).
 
@@ -3283,9 +3283,9 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44855)
+- [`document.hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44854)
 
-  **Форма вызова [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44855):**
+  **Форма вызова [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44854):**
 
   ```lm2
   document.hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
@@ -3293,7 +3293,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1052)
 
-  Источник: [H5Apublic.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-922) · [LMX adapter: document.lm2:44839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44839) · [H5Apublic.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-927) · [LMX adapter: document.lm2:44839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44839)
+  Источник: [H5Apublic.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-922) · [LMX adapter: document.lm2:44838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44838) · [H5Apublic.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-927) · [LMX adapter: document.lm2:44838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44838)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4e36be3bb84e7785).
 
@@ -3301,7 +3301,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47971)
+- [`document.hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47970)
 
   H5Arename() изменяет имя атрибута, расположенного по адресу loc_id.
 
@@ -3312,7 +3312,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47971):**
+  **Форма вызова [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47970):**
 
   ```lm2
   document.hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
@@ -3334,7 +3334,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1673)
 
-  Источник: [H5A.c:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1662) · [H5Apublic.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-933) · [LMX adapter: document.lm2:47959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47959)
+  Источник: [H5A.c:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1662) · [H5Apublic.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-933) · [LMX adapter: document.lm2:47958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47958)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ae5b9ebcd438a09).
 
@@ -3342,11 +3342,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43879)
+- [`document.hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43878)
 
   ------------------------------------------------------------------------- NAME H5Arename_async Назначение Асинхронная версия H5Arename RETURNS Неотрицательное значение в случае успеха/Отрицательное значение в случае неудачи --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43879):**
+  **Форма вызова [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43878):**
 
   ```lm2
   document.hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
@@ -3354,7 +3354,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1696)
 
-  Источник: [H5A.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1687) · [H5Apublic.h:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-955) · [LMX adapter: document.lm2:43857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43857)
+  Источник: [H5A.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1687) · [H5Apublic.h:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-955) · [LMX adapter: document.lm2:43856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43856)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3429b86eabf419f).
 
@@ -3362,7 +3362,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48045)
+- [`document.hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48044)
 
   H5Arename_by_name() изменяет имя атрибута, прикрепленного к object, указанному `loc_id` и `obj_name.`. Атрибут с именем `old_attr_name` переименовывается в new_attr_name.
 
@@ -3371,7 +3371,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48045):**
+  **Форма вызова [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48044):**
 
   ```lm2
   document.hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
@@ -3393,7 +3393,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1785)
 
-  Источник: [H5A.c:1774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1774) · [H5Apublic.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1019) · [LMX adapter: document.lm2:48029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48029)
+  Источник: [H5A.c:1774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1774) · [H5Apublic.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1019) · [LMX adapter: document.lm2:48028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef1841a7c6db475d).
 
@@ -3401,11 +3401,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43908)
+- [`document.hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43907)
 
   ------------------------------------------------------------------------- NAME H5Arename_by_name_async Назначение Асинхронная версия H5Arename_by_name RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43908):**
+  **Форма вызова [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43907):**
 
   ```lm2
   document.hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
@@ -3413,7 +3413,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1810)
 
-  Источник: [H5A.c:1801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1801) · [H5Apublic.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-966) · [LMX adapter: document.lm2:43884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43884)
+  Источник: [H5A.c:1801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1801) · [H5Apublic.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-966) · [LMX adapter: document.lm2:43883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_03ce5f72ffe869e3).
 
@@ -3421,13 +3421,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50569)
+- [`document.hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50568)
 
   H5Awrite() записывает атрибут, указанный с помощью `attr_id.`. datatype атрибута в memory указывается с помощью `type_id.`. Весь атрибут записывается из `buf` в файл.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50569):**
+  **Форма вызова [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50568):**
 
   ```lm2
   document.hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
@@ -3462,7 +3462,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-923)
 
-  Источник: [H5A.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-906) · [H5Apublic.h:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-979) · [LMX adapter: document.lm2:50558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50558)
+  Источник: [H5A.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-906) · [H5Apublic.h:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-979) · [LMX adapter: document.lm2:50557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50557)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_003f811fdec38509).
 
@@ -3470,11 +3470,11 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44773)
+- [`document.hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44772)
 
   ---------------------------------------------------------- NAME H5Awrite_async  Цель Асинхронная версия H5Awrite RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44773):**
+  **Форма вызова [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44772):**
 
   ```lm2
   document.hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
@@ -3482,7 +3482,7 @@ DataPoints:
 
   **Реализация C:** [H5A.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-946)
 
-  Источник: [H5A.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-937) · [H5Apublic.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1008) · [LMX adapter: document.lm2:44751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44751)
+  Источник: [H5A.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-937) · [H5Apublic.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1008) · [LMX adapter: document.lm2:44750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e3cbc6ba4bcaba1c).
 
@@ -3490,7 +3490,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58084)
+- [`document.hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58083)
 
   H5allocate_memory() выделяет buffer memory размером в byte, который позже будет освобожден внутри библиотеки HDF5.
 
@@ -3502,7 +3502,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58084):**
+  **Форма вызова [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58083):**
 
   ```lm2
   document.hdf5\hdf5\H5allocate_memory(input_size input_clear)
@@ -3547,7 +3547,7 @@ DataPoints:
 
   **Реализация C:** [H5.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1163)
 
-  Источник: [H5.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1134) · [H5public.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-842) · [LMX adapter: document.lm2:58072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58072)
+  Источник: [H5.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1134) · [H5public.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-842) · [LMX adapter: document.lm2:58071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b0eeab347dac9d5e).
 
@@ -3555,7 +3555,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43430)
+- [`document.hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43429)
 
   H5atclose() регистрирует callback, который будет вызывать библиотека HDF5 при закрытии. Все возможности библиотеки HDF5 доступны для callback, вызываемых через этот механизм, и серьезное завершение работы библиотеки начнется только тогда, когда все callback будут вызваны и вернутся.
 
@@ -3565,7 +3565,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43430):**
+  **Форма вызова [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43429):**
 
   ```lm2
   document.hdf5\hdf5\H5atclose(input_func input_ctx)
@@ -3592,7 +3592,7 @@ DataPoints:
 
   **Реализация C:** [H5.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1083)
 
-  Источник: [H5.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1072) · [H5public.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-540) · [LMX adapter: document.lm2:43418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43418)
+  Источник: [H5.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1072) · [H5public.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-540) · [LMX adapter: document.lm2:43417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0345751c6eaaf31e).
 
@@ -3609,7 +3609,7 @@ DataPoints:
 | --- | --- |
 | `search_path`, `index`, `plugin_control_mask`, `path_buf`, `buf_size`, `num_paths`, `filter`, `filter_config_flags` | Путь и позиция в списке поиска плагинов; маска разрешает категории загрузки. Filter/cls задаёт фильтр или его описание, config_flags сообщает его возможности. |
 
-- [`document.hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41350)
+- [`document.hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41349)
 
   H5PLappend() вставляет путь к плагину в конец списка путей поиска плагинов.
 
@@ -3620,7 +3620,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41350):**
+  **Форма вызова [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41349):**
 
   ```lm2
   document.hdf5\hdf5\H5PLappend(input_search_path)
@@ -3640,7 +3640,7 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-134)
 
-  Источник: [H5PL.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-123) · [H5PLpublic.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-116) · [LMX adapter: document.lm2:41342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41342)
+  Источник: [H5PL.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-123) · [H5PLpublic.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-116) · [LMX adapter: document.lm2:41341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3fe54b2014835ec7).
 
@@ -3648,7 +3648,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58189)
+- [`document.hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58188)
 
   H5PLget() запрашивает путь к плагину по указанному index. Если `path_buf` не NULL, то он записывает до `buf_size` byte в этот buffer и всегда возвращает длину пути.
 
@@ -3659,7 +3659,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58189):**
+  **Форма вызова [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58188):**
 
   ```lm2
   document.hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
@@ -3692,7 +3692,7 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-326)
 
-  Источник: [H5PL.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-301) · [H5PLpublic.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-185) · [LMX adapter: document.lm2:58175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58175)
+  Источник: [H5PL.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-301) · [H5PLpublic.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-185) · [LMX adapter: document.lm2:58174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1a2170cfb21850b8).
 
@@ -3700,13 +3700,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58590)
+- [`document.hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58589)
 
   H5PLget_loading_state() извлекает bitmask, которая контролирует, будет ли определенный type плагина (например, фильтры, драйверы VOL) загружаться библиотекой HDF5.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58590):**
+  **Форма вызова [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58589):**
 
   ```lm2
   document.hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
@@ -3724,7 +3724,7 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-106)
 
-  Источник: [H5PLpublic.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-91) · [LMX adapter: document.lm2:58578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58578) · [H5PLpublic.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-115) · [LMX adapter: document.lm2:58578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58578)
+  Источник: [H5PLpublic.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-91) · [LMX adapter: document.lm2:58577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58577) · [H5PLpublic.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-115) · [LMX adapter: document.lm2:58577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58577)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3fa30a79612661ad).
 
@@ -3732,15 +3732,15 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58292)
+- [`document.hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58291)
 
-  **Форма вызова [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58292):**
+  **Форма вызова [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58291):**
 
   ```lm2
   document.hdf5\hdf5\H5PLget_plugin_info()
   ```
 
-  Источник: [H5PLextern.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=ru#line-37) · [LMX adapter: document.lm2:58287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58287)
+  Источник: [H5PLextern.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=ru#line-37) · [LMX adapter: document.lm2:58286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d32dcc3059748a5).
 
@@ -3748,17 +3748,17 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58214)
+- [`document.hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58213)
 
   Эти две function необходимы для загрузки этого плагина с помощью библиотеки HDF5.
 
-  **Форма вызова [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58214):**
+  **Форма вызова [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58213):**
 
   ```lm2
   document.hdf5\hdf5\H5PLget_plugin_type()
   ```
 
-  Источник: [null_vfd_plugin.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Ftest%2Fnull_vfd_plugin.c&lang=ru#line-153) · [H5PLextern.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=ru#line-36) · [LMX adapter: document.lm2:58208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58208)
+  Источник: [null_vfd_plugin.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Ftest%2Fnull_vfd_plugin.c&lang=ru#line-153) · [H5PLextern.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=ru#line-36) · [LMX adapter: document.lm2:58207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58207)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f501a0af726d2b60).
 
@@ -3766,7 +3766,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45257)
+- [`document.hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45256)
 
   H5PLinsert() вставляет путь к плагину по указанному index в списке путей поиска плагинов, перемещая другие пути после `index.`.
 
@@ -3777,7 +3777,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45257):**
+  **Форма вызова [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45256):**
 
   ```lm2
   document.hdf5\hdf5\H5PLinsert(input_search_path input_index)
@@ -3797,7 +3797,7 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-237)
 
-  Источник: [H5PL.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-225) · [H5PLpublic.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-156) · [LMX adapter: document.lm2:45246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45246)
+  Источник: [H5PL.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-225) · [H5PLpublic.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-156) · [LMX adapter: document.lm2:45245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45245)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_992188dfe7e11c17).
 
@@ -3805,7 +3805,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41358)
+- [`document.hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41357)
 
   H5PLprepend() вставляет путь к плагину в конец списка путей поиска плагинов.
 
@@ -3816,7 +3816,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41358):**
+  **Форма вызова [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41357):**
 
   ```lm2
   document.hdf5\hdf5\H5PLprepend(input_search_path)
@@ -3836,7 +3836,7 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-165)
 
-  Источник: [H5PL.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-154) · [H5PLpublic.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-129) · [LMX adapter: document.lm2:41342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41342)
+  Источник: [H5PL.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-154) · [H5PLpublic.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-129) · [LMX adapter: document.lm2:41341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_63d6188d8137e927).
 
@@ -3844,7 +3844,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58603)
+- [`document.hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58602)
 
   H5PLremove() удаляет путь к плагину по указанному адресу `index` и сжимает список путей поиска плагинов.
 
@@ -3857,7 +3857,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58603):**
+  **Форма вызова [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58602):**
 
   ```lm2
   document.hdf5\hdf5\H5PLremove(input_index)
@@ -3877,7 +3877,7 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-278)
 
-  Источник: [H5PL.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-264) · [H5PLpublic.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-171) · [LMX adapter: document.lm2:58595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58595)
+  Источник: [H5PL.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-264) · [H5PLpublic.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-171) · [LMX adapter: document.lm2:58594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4821f61c02714a99).
 
@@ -3885,7 +3885,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45266)
+- [`document.hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45265)
 
   H5PLreplace() заменяет путь к плагину по указанному index в списке путей поиска плагинов.
 
@@ -3895,7 +3895,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45266):**
+  **Форма вызова [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45265):**
 
   ```lm2
   document.hdf5\hdf5\H5PLreplace(input_search_path input_index)
@@ -3915,7 +3915,7 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-196)
 
-  Источник: [H5PL.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-185) · [H5PLpublic.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-142) · [LMX adapter: document.lm2:45246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45246)
+  Источник: [H5PL.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-185) · [H5PLpublic.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-142) · [LMX adapter: document.lm2:45245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45245)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0960f0a27f255079).
 
@@ -3923,7 +3923,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58646)
+- [`document.hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58645)
 
   H5PLset_loading_state() использует один argument для включения или отключения отдельных type плагинов.
 
@@ -3934,7 +3934,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58646):**
+  **Форма вызова [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58645):**
 
   ```lm2
   document.hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
@@ -3975,7 +3975,7 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-75)
 
-  Источник: [H5PL.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-50) · [H5PLpublic.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-53) · [LMX adapter: document.lm2:58635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58635)
+  Источник: [H5PL.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-50) · [H5PLpublic.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-53) · [LMX adapter: document.lm2:58634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4f1525747c5eea0f).
 
@@ -3983,7 +3983,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58574)
+- [`document.hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58573)
 
   H5PLsize() извлекает количество путей, хранящихся в списке путей поиска плагина.
 
@@ -3993,7 +3993,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58574):**
+  **Форма вызова [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58573):**
 
   ```lm2
   document.hdf5\hdf5\H5PLsize(input_num_paths)
@@ -4026,7 +4026,7 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-377)
 
-  Источник: [H5PL.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-366) · [H5PLpublic.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-209) · [LMX adapter: document.lm2:58567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58567)
+  Источник: [H5PL.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-366) · [H5PLpublic.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-209) · [LMX adapter: document.lm2:58566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58566)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8fefa2e716363228).
 
@@ -4034,7 +4034,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41268)
+- [`document.hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41267)
 
   H5Zfilter_avail() определяет, доступен ли приложению фильтр, указанный в `id`.
 
@@ -4043,7 +4043,7 @@ DataPoints:
   Неотрицательное (истина/ложь) в случае успеха/отрицательное в случае неудачи.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41268):**
+  **Форма вызова [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41267):**
 
   ```lm2
   document.hdf5\hdf5\H5Zfilter_avail(input_id)
@@ -4063,7 +4063,7 @@ DataPoints:
 
   **Реализация C:** [H5Z.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-772)
 
-  Источник: [H5Z.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-763) · [H5Zpublic.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=ru#line-296) · [LMX adapter: document.lm2:41260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41260)
+  Источник: [H5Z.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-763) · [H5Zpublic.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=ru#line-296) · [LMX adapter: document.lm2:41259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bea9600f83f85990).
 
@@ -4071,7 +4071,7 @@ DataPoints:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`document.hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43413)
+- [`document.hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43412)
 
   H5Zget_filter_info() получает информацию о фильтре. В настоящее время это означает, что function извлекает flag конфигурации фильтра, указывающие, настроен ли фильтр для декодирования данных, кодирования данных, ни для того, ни для другого, или для того и другого.
 
@@ -4083,7 +4083,7 @@ DataPoints:
            H5Z_FILTER_CONFIG_ENCODE_ENABLED & filter_config_flags
   ```
 
-  **Форма вызова [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43413):**
+  **Форма вызова [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43412):**
 
   ```lm2
   document.hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
@@ -4117,7 +4117,7 @@ DataPoints:
 
   **Реализация C:** [H5Z.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-2077)
 
-  Источник: [H5Zpublic.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=ru#line-310) · [LMX adapter: document.lm2:43402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43402) · [H5Zpublic.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=ru#line-366) · [LMX adapter: document.lm2:43402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43402)
+  Источник: [H5Zpublic.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=ru#line-310) · [LMX adapter: document.lm2:43401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43401) · [H5Zpublic.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=ru#line-366) · [LMX adapter: document.lm2:43401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43401)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_37f515222b4bfaa8).
 
@@ -4125,7 +4125,7 @@ DataPoints:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`document.hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41405)
+- [`document.hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41404)
 
   H5Zregister() регистрирует новый фильтр в библиотеке HDF5.
 
@@ -4134,7 +4134,7 @@ DataPoints:
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41405):**
+  **Форма вызова [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41404):**
 
   ```lm2
   document.hdf5\hdf5\H5Zregister(input_cls)
@@ -4252,7 +4252,7 @@ DataPoints:
 
   **Реализация C:** [H5Z.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-223)
 
-  Источник: [H5Z.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-214) · [H5Zdevelop.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zdevelop.h&lang=ru#line-242) · [LMX adapter: document.lm2:41397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41397)
+  Источник: [H5Z.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-214) · [H5Zdevelop.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zdevelop.h&lang=ru#line-242) · [LMX adapter: document.lm2:41396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_975690f96cb873e6).
 
@@ -4260,7 +4260,7 @@ DataPoints:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`document.hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41256)
+- [`document.hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41255)
 
   H5Zunregister() отменяет регистрацию фильтра, указанного в `id.`.
 
@@ -4269,7 +4269,7 @@ DataPoints:
   Неотрицательный в случае успеха Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41256):**
+  **Форма вызова [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41255):**
 
   ```lm2
   document.hdf5\hdf5\H5Zunregister(input_id)
@@ -4297,7 +4297,7 @@ DataPoints:
 
   **Реализация C:** [H5Z.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-425)
 
-  Источник: [H5Z.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-415) · [H5Zdevelop.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zdevelop.h&lang=ru#line-480) · [LMX adapter: document.lm2:41248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41248)
+  Источник: [H5Z.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-415) · [H5Zdevelop.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zdevelop.h&lang=ru#line-480) · [LMX adapter: document.lm2:41247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41247)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_252bdca5a807be84).
 
@@ -4319,7 +4319,7 @@ DataPoints:
 | `op_data`, `func` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `type`, `id`, `key`, `value`, `key_type_id`, `val_type_id`, `object`, `free_func` | Идентификатор и его категория либо ключ/значение HDF5 map. Регистрация связывает object с категорией и free_func; force управляет принудительной очисткой группы идентификаторов. |
 
-- [`document.hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43272)
+- [`document.hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43271)
 
   H5Iclear_type() удаляет все идентификаторы type, определенного argument `type.`.
 
@@ -4329,7 +4329,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43272):**
+  **Форма вызова [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43271):**
 
   ```lm2
   document.hdf5\hdf5\H5Iclear_type(input_type input_force)
@@ -4354,7 +4354,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-191)
 
-  Источник: [H5I.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-179) · [H5Ipublic.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-417) · [LMX adapter: document.lm2:43263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43263)
+  Источник: [H5I.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-179) · [H5Ipublic.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-417) · [LMX adapter: document.lm2:43262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b24377d77669068f).
 
@@ -4362,7 +4362,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42030)
+- [`document.hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42029)
 
   ------------------------------------------------------------------------- function: H5Idec_ref
 
@@ -4371,7 +4371,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42030):**
+  **Форма вызова [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42029):**
 
   ```lm2
   document.hdf5\hdf5\H5Idec_ref(input_id)
@@ -4387,7 +4387,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-402)
 
-  Источник: [H5I.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-389) · [H5Ipublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-318) · [LMX adapter: document.lm2:42022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42022)
+  Источник: [H5I.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-389) · [H5Ipublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-318) · [LMX adapter: document.lm2:42021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2dce7fb1d8caeb6e).
 
@@ -4395,7 +4395,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41157)
+- [`document.hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41156)
 
   H5Idec_type_ref() уменьшает reference count на type идентификатора. reference count используется библиотекой, чтобы указать, когда type идентификатора может быть уничтожен. Если reference count достигнет нуля, эта function уничтожит его.
 
@@ -4406,7 +4406,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41157):**
+  **Форма вызова [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41156):**
 
   ```lm2
   document.hdf5\hdf5\H5Idec_type_ref(input_type)
@@ -4432,7 +4432,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-534)
 
-  Источник: [H5I.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-509) · [H5Ipublic.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-489) · [LMX adapter: document.lm2:41147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41147)
+  Источник: [H5I.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-509) · [H5Ipublic.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-489) · [LMX adapter: document.lm2:41146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_93eb5df9700009a9).
 
@@ -4440,7 +4440,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41132)
+- [`document.hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41131)
 
   H5Idestroy_type удаляет весь type идентификатора `type.`. Все идентификаторы этого type уничтожаются, и новые идентификаторы этого type не могут быть зарегистрированы.
 
@@ -4450,7 +4450,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41132):**
+  **Форма вызова [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41131):**
 
   ```lm2
   document.hdf5\hdf5\H5Idestroy_type(input_type)
@@ -4474,7 +4474,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-220)
 
-  Источник: [H5I.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-206) · [H5Ipublic.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-443) · [LMX adapter: document.lm2:41124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41124)
+  Источник: [H5I.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-206) · [H5Ipublic.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-443) · [LMX adapter: document.lm2:41123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41123)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1277b10b52ecd099).
 
@@ -4482,7 +4482,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41982)
+- [`document.hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41981)
 
   ------------------------------------------------------------------------- function: H5Iget_file_id
 
@@ -4492,7 +4492,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41982):**
+  **Форма вызова [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41981):**
 
   ```lm2
   document.hdf5\hdf5\H5Iget_file_id(input_id)
@@ -4507,7 +4507,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-792)
 
-  Источник: [H5I.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-779) · [H5Ipublic.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-211) · [LMX adapter: document.lm2:41974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41974)
+  Источник: [H5I.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-779) · [H5Ipublic.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-211) · [LMX adapter: document.lm2:41973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a2f5057392f5ac69).
 
@@ -4515,13 +4515,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52982)
+- [`document.hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52981)
 
   H5Iget_name() извлекает имя object, идентифицированного `id.`.
 
   **Результат:** ssize_t
 
-  **Форма вызова [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52982):**
+  **Форма вызова [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52981):**
 
   ```lm2
   document.hdf5\hdf5\H5Iget_name(input_id input_name input_size)
@@ -4546,7 +4546,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-852)
 
-  Источник: [H5Ipublic.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-235) · [LMX adapter: document.lm2:52970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52970) · [H5Ipublic.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-272) · [LMX adapter: document.lm2:52970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52970)
+  Источник: [H5Ipublic.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-235) · [LMX adapter: document.lm2:52969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52969) · [H5Ipublic.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-272) · [LMX adapter: document.lm2:52969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52969)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ea79d9946398cad8).
 
@@ -4554,7 +4554,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42038)
+- [`document.hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42037)
 
   ------------------------------------------------------------------------- function: H5Iget_ref
 
@@ -4563,7 +4563,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42038):**
+  **Форма вызова [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42037):**
 
   ```lm2
   document.hdf5\hdf5\H5Iget_ref(input_id)
@@ -4578,7 +4578,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-460)
 
-  Источник: [H5I.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-449) · [H5Ipublic.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-364) · [LMX adapter: document.lm2:42022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42022)
+  Источник: [H5I.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-449) · [H5Ipublic.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-364) · [LMX adapter: document.lm2:42021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ead5133a5dec9ca6).
 
@@ -4586,7 +4586,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42006)
+- [`document.hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42005)
 
   идентификатор. Если допустимый type не может быть определен или отправленный идентификатор недействителен, function возвращает #H5I_BADID.
 
@@ -4595,7 +4595,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42006):**
+  **Форма вызова [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42005):**
 
   ```lm2
   document.hdf5\hdf5\H5Iget_type(input_id)
@@ -4619,7 +4619,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-343)
 
-  Источник: [H5I.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-327) · [H5Ipublic.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-185) · [LMX adapter: document.lm2:41998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41998)
+  Источник: [H5I.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-327) · [H5Ipublic.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-185) · [LMX adapter: document.lm2:41997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41997)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_91f7b31b574d40b1).
 
@@ -4627,7 +4627,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41166)
+- [`document.hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41165)
 
   H5Iget_type_ref() извлекает reference count для type ID. reference count используется библиотекой, чтобы указать, когда type ID может быть уничтожен.
 
@@ -4638,7 +4638,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41166):**
+  **Форма вызова [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41165):**
 
   ```lm2
   document.hdf5\hdf5\H5Iget_type_ref(input_type)
@@ -4660,7 +4660,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-560)
 
-  Источник: [H5I.c:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-549) · [H5Ipublic.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-511) · [LMX adapter: document.lm2:41147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41147)
+  Источник: [H5I.c:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-549) · [H5Ipublic.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-511) · [LMX adapter: document.lm2:41146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ff6c5df7fc5a9fa4).
 
@@ -4668,7 +4668,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42046)
+- [`document.hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42045)
 
   ------------------------------------------------------------------------- function: H5Iinc_ref
 
@@ -4677,7 +4677,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42046):**
+  **Форма вызова [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42045):**
 
   ```lm2
   document.hdf5\hdf5\H5Iinc_ref(input_id)
@@ -4692,7 +4692,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-431)
 
-  Источник: [H5I.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-420) · [H5Ipublic.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-273) · [LMX adapter: document.lm2:42022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42022)
+  Источник: [H5I.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-420) · [H5Ipublic.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-273) · [LMX adapter: document.lm2:42021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8122ef68ff2dce32).
 
@@ -4700,7 +4700,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41175)
+- [`document.hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41174)
 
   H5Iinc_type_ref() увеличивает reference count для type ID. reference count используется библиотекой, чтобы указать, когда type ID может быть уничтожен.
 
@@ -4711,7 +4711,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41175):**
+  **Форма вызова [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41174):**
 
   ```lm2
   document.hdf5\hdf5\H5Iinc_type_ref(input_type)
@@ -4733,7 +4733,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-489)
 
-  Источник: [H5I.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-478) · [H5Ipublic.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-468) · [LMX adapter: document.lm2:41147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41147)
+  Источник: [H5I.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-478) · [H5Ipublic.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-468) · [LMX adapter: document.lm2:41146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_be6b686ed230a93e).
 
@@ -4741,7 +4741,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42018)
+- [`document.hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42017)
 
   Значения вне диапазона: например, отрицательные. Ранее действительные идентификаторы, которые были выпущены: например, идентификатор dataset, для которого dataset был закрыт.
 
@@ -4749,7 +4749,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42018):**
+  **Форма вызова [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42017):**
 
   ```lm2
   document.hdf5\hdf5\H5Iis_valid(input_id)
@@ -4771,7 +4771,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-591)
 
-  Источник: [H5I.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-580) · [H5Ipublic.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-647) · [LMX adapter: document.lm2:42010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42010)
+  Источник: [H5I.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-580) · [H5Ipublic.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-647) · [LMX adapter: document.lm2:42009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42009)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4a886d02a6721315).
 
@@ -4779,7 +4779,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43200)
+- [`document.hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43199)
 
   H5Iiterate() вызывает callback `op` для каждого member type идентификатора `type.`. type callback для `op`, H5I_iterate_func_t,  определен в H5Ipublic.h следующим образом: эта операция H5I_iterate_func_t_snip принимает в качестве parameter идентификатор и проход op_data и возвращает herr_t.
 
@@ -4789,7 +4789,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43200):**
+  **Форма вызова [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43199):**
 
   ```lm2
   document.hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
@@ -4817,7 +4817,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-758)
 
-  Источник: [H5I.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-737) · [H5Ipublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-575) · [LMX adapter: document.lm2:43186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43186)
+  Источник: [H5I.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-737) · [H5Ipublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-575) · [LMX adapter: document.lm2:43185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43185)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d835e3025ea3ce09).
 
@@ -4825,7 +4825,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43286)
+- [`document.hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43285)
 
   H5Inmembers() возвращает количество идентификаторов type идентификатора, указанного в `type.`.
 
@@ -4835,7 +4835,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43286):**
+  **Форма вызова [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43285):**
 
   ```lm2
   document.hdf5\hdf5\H5Inmembers(input_type input_num_members)
@@ -4857,7 +4857,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-148)
 
-  Источник: [H5I.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-135) · [H5Ipublic.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-609) · [LMX adapter: document.lm2:43277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43277)
+  Источник: [H5I.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-135) · [H5Ipublic.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-609) · [LMX adapter: document.lm2:43276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43276)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_63ba381b0f479ae0).
 
@@ -4865,7 +4865,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45897)
+- [`document.hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45896)
 
   H5Iobject_verify() возвращает pointer на memory, на которую ссылается идентификатор, после проверки того, что `id` имеет type `type.`. Эта function аналогична разыменованию pointer в C с проверкой type.
 
@@ -4876,7 +4876,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45897):**
+  **Форма вызова [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45896):**
 
   ```lm2
   document.hdf5\hdf5\H5Iobject_verify(input_id input_type)
@@ -4900,7 +4900,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-309)
 
-  Источник: [H5I.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-295) · [H5Ipublic.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-128) · [LMX adapter: document.lm2:45885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45885)
+  Источник: [H5I.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-295) · [H5Ipublic.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-128) · [LMX adapter: document.lm2:45884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45884)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_63182b54477d7125).
 
@@ -4908,7 +4908,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43236)
+- [`document.hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43235)
 
   H5Iregister() создает и возвращает новый ID для object.
 
@@ -4919,7 +4919,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43236):**
+  **Форма вызова [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43235):**
 
   ```lm2
   document.hdf5\hdf5\H5Iregister(input_type input_object)
@@ -4943,7 +4943,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-246)
 
-  Источник: [H5I.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-235) · [H5Ipublic.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-104) · [LMX adapter: document.lm2:43226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43226)
+  Источник: [H5I.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-235) · [H5Ipublic.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-104) · [LMX adapter: document.lm2:43225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9456557d4f526d76).
 
@@ -4951,7 +4951,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43258)
+- [`document.hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43257)
 
   H5Iregister_future() создает и возвращает новый ID для object "future". Будущие object представляют собой особый тип object и представляют собой заполнитель для object, который еще не был создан или открыт. `realize_cb` будет вызываться библиотекой HDF5 для 'realize' будущего object как фактического object. Вызов H5Iobject_verify() вызовет callback `realize_cb` и в случае успешного завершения вернет фактический object, а не будущий object.
 
@@ -4962,7 +4962,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43258):**
+  **Форма вызова [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43257):**
 
   ```lm2
   document.hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
@@ -5004,7 +5004,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-274)
 
-  Источник: [H5I.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-263) · [H5Idevelop.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Idevelop.h&lang=ru#line-58) · [LMX adapter: document.lm2:43241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43241)
+  Источник: [H5I.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-263) · [H5Idevelop.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Idevelop.h&lang=ru#line-58) · [LMX adapter: document.lm2:43240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_083cf3e83a0d9e09).
 
@@ -5012,13 +5012,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58101)
+- [`document.hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58100)
 
   H5Iregister_type1() выделяет место для нового type ID и возвращает для него идентификатор.
 
   **Результат:** Возвращает идентификатор type в случае успеха и отрицательный в случае неудачи.
 
-  **Форма вызова [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58101):**
+  **Форма вызова [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58100):**
 
   ```lm2
   document.hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
@@ -5041,7 +5041,7 @@ DataPoints:
 
   **Реализация C:** [H5Ideprec.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ideprec.c&lang=ru#line-85)
 
-  Источник: [H5Ipublic.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-682) · [LMX adapter: document.lm2:58089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58089) · [H5Ipublic.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-717) · [LMX adapter: document.lm2:58089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58089)
+  Источник: [H5Ipublic.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-682) · [LMX adapter: document.lm2:58088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58088) · [H5Ipublic.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-717) · [LMX adapter: document.lm2:58088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58088)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6b0394fd4bbfe67c).
 
@@ -5049,7 +5049,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58170)
+- [`document.hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58169)
 
   H5Iregister_type2() выделяет место для нового type ID и возвращает для него идентификатор.
 
@@ -5060,7 +5060,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58170):**
+  **Форма вызова [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58169):**
 
   ```lm2
   document.hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
@@ -5086,7 +5086,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-92)
 
-  Источник: [H5I.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-75) · [H5Ipublic.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-388) · [LMX adapter: document.lm2:58160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58160)
+  Источник: [H5I.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-75) · [H5Ipublic.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-388) · [LMX adapter: document.lm2:58159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ec462f95d846561).
 
@@ -5094,7 +5094,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45909)
+- [`document.hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45908)
 
   H5Iremove_verify() сначала проверяет, принадлежит ли `id` к `type.`. Если это так, он удаляет `id` из его type и возвращает pointer на memory, на которую он ссылается. Этот pointer — тот же pointer, который был помещен в storage функцией H5Iregister(). Если id не принадлежит type, то возвращается NULL.
 
@@ -5105,7 +5105,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45909):**
+  **Форма вызова [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45908):**
 
   ```lm2
   document.hdf5\hdf5\H5Iremove_verify(input_id input_type)
@@ -5132,7 +5132,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-373)
 
-  Источник: [H5I.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-358) · [H5Ipublic.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-153) · [LMX adapter: document.lm2:45885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45885)
+  Источник: [H5I.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-358) · [H5Ipublic.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-153) · [LMX adapter: document.lm2:45884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45884)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca7ab8b66dafe12c).
 
@@ -5140,7 +5140,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43221)
+- [`document.hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43220)
 
   H5Isearch() выполняет поиск по заданному type ID, чтобы найти object, удовлетворяющий критериям, определенным `func.`. Если такой object найден, возвращается pointer на memory, содержащую этот object. В противном случае возвращается NULL. Для этого `func` вызывается для каждого member type `type.`. Возвращается первый member, удовлетворяющий func.
 
@@ -5152,7 +5152,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43221):**
+  **Форма вызова [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43220):**
 
   ```lm2
   document.hdf5\hdf5\H5Isearch(input_type input_func input_key)
@@ -5184,7 +5184,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-668)
 
-  Источник: [H5I.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-647) · [H5Ipublic.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-532) · [LMX adapter: document.lm2:43205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43205)
+  Источник: [H5I.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-647) · [H5Ipublic.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-532) · [LMX adapter: document.lm2:43204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8fb0d860a29b4870).
 
@@ -5192,7 +5192,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41143)
+- [`document.hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41142)
 
   H5Itype_exists() определяет, зарегистрирован ли данный type идентификатора type в библиотеке.
 
@@ -5202,7 +5202,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41143):**
+  **Форма вызова [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41142):**
 
   ```lm2
   document.hdf5\hdf5\H5Itype_exists(input_type)
@@ -5222,7 +5222,7 @@ DataPoints:
 
   **Реализация C:** [H5I.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-116)
 
-  Источник: [H5I.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-105) · [H5Ipublic.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-631) · [LMX adapter: document.lm2:41136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41136)
+  Источник: [H5I.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-105) · [H5Ipublic.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-631) · [LMX adapter: document.lm2:41135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41135)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1dde3716b7c51fa0).
 
@@ -5230,7 +5230,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42206)
+- [`document.hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42205)
 
   ------------------------------------------------------------------------- function: H5Mclose
 
@@ -5238,7 +5238,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42206):**
+  **Форма вызова [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42205):**
 
   ```lm2
   document.hdf5\hdf5\H5Mclose(input_map_id)
@@ -5254,7 +5254,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-638)
 
-  Источник: [H5M.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-626) · [H5Mpublic.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-320) · [LMX adapter: document.lm2:42199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42199)
+  Источник: [H5M.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-626) · [H5Mpublic.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-320) · [LMX adapter: document.lm2:42198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_855d548ac0f15e7f).
 
@@ -5262,7 +5262,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44606)
+- [`document.hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44605)
 
   ------------------------------------------------------------------------- function: H5Mclose_async
 
@@ -5270,7 +5270,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44606):**
+  **Форма вызова [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44605):**
 
   ```lm2
   document.hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
@@ -5285,7 +5285,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-668)
 
-  Источник: [H5M.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-658) · [H5Mpublic.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-344) · [LMX adapter: document.lm2:44590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44590)
+  Источник: [H5M.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-658) · [H5Mpublic.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-344) · [LMX adapter: document.lm2:44589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fbcaf8205cfc8ce1).
 
@@ -5293,7 +5293,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49263)
+- [`document.hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49262)
 
   H5Mcreate() создает новый object карты для хранения пар ключ-значение. datatype в файле для ключей определяется `key_type_id`, а datatype в файле для значений определяется `val_type_id.`. \p loc_id указывает местоположение для создания object карты, а \p name указывает имя ссылки на object карты относительно loc_id.
 
@@ -5305,7 +5305,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49263):**
+  **Форма вызова [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49262):**
 
   ```lm2
   document.hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
@@ -5326,7 +5326,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-337)
 
-  Источник: [H5M.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-319) · [H5Mpublic.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-219) · [LMX adapter: document.lm2:49243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49243)
+  Источник: [H5M.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-319) · [H5Mpublic.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-219) · [LMX adapter: document.lm2:49242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e85e8a13080b96c7).
 
@@ -5334,7 +5334,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42106)
+- [`document.hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42105)
 
   ------------------------------------------------------------------------- function: H5Mcreate_anon
 
@@ -5344,7 +5344,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42106):**
+  **Форма вызова [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42105):**
 
   ```lm2
   document.hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
@@ -5367,7 +5367,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-424)
 
-  Источник: [H5M.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-400) · [H5Mpublic.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-259) · [LMX adapter: document.lm2:42092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42092)
+  Источник: [H5M.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-400) · [H5Mpublic.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-259) · [LMX adapter: document.lm2:42091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cae17ff9b5b7b2cf).
 
@@ -5375,7 +5375,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43939)
+- [`document.hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43938)
 
   ------------------------------------------------------------------------- function: H5Mcreate_async
 
@@ -5385,7 +5385,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43939):**
+  **Форма вызова [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43938):**
 
   ```lm2
   document.hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
@@ -5400,7 +5400,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-365)
 
-  Источник: [H5M.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-353) · [H5Mpublic.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-251) · [LMX adapter: document.lm2:43913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43913)
+  Источник: [H5M.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-353) · [H5Mpublic.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-251) · [LMX adapter: document.lm2:43912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43912)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f47253dbcf873d06).
 
@@ -5408,7 +5408,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50637)
+- [`document.hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50636)
 
   H5Mdelete() удаляет пару ключ-значение из object карты, указанного `map_id.` `key_mem_type_id` , указывает datatype для предоставленного ключа buffer ключей, и если он отличается от того, который использовался для создания object карты, ключ будет внутренне преобразован в datatype для object карты.
 
@@ -5418,7 +5418,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50637):**
+  **Форма вызова [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50636):**
 
   ```lm2
   document.hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
@@ -5441,7 +5441,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1449)
 
-  Источник: [H5M.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1433) · [H5Mpublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-642) · [LMX adapter: document.lm2:50623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50623)
+  Источник: [H5M.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1433) · [H5Mpublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-642) · [LMX adapter: document.lm2:50622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50622)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_34a5f6a08806834f).
 
@@ -5449,7 +5449,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50703)
+- [`document.hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50702)
 
   H5Mexists() проверяет, хранится ли предоставленный ключ в object карты, указанном `map_id.`. Если `key_mem_type_id` отличается от того, который использовался для создания object карты, ключ будет внутренне преобразован в datatype для object карты для запроса.
 
@@ -5459,7 +5459,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50703):**
+  **Форма вызова [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50702):**
 
   ```lm2
   document.hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
@@ -5481,7 +5481,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1222)
 
-  Источник: [H5M.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1208) · [H5Mpublic.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-527) · [LMX adapter: document.lm2:50687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50687)
+  Источник: [H5M.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1208) · [H5Mpublic.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-527) · [LMX adapter: document.lm2:50686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0cad4ab4d91134f8).
 
@@ -5489,7 +5489,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50682)
+- [`document.hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50681)
 
   H5Mget() извлекает из object карты, указанного `map_id`, значение, связанное с предоставленным ключом `key.` `key_mem_type_id` , а `val_mem_type_id` указывает datatype для предоставленных buffer ключей и значений.
 
@@ -5499,7 +5499,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50682):**
+  **Форма вызова [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50681):**
 
   ```lm2
   document.hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
@@ -5523,7 +5523,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1150)
 
-  Источник: [H5M.c:1130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1130) · [H5Mpublic.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-481) · [LMX adapter: document.lm2:50664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50664)
+  Источник: [H5M.c:1130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1130) · [H5Mpublic.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-481) · [LMX adapter: document.lm2:50663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a0a80e63b26075ca).
 
@@ -5531,7 +5531,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42171)
+- [`document.hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42170)
 
   ------------------------------------------------------------------------- function: H5Mget_access_plist
 
@@ -5541,7 +5541,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42171):**
+  **Форма вызова [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42170):**
 
   ```lm2
   document.hdf5\hdf5\H5Mget_access_plist(input_map_id)
@@ -5558,7 +5558,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-867)
 
-  Источник: [H5M.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-850) · [H5Mpublic.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-403) · [LMX adapter: document.lm2:42163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42163)
+  Источник: [H5M.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-850) · [H5Mpublic.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-403) · [LMX adapter: document.lm2:42162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42162)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c41499fa764b41b0).
 
@@ -5566,7 +5566,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44716)
+- [`document.hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44715)
 
   ------------------------------------------------------------------------- function: H5Mget_async
 
@@ -5574,7 +5574,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44716):**
+  **Форма вызова [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44715):**
 
   ```lm2
   document.hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
@@ -5589,7 +5589,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1176)
 
-  Источник: [H5M.c:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1166) · [H5Mpublic.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-519) · [LMX adapter: document.lm2:44691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44691)
+  Источник: [H5M.c:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1166) · [H5Mpublic.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-519) · [LMX adapter: document.lm2:44690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7a86bb8675709502).
 
@@ -5597,13 +5597,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53543)
+- [`document.hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53542)
 
   H5Mget_count() извлекает количество пар ключ-значение, хранящихся в карте, указанной map_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53543):**
+  **Форма вызова [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53542):**
 
   ```lm2
   document.hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
@@ -5630,7 +5630,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-910)
 
-  Источник: [H5Mpublic.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-419) · [LMX adapter: document.lm2:53532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53532) · [H5Mpublic.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-435) · [LMX adapter: document.lm2:53532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53532)
+  Источник: [H5Mpublic.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-419) · [LMX adapter: document.lm2:53531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53531) · [H5Mpublic.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-435) · [LMX adapter: document.lm2:53531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53531)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_53553a851c4a1597).
 
@@ -5638,7 +5638,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42179)
+- [`document.hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42178)
 
   ------------------------------------------------------------------------- function: H5Mget_create_plist
 
@@ -5648,7 +5648,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42179):**
+  **Форма вызова [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42178):**
 
   ```lm2
   document.hdf5\hdf5\H5Mget_create_plist(input_map_id)
@@ -5663,7 +5663,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-820)
 
-  Источник: [H5M.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-806) · [H5Mpublic.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-384) · [LMX adapter: document.lm2:42163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42163)
+  Источник: [H5M.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-806) · [H5Mpublic.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-384) · [LMX adapter: document.lm2:42162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42162)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c4b7f684259ca313).
 
@@ -5671,7 +5671,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42187)
+- [`document.hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42186)
 
   ------------------------------------------------------------------------- function: H5Mget_key_type
 
@@ -5681,7 +5681,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42187):**
+  **Форма вызова [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42186):**
 
   ```lm2
   document.hdf5\hdf5\H5Mget_key_type(input_map_id)
@@ -5696,7 +5696,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-732)
 
-  Источник: [H5M.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-718) · [H5Mpublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-350) · [LMX adapter: document.lm2:42163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42163)
+  Источник: [H5M.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-718) · [H5Mpublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-350) · [LMX adapter: document.lm2:42162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42162)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b8ad36a230cabf7e).
 
@@ -5704,7 +5704,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42195)
+- [`document.hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42194)
 
   ------------------------------------------------------------------------- function: H5Mget_val_type
 
@@ -5714,7 +5714,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42195):**
+  **Форма вызова [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42194):**
 
   ```lm2
   document.hdf5\hdf5\H5Mget_val_type(input_map_id)
@@ -5729,7 +5729,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-776)
 
-  Источник: [H5M.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-762) · [H5Mpublic.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-367) · [LMX adapter: document.lm2:42163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42163)
+  Источник: [H5M.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-762) · [H5Mpublic.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-367) · [LMX adapter: document.lm2:42162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42162)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6c3733dc90c1fb4e).
 
@@ -5737,7 +5737,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53569)
+- [`document.hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53568)
 
   H5Miterate() перебирает все пары ключ-значение, хранящиеся в object карты, указанном `map_id`, выполняя callback, указанный \p op для каждой. parameter `idx` — это входной/выходной parameter, который можно использовать для перезапуска ранее прерванной итерации.
 
@@ -5747,7 +5747,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53569):**
+  **Форма вызова [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53568):**
 
   ```lm2
   document.hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
@@ -5785,7 +5785,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1296)
 
-  Источник: [H5M.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1264) · [H5Mpublic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-552) · [LMX adapter: document.lm2:53548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53548)
+  Источник: [H5M.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1264) · [H5Mpublic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-552) · [LMX adapter: document.lm2:53547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53547)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_19e0caa2fdd17d7a).
 
@@ -5793,7 +5793,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49948)
+- [`document.hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49947)
 
   H5Miterate_by_name() перебирает все пары ключ-значение, хранящиеся в object карты, указанном `map_id`, выполняя callback, указанный op для каждой. parameter `idx` — это входной/выходной parameter, который можно использовать для перезапуска ранее прерванной итерации.
 
@@ -5803,7 +5803,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49948):**
+  **Форма вызова [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49947):**
 
   ```lm2
   document.hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
@@ -5840,7 +5840,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1377)
 
-  Источник: [H5M.c:1345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1345) · [H5Mpublic.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-596) · [LMX adapter: document.lm2:49924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49924)
+  Источник: [H5M.c:1345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1345) · [H5Mpublic.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-596) · [LMX adapter: document.lm2:49923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49923)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8e6fbb7576d85d28).
 
@@ -5848,7 +5848,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48933)
+- [`document.hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48932)
 
   H5Mopen() находит object карты, указанный `name`, в местоположении, указанном `loc_id.`. object карты должен быть закрыт с помощью H5Mclose(), когда приложение больше не заинтересовано в доступе к нему.
 
@@ -5860,7 +5860,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48933):**
+  **Форма вызова [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48932):**
 
   ```lm2
   document.hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
@@ -5882,7 +5882,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-567)
 
-  Источник: [H5M.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-551) · [H5Mpublic.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-289) · [LMX adapter: document.lm2:48919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48919)
+  Источник: [H5M.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-551) · [H5Mpublic.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-289) · [LMX adapter: document.lm2:48918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48918)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_44cf859111e0dadb).
 
@@ -5890,7 +5890,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44258)
+- [`document.hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44257)
 
   ------------------------------------------------------------------------ function: H5Mopen_async
 
@@ -5900,7 +5900,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44258):**
+  **Форма вызова [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44257):**
 
   ```lm2
   document.hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
@@ -5915,7 +5915,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-593)
 
-  Источник: [H5M.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-581) · [H5Mpublic.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-314) · [LMX adapter: document.lm2:44236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44236)
+  Источник: [H5M.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-581) · [H5Mpublic.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-314) · [LMX adapter: document.lm2:44235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1d94b7d0994b8f85).
 
@@ -5923,7 +5923,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50659)
+- [`document.hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50658)
 
   H5Mput() добавляет пару ключ-значение к object карты, указанному \p map_id, или обновляет значение для указанного ключа, если оно было установлено ранее.
 
@@ -5933,7 +5933,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50659):**
+  **Форма вызова [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50658):**
 
   ```lm2
   document.hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
@@ -5957,7 +5957,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1018)
 
-  Источник: [H5M.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1001) · [H5Mpublic.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-437) · [LMX adapter: document.lm2:50642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50642)
+  Источник: [H5M.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1001) · [H5Mpublic.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-437) · [LMX adapter: document.lm2:50641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fec1989f7fababb0).
 
@@ -5965,7 +5965,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44746)
+- [`document.hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44745)
 
   ------------------------------------------------------------------------- function: H5Mput_async
 
@@ -5973,7 +5973,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44746):**
+  **Форма вызова [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44745):**
 
   ```lm2
   document.hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
@@ -5988,7 +5988,7 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1044)
 
-  Источник: [H5M.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1034) · [H5Mpublic.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-473) · [LMX adapter: document.lm2:44721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44721)
+  Источник: [H5M.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1034) · [H5Mpublic.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-473) · [LMX adapter: document.lm2:44720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44720)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ced5f8e9346d6f36).
 
@@ -5996,13 +5996,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58618)
+- [`document.hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58617)
 
   H5check_version() проверяет, что версия библиотеки HDF5, с которой было скомпилировано приложение, как указано в переданных parameter, соответствует версии библиотеки HDF5, с которой в данный момент связано приложение.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58618):**
+  **Форма вызова [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58617):**
 
   ```lm2
   document.hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
@@ -6032,7 +6032,7 @@ DataPoints:
 
   **Реализация C:** [H5.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1034)
 
-  Источник: [H5public.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-717) · [LMX adapter: document.lm2:58607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58607) · [H5public.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-766) · [LMX adapter: document.lm2:58607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58607)
+  Источник: [H5public.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-717) · [LMX adapter: document.lm2:58606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58606) · [H5public.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-766) · [LMX adapter: document.lm2:58606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ba203ec55e9a0205).
 
@@ -6040,7 +6040,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L58233)
+- [`document.hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L58232)
 
   ------------------------------------------------------------------------- function: H5close
 
@@ -6048,7 +6048,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5close`](../../docs/core_catalog/bindings/document.lm2#L58233):**
+  **Форма вызова [`H5close`](../../docs/core_catalog/bindings/document.lm2#L58232):**
 
   ```lm2
   document.hdf5\hdf5\H5close()
@@ -6063,7 +6063,7 @@ DataPoints:
 
   **Реализация C:** [H5.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1120)
 
-  Источник: [H5.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1110) · [H5public.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-567) · [LMX adapter: document.lm2:58217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58217)
+  Источник: [H5.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1110) · [H5public.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-567) · [LMX adapter: document.lm2:58216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58216)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1a0efdbe661f255a).
 
@@ -6071,13 +6071,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58470)
+- [`document.hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58469)
 
   H5is_library_terminating() запрашивает, находится ли библиотека HDF5 в процессе завершения работы. flag `is_terminating` будет установлен в значение true только после начала завершения работы, он будет иметь значение false до инициализации библиотеки, во время инициализации библиотеки и после ее закрытия. Значение `is_terminating` не определено в случае сбоя этой процедуры.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58470):**
+  **Форма вызова [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58469):**
 
   ```lm2
   document.hdf5\hdf5\H5is_library_terminating(input_is_terminating)
@@ -6092,7 +6092,7 @@ DataPoints:
 
   **Реализация C:** [H5.c:1291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1291)
 
-  Источник: [H5public.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-767) · [LMX adapter: document.lm2:58460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58460) · [H5public.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-782) · [LMX adapter: document.lm2:58460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58460)
+  Источник: [H5public.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-767) · [LMX adapter: document.lm2:58459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58459) · [H5public.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-782) · [LMX adapter: document.lm2:58459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef104d1a9c9e53c9).
 
@@ -6100,13 +6100,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58483)
+- [`document.hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58482)
 
   Библиотека HDF5, хотя и не является многопоточной внутри, может быть построена с включенной функцией потокобезопасности, которая защищает внутренние structure данных с помощью mutex. В определенных обстоятельствах может быть полезно во время выполнения определить, была ли собрана связанная библиотека HDF5 с включенной функцией потокобезопасности.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58483):**
+  **Форма вызова [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58482):**
 
   ```lm2
   document.hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
@@ -6121,7 +6121,7 @@ DataPoints:
 
   **Реализация C:** [H5.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1257)
 
-  Источник: [H5public.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-783) · [LMX adapter: document.lm2:58474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58474) · [H5public.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-801) · [LMX adapter: document.lm2:58474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58474)
+  Источник: [H5public.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-783) · [LMX adapter: document.lm2:58473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58473) · [H5public.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-801) · [LMX adapter: document.lm2:58473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58473)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_084bde637358dcb6).
 
@@ -6141,13 +6141,13 @@ DataPoints:
 | `err_stack`, `stack_id`, `msg`, `estack_id`, `direction`, `size`, `maj`, `min` | Стек ошибок, направление его обхода и сообщение с major/minor-кодами. Stream задаёт вывод диагностики, file/line — место возникновения. |
 | `es_id`, `err_occurred`, `request`, `requests`, `timeout`, `num_in_progress`, `num_not_canceled` | Event set или запрос асинхронной операции; wait/cancel возвращают состояние и число ещё выполняемых/неотменённых операций. Timeout задаёт предел ожидания по API HDF5. |
 
-- [`document.hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54154)
+- [`document.hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54153)
 
   H5EScancel() пытается отменить операции в наборе событий, указанном `es_id.` H5ES_NONE . Это допустимое значение для `es_id`, но работает как неактивный.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54154):**
+  **Форма вызова [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54153):**
 
   ```lm2
   document.hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
@@ -6162,7 +6162,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-327)
 
-  Источник: [H5ESpublic.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-200) · [LMX adapter: document.lm2:54142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54142) · [H5ESpublic.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-216) · [LMX adapter: document.lm2:54142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54142)
+  Источник: [H5ESpublic.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-200) · [LMX adapter: document.lm2:54141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54141) · [H5ESpublic.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-216) · [LMX adapter: document.lm2:54141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54141)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3032c8bb3383add).
 
@@ -6170,7 +6170,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41784)
+- [`document.hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41783)
 
   ------------------------------------------------------------------------- function: H5ESclose
 
@@ -6178,7 +6178,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41784):**
+  **Форма вызова [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41783):**
 
   ```lm2
   document.hdf5\hdf5\H5ESclose(input_es_id)
@@ -6197,7 +6197,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-609)
 
-  Источник: [H5ES.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-595) · [H5ESpublic.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-372) · [LMX adapter: document.lm2:41777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41777)
+  Источник: [H5ES.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-595) · [H5ESpublic.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-372) · [LMX adapter: document.lm2:41776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41776)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9d6e92d439a6495b).
 
@@ -6205,7 +6205,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58268)
+- [`document.hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58267)
 
   ------------------------------------------------------------------------- function: H5EScreate
 
@@ -6214,7 +6214,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58268):**
+  **Форма вызова [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58267):**
 
   ```lm2
   document.hdf5\hdf5\H5EScreate()
@@ -6229,7 +6229,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-80)
 
-  Источник: [H5ES.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-69) · [H5ESpublic.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-152) · [LMX adapter: document.lm2:58260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58260)
+  Источник: [H5ES.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-69) · [H5ESpublic.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-152) · [LMX adapter: document.lm2:58259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1e7658a2dadf8254).
 
@@ -6237,7 +6237,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58018)
+- [`document.hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58017)
 
   ------------------------------------------------------------------------- function: H5ESfree_err_info
 
@@ -6247,7 +6247,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58018):**
+  **Форма вызова [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58017):**
 
   ```lm2
   document.hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
@@ -6264,7 +6264,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-486)
 
-  Источник: [H5ES.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-476) · [H5ESpublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-318) · [LMX adapter: document.lm2:58009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58009)
+  Источник: [H5ES.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-476) · [H5ESpublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-318) · [LMX adapter: document.lm2:58008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58008)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ff1e6d93ff6246ca).
 
@@ -6272,13 +6272,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54059)
+- [`document.hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54058)
 
   H5ESget_count() извлекает количество событий в наборе событий, указанном `es_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54059):**
+  **Форма вызова [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54058):**
 
   ```lm2
   document.hdf5\hdf5\H5ESget_count(input_es_id input_count)
@@ -6293,7 +6293,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-148)
 
-  Источник: [H5ESpublic.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-218) · [LMX adapter: document.lm2:54050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54050) · [H5ESpublic.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-233) · [LMX adapter: document.lm2:54050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54050)
+  Источник: [H5ESpublic.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-218) · [LMX adapter: document.lm2:54049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54049) · [H5ESpublic.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-233) · [LMX adapter: document.lm2:54049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54049)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5b4596ea4272cecb).
 
@@ -6301,13 +6301,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54072)
+- [`document.hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54071)
 
   H5ESget_err_count() извлекает количество неудачных операций в наборе событий, указанном `es_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54072):**
+  **Форма вызова [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54071):**
 
   ```lm2
   document.hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
@@ -6324,7 +6324,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-404)
 
-  Источник: [H5ESpublic.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-274) · [LMX adapter: document.lm2:54063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54063) · [H5ESpublic.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-292) · [LMX adapter: document.lm2:54063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54063)
+  Источник: [H5ESpublic.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-274) · [LMX adapter: document.lm2:54062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54062) · [H5ESpublic.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-292) · [LMX adapter: document.lm2:54062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54062)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e51a68d38c2d3cc1).
 
@@ -6332,13 +6332,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54957)
+- [`document.hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54956)
 
   H5ESget_err_info() извлекает информацию о неудачных операциях в наборе событий, указанном `es_id.`. string, полученные для каждой информации об ошибке, должны быть освобождены путем вызова H5free_memory().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54957):**
+  **Форма вызова [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54956):**
 
   ```lm2
   document.hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
@@ -6356,7 +6356,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-446)
 
-  Источник: [H5ESpublic.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-294) · [LMX adapter: document.lm2:54943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54943) · [H5ESpublic.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-316) · [LMX adapter: document.lm2:54943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54943)
+  Источник: [H5ESpublic.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-294) · [LMX adapter: document.lm2:54942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54942) · [H5ESpublic.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-316) · [LMX adapter: document.lm2:54942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1fb746707012d8a4).
 
@@ -6364,13 +6364,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53689)
+- [`document.hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53688)
 
   H5ESget_err_status() проверяет, произошел ли сбой при выполнении набора событий, указанного es_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53689):**
+  **Форма вызова [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53688):**
 
   ```lm2
   document.hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
@@ -6385,7 +6385,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-366)
 
-  Источник: [H5ESpublic.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-256) · [LMX adapter: document.lm2:53680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53680) · [H5ESpublic.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-272) · [LMX adapter: document.lm2:53680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53680)
+  Источник: [H5ESpublic.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-256) · [LMX adapter: document.lm2:53679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53679) · [H5ESpublic.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-272) · [LMX adapter: document.lm2:53679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53679)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_875fbddd740ad7aa).
 
@@ -6393,13 +6393,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54594)
+- [`document.hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54593)
 
   H5ESget_op_counter() извлекает текущее совокупное количество операций с набором событий с момента создания набора событий `es_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54594):**
+  **Форма вызова [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54593):**
 
   ```lm2
   document.hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
@@ -6416,7 +6416,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-188)
 
-  Источник: [H5ESpublic.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-235) · [LMX adapter: document.lm2:54584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54584) · [H5ESpublic.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-254) · [LMX adapter: document.lm2:54584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54584)
+  Источник: [H5ESpublic.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-235) · [LMX adapter: document.lm2:54583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54583) · [H5ESpublic.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-254) · [LMX adapter: document.lm2:54583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a99c63ee7780723d).
 
@@ -6424,9 +6424,9 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46782)
+- [`document.hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46781)
 
-  **Форма вызова [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46782):**
+  **Форма вызова [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46781):**
 
   ```lm2
   document.hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
@@ -6434,7 +6434,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-235)
 
-  Источник: [H5ESdevelop.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESdevelop.h&lang=ru#line-45) · [LMX adapter: document.lm2:46767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46767)
+  Источник: [H5ESdevelop.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESdevelop.h&lang=ru#line-45) · [LMX adapter: document.lm2:46766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46766)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f8d6135dab601960).
 
@@ -6442,7 +6442,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50875)
+- [`document.hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50874)
 
   ------------------------------------------------------------------------- function: H5ESinsert_request
 
@@ -6450,7 +6450,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50875):**
+  **Форма вызова [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50874):**
 
   ```lm2
   document.hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
@@ -6467,7 +6467,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-112)
 
-  Источник: [H5ES.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-99) · [H5ESdevelop.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESdevelop.h&lang=ru#line-44) · [LMX adapter: document.lm2:50865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50865)
+  Источник: [H5ES.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-99) · [H5ESdevelop.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESdevelop.h&lang=ru#line-44) · [LMX adapter: document.lm2:50864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50864)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8cc2793685d387c8).
 
@@ -6475,7 +6475,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45556)
+- [`document.hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45555)
 
   Для каждого набора событий можно зарегистрировать только один полный callback. Регистрация нового callback заменит существующий. H5ES_NONE является допустимым значением для 'es_id', но работает как неактивный
 
@@ -6485,7 +6485,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45556):**
+  **Форма вызова [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45555):**
 
   ```lm2
   document.hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
@@ -6510,7 +6510,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-570)
 
-  Источник: [H5ES.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-554) · [H5ESpublic.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-352) · [LMX adapter: document.lm2:45544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45544)
+  Источник: [H5ES.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-554) · [H5ESpublic.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-352) · [LMX adapter: document.lm2:45543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_09b5a8363d28c129).
 
@@ -6518,7 +6518,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45573)
+- [`document.hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45572)
 
   Для каждого набора событий можно зарегистрировать только один callback вставки. Регистрация нового callback заменит существующий. H5ES_NONE является допустимым значением для 'es_id', но работает как неактивный
 
@@ -6528,7 +6528,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45573):**
+  **Форма вызова [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45572):**
 
   ```lm2
   document.hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
@@ -6553,7 +6553,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-529)
 
-  Источник: [H5ES.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-513) · [H5ESpublic.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-332) · [LMX adapter: document.lm2:45561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45561)
+  Источник: [H5ES.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-513) · [H5ESpublic.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-332) · [LMX adapter: document.lm2:45560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45560)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6e2fbe47efb49f4f).
 
@@ -6561,13 +6561,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55693)
+- [`document.hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55692)
 
   H5ESwait() ожидает операций в наборе событий `es_id` для ожидания с `timeout.`
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55693):**
+  **Форма вызова [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55692):**
 
   ```lm2
   document.hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
@@ -6586,7 +6586,7 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-288)
 
-  Источник: [H5ESpublic.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-167) · [LMX adapter: document.lm2:55680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55680) · [H5ESpublic.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-198) · [LMX adapter: document.lm2:55680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55680)
+  Источник: [H5ESpublic.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-167) · [LMX adapter: document.lm2:55679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55679) · [H5ESpublic.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-198) · [LMX adapter: document.lm2:55679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55679)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_96c7133f8f137bfc).
 
@@ -6594,7 +6594,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50845)
+- [`document.hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50844)
 
   ------------------------------------------------------------------------- H5Eappend_stack() добавляет сообщения из stack ошибок src_stack_id в stack ошибок `dst_stack_id.`. Если `close_source_stack` равен `true`, исходный stack ошибок будет закрыт.
 
@@ -6604,7 +6604,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50845):**
+  **Форма вызова [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50844):**
 
   ```lm2
   document.hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
@@ -6624,7 +6624,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-895)
 
-  Источник: [H5E.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-884) · [H5Epublic.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-298) · [LMX adapter: document.lm2:50832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50832)
+  Источник: [H5E.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-884) · [H5Epublic.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-298) · [LMX adapter: document.lm2:50831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dc4ae73947c38550).
 
@@ -6632,7 +6632,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54344)
+- [`document.hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54343)
 
   ------------------------------------------------------------------------- H5Eauto_is_v2() определяет, соответствует ли function автоматического сообщения об ошибках для stack ошибок #H5E_auto2_t `typedef`  или #H5E_auto1_t `typedef.`
 
@@ -6642,7 +6642,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54344):**
+  **Форма вызова [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54343):**
 
   ```lm2
   document.hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
@@ -6665,7 +6665,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-852)
 
-  Источник: [H5E.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-839) · [H5Epublic.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-665) · [LMX adapter: document.lm2:54331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54331)
+  Источник: [H5E.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-839) · [H5Epublic.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-665) · [LMX adapter: document.lm2:54330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d2e1f370f0af7f5).
 
@@ -6673,7 +6673,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58225)
+- [`document.hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58224)
 
   ------------------------------------------------------------------------- function: H5Eclear1
 
@@ -6681,7 +6681,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58225):**
+  **Форма вызова [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58224):**
 
   ```lm2
   document.hdf5\hdf5\H5Eclear1()
@@ -6697,7 +6697,7 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-252)
 
-  Источник: [H5Edeprec.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-241) · [H5Epublic.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-807) · [LMX adapter: document.lm2:58217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58217)
+  Источник: [H5Edeprec.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-241) · [H5Epublic.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-807) · [LMX adapter: document.lm2:58216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58216)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c618efaa642ded3d).
 
@@ -6705,7 +6705,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41761)
+- [`document.hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41760)
 
   -------------------------------------------------------------------------- err_stack имеет значение #H5E_DEFAULT, stack ошибок для текущего thread.
 
@@ -6713,7 +6713,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41761):**
+  **Форма вызова [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41760):**
 
   ```lm2
   document.hdf5\hdf5\H5Eclear2(input_err_stack)
@@ -6737,7 +6737,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-625)
 
-  Источник: [H5E.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-615) · [H5Epublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-642) · [LMX adapter: document.lm2:41752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41752)
+  Источник: [H5E.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-615) · [H5Epublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-642) · [LMX adapter: document.lm2:41751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41751)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9244d063926f5c72).
 
@@ -6745,7 +6745,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41736)
+- [`document.hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41735)
 
   -------------------------------------------------------------------------- H5Eclose_msg() закрывает идентификатор сообщения об ошибке, который может быть как основным, так и второстепенным сообщением.
 
@@ -6755,7 +6755,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41736):**
+  **Форма вызова [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41735):**
 
   ```lm2
   document.hdf5\hdf5\H5Eclose_msg(input_err_id)
@@ -6775,7 +6775,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-200)
 
-  Источник: [H5E.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-190) · [H5Epublic.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-233) · [LMX adapter: document.lm2:41728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41728)
+  Источник: [H5E.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-190) · [H5Epublic.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-233) · [LMX adapter: document.lm2:41727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41727)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ac3260f9a4058eb7).
 
@@ -6783,7 +6783,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42745)
+- [`document.hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42744)
 
   ------------------------------------------------------------------------- function: H5Eclose_stack
 
@@ -6791,7 +6791,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42745):**
+  **Форма вызова [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42744):**
 
   ```lm2
   document.hdf5\hdf5\H5Eclose_stack(input_stack_id)
@@ -6806,7 +6806,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-402)
 
-  Источник: [H5E.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-392) · [H5Epublic.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-398) · [LMX adapter: document.lm2:42737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42737)
+  Источник: [H5E.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-392) · [H5Epublic.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-398) · [LMX adapter: document.lm2:42736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_27bc49926deab216).
 
@@ -6814,7 +6814,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45632)
+- [`document.hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45631)
 
   -------------------------------------------------------------------------- H5Ecreate_msg() добавляет сообщение об ошибке в class ошибок, определенный клиентской библиотекой или прикладной программой. Сообщение об ошибке может быть как серьезным, так и второстепенным, как указано в parameter `msg_type.`.
 
@@ -6825,7 +6825,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45632):**
+  **Форма вызова [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45631):**
 
   ```lm2
   document.hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
@@ -6847,7 +6847,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-229)
 
-  Источник: [H5E.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-218) · [H5Epublic.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-248) · [LMX adapter: document.lm2:45618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45618)
+  Источник: [H5E.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-218) · [H5Epublic.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-248) · [LMX adapter: document.lm2:45617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_edb7a5d3b687e64f).
 
@@ -6855,7 +6855,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58276)
+- [`document.hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58275)
 
   ------------------------------------------------------------------------- function: H5Ecreate_stack
 
@@ -6864,7 +6864,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58276):**
+  **Форма вызова [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58275):**
 
   ```lm2
   document.hdf5\hdf5\H5Ecreate_stack()
@@ -6879,7 +6879,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-300)
 
-  Источник: [H5E.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-289) · [H5Epublic.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-283) · [LMX adapter: document.lm2:58260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58260)
+  Источник: [H5E.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-289) · [H5Epublic.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-283) · [LMX adapter: document.lm2:58259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1908d68f9f877362).
 
@@ -6887,13 +6887,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56146)
+- [`document.hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56145)
 
   -------------------------------------------------------------------------- H5Eget_auto1() возвращает текущие настройки function автоматического обхода stack ошибок `func` и ее данные client_data. Один или оба argument могут быть `NULL`, и в этом случае значение не возвращается.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56146):**
+  **Форма вызова [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56145):**
 
   ```lm2
   document.hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
@@ -6914,7 +6914,7 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-349)
 
-  Источник: [H5Epublic.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-808) · [LMX adapter: document.lm2:56135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56135) · [H5Epublic.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-853) · [LMX adapter: document.lm2:56135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56135)
+  Источник: [H5Epublic.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-808) · [LMX adapter: document.lm2:56134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56134) · [H5Epublic.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-853) · [LMX adapter: document.lm2:56134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56134)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bd68fd34e273e400).
 
@@ -6922,13 +6922,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52110)
+- [`document.hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52109)
 
   ------------------------------------------------------------------------- H5Eget_auto2() возвращает настройки function автоматического обхода stack ошибок `func` и ее данные `client_data`, которые связаны со stack ошибок, указанным `estack_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52110):**
+  **Форма вызова [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52109):**
 
   ```lm2
   document.hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
@@ -6949,7 +6949,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-736)
 
-  Источник: [H5Epublic.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-563) · [LMX adapter: document.lm2:52097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52097) · [H5Epublic.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-605) · [LMX adapter: document.lm2:52097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52097)
+  Источник: [H5Epublic.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-563) · [LMX adapter: document.lm2:52096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52096) · [H5Epublic.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-605) · [LMX adapter: document.lm2:52096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2f76230a9ef96c97).
 
@@ -6957,13 +6957,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52901)
+- [`document.hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52900)
 
   -------------------------------------------------------------------------- H5Eget_class_name() извлекает имя class ошибки, указанное идентификатором class. Если для имени \p передается pointer, отличный от NULL, и `size` больше нуля, возвращается имя class `size` long. Также возвращается длина имени class ошибки.
 
   **Результат:** Возвращает неотрицательное значение в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52901):**
+  **Форма вызова [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52900):**
 
   ```lm2
   document.hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
@@ -6982,7 +6982,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-171)
 
-  Источник: [H5Epublic.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-399) · [LMX adapter: document.lm2:52886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52886) · [H5Epublic.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-423) · [LMX adapter: document.lm2:52886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52886)
+  Источник: [H5Epublic.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-399) · [LMX adapter: document.lm2:52885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52885) · [H5Epublic.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-423) · [LMX adapter: document.lm2:52885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0f44f9a314fd5975).
 
@@ -6990,7 +6990,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58284)
+- [`document.hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58283)
 
   ------------------------------------------------------------------------- function: H5Eget_current_stack
 
@@ -6999,7 +6999,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58284):**
+  **Форма вызова [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58283):**
 
   ```lm2
   document.hdf5\hdf5\H5Eget_current_stack()
@@ -7014,7 +7014,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-334)
 
-  Источник: [H5E.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-322) · [H5Epublic.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-297) · [LMX adapter: document.lm2:58260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58260)
+  Источник: [H5E.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-322) · [H5Epublic.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-297) · [LMX adapter: document.lm2:58259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6716eecc04e1b88c).
 
@@ -7022,7 +7022,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41091)
+- [`document.hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41090)
 
   -------------------------------------------------------------------------- H5Eget_major() возвращает постоянную string символов, описывающую ошибку, учитывая номер основной ошибки.
 
@@ -7033,7 +7033,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41091):**
+  **Форма вызова [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41090):**
 
   ```lm2
   document.hdf5\hdf5\H5Eget_major(input_maj)
@@ -7057,7 +7057,7 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-80)
 
-  Источник: [H5Edeprec.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-69) · [H5Epublic.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-978) · [LMX adapter: document.lm2:41082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41082)
+  Источник: [H5Edeprec.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-69) · [H5Epublic.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-978) · [LMX adapter: document.lm2:41081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e5e11135b937aeff).
 
@@ -7065,7 +7065,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41105)
+- [`document.hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41104)
 
   -------------------------------------------------------------------------- H5Eget_minor() возвращает постоянную string символов, описывающую ошибку, учитывая второстепенный номер ошибки.
 
@@ -7076,7 +7076,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41105):**
+  **Форма вызова [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41104):**
 
   ```lm2
   document.hdf5\hdf5\H5Eget_minor(input_min)
@@ -7100,7 +7100,7 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-128)
 
-  Источник: [H5Edeprec.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-117) · [H5Epublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-1001) · [LMX adapter: document.lm2:41096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41096)
+  Источник: [H5Edeprec.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-117) · [H5Epublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-1001) · [LMX adapter: document.lm2:41095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41095)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9a01afafcca0d95c).
 
@@ -7108,13 +7108,13 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52131)
+- [`document.hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52130)
 
   -------------------------------------------------------------------------- H5Eget_msg() извлекает сообщение об ошибке, включая его длину и type. Сообщение об ошибке определяется `msg_id.`. Пользователь несет ответственность за передачу достаточного буферного пространства для сообщения. Если `msg` не NULL и `size` больше нуля, возвращается сообщение об ошибке `size` long. Также возвращается длина сообщения. Если NULL передается как `msg`, возвращается только длина и type сообщения. Если return value равно нулю, это означает, что сообщения нет.
 
   **Результат:** Возвращает размер сообщения об ошибке в byte в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52131):**
+  **Форма вызова [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52130):**
 
   ```lm2
   document.hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
@@ -7129,7 +7129,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-270)
 
-  Источник: [H5Epublic.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-687) · [LMX adapter: document.lm2:52115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52115) · [H5Epublic.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-712) · [LMX adapter: document.lm2:52115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52115)
+  Источник: [H5Epublic.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-687) · [LMX adapter: document.lm2:52114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52114) · [H5Epublic.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-712) · [LMX adapter: document.lm2:52114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a6f38fa86ab5bb80).
 
@@ -7137,7 +7137,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41773)
+- [`document.hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41772)
 
   ------------------------------------------------------------------------- function: H5Eget_num
 
@@ -7146,7 +7146,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41773):**
+  **Форма вызова [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41772):**
 
   ```lm2
   document.hdf5\hdf5\H5Eget_num(input_error_stack_id)
@@ -7176,7 +7176,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-436)
 
-  Источник: [H5E.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-425) · [H5Epublic.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-729) · [LMX adapter: document.lm2:41765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41765)
+  Источник: [H5E.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-425) · [H5Epublic.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-729) · [LMX adapter: document.lm2:41764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41764)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0c78f8eda4e94572).
 
@@ -7184,7 +7184,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53868)
+- [`document.hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53867)
 
   ------------------------------------------------------------------------- H5Eis_paused() можно использовать в коннекторах HDF5 VOL  и других динамически загружаемых компонентах, чтобы проверить, не приостановила ли библиотека HDF5 или другой компонент отправку ошибки в stack ошибок по умолчанию или в stack приложения.
 
@@ -7194,7 +7194,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53868):**
+  **Форма вызова [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53867):**
 
   ```lm2
   document.hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
@@ -7218,7 +7218,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-934)
 
-  Источник: [H5E.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-924) · [H5Epublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-318) · [LMX adapter: document.lm2:53856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53856)
+  Источник: [H5E.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-924) · [H5Epublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-318) · [LMX adapter: document.lm2:53855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53855)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_57092c7540f55d44).
 
@@ -7226,7 +7226,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42753)
+- [`document.hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42752)
 
   ------------------------------------------------------------------------- function: H5Epause_stack
 
@@ -7234,7 +7234,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42753):**
+  **Форма вызова [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42752):**
 
   ```lm2
   document.hdf5\hdf5\H5Epause_stack(input_stack_id)
@@ -7249,7 +7249,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-977)
 
-  Источник: [H5E.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-967) · [H5Epublic.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-364) · [LMX adapter: document.lm2:42737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42737)
+  Источник: [H5E.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-967) · [H5Epublic.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-364) · [LMX adapter: document.lm2:42736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dede052fca256741).
 
@@ -7257,7 +7257,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54814)
+- [`document.hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54813)
 
   ------------------------------------------------------------------------- H5Epop() удаляет количество record об ошибках, указанное в `count`, из верхней части stack ошибок, указанного `err_stack` (включая основные, второстепенные сообщения и описание). Количество сообщений об ошибках, которые необходимо удалить, определяется `count.`.
 
@@ -7267,7 +7267,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54814):**
+  **Форма вызова [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54813):**
 
   ```lm2
   document.hdf5\hdf5\H5Epop(input_err_stack input_count)
@@ -7287,7 +7287,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-476)
 
-  Источник: [H5E.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-466) · [H5Epublic.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-477) · [LMX adapter: document.lm2:54802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54802)
+  Источник: [H5E.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-466) · [H5Epublic.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-477) · [LMX adapter: document.lm2:54801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5ace43a7cd5f79a3).
 
@@ -7295,7 +7295,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58346)
+- [`document.hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58345)
 
   ------------------------------------------------------------------------- H5Eprint1() печатает stack ошибок для текущего потока в указанном потоке, `stream.` Даже если stack ошибок пуст, будет напечатано однострочное сообщение следующего вида: H5Eprint1() — это удобная function для H5Ewalk1() с function, которая печатает сообщения об ошибках. Пользователям рекомендуется писать свои собственные, более конкретные обработчики ошибок.
 
@@ -7311,7 +7311,7 @@ DataPoints:
            HDF5-DIAG: Error detected in thread 0.
   ```
 
-  **Форма вызова [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58346):**
+  **Форма вызова [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58345):**
 
   ```lm2
   document.hdf5\hdf5\H5Eprint1(input_stream)
@@ -7334,7 +7334,7 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-281)
 
-  Источник: [H5Edeprec.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-267) · [H5Epublic.h:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-884) · [LMX adapter: document.lm2:58335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58335)
+  Источник: [H5Edeprec.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-267) · [H5Epublic.h:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-884) · [LMX adapter: document.lm2:58334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58334)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_85542c68bf735099).
 
@@ -7342,7 +7342,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51872)
+- [`document.hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51871)
 
   ---------------------------------------------------------- H5Eprint2() печатает stack ошибок, указанный `err_stack`, в указанном stream, `stream.`. Даже если stack ошибок пуст, будет напечатано однострочное сообщение следующего вида:
 
@@ -7358,7 +7358,7 @@ DataPoints:
            HDF5-DIAG: Error detected in HDF5 library version: 1.5.62 thread 0.
   ```
 
-  **Форма вызова [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51872):**
+  **Форма вызова [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51871):**
 
   ```lm2
   document.hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
@@ -7384,7 +7384,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-665)
 
-  Источник: [H5E.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-652) · [H5Epublic.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-496) · [LMX adapter: document.lm2:51860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51860)
+  Источник: [H5E.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-652) · [H5Epublic.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-496) · [LMX adapter: document.lm2:51859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51859)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_991c456400fb431b).
 
@@ -7392,7 +7392,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43497)
+- [`document.hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43496)
 
   ------------------------------------------------------------------------- H5Epush1() помещает новую record об ошибке в stack ошибок для текущего thread.\n Ошибка имеет старшие и младшие номера `maj_num` и `min_num`, function `func`, в которой обнаружена ошибка, имя файла `file`, в котором обнаружена ошибка, строку `line` в этом файле и строка описания ошибки `str.`\n Имя function, имя файла и строки описания ошибки должны быть выделены статически.
 
@@ -7402,7 +7402,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43497):**
+  **Форма вызова [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43496):**
 
   ```lm2
   document.hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
@@ -7428,7 +7428,7 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-183)
 
-  Источник: [H5Edeprec.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-165) · [H5Epublic.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-854) · [LMX adapter: document.lm2:43477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43477)
+  Источник: [H5Edeprec.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-165) · [H5Epublic.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-854) · [LMX adapter: document.lm2:43476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43476)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1a82c77303b218e4).
 
@@ -7465,7 +7465,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41287)
+- [`document.hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41286)
 
   ------------------------------------------------------------------------- H5Eregister_class() регистрирует клиентскую библиотеку или прикладную программу в ошибке HDF5 API, чтобы клиентская библиотека или прикладная программа могли сообщать об ошибках вместе с библиотекой HDF5. Он получает идентификатор этого class ошибок для дальнейших операций с ошибками. Имя библиотеки и номер версии будут распечатаны в сообщении об ошибке в качестве преамбулы.
 
@@ -7476,7 +7476,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41287):**
+  **Форма вызова [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41286):**
 
   ```lm2
   document.hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
@@ -7496,7 +7496,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-106)
 
-  Источник: [H5E.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-95) · [H5Epublic.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-195) · [LMX adapter: document.lm2:41273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41273)
+  Источник: [H5E.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-95) · [H5Epublic.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-195) · [LMX adapter: document.lm2:41272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41272)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d892d0f2800e2a4).
 
@@ -7504,7 +7504,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42761)
+- [`document.hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42760)
 
   ------------------------------------------------------------------------- function: H5Eresume_stack
 
@@ -7512,7 +7512,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42761):**
+  **Форма вызова [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42760):**
 
   ```lm2
   document.hdf5\hdf5\H5Eresume_stack(input_stack_id)
@@ -7527,7 +7527,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-1011)
 
-  Источник: [H5E.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-1001) · [H5Epublic.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-382) · [LMX adapter: document.lm2:42737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42737)
+  Источник: [H5E.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-1001) · [H5Epublic.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-382) · [LMX adapter: document.lm2:42736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3718dc40a2b422e5).
 
@@ -7535,7 +7535,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43163)
+- [`document.hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43162)
 
   -------------------------------------------------------------------------- H5Eset_auto1() включает или выключает автоматическую печать ошибок. При включении (ненулевой pointer `func`) любая function API, возвращающая индикацию ошибки, сначала вызывает `func`, передавая ей \p client_data в качестве argument.
 
@@ -7545,7 +7545,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43163):**
+  **Форма вызова [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43162):**
 
   ```lm2
   document.hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
@@ -7579,7 +7579,7 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-397)
 
-  Источник: [H5Edeprec.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-376) · [H5Epublic.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-910) · [LMX adapter: document.lm2:43151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43151)
+  Источник: [H5Edeprec.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-376) · [H5Epublic.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-910) · [LMX adapter: document.lm2:43150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9c59fd5e807ff63b).
 
@@ -7587,7 +7587,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45592)
+- [`document.hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45591)
 
   ------------------------------------------------------------------------- H5Eset_auto2() включает или выключает автоматическую печать ошибок для stack ошибок, указанного с помощью `estack_id.`. Значение `estack_id` #H5E_DEFAULT указывает текущий stack.
 
@@ -7597,7 +7597,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45592):**
+  **Форма вызова [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45591):**
 
   ```lm2
   document.hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
@@ -7632,7 +7632,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-794)
 
-  Источник: [H5E.c:774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-774) · [H5Epublic.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-606) · [LMX adapter: document.lm2:45578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45578)
+  Источник: [H5E.c:774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-774) · [H5Epublic.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-606) · [LMX adapter: document.lm2:45577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45577)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7b2c31d298062100).
 
@@ -7640,7 +7640,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41748)
+- [`document.hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41747)
 
   ------------------------------------------------------------------------- function: H5Eset_current_stack
 
@@ -7648,7 +7648,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41748):**
+  **Форма вызова [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41747):**
 
   ```lm2
   document.hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
@@ -7663,7 +7663,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-365)
 
-  Источник: [H5E.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-354) · [H5Epublic.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-441) · [LMX adapter: document.lm2:41740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41740)
+  Источник: [H5E.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-354) · [H5Epublic.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-441) · [LMX adapter: document.lm2:41739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41739)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bc9dfb6ff6024d5d).
 
@@ -7671,7 +7671,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41516)
+- [`document.hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41515)
 
   -------------------------------------------------------------------------- H5Eunregister_class() удаляет class ошибок, указанный \p class_id. Все крупные и мелкие ошибки в этом class также будут закрыты.
 
@@ -7681,7 +7681,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41516):**
+  **Форма вызова [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41515):**
 
   ```lm2
   document.hdf5\hdf5\H5Eunregister_class(input_class_id)
@@ -7701,7 +7701,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-139)
 
-  Источник: [H5E.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-129) · [H5Epublic.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-217) · [LMX adapter: document.lm2:41507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41507)
+  Источник: [H5E.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-129) · [H5Epublic.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-217) · [LMX adapter: document.lm2:41506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41506)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_105033282fde96ed).
 
@@ -7709,7 +7709,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43181)
+- [`document.hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43180)
 
   ---------------------------------------------------------- H5Ewalk1() просматривает stack ошибок текущего thread и вызывает function, указанную в `func`, для каждой ошибки на этом пути.
 
@@ -7719,7 +7719,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43181):**
+  **Форма вызова [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43180):**
 
   ```lm2
   document.hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
@@ -7748,7 +7748,7 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-313)
 
-  Источник: [H5Edeprec.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-301) · [H5Epublic.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-943) · [LMX adapter: document.lm2:43168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43168)
+  Источник: [H5Edeprec.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-301) · [H5Epublic.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-943) · [LMX adapter: document.lm2:43167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_667e1287bccab41c).
 
@@ -7756,7 +7756,7 @@ DataPoints:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document.hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45613)
+- [`document.hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45612)
 
   ---------------------------------------------------------- H5Ewalk2() просматривает stack ошибок, указанный err_stack для текущего thread, и вызывает function, указанную в `func`, для каждой ошибки на этом пути.
 
@@ -7766,7 +7766,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45613):**
+  **Форма вызова [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45612):**
 
   ```lm2
   document.hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
@@ -7794,7 +7794,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-691)
 
-  Источник: [H5E.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-680) · [H5Epublic.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-527) · [LMX adapter: document.lm2:45597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45597)
+  Источник: [H5E.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-680) · [H5Epublic.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-527) · [LMX adapter: document.lm2:45596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1810cc695dbe8fce).
 

@@ -9,27 +9,27 @@ TomlArray:
             sourceBytes := "weights = [3, 5, 8]\n\0"
         const: source :@char @sourceBytes[0]
         @char:
-            configuration := Standard\malloc(Standard\strlen(source) + 1)
-            error := Standard\malloc(200)
-        Standard\assert(configuration != 0 && error != 0)
-        Standard\strcpy(configuration, source)
+            configuration := standard.malloc(standard.strlen(source) + 1)
+            error := standard.malloc(200)
+        standard.assert(configuration != 0 && error != 0)
+        standard.strcpy(configuration, source)
         root :@document.config\tomlc99\toml_table_t document.config\toml_parse(configuration, error, 200)
-        Standard\assert(root != 0)
+        standard.assert(root != 0)
         weights :@document.config\tomlc99\toml_array_t document.config\toml_array_in(root, @weightsKey[0])
-        Standard\assert(weights != 0)
+        standard.assert(weights != 0)
         count :int document.config\toml_array_nelem(weights)
         int64_t:
             total := 0
             value := 0
         i :int 0
         while: i < count
-            Standard\assert(document.config\toml_rtoi(document.config\toml_raw_at(weights, i), @value) = 0)
+            standard.assert(document.config\toml_rtoi(document.config\toml_raw_at(weights, i), @value) = 0)
             total := total + value
             i := i + 1
-        Standard\assert(count = 3 && total = 16)
-        Standard\assert(count = 3 && total = 16)
-        Standard\puts("weights: 3, total: 16")
+        standard.assert(count = 3 && total = 16)
+        standard.assert(count = 3 && total = 16)
+        standard.puts("weights: 3, total: 16")
         document.config\toml_free(root)
-        Standard\free(error)
-        Standard\free(configuration)
+        standard.free(error)
+        standard.free(configuration)
         return: 0

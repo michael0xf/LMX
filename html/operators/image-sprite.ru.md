@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| cute_aseprite | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73390) | Загрузка Aseprite в объект ase_t с кадрами, слоями и пикселями. |
-| cute_spritebatch | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73443) | Учёт атласов текстур и пакетная отрисовка спрайтов через предоставленные приложением функции управления текстурами и отправки команд. |
+| cute_aseprite | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73389) | Загрузка Aseprite в объект ase_t с кадрами, слоями и пикселями. |
+| cute_spritebatch | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73442) | Учёт атласов текстур и пакетная отрисовка спрайтов через предоставленные приложением функции управления текстурами и отправки команд. |
 
 ## Содержание
 
@@ -31,11 +31,11 @@
 | `texture_id`, `w`, `h` | Идентификатор готовой текстуры атласа и её размеры. |
 | `sprites`, `sprite_count` | Массив описаний спрайтов в атласе и число описаний. |
 
-- [`image.sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L73529)
+- [`image.sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L73528)
 
   Регистрирует готовый атлас в дозаторе спрайтов. Эта function представлена ​​здесь в основном для удобства. Иногда у вас уже есть предварительно созданный атлас и вам нужен простой способ отрисовки всех спрайтов с помощью spritebatch.
 
-  **Форма вызова [`spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L73529):**
+  **Форма вызова [`spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L73528):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
@@ -62,9 +62,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [cute_spritebatch.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-990) · [LMX adapter: image.lm2:73512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73512)
+  **Реализация в заголовке:** [cute_spritebatch.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-990) · [LMX adapter: image.lm2:73511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73511)
 
-  Источник: [cute_spritebatch.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-292) · [LMX adapter: image.lm2:73512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73512) · [cute_spritebatch.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-301) · [LMX adapter: image.lm2:73512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73512)
+  Источник: [cute_spritebatch.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-292) · [LMX adapter: image.lm2:73511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73511) · [cute_spritebatch.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-301) · [LMX adapter: image.lm2:73511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_d9a2f8c667816cf8).
 
@@ -86,17 +86,17 @@
 | `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Обработчики создания/удаления текстур, получения пикселей, вывода пакета и сортировки; udata передаётся им как данные приложения. |
 | `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Документ Aseprite, его источник в памяти/файле и контекст выделения памяти. |
 
-- [`image.sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L73434)
+- [`image.sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L73433)
 
-  **Форма вызова [`cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L73434):**
+  **Форма вызова [`cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L73433):**
 
   ```lm2
   image.sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
   ```
 
-  **Реализация в заголовке:** [cute_aseprite.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-1294) · [LMX adapter: image.lm2:73430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73430)
+  **Реализация в заголовке:** [cute_aseprite.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-1294) · [LMX adapter: image.lm2:73429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73429)
 
-  Источник: [cute_aseprite.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-109) · [LMX adapter: image.lm2:73430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73430)
+  Источник: [cute_aseprite.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-109) · [LMX adapter: image.lm2:73429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73429)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#method-capi_eb71cc28916198ee).
 
@@ -104,17 +104,17 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73411)
+- [`image.sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73410)
 
-  **Форма вызова [`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73411):**
+  **Форма вызова [`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73410):**
 
   ```lm2
   image.sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
   ```
 
-  **Реализация в заголовке:** [cute_aseprite.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-866) · [LMX adapter: image.lm2:73404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73404)
+  **Реализация в заголовке:** [cute_aseprite.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-866) · [LMX adapter: image.lm2:73403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73403)
 
-  Источник: [cute_aseprite.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-107) · [LMX adapter: image.lm2:73404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73404)
+  Источник: [cute_aseprite.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-107) · [LMX adapter: image.lm2:73403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73403)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#method-capi_b2567857a78fadec).
 
@@ -122,17 +122,17 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73425)
+- [`image.sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73424)
 
-  **Форма вызова [`cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73425):**
+  **Форма вызова [`cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73424):**
 
   ```lm2
   image.sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
   ```
 
-  **Реализация в заголовке:** [cute_aseprite.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-938) · [LMX adapter: image.lm2:73416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73416)
+  **Реализация в заголовке:** [cute_aseprite.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-938) · [LMX adapter: image.lm2:73415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73415)
 
-  Источник: [cute_aseprite.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-108) · [LMX adapter: image.lm2:73416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73416)
+  Источник: [cute_aseprite.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-108) · [LMX adapter: image.lm2:73415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73415)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#method-capi_99b452c5565428c3).
 
@@ -153,14 +153,14 @@
   MoreSystemsAsepritePixel:
       return: int
       run:
-          sprite :@image.sprite\cute_aseprite\ase_t image.sprite\cute_aseprite\cute_aseprite_load_from_memory(@(SystemsFixtures\aseprite[0]) length(SystemsFixtures\aseprite) 0)
-          Standard\assert(sprite != 0 && sprite\w = 1 && sprite\h = 1)
-          Standard\assert(sprite\frame_count = 1 && sprite\layer_count = 1)
-          Standard\assert(sprite\frames[0]\duration_milliseconds = 100)
-          Standard\assert(sprite\frames[0]\pixels[0]\r = 23 && sprite\frames[0]\pixels[0]\g = 67)
-          Standard\assert(sprite\frames[0]\pixels[0]\b = 101 && sprite\frames[0]\pixels[0]\a = 255)
+          sprite :@image.sprite\cute_aseprite\ase_t image.sprite\cute_aseprite\cute_aseprite_load_from_memory(@(more_systems_media.SystemsFixtures\aseprite[0]) length(more_systems_media.SystemsFixtures\aseprite) 0)
+          standard.assert(sprite != 0 && sprite\w = 1 && sprite\h = 1)
+          standard.assert(sprite\frame_count = 1 && sprite\layer_count = 1)
+          standard.assert(sprite\frames[0]\duration_milliseconds = 100)
+          standard.assert(sprite\frames[0]\pixels[0]\r = 23 && sprite\frames[0]\pixels[0]\g = 67)
+          standard.assert(sprite\frames[0]\pixels[0]\b = 101 && sprite\frames[0]\pixels[0]\a = 255)
           image.sprite\cute_aseprite\cute_aseprite_free(sprite)
-          Standard\puts("Aseprite: 1 frame, 100 ms, RGBA (23,67,101,255)")
+          standard.puts("Aseprite: 1 frame, 100 ms, RGBA (23,67,101,255)")
           return: 0
   ```
 
@@ -168,19 +168,19 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_aseprite_pixel.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_aseprite_pixel.lm3&lang=ru&ref=main#line-1)
 
-- [`image.sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L73628)
+- [`image.sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L73627)
 
   Очищает buffer из `spritebatch_flush` на тот случай, если вам нужно отказаться от рендеринга по какой-либо причине, например, при работе с отложенными context.
 
-  **Форма вызова [`spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L73628):**
+  **Форма вызова [`spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L73627):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_clear(input_sb)
   ```
 
-  **Реализация в заголовке:** [cute_spritebatch.h:1416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1416) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73621)
+  **Реализация в заголовке:** [cute_spritebatch.h:1416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1416) · [LMX adapter: image.lm2:73620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73620)
 
-  Источник: [cute_spritebatch.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-266) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73621) · [cute_spritebatch.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-268) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73621)
+  Источник: [cute_spritebatch.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-266) · [LMX adapter: image.lm2:73620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73620) · [cute_spritebatch.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-268) · [LMX adapter: image.lm2:73620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_4ed153e8708e1d06).
 
@@ -188,11 +188,11 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73607)
+- [`image.sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73606)
 
   Все texture, созданные на данный момент `spritebatch_flush`, будут рассматриваться как кандидаты для создания новых внутренних атласов texture. Внутренние атласы texture сжимают изображения внутри одной texture, что значительно сокращает количество вызовов отрисовки. При создании атласа приоритет отдается последним использованным instance `image_id`, чтобы обеспечить заполнение атласов изображениями, нарисованными одновременно.
 
-  **Форма вызова [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73607):**
+  **Форма вызова [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73606):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_defrag(input_sb)
@@ -207,9 +207,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [cute_spritebatch.h:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1865) · [LMX adapter: image.lm2:73598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73598)
+  **Реализация в заголовке:** [cute_spritebatch.h:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1865) · [LMX adapter: image.lm2:73597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73597)
 
-  Источник: [cute_spritebatch.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-270) · [LMX adapter: image.lm2:73598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73598) · [cute_spritebatch.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-277) · [LMX adapter: image.lm2:73598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73598)
+  Источник: [cute_spritebatch.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-270) · [LMX adapter: image.lm2:73597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73597) · [cute_spritebatch.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-277) · [LMX adapter: image.lm2:73597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73597)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_fecf3aa8bb805184).
 
@@ -217,19 +217,19 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73488)
+- [`image.sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73487)
 
   Если совпадение с `image_id` найдено, идентификатор texture и UV-координаты ищутся и возвращаются в виде instance спрайта. Иногда это полезно для рендеринга спрайтов с помощью внешнего механизма, такого как Dear ImGui. Возвращаемый результат будет действителен до следующего вызова `spritebatch_defrag`.
 
-  **Форма вызова [`spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73488):**
+  **Форма вызова [`spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73487):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
   ```
 
-  **Реализация в заголовке:** [cute_spritebatch.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1022) · [LMX adapter: image.lm2:73473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73473)
+  **Реализация в заголовке:** [cute_spritebatch.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1022) · [LMX adapter: image.lm2:73472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73472)
 
-  Источник: [cute_spritebatch.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-251) · [LMX adapter: image.lm2:73473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73473) · [cute_spritebatch.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-254) · [LMX adapter: image.lm2:73473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73473)
+  Источник: [cute_spritebatch.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-251) · [LMX adapter: image.lm2:73472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73472) · [cute_spritebatch.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-254) · [LMX adapter: image.lm2:73472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_2192b2a42c554c8c).
 
@@ -237,19 +237,19 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73617)
+- [`image.sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73616)
 
   Сортирует внутренние спрайты и очищает buffer, созданный `spritebatch_push`. Вызовет function `submit_batch_fn` для каждого пакета спрайтов и вернет их в виде array. Любой `image_id` в buffer `spritebatch_push`, который еще не имеет handle texture, будет запрашивать пиксели изображения через `get_pixels_fn` и запрашивать handle texture через `generate_texture_handle_fn`. Возвращает количество созданных и отправленных пакетов.
 
-  **Форма вызова [`spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73617):**
+  **Форма вызова [`spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73616):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_flush(input_sb)
   ```
 
-  **Реализация в заголовке:** [cute_spritebatch.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1321) · [LMX adapter: image.lm2:73598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73598)
+  **Реализация в заголовке:** [cute_spritebatch.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1321) · [LMX adapter: image.lm2:73597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73597)
 
-  Источник: [cute_spritebatch.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-259) · [LMX adapter: image.lm2:73598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73598) · [cute_spritebatch.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-264) · [LMX adapter: image.lm2:73598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73598)
+  Источник: [cute_spritebatch.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-259) · [LMX adapter: image.lm2:73597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73597) · [cute_spritebatch.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-264) · [LMX adapter: image.lm2:73597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73597)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_edf027e54d5ea7ce).
 
@@ -257,17 +257,17 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73545)
+- [`image.sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73544)
 
-  **Форма вызова [`spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73545):**
+  **Форма вызова [`spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73544):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
   ```
 
-  **Реализация в заголовке:** [cute_spritebatch.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-804) · [LMX adapter: image.lm2:73534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73534)
+  **Реализация в заголовке:** [cute_spritebatch.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-804) · [LMX adapter: image.lm2:73533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73533)
 
-  Источник: [cute_spritebatch.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-279) · [LMX adapter: image.lm2:73534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73534)
+  Источник: [cute_spritebatch.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-279) · [LMX adapter: image.lm2:73533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_a71dca423fcf2f97).
 
@@ -275,11 +275,11 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73468)
+- [`image.sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73467)
 
   Полезно для повторной загрузки пикселей в GPU.
 
-  **Форма вызова [`spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73468):**
+  **Форма вызова [`spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73467):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
@@ -292,9 +292,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [cute_spritebatch.h:1837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1837) · [LMX adapter: image.lm2:73457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73457)
+  **Реализация в заголовке:** [cute_spritebatch.h:1837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1837) · [LMX adapter: image.lm2:73456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73456)
 
-  Источник: [cute_spritebatch.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-242) · [LMX adapter: image.lm2:73457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73457) · [cute_spritebatch.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-249) · [LMX adapter: image.lm2:73457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73457)
+  Источник: [cute_spritebatch.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-242) · [LMX adapter: image.lm2:73456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73456) · [cute_spritebatch.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-249) · [LMX adapter: image.lm2:73456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73456)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_65f09563ddaca1b9).
 
@@ -302,19 +302,19 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73507)
+- [`image.sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73506)
 
   Гарантирует, что изображение, связанное с вашим уникальным `image_id`, загружается в пакет спрайтов. Эта function делает вид, что рисует спрайт, ссылающийся на `image_id`, но на самом деле вообще не рисует. Используйте эту function в качестве оптимизации для предварительной загрузки изображений, которые, как вы знаете, будут нарисованы очень скоро, например. выполнить предварительную выборку всех десяти изображений в одной анимации, как только она начнет воспроизводиться.
 
-  **Форма вызова [`spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73507):**
+  **Форма вызова [`spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73506):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
   ```
 
-  **Реализация в заголовке:** [cute_spritebatch.h:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1013) · [LMX adapter: image.lm2:73492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73492)
+  **Реализация в заголовке:** [cute_spritebatch.h:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1013) · [LMX adapter: image.lm2:73491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73491)
 
-  Источник: [cute_spritebatch.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-235) · [LMX adapter: image.lm2:73492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73492) · [cute_spritebatch.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-240) · [LMX adapter: image.lm2:73492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73492)
+  Источник: [cute_spritebatch.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-235) · [LMX adapter: image.lm2:73491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73491) · [cute_spritebatch.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-240) · [LMX adapter: image.lm2:73491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_30fa220f414eded9).
 
@@ -322,19 +322,19 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73582)
+- [`image.sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73581)
 
   Помещает спрайт во внутренний buffer. Никакой другой логики.
 
-  **Форма вызова [`spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73582):**
+  **Форма вызова [`spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73581):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
   ```
 
-  **Реализация в заголовке:** [cute_spritebatch.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-983) · [LMX adapter: image.lm2:73573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73573)
+  **Реализация в заголовке:** [cute_spritebatch.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-983) · [LMX adapter: image.lm2:73572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73572)
 
-  Источник: [cute_spritebatch.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-232) · [LMX adapter: image.lm2:73573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73573) · [cute_spritebatch.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-233) · [LMX adapter: image.lm2:73573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73573)
+  Источник: [cute_spritebatch.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-232) · [LMX adapter: image.lm2:73572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73572) · [cute_spritebatch.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-233) · [LMX adapter: image.lm2:73572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73572)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_91dda54fc45d72ef).
 
@@ -342,19 +342,19 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73568)
+- [`image.sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73567)
 
   Устанавливает все pointer function, первоначально определенные в структуре `config` при вызове `spritebatch_init`. Полезно, если DLL перезагружаются, заменяются местами и т. д.
 
-  **Форма вызова [`spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73568):**
+  **Форма вызова [`spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73567):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
   ```
 
-  **Реализация в заголовке:** [cute_spritebatch.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-909) · [LMX adapter: image.lm2:73550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73550)
+  **Реализация в заголовке:** [cute_spritebatch.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-909) · [LMX adapter: image.lm2:73549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73549)
 
-  Источник: [cute_spritebatch.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-345) · [LMX adapter: image.lm2:73550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73550) · [cute_spritebatch.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-347) · [LMX adapter: image.lm2:73550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73550)
+  Источник: [cute_spritebatch.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-345) · [LMX adapter: image.lm2:73549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73549) · [cute_spritebatch.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-347) · [LMX adapter: image.lm2:73549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_a4cd6d1af5ae1d8f).
 
@@ -362,19 +362,19 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73593)
+- [`image.sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73592)
 
   Инициализирует набор хороших параметров по умолчанию. Пользователи по-прежнему должны установить четыре callback внутри `config`.
 
-  **Форма вызова [`spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73593):**
+  **Форма вызова [`spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73592):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
   ```
 
-  **Реализация в заголовке:** [cute_spritebatch.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-918) · [LMX adapter: image.lm2:73587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73587)
+  **Реализация в заголовке:** [cute_spritebatch.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-918) · [LMX adapter: image.lm2:73586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73586)
 
-  Источник: [cute_spritebatch.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-349) · [LMX adapter: image.lm2:73587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73587) · [cute_spritebatch.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-351) · [LMX adapter: image.lm2:73587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73587)
+  Источник: [cute_spritebatch.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-349) · [LMX adapter: image.lm2:73586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73586) · [cute_spritebatch.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-351) · [LMX adapter: image.lm2:73586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73586)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_ae053d8d071335f5).
 
@@ -398,12 +398,12 @@
           config :image.sprite\cute_spritebatch\spritebatch_config_t
           batch :image.sprite\cute_spritebatch\spritebatch_t
           sprite :image.sprite\cute_spritebatch\spritebatch_sprite_t
-          SpritebatchNative.Counters: state
-          Standard\memset(@sprite 0 sizeof(sprite))
-          Standard\memset(@state 0 sizeof(state))
+          bundles_extra_cute_spritebatch.Counters: state
+          standard.memset(@sprite 0 sizeof(sprite))
+          standard.memset(@state 0 sizeof(state))
           image.sprite\cute_spritebatch\spritebatch_set_default_config(@config)
-          SpritebatchNative.configureCallbacks(@config)
-          Standard\assert(image.sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
+          bundles_extra_cute_spritebatch.configureCallbacks(@config)
+          standard.assert(image.sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
           sprite\image_id := 7
           sprite\w := 2
           sprite\h := 2
@@ -412,10 +412,10 @@
               image.sprite\cute_spritebatch\spritebatch_push(@batch sprite)
               i += 1
           image.sprite\cute_spritebatch\spritebatch_flush(@batch)
-          Standard\assert(state\submitted = 3 && state\created = 1)
+          standard.assert(state\submitted = 3 && state\created = 1)
           image.sprite\cute_spritebatch\spritebatch_term(@batch)
-          Standard\assert(state\freed = 1)
-          Standard\puts("sprites submitted = 3; textures created/freed = 1/1")
+          standard.assert(state\freed = 1)
+          standard.puts("sprites submitted = 3; textures created/freed = 1/1")
           return: 0
   ```
 
@@ -423,17 +423,17 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spritebatch_reuse.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spritebatch_reuse.lm3&lang=ru&ref=main#line-1)
 
-- [`image.sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L73634)
+- [`image.sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L73633)
 
-  **Форма вызова [`spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L73634):**
+  **Форма вызова [`spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L73633):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_term(input_sb)
   ```
 
-  **Реализация в заголовке:** [cute_spritebatch.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-878) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73621)
+  **Реализация в заголовке:** [cute_spritebatch.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-878) · [LMX adapter: image.lm2:73620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73620)
 
-  Источник: [cute_spritebatch.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-280) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73621)
+  Источник: [cute_spritebatch.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-280) · [LMX adapter: image.lm2:73620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_5465e17ef7c86d30).
 
@@ -441,11 +441,11 @@
 
   [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
-- [`image.sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73641)
+- [`image.sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73640)
 
   Увеличивает внутренние timestamp всех texture для использования в `spritebatch_defrag`.
 
-  **Форма вызова [`spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73641):**
+  **Форма вызова [`spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73640):**
 
   ```lm2
   image.sprite\cute_spritebatch\spritebatch_tick(input_sb)
@@ -464,9 +464,9 @@
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-  **Реализация в заголовке:** [cute_spritebatch.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1300) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73621)
+  **Реализация в заголовке:** [cute_spritebatch.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1300) · [LMX adapter: image.lm2:73620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73620)
 
-  Источник: [cute_spritebatch.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-256) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73621) · [cute_spritebatch.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-257) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73621)
+  Источник: [cute_spritebatch.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-256) · [LMX adapter: image.lm2:73620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73620) · [cute_spritebatch.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-257) · [LMX adapter: image.lm2:73620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_14dc1957bc8d46f2).
 

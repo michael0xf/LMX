@@ -97,15 +97,15 @@ __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`c99_vsnprintf`](../db.lm2#L17634):**
+**Форма вызова [`c99_vsnprintf`](../db.lm2#L17633):**
 
 ```lm2
 db.redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 ```
 
-**Реализация в заголовке:** [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=ru#line-26) · [LMX adapter: db.lm2:17623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17623)
+**Реализация в заголовке:** [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=ru#line-26) · [LMX adapter: db.lm2:17622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17622)
 
-Источник: [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=ru#line-26) · [LMX adapter: db.lm2:17623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17623)
+Источник: [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=ru#line-26) · [LMX adapter: db.lm2:17622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17622)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -131,7 +131,7 @@ static int dictAdd ( dict * ht , void * key , void * val )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dictAdd`](../db.lm2#L17697):**
+**Форма вызова [`dictAdd`](../db.lm2#L17696):**
 
 ```lm2
 db.redis\hiredis\dictAdd(input_ht input_key input_val)
@@ -139,7 +139,7 @@ db.redis\hiredis\dictAdd(input_ht input_key input_val)
 
 **Реализация C:** [dict.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-141)
 
-Источник: [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-140) · [dict.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-117) · [LMX adapter: db.lm2:17688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17688) · [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-140)
+Источник: [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-140) · [dict.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-117) · [LMX adapter: db.lm2:17687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17687) · [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-140)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -164,7 +164,7 @@ static dict * dictCreate ( dictType * type , void * privDataPtr )
 
 **Нативный результат:** `dict *`.
 
-**Форма вызова [`dictCreate`](../db.lm2#L17659):**
+**Форма вызова [`dictCreate`](../db.lm2#L17658):**
 
 ```lm2
 db.redis\hiredis\dictCreate(input_type input_privDataPtr)
@@ -172,7 +172,7 @@ db.redis\hiredis\dictCreate(input_type input_privDataPtr)
 
 **Реализация C:** [dict.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-74)
 
-Источник: [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-73) · [dict.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-115) · [LMX adapter: db.lm2:17650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17650) · [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-73)
+Источник: [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-73) · [dict.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-115) · [LMX adapter: db.lm2:17649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17649) · [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-73)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -197,7 +197,7 @@ static int dictDelete ( dict * ht , const void * key )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dictDelete`](../db.lm2#L17672):**
+**Форма вызова [`dictDelete`](../db.lm2#L17671):**
 
 ```lm2
 db.redis\hiredis\dictDelete(input_ht input_key)
@@ -205,7 +205,7 @@ db.redis\hiredis\dictDelete(input_ht input_key)
 
 **Реализация C:** [dict.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-194)
 
-Источник: [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-193) · [dict.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-119) · [LMX adapter: db.lm2:17664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17664) · [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-193)
+Источник: [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-193) · [dict.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-119) · [LMX adapter: db.lm2:17663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17663) · [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-193)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -230,7 +230,7 @@ static int dictExpand ( dict * ht , unsigned long size )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dictExpand`](../db.lm2#L17719):**
+**Форма вызова [`dictExpand`](../db.lm2#L17718):**
 
 ```lm2
 db.redis\hiredis\dictExpand(input_ht input_size)
@@ -238,7 +238,7 @@ db.redis\hiredis\dictExpand(input_ht input_size)
 
 **Реализация C:** [dict.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-92)
 
-Источник: [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-91) · [dict.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-116) · [LMX adapter: db.lm2:17711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17711) · [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-91)
+Источник: [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-91) · [dict.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-116) · [LMX adapter: db.lm2:17710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17710) · [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-91)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -261,7 +261,7 @@ static dictEntry * dictFind ( dict * ht , const void * key )
 
 **Нативный результат:** `dictEntry *`.
 
-**Форма вызова [`dictFind`](../db.lm2#L17683):**
+**Форма вызова [`dictFind`](../db.lm2#L17682):**
 
 ```lm2
 db.redis\hiredis\dictFind(input_ht input_key)
@@ -269,7 +269,7 @@ db.redis\hiredis\dictFind(input_ht input_key)
 
 **Реализация C:** [dict.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-255)
 
-Источник: [dict.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-121) · [LMX adapter: db.lm2:17676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17676)
+Источник: [dict.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-121) · [LMX adapter: db.lm2:17675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17675)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -294,7 +294,7 @@ static unsigned int dictGenHashFunction ( const unsigned char * buf , int len )
 
 **Нативный результат:** `unsigned int`.
 
-**Форма вызова [`dictGenHashFunction`](../db.lm2#L17363):**
+**Форма вызова [`dictGenHashFunction`](../db.lm2#L17362):**
 
 ```lm2
 db.redis\hiredis\dictGenHashFunction(input_buf input_len)
@@ -322,7 +322,7 @@ matches :int (observed = expected)
 
 **Реализация C:** [dict.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-54)
 
-Источник: [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-113) · [LMX adapter: db.lm2:17355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17355) · [dict.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-114) · [LMX adapter: db.lm2:17355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17355) · [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-113) · [LMX adapter: db.lm2:17355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17355)
+Источник: [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-113) · [LMX adapter: db.lm2:17354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17354) · [dict.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-114) · [LMX adapter: db.lm2:17354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17354) · [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-113) · [LMX adapter: db.lm2:17354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17354)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -343,7 +343,7 @@ static void dictInitIterator ( dictIterator * iter , dict * ht )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dictInitIterator`](../db.lm2#L17645):**
+**Форма вызова [`dictInitIterator`](../db.lm2#L17644):**
 
 ```lm2
 db.redis\hiredis\dictInitIterator(input_iter input_ht)
@@ -351,7 +351,7 @@ db.redis\hiredis\dictInitIterator(input_iter input_ht)
 
 **Реализация C:** [dict.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-270)
 
-Источник: [dict.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-122) · [LMX adapter: db.lm2:17639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17639)
+Источник: [dict.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-122) · [LMX adapter: db.lm2:17638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17638)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -373,7 +373,7 @@ static dictEntry * dictNext ( dictIterator * iter )
 
 **Нативный результат:** `dictEntry *`.
 
-**Форма вызова [`dictNext`](../db.lm2#L19285):**
+**Форма вызова [`dictNext`](../db.lm2#L19284):**
 
 ```lm2
 db.redis\hiredis\dictNext(input_iter)
@@ -381,7 +381,7 @@ db.redis\hiredis\dictNext(input_iter)
 
 **Реализация C:** [dict.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-277)
 
-Источник: [dict.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-123) · [LMX adapter: db.lm2:19280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19280)
+Источник: [dict.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-123) · [LMX adapter: db.lm2:19279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19279)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -403,7 +403,7 @@ static void dictRelease ( dict * ht )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dictRelease`](../db.lm2#L19275):**
+**Форма вызова [`dictRelease`](../db.lm2#L19274):**
 
 ```lm2
 db.redis\hiredis\dictRelease(input_ht)
@@ -411,7 +411,7 @@ db.redis\hiredis\dictRelease(input_ht)
 
 **Реализация C:** [dict.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-250)
 
-Источник: [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-249) · [dict.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-120) · [LMX adapter: db.lm2:19270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19270) · [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-249)
+Источник: [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-249) · [dict.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-120) · [LMX adapter: db.lm2:19269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19269) · [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-249)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -437,7 +437,7 @@ static int dictReplace ( dict * ht , void * key , void * val )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dictReplace`](../db.lm2#L17706):**
+**Форма вызова [`dictReplace`](../db.lm2#L17705):**
 
 ```lm2
 db.redis\hiredis\dictReplace(input_ht input_key input_val)
@@ -445,7 +445,7 @@ db.redis\hiredis\dictReplace(input_ht input_key input_val)
 
 **Реализация C:** [dict.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-169)
 
-Источник: [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-165) · [dict.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-118) · [LMX adapter: db.lm2:17688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17688) · [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-165)
+Источник: [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-165) · [dict.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=ru#line-118) · [LMX adapter: db.lm2:17687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17687) · [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-165)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -471,13 +471,13 @@ ffc_result ffc_from_chars_double ( const char * start , const char * end , doubl
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_from_chars_double`](../db.lm2#L17161):**
+**Форма вызова [`ffc_from_chars_double`](../db.lm2#L17160):**
 
 ```lm2
 db.redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 ```
 
-Источник: [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-239) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17151) · [ffc.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-254) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17151) · [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-239) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17151)
+Источник: [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-239) · [LMX adapter: db.lm2:17150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17150) · [ffc.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-254) · [LMX adapter: db.lm2:17150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17150) · [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-239) · [LMX adapter: db.lm2:17150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17150)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -502,15 +502,15 @@ ffc_result ffc_from_chars_double_options ( const char * start , const char * end
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_from_chars_double_options`](../db.lm2#L17176):**
+**Форма вызова [`ffc_from_chars_double_options`](../db.lm2#L17175):**
 
 ```lm2
 db.redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
 ```
 
-**Реализация в заголовке:** [ffc.h:3252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3252) · [LMX adapter: db.lm2:17166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17166)
+**Реализация в заголовке:** [ffc.h:3252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3252) · [LMX adapter: db.lm2:17165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17165)
 
-Источник: [ffc.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-255) · [LMX adapter: db.lm2:17166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17166)
+Источник: [ffc.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-255) · [LMX adapter: db.lm2:17165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17165)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -534,7 +534,7 @@ ffc_result ffc_from_chars_float ( const char * start , const char * end , float 
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_from_chars_float`](../db.lm2#L17202):**
+**Форма вызова [`ffc_from_chars_float`](../db.lm2#L17201):**
 
 ```lm2
 db.redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
@@ -557,7 +557,7 @@ ReadFfcFromCharsFloat:
 
 При вызове `run` получим значение типа `ffc_result`. Его можно передать следующему методу с таким же типом входа.
 
-Источник: [ffc.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-263) · [LMX adapter: db.lm2:17194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17194)
+Источник: [ffc.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-263) · [LMX adapter: db.lm2:17193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17193)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -582,15 +582,15 @@ ffc_result ffc_from_chars_float_options ( const char * start , const char * end 
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_from_chars_float_options`](../db.lm2#L17217):**
+**Форма вызова [`ffc_from_chars_float_options`](../db.lm2#L17216):**
 
 ```lm2
 db.redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
 ```
 
-**Реализация в заголовке:** [ffc.h:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3278) · [LMX adapter: db.lm2:17207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17207)
+**Реализация в заголовке:** [ffc.h:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3278) · [LMX adapter: db.lm2:17206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17206)
 
-Источник: [ffc.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-264) · [LMX adapter: db.lm2:17207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17207)
+Источник: [ffc.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-264) · [LMX adapter: db.lm2:17206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17206)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -614,15 +614,15 @@ ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_double`](../db.lm2#L18764):**
+**Форма вызова [`ffc_parse_double`](../db.lm2#L18763):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_double(input_len input_input input_out)
 ```
 
-**Реализация в заголовке:** [ffc.h:3265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3265) · [LMX adapter: db.lm2:18755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18755)
+**Реализация в заголовке:** [ffc.h:3265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3265) · [LMX adapter: db.lm2:18754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18754)
 
-Источник: [ffc.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-211) · [LMX adapter: db.lm2:18755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18755)
+Источник: [ffc.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-211) · [LMX adapter: db.lm2:18754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18754)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -648,15 +648,15 @@ double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome *
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`ffc_parse_double_simple`](../db.lm2#L18780):**
+**Форма вызова [`ffc_parse_double_simple`](../db.lm2#L18779):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
 ```
 
-**Реализация в заголовке:** [ffc.h:3269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3269) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18769)
+**Реализация в заголовке:** [ffc.h:3269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3269) · [LMX adapter: db.lm2:18768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18768)
 
-Источник: [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-206) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18769) · [ffc.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-210) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18769) · [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-206) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18769)
+Источник: [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-206) · [LMX adapter: db.lm2:18768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18768) · [ffc.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-210) · [LMX adapter: db.lm2:18768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18768) · [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-206) · [LMX adapter: db.lm2:18768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18768)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -680,15 +680,15 @@ ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_float`](../db.lm2#L18809):**
+**Форма вызова [`ffc_parse_float`](../db.lm2#L18808):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_float(input_len input_s input_out)
 ```
 
-**Реализация в заголовке:** [ffc.h:3288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3288) · [LMX adapter: db.lm2:18800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18800)
+**Реализация в заголовке:** [ffc.h:3288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3288) · [LMX adapter: db.lm2:18799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18799)
 
-Источник: [ffc.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-262) · [LMX adapter: db.lm2:18800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18800)
+Источник: [ffc.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-262) · [LMX adapter: db.lm2:18799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18799)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -714,15 +714,15 @@ float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outco
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`ffc_parse_float_simple`](../db.lm2#L18795):**
+**Форма вызова [`ffc_parse_float_simple`](../db.lm2#L18794):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
 ```
 
-**Реализация в заголовке:** [ffc.h:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3292) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18784)
+**Реализация в заголовке:** [ffc.h:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3292) · [LMX adapter: db.lm2:18783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18783)
 
-Источник: [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-257) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18784) · [ffc.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-261) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18784) · [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-257) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18784)
+Источник: [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-257) · [LMX adapter: db.lm2:18783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18783) · [ffc.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-261) · [LMX adapter: db.lm2:18783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18783) · [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-257) · [LMX adapter: db.lm2:18783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18783)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -747,15 +747,15 @@ ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t 
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_i32`](../db.lm2#L18702):**
+**Форма вызова [`ffc_parse_i32`](../db.lm2#L18701):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
 ```
 
-**Реализация в заголовке:** [ffc.h:3315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3315) · [LMX adapter: db.lm2:18691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18691)
+**Реализация в заголовке:** [ffc.h:3315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3315) · [LMX adapter: db.lm2:18690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18690)
 
-Источник: [ffc.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-268) · [LMX adapter: db.lm2:18691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18691)
+Источник: [ffc.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-268) · [LMX adapter: db.lm2:18690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18690)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -780,15 +780,15 @@ int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`ffc_parse_i32_simple`](../db.lm2#L18639):**
+**Форма вызова [`ffc_parse_i32_simple`](../db.lm2#L18638):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
 ```
 
-**Реализация в заголовке:** [ffc.h:3346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3346) · [LMX adapter: db.lm2:18628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18628)
+**Реализация в заголовке:** [ffc.h:3346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3346) · [LMX adapter: db.lm2:18627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18627)
 
-Источник: [ffc.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-277) · [LMX adapter: db.lm2:18628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18628)
+Источник: [ffc.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-277) · [LMX adapter: db.lm2:18627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18627)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -813,15 +813,15 @@ ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t 
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_i64`](../db.lm2#L18718):**
+**Форма вызова [`ffc_parse_i64`](../db.lm2#L18717):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 ```
 
-**Реализация в заголовке:** [ffc.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3301) · [LMX adapter: db.lm2:18707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18707)
+**Реализация в заголовке:** [ffc.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3301) · [LMX adapter: db.lm2:18706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18706)
 
-Источник: [ffc.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-266) · [LMX adapter: db.lm2:18707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18707)
+Источник: [ffc.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-266) · [LMX adapter: db.lm2:18706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18706)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -848,15 +848,15 @@ int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_
 
 **Нативный результат:** `int64_t`.
 
-**Форма вызова [`ffc_parse_i64_simple`](../db.lm2#L18656):**
+**Форма вызова [`ffc_parse_i64_simple`](../db.lm2#L18655):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
 ```
 
-**Реализация в заголовке:** [ffc.h:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3330) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18643)
+**Реализация в заголовке:** [ffc.h:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3330) · [LMX adapter: db.lm2:18642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18642)
 
-Источник: [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-271) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18643) · [ffc.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-275) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18643) · [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-271) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18643)
+Источник: [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-271) · [LMX adapter: db.lm2:18642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18642) · [ffc.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-275) · [LMX adapter: db.lm2:18642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18642) · [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-271) · [LMX adapter: db.lm2:18642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18642)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -880,7 +880,7 @@ ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_j
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_json_number`](../db.lm2#L17189):**
+**Форма вызова [`ffc_parse_json_number`](../db.lm2#L17188):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
@@ -903,9 +903,9 @@ ReadFfcParseJsonNumber:
 
 При вызове `run` получим значение типа `ffc_result`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [ffc.h:3363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3363) · [LMX adapter: db.lm2:17181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17181)
+**Реализация в заголовке:** [ffc.h:3363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3363) · [LMX adapter: db.lm2:17180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17180)
 
-Источник: [ffc.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-304) · [LMX adapter: db.lm2:17181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17181)
+Источник: [ffc.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-304) · [LMX adapter: db.lm2:17180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17180)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -927,15 +927,15 @@ ffc_parse_options ffc_parse_options_default ( void )
 
 **Нативный результат:** `ffc_parse_options`.
 
-**Форма вызова [`ffc_parse_options_default`](../db.lm2#L18827):**
+**Форма вызова [`ffc_parse_options_default`](../db.lm2#L18826):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_options_default()
 ```
 
-**Реализация в заголовке:** [ffc.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-1226) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18821)
+**Реализация в заголовке:** [ffc.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-1226) · [LMX adapter: db.lm2:18820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18820)
 
-Источник: [ffc.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-1224) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18821) · [ffc.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-185) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18821)
+Источник: [ffc.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-1224) · [LMX adapter: db.lm2:18820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18820) · [ffc.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-185) · [LMX adapter: db.lm2:18820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18820)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -960,15 +960,15 @@ ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_u32`](../db.lm2#L18734):**
+**Форма вызова [`ffc_parse_u32`](../db.lm2#L18733):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
 ```
 
-**Реализация в заголовке:** [ffc.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3322) · [LMX adapter: db.lm2:18723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18723)
+**Реализация в заголовке:** [ffc.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3322) · [LMX adapter: db.lm2:18722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18722)
 
-Источник: [ffc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-269) · [LMX adapter: db.lm2:18723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18723)
+Источник: [ffc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-269) · [LMX adapter: db.lm2:18722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18722)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -993,15 +993,15 @@ uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`ffc_parse_u32_simple`](../db.lm2#L18671):**
+**Форма вызова [`ffc_parse_u32_simple`](../db.lm2#L18670):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
 ```
 
-**Реализация в заголовке:** [ffc.h:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3354) · [LMX adapter: db.lm2:18660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18660)
+**Реализация в заголовке:** [ffc.h:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3354) · [LMX adapter: db.lm2:18659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18659)
 
-Источник: [ffc.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-278) · [LMX adapter: db.lm2:18660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18660)
+Источник: [ffc.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-278) · [LMX adapter: db.lm2:18659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18659)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1026,15 +1026,15 @@ ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t
 
 **Нативный результат:** `ffc_result`.
 
-**Форма вызова [`ffc_parse_u64`](../db.lm2#L18750):**
+**Форма вызова [`ffc_parse_u64`](../db.lm2#L18749):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
 ```
 
-**Реализация в заголовке:** [ffc.h:3308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3308) · [LMX adapter: db.lm2:18739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18739)
+**Реализация в заголовке:** [ffc.h:3308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3308) · [LMX adapter: db.lm2:18738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18738)
 
-Источник: [ffc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-267) · [LMX adapter: db.lm2:18739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18739)
+Источник: [ffc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-267) · [LMX adapter: db.lm2:18738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18738)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1059,15 +1059,15 @@ uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`ffc_parse_u64_simple`](../db.lm2#L18686):**
+**Форма вызова [`ffc_parse_u64_simple`](../db.lm2#L18685):**
 
 ```lm2
 db.redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
 ```
 
-**Реализация в заголовке:** [ffc.h:3338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3338) · [LMX adapter: db.lm2:18675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18675)
+**Реализация в заголовке:** [ffc.h:3338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-3338) · [LMX adapter: db.lm2:18674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18674)
 
-Источник: [ffc.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-276) · [LMX adapter: db.lm2:18675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18675)
+Источник: [ffc.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=ru#line-276) · [LMX adapter: db.lm2:18674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18674)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1089,15 +1089,15 @@ static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`freeRedisRunLoop`](../db.lm2#L19234):**
+**Форма вызова [`freeRedisRunLoop`](../db.lm2#L19233):**
 
 ```lm2
 db.redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 ```
 
-**Реализация в заголовке:** [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-48) · [LMX adapter: db.lm2:19229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19229)
+**Реализация в заголовке:** [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-48) · [LMX adapter: db.lm2:19228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19228)
 
-Источник: [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-48) · [LMX adapter: db.lm2:19229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19229)
+Источник: [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-48) · [LMX adapter: db.lm2:19228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19228)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1139,7 +1139,7 @@ free(argv);
 
 Укажите адрес и порт Redis либо сокет Unix. По умолчанию используется 127.0.0.1:6379. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`freeReplyObject`](../db.lm2#L19165):**
+**Форма вызова [`freeReplyObject`](../db.lm2#L19164):**
 
 ```lm2
 db.redis\hiredis\freeReplyObject(input_reply)
@@ -1154,7 +1154,7 @@ db.redis\hiredis\freeReplyObject(input_reply)
 
 **Реализация C:** [hiredis.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-91)
 
-Источник: [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-136) · [LMX adapter: db.lm2:19160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19160) · [hiredis.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-137) · [LMX adapter: db.lm2:19160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19160) · [example.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-47) · [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-136) · [LMX adapter: db.lm2:19160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19160)
+Источник: [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-136) · [LMX adapter: db.lm2:19159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19159) · [hiredis.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-137) · [LMX adapter: db.lm2:19159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19159) · [example.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-47) · [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-136) · [LMX adapter: db.lm2:19159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19159)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1177,7 +1177,7 @@ void * hi_calloc ( size_t nmemb , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`hi_calloc`](../db.lm2#L19623):**
+**Форма вызова [`hi_calloc`](../db.lm2#L19622):**
 
 ```lm2
 db.redis\hiredis\hi_calloc(input_nmemb input_size)
@@ -1185,9 +1185,9 @@ db.redis\hiredis\hi_calloc(input_nmemb input_size)
 
 **Реализация C:** [alloc.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-70)
 
-**Реализация в заголовке:** [alloc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-62) · [LMX adapter: db.lm2:19617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19617)
+**Реализация в заголовке:** [alloc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-62) · [LMX adapter: db.lm2:19616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19616)
 
-Источник: [alloc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-85) · [LMX adapter: db.lm2:19617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19617)
+Источник: [alloc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-85) · [LMX adapter: db.lm2:19616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19616)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1207,7 +1207,7 @@ void hi_free ( void * ptr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`hi_free`](../db.lm2#L19151):**
+**Форма вызова [`hi_free`](../db.lm2#L19150):**
 
 ```lm2
 db.redis\hiredis\hi_free(input_ptr)
@@ -1215,9 +1215,9 @@ db.redis\hiredis\hi_free(input_ptr)
 
 **Реализация C:** [alloc.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-86)
 
-**Реализация в заголовке:** [alloc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-78) · [LMX adapter: db.lm2:19147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19147)
+**Реализация в заголовке:** [alloc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-78) · [LMX adapter: db.lm2:19146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19146)
 
-Источник: [alloc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-88) · [LMX adapter: db.lm2:19147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19147)
+Источник: [alloc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-88) · [LMX adapter: db.lm2:19146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19146)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1239,7 +1239,7 @@ void * hi_malloc ( size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`hi_malloc`](../db.lm2#L19632):**
+**Форма вызова [`hi_malloc`](../db.lm2#L19631):**
 
 ```lm2
 db.redis\hiredis\hi_malloc(input_size)
@@ -1247,9 +1247,9 @@ db.redis\hiredis\hi_malloc(input_size)
 
 **Реализация C:** [alloc.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-66)
 
-**Реализация в заголовке:** [alloc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-58) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19627)
+**Реализация в заголовке:** [alloc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-58) · [LMX adapter: db.lm2:19626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19626)
 
-Источник: [alloc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-84) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19627)
+Источник: [alloc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-84) · [LMX adapter: db.lm2:19626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19626)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1272,7 +1272,7 @@ void * hi_realloc ( void * ptr , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`hi_realloc`](../db.lm2#L17515):**
+**Форма вызова [`hi_realloc`](../db.lm2#L17514):**
 
 ```lm2
 db.redis\hiredis\hi_realloc(input_ptr input_size)
@@ -1280,9 +1280,9 @@ db.redis\hiredis\hi_realloc(input_ptr input_size)
 
 **Реализация C:** [alloc.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-78)
 
-**Реализация в заголовке:** [alloc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-70) · [LMX adapter: db.lm2:17508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17508)
+**Реализация в заголовке:** [alloc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-70) · [LMX adapter: db.lm2:17507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17507)
 
-Источник: [alloc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-86) · [LMX adapter: db.lm2:17508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17508)
+Источник: [alloc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-86) · [LMX adapter: db.lm2:17507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17507)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1304,7 +1304,7 @@ char * hi_strdup ( const char * str )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`hi_strdup`](../db.lm2#L16872):**
+**Форма вызова [`hi_strdup`](../db.lm2#L16871):**
 
 ```lm2
 db.redis\hiredis\hi_strdup(input_str)
@@ -1312,9 +1312,9 @@ db.redis\hiredis\hi_strdup(input_str)
 
 **Реализация C:** [alloc.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-82)
 
-**Реализация в заголовке:** [alloc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-74) · [LMX adapter: db.lm2:16867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16867)
+**Реализация в заголовке:** [alloc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-74) · [LMX adapter: db.lm2:16866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16866)
 
-Источник: [alloc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-87) · [LMX adapter: db.lm2:16867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16867)
+Источник: [alloc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-87) · [LMX adapter: db.lm2:16866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16866)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1334,7 +1334,7 @@ void hiredisResetAllocators ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`hiredisResetAllocators`](../db.lm2#L18867):**
+**Форма вызова [`hiredisResetAllocators`](../db.lm2#L18866):**
 
 ```lm2
 db.redis\hiredis\hiredisResetAllocators()
@@ -1342,7 +1342,7 @@ db.redis\hiredis\hiredisResetAllocators()
 
 **Реализация C:** [alloc.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-54)
 
-Источник: [alloc.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-53) · [alloc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-51) · [LMX adapter: db.lm2:18862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18862)
+Источник: [alloc.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-53) · [alloc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-51) · [LMX adapter: db.lm2:18861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18861)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1366,7 +1366,7 @@ hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
 
 **Нативный результат:** `hiredisAllocFuncs`.
 
-**Форма вызова [`hiredisSetAllocators`](../db.lm2#L19305):**
+**Форма вызова [`hiredisSetAllocators`](../db.lm2#L19304):**
 
 ```lm2
 db.redis\hiredis\hiredisSetAllocators(input_ha)
@@ -1389,7 +1389,7 @@ ReadHiredisSetAllocators:
 
 **Реализация C:** [alloc.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-45)
 
-Источник: [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-44) · [alloc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-50) · [LMX adapter: db.lm2:19299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19299) · [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-44)
+Источник: [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-44) · [alloc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=ru#line-50) · [LMX adapter: db.lm2:19298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19298) · [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=ru#line-44)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1409,15 +1409,15 @@ static void on_handle_close ( uv_handle_t * handle )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`on_handle_close`](../db.lm2#L19529):**
+**Форма вызова [`on_handle_close`](../db.lm2#L19528):**
 
 ```lm2
 db.redis\hiredis\on_handle_close(input_handle)
 ```
 
-**Реализация в заголовке:** [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-91) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19525)
+**Реализация в заголовке:** [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-91) · [LMX adapter: db.lm2:19524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19524)
 
-Источник: [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-91) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19525)
+Источник: [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-91) · [LMX adapter: db.lm2:19524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19524)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1437,15 +1437,15 @@ static void on_timer_close ( uv_handle_t * handle )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`on_timer_close`](../db.lm2#L19534):**
+**Форма вызова [`on_timer_close`](../db.lm2#L19533):**
 
 ```lm2
 db.redis\hiredis\on_timer_close(input_handle)
 ```
 
-**Реализация в заголовке:** [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-81) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19525)
+**Реализация в заголовке:** [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-81) · [LMX adapter: db.lm2:19524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19524)
 
-Источник: [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-81) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19525)
+Источник: [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-81) · [LMX adapter: db.lm2:19524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19524)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1465,15 +1465,15 @@ static void redisAeAddRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAeAddRead`](../db.lm2#L18938):**
+**Форма вызова [`redisAeAddRead`](../db.lm2#L18937):**
 
 ```lm2
 db.redis\hiredis\redisAeAddRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-59) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-59) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-59) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-59) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1493,15 +1493,15 @@ static void redisAeAddWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAeAddWrite`](../db.lm2#L18943):**
+**Форма вызова [`redisAeAddWrite`](../db.lm2#L18942):**
 
 ```lm2
 db.redis\hiredis\redisAeAddWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-77) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-77) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-77) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-77) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1524,15 +1524,15 @@ static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisAeAttach`](../db.lm2#L17618):**
+**Форма вызова [`redisAeAttach`](../db.lm2#L17617):**
 
 ```lm2
 db.redis\hiredis\redisAeAttach(input_loop input_ac)
 ```
 
-**Реализация в заголовке:** [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-102) · [LMX adapter: db.lm2:17611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17611)
+**Реализация в заголовке:** [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-102) · [LMX adapter: db.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17610)
 
-Источник: [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-102) · [LMX adapter: db.lm2:17611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17611)
+Источник: [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-102) · [LMX adapter: db.lm2:17610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17610)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1552,15 +1552,15 @@ static void redisAeCleanup ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAeCleanup`](../db.lm2#L18948):**
+**Форма вызова [`redisAeCleanup`](../db.lm2#L18947):**
 
 ```lm2
 db.redis\hiredis\redisAeCleanup(input_privdata)
 ```
 
-**Реализация в заголовке:** [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-95) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-95) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-95) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-95) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1580,15 +1580,15 @@ static void redisAeDelRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAeDelRead`](../db.lm2#L18953):**
+**Форма вызова [`redisAeDelRead`](../db.lm2#L18952):**
 
 ```lm2
 db.redis\hiredis\redisAeDelRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1608,15 +1608,15 @@ static void redisAeDelWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAeDelWrite`](../db.lm2#L18958):**
+**Форма вызова [`redisAeDelWrite`](../db.lm2#L18957):**
 
 ```lm2
 db.redis\hiredis\redisAeDelWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-86) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-86) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-86) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-86) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1639,15 +1639,15 @@ static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAeReadEvent`](../db.lm2#L17598):**
+**Форма вызова [`redisAeReadEvent`](../db.lm2#L17597):**
 
 ```lm2
 db.redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
 ```
 
-**Реализация в заголовке:** [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-45) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17588)
+**Реализация в заголовке:** [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-45) · [LMX adapter: db.lm2:17587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17587)
 
-Источник: [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-45) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17588)
+Источник: [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-45) · [LMX adapter: db.lm2:17587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17587)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1670,15 +1670,15 @@ static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , in
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAeWriteEvent`](../db.lm2#L17606):**
+**Форма вызова [`redisAeWriteEvent`](../db.lm2#L17605):**
 
 ```lm2
 db.redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
 ```
 
-**Реализация в заголовке:** [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-52) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17588)
+**Реализация в заголовке:** [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-52) · [LMX adapter: db.lm2:17587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17587)
 
-Источник: [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-52) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17588)
+Источник: [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=ru#line-52) · [LMX adapter: db.lm2:17587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17587)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1733,7 +1733,7 @@ int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisAppendCommandArgv`](../db.lm2#L18076):**
+**Форма вызова [`redisAppendCommandArgv`](../db.lm2#L18075):**
 
 ```lm2
 db.redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -1761,7 +1761,7 @@ db.redis\hiredis\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengt
 
 **Реализация C:** [hiredis.c:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1170)
 
-Источник: [hiredis.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-348) · [LMX adapter: db.lm2:18065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18065)
+Источник: [hiredis.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-348) · [LMX adapter: db.lm2:18064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18064)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1787,7 +1787,7 @@ int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t l
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisAppendFormattedCommand`](../db.lm2#L17989):**
+**Форма вызова [`redisAppendFormattedCommand`](../db.lm2#L17988):**
 
 ```lm2
 db.redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
@@ -1795,7 +1795,7 @@ db.redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
 
 **Реализация C:** [hiredis.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1129)
 
-Источник: [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-340) · [LMX adapter: db.lm2:17978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17978) · [hiredis.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-342) · [LMX adapter: db.lm2:17978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17978) · [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-340) · [LMX adapter: db.lm2:17978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17978)
+Источник: [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-340) · [LMX adapter: db.lm2:17977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17977) · [hiredis.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-342) · [LMX adapter: db.lm2:17977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17977) · [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-340) · [LMX adapter: db.lm2:17977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17977)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1874,7 +1874,7 @@ int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisAsyncCommandArgv`](../db.lm2#L17840):**
+**Форма вызова [`redisAsyncCommandArgv`](../db.lm2#L17839):**
 
 ```lm2
 db.redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
@@ -1882,7 +1882,7 @@ db.redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_ar
 
 **Реализация C:** [async.c:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-994)
 
-Источник: [async.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-145) · [LMX adapter: db.lm2:17825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17825)
+Источник: [async.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-145) · [LMX adapter: db.lm2:17824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17824)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -1925,7 +1925,7 @@ int main (int argc, char **argv) {
 
 Пример обращается к Redis на 127.0.0.1:6379. Последний аргумент задаёт значение команды SET. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisAsyncConnect`](../db.lm2#L17242):**
+**Форма вызова [`redisAsyncConnect`](../db.lm2#L17241):**
 
 ```lm2
 db.redis\hiredis\redisAsyncConnect(input_ip input_port)
@@ -1933,7 +1933,7 @@ db.redis\hiredis\redisAsyncConnect(input_ip input_port)
 
 **Реализация C:** [async.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-201)
 
-Источник: [async.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-120) · [LMX adapter: db.lm2:17235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17235) · [example-poll.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-45)
+Источник: [async.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-120) · [LMX adapter: db.lm2:17234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17234) · [example-poll.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-45)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1957,7 +1957,7 @@ redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const c
 
 **Нативный результат:** `redisAsyncContext *`.
 
-**Форма вызова [`redisAsyncConnectBind`](../db.lm2#L17275):**
+**Форма вызова [`redisAsyncConnectBind`](../db.lm2#L17274):**
 
 ```lm2
 db.redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
@@ -1965,7 +1965,7 @@ db.redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
 
 **Реализация C:** [async.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-207)
 
-Источник: [async.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-121) · [LMX adapter: db.lm2:17266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17266)
+Источник: [async.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-121) · [LMX adapter: db.lm2:17265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17265)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1989,7 +1989,7 @@ redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port 
 
 **Нативный результат:** `redisAsyncContext *`.
 
-**Форма вызова [`redisAsyncConnectBindWithReuse`](../db.lm2#L17282):**
+**Форма вызова [`redisAsyncConnectBindWithReuse`](../db.lm2#L17281):**
 
 ```lm2
 db.redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
@@ -1997,7 +1997,7 @@ db.redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source
 
 **Реализация C:** [async.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-215)
 
-Источник: [async.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-122) · [LMX adapter: db.lm2:17266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17266)
+Источник: [async.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-122) · [LMX adapter: db.lm2:17265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17265)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2019,7 +2019,7 @@ redisAsyncContext * redisAsyncConnectUnix ( const char * path )
 
 **Нативный результат:** `redisAsyncContext *`.
 
-**Форма вызова [`redisAsyncConnectUnix`](../db.lm2#L16849):**
+**Форма вызова [`redisAsyncConnectUnix`](../db.lm2#L16848):**
 
 ```lm2
 db.redis\hiredis\redisAsyncConnectUnix(input_path)
@@ -2027,7 +2027,7 @@ db.redis\hiredis\redisAsyncConnectUnix(input_path)
 
 **Реализация C:** [async.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-224)
 
-Источник: [async.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-124) · [LMX adapter: db.lm2:16844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16844)
+Источник: [async.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-124) · [LMX adapter: db.lm2:16843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16843)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2051,7 +2051,7 @@ redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options 
 
 **Нативный результат:** `redisAsyncContext *`.
 
-**Форма вызова [`redisAsyncConnectWithOptions`](../db.lm2#L19255):**
+**Форма вызова [`redisAsyncConnectWithOptions`](../db.lm2#L19254):**
 
 ```lm2
 db.redis\hiredis\redisAsyncConnectWithOptions(input_options)
@@ -2071,7 +2071,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [async.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-172)
 
-Источник: [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-118) · [LMX adapter: db.lm2:19248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19248) · [async.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-119) · [LMX adapter: db.lm2:19248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19248) · [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-118) · [LMX adapter: db.lm2:19248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19248)
+Источник: [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-118) · [LMX adapter: db.lm2:19247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19247) · [async.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-119) · [LMX adapter: db.lm2:19247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19247) · [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-118) · [LMX adapter: db.lm2:19247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19247)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2113,7 +2113,7 @@ void connectCallback(const redisAsyncContext *c, int status) {
 
 Пример обращается к Redis на 127.0.0.1:6379. Последний аргумент задаёт значение команды SET. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisAsyncDisconnect`](../db.lm2#L19350):**
+**Форма вызова [`redisAsyncDisconnect`](../db.lm2#L19349):**
 
 ```lm2
 db.redis\hiredis\redisAsyncDisconnect(input_ac)
@@ -2121,7 +2121,7 @@ db.redis\hiredis\redisAsyncDisconnect(input_ac)
 
 **Реализация C:** [async.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-460)
 
-Источник: [async.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-454) · [async.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-131) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342) · [example-poll.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-19)
+Источник: [async.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-454) · [async.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-131) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19341) · [example-poll.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-19)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2147,7 +2147,7 @@ int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisAsyncFormattedCommand`](../db.lm2#L17800):**
+**Форма вызова [`redisAsyncFormattedCommand`](../db.lm2#L17799):**
 
 ```lm2
 db.redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
@@ -2155,7 +2155,7 @@ db.redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata inp
 
 **Реализация C:** [async.c:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-1006)
 
-Источник: [async.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-146) · [LMX adapter: db.lm2:17787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17787)
+Источник: [async.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-146) · [LMX adapter: db.lm2:17786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17786)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2177,7 +2177,7 @@ void redisAsyncFree ( redisAsyncContext * ac )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncFree`](../db.lm2#L19358):**
+**Форма вызова [`redisAsyncFree`](../db.lm2#L19357):**
 
 ```lm2
 db.redis\hiredis\redisAsyncFree(input_ac)
@@ -2185,7 +2185,7 @@ db.redis\hiredis\redisAsyncFree(input_ac)
 
 **Реализация C:** [async.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-415)
 
-Источник: [async.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-411) · [async.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-132) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+Источник: [async.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-411) · [async.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-132) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19341)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2207,7 +2207,7 @@ void redisAsyncHandleRead ( redisAsyncContext * ac )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncHandleRead`](../db.lm2#L19364):**
+**Форма вызова [`redisAsyncHandleRead`](../db.lm2#L19363):**
 
 ```lm2
 db.redis\hiredis\redisAsyncHandleRead(input_ac)
@@ -2223,7 +2223,7 @@ db.redis\hiredis\redisAsyncHandleRead(input_ac)
 
 **Реализация C:** [async.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-724)
 
-Источник: [async.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-721) · [async.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-134) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342) · [async.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-135) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+Источник: [async.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-721) · [async.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-134) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19341) · [async.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-135) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19341)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2243,7 +2243,7 @@ void redisAsyncHandleTimeout ( redisAsyncContext * ac )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncHandleTimeout`](../db.lm2#L19369):**
+**Форма вызова [`redisAsyncHandleTimeout`](../db.lm2#L19368):**
 
 ```lm2
 db.redis\hiredis\redisAsyncHandleTimeout(input_ac)
@@ -2251,7 +2251,7 @@ db.redis\hiredis\redisAsyncHandleTimeout(input_ac)
 
 **Реализация C:** [async.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-776)
 
-Источник: [async.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-137) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+Источник: [async.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-137) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19341)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2271,7 +2271,7 @@ void redisAsyncHandleWrite ( redisAsyncContext * ac )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncHandleWrite`](../db.lm2#L19374):**
+**Форма вызова [`redisAsyncHandleWrite`](../db.lm2#L19373):**
 
 ```lm2
 db.redis\hiredis\redisAsyncHandleWrite(input_ac)
@@ -2279,7 +2279,7 @@ db.redis\hiredis\redisAsyncHandleWrite(input_ac)
 
 **Реализация C:** [async.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-759)
 
-Источник: [async.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-136) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+Источник: [async.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-136) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19341)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2299,7 +2299,7 @@ void redisAsyncRead ( redisAsyncContext * ac )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncRead`](../db.lm2#L19379):**
+**Форма вызова [`redisAsyncRead`](../db.lm2#L19378):**
 
 ```lm2
 db.redis\hiredis\redisAsyncRead(input_ac)
@@ -2307,7 +2307,7 @@ db.redis\hiredis\redisAsyncRead(input_ac)
 
 **Реализация C:** [async.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-709)
 
-Источник: [async.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-138) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+Источник: [async.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-138) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19341)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2350,7 +2350,7 @@ while (!exit_loop)
 
 Пример обращается к Redis на 127.0.0.1:6379. Последний аргумент задаёт значение команды SET. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisAsyncSetConnectCallback`](../db.lm2#L17852):**
+**Форма вызова [`redisAsyncSetConnectCallback`](../db.lm2#L17851):**
 
 ```lm2
 db.redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
@@ -2358,7 +2358,7 @@ db.redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
 
 **Реализация C:** [async.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-252)
 
-Источник: [async.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-125) · [LMX adapter: db.lm2:17845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17845) · [example-poll.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-53)
+Источник: [async.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-125) · [LMX adapter: db.lm2:17844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17844) · [example-poll.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-53)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2381,7 +2381,7 @@ int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallba
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisAsyncSetConnectCallbackNC`](../db.lm2#L17864):**
+**Форма вызова [`redisAsyncSetConnectCallbackNC`](../db.lm2#L17863):**
 
 ```lm2
 db.redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
@@ -2389,7 +2389,7 @@ db.redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
 
 **Реализация C:** [async.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-256)
 
-Источник: [async.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-126) · [LMX adapter: db.lm2:17857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17857)
+Источник: [async.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-126) · [LMX adapter: db.lm2:17856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17856)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2432,7 +2432,7 @@ return 0;
 
 Пример обращается к Redis на 127.0.0.1:6379. Последний аргумент задаёт значение команды SET. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisAsyncSetDisconnectCallback`](../db.lm2#L17876):**
+**Форма вызова [`redisAsyncSetDisconnectCallback`](../db.lm2#L17875):**
 
 ```lm2
 db.redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
@@ -2440,7 +2440,7 @@ db.redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
 
 **Реализация C:** [async.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-260)
 
-Источник: [async.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-127) · [LMX adapter: db.lm2:17869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17869) · [example-poll.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-54)
+Источник: [async.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-127) · [LMX adapter: db.lm2:17868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17868) · [example-poll.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-54)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2463,7 +2463,7 @@ redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsy
 
 **Нативный результат:** `redisAsyncPushFn *`.
 
-**Форма вызова [`redisAsyncSetPushCallback`](../db.lm2#L17782):**
+**Форма вызова [`redisAsyncSetPushCallback`](../db.lm2#L17781):**
 
 ```lm2
 db.redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
@@ -2471,7 +2471,7 @@ db.redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
 
 **Реализация C:** [async.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-1011)
 
-Источник: [async.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-129) · [LMX adapter: db.lm2:17775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17775)
+Источник: [async.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-129) · [LMX adapter: db.lm2:17774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17774)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2494,7 +2494,7 @@ int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisAsyncSetTimeout`](../db.lm2#L17925):**
+**Форма вызова [`redisAsyncSetTimeout`](../db.lm2#L17924):**
 
 ```lm2
 db.redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
@@ -2502,7 +2502,7 @@ db.redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
 
 **Реализация C:** [async.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-1017)
 
-Источник: [async.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-130) · [LMX adapter: db.lm2:17917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17917)
+Источник: [async.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-130) · [LMX adapter: db.lm2:17916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17916)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2522,7 +2522,7 @@ void redisAsyncWrite ( redisAsyncContext * ac )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisAsyncWrite`](../db.lm2#L19384):**
+**Форма вызова [`redisAsyncWrite`](../db.lm2#L19383):**
 
 ```lm2
 db.redis\hiredis\redisAsyncWrite(input_ac)
@@ -2530,7 +2530,7 @@ db.redis\hiredis\redisAsyncWrite(input_ac)
 
 **Реализация C:** [async.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-741)
 
-Источник: [async.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-139) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+Источник: [async.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-139) · [LMX adapter: db.lm2:19341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19341)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2554,7 +2554,7 @@ int redisBufferRead ( redisContext * c )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisBufferRead`](../db.lm2#L19396):**
+**Форма вызова [`redisBufferRead`](../db.lm2#L19395):**
 
 ```lm2
 db.redis\hiredis\redisBufferRead(input_c)
@@ -2580,7 +2580,7 @@ int: observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expe
 
 **Реализация C:** [hiredis.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-983)
 
-Источник: [hiredis.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-978) · [hiredis.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-330) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19389)
+Источник: [hiredis.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-978) · [hiredis.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-330) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19388)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2605,7 +2605,7 @@ int redisBufferWrite ( redisContext * c , int * done )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisBufferWrite`](../db.lm2#L18129):**
+**Форма вызова [`redisBufferWrite`](../db.lm2#L18128):**
 
 ```lm2
 db.redis\hiredis\redisBufferWrite(input_c input_done)
@@ -2633,7 +2633,7 @@ int: observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed 
 
 **Реализация C:** [hiredis.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1011)
 
-Источник: [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1002) · [hiredis.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-331) · [LMX adapter: db.lm2:18121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18121) · [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1002)
+Источник: [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1002) · [hiredis.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-331) · [LMX adapter: db.lm2:18120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18120) · [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1002)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2656,7 +2656,7 @@ int redisCheckConnectDone ( redisContext * c , int * completed )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisCheckConnectDone`](../db.lm2#L18117):**
+**Форма вызова [`redisCheckConnectDone`](../db.lm2#L18116):**
 
 ```lm2
 db.redis\hiredis\redisCheckConnectDone(input_c input_completed)
@@ -2664,7 +2664,7 @@ db.redis\hiredis\redisCheckConnectDone(input_c input_completed)
 
 **Реализация C:** [net.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-375)
 
-Источник: [net.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-52) · [LMX adapter: db.lm2:18110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18110)
+Источник: [net.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-52) · [LMX adapter: db.lm2:18109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18109)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2686,7 +2686,7 @@ int redisCheckSocketError ( redisContext * c )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisCheckSocketError`](../db.lm2#L19401):**
+**Форма вызова [`redisCheckSocketError`](../db.lm2#L19400):**
 
 ```lm2
 db.redis\hiredis\redisCheckSocketError(input_c)
@@ -2694,7 +2694,7 @@ db.redis\hiredis\redisCheckSocketError(input_c)
 
 **Реализация C:** [net.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-433)
 
-Источник: [net.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-44) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19389)
+Источник: [net.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-44) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19388)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2789,7 +2789,7 @@ if (reply->type == REDIS_REPLY_INTEGER) {
 
 Укажите адрес и порт Redis либо сокет Unix. По умолчанию используется 127.0.0.1:6379. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisCommandArgv`](../db.lm2#L18091):**
+**Форма вызова [`redisCommandArgv`](../db.lm2#L18090):**
 
 ```lm2
 db.redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -2813,7 +2813,7 @@ db.redis\hiredis\redisCommandArgv(connection 2 @argv[0] @lengths[0])
 
 **Реализация C:** [hiredis.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1225)
 
-Источник: [hiredis.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-357) · [LMX adapter: db.lm2:18080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18080) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-36)
+Источник: [hiredis.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-357) · [LMX adapter: db.lm2:18079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18079) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-36)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2838,7 +2838,7 @@ redisContext * redisConnect ( const char * ip , int port )
 
 **Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnect`](../db.lm2#L17255):**
+**Форма вызова [`redisConnect`](../db.lm2#L17254):**
 
 ```lm2
 db.redis\hiredis\redisConnect(input_ip input_port)
@@ -2846,7 +2846,7 @@ db.redis\hiredis\redisConnect(input_ip input_port)
 
 **Реализация C:** [hiredis.c:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-885)
 
-Источник: [hiredis.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-882) · [hiredis.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-300) · [LMX adapter: db.lm2:17246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17246)
+Источник: [hiredis.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-882) · [hiredis.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-300) · [LMX adapter: db.lm2:17245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17245)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2870,7 +2870,7 @@ redisContext * redisConnectBindNonBlock ( const char * ip , int port , const cha
 
 **Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectBindNonBlock`](../db.lm2#L17295):**
+**Форма вызова [`redisConnectBindNonBlock`](../db.lm2#L17294):**
 
 ```lm2
 db.redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
@@ -2878,7 +2878,7 @@ db.redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
 
 **Реализация C:** [hiredis.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-905)
 
-Источник: [hiredis.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-303) · [LMX adapter: db.lm2:17286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17286)
+Источник: [hiredis.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-303) · [LMX adapter: db.lm2:17285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17285)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2902,7 +2902,7 @@ redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , 
 
 **Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectBindNonBlockWithReuse`](../db.lm2#L17302):**
+**Форма вызова [`redisConnectBindNonBlockWithReuse`](../db.lm2#L17301):**
 
 ```lm2
 db.redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
@@ -2910,7 +2910,7 @@ db.redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_sou
 
 **Реализация C:** [hiredis.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-914)
 
-Источник: [hiredis.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-305) · [LMX adapter: db.lm2:17286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17286)
+Источник: [hiredis.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-305) · [LMX adapter: db.lm2:17285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17285)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2932,7 +2932,7 @@ redisContext * redisConnectFd ( redisFD fd )
 
 **Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectFd`](../db.lm2#L18877):**
+**Форма вызова [`redisConnectFd`](../db.lm2#L18876):**
 
 ```lm2
 db.redis\hiredis\redisConnectFd(input_fd)
@@ -2940,7 +2940,7 @@ db.redis\hiredis\redisConnectFd(input_fd)
 
 **Реализация C:** [hiredis.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-943)
 
-Источник: [hiredis.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-310) · [LMX adapter: db.lm2:18872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18872)
+Источник: [hiredis.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-310) · [LMX adapter: db.lm2:18871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18871)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2963,7 +2963,7 @@ redisContext * redisConnectNonBlock ( const char * ip , int port )
 
 **Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectNonBlock`](../db.lm2#L17261):**
+**Форма вызова [`redisConnectNonBlock`](../db.lm2#L17260):**
 
 ```lm2
 db.redis\hiredis\redisConnectNonBlock(input_ip input_port)
@@ -2971,7 +2971,7 @@ db.redis\hiredis\redisConnectNonBlock(input_ip input_port)
 
 **Реализация C:** [hiredis.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-898)
 
-Источник: [hiredis.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-302) · [LMX adapter: db.lm2:17246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17246)
+Источник: [hiredis.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-302) · [LMX adapter: db.lm2:17245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17245)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -2993,7 +2993,7 @@ redisContext * redisConnectUnix ( const char * path )
 
 **Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectUnix`](../db.lm2#L16858):**
+**Форма вызова [`redisConnectUnix`](../db.lm2#L16857):**
 
 ```lm2
 db.redis\hiredis\redisConnectUnix(input_path)
@@ -3001,7 +3001,7 @@ db.redis\hiredis\redisConnectUnix(input_path)
 
 **Реализация C:** [hiredis.c:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-923)
 
-Источник: [hiredis.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-307) · [LMX adapter: db.lm2:16853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16853)
+Источник: [hiredis.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-307) · [LMX adapter: db.lm2:16852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16852)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3023,7 +3023,7 @@ redisContext * redisConnectUnixNonBlock ( const char * path )
 
 **Нативный результат:** `redisContext *`.
 
-**Форма вызова [`redisConnectUnixNonBlock`](../db.lm2#L16863):**
+**Форма вызова [`redisConnectUnixNonBlock`](../db.lm2#L16862):**
 
 ```lm2
 db.redis\hiredis\redisConnectUnixNonBlock(input_path)
@@ -3031,7 +3031,7 @@ db.redis\hiredis\redisConnectUnixNonBlock(input_path)
 
 **Реализация C:** [hiredis.c:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-936)
 
-Источник: [hiredis.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-309) · [LMX adapter: db.lm2:16853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16853)
+Источник: [hiredis.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-309) · [LMX adapter: db.lm2:16852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16852)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3074,7 +3074,7 @@ if (c == NULL || c->err) {
 
 Укажите адрес и порт Redis либо сокет Unix. По умолчанию используется 127.0.0.1:6379. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisConnectUnixWithTimeout`](../db.lm2#L17230):**
+**Форма вызова [`redisConnectUnixWithTimeout`](../db.lm2#L17229):**
 
 ```lm2
 db.redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
@@ -3082,7 +3082,7 @@ db.redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
 
 **Реализация C:** [hiredis.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-929)
 
-Источник: [hiredis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-308) · [LMX adapter: db.lm2:17222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17222) · [example.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-76)
+Источник: [hiredis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-308) · [LMX adapter: db.lm2:17221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17221) · [example.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-76)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3124,7 +3124,7 @@ enableClientTracking(c);
 
 Используйте отдельный Redis 6 или новее с RESP3 без обязательных TLS и авторизации. Пример изменяет ключи `key:*`. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisConnectWithOptions`](../db.lm2#L19265):**
+**Форма вызова [`redisConnectWithOptions`](../db.lm2#L19264):**
 
 ```lm2
 db.redis\hiredis\redisConnectWithOptions(input_options)
@@ -3132,7 +3132,7 @@ db.redis\hiredis\redisConnectWithOptions(input_options)
 
 **Реализация C:** [hiredis.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-815)
 
-Источник: [hiredis.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-299) · [LMX adapter: db.lm2:19259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19259) · [example-push.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-push.c&lang=ru#line-130)
+Источник: [hiredis.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-299) · [LMX adapter: db.lm2:19258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19258) · [example-push.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-push.c&lang=ru#line-130)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3176,7 +3176,7 @@ if (c == NULL || c->err) {
 
 Укажите адрес и порт Redis либо сокет Unix. По умолчанию используется 127.0.0.1:6379. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisConnectWithTimeout`](../db.lm2#L17337):**
+**Форма вызова [`redisConnectWithTimeout`](../db.lm2#L17336):**
 
 ```lm2
 db.redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
@@ -3184,7 +3184,7 @@ db.redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
 
 **Реализация C:** [hiredis.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-891)
 
-Источник: [hiredis.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-301) · [LMX adapter: db.lm2:17327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17327) · [example.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-78)
+Источник: [hiredis.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-301) · [LMX adapter: db.lm2:17326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17326) · [example.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-78)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3210,7 +3210,7 @@ int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisContextConnectBindTcp`](../db.lm2#L17959):**
+**Форма вызова [`redisContextConnectBindTcp`](../db.lm2#L17958):**
 
 ```lm2
 db.redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
@@ -3218,7 +3218,7 @@ db.redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_
 
 **Реализация C:** [net.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-701)
 
-Источник: [net.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-47) · [LMX adapter: db.lm2:17946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17946)
+Источник: [net.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-47) · [LMX adapter: db.lm2:17945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17945)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3243,7 +3243,7 @@ int redisContextConnectTcp ( redisContext * c , const char * addr , int port , c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisContextConnectTcp`](../db.lm2#L17941):**
+**Форма вызова [`redisContextConnectTcp`](../db.lm2#L17940):**
 
 ```lm2
 db.redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
@@ -3251,7 +3251,7 @@ db.redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_time
 
 **Реализация C:** [net.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-696)
 
-Источник: [net.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-46) · [LMX adapter: db.lm2:17930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17930)
+Источник: [net.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-46) · [LMX adapter: db.lm2:17929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17929)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3275,7 +3275,7 @@ int redisContextConnectUnix ( redisContext * c , const char * path , const struc
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisContextConnectUnix`](../db.lm2#L17973):**
+**Форма вызова [`redisContextConnectUnix`](../db.lm2#L17972):**
 
 ```lm2
 db.redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
@@ -3283,7 +3283,7 @@ db.redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
 
 **Реализация C:** [net.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-707)
 
-Источник: [net.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-50) · [LMX adapter: db.lm2:17964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17964)
+Источник: [net.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-50) · [LMX adapter: db.lm2:17963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17963)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3306,7 +3306,7 @@ int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisContextSetTcpUserTimeout`](../db.lm2#L18203):**
+**Форма вызова [`redisContextSetTcpUserTimeout`](../db.lm2#L18202):**
 
 ```lm2
 db.redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
@@ -3314,7 +3314,7 @@ db.redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
 
 **Реализация C:** [net.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-265)
 
-Источник: [net.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-55) · [LMX adapter: db.lm2:18196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18196)
+Источник: [net.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-55) · [LMX adapter: db.lm2:18195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18195)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3337,7 +3337,7 @@ int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisContextSetTimeout`](../db.lm2#L18034):**
+**Форма вызова [`redisContextSetTimeout`](../db.lm2#L18033):**
 
 ```lm2
 db.redis\hiredis\redisContextSetTimeout(input_c input_tv)
@@ -3345,7 +3345,7 @@ db.redis\hiredis\redisContextSetTimeout(input_c input_tv)
 
 **Реализация C:** [net.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-455)
 
-Источник: [net.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-45) · [LMX adapter: db.lm2:18026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18026)
+Источник: [net.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-45) · [LMX adapter: db.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18025)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3374,7 +3374,7 @@ redisSSLContext * redisCreateSSLContext ( const char * cacert_filename , const c
 
 **Нативный результат:** `redisSSLContext *`.
 
-**Форма вызова [`redisCreateSSLContext`](../db.lm2#L17129):**
+**Форма вызова [`redisCreateSSLContext`](../db.lm2#L17128):**
 
 ```lm2
 db.redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
@@ -3399,7 +3399,7 @@ redisSSLContext helper.
 
 **Реализация C:** [ssl.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-251)
 
-Источник: [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-117) · [LMX adapter: db.lm2:17117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17117) · [hiredis_ssl.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-140) · [LMX adapter: db.lm2:17117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17117) · [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-117) · [LMX adapter: db.lm2:17117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17117)
+Источник: [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-117) · [LMX adapter: db.lm2:17116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17116) · [hiredis_ssl.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-140) · [LMX adapter: db.lm2:17116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17116) · [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-117) · [LMX adapter: db.lm2:17116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17116)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3424,7 +3424,7 @@ redisSSLContext * redisCreateSSLContextWithOptions ( redisSSLOptions * options ,
 
 **Нативный результат:** `redisSSLContext *`.
 
-**Форма вызова [`redisCreateSSLContextWithOptions`](../db.lm2#L18251):**
+**Форма вызова [`redisCreateSSLContextWithOptions`](../db.lm2#L18250):**
 
 ```lm2
 db.redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
@@ -3441,7 +3441,7 @@ options содержит structure используемых опций SSL.
 
 **Реализация C:** [ssl.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-312)
 
-Источник: [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-144) · [LMX adapter: db.lm2:18241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18241) · [hiredis_ssl.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-153) · [LMX adapter: db.lm2:18241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18241) · [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-144) · [LMX adapter: db.lm2:18241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18241)
+Источник: [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-144) · [LMX adapter: db.lm2:18240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18240) · [hiredis_ssl.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-153) · [LMX adapter: db.lm2:18240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18240) · [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-144) · [LMX adapter: db.lm2:18240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18240)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3465,7 +3465,7 @@ int redisEnableKeepAlive ( redisContext * c )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisEnableKeepAlive`](../db.lm2#L19407):**
+**Форма вызова [`redisEnableKeepAlive`](../db.lm2#L19406):**
 
 ```lm2
 db.redis\hiredis\redisEnableKeepAlive(input_c)
@@ -3473,7 +3473,7 @@ db.redis\hiredis\redisEnableKeepAlive(input_c)
 
 **Реализация C:** [hiredis.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-962)
 
-Источник: [hiredis.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-961) · [hiredis.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-325) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19389)
+Источник: [hiredis.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-961) · [hiredis.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-325) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19388)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3496,7 +3496,7 @@ int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisEnableKeepAliveWithInterval`](../db.lm2#L18054):**
+**Форма вызова [`redisEnableKeepAliveWithInterval`](../db.lm2#L18053):**
 
 ```lm2
 db.redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
@@ -3504,7 +3504,7 @@ db.redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
 
 **Реализация C:** [hiredis.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-957)
 
-Источник: [hiredis.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-326) · [LMX adapter: db.lm2:18047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18047)
+Источник: [hiredis.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-326) · [LMX adapter: db.lm2:18046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18046)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3561,7 +3561,7 @@ long long redisFormatCommandArgv ( char * * target , int argc , const char * * a
 
 **Нативный результат:** `long long`.
 
-**Форма вызова [`redisFormatCommandArgv`](../db.lm2#L18285):**
+**Форма вызова [`redisFormatCommandArgv`](../db.lm2#L18284):**
 
 ```lm2
 db.redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -3569,7 +3569,7 @@ db.redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input
 
 **Реализация C:** [hiredis.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-649)
 
-Источник: [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-644) · [hiredis.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-142) · [LMX adapter: db.lm2:18271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18271) · [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-644)
+Источник: [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-644) · [hiredis.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-142) · [LMX adapter: db.lm2:18270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18270) · [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-644)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3596,7 +3596,7 @@ long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * a
 
 **Нативный результат:** `long long`.
 
-**Форма вызова [`redisFormatSdsCommandArgv`](../db.lm2#L18361):**
+**Форма вызова [`redisFormatSdsCommandArgv`](../db.lm2#L18360):**
 
 ```lm2
 db.redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -3604,7 +3604,7 @@ db.redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv in
 
 **Реализация C:** [hiredis.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-593)
 
-Источник: [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-587) · [hiredis.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-143) · [LMX adapter: db.lm2:18347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18347) · [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-587)
+Источник: [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-587) · [hiredis.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-143) · [LMX adapter: db.lm2:18346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18346) · [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-587)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3644,7 +3644,7 @@ if (c == NULL || c->err) {
 
 Укажите адрес и порт Redis либо сокет Unix. По умолчанию используется 127.0.0.1:6379. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisFree`](../db.lm2#L19444):**
+**Форма вызова [`redisFree`](../db.lm2#L19443):**
 
 ```lm2
 db.redis\hiredis\redisFree(input_c)
@@ -3652,7 +3652,7 @@ db.redis\hiredis\redisFree(input_c)
 
 **Реализация C:** [hiredis.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-737)
 
-Источник: [hiredis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-328) · [LMX adapter: db.lm2:19440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19440) · [example.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-83)
+Источник: [hiredis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-328) · [LMX adapter: db.lm2:19439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19439) · [example.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-83)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3672,7 +3672,7 @@ void redisFreeCommand ( char * cmd )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisFreeCommand`](../db.lm2#L19243):**
+**Форма вызова [`redisFreeCommand`](../db.lm2#L19242):**
 
 ```lm2
 db.redis\hiredis\redisFreeCommand(input_cmd)
@@ -3680,7 +3680,7 @@ db.redis\hiredis\redisFreeCommand(input_cmd)
 
 **Реализация C:** [hiredis.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-687)
 
-Источник: [hiredis.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-144) · [LMX adapter: db.lm2:19239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19239)
+Источник: [hiredis.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-144) · [LMX adapter: db.lm2:19238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19238)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3702,7 +3702,7 @@ redisFD redisFreeKeepFd ( redisContext * c )
 
 **Нативный результат:** `redisFD`.
 
-**Форма вызова [`redisFreeKeepFd`](../db.lm2#L19436):**
+**Форма вызова [`redisFreeKeepFd`](../db.lm2#L19435):**
 
 ```lm2
 db.redis\hiredis\redisFreeKeepFd(input_c)
@@ -3710,7 +3710,7 @@ db.redis\hiredis\redisFreeKeepFd(input_c)
 
 **Реализация C:** [hiredis.c:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-764)
 
-Источник: [hiredis.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-329) · [LMX adapter: db.lm2:19431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19431)
+Источник: [hiredis.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-329) · [LMX adapter: db.lm2:19430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19430)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3732,7 +3732,7 @@ void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisFreeSSLContext`](../db.lm2#L19500):**
+**Форма вызова [`redisFreeSSLContext`](../db.lm2#L19499):**
 
 ```lm2
 db.redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
@@ -3740,7 +3740,7 @@ db.redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
 
 **Реализация C:** [ssl.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-228)
 
-Источник: [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-156) · [LMX adapter: db.lm2:19494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19494) · [hiredis_ssl.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-159) · [LMX adapter: db.lm2:19494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19494) · [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-156) · [LMX adapter: db.lm2:19494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19494)
+Источник: [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-156) · [LMX adapter: db.lm2:19493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19493) · [hiredis_ssl.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-159) · [LMX adapter: db.lm2:19493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19493) · [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-156) · [LMX adapter: db.lm2:19493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19493)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3760,7 +3760,7 @@ void redisFreeSdsCommand ( sds cmd )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisFreeSdsCommand`](../db.lm2#L19543):**
+**Форма вызова [`redisFreeSdsCommand`](../db.lm2#L19542):**
 
 ```lm2
 db.redis\hiredis\redisFreeSdsCommand(input_cmd)
@@ -3781,7 +3781,7 @@ if: releasePending
 
 **Реализация C:** [hiredis.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-640)
 
-Источник: [hiredis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-145) · [LMX adapter: db.lm2:19539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19539)
+Источник: [hiredis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-145) · [LMX adapter: db.lm2:19538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19538)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3806,7 +3806,7 @@ int redisGetReply ( redisContext * c , void * * reply )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisGetReply`](../db.lm2#L18171):**
+**Форма вызова [`redisGetReply`](../db.lm2#L18170):**
 
 ```lm2
 db.redis\hiredis\redisGetReply(input_c input_reply)
@@ -3833,7 +3833,7 @@ db.redis\hiredis\redisGetReply(connection @reply)
 
 **Реализация C:** [hiredis.c:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1073)
 
-Источник: [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-333) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18161) · [hiredis.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-337) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18161) · [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-333) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18161)
+Источник: [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-333) · [LMX adapter: db.lm2:18160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18160) · [hiredis.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-337) · [LMX adapter: db.lm2:18160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18160) · [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-333) · [LMX adapter: db.lm2:18160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18160)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3858,7 +3858,7 @@ int redisGetReplyFromReader ( redisContext * c , void * * reply )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisGetReplyFromReader`](../db.lm2#L18178):**
+**Форма вызова [`redisGetReplyFromReader`](../db.lm2#L18177):**
 
 ```lm2
 db.redis\hiredis\redisGetReplyFromReader(input_c input_reply)
@@ -3866,7 +3866,7 @@ db.redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 
 **Реализация C:** [hiredis.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1052)
 
-Источник: [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1051) · [hiredis.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-338) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18161) · [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1051)
+Источник: [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1051) · [hiredis.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-338) · [LMX adapter: db.lm2:18160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18160) · [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1051)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3888,7 +3888,7 @@ int redisInitOpenSSL ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisInitOpenSSL`](../db.lm2#L18836):**
+**Форма вызова [`redisInitOpenSSL`](../db.lm2#L18835):**
 
 ```lm2
 db.redis\hiredis\redisInitOpenSSL()
@@ -3903,7 +3903,7 @@ OpenSSL требует однократной инициализации, пре
 
 **Реализация C:** [ssl.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-188)
 
-Источник: [hiredis_ssl.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-108) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18830) · [hiredis_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-115) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18830)
+Источник: [hiredis_ssl.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-108) · [LMX adapter: db.lm2:18829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18829) · [hiredis_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-115) · [LMX adapter: db.lm2:18829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18829)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3928,7 +3928,7 @@ int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisInitiateSSL`](../db.lm2#L18191):**
+**Форма вызова [`redisInitiateSSL`](../db.lm2#L18190):**
 
 ```lm2
 db.redis\hiredis\redisInitiateSSL(input_c input_ssl)
@@ -3936,7 +3936,7 @@ db.redis\hiredis\redisInitiateSSL(input_c input_ssl)
 
 **Реализация C:** [ssl.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-499)
 
-Источник: [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-171) · [LMX adapter: db.lm2:18183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18183) · [hiredis_ssl.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-175) · [LMX adapter: db.lm2:18183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18183) · [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-171) · [LMX adapter: db.lm2:18183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18183)
+Источник: [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-171) · [LMX adapter: db.lm2:18182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18182) · [hiredis_ssl.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-175) · [LMX adapter: db.lm2:18182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18182) · [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-171) · [LMX adapter: db.lm2:18182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18182)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3961,7 +3961,7 @@ int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisInitiateSSLWithContext`](../db.lm2#L18156):**
+**Форма вызова [`redisInitiateSSLWithContext`](../db.lm2#L18155):**
 
 ```lm2
 db.redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
@@ -3978,7 +3978,7 @@ db.redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
 
 **Реализация C:** [ssl.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-508)
 
-Источник: [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-161) · [LMX adapter: db.lm2:18147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18147) · [hiredis_ssl.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-169) · [LMX adapter: db.lm2:18147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18147) · [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-161) · [LMX adapter: db.lm2:18147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18147)
+Источник: [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-161) · [LMX adapter: db.lm2:18146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18146) · [hiredis_ssl.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-169) · [LMX adapter: db.lm2:18146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18146) · [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-161) · [LMX adapter: db.lm2:18146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18146)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -3998,15 +3998,15 @@ static void redisIvykisAddRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisAddRead`](../db.lm2#L18963):**
+**Форма вызова [`redisIvykisAddRead`](../db.lm2#L18962):**
 
 ```lm2
 db.redis\hiredis\redisIvykisAddRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-22) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-22) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-22) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-22) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4026,15 +4026,15 @@ static void redisIvykisAddWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisAddWrite`](../db.lm2#L18968):**
+**Форма вызова [`redisIvykisAddWrite`](../db.lm2#L18967):**
 
 ```lm2
 db.redis\hiredis\redisIvykisAddWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-32) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-32) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-32) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-32) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4056,15 +4056,15 @@ static int redisIvykisAttach ( redisAsyncContext * ac )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisIvykisAttach`](../db.lm2#L19324):**
+**Форма вызова [`redisIvykisAttach`](../db.lm2#L19323):**
 
 ```lm2
 db.redis\hiredis\redisIvykisAttach(input_ac)
 ```
 
-**Реализация в заголовке:** [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-49) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19319)
+**Реализация в заголовке:** [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-49) · [LMX adapter: db.lm2:19318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19318)
 
-Источник: [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-49) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19319)
+Источник: [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-49) · [LMX adapter: db.lm2:19318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19318)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4084,15 +4084,15 @@ static void redisIvykisCleanup ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisCleanup`](../db.lm2#L18973):**
+**Форма вызова [`redisIvykisCleanup`](../db.lm2#L18972):**
 
 ```lm2
 db.redis\hiredis\redisIvykisCleanup(input_privdata)
 ```
 
-**Реализация в заголовке:** [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-42) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-42) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-42) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-42) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4112,15 +4112,15 @@ static void redisIvykisDelRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisDelRead`](../db.lm2#L18978):**
+**Форма вызова [`redisIvykisDelRead`](../db.lm2#L18977):**
 
 ```lm2
 db.redis\hiredis\redisIvykisDelRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-27) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-27) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-27) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-27) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4140,15 +4140,15 @@ static void redisIvykisDelWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisDelWrite`](../db.lm2#L18983):**
+**Форма вызова [`redisIvykisDelWrite`](../db.lm2#L18982):**
 
 ```lm2
 db.redis\hiredis\redisIvykisDelWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-37) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-37) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-37) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-37) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4168,15 +4168,15 @@ static void redisIvykisReadEvent ( void * arg )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisReadEvent`](../db.lm2#L18897):**
+**Форма вызова [`redisIvykisReadEvent`](../db.lm2#L18896):**
 
 ```lm2
 db.redis\hiredis\redisIvykisReadEvent(input_arg)
 ```
 
-**Реализация в заголовке:** [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-12) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18893)
+**Реализация в заголовке:** [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-12) · [LMX adapter: db.lm2:18892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18892)
 
-Источник: [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-12) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18893)
+Источник: [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-12) · [LMX adapter: db.lm2:18892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18892)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4196,15 +4196,15 @@ static void redisIvykisWriteEvent ( void * arg )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisIvykisWriteEvent`](../db.lm2#L18902):**
+**Форма вызова [`redisIvykisWriteEvent`](../db.lm2#L18901):**
 
 ```lm2
 db.redis\hiredis\redisIvykisWriteEvent(input_arg)
 ```
 
-**Реализация в заголовке:** [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-17) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18893)
+**Реализация в заголовке:** [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-17) · [LMX adapter: db.lm2:18892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18892)
 
-Источник: [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-17) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18893)
+Источник: [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=ru#line-17) · [LMX adapter: db.lm2:18892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18892)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4227,7 +4227,7 @@ int redisKeepAlive ( redisContext * c , int interval )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisKeepAlive`](../db.lm2#L18060):**
+**Форма вызова [`redisKeepAlive`](../db.lm2#L18059):**
 
 ```lm2
 db.redis\hiredis\redisKeepAlive(input_c input_interval)
@@ -4235,7 +4235,7 @@ db.redis\hiredis\redisKeepAlive(input_c input_interval)
 
 **Реализация C:** [net.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-201)
 
-Источник: [net.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-51) · [LMX adapter: db.lm2:18047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18047)
+Источник: [net.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-51) · [LMX adapter: db.lm2:18046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18046)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4255,15 +4255,15 @@ static void redisLibevAddRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevAddRead`](../db.lm2#L18988):**
+**Форма вызова [`redisLibevAddRead`](../db.lm2#L18987):**
 
 ```lm2
 db.redis\hiredis\redisLibevAddRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-67) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-67) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-67) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-67) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4283,15 +4283,15 @@ static void redisLibevAddWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevAddWrite`](../db.lm2#L18993):**
+**Форма вызова [`redisLibevAddWrite`](../db.lm2#L18992):**
 
 ```lm2
 db.redis\hiredis\redisLibevAddWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-89) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-89) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-89) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-89) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4313,7 +4313,7 @@ static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisLibevAttach`](../db.lm2#L19204):**
+**Форма вызова [`redisLibevAttach`](../db.lm2#L19203):**
 
 ```lm2
 db.redis\hiredis\redisLibevAttach(input_ac)
@@ -4330,9 +4330,9 @@ int: observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = ex
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-151) · [LMX adapter: db.lm2:19198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19198)
+**Реализация в заголовке:** [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-151) · [LMX adapter: db.lm2:19197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19197)
 
-Источник: [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-151) · [LMX adapter: db.lm2:19198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19198)
+Источник: [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-151) · [LMX adapter: db.lm2:19197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19197)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4352,15 +4352,15 @@ static void redisLibevCleanup ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevCleanup`](../db.lm2#L18998):**
+**Форма вызова [`redisLibevCleanup`](../db.lm2#L18997):**
 
 ```lm2
 db.redis\hiredis\redisLibevCleanup(input_privdata)
 ```
 
-**Реализация в заголовке:** [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-119) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-119) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-119) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-119) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4380,15 +4380,15 @@ static void redisLibevDelRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevDelRead`](../db.lm2#L19003):**
+**Форма вызова [`redisLibevDelRead`](../db.lm2#L19002):**
 
 ```lm2
 db.redis\hiredis\redisLibevDelRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-78) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-78) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4408,15 +4408,15 @@ static void redisLibevDelWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevDelWrite`](../db.lm2#L19008):**
+**Форма вызова [`redisLibevDelWrite`](../db.lm2#L19007):**
 
 ```lm2
 db.redis\hiredis\redisLibevDelWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-100) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-100) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-100) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-100) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4437,15 +4437,15 @@ static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevReadEvent`](../db.lm2#L17433):**
+**Форма вызова [`redisLibevReadEvent`](../db.lm2#L17432):**
 
 ```lm2
 db.redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
 ```
 
-**Реализация в заголовке:** [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-47) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17427)
+**Реализация в заголовке:** [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-47) · [LMX adapter: db.lm2:17426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17426)
 
-Источник: [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-47) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17427)
+Источник: [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-47) · [LMX adapter: db.lm2:17426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17426)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4466,15 +4466,15 @@ static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevSetTimeout`](../db.lm2#L17544):**
+**Форма вызова [`redisLibevSetTimeout`](../db.lm2#L17543):**
 
 ```lm2
 db.redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
 ```
 
-**Реализация в заголовке:** [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-136) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
+**Реализация в заголовке:** [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-136) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17536)
 
-Источник: [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-136) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
+Источник: [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-136) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17536)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4494,15 +4494,15 @@ static void redisLibevStopTimer ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevStopTimer`](../db.lm2#L19013):**
+**Форма вызова [`redisLibevStopTimer`](../db.lm2#L19012):**
 
 ```lm2
 db.redis\hiredis\redisLibevStopTimer(input_privdata)
 ```
 
-**Реализация в заголовке:** [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-111) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-111) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-111) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-111) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4523,15 +4523,15 @@ static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevTimeout`](../db.lm2#L17450):**
+**Форма вызова [`redisLibevTimeout`](../db.lm2#L17449):**
 
 ```lm2
 db.redis\hiredis\redisLibevTimeout(input_timer input_revents)
 ```
 
-**Реализация в заголовке:** [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-127) · [LMX adapter: db.lm2:17444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17444)
+**Реализация в заголовке:** [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-127) · [LMX adapter: db.lm2:17443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17443)
 
-Источник: [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-127) · [LMX adapter: db.lm2:17444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17444)
+Источник: [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-127) · [LMX adapter: db.lm2:17443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17443)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4552,15 +4552,15 @@ static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibevWriteEvent`](../db.lm2#L17439):**
+**Форма вызова [`redisLibevWriteEvent`](../db.lm2#L17438):**
 
 ```lm2
 db.redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
 ```
 
-**Реализация в заголовке:** [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-57) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17427)
+**Реализация в заголовке:** [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-57) · [LMX adapter: db.lm2:17426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17426)
 
-Источник: [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-57) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17427)
+Источник: [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=ru#line-57) · [LMX adapter: db.lm2:17426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17426)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4580,15 +4580,15 @@ static void redisLibeventAddRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventAddRead`](../db.lm2#L19018):**
+**Форма вызова [`redisLibeventAddRead`](../db.lm2#L19017):**
 
 ```lm2
 db.redis\hiredis\redisLibeventAddRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-106) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-106) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-106) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-106) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4608,15 +4608,15 @@ static void redisLibeventAddWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventAddWrite`](../db.lm2#L19023):**
+**Форма вызова [`redisLibeventAddWrite`](../db.lm2#L19022):**
 
 ```lm2
 db.redis\hiredis\redisLibeventAddWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-114) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-114) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-114) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-114) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4639,15 +4639,15 @@ static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * ba
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisLibeventAttach`](../db.lm2#L17888):**
+**Форма вызова [`redisLibeventAttach`](../db.lm2#L17887):**
 
 ```lm2
 db.redis\hiredis\redisLibeventAttach(input_ac input_base)
 ```
 
-**Реализация в заголовке:** [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-146) · [LMX adapter: db.lm2:17881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17881)
+**Реализация в заголовке:** [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-146) · [LMX adapter: db.lm2:17880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17880)
 
-Источник: [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-146) · [LMX adapter: db.lm2:17881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17881)
+Источник: [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-146) · [LMX adapter: db.lm2:17880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17880)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4667,15 +4667,15 @@ static void redisLibeventCleanup ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventCleanup`](../db.lm2#L19028):**
+**Форма вызова [`redisLibeventCleanup`](../db.lm2#L19027):**
 
 ```lm2
 db.redis\hiredis\redisLibeventCleanup(input_privdata)
 ```
 
-**Реализация в заголовке:** [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-122) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-122) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-122) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-122) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4695,15 +4695,15 @@ static void redisLibeventDelRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventDelRead`](../db.lm2#L19033):**
+**Форма вызова [`redisLibeventDelRead`](../db.lm2#L19032):**
 
 ```lm2
 db.redis\hiredis\redisLibeventDelRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-110) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-110) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-110) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-110) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4723,15 +4723,15 @@ static void redisLibeventDelWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventDelWrite`](../db.lm2#L19038):**
+**Форма вызова [`redisLibeventDelWrite`](../db.lm2#L19037):**
 
 ```lm2
 db.redis\hiredis\redisLibeventDelWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-118) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-118) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-118) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-118) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4751,15 +4751,15 @@ static void redisLibeventDestroy ( redisLibeventEvents * e )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventDestroy`](../db.lm2#L19459):**
+**Форма вызова [`redisLibeventDestroy`](../db.lm2#L19458):**
 
 ```lm2
 db.redis\hiredis\redisLibeventDestroy(input_e)
 ```
 
-**Реализация в заголовке:** [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-49) · [LMX adapter: db.lm2:19454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19454)
+**Реализация в заголовке:** [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-49) · [LMX adapter: db.lm2:19453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19453)
 
-Источник: [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-49) · [LMX adapter: db.lm2:19454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19454)
+Источник: [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-49) · [LMX adapter: db.lm2:19453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19453)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4781,15 +4781,15 @@ static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventHandler`](../db.lm2#L17390):**
+**Форма вызова [`redisLibeventHandler`](../db.lm2#L17389):**
 
 ```lm2
 db.redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
 ```
 
-**Реализация в заголовке:** [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-53) · [LMX adapter: db.lm2:17382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17382)
+**Реализация в заголовке:** [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-53) · [LMX adapter: db.lm2:17381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17381)
 
-Источник: [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-53) · [LMX adapter: db.lm2:17382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17382)
+Источник: [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-53) · [LMX adapter: db.lm2:17381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17381)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4810,15 +4810,15 @@ static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventSetTimeout`](../db.lm2#L17551):**
+**Форма вызова [`redisLibeventSetTimeout`](../db.lm2#L17550):**
 
 ```lm2
 db.redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
 ```
 
-**Реализация в заголовке:** [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-138) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
+**Реализация в заголовке:** [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-138) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17536)
 
-Источник: [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-138) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
+Источник: [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-138) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17536)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4840,15 +4840,15 @@ static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibeventUpdate`](../db.lm2#L17503):**
+**Форма вызова [`redisLibeventUpdate`](../db.lm2#L17502):**
 
 ```lm2
 db.redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
 ```
 
-**Реализация в заголовке:** [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-82) · [LMX adapter: db.lm2:17495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17495)
+**Реализация в заголовке:** [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-82) · [LMX adapter: db.lm2:17494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17494)
 
-Источник: [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-82) · [LMX adapter: db.lm2:17495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17495)
+Источник: [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=ru#line-82) · [LMX adapter: db.lm2:17494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17494)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4868,15 +4868,15 @@ static void redisLibhvAddRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvAddRead`](../db.lm2#L19043):**
+**Форма вызова [`redisLibhvAddRead`](../db.lm2#L19042):**
 
 ```lm2
 db.redis\hiredis\redisLibhvAddRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-25) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-25) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-25) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-25) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4896,15 +4896,15 @@ static void redisLibhvAddWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvAddWrite`](../db.lm2#L19048):**
+**Форма вызова [`redisLibhvAddWrite`](../db.lm2#L19047):**
 
 ```lm2
 db.redis\hiredis\redisLibhvAddWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-35) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-35) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-35) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-35) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4927,15 +4927,15 @@ static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisLibhvAttach`](../db.lm2#L17770):**
+**Форма вызова [`redisLibhvAttach`](../db.lm2#L17769):**
 
 ```lm2
 db.redis\hiredis\redisLibhvAttach(input_ac input_loop)
 ```
 
-**Реализация в заголовке:** [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-87) · [LMX adapter: db.lm2:17763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17763)
+**Реализация в заголовке:** [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-87) · [LMX adapter: db.lm2:17762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17762)
 
-Источник: [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-87) · [LMX adapter: db.lm2:17763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17763)
+Источник: [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-87) · [LMX adapter: db.lm2:17762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17762)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4955,15 +4955,15 @@ static void redisLibhvCleanup ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvCleanup`](../db.lm2#L19053):**
+**Форма вызова [`redisLibhvCleanup`](../db.lm2#L19052):**
 
 ```lm2
 db.redis\hiredis\redisLibhvCleanup(input_privdata)
 ```
 
-**Реализация в заголовке:** [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-45) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-45) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-45) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-45) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -4983,15 +4983,15 @@ static void redisLibhvDelRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvDelRead`](../db.lm2#L19058):**
+**Форма вызова [`redisLibhvDelRead`](../db.lm2#L19057):**
 
 ```lm2
 db.redis\hiredis\redisLibhvDelRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-30) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-30) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5011,15 +5011,15 @@ static void redisLibhvDelWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvDelWrite`](../db.lm2#L19063):**
+**Форма вызова [`redisLibhvDelWrite`](../db.lm2#L19062):**
 
 ```lm2
 db.redis\hiredis\redisLibhvDelWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-40) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-40) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-40) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-40) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5039,15 +5039,15 @@ static void redisLibhvHandleEvents ( hio_t * io )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvHandleEvents`](../db.lm2#L19294):**
+**Форма вызова [`redisLibhvHandleEvents`](../db.lm2#L19293):**
 
 ```lm2
 db.redis\hiredis\redisLibhvHandleEvents(input_io)
 ```
 
-**Реализация в заголовке:** [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-13) · [LMX adapter: db.lm2:19290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19290)
+**Реализация в заголовке:** [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-13) · [LMX adapter: db.lm2:19289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19289)
 
-Источник: [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-13) · [LMX adapter: db.lm2:19290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19290)
+Источник: [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-13) · [LMX adapter: db.lm2:19289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19289)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5068,15 +5068,15 @@ static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvSetTimeout`](../db.lm2#L17558):**
+**Форма вызова [`redisLibhvSetTimeout`](../db.lm2#L17557):**
 
 ```lm2
 db.redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
 ```
 
-**Реализация в заголовке:** [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-62) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
+**Реализация в заголовке:** [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-62) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17536)
 
-Источник: [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-62) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
+Источник: [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-62) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17536)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5096,15 +5096,15 @@ static void redisLibhvTimeout ( htimer_t * timer )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibhvTimeout`](../db.lm2#L19314):**
+**Форма вызова [`redisLibhvTimeout`](../db.lm2#L19313):**
 
 ```lm2
 db.redis\hiredis\redisLibhvTimeout(input_timer)
 ```
 
-**Реализация в заголовке:** [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-57) · [LMX adapter: db.lm2:19310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19310)
+**Реализация в заголовке:** [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-57) · [LMX adapter: db.lm2:19309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19309)
 
-Источник: [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-57) · [LMX adapter: db.lm2:19310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19310)
+Источник: [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=ru#line-57) · [LMX adapter: db.lm2:19309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19309)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5124,15 +5124,15 @@ static void redisLibsdeventAddRead ( void * userdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventAddRead`](../db.lm2#L19173):**
+**Форма вызова [`redisLibsdeventAddRead`](../db.lm2#L19172):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventAddRead(input_userdata)
 ```
 
-**Реализация в заголовке:** [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-66) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
+**Реализация в заголовке:** [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-66) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19168)
 
-Источник: [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-66) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
+Источник: [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-66) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19168)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5152,15 +5152,15 @@ static void redisLibsdeventAddWrite ( void * userdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventAddWrite`](../db.lm2#L19178):**
+**Форма вызова [`redisLibsdeventAddWrite`](../db.lm2#L19177):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventAddWrite(input_userdata)
 ```
 
-**Реализация в заголовке:** [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-94) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
+**Реализация в заголовке:** [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-94) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19168)
 
-Источник: [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-94) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
+Источник: [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-94) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19168)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5183,15 +5183,15 @@ static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * ev
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisLibsdeventAttach`](../db.lm2#L17900):**
+**Форма вызова [`redisLibsdeventAttach`](../db.lm2#L17899):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventAttach(input_ac input_event)
 ```
 
-**Реализация в заголовке:** [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-147) · [LMX adapter: db.lm2:17893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17893)
+**Реализация в заголовке:** [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-147) · [LMX adapter: db.lm2:17892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17892)
 
-Источник: [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-147) · [LMX adapter: db.lm2:17893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17893)
+Источник: [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-147) · [LMX adapter: db.lm2:17892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17892)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5211,15 +5211,15 @@ static void redisLibsdeventCleanup ( void * userdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventCleanup`](../db.lm2#L19183):**
+**Форма вызова [`redisLibsdeventCleanup`](../db.lm2#L19182):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventCleanup(input_userdata)
 ```
 
-**Реализация в заголовке:** [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-122) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
+**Реализация в заголовке:** [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-122) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19168)
 
-Источник: [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-122) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
+Источник: [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-122) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19168)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5239,15 +5239,15 @@ static void redisLibsdeventDelRead ( void * userdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventDelRead`](../db.lm2#L19188):**
+**Форма вызова [`redisLibsdeventDelRead`](../db.lm2#L19187):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventDelRead(input_userdata)
 ```
 
-**Реализация в заголовке:** [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-82) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
+**Реализация в заголовке:** [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-82) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19168)
 
-Источник: [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-82) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
+Источник: [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-82) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19168)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5267,15 +5267,15 @@ static void redisLibsdeventDelWrite ( void * userdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventDelWrite`](../db.lm2#L19193):**
+**Форма вызова [`redisLibsdeventDelWrite`](../db.lm2#L19192):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventDelWrite(input_userdata)
 ```
 
-**Реализация в заголовке:** [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-110) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
+**Реализация в заголовке:** [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-110) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19168)
 
-Источник: [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-110) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19169)
+Источник: [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-110) · [LMX adapter: db.lm2:19168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19168)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5295,15 +5295,15 @@ static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventDestroy`](../db.lm2#L19469):**
+**Форма вызова [`redisLibsdeventDestroy`](../db.lm2#L19468):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventDestroy(input_e)
 ```
 
-**Реализация в заголовке:** [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-20) · [LMX adapter: db.lm2:19464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19464)
+**Реализация в заголовке:** [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-20) · [LMX adapter: db.lm2:19463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19463)
 
-Источник: [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-20) · [LMX adapter: db.lm2:19464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19464)
+Источник: [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-20) · [LMX adapter: db.lm2:19463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19463)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5328,15 +5328,15 @@ static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t even
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisLibsdeventHandler`](../db.lm2#L18316):**
+**Форма вызова [`redisLibsdeventHandler`](../db.lm2#L18315):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
 ```
 
-**Реализация в заголовке:** [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-39) · [LMX adapter: db.lm2:18305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18305)
+**Реализация в заголовке:** [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-39) · [LMX adapter: db.lm2:18304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18304)
 
-Источник: [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-39) · [LMX adapter: db.lm2:18305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18305)
+Источник: [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-39) · [LMX adapter: db.lm2:18304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18304)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5357,15 +5357,15 @@ static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibsdeventSetTimeout`](../db.lm2#L17583):**
+**Форма вызова [`redisLibsdeventSetTimeout`](../db.lm2#L17582):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
 ```
 
-**Реализация в заголовке:** [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-136) · [LMX adapter: db.lm2:17576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17576)
+**Реализация в заголовке:** [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-136) · [LMX adapter: db.lm2:17575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17575)
 
-Источник: [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-136) · [LMX adapter: db.lm2:17576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17576)
+Источник: [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-136) · [LMX adapter: db.lm2:17575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17575)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5389,15 +5389,15 @@ static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisLibsdeventTimeoutHandler`](../db.lm2#L18330):**
+**Форма вызова [`redisLibsdeventTimeoutHandler`](../db.lm2#L18329):**
 
 ```lm2
 db.redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
 ```
 
-**Реализация в заголовке:** [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-31) · [LMX adapter: db.lm2:18321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18321)
+**Реализация в заголовке:** [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-31) · [LMX adapter: db.lm2:18320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18320)
 
-Источник: [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-31) · [LMX adapter: db.lm2:18321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18321)
+Источник: [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=ru#line-31) · [LMX adapter: db.lm2:18320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18320)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5417,15 +5417,15 @@ static void redisLibuvAddRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvAddRead`](../db.lm2#L19068):**
+**Форма вызова [`redisLibuvAddRead`](../db.lm2#L19067):**
 
 ```lm2
 db.redis\hiredis\redisLibuvAddRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-30) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-30) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5445,15 +5445,15 @@ static void redisLibuvAddWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvAddWrite`](../db.lm2#L19073):**
+**Форма вызова [`redisLibuvAddWrite`](../db.lm2#L19072):**
 
 ```lm2
 db.redis\hiredis\redisLibuvAddWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-56) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-56) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-56) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-56) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5476,15 +5476,15 @@ static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisLibuvAttach`](../db.lm2#L17912):**
+**Форма вызова [`redisLibuvAttach`](../db.lm2#L17911):**
 
 ```lm2
 db.redis\hiredis\redisLibuvAttach(input_ac input_loop)
 ```
 
-**Реализация в заголовке:** [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-141) · [LMX adapter: db.lm2:17905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17905)
+**Реализация в заголовке:** [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-141) · [LMX adapter: db.lm2:17904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17904)
 
-Источник: [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-141) · [LMX adapter: db.lm2:17905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17905)
+Источник: [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-141) · [LMX adapter: db.lm2:17904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17904)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5504,15 +5504,15 @@ static void redisLibuvCleanup ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvCleanup`](../db.lm2#L19078):**
+**Форма вызова [`redisLibuvCleanup`](../db.lm2#L19077):**
 
 ```lm2
 db.redis\hiredis\redisLibuvCleanup(input_privdata)
 ```
 
-**Реализация в заголовке:** [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-130) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-130) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-130) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-130) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5532,15 +5532,15 @@ static void redisLibuvDelRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvDelRead`](../db.lm2#L19083):**
+**Форма вызова [`redisLibuvDelRead`](../db.lm2#L19082):**
 
 ```lm2
 db.redis\hiredis\redisLibuvDelRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-43) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-43) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-43) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-43) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5560,15 +5560,15 @@ static void redisLibuvDelWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvDelWrite`](../db.lm2#L19088):**
+**Форма вызова [`redisLibuvDelWrite`](../db.lm2#L19087):**
 
 ```lm2
 db.redis\hiredis\redisLibuvDelWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-69) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-69) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-69) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-69) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5590,15 +5590,15 @@ static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvPoll`](../db.lm2#L18404):**
+**Форма вызова [`redisLibuvPoll`](../db.lm2#L18403):**
 
 ```lm2
 db.redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
 ```
 
-**Реализация в заголовке:** [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-17) · [LMX adapter: db.lm2:18397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18397)
+**Реализация в заголовке:** [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-17) · [LMX adapter: db.lm2:18396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18396)
 
-Источник: [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-17) · [LMX adapter: db.lm2:18397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18397)
+Источник: [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-17) · [LMX adapter: db.lm2:18396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18396)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5619,15 +5619,15 @@ static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvSetTimeout`](../db.lm2#L17565):**
+**Форма вызова [`redisLibuvSetTimeout`](../db.lm2#L17564):**
 
 ```lm2
 db.redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
 ```
 
-**Реализация в заголовке:** [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-114) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
+**Реализация в заголовке:** [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-114) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17536)
 
-Источник: [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-114) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
+Источник: [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-114) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17536)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5648,15 +5648,15 @@ static void redisLibuvTimeout ( uv_timer_t * timer , int status )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisLibuvTimeout`](../db.lm2#L18415):**
+**Форма вызова [`redisLibuvTimeout`](../db.lm2#L18414):**
 
 ```lm2
 db.redis\hiredis\redisLibuvTimeout(input_timer input_status)
 ```
 
-**Реализация в заголовке:** [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-105) · [LMX adapter: db.lm2:18409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18409)
+**Реализация в заголовке:** [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-105) · [LMX adapter: db.lm2:18408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18408)
 
-Источник: [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-105) · [LMX adapter: db.lm2:18409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18409)
+Источник: [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=ru#line-105) · [LMX adapter: db.lm2:18408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18408)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5676,15 +5676,15 @@ static void redisMacOSAddRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSAddRead`](../db.lm2#L19093):**
+**Форма вызова [`redisMacOSAddRead`](../db.lm2#L19092):**
 
 ```lm2
 db.redis\hiredis\redisMacOSAddRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-63) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-63) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-63) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-63) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5704,15 +5704,15 @@ static void redisMacOSAddWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSAddWrite`](../db.lm2#L19098):**
+**Форма вызова [`redisMacOSAddWrite`](../db.lm2#L19097):**
 
 ```lm2
 db.redis\hiredis\redisMacOSAddWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-73) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-73) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-73) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-73) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5736,15 +5736,15 @@ static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackT
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSAsyncCallback`](../db.lm2#L16995):**
+**Форма вызова [`redisMacOSAsyncCallback`](../db.lm2#L16994):**
 
 ```lm2
 db.redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
 ```
 
-**Реализация в заголовке:** [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-88) · [LMX adapter: db.lm2:16983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16983)
+**Реализация в заголовке:** [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-88) · [LMX adapter: db.lm2:16982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16982)
 
-Источник: [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-88) · [LMX adapter: db.lm2:16983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16983)
+Источник: [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-88) · [LMX adapter: db.lm2:16982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16982)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -5767,15 +5767,15 @@ static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef r
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisMacOSAttach`](../db.lm2#L17731):**
+**Форма вызова [`redisMacOSAttach`](../db.lm2#L17730):**
 
 ```lm2
 db.redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
 ```
 
-**Реализация в заголовке:** [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-105) · [LMX adapter: db.lm2:17724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17724)
+**Реализация в заголовке:** [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-105) · [LMX adapter: db.lm2:17723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17723)
 
-Источник: [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-105) · [LMX adapter: db.lm2:17724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17724)
+Источник: [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-105) · [LMX adapter: db.lm2:17723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17723)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5795,15 +5795,15 @@ static void redisMacOSCleanup ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSCleanup`](../db.lm2#L19103):**
+**Форма вызова [`redisMacOSCleanup`](../db.lm2#L19102):**
 
 ```lm2
 db.redis\hiredis\redisMacOSCleanup(input_privdata)
 ```
 
-**Реализация в заголовке:** [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-83) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-83) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-83) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-83) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5823,15 +5823,15 @@ static void redisMacOSDelRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSDelRead`](../db.lm2#L19108):**
+**Форма вызова [`redisMacOSDelRead`](../db.lm2#L19107):**
 
 ```lm2
 db.redis\hiredis\redisMacOSDelRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5851,15 +5851,15 @@ static void redisMacOSDelWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisMacOSDelWrite`](../db.lm2#L19113):**
+**Форма вызова [`redisMacOSDelWrite`](../db.lm2#L19112):**
 
 ```lm2
 db.redis\hiredis\redisMacOSDelWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-78) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=ru#line-78) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5879,15 +5879,15 @@ static inline void redisModuleAddRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleAddRead`](../db.lm2#L19118):**
+**Форма вызова [`redisModuleAddRead`](../db.lm2#L19117):**
 
 ```lm2
 db.redis\hiredis\redisModuleAddRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-36) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-36) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-36) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-36) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5907,15 +5907,15 @@ static inline void redisModuleAddWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleAddWrite`](../db.lm2#L19123):**
+**Форма вызова [`redisModuleAddWrite`](../db.lm2#L19122):**
 
 ```lm2
 db.redis\hiredis\redisModuleAddWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-52) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-52) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-52) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-52) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5938,15 +5938,15 @@ static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisModuleAttach`](../db.lm2#L17758):**
+**Форма вызова [`redisModuleAttach`](../db.lm2#L17757):**
 
 ```lm2
 db.redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-113) · [LMX adapter: db.lm2:17750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17750)
+**Реализация в заголовке:** [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-113) · [LMX adapter: db.lm2:17749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17749)
 
-Источник: [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-113) · [LMX adapter: db.lm2:17750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17750)
+Источник: [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-113) · [LMX adapter: db.lm2:17749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17749)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5966,15 +5966,15 @@ static inline void redisModuleCleanup ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleCleanup`](../db.lm2#L19128):**
+**Форма вызова [`redisModuleCleanup`](../db.lm2#L19127):**
 
 ```lm2
 db.redis\hiredis\redisModuleCleanup(input_privdata)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-76) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-76) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-76) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-76) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -5996,15 +5996,15 @@ static inline int redisModuleCompatibilityCheck ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisModuleCompatibilityCheck`](../db.lm2#L18842):**
+**Форма вызова [`redisModuleCompatibilityCheck`](../db.lm2#L18841):**
 
 ```lm2
 db.redis\hiredis\redisModuleCompatibilityCheck()
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-103) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18830)
+**Реализация в заголовке:** [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-103) · [LMX adapter: db.lm2:18829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18829)
 
-Источник: [redismoduleapi.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-102) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18830) · [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-103) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18830)
+Источник: [redismoduleapi.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-102) · [LMX adapter: db.lm2:18829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18829) · [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-103) · [LMX adapter: db.lm2:18829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18829)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6024,15 +6024,15 @@ static inline void redisModuleDelRead ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleDelRead`](../db.lm2#L19133):**
+**Форма вызова [`redisModuleDelRead`](../db.lm2#L19132):**
 
 ```lm2
 db.redis\hiredis\redisModuleDelRead(input_privdata)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-44) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-44) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-44) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-44) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6052,15 +6052,15 @@ static inline void redisModuleDelWrite ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleDelWrite`](../db.lm2#L19138):**
+**Форма вызова [`redisModuleDelWrite`](../db.lm2#L19137):**
 
 ```lm2
 db.redis\hiredis\redisModuleDelWrite(input_privdata)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-60) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-60) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-60) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-60) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6082,15 +6082,15 @@ static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleReadEvent`](../db.lm2#L17415):**
+**Форма вызова [`redisModuleReadEvent`](../db.lm2#L17414):**
 
 ```lm2
 db.redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-20) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17407)
+**Реализация в заголовке:** [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-20) · [LMX adapter: db.lm2:17406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17406)
 
-Источник: [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-20) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17407)
+Источник: [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-20) · [LMX adapter: db.lm2:17406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17406)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6111,15 +6111,15 @@ static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleSetTimeout`](../db.lm2#L17572):**
+**Форма вызова [`redisModuleSetTimeout`](../db.lm2#L17571):**
 
 ```lm2
 db.redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-92) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
+**Реализация в заголовке:** [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-92) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17536)
 
-Источник: [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-92) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17537)
+Источник: [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-92) · [LMX adapter: db.lm2:17536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17536)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6139,15 +6139,15 @@ static inline void redisModuleStopTimer ( void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleStopTimer`](../db.lm2#L19143):**
+**Форма вызова [`redisModuleStopTimer`](../db.lm2#L19142):**
 
 ```lm2
 db.redis\hiredis\redisModuleStopTimer(input_privdata)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+**Реализация в заголовке:** [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
-Источник: [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18934)
+Источник: [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-68) · [LMX adapter: db.lm2:18933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18933)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6168,15 +6168,15 @@ static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleTimeout`](../db.lm2#L17490):**
+**Форма вызова [`redisModuleTimeout`](../db.lm2#L17489):**
 
 ```lm2
 db.redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-84) · [LMX adapter: db.lm2:17484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17484)
+**Реализация в заголовке:** [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-84) · [LMX adapter: db.lm2:17483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17483)
 
-Источник: [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-84) · [LMX adapter: db.lm2:17484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17484)
+Источник: [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-84) · [LMX adapter: db.lm2:17483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17483)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6198,15 +6198,15 @@ static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisModuleWriteEvent`](../db.lm2#L17422):**
+**Форма вызова [`redisModuleWriteEvent`](../db.lm2#L17421):**
 
 ```lm2
 db.redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
 ```
 
-**Реализация в заголовке:** [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-28) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17407)
+**Реализация в заголовке:** [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-28) · [LMX adapter: db.lm2:17406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17406)
 
-Источник: [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-28) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17407)
+Источник: [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=ru#line-28) · [LMX adapter: db.lm2:17406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17406)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6226,7 +6226,7 @@ void redisNetClose ( redisContext * c )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisNetClose`](../db.lm2#L19449):**
+**Форма вызова [`redisNetClose`](../db.lm2#L19448):**
 
 ```lm2
 db.redis\hiredis\redisNetClose(input_c)
@@ -6234,7 +6234,7 @@ db.redis\hiredis\redisNetClose(input_c)
 
 **Реализация C:** [net.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-76)
 
-Источник: [net.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-40) · [LMX adapter: db.lm2:19440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19440)
+Источник: [net.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-40) · [LMX adapter: db.lm2:19439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19439)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6258,7 +6258,7 @@ ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`redisNetRead`](../db.lm2#L18105):**
+**Форма вызова [`redisNetRead`](../db.lm2#L18104):**
 
 ```lm2
 db.redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
@@ -6266,7 +6266,7 @@ db.redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
 
 **Реализация C:** [net.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-83)
 
-Источник: [net.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-41) · [LMX adapter: db.lm2:18096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18096)
+Источник: [net.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-41) · [LMX adapter: db.lm2:18095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18095)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6288,7 +6288,7 @@ ssize_t redisNetWrite ( redisContext * c )
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`redisNetWrite`](../db.lm2#L19427):**
+**Форма вызова [`redisNetWrite`](../db.lm2#L19426):**
 
 ```lm2
 db.redis\hiredis\redisNetWrite(input_c)
@@ -6296,7 +6296,7 @@ db.redis\hiredis\redisNetWrite(input_c)
 
 **Реализация C:** [net.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-105)
 
-Источник: [net.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-42) · [LMX adapter: db.lm2:19422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19422)
+Источник: [net.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-42) · [LMX adapter: db.lm2:19421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19421)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6316,15 +6316,15 @@ static void redisPollAddRead ( void * data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisPollAddRead`](../db.lm2#L18910):**
+**Форма вызова [`redisPollAddRead`](../db.lm2#L18909):**
 
 ```lm2
 db.redis\hiredis\redisPollAddRead(input_data)
 ```
 
-**Реализация в заголовке:** [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-129) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
+**Реализация в заголовке:** [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-129) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18905)
 
-Источник: [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-129) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
+Источник: [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-129) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18905)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6344,15 +6344,15 @@ static void redisPollAddWrite ( void * data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisPollAddWrite`](../db.lm2#L18915):**
+**Форма вызова [`redisPollAddWrite`](../db.lm2#L18914):**
 
 ```lm2
 db.redis\hiredis\redisPollAddWrite(input_data)
 ```
 
-**Реализация в заголовке:** [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-139) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
+**Реализация в заголовке:** [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-139) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18905)
 
-Источник: [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-139) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
+Источник: [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-139) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18905)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6394,15 +6394,15 @@ while (!exit_loop)
 
 Пример обращается к Redis на 127.0.0.1:6379. Последний аргумент задаёт значение команды SET. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisPollAttach`](../db.lm2#L19329):**
+**Форма вызова [`redisPollAttach`](../db.lm2#L19328):**
 
 ```lm2
 db.redis\hiredis\redisPollAttach(input_ac)
 ```
 
-**Реализация в заголовке:** [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-166) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19319)
+**Реализация в заголовке:** [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-166) · [LMX adapter: db.lm2:19318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19318)
 
-Источник: [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-166) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19319) · [example-poll.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-52)
+Источник: [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-166) · [LMX adapter: db.lm2:19318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19318) · [example-poll.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-52)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6422,15 +6422,15 @@ static void redisPollCleanup ( void * data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisPollCleanup`](../db.lm2#L18920):**
+**Форма вызова [`redisPollCleanup`](../db.lm2#L18919):**
 
 ```lm2
 db.redis\hiredis\redisPollCleanup(input_data)
 ```
 
-**Реализация в заголовке:** [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-149) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
+**Реализация в заголовке:** [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-149) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18905)
 
-Источник: [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-149) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
+Источник: [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-149) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18905)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6450,15 +6450,15 @@ static void redisPollDelRead ( void * data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisPollDelRead`](../db.lm2#L18925):**
+**Форма вызова [`redisPollDelRead`](../db.lm2#L18924):**
 
 ```lm2
 db.redis\hiredis\redisPollDelRead(input_data)
 ```
 
-**Реализация в заголовке:** [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-134) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
+**Реализация в заголовке:** [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-134) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18905)
 
-Источник: [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-134) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
+Источник: [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-134) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18905)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6478,15 +6478,15 @@ static void redisPollDelWrite ( void * data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisPollDelWrite`](../db.lm2#L18930):**
+**Форма вызова [`redisPollDelWrite`](../db.lm2#L18929):**
 
 ```lm2
 db.redis\hiredis\redisPollDelWrite(input_data)
 ```
 
-**Реализация в заголовке:** [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-144) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
+**Реализация в заголовке:** [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-144) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18905)
 
-Источник: [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-144) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18906)
+Источник: [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-144) · [LMX adapter: db.lm2:18905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18905)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6506,7 +6506,7 @@ static double redisPollGetNow ( void )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`redisPollGetNow`](../db.lm2#L18818):**
+**Форма вызова [`redisPollGetNow`](../db.lm2#L18817):**
 
 ```lm2
 db.redis\hiredis\redisPollGetNow()
@@ -6523,9 +6523,9 @@ double: observed := db.redis\hiredis\redisPollGetNow(), difference := observed -
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
-**Реализация в заголовке:** [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-34) · [LMX adapter: db.lm2:18813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18813)
+**Реализация в заголовке:** [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-34) · [LMX adapter: db.lm2:18812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18812)
 
-Источник: [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-34) · [LMX adapter: db.lm2:18813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18813)
+Источник: [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-34) · [LMX adapter: db.lm2:18812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18812)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6546,15 +6546,15 @@ static void redisPollScheduleTimer ( void * data , struct timeval tv )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisPollScheduleTimer`](../db.lm2#L17533):**
+**Форма вызова [`redisPollScheduleTimer`](../db.lm2#L17532):**
 
 ```lm2
 db.redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 ```
 
-**Реализация в заголовке:** [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-159) · [LMX adapter: db.lm2:17526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17526)
+**Реализация в заголовке:** [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-159) · [LMX adapter: db.lm2:17525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17525)
 
-Источник: [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-159) · [LMX adapter: db.lm2:17526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17526)
+Источник: [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-159) · [LMX adapter: db.lm2:17525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17525)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6595,15 +6595,15 @@ static int redisPollTick ( redisAsyncContext * ac , double timeout )
 
 Пример обращается к Redis на 127.0.0.1:6379. Последний аргумент задаёт значение команды SET. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`redisPollTick`](../db.lm2#L17745):**
+**Форма вызова [`redisPollTick`](../db.lm2#L17744):**
 
 ```lm2
 db.redis\hiredis\redisPollTick(input_ac input_timeout)
 ```
 
-**Реализация в заголовке:** [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-52) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17736)
+**Реализация в заголовке:** [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-52) · [LMX adapter: db.lm2:17735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17735)
 
-Источник: [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-49) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17736) · [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-52) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17736) · [example-poll.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-59) · [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-49) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17736)
+Источник: [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-49) · [LMX adapter: db.lm2:17735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17735) · [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-52) · [LMX adapter: db.lm2:17735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17735) · [example-poll.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=ru#line-59) · [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-49) · [LMX adapter: db.lm2:17735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17735)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6625,15 +6625,15 @@ static double redisPollTimevalToDouble ( struct timeval * tv )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`redisPollTimevalToDouble`](../db.lm2#L19520):**
+**Форма вызова [`redisPollTimevalToDouble`](../db.lm2#L19519):**
 
 ```lm2
 db.redis\hiredis\redisPollTimevalToDouble(input_tv)
 ```
 
-**Реализация в заголовке:** [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-28) · [LMX adapter: db.lm2:19514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19514)
+**Реализация в заголовке:** [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-28) · [LMX adapter: db.lm2:19513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19513)
 
-Источник: [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-28) · [LMX adapter: db.lm2:19514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19514)
+Источник: [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=ru#line-28) · [LMX adapter: db.lm2:19513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19513)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6653,7 +6653,7 @@ redisReader * redisReaderCreate ( void )
 
 **Нативный результат:** `redisReader *`.
 
-**Форма вызова [`redisReaderCreate`](../db.lm2#L18850):**
+**Форма вызова [`redisReaderCreate`](../db.lm2#L18849):**
 
 ```lm2
 db.redis\hiredis\redisReaderCreate()
@@ -6661,7 +6661,7 @@ db.redis\hiredis\redisReaderCreate()
 
 **Реализация C:** [hiredis.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-707)
 
-Источник: [hiredis.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-134) · [LMX adapter: db.lm2:18845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18845)
+Источник: [hiredis.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-134) · [LMX adapter: db.lm2:18844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18844)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6685,7 +6685,7 @@ redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
 
 **Нативный результат:** `redisReader *`.
 
-**Форма вызова [`redisReaderCreateWithFunctions`](../db.lm2#L19489):**
+**Форма вызова [`redisReaderCreateWithFunctions`](../db.lm2#L19488):**
 
 ```lm2
 db.redis\hiredis\redisReaderCreateWithFunctions(input_fn)
@@ -6705,7 +6705,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [read.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=ru#line-736)
 
-Источник: [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-120) · [LMX adapter: db.lm2:19483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19483) · [read.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-121) · [LMX adapter: db.lm2:19483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19483) · [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-120) · [LMX adapter: db.lm2:19483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19483)
+Источник: [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-120) · [LMX adapter: db.lm2:19482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19482) · [read.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-121) · [LMX adapter: db.lm2:19482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19482) · [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-120) · [LMX adapter: db.lm2:19482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19482)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6729,7 +6729,7 @@ int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisReaderFeed`](../db.lm2#L18224):**
+**Форма вызова [`redisReaderFeed`](../db.lm2#L18223):**
 
 ```lm2
 db.redis\hiredis\redisReaderFeed(input_r input_buf input_len)
@@ -6737,7 +6737,7 @@ db.redis\hiredis\redisReaderFeed(input_r input_buf input_len)
 
 **Реализация C:** [read.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=ru#line-789)
 
-Источник: [read.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-123) · [LMX adapter: db.lm2:18215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18215)
+Источник: [read.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-123) · [LMX adapter: db.lm2:18214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18214)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6756,18 +6756,18 @@ HiredisResp:
     run:
         reader :@db.redis\hiredis\redisReader db.redis\redisReaderCreate()
         decoded :@ 0
-        Standard\assert(reader != 0)
-        Standard\assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative.REDIS_OK())
-        Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative.REDIS_OK() && decoded = 0)
-        Standard\assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative.REDIS_OK())
-        Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative.REDIS_OK() && decoded != 0)
-        reply :@HiredisNative.Reply (cast: (@(HiredisNative.Reply)) decoded)
-        Standard\assert(reply\type = HiredisNative.REDIS_REPLY_ARRAY() && reply\elements = 2)
-        Standard\assert(reply\element[0]\type = HiredisNative.REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
-        Standard\assert(reply\element[1]\type = HiredisNative.REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+        standard.assert(reader != 0)
+        standard.assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = databases_hiredis.REDIS_OK())
+        standard.assert(db.redis\redisReaderGetReply(reader, @decoded) = databases_hiredis.REDIS_OK() && decoded = 0)
+        standard.assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = databases_hiredis.REDIS_OK())
+        standard.assert(db.redis\redisReaderGetReply(reader, @decoded) = databases_hiredis.REDIS_OK() && decoded != 0)
+        reply :@databases_hiredis.Reply (cast: (@(databases_hiredis.Reply)) decoded)
+        standard.assert(reply\type = databases_hiredis.REDIS_REPLY_ARRAY() && reply\elements = 2)
+        standard.assert(reply\element[0]\type = databases_hiredis.REDIS_REPLY_STRING() && standard.strcmp(reply\element[0]\str, "name") = 0)
+        standard.assert(reply\element[1]\type = databases_hiredis.REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
         db.redis\freeReplyObject(reply)
         db.redis\redisReaderFree(reader)
-        Standard\puts("RESP reply: name, 42")
+        standard.puts("RESP reply: name, 42")
         return: 0
 ```
 
@@ -6791,7 +6791,7 @@ void redisReaderFree ( redisReader * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redisReaderFree`](../db.lm2#L19478):**
+**Форма вызова [`redisReaderFree`](../db.lm2#L19477):**
 
 ```lm2
 db.redis\hiredis\redisReaderFree(input_r)
@@ -6799,7 +6799,7 @@ db.redis\hiredis\redisReaderFree(input_r)
 
 **Реализация C:** [read.c:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=ru#line-769)
 
-Источник: [read.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-122) · [LMX adapter: db.lm2:19474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19474)
+Источник: [read.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-122) · [LMX adapter: db.lm2:19473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19473)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6822,7 +6822,7 @@ int redisReaderGetReply ( redisReader * r , void * * reply )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisReaderGetReply`](../db.lm2#L18236):**
+**Форма вызова [`redisReaderGetReply`](../db.lm2#L18235):**
 
 ```lm2
 db.redis\hiredis\redisReaderGetReply(input_r input_reply)
@@ -6830,7 +6830,7 @@ db.redis\hiredis\redisReaderGetReply(input_r input_reply)
 
 **Реализация C:** [read.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=ru#line-820)
 
-Источник: [read.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-124) · [LMX adapter: db.lm2:18229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18229)
+Источник: [read.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=ru#line-124) · [LMX adapter: db.lm2:18228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18228)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6854,7 +6854,7 @@ int redisReconnect ( redisContext * c )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisReconnect`](../db.lm2#L19413):**
+**Форма вызова [`redisReconnect`](../db.lm2#L19412):**
 
 ```lm2
 db.redis\hiredis\redisReconnect(input_c)
@@ -6883,7 +6883,7 @@ int: observed := db.redis\hiredis\redisReconnect(c), matches := observed = expec
 
 **Реализация C:** [hiredis.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-771)
 
-Источник: [hiredis.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-312) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19389) · [hiredis.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-321) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19389)
+Источник: [hiredis.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-312) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19388) · [hiredis.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-321) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19388)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6907,7 +6907,7 @@ const char * redisSSLContextGetError ( redisSSLContextError error )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`redisSSLContextGetError`](../db.lm2#L18888):**
+**Форма вызова [`redisSSLContextGetError`](../db.lm2#L18887):**
 
 ```lm2
 db.redis\hiredis\redisSSLContextGetError(input_error)
@@ -6934,7 +6934,7 @@ redisSSLContext Уничтожение вспомогательного context.
 
 **Реализация C:** [ssl.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-202)
 
-Источник: [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-102) · [LMX adapter: db.lm2:18882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18882) · [hiredis_ssl.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-106) · [LMX adapter: db.lm2:18882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18882) · [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-102) · [LMX adapter: db.lm2:18882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18882)
+Источник: [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-102) · [LMX adapter: db.lm2:18881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18881) · [hiredis_ssl.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-106) · [LMX adapter: db.lm2:18881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18881) · [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=ru#line-102) · [LMX adapter: db.lm2:18881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18881)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6959,7 +6959,7 @@ redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
 
 **Нативный результат:** `redisPushFn *`.
 
-**Форма вызова [`redisSetPushCallback`](../db.lm2#L18142):**
+**Форма вызова [`redisSetPushCallback`](../db.lm2#L18141):**
 
 ```lm2
 db.redis\hiredis\redisSetPushCallback(input_c input_fn)
@@ -6967,7 +6967,7 @@ db.redis\hiredis\redisSetPushCallback(input_c input_fn)
 
 **Реализация C:** [hiredis.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-972)
 
-Источник: [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-971) · [hiredis.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-323) · [LMX adapter: db.lm2:18134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18134) · [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-971)
+Источник: [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-971) · [hiredis.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-323) · [LMX adapter: db.lm2:18133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18133) · [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-971)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -6989,7 +6989,7 @@ int redisSetTcpNoDelay ( redisContext * c )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisSetTcpNoDelay`](../db.lm2#L19418):**
+**Форма вызова [`redisSetTcpNoDelay`](../db.lm2#L19417):**
 
 ```lm2
 db.redis\hiredis\redisSetTcpNoDelay(input_c)
@@ -6997,7 +6997,7 @@ db.redis\hiredis\redisSetTcpNoDelay(input_c)
 
 **Реализация C:** [net.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=ru#line-255)
 
-Источник: [net.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-54) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19389)
+Источник: [net.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=ru#line-54) · [LMX adapter: db.lm2:19388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19388)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7022,7 +7022,7 @@ int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisSetTcpUserTimeout`](../db.lm2#L18210):**
+**Форма вызова [`redisSetTcpUserTimeout`](../db.lm2#L18209):**
 
 ```lm2
 db.redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
@@ -7030,7 +7030,7 @@ db.redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 
 **Реализация C:** [hiredis.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-967)
 
-Источник: [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-966) · [hiredis.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-327) · [LMX adapter: db.lm2:18196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18196) · [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-966)
+Источник: [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-966) · [hiredis.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-327) · [LMX adapter: db.lm2:18195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18195) · [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-966)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7055,7 +7055,7 @@ int redisSetTimeout ( redisContext * c , const struct timeval tv )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisSetTimeout`](../db.lm2#L18042):**
+**Форма вызова [`redisSetTimeout`](../db.lm2#L18041):**
 
 ```lm2
 db.redis\hiredis\redisSetTimeout(input_c input_tv)
@@ -7063,7 +7063,7 @@ db.redis\hiredis\redisSetTimeout(input_c input_tv)
 
 **Реализация C:** [hiredis.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-951)
 
-Источник: [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-950) · [hiredis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-324) · [LMX adapter: db.lm2:18026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18026) · [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-950)
+Источник: [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-950) · [hiredis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-324) · [LMX adapter: db.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18025) · [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-950)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7083,15 +7083,15 @@ static void redis_source_add_read ( gpointer data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_add_read`](../db.lm2#L16926):**
+**Форма вызова [`redis_source_add_read`](../db.lm2#L16925):**
 
 ```lm2
 db.redis\hiredis\redis_source_add_read(input_data)
 ```
 
-**Реализация в заголовке:** [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-17) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
+**Реализация в заголовке:** [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-17) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16921)
 
-Источник: [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-17) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
+Источник: [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-17) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16921)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7111,15 +7111,15 @@ static void redis_source_add_write ( gpointer data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_add_write`](../db.lm2#L16931):**
+**Форма вызова [`redis_source_add_write`](../db.lm2#L16930):**
 
 ```lm2
 db.redis\hiredis\redis_source_add_write(input_data)
 ```
 
-**Реализация в заголовке:** [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-35) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
+**Реализация в заголовке:** [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-35) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16921)
 
-Источник: [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-35) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
+Источник: [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-35) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16921)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7141,15 +7141,15 @@ static gboolean redis_source_check ( GSource * source )
 
 **Нативный результат:** `gboolean`.
 
-**Форма вызова [`redis_source_check`](../db.lm2#L19215):**
+**Форма вызова [`redis_source_check`](../db.lm2#L19214):**
 
 ```lm2
 db.redis\hiredis\redis_source_check(input_source)
 ```
 
-**Реализация в заголовке:** [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-81) · [LMX adapter: db.lm2:19209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19209)
+**Реализация в заголовке:** [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-81) · [LMX adapter: db.lm2:19208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19208)
 
-Источник: [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-81) · [LMX adapter: db.lm2:19209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19209)
+Источник: [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-81) · [LMX adapter: db.lm2:19208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19208)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7169,15 +7169,15 @@ static void redis_source_cleanup ( gpointer data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_cleanup`](../db.lm2#L16936):**
+**Форма вызова [`redis_source_cleanup`](../db.lm2#L16935):**
 
 ```lm2
 db.redis\hiredis\redis_source_cleanup(input_data)
 ```
 
-**Реализация в заголовке:** [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-53) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
+**Реализация в заголовке:** [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-53) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16921)
 
-Источник: [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-53) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
+Источник: [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-53) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16921)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7197,15 +7197,15 @@ static void redis_source_del_read ( gpointer data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_del_read`](../db.lm2#L16941):**
+**Форма вызова [`redis_source_del_read`](../db.lm2#L16940):**
 
 ```lm2
 db.redis\hiredis\redis_source_del_read(input_data)
 ```
 
-**Реализация в заголовке:** [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-26) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
+**Реализация в заголовке:** [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-26) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16921)
 
-Источник: [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-26) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
+Источник: [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-26) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16921)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7225,15 +7225,15 @@ static void redis_source_del_write ( gpointer data )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_del_write`](../db.lm2#L16946):**
+**Форма вызова [`redis_source_del_write`](../db.lm2#L16945):**
 
 ```lm2
 db.redis\hiredis\redis_source_del_write(input_data)
 ```
 
-**Реализация в заголовке:** [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-44) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
+**Реализация в заголовке:** [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-44) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16921)
 
-Источник: [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-44) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16922)
+Источник: [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-44) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16921)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7257,15 +7257,15 @@ static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback 
 
 **Нативный результат:** `gboolean`.
 
-**Форма вызова [`redis_source_dispatch`](../db.lm2#L17466):**
+**Форма вызова [`redis_source_dispatch`](../db.lm2#L17465):**
 
 ```lm2
 db.redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
 ```
 
-**Реализация в заголовке:** [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-88) · [LMX adapter: db.lm2:17455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17455)
+**Реализация в заголовке:** [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-88) · [LMX adapter: db.lm2:17454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17454)
 
-Источник: [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-88) · [LMX adapter: db.lm2:17455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17455)
+Источник: [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-88) · [LMX adapter: db.lm2:17454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17454)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7285,15 +7285,15 @@ static void redis_source_finalize ( GSource * source )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`redis_source_finalize`](../db.lm2#L19224):**
+**Форма вызова [`redis_source_finalize`](../db.lm2#L19223):**
 
 ```lm2
 db.redis\hiredis\redis_source_finalize(input_source)
 ```
 
-**Реализация в заголовке:** [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-112) · [LMX adapter: db.lm2:19219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19219)
+**Реализация в заголовке:** [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-112) · [LMX adapter: db.lm2:19218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19218)
 
-Источник: [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-112) · [LMX adapter: db.lm2:19219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19219)
+Источник: [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-112) · [LMX adapter: db.lm2:19218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19218)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7315,15 +7315,15 @@ static GSource * redis_source_new ( redisAsyncContext * ac )
 
 **Нативный результат:** `GSource *`.
 
-**Форма вызова [`redis_source_new`](../db.lm2#L19338):**
+**Форма вызова [`redis_source_new`](../db.lm2#L19337):**
 
 ```lm2
 db.redis\hiredis\redis_source_new(input_ac)
 ```
 
-**Реализация в заголовке:** [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-123) · [LMX adapter: db.lm2:19333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19333)
+**Реализация в заголовке:** [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-123) · [LMX adapter: db.lm2:19332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19332)
 
-Источник: [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-123) · [LMX adapter: db.lm2:19333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19333)
+Источник: [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-123) · [LMX adapter: db.lm2:19332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19332)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7346,15 +7346,15 @@ static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
 
 **Нативный результат:** `gboolean`.
 
-**Форма вызова [`redis_source_prepare`](../db.lm2#L17479):**
+**Форма вызова [`redis_source_prepare`](../db.lm2#L17478):**
 
 ```lm2
 db.redis\hiredis\redis_source_prepare(input_source input_timeout_)
 ```
 
-**Реализация в заголовке:** [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-72) · [LMX adapter: db.lm2:17471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17471)
+**Реализация в заголовке:** [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-72) · [LMX adapter: db.lm2:17470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17470)
 
-Источник: [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-72) · [LMX adapter: db.lm2:17471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17471)
+Источник: [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=ru#line-72) · [LMX adapter: db.lm2:17470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17470)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7380,7 +7380,7 @@ int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisvAppendCommand`](../db.lm2#L18004):**
+**Форма вызова [`redisvAppendCommand`](../db.lm2#L18003):**
 
 ```lm2
 db.redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
@@ -7388,7 +7388,7 @@ db.redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 
 **Реализация C:** [hiredis.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1138)
 
-Источник: [hiredis.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-344) · [LMX adapter: db.lm2:17994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17994) · [hiredis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-346) · [LMX adapter: db.lm2:17994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17994)
+Источник: [hiredis.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-344) · [LMX adapter: db.lm2:17993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17993) · [hiredis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-346) · [LMX adapter: db.lm2:17993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17993)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7416,7 +7416,7 @@ int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisvAsyncCommand`](../db.lm2#L17820):**
+**Форма вызова [`redisvAsyncCommand`](../db.lm2#L17819):**
 
 ```lm2
 db.redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
@@ -7424,7 +7424,7 @@ db.redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_forma
 
 **Реализация C:** [async.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-970)
 
-Источник: [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-141) · [LMX adapter: db.lm2:17805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17805) · [async.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-143) · [LMX adapter: db.lm2:17805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17805) · [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-141) · [LMX adapter: db.lm2:17805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17805)
+Источник: [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-141) · [LMX adapter: db.lm2:17804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17804) · [async.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-143) · [LMX adapter: db.lm2:17804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17804) · [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-141) · [LMX adapter: db.lm2:17804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17804)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7450,7 +7450,7 @@ void * redisvCommand ( redisContext * c , const char * format , va_list ap )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`redisvCommand`](../db.lm2#L18021):**
+**Форма вызова [`redisvCommand`](../db.lm2#L18020):**
 
 ```lm2
 db.redis\hiredis\redisvCommand(input_c input_format input_ap)
@@ -7458,7 +7458,7 @@ db.redis\hiredis\redisvCommand(input_c input_format input_ap)
 
 **Реализация C:** [hiredis.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1211)
 
-Источник: [hiredis.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-350) · [LMX adapter: db.lm2:18008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18008) · [hiredis.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-355) · [LMX adapter: db.lm2:18008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18008)
+Источник: [hiredis.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-350) · [LMX adapter: db.lm2:18007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18007) · [hiredis.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-355) · [LMX adapter: db.lm2:18007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18007)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7484,7 +7484,7 @@ int redisvFormatCommand ( char * * target , const char * format , va_list ap )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`redisvFormatCommand`](../db.lm2#L18266):**
+**Форма вызова [`redisvFormatCommand`](../db.lm2#L18265):**
 
 ```lm2
 db.redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
@@ -7492,7 +7492,7 @@ db.redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 
 **Реализация C:** [hiredis.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-323)
 
-Источник: [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-139) · [LMX adapter: db.lm2:18256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18256) · [hiredis.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-140) · [LMX adapter: db.lm2:18256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18256) · [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-139) · [LMX adapter: db.lm2:18256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18256)
+Источник: [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-139) · [LMX adapter: db.lm2:18255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18255) · [hiredis.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-140) · [LMX adapter: db.lm2:18255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18255) · [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-139) · [LMX adapter: db.lm2:18255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18255)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7516,7 +7516,7 @@ void * sdsAllocPtr ( sds s )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sdsAllocPtr`](../db.lm2#L19565):**
+**Форма вызова [`sdsAllocPtr`](../db.lm2#L19564):**
 
 ```lm2
 db.redis\hiredis\sdsAllocPtr(input_s)
@@ -7524,7 +7524,7 @@ db.redis\hiredis\sdsAllocPtr(input_s)
 
 **Реализация C:** [sds.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-290)
 
-Источник: [sds.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-288) · [sds.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-270) · [LMX adapter: db.lm2:19558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19558)
+Источник: [sds.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-288) · [sds.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-270) · [LMX adapter: db.lm2:19557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19557)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7548,7 +7548,7 @@ size_t sdsAllocSize ( sds s )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`sdsAllocSize`](../db.lm2#L19576):**
+**Форма вызова [`sdsAllocSize`](../db.lm2#L19575):**
 
 ```lm2
 db.redis\hiredis\sdsAllocSize(input_s)
@@ -7568,7 +7568,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [sds.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-283)
 
-Источник: [sds.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-276) · [sds.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-269) · [LMX adapter: db.lm2:19569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19569)
+Источник: [sds.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-276) · [sds.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-269) · [LMX adapter: db.lm2:19568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19568)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7591,7 +7591,7 @@ void sdsIncrLen ( sds s , int incr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sdsIncrLen`](../db.lm2#L18554):**
+**Форма вызова [`sdsIncrLen`](../db.lm2#L18553):**
 
 ```lm2
 db.redis\hiredis\sdsIncrLen(input_s input_incr)
@@ -7615,7 +7615,7 @@ sdsIncrLen(s, nread);
 
 **Реализация C:** [sds.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-317)
 
-Источник: [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-294) · [sds.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-267) · [LMX adapter: db.lm2:18546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18546) · [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-294)
+Источник: [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-294) · [sds.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-267) · [LMX adapter: db.lm2:18545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18545) · [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-294)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7640,7 +7640,7 @@ sds sdsMakeRoomFor ( sds s , size_t addlen )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsMakeRoomFor`](../db.lm2#L18584):**
+**Форма вызова [`sdsMakeRoomFor`](../db.lm2#L18583):**
 
 ```lm2
 db.redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
@@ -7657,7 +7657,7 @@ db.redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
 
 **Реализация C:** [sds.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-197)
 
-Источник: [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-265) · [LMX adapter: db.lm2:18576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18576) · [sds.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-266) · [LMX adapter: db.lm2:18576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18576) · [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-265) · [LMX adapter: db.lm2:18576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18576)
+Источник: [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-265) · [LMX adapter: db.lm2:18575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18575) · [sds.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-266) · [LMX adapter: db.lm2:18575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18575) · [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-265) · [LMX adapter: db.lm2:18575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18575)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7681,7 +7681,7 @@ sds sdsRemoveFreeSpace ( sds s )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsRemoveFreeSpace`](../db.lm2#L19554):**
+**Форма вызова [`sdsRemoveFreeSpace`](../db.lm2#L19553):**
 
 ```lm2
 db.redis\hiredis\sdsRemoveFreeSpace(input_s)
@@ -7696,7 +7696,7 @@ db.redis\hiredis\sdsRemoveFreeSpace(input_s)
 
 **Реализация C:** [sds.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-250)
 
-Источник: [sds.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-244) · [sds.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-268) · [LMX adapter: db.lm2:19547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19547)
+Источник: [sds.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-244) · [sds.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-268) · [LMX adapter: db.lm2:19546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19546)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7719,13 +7719,13 @@ int sdsTest ( int argc , char * argv [ ] )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sdsTest`](../db.lm2#L17402):**
+**Форма вызова [`sdsTest`](../db.lm2#L17401):**
 
 ```lm2
 db.redis\hiredis\sdsTest(input_argc input_argv)
 ```
 
-Источник: [sds.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-281) · [LMX adapter: db.lm2:17395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17395)
+Источник: [sds.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-281) · [LMX adapter: db.lm2:17394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17394)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7745,7 +7745,7 @@ void sds_free ( void * ptr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sds_free`](../db.lm2#L19156):**
+**Форма вызова [`sds_free`](../db.lm2#L19155):**
 
 ```lm2
 db.redis\hiredis\sds_free(input_ptr)
@@ -7753,7 +7753,7 @@ db.redis\hiredis\sds_free(input_ptr)
 
 **Реализация C:** [sds.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1116)
 
-Источник: [sds.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-278) · [LMX adapter: db.lm2:19147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19147)
+Источник: [sds.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-278) · [LMX adapter: db.lm2:19146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19146)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7777,7 +7777,7 @@ void * sds_malloc ( size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sds_malloc`](../db.lm2#L19640):**
+**Форма вызова [`sds_malloc`](../db.lm2#L19639):**
 
 ```lm2
 db.redis\hiredis\sds_malloc(input_size)
@@ -7792,7 +7792,7 @@ db.redis\hiredis\sds_malloc(input_size)
 
 **Реализация C:** [sds.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1114)
 
-Источник: [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-272) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19627) · [sds.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-276) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19627) · [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-272) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19627)
+Источник: [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-272) · [LMX adapter: db.lm2:19626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19626) · [sds.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-276) · [LMX adapter: db.lm2:19626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19626) · [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-272) · [LMX adapter: db.lm2:19626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19626)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7815,7 +7815,7 @@ void * sds_realloc ( void * ptr , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sds_realloc`](../db.lm2#L17521):**
+**Форма вызова [`sds_realloc`](../db.lm2#L17520):**
 
 ```lm2
 db.redis\hiredis\sds_realloc(input_ptr input_size)
@@ -7823,7 +7823,7 @@ db.redis\hiredis\sds_realloc(input_ptr input_size)
 
 **Реализация C:** [sds.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1115)
 
-Источник: [sds.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-277) · [LMX adapter: db.lm2:17508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17508)
+Источник: [sds.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-277) · [LMX adapter: db.lm2:17507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17507)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7847,15 +7847,15 @@ static inline size_t sdsalloc ( const sds s )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`sdsalloc`](../db.lm2#L16907):**
+**Форма вызова [`sdsalloc`](../db.lm2#L16906):**
 
 ```lm2
 db.redis\hiredis\sdsalloc(input_s)
 ```
 
-**Реализация в заголовке:** [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-190) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
+**Реализация в заголовке:** [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-190) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16900)
 
-Источник: [sds.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-189) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901) · [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-190) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
+Источник: [sds.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-189) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16900) · [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-190) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16900)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7877,15 +7877,15 @@ static inline size_t sdsavail ( const sds s )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`sdsavail`](../db.lm2#L16912):**
+**Форма вызова [`sdsavail`](../db.lm2#L16911):**
 
 ```lm2
 db.redis\hiredis\sdsavail(input_s)
 ```
 
-**Реализация в заголовке:** [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-114) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
+**Реализация в заголовке:** [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-114) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16900)
 
-Источник: [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-114) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
+Источник: [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-114) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16900)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7910,7 +7910,7 @@ sds sdscat ( sds s , const char * t )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdscat`](../db.lm2#L18441):**
+**Форма вызова [`sdscat`](../db.lm2#L18440):**
 
 ```lm2
 db.redis\hiredis\sdscat(input_s input_t)
@@ -7925,7 +7925,7 @@ db.redis\hiredis\sdscat(input_s input_t)
 
 **Реализация C:** [sds.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-396)
 
-Источник: [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-392) · [sds.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-235) · [LMX adapter: db.lm2:18433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18433) · [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-392)
+Источник: [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-392) · [sds.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-235) · [LMX adapter: db.lm2:18432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18432) · [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-392)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -7981,7 +7981,7 @@ sds sdscatlen ( sds s , const void * t , size_t len )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdscatlen`](../db.lm2#L18541):**
+**Форма вызова [`sdscatlen`](../db.lm2#L18540):**
 
 ```lm2
 db.redis\hiredis\sdscatlen(input_s input_t input_len)
@@ -7996,7 +7996,7 @@ db.redis\hiredis\sdscatlen(input_s input_t input_len)
 
 **Реализация C:** [sds.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-381)
 
-Источник: [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-376) · [sds.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-234) · [LMX adapter: db.lm2:18530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18530) · [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-376)
+Источник: [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-376) · [sds.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-234) · [LMX adapter: db.lm2:18529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18529) · [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-376)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8052,7 +8052,7 @@ sds sdscatrepr ( sds s , const char * p , size_t len )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdscatrepr`](../db.lm2#L18482):**
+**Форма вызова [`sdscatrepr`](../db.lm2#L18481):**
 
 ```lm2
 db.redis\hiredis\sdscatrepr(input_s input_p input_len)
@@ -8067,7 +8067,7 @@ db.redis\hiredis\sdscatrepr(input_s input_p input_len)
 
 **Реализация C:** [sds.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-875)
 
-Источник: [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-869) · [sds.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-259) · [LMX adapter: db.lm2:18471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18471) · [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-869)
+Источник: [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-869) · [sds.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-259) · [LMX adapter: db.lm2:18470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18470) · [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-869)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8092,7 +8092,7 @@ sds sdscatsds ( sds s , const sds t )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdscatsds`](../db.lm2#L18525):**
+**Форма вызова [`sdscatsds`](../db.lm2#L18524):**
 
 ```lm2
 db.redis\hiredis\sdscatsds(input_s input_t)
@@ -8107,7 +8107,7 @@ db.redis\hiredis\sdscatsds(input_s input_t)
 
 **Реализация C:** [sds.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-404)
 
-Источник: [sds.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-400) · [sds.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-236) · [LMX adapter: db.lm2:18517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18517)
+Источник: [sds.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-400) · [sds.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-236) · [LMX adapter: db.lm2:18516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18516)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8133,7 +8133,7 @@ sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdscatvprintf`](../db.lm2#L18512):**
+**Форма вызова [`sdscatvprintf`](../db.lm2#L18511):**
 
 ```lm2
 db.redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
@@ -8141,7 +8141,7 @@ db.redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
 
 **Реализация C:** [sds.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-506)
 
-Источник: [sds.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-505) · [sds.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-240) · [LMX adapter: db.lm2:18502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18502)
+Источник: [sds.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-505) · [sds.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-240) · [LMX adapter: db.lm2:18501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18501)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8163,7 +8163,7 @@ void sdsclear ( sds s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sdsclear`](../db.lm2#L19587):**
+**Форма вызова [`sdsclear`](../db.lm2#L19586):**
 
 ```lm2
 db.redis\hiredis\sdsclear(input_s)
@@ -8171,7 +8171,7 @@ db.redis\hiredis\sdsclear(input_s)
 
 **Реализация C:** [sds.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-186)
 
-Источник: [sds.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-182) · [sds.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-252) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19580)
+Источник: [sds.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-182) · [sds.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-252) · [LMX adapter: db.lm2:19579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19579)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8200,7 +8200,7 @@ int sdscmp ( const sds s1 , const sds s2 )
 
 Если две string имеют один и тот же префикс, но одна из двух содержит дополнительные символы, считается, что более длинная string больше, чем меньшая.
 
-**Форма вызова [`sdscmp`](../db.lm2#L16887):**
+**Форма вызова [`sdscmp`](../db.lm2#L16886):**
 
 ```lm2
 db.redis\hiredis\sdscmp(input_s1 input_s2)
@@ -8208,7 +8208,7 @@ db.redis\hiredis\sdscmp(input_s1 input_s2)
 
 **Реализация C:** [sds.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-784)
 
-Источник: [sds.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-773) · [sds.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-253) · [LMX adapter: db.lm2:16877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16877)
+Источник: [sds.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-773) · [sds.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-253) · [LMX adapter: db.lm2:16876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16876)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8233,7 +8233,7 @@ sds sdscpy ( sds s , const char * t )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdscpy`](../db.lm2#L18449):**
+**Форма вызова [`sdscpy`](../db.lm2#L18448):**
 
 ```lm2
 db.redis\hiredis\sdscpy(input_s input_t)
@@ -8241,7 +8241,7 @@ db.redis\hiredis\sdscpy(input_s input_t)
 
 **Реализация C:** [sds.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-423)
 
-Источник: [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-421) · [sds.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-238) · [LMX adapter: db.lm2:18433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18433) · [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-421)
+Источник: [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-421) · [sds.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-238) · [LMX adapter: db.lm2:18432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18432) · [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-421)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8267,7 +8267,7 @@ sds sdscpylen ( sds s , const char * t , size_t len )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdscpylen`](../db.lm2#L18497):**
+**Форма вызова [`sdscpylen`](../db.lm2#L18496):**
 
 ```lm2
 db.redis\hiredis\sdscpylen(input_s input_t input_len)
@@ -8275,7 +8275,7 @@ db.redis\hiredis\sdscpylen(input_s input_t input_len)
 
 **Реализация C:** [sds.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-410)
 
-Источник: [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-408) · [sds.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-237) · [LMX adapter: db.lm2:18486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18486) · [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-408)
+Источник: [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-408) · [sds.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-237) · [LMX adapter: db.lm2:18485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18485) · [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-408)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8299,7 +8299,7 @@ sds sdsdup ( const sds s )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsdup`](../db.lm2#L16897):**
+**Форма вызова [`sdsdup`](../db.lm2#L16896):**
 
 ```lm2
 db.redis\hiredis\sdsdup(input_s)
@@ -8307,7 +8307,7 @@ db.redis\hiredis\sdsdup(input_s)
 
 **Реализация C:** [sds.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-153)
 
-Источник: [sds.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-152) · [sds.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-231) · [LMX adapter: db.lm2:16891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16891)
+Источник: [sds.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-152) · [sds.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-231) · [LMX adapter: db.lm2:16890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16890)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8329,7 +8329,7 @@ sds sdsempty ( void )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsempty`](../db.lm2#L18859):**
+**Форма вызова [`sdsempty`](../db.lm2#L18858):**
 
 ```lm2
 db.redis\hiredis\sdsempty()
@@ -8337,7 +8337,7 @@ db.redis\hiredis\sdsempty()
 
 **Реализация C:** [sds.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-142)
 
-Источник: [sds.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-140) · [sds.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-230) · [LMX adapter: db.lm2:18853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18853)
+Источник: [sds.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-140) · [sds.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-230) · [LMX adapter: db.lm2:18852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18852)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8359,7 +8359,7 @@ void sdsfree ( sds s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sdsfree`](../db.lm2#L19593):**
+**Форма вызова [`sdsfree`](../db.lm2#L19592):**
 
 ```lm2
 db.redis\hiredis\sdsfree(input_s)
@@ -8367,7 +8367,7 @@ db.redis\hiredis\sdsfree(input_s)
 
 **Реализация C:** [sds.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-158)
 
-Источник: [sds.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-157) · [sds.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-232) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19580)
+Источник: [sds.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-157) · [sds.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-232) · [LMX adapter: db.lm2:19579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19579)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8390,7 +8390,7 @@ void sdsfreesplitres ( sds * tokens , int count )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sdsfreesplitres`](../db.lm2#L18342):**
+**Форма вызова [`sdsfreesplitres`](../db.lm2#L18341):**
 
 ```lm2
 db.redis\hiredis\sdsfreesplitres(input_tokens input_count)
@@ -8398,7 +8398,7 @@ db.redis\hiredis\sdsfreesplitres(input_tokens input_count)
 
 **Реализация C:** [sds.c:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-862)
 
-Источник: [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-861) · [sds.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-255) · [LMX adapter: db.lm2:18335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18335) · [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-861)
+Источник: [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-861) · [sds.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-255) · [LMX adapter: db.lm2:18334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18334) · [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-861)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8422,7 +8422,7 @@ sds sdsfromlonglong ( long long value )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsfromlonglong`](../db.lm2#L16978):**
+**Форма вызова [`sdsfromlonglong`](../db.lm2#L16977):**
 
 ```lm2
 db.redis\hiredis\sdsfromlonglong(input_value)
@@ -8437,7 +8437,7 @@ sdscatprintf(sdsempty(),"%lld\n", значение);
 
 **Реализация C:** [sds.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-498)
 
-Источник: [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-494) · [sds.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-258) · [LMX adapter: db.lm2:16972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16972) · [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-494)
+Источник: [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-494) · [sds.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-258) · [LMX adapter: db.lm2:16971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16971) · [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-494)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8462,7 +8462,7 @@ sds sdsgrowzero ( sds s , size_t len )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsgrowzero`](../db.lm2#L18607):**
+**Форма вызова [`sdsgrowzero`](../db.lm2#L18606):**
 
 ```lm2
 db.redis\hiredis\sdsgrowzero(input_s input_len)
@@ -8477,7 +8477,7 @@ db.redis\hiredis\sdsgrowzero(input_s input_len)
 
 **Реализация C:** [sds.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-363)
 
-Источник: [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-358) · [sds.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-233) · [LMX adapter: db.lm2:18598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18598) · [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-358)
+Источник: [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-358) · [sds.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-233) · [LMX adapter: db.lm2:18597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18597) · [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-358)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8498,15 +8498,15 @@ static inline void sdsinclen ( sds s , size_t inc )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sdsinclen`](../db.lm2#L18594):**
+**Форма вызова [`sdsinclen`](../db.lm2#L18593):**
 
 ```lm2
 db.redis\hiredis\sdsinclen(input_s input_inc)
 ```
 
-**Реализация в заголовке:** [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-164) · [LMX adapter: db.lm2:18588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18588)
+**Реализация в заголовке:** [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-164) · [LMX adapter: db.lm2:18587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18587)
 
-Источник: [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-164) · [LMX adapter: db.lm2:18588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18588)
+Источник: [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-164) · [LMX adapter: db.lm2:18587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18587)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8532,7 +8532,7 @@ sds sdsjoin ( char * * argv , int argc , char * sep )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsjoin`](../db.lm2#L18300):**
+**Форма вызова [`sdsjoin`](../db.lm2#L18299):**
 
 ```lm2
 db.redis\hiredis\sdsjoin(input_argv input_argc input_sep)
@@ -8540,7 +8540,7 @@ db.redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 
 **Реализация C:** [sds.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1086)
 
-Источник: [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1084) · [sds.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-262) · [LMX adapter: db.lm2:18290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18290) · [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1084)
+Источник: [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1084) · [sds.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-262) · [LMX adapter: db.lm2:18289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18289) · [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1084)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8567,7 +8567,7 @@ sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsjoinsds`](../db.lm2#L18378):**
+**Форма вызова [`sdsjoinsds`](../db.lm2#L18377):**
 
 ```lm2
 db.redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
@@ -8575,7 +8575,7 @@ db.redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
 
 **Реализация C:** [sds.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1098)
 
-Источник: [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1097) · [sds.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-263) · [LMX adapter: db.lm2:18366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18366) · [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1097)
+Источник: [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1097) · [sds.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-263) · [LMX adapter: db.lm2:18365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18365) · [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1097)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8597,15 +8597,15 @@ static inline size_t sdslen ( const sds s )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`sdslen`](../db.lm2#L16917):**
+**Форма вызова [`sdslen`](../db.lm2#L16916):**
 
 ```lm2
 db.redis\hiredis\sdslen(input_s)
 ```
 
-**Реализация в заголовке:** [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-97) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
+**Реализация в заголовке:** [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-97) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16900)
 
-Источник: [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-97) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
+Источник: [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-97) · [LMX adapter: db.lm2:16900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16900)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8632,7 +8632,7 @@ sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsmapchars`](../db.lm2#L18466):**
+**Форма вызова [`sdsmapchars`](../db.lm2#L18465):**
 
 ```lm2
 db.redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
@@ -8650,7 +8650,7 @@ function возвращает pointer string sds, который всегда с
 
 **Реализация C:** [sds.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1070)
 
-Источник: [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1061) · [sds.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-261) · [LMX adapter: db.lm2:18454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18454) · [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1061)
+Источник: [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1061) · [sds.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-261) · [LMX adapter: db.lm2:18453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18453) · [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1061)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8674,7 +8674,7 @@ sds sdsnew ( const char * init )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsnew`](../db.lm2#L16840):**
+**Форма вызова [`sdsnew`](../db.lm2#L16839):**
 
 ```lm2
 db.redis\hiredis\sdsnew(input_init)
@@ -8682,7 +8682,7 @@ db.redis\hiredis\sdsnew(input_init)
 
 **Реализация C:** [sds.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-147)
 
-Источник: [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-146) · [sds.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-229) · [LMX adapter: db.lm2:16834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16834) · [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-146)
+Источник: [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-146) · [sds.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-229) · [LMX adapter: db.lm2:16833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16833) · [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-146)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8707,7 +8707,7 @@ sds sdsnewlen ( const void * init , size_t initlen )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdsnewlen`](../db.lm2#L17377):**
+**Форма вызова [`sdsnewlen`](../db.lm2#L17376):**
 
 ```lm2
 db.redis\hiredis\sdsnewlen(input_init input_initlen)
@@ -8726,7 +8726,7 @@ mystring = sdsnewlen("abc",3);
 
 **Реализация C:** [sds.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-83)
 
-Источник: [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-71) · [sds.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-228) · [LMX adapter: db.lm2:17368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17368) · [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-71)
+Источник: [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-71) · [sds.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-228) · [LMX adapter: db.lm2:17367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17367) · [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-71)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8757,7 +8757,7 @@ int sdsrange ( sds s , ssize_t start , ssize_t end )
 
 s = sdsnew("Hello World"); sdsrange(s,1,-1); => "ello World"
 
-**Форма вызова [`sdsrange`](../db.lm2#L18571):**
+**Форма вызова [`sdsrange`](../db.lm2#L18570):**
 
 ```lm2
 db.redis\hiredis\sdsrange(input_s input_start input_end)
@@ -8776,7 +8776,7 @@ string изменяется на месте.
 
 **Реализация C:** [sds.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-729)
 
-Источник: [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-709) · [sds.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-250) · [LMX adapter: db.lm2:18559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18559) · [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-709)
+Источник: [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-709) · [sds.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-250) · [LMX adapter: db.lm2:18558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18558) · [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-709)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8797,15 +8797,15 @@ static inline void sdssetalloc ( sds s , size_t newlen )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sdssetalloc`](../db.lm2#L18617):**
+**Форма вызова [`sdssetalloc`](../db.lm2#L18616):**
 
 ```lm2
 db.redis\hiredis\sdssetalloc(input_s input_newlen)
 ```
 
-**Реализация в заголовке:** [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-207) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18611)
+**Реализация в заголовке:** [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-207) · [LMX adapter: db.lm2:18610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18610)
 
-Источник: [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-207) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18611)
+Источник: [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-207) · [LMX adapter: db.lm2:18610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18610)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8826,15 +8826,15 @@ static inline void sdssetlen ( sds s , size_t newlen )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sdssetlen`](../db.lm2#L18623):**
+**Форма вызова [`sdssetlen`](../db.lm2#L18622):**
 
 ```lm2
 db.redis\hiredis\sdssetlen(input_s input_newlen)
 ```
 
-**Реализация в заголовке:** [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-140) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18611)
+**Реализация в заголовке:** [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-140) · [LMX adapter: db.lm2:18610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18610)
 
-Источник: [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-140) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18611)
+Источник: [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-140) · [LMX adapter: db.lm2:18610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18610)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8859,7 +8859,7 @@ sds * sdssplitargs ( const char * line , int * argc )
 
 **Нативный результат:** `sds *`.
 
-**Форма вызова [`sdssplitargs`](../db.lm2#L17350):**
+**Форма вызова [`sdssplitargs`](../db.lm2#L17349):**
 
 ```lm2
 db.redis\hiredis\sdssplitargs(input_line input_argc)
@@ -8882,7 +8882,7 @@ function возвращает выделенные token в случае усп�
 
 **Реализация C:** [sds.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-943)
 
-Источник: [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-924) · [sds.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-260) · [LMX adapter: db.lm2:17342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17342) · [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-924)
+Источник: [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-924) · [sds.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-260) · [LMX adapter: db.lm2:17341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17341) · [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-924)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8910,7 +8910,7 @@ sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , i
 
 **Нативный результат:** `sds *`.
 
-**Форма вызова [`sdssplitlen`](../db.lm2#L17322):**
+**Форма вызова [`sdssplitlen`](../db.lm2#L17321):**
 
 ```lm2
 db.redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
@@ -8929,7 +8929,7 @@ db.redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_coun
 
 **Реализация C:** [sds.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-812)
 
-Источник: [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-796) · [sds.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-254) · [LMX adapter: db.lm2:17307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17307) · [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-796)
+Источник: [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-796) · [sds.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-254) · [LMX adapter: db.lm2:17306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17306) · [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-796)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8951,7 +8951,7 @@ void sdstolower ( sds s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sdstolower`](../db.lm2#L19599):**
+**Форма вызова [`sdstolower`](../db.lm2#L19598):**
 
 ```lm2
 db.redis\hiredis\sdstolower(input_s)
@@ -8959,7 +8959,7 @@ db.redis\hiredis\sdstolower(input_s)
 
 **Реализация C:** [sds.c:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-760)
 
-Источник: [sds.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-759) · [sds.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-256) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19580)
+Источник: [sds.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-759) · [sds.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-256) · [LMX adapter: db.lm2:19579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19579)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -8981,7 +8981,7 @@ void sdstoupper ( sds s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sdstoupper`](../db.lm2#L19605):**
+**Форма вызова [`sdstoupper`](../db.lm2#L19604):**
 
 ```lm2
 db.redis\hiredis\sdstoupper(input_s)
@@ -8989,7 +8989,7 @@ db.redis\hiredis\sdstoupper(input_s)
 
 **Реализация C:** [sds.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-767)
 
-Источник: [sds.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-766) · [sds.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-257) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19580)
+Источник: [sds.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-766) · [sds.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-257) · [LMX adapter: db.lm2:19579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19579)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9014,7 +9014,7 @@ sds sdstrim ( sds s , const char * cset )
 
 **Нативный результат:** `sds`.
 
-**Форма вызова [`sdstrim`](../db.lm2#L18429):**
+**Форма вызова [`sdstrim`](../db.lm2#L18428):**
 
 ```lm2
 db.redis\hiredis\sdstrim(input_s input_cset)
@@ -9035,7 +9035,7 @@ s = sdsnew("AA...AA.a.aa.aHelloWorld     :::"); s = sdstrim(s,"Aa. :"); printf("
 
 **Реализация C:** [sds.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-694)
 
-Источник: [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-680) · [sds.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-249) · [LMX adapter: db.lm2:18420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18420) · [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-680)
+Источник: [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-680) · [sds.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-249) · [LMX adapter: db.lm2:18419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18419) · [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-680)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9057,7 +9057,7 @@ void sdsupdatelen ( sds s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sdsupdatelen`](../db.lm2#L19612):**
+**Форма вызова [`sdsupdatelen`](../db.lm2#L19611):**
 
 ```lm2
 db.redis\hiredis\sdsupdatelen(input_s)
@@ -9077,7 +9077,7 @@ sdsupdatelen(s); printf("%d\n", sdslen(s));
 
 **Реализация C:** [sds.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-177)
 
-Источник: [sds.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-163) · [sds.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-251) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19580)
+Источник: [sds.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-163) · [sds.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-251) · [LMX adapter: db.lm2:19579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19579)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9101,7 +9101,7 @@ int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrle
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`win32_bind`](../db.lm2#L17091):**
+**Форма вызова [`win32_bind`](../db.lm2#L17090):**
 
 ```lm2
 db.redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
@@ -9109,7 +9109,7 @@ db.redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
 
 **Реализация C:** [sockcompat.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-171)
 
-Источник: [sockcompat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-65) · [LMX adapter: db.lm2:17082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17082)
+Источник: [sockcompat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-65) · [LMX adapter: db.lm2:17081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17081)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9131,7 +9131,7 @@ int win32_close ( SOCKET fd )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`win32_close`](../db.lm2#L16829):**
+**Форма вызова [`win32_close`](../db.lm2#L16828):**
 
 ```lm2
 db.redis\hiredis\win32_close(input_fd)
@@ -9139,7 +9139,7 @@ db.redis\hiredis\win32_close(input_fd)
 
 **Реализация C:** [sockcompat.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-240)
 
-Источник: [sockcompat.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-69) · [LMX adapter: db.lm2:16824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16824)
+Источник: [sockcompat.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-69) · [LMX adapter: db.lm2:16823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16823)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9163,7 +9163,7 @@ int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t add
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`win32_connect`](../db.lm2#L17098):**
+**Форма вызова [`win32_connect`](../db.lm2#L17097):**
 
 ```lm2
 db.redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
@@ -9171,7 +9171,7 @@ db.redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
 
 **Реализация C:** [sockcompat.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-177)
 
-Источник: [sockcompat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-66) · [LMX adapter: db.lm2:17082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17082)
+Источник: [sockcompat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-66) · [LMX adapter: db.lm2:17081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17081)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9191,7 +9191,7 @@ void win32_freeaddrinfo ( struct addrinfo * res )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`win32_freeaddrinfo`](../db.lm2#L19509):**
+**Форма вызова [`win32_freeaddrinfo`](../db.lm2#L19508):**
 
 ```lm2
 db.redis\hiredis\win32_freeaddrinfo(input_res)
@@ -9199,7 +9199,7 @@ db.redis\hiredis\win32_freeaddrinfo(input_res)
 
 **Реализация C:** [sockcompat.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-149)
 
-Источник: [sockcompat.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-62) · [LMX adapter: db.lm2:19505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19505)
+Источник: [sockcompat.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-62) · [LMX adapter: db.lm2:19504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19504)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9221,7 +9221,7 @@ const char * win32_gai_strerror ( int errcode )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`win32_gai_strerror`](../db.lm2#L16967):**
+**Форма вызова [`win32_gai_strerror`](../db.lm2#L16966):**
 
 ```lm2
 db.redis\hiredis\win32_gai_strerror(input_errcode)
@@ -9229,7 +9229,7 @@ db.redis\hiredis\win32_gai_strerror(input_errcode)
 
 **Реализация C:** [sockcompat.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-134)
 
-Источник: [sockcompat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-61) · [LMX adapter: db.lm2:16962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16962)
+Источник: [sockcompat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-61) · [LMX adapter: db.lm2:16961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16961)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9256,7 +9256,7 @@ int win32_getaddrinfo ( const char * node , const char * service , const struct 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`win32_getaddrinfo`](../db.lm2#L17146):**
+**Форма вызова [`win32_getaddrinfo`](../db.lm2#L17145):**
 
 ```lm2
 db.redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
@@ -9264,7 +9264,7 @@ db.redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_re
 
 **Реализация C:** [sockcompat.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-115)
 
-Источник: [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-59) · [LMX adapter: db.lm2:17134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17134) · [sockcompat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-60) · [LMX adapter: db.lm2:17134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17134) · [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-59) · [LMX adapter: db.lm2:17134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17134)
+Источник: [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-59) · [LMX adapter: db.lm2:17133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17133) · [sockcompat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-60) · [LMX adapter: db.lm2:17133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17133) · [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-59) · [LMX adapter: db.lm2:17133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17133)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9290,7 +9290,7 @@ int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`win32_getsockopt`](../db.lm2#L17059):**
+**Форма вызова [`win32_getsockopt`](../db.lm2#L17058):**
 
 ```lm2
 db.redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -9298,7 +9298,7 @@ db.redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_o
 
 **Реализация C:** [sockcompat.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-198)
 
-Источник: [sockcompat.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-67) · [LMX adapter: db.lm2:17047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17047)
+Источник: [sockcompat.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-67) · [LMX adapter: db.lm2:17046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17046)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9322,7 +9322,7 @@ int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`win32_ioctl`](../db.lm2#L17112):**
+**Форма вызова [`win32_ioctl`](../db.lm2#L17111):**
 
 ```lm2
 db.redis\hiredis\win32_ioctl(input_fd input_request input_argp)
@@ -9330,7 +9330,7 @@ db.redis\hiredis\win32_ioctl(input_fd input_request input_argp)
 
 **Реализация C:** [sockcompat.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-165)
 
-Источник: [sockcompat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-64) · [LMX adapter: db.lm2:17103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17103)
+Источник: [sockcompat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-64) · [LMX adapter: db.lm2:17102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17102)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9354,7 +9354,7 @@ int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`win32_poll`](../db.lm2#L18392):**
+**Форма вызова [`win32_poll`](../db.lm2#L18391):**
 
 ```lm2
 db.redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
@@ -9362,7 +9362,7 @@ db.redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
 
 **Реализация C:** [sockcompat.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-258)
 
-Источник: [sockcompat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-73) · [LMX adapter: db.lm2:18383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18383)
+Источник: [sockcompat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-73) · [LMX adapter: db.lm2:18382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18382)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9387,7 +9387,7 @@ ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`win32_recv`](../db.lm2#L17077):**
+**Форма вызова [`win32_recv`](../db.lm2#L17076):**
 
 ```lm2
 db.redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
@@ -9395,7 +9395,7 @@ db.redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
 
 **Реализация C:** [sockcompat.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-246)
 
-Источник: [sockcompat.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-70) · [LMX adapter: db.lm2:17064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17064)
+Источник: [sockcompat.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-70) · [LMX adapter: db.lm2:17063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17063)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9418,7 +9418,7 @@ int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`win32_redisKeepAlive`](../db.lm2#L17025):**
+**Форма вызова [`win32_redisKeepAlive`](../db.lm2#L17024):**
 
 ```lm2
 db.redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
@@ -9426,7 +9426,7 @@ db.redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
 
 **Реализация C:** [sockcompat.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-264)
 
-Источник: [sockcompat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-75) · [LMX adapter: db.lm2:17017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17017)
+Источник: [sockcompat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-75) · [LMX adapter: db.lm2:17016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17016)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9451,7 +9451,7 @@ ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
 
 **Нативный результат:** `ssize_t`.
 
-**Форма вызова [`win32_send`](../db.lm2#L17012):**
+**Форма вызова [`win32_send`](../db.lm2#L17011):**
 
 ```lm2
 db.redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
@@ -9459,7 +9459,7 @@ db.redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
 
 **Реализация C:** [sockcompat.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-252)
 
-Источник: [sockcompat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-71) · [LMX adapter: db.lm2:17000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17000)
+Источник: [sockcompat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-71) · [LMX adapter: db.lm2:16999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16999)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9485,7 +9485,7 @@ int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * op
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`win32_setsockopt`](../db.lm2#L17042):**
+**Форма вызова [`win32_setsockopt`](../db.lm2#L17041):**
 
 ```lm2
 db.redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -9493,7 +9493,7 @@ db.redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_o
 
 **Реализация C:** [sockcompat.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-227)
 
-Источник: [sockcompat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-68) · [LMX adapter: db.lm2:17030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17030)
+Источник: [sockcompat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-68) · [LMX adapter: db.lm2:17029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17029)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
@@ -9517,7 +9517,7 @@ SOCKET win32_socket ( int domain , int type , int protocol )
 
 **Нативный результат:** `SOCKET`.
 
-**Форма вызова [`win32_socket`](../db.lm2#L16958):**
+**Форма вызова [`win32_socket`](../db.lm2#L16957):**
 
 ```lm2
 db.redis\hiredis\win32_socket(input_domain input_type input_protocol)
@@ -9525,6 +9525,6 @@ db.redis\hiredis\win32_socket(input_domain input_type input_protocol)
 
 **Реализация C:** [sockcompat.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=ru#line-153)
 
-Источник: [sockcompat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-63) · [LMX adapter: db.lm2:16951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16951)
+Источник: [sockcompat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=ru#line-63) · [LMX adapter: db.lm2:16950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16950)
 
 [По теме: Как key–value store находит и обновляет записи по key](../../../../html/read.html?doc=html/reading/key-value.ru.md&lang=ru)

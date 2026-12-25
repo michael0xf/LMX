@@ -59,7 +59,7 @@ fix16_t fa16_dot ( const fix16_t * a , uint_fast8_t a_stride , const fix16_t * b
 
 **Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fa16_dot`](../math.lm2#L32416):**
+**Форма вызова [`fa16_dot`](../math.lm2#L32415):**
 
 ```lm2
 math.linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
@@ -67,7 +67,7 @@ math.linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride 
 
 **Реализация C — варианты исходников:** [fixarray.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-8) · [fixarray.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-40)
 
-Источник: [fixarray.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-8) · [LMX adapter: math.lm2:32401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32401) · [fixarray.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-10) · [LMX adapter: math.lm2:32401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32401)
+Источник: [fixarray.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-8) · [LMX adapter: math.lm2:32400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32400) · [fixarray.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-10) · [LMX adapter: math.lm2:32400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32400)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -93,7 +93,7 @@ fix16_t fa16_norm ( const fix16_t * a , uint_fast8_t a_stride , uint_fast8_t n )
 
 **Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fa16_norm`](../math.lm2#L32431):**
+**Форма вызова [`fa16_norm`](../math.lm2#L32430):**
 
 ```lm2
 math.linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
@@ -124,7 +124,7 @@ ReadFa16Norm:
 
 **Реализация C — варианты исходников:** [fixarray.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-121) · [fixarray.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-161)
 
-Источник: [fixarray.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-120) · [fixarray.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-14) · [LMX adapter: math.lm2:32421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32421) · [fixarray.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-15) · [LMX adapter: math.lm2:32421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32421)
+Источник: [fixarray.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-120) · [fixarray.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-14) · [LMX adapter: math.lm2:32420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32420) · [fixarray.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-15) · [LMX adapter: math.lm2:32420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32420)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -150,7 +150,7 @@ void fa16_unalias ( void * dest , void * * a , void * * b , void * tmp , unsigne
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`fa16_unalias`](../math.lm2#L32396):**
+**Форма вызова [`fa16_unalias`](../math.lm2#L32395):**
 
 ```lm2
 math.linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
@@ -158,7 +158,7 @@ math.linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input
 
 **Реализация C:** [fixarray.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-199)
 
-Источник: [fixarray.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-17) · [LMX adapter: math.lm2:32383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32383) · [fixarray.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-19) · [LMX adapter: math.lm2:32383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32383)
+Источник: [fixarray.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-17) · [LMX adapter: math.lm2:32382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32382) · [fixarray.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.h&lang=ru#line-19) · [LMX adapter: math.lm2:32382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32382)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -182,7 +182,7 @@ void mf16_add ( mf16 * dest , const mf16 * a , const mf16 * b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_add`](../math.lm2#L32517):**
+**Форма вызова [`mf16_add`](../math.lm2#L32516):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_add(input_dest input_a input_b)
@@ -190,7 +190,7 @@ math.linear\libfixmatrix\mf16_add(input_dest input_a input_b)
 
 **Реализация C:** [fixmatrix.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-162)
 
-Источник: [fixmatrix.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-80) · [LMX adapter: math.lm2:32509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32509) · [fixmatrix.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-81) · [LMX adapter: math.lm2:32509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32509)
+Источник: [fixmatrix.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-80) · [LMX adapter: math.lm2:32508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32508) · [fixmatrix.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-81) · [LMX adapter: math.lm2:32508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32508)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -213,7 +213,7 @@ void mf16_cholesky ( mf16 * dest , const mf16 * matrix )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_cholesky`](../math.lm2#L32467):**
+**Форма вызова [`mf16_cholesky`](../math.lm2#L32466):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
@@ -238,7 +238,7 @@ Dest и матрица могут иметь псевдонимы.
 
 **Реализация C:** [fixmatrix.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-410)
 
-Источник: [fixmatrix.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-406) · [fixmatrix.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-125) · [LMX adapter: math.lm2:32458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32458) · [fixmatrix.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-139) · [LMX adapter: math.lm2:32458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32458)
+Источник: [fixmatrix.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-406) · [fixmatrix.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-125) · [LMX adapter: math.lm2:32457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32457) · [fixmatrix.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-139) · [LMX adapter: math.lm2:32457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32457)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -260,7 +260,7 @@ void mf16_div_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_div_s`](../math.lm2#L32496):**
+**Форма вызова [`mf16_div_s`](../math.lm2#L32495):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
@@ -268,7 +268,7 @@ math.linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
 
 **Реализация C:** [fixmatrix.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-247)
 
-Источник: [fixmatrix.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-91) · [LMX adapter: math.lm2:32488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32488)
+Источник: [fixmatrix.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-91) · [LMX adapter: math.lm2:32487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32487)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -291,7 +291,7 @@ void mf16_fill ( mf16 * dest , fix16_t value )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_fill`](../math.lm2#L32445):**
+**Форма вызова [`mf16_fill`](../math.lm2#L32444):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_fill(input_dest input_value)
@@ -322,7 +322,7 @@ if: hasItem
 
 **Реализация C:** [fixmatrix.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-8)
 
-Источник: [fixmatrix.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-4) · [fixmatrix.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-62) · [LMX adapter: math.lm2:32436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32436) · [fixmatrix.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-66) · [LMX adapter: math.lm2:32436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32436)
+Источник: [fixmatrix.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-4) · [fixmatrix.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-62) · [LMX adapter: math.lm2:32435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32435) · [fixmatrix.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-66) · [LMX adapter: math.lm2:32435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32435)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -345,7 +345,7 @@ void mf16_fill_diagonal ( mf16 * dest , fix16_t value )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_fill_diagonal`](../math.lm2#L32453):**
+**Форма вызова [`mf16_fill_diagonal`](../math.lm2#L32452):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
@@ -353,7 +353,7 @@ math.linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
 
 **Реализация C:** [fixmatrix.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-22)
 
-Источник: [fixmatrix.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-68) · [LMX adapter: math.lm2:32436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32436) · [fixmatrix.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-69) · [LMX adapter: math.lm2:32436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32436)
+Источник: [fixmatrix.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-68) · [LMX adapter: math.lm2:32435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32435) · [fixmatrix.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-69) · [LMX adapter: math.lm2:32435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32435)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -376,7 +376,7 @@ void mf16_invert_lt ( mf16 * dest , const mf16 * matrix )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_invert_lt`](../math.lm2#L32476):**
+**Форма вызова [`mf16_invert_lt`](../math.lm2#L32475):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
@@ -400,7 +400,7 @@ Dest и матрица могут иметь псевдонимы.
 
 **Реализация C:** [fixmatrix.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-488)
 
-Источник: [fixmatrix.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-484) · [fixmatrix.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-141) · [LMX adapter: math.lm2:32458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32458) · [fixmatrix.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-152) · [LMX adapter: math.lm2:32458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32458)
+Источник: [fixmatrix.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-484) · [fixmatrix.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-141) · [LMX adapter: math.lm2:32457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32457) · [fixmatrix.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-152) · [LMX adapter: math.lm2:32457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32457)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -424,7 +424,7 @@ void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_mul`](../math.lm2#L32525):**
+**Форма вызова [`mf16_mul`](../math.lm2#L32524):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
@@ -440,7 +440,7 @@ math.linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
 
 **Реализация C:** [fixmatrix.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-39)
 
-Источник: [fixmatrix.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-35) · [fixmatrix.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-71) · [LMX adapter: math.lm2:32509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32509) · [fixmatrix.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-72) · [LMX adapter: math.lm2:32509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32509)
+Источник: [fixmatrix.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-35) · [fixmatrix.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-71) · [LMX adapter: math.lm2:32508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32508) · [fixmatrix.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-72) · [LMX adapter: math.lm2:32508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32508)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -458,21 +458,21 @@ FixedMatrixScale:
     return: int
     run:
         math.linear\libfixmatrix\mf16: a b out
-        Standard\memset(@a 0 sizeof(a))
-        Standard\memset(@b 0 sizeof(b))
-        Standard\memset(@out 0 sizeof(out))
+        standard.memset(@a 0 sizeof(a))
+        standard.memset(@b 0 sizeof(b))
+        standard.memset(@out 0 sizeof(out))
         a\rows := 2
         a\columns := 2
         b\rows := 2
         b\columns := 1
-        a\data[0][0] := 2 * LibFixMathNative.one()
-        a\data[1][1] := 3 * LibFixMathNative.one()
-        b\data[0][0] := 4 * LibFixMathNative.one()
-        b\data[1][0] := 5 * LibFixMathNative.one()
+        a\data[0][0] := 2 * numeric_extra_libfixmath.one()
+        a\data[1][1] := 3 * numeric_extra_libfixmath.one()
+        b\data[0][0] := 4 * numeric_extra_libfixmath.one()
+        b\data[1][0] := 5 * numeric_extra_libfixmath.one()
         math.linear\mf16_mul(@out @a @b)
-        Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
-        Standard\assert(out\data[0][0] = 8 * LibFixMathNative.one() && out\data[1][0] = 15 * LibFixMathNative.one())
-        Standard\puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
+        standard.assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
+        standard.assert(out\data[0][0] = 8 * numeric_extra_libfixmath.one() && out\data[1][0] = 15 * numeric_extra_libfixmath.one())
+        standard.puts("Q16.16 matrix result = [8, 15]; shape = 2x1")
         return: 0
 ```
 
@@ -500,7 +500,7 @@ void mf16_mul_at ( mf16 * dest , const mf16 * at , const mf16 * b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_mul_at`](../math.lm2#L32556):**
+**Форма вызова [`mf16_mul_at`](../math.lm2#L32555):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
@@ -508,7 +508,7 @@ math.linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
 
 **Реализация C:** [fixmatrix.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-71)
 
-Источник: [fixmatrix.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-70) · [fixmatrix.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-74) · [LMX adapter: math.lm2:32548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32548) · [fixmatrix.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-75) · [LMX adapter: math.lm2:32548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32548)
+Источник: [fixmatrix.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-70) · [fixmatrix.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-74) · [LMX adapter: math.lm2:32547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32547) · [fixmatrix.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-75) · [LMX adapter: math.lm2:32547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32547)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -532,7 +532,7 @@ void mf16_mul_bt ( mf16 * dest , const mf16 * a , const mf16 * bt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_mul_bt`](../math.lm2#L32544):**
+**Форма вызова [`mf16_mul_bt`](../math.lm2#L32543):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
@@ -540,7 +540,7 @@ math.linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
 
 **Реализация C:** [fixmatrix.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-102)
 
-Источник: [fixmatrix.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-77) · [LMX adapter: math.lm2:32536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32536) · [fixmatrix.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-78) · [LMX adapter: math.lm2:32536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32536)
+Источник: [fixmatrix.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-77) · [LMX adapter: math.lm2:32535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32535) · [fixmatrix.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-78) · [LMX adapter: math.lm2:32535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32535)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -564,7 +564,7 @@ void mf16_mul_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_mul_s`](../math.lm2#L32504):**
+**Форма вызова [`mf16_mul_s`](../math.lm2#L32503):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
@@ -572,7 +572,7 @@ math.linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
 
 **Реализация C:** [fixmatrix.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-242)
 
-Источник: [fixmatrix.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-88) · [LMX adapter: math.lm2:32488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32488) · [fixmatrix.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-90) · [LMX adapter: math.lm2:32488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32488)
+Источник: [fixmatrix.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-88) · [LMX adapter: math.lm2:32487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32487) · [fixmatrix.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-90) · [LMX adapter: math.lm2:32487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32487)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -597,7 +597,7 @@ void mf16_qr_decomposition ( mf16 * q , mf16 * r , const mf16 * matrix , int reo
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_qr_decomposition`](../math.lm2#L32600):**
+**Форма вызова [`mf16_qr_decomposition`](../math.lm2#L32599):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
@@ -622,7 +622,7 @@ math.linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix inpu
 
 **Реализация C:** [fixmatrix.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-282)
 
-Источник: [fixmatrix.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-93) · [LMX adapter: math.lm2:32590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32590) · [fixmatrix.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-112) · [LMX adapter: math.lm2:32590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32590)
+Источник: [fixmatrix.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-93) · [LMX adapter: math.lm2:32589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32589) · [fixmatrix.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-112) · [LMX adapter: math.lm2:32589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32589)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -647,7 +647,7 @@ void mf16_solve ( mf16 * dest , const mf16 * q , const mf16 * r , const mf16 * m
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_solve`](../math.lm2#L32573):**
+**Форма вызова [`mf16_solve`](../math.lm2#L32572):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
@@ -655,7 +655,7 @@ math.linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
 
 **Реализация C:** [fixmatrix.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-352)
 
-Источник: [fixmatrix.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-114) · [LMX adapter: math.lm2:32561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32561) · [fixmatrix.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-123) · [LMX adapter: math.lm2:32561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32561)
+Источник: [fixmatrix.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-114) · [LMX adapter: math.lm2:32560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32560) · [fixmatrix.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-123) · [LMX adapter: math.lm2:32560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32560)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -677,7 +677,7 @@ void mf16_sub ( mf16 * dest , const mf16 * a , const mf16 * b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_sub`](../math.lm2#L32532):**
+**Форма вызова [`mf16_sub`](../math.lm2#L32531):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
@@ -685,7 +685,7 @@ math.linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
 
 **Реализация C:** [fixmatrix.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-167)
 
-Источник: [fixmatrix.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-82) · [LMX adapter: math.lm2:32509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32509)
+Источник: [fixmatrix.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-82) · [LMX adapter: math.lm2:32508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32508)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -708,7 +708,7 @@ void mf16_transpose ( mf16 * dest , const mf16 * matrix )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mf16_transpose`](../math.lm2#L32483):**
+**Форма вызова [`mf16_transpose`](../math.lm2#L32482):**
 
 ```lm2
 math.linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
@@ -724,7 +724,7 @@ math.linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
 
 **Реализация C:** [fixmatrix.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-176)
 
-Источник: [fixmatrix.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-172) · [fixmatrix.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-84) · [LMX adapter: math.lm2:32458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32458) · [fixmatrix.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-86) · [LMX adapter: math.lm2:32458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32458)
+Источник: [fixmatrix.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-172) · [fixmatrix.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-84) · [LMX adapter: math.lm2:32457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32457) · [fixmatrix.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru#line-86) · [LMX adapter: math.lm2:32457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32457)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -749,7 +749,7 @@ void print_fix16_t ( FILE * stream , fix16_t value , uint_fast8_t width , uint_f
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`print_fix16_t`](../math.lm2#L32334):**
+**Форма вызова [`print_fix16_t`](../math.lm2#L32333):**
 
 ```lm2
 math.linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
@@ -757,7 +757,7 @@ math.linear\libfixmatrix\print_fix16_t(input_stream input_value input_width inpu
 
 **Реализация C:** [fixstring.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=ru#line-4)
 
-Источник: [fixstring.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-13) · [LMX adapter: math.lm2:32324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32324) · [fixstring.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-15) · [LMX adapter: math.lm2:32324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32324)
+Источник: [fixstring.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-13) · [LMX adapter: math.lm2:32323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32323) · [fixstring.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-15) · [LMX adapter: math.lm2:32323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32323)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -778,7 +778,7 @@ void print_mf16 ( FILE * stream , const mf16 * matrix )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`print_mf16`](../math.lm2#L32345):**
+**Форма вызова [`print_mf16`](../math.lm2#L32344):**
 
 ```lm2
 math.linear\libfixmatrix\print_mf16(input_stream input_matrix)
@@ -786,7 +786,7 @@ math.linear\libfixmatrix\print_mf16(input_stream input_matrix)
 
 **Реализация C:** [fixstring.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=ru#line-20)
 
-Источник: [fixstring.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-16) · [LMX adapter: math.lm2:32339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32339)
+Источник: [fixstring.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-16) · [LMX adapter: math.lm2:32338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32338)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -807,7 +807,7 @@ void print_qf16 ( FILE * stream , const qf16 * quat )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`print_qf16`](../math.lm2#L32356):**
+**Форма вызова [`print_qf16`](../math.lm2#L32355):**
 
 ```lm2
 math.linear\libfixmatrix\print_qf16(input_stream input_quat)
@@ -815,7 +815,7 @@ math.linear\libfixmatrix\print_qf16(input_stream input_quat)
 
 **Реализация C:** [fixstring.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=ru#line-40)
 
-Источник: [fixstring.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-17) · [LMX adapter: math.lm2:32350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32350)
+Источник: [fixstring.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-17) · [LMX adapter: math.lm2:32349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32349)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -836,7 +836,7 @@ void print_v2d ( FILE * stream , const v2d * vector )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`print_v2d`](../math.lm2#L32367):**
+**Форма вызова [`print_v2d`](../math.lm2#L32366):**
 
 ```lm2
 math.linear\libfixmatrix\print_v2d(input_stream input_vector)
@@ -844,7 +844,7 @@ math.linear\libfixmatrix\print_v2d(input_stream input_vector)
 
 **Реализация C:** [fixstring.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=ru#line-63)
 
-Источник: [fixstring.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-19) · [LMX adapter: math.lm2:32361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32361)
+Источник: [fixstring.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-19) · [LMX adapter: math.lm2:32360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32360)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -865,7 +865,7 @@ void print_v3d ( FILE * stream , const v3d * vector )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`print_v3d`](../math.lm2#L32378):**
+**Форма вызова [`print_v3d`](../math.lm2#L32377):**
 
 ```lm2
 math.linear\libfixmatrix\print_v3d(input_stream input_vector)
@@ -873,7 +873,7 @@ math.linear\libfixmatrix\print_v3d(input_stream input_vector)
 
 **Реализация C:** [fixstring.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=ru#line-52)
 
-Источник: [fixstring.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-18) · [LMX adapter: math.lm2:32372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32372)
+Источник: [fixstring.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.h&lang=ru#line-18) · [LMX adapter: math.lm2:32371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32371)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -897,7 +897,7 @@ void qf16_add ( qf16 * dest , const qf16 * q , const qf16 * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_add`](../math.lm2#L32669):**
+**Форма вызова [`qf16_add`](../math.lm2#L32668):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_add(input_dest input_q input_r)
@@ -905,7 +905,7 @@ math.linear\libfixmatrix\qf16_add(input_dest input_q input_r)
 
 **Реализация C:** [fixquat.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-25)
 
-Источник: [fixquat.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-23) · [LMX adapter: math.lm2:32659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32659) · [fixquat.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-24) · [LMX adapter: math.lm2:32659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32659)
+Источник: [fixquat.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-23) · [LMX adapter: math.lm2:32658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32658) · [fixquat.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-24) · [LMX adapter: math.lm2:32658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32658)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -930,7 +930,7 @@ void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_avg`](../math.lm2#L32695):**
+**Форма вызова [`qf16_avg`](../math.lm2#L32694):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
@@ -945,7 +945,7 @@ math.linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
 
 **Реализация C:** [fixquat.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-89)
 
-Источник: [fixquat.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-87) · [fixquat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-44) · [LMX adapter: math.lm2:32684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32684) · [fixquat.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-46) · [LMX adapter: math.lm2:32684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32684)
+Источник: [fixquat.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-87) · [fixquat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-44) · [LMX adapter: math.lm2:32683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32683) · [fixquat.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-46) · [LMX adapter: math.lm2:32683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32683)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -968,7 +968,7 @@ void qf16_conj ( qf16 * dest , const qf16 * q )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_conj`](../math.lm2#L32612):**
+**Форма вызова [`qf16_conj`](../math.lm2#L32611):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_conj(input_dest input_q)
@@ -976,7 +976,7 @@ math.linear\libfixmatrix\qf16_conj(input_dest input_q)
 
 **Реализация C:** [fixquat.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-5)
 
-Источник: [fixquat.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-4) · [fixquat.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-17) · [LMX adapter: math.lm2:32605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32605) · [fixquat.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-18) · [LMX adapter: math.lm2:32605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32605)
+Источник: [fixquat.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-4) · [fixquat.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-17) · [LMX adapter: math.lm2:32604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32604) · [fixquat.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-18) · [LMX adapter: math.lm2:32604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32604)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1000,7 +1000,7 @@ void qf16_div_s ( qf16 * dest , const qf16 * q , fix16_t s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_div_s`](../math.lm2#L32646):**
+**Форма вызова [`qf16_div_s`](../math.lm2#L32645):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
@@ -1008,7 +1008,7 @@ math.linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
 
 **Реализация C:** [fixquat.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-43)
 
-Источник: [fixquat.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-42) · [fixquat.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-29) · [LMX adapter: math.lm2:32637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32637) · [fixquat.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-30) · [LMX adapter: math.lm2:32637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32637)
+Источник: [fixquat.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-42) · [fixquat.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-29) · [LMX adapter: math.lm2:32636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32636) · [fixquat.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-30) · [LMX adapter: math.lm2:32636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32636)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1033,7 +1033,7 @@ fix16_t qf16_dot ( const qf16 * q , const qf16 * r )
 
 **Нативный результат:** `fix16_t`.
 
-**Форма вызова [`qf16_dot`](../math.lm2#L32894):**
+**Форма вызова [`qf16_dot`](../math.lm2#L32893):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_dot(input_q input_r)
@@ -1041,7 +1041,7 @@ math.linear\libfixmatrix\qf16_dot(input_q input_r)
 
 **Реализация C:** [fixquat.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-51)
 
-Источник: [fixquat.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-32) · [LMX adapter: math.lm2:32885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32885) · [fixquat.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-33) · [LMX adapter: math.lm2:32885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32885)
+Источник: [fixquat.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-32) · [LMX adapter: math.lm2:32884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32884) · [fixquat.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-33) · [LMX adapter: math.lm2:32884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32884)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1065,7 +1065,7 @@ void qf16_from_axis_angle ( qf16 * dest , const v3d * axis , fix16_t angle )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_from_axis_angle`](../math.lm2#L32710):**
+**Форма вызова [`qf16_from_axis_angle`](../math.lm2#L32709):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
@@ -1073,7 +1073,7 @@ math.linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
 
 **Реализация C:** [fixquat.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-112)
 
-Источник: [fixquat.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-48) · [LMX adapter: math.lm2:32700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32700) · [fixquat.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-50) · [LMX adapter: math.lm2:32700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32700)
+Источник: [fixquat.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-48) · [LMX adapter: math.lm2:32699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32699) · [fixquat.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-50) · [LMX adapter: math.lm2:32699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32699)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1095,15 +1095,15 @@ static inline void qf16_from_v3d ( qf16 * q , const v3d * v , fix16_t a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_from_v3d`](../math.lm2#L32722):**
+**Форма вызова [`qf16_from_v3d`](../math.lm2#L32721):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
 ```
 
-**Реализация в заголовке:** [fixquat.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-58) · [LMX adapter: math.lm2:32714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32714)
+**Реализация в заголовке:** [fixquat.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-58) · [LMX adapter: math.lm2:32713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32713)
 
-Источник: [fixquat.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-58) · [LMX adapter: math.lm2:32714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32714)
+Источник: [fixquat.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-58) · [LMX adapter: math.lm2:32713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32713)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1127,7 +1127,7 @@ void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_mul`](../math.lm2#L32679):**
+**Форма вызова [`qf16_mul`](../math.lm2#L32678):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
@@ -1142,7 +1142,7 @@ math.linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
 
 **Реализация C:** [fixquat.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-14)
 
-Источник: [fixquat.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-13) · [fixquat.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-20) · [LMX adapter: math.lm2:32659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32659) · [fixquat.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-21) · [LMX adapter: math.lm2:32659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32659)
+Источник: [fixquat.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-13) · [fixquat.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-20) · [LMX adapter: math.lm2:32658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32658) · [fixquat.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-21) · [LMX adapter: math.lm2:32658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32658)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1166,7 +1166,7 @@ void qf16_mul_s ( qf16 * dest , const qf16 * q , fix16_t s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_mul_s`](../math.lm2#L32654):**
+**Форма вызова [`qf16_mul_s`](../math.lm2#L32653):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
@@ -1174,7 +1174,7 @@ math.linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
 
 **Реализация C:** [fixquat.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-34)
 
-Источник: [fixquat.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-33) · [fixquat.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-26) · [LMX adapter: math.lm2:32637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32637) · [fixquat.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-27) · [LMX adapter: math.lm2:32637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32637)
+Источник: [fixquat.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-33) · [fixquat.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-26) · [LMX adapter: math.lm2:32636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32636) · [fixquat.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-27) · [LMX adapter: math.lm2:32636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32636)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1198,7 +1198,7 @@ fix16_t qf16_norm ( const qf16 * q )
 
 **Нативный результат:** `fix16_t`.
 
-**Форма вызова [`qf16_norm`](../math.lm2#L32881):**
+**Форма вызова [`qf16_norm`](../math.lm2#L32880):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_norm(input_q)
@@ -1206,7 +1206,7 @@ math.linear\libfixmatrix\qf16_norm(input_q)
 
 **Реализация C:** [fixquat.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-57)
 
-Источник: [fixquat.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-56) · [fixquat.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-35) · [LMX adapter: math.lm2:32875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32875) · [fixquat.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-36) · [LMX adapter: math.lm2:32875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32875)
+Источник: [fixquat.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-56) · [fixquat.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-35) · [LMX adapter: math.lm2:32874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32874) · [fixquat.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-36) · [LMX adapter: math.lm2:32874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32874)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1229,7 +1229,7 @@ void qf16_normalize ( qf16 * dest , const qf16 * q )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_normalize`](../math.lm2#L32619):**
+**Форма вызова [`qf16_normalize`](../math.lm2#L32618):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_normalize(input_dest input_q)
@@ -1237,7 +1237,7 @@ math.linear\libfixmatrix\qf16_normalize(input_dest input_q)
 
 **Реализация C:** [fixquat.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-63)
 
-Источник: [fixquat.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-62) · [fixquat.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-38) · [LMX adapter: math.lm2:32605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32605) · [fixquat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-39) · [LMX adapter: math.lm2:32605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32605)
+Источник: [fixquat.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-62) · [fixquat.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-38) · [LMX adapter: math.lm2:32604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32604) · [fixquat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-39) · [LMX adapter: math.lm2:32604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32604)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1261,7 +1261,7 @@ void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_pow`](../math.lm2#L32633):**
+**Форма вызова [`qf16_pow`](../math.lm2#L32632):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
@@ -1276,7 +1276,7 @@ math.linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
 
 **Реализация C:** [fixquat.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-69)
 
-Источник: [fixquat.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-68) · [fixquat.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-41) · [LMX adapter: math.lm2:32624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32624) · [fixquat.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-42) · [LMX adapter: math.lm2:32624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32624)
+Источник: [fixquat.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-68) · [fixquat.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-41) · [LMX adapter: math.lm2:32623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32623) · [fixquat.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-42) · [LMX adapter: math.lm2:32623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32623)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1300,7 +1300,7 @@ void qf16_rotate ( v3d * dest , const qf16 * q , const v3d * v )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_rotate`](../math.lm2#L32811):**
+**Форма вызова [`qf16_rotate`](../math.lm2#L32810):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
@@ -1308,7 +1308,7 @@ math.linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
 
 **Реализация C:** [fixquat.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-142)
 
-Источник: [fixquat.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-55) · [LMX adapter: math.lm2:32802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32802) · [fixquat.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-56) · [LMX adapter: math.lm2:32802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32802)
+Источник: [fixquat.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-55) · [LMX adapter: math.lm2:32801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32801) · [fixquat.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-56) · [LMX adapter: math.lm2:32801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32801)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1331,7 +1331,7 @@ void qf16_to_matrix ( mf16 * dest , const qf16 * q )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_to_matrix`](../math.lm2#L32585):**
+**Форма вызова [`qf16_to_matrix`](../math.lm2#L32584):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
@@ -1339,7 +1339,7 @@ math.linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
 
 **Реализация C:** [fixquat.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-124)
 
-Источник: [fixquat.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-123) · [fixquat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-52) · [LMX adapter: math.lm2:32578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32578) · [fixquat.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-53) · [LMX adapter: math.lm2:32578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32578)
+Источник: [fixquat.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-123) · [fixquat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-52) · [LMX adapter: math.lm2:32577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32577) · [fixquat.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-53) · [LMX adapter: math.lm2:32577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32577)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1360,15 +1360,15 @@ static inline void qf16_to_v3d ( v3d * v , const qf16 * q )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`qf16_to_v3d`](../math.lm2#L32797):**
+**Форма вызова [`qf16_to_v3d`](../math.lm2#L32796):**
 
 ```lm2
 math.linear\libfixmatrix\qf16_to_v3d(input_v input_q)
 ```
 
-**Реализация в заголовке:** [fixquat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-66) · [LMX adapter: math.lm2:32791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32791)
+**Реализация в заголовке:** [fixquat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-66) · [LMX adapter: math.lm2:32790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32790)
 
-Источник: [fixquat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-66) · [LMX adapter: math.lm2:32791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32791)
+Источник: [fixquat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.h&lang=ru#line-66) · [LMX adapter: math.lm2:32790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32790)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1392,7 +1392,7 @@ void v2d_add ( v2d * dest , const v2d * a , const v2d * b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v2d_add`](../math.lm2#L32779):**
+**Форма вызова [`v2d_add`](../math.lm2#L32778):**
 
 ```lm2
 math.linear\libfixmatrix\v2d_add(input_dest input_a input_b)
@@ -1400,7 +1400,7 @@ math.linear\libfixmatrix\v2d_add(input_dest input_a input_b)
 
 **Реализация C:** [fixvector2d.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-5)
 
-Источник: [fixvector2d.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-4) · [fixvector2d.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-13) · [LMX adapter: math.lm2:32771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32771) · [fixvector2d.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-14) · [LMX adapter: math.lm2:32771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32771)
+Источник: [fixvector2d.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-4) · [fixvector2d.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-13) · [LMX adapter: math.lm2:32770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32770) · [fixvector2d.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-14) · [LMX adapter: math.lm2:32770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32770)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1422,7 +1422,7 @@ void v2d_div_s ( v2d * dest , const v2d * a , fix16_t b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v2d_div_s`](../math.lm2#L32759):**
+**Форма вызова [`v2d_div_s`](../math.lm2#L32758):**
 
 ```lm2
 math.linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
@@ -1430,7 +1430,7 @@ math.linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
 
 **Реализация C:** [fixvector2d.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-23)
 
-Источник: [fixvector2d.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-17) · [LMX adapter: math.lm2:32751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32751)
+Источник: [fixvector2d.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-17) · [LMX adapter: math.lm2:32750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32750)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1455,7 +1455,7 @@ fix16_t v2d_dot ( const v2d * a , const v2d * b )
 
 **Нативный результат:** `fix16_t`.
 
-**Форма вызова [`v2d_dot`](../math.lm2#L32916):**
+**Форма вызова [`v2d_dot`](../math.lm2#L32915):**
 
 ```lm2
 math.linear\libfixmatrix\v2d_dot(input_a input_b)
@@ -1463,7 +1463,7 @@ math.linear\libfixmatrix\v2d_dot(input_a input_b)
 
 **Реализация C:** [fixvector2d.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-41)
 
-Источник: [fixvector2d.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-40) · [fixvector2d.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-23) · [LMX adapter: math.lm2:32909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32909) · [fixvector2d.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-24) · [LMX adapter: math.lm2:32909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32909)
+Источник: [fixvector2d.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-40) · [fixvector2d.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-23) · [LMX adapter: math.lm2:32908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32908) · [fixvector2d.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-24) · [LMX adapter: math.lm2:32908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32908)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1485,7 +1485,7 @@ void v2d_mul_s ( v2d * dest , const v2d * a , fix16_t b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v2d_mul_s`](../math.lm2#L32766):**
+**Форма вызова [`v2d_mul_s`](../math.lm2#L32765):**
 
 ```lm2
 math.linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
@@ -1493,7 +1493,7 @@ math.linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
 
 **Реализация C:** [fixvector2d.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-17)
 
-Источник: [fixvector2d.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-16) · [LMX adapter: math.lm2:32751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32751)
+Источник: [fixvector2d.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-16) · [LMX adapter: math.lm2:32750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32750)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1517,7 +1517,7 @@ fix16_t v2d_norm ( const v2d * a )
 
 **Нативный результат:** `fix16_t`.
 
-**Форма вызова [`v2d_norm`](../math.lm2#L32905):**
+**Форма вызова [`v2d_norm`](../math.lm2#L32904):**
 
 ```lm2
 math.linear\libfixmatrix\v2d_norm(input_a)
@@ -1540,7 +1540,7 @@ ReadV2dNorm:
 
 **Реализация C:** [fixvector2d.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-30)
 
-Источник: [fixvector2d.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-29) · [fixvector2d.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-19) · [LMX adapter: math.lm2:32899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32899) · [fixvector2d.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-20) · [LMX adapter: math.lm2:32899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32899)
+Источник: [fixvector2d.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-29) · [fixvector2d.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-19) · [LMX adapter: math.lm2:32898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32898) · [fixvector2d.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-20) · [LMX adapter: math.lm2:32898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32898)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1561,7 +1561,7 @@ void v2d_normalize ( v2d * dest , const v2d * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v2d_normalize`](../math.lm2#L32733):**
+**Форма вызова [`v2d_normalize`](../math.lm2#L32732):**
 
 ```lm2
 math.linear\libfixmatrix\v2d_normalize(input_dest input_a)
@@ -1569,7 +1569,7 @@ math.linear\libfixmatrix\v2d_normalize(input_dest input_a)
 
 **Реализация C:** [fixvector2d.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-35)
 
-Источник: [fixvector2d.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-21) · [LMX adapter: math.lm2:32727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32727)
+Источник: [fixvector2d.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-21) · [LMX adapter: math.lm2:32726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32726)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1593,7 +1593,7 @@ void v2d_rotate ( v2d * dest , const v2d * a , fix16_t angle )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v2d_rotate`](../math.lm2#L32747):**
+**Форма вызова [`v2d_rotate`](../math.lm2#L32746):**
 
 ```lm2
 math.linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
@@ -1601,7 +1601,7 @@ math.linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
 
 **Реализация C:** [fixvector2d.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-47)
 
-Источник: [fixvector2d.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-46) · [fixvector2d.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-26) · [LMX adapter: math.lm2:32738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32738) · [fixvector2d.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-27) · [LMX adapter: math.lm2:32738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32738)
+Источник: [fixvector2d.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-46) · [fixvector2d.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-26) · [LMX adapter: math.lm2:32737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32737) · [fixvector2d.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-27) · [LMX adapter: math.lm2:32737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32737)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1623,7 +1623,7 @@ void v2d_sub ( v2d * dest , const v2d * a , const v2d * b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v2d_sub`](../math.lm2#L32786):**
+**Форма вызова [`v2d_sub`](../math.lm2#L32785):**
 
 ```lm2
 math.linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
@@ -1631,7 +1631,7 @@ math.linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
 
 **Реализация C:** [fixvector2d.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-11)
 
-Источник: [fixvector2d.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-15) · [LMX adapter: math.lm2:32771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32771)
+Источник: [fixvector2d.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.h&lang=ru#line-15) · [LMX adapter: math.lm2:32770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32770)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1655,7 +1655,7 @@ void v3d_add ( v3d * dest , const v3d * a , const v3d * b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v3d_add`](../math.lm2#L32855):**
+**Форма вызова [`v3d_add`](../math.lm2#L32854):**
 
 ```lm2
 math.linear\libfixmatrix\v3d_add(input_dest input_a input_b)
@@ -1663,7 +1663,7 @@ math.linear\libfixmatrix\v3d_add(input_dest input_a input_b)
 
 **Реализация C:** [fixvector3d.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-4)
 
-Источник: [fixvector3d.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-14) · [LMX adapter: math.lm2:32847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32847) · [fixvector3d.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-15) · [LMX adapter: math.lm2:32847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32847)
+Источник: [fixvector3d.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-14) · [LMX adapter: math.lm2:32846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32846) · [fixvector3d.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-15) · [LMX adapter: math.lm2:32846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32846)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1687,7 +1687,7 @@ void v3d_cross ( v3d * dest , const v3d * a , const v3d * b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v3d_cross`](../math.lm2#L32863):**
+**Форма вызова [`v3d_cross`](../math.lm2#L32862):**
 
 ```lm2
 math.linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
@@ -1695,7 +1695,7 @@ math.linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
 
 **Реализация C:** [fixvector3d.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-50)
 
-Источник: [fixvector3d.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-49) · [fixvector3d.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-27) · [LMX adapter: math.lm2:32847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32847) · [fixvector3d.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-28) · [LMX adapter: math.lm2:32847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32847)
+Источник: [fixvector3d.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-49) · [fixvector3d.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-27) · [LMX adapter: math.lm2:32846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32846) · [fixvector3d.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-28) · [LMX adapter: math.lm2:32846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32846)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1717,7 +1717,7 @@ void v3d_div_s ( v3d * dest , const v3d * a , fix16_t b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v3d_div_s`](../math.lm2#L32835):**
+**Форма вызова [`v3d_div_s`](../math.lm2#L32834):**
 
 ```lm2
 math.linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
@@ -1725,7 +1725,7 @@ math.linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
 
 **Реализация C:** [fixvector3d.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-25)
 
-Источник: [fixvector3d.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-18) · [LMX adapter: math.lm2:32827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32827)
+Источник: [fixvector3d.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-18) · [LMX adapter: math.lm2:32826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32826)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1750,7 +1750,7 @@ fix16_t v3d_dot ( const v3d * a , const v3d * b )
 
 **Нативный результат:** `fix16_t`.
 
-**Форма вызова [`v3d_dot`](../math.lm2#L32938):**
+**Форма вызова [`v3d_dot`](../math.lm2#L32937):**
 
 ```lm2
 math.linear\libfixmatrix\v3d_dot(input_a input_b)
@@ -1758,7 +1758,7 @@ math.linear\libfixmatrix\v3d_dot(input_a input_b)
 
 **Реализация C:** [fixvector3d.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-44)
 
-Источник: [fixvector3d.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-43) · [fixvector3d.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-24) · [LMX adapter: math.lm2:32931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32931) · [fixvector3d.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-25) · [LMX adapter: math.lm2:32931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32931)
+Источник: [fixvector3d.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-43) · [fixvector3d.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-24) · [LMX adapter: math.lm2:32930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32930) · [fixvector3d.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-25) · [LMX adapter: math.lm2:32930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32930)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1780,7 +1780,7 @@ void v3d_mul_s ( v3d * dest , const v3d * a , fix16_t b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v3d_mul_s`](../math.lm2#L32842):**
+**Форма вызова [`v3d_mul_s`](../math.lm2#L32841):**
 
 ```lm2
 math.linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
@@ -1788,7 +1788,7 @@ math.linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
 
 **Реализация C:** [fixvector3d.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-18)
 
-Источник: [fixvector3d.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-17) · [LMX adapter: math.lm2:32827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32827)
+Источник: [fixvector3d.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-17) · [LMX adapter: math.lm2:32826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32826)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1812,7 +1812,7 @@ fix16_t v3d_norm ( const v3d * a )
 
 **Нативный результат:** `fix16_t`.
 
-**Форма вызова [`v3d_norm`](../math.lm2#L32927):**
+**Форма вызова [`v3d_norm`](../math.lm2#L32926):**
 
 ```lm2
 math.linear\libfixmatrix\v3d_norm(input_a)
@@ -1820,7 +1820,7 @@ math.linear\libfixmatrix\v3d_norm(input_a)
 
 **Реализация C:** [fixvector3d.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-33)
 
-Источник: [fixvector3d.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-32) · [fixvector3d.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-20) · [LMX adapter: math.lm2:32921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32921) · [fixvector3d.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-21) · [LMX adapter: math.lm2:32921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32921)
+Источник: [fixvector3d.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-32) · [fixvector3d.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-20) · [LMX adapter: math.lm2:32920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32920) · [fixvector3d.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-21) · [LMX adapter: math.lm2:32920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32920)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1841,7 +1841,7 @@ void v3d_normalize ( v3d * dest , const v3d * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v3d_normalize`](../math.lm2#L32822):**
+**Форма вызова [`v3d_normalize`](../math.lm2#L32821):**
 
 ```lm2
 math.linear\libfixmatrix\v3d_normalize(input_dest input_a)
@@ -1849,7 +1849,7 @@ math.linear\libfixmatrix\v3d_normalize(input_dest input_a)
 
 **Реализация C:** [fixvector3d.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-38)
 
-Источник: [fixvector3d.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-22) · [LMX adapter: math.lm2:32816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32816)
+Источник: [fixvector3d.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-22) · [LMX adapter: math.lm2:32815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32815)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
@@ -1871,7 +1871,7 @@ void v3d_sub ( v3d * dest , const v3d * a , const v3d * b )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`v3d_sub`](../math.lm2#L32870):**
+**Форма вызова [`v3d_sub`](../math.lm2#L32869):**
 
 ```lm2
 math.linear\libfixmatrix\v3d_sub(input_dest input_a input_b)
@@ -1879,6 +1879,6 @@ math.linear\libfixmatrix\v3d_sub(input_dest input_a input_b)
 
 **Реализация C:** [fixvector3d.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.c&lang=ru#line-11)
 
-Источник: [fixvector3d.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-16) · [LMX adapter: math.lm2:32847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32847)
+Источник: [fixvector3d.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector3d.h&lang=ru#line-16) · [LMX adapter: math.lm2:32846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32846)
 
 [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../../../../html/read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)

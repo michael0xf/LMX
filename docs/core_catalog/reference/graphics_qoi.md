@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_qoi.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L70576).
+Адаптеры: [image](../bindings/image.lm2#L70575).
 
 Версия: `ffb2d2cb74a1`.
 Записей: **10**; кандидатов вызова: **4**; scalar prototypes: **0**.

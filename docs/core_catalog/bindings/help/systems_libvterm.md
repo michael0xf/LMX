@@ -58,7 +58,7 @@ VTerm * vterm_build ( const struct VTermBuilder * builder )
 
 **Native result:** `VTerm *`.
 
-**Call shape [`vterm_build`](../ui.lm2#L13063):**
+**Call shape [`vterm_build`](../ui.lm2#L13062):**
 
 ```lm2
 ui.terminal\libvterm\vterm_build(input_builder)
@@ -66,7 +66,7 @@ ui.terminal\libvterm\vterm_build(input_builder)
 
 **C implementation:** [vterm.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-51)
 
-Source: [vterm.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-48) · [vterm.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-338) · [LMX adapter: ui.lm2:13056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13056)
+Source: [vterm.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-48) · [vterm.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-338) · [LMX adapter: ui.lm2:13055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13055)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -87,7 +87,7 @@ void vterm_check_version ( int major , int minor )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_check_version`](../ui.lm2#L12266):**
+**Call shape [`vterm_check_version`](../ui.lm2#L12265):**
 
 ```lm2
 ui.terminal\libvterm\vterm_check_version(input_major input_minor)
@@ -95,7 +95,7 @@ ui.terminal\libvterm\vterm_check_version(input_major input_minor)
 
 **C implementation:** [vterm.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-415)
 
-Source: [vterm.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-323) · [LMX adapter: ui.lm2:12261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12261)
+Source: [vterm.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-323) · [LMX adapter: ui.lm2:12260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12260)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -118,15 +118,15 @@ static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_color_indexed`](../ui.lm2#L12353):**
+**Call shape [`vterm_color_indexed`](../ui.lm2#L12352):**
 
 ```lm2
 ui.terminal\libvterm\vterm_color_indexed(input_col input_idx)
 ```
 
-**Implementation in header:** [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-199) · [LMX adapter: ui.lm2:12346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12346)
+**Implementation in header:** [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-199) · [LMX adapter: ui.lm2:12345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12345)
 
-Source: [vterm.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-195) · [LMX adapter: ui.lm2:12346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12346) · [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-199) · [LMX adapter: ui.lm2:12346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12346)
+Source: [vterm.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-195) · [LMX adapter: ui.lm2:12345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12345) · [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-199) · [LMX adapter: ui.lm2:12345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12345)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -151,7 +151,7 @@ int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
 
 **Native result:** `int`.
 
-**Call shape [`vterm_color_is_equal`](../ui.lm2#L13051):**
+**Call shape [`vterm_color_is_equal`](../ui.lm2#L13050):**
 
 ```lm2
 ui.terminal\libvterm\vterm_color_is_equal(input_a input_b)
@@ -172,7 +172,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [pen.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-211)
 
-Source: [vterm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-205) · [LMX adapter: ui.lm2:13044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13044) · [vterm.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-208) · [LMX adapter: ui.lm2:13044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13044)
+Source: [vterm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-205) · [LMX adapter: ui.lm2:13043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13043) · [vterm.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-208) · [LMX adapter: ui.lm2:13043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13043)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -197,15 +197,15 @@ static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t gr
 
 **Native result:** `void`.
 
-**Call shape [`vterm_color_rgb`](../ui.lm2#L12367):**
+**Call shape [`vterm_color_rgb`](../ui.lm2#L12366):**
 
 ```lm2
 ui.terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
 ```
 
-**Implementation in header:** [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-186) · [LMX adapter: ui.lm2:12358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12358)
+**Implementation in header:** [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-186) · [LMX adapter: ui.lm2:12357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12357)
 
-Source: [vterm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-183) · [LMX adapter: ui.lm2:12358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12358) · [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-186) · [LMX adapter: ui.lm2:12358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12358)
+Source: [vterm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-183) · [LMX adapter: ui.lm2:12357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12357) · [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-186) · [LMX adapter: ui.lm2:12357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12357)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -228,7 +228,7 @@ void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( V
 
 **Native result:** `void`.
 
-**Call shape [`vterm_copy_cells`](../ui.lm2#L12305):**
+**Call shape [`vterm_copy_cells`](../ui.lm2#L12304):**
 
 ```lm2
 ui.terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
@@ -236,7 +236,7 @@ ui.terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_
 
 **C implementation:** [vterm.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-374)
 
-Source: [vterm.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-628) · [LMX adapter: ui.lm2:12295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12295)
+Source: [vterm.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-628) · [LMX adapter: ui.lm2:12294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12294)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -272,7 +272,7 @@ void vterm_free ( VTerm * vt )
 
 Read text with escape sequences from a file or standard input. Example license — MIT.
 
-**Call shape [`vterm_free`](../ui.lm2#L12947):**
+**Call shape [`vterm_free`](../ui.lm2#L12946):**
 
 ```lm2
 ui.terminal\libvterm\vterm_free(input_vt)
@@ -280,7 +280,7 @@ ui.terminal\libvterm\vterm_free(input_vt)
 
 **C implementation:** [vterm.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-84)
 
-Source: [vterm.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-345) · [LMX adapter: ui.lm2:12943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12943) · [vterm-dump.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-242)
+Source: [vterm.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-345) · [LMX adapter: ui.lm2:12942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12942) · [vterm-dump.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-242)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -302,7 +302,7 @@ VTermValueType vterm_get_attr_type ( VTermAttr attr )
 
 **Native result:** `VTermValueType`.
 
-**Call shape [`vterm_get_attr_type`](../ui.lm2#L12233):**
+**Call shape [`vterm_get_attr_type`](../ui.lm2#L12232):**
 
 ```lm2
 ui.terminal\libvterm\vterm_get_attr_type(input_attr)
@@ -310,7 +310,7 @@ ui.terminal\libvterm\vterm_get_attr_type(input_attr)
 
 **C implementation:** [vterm.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-266)
 
-Source: [vterm.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-618) · [LMX adapter: ui.lm2:12228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12228)
+Source: [vterm.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-618) · [LMX adapter: ui.lm2:12227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12227)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -332,7 +332,7 @@ VTermValueType vterm_get_prop_type ( VTermProp prop )
 
 **Native result:** `VTermValueType`.
 
-**Call shape [`vterm_get_prop_type`](../ui.lm2#L12256):**
+**Call shape [`vterm_get_prop_type`](../ui.lm2#L12255):**
 
 ```lm2
 ui.terminal\libvterm\vterm_get_prop_type(input_prop)
@@ -340,7 +340,7 @@ ui.terminal\libvterm\vterm_get_prop_type(input_prop)
 
 **C implementation:** [vterm.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-287)
 
-Source: [vterm.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-619) · [LMX adapter: ui.lm2:12250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12250)
+Source: [vterm.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-619) · [LMX adapter: ui.lm2:12249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12249)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -362,7 +362,7 @@ void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_get_size`](../ui.lm2#L12911):**
+**Call shape [`vterm_get_size`](../ui.lm2#L12910):**
 
 ```lm2
 ui.terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
@@ -370,7 +370,7 @@ ui.terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
 
 **C implementation:** [vterm.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-108)
 
-Source: [vterm.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-347) · [LMX adapter: ui.lm2:12904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12904)
+Source: [vterm.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-347) · [LMX adapter: ui.lm2:12903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12903)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -392,7 +392,7 @@ int vterm_get_utf8 ( const VTerm * vt )
 
 **Native result:** `int`.
 
-**Call shape [`vterm_get_utf8`](../ui.lm2#L13018):**
+**Call shape [`vterm_get_utf8`](../ui.lm2#L13017):**
 
 ```lm2
 ui.terminal\libvterm\vterm_get_utf8(input_vt)
@@ -400,7 +400,7 @@ ui.terminal\libvterm\vterm_get_utf8(input_vt)
 
 **C implementation:** [vterm.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-128)
 
-Source: [vterm.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-350) · [LMX adapter: ui.lm2:13013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13013)
+Source: [vterm.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-350) · [LMX adapter: ui.lm2:13012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13012)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -444,7 +444,7 @@ vterm_free(vt);
 
 Read text with escape sequences from a file or standard input. Example license — MIT.
 
-**Call shape [`vterm_input_write`](../ui.lm2#L12611):**
+**Call shape [`vterm_input_write`](../ui.lm2#L12610):**
 
 ```lm2
 ui.terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
@@ -452,7 +452,7 @@ ui.terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
 
 **C implementation:** [parser.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-111)
 
-Source: [vterm.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-353) · [LMX adapter: ui.lm2:12602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12602) · [vterm-dump.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-236)
+Source: [vterm.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-353) · [LMX adapter: ui.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12601) · [vterm-dump.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-236)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -472,7 +472,7 @@ void vterm_keyboard_end_paste ( VTerm * vt )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_keyboard_end_paste`](../ui.lm2#L12952):**
+**Call shape [`vterm_keyboard_end_paste`](../ui.lm2#L12951):**
 
 ```lm2
 ui.terminal\libvterm\vterm_keyboard_end_paste(input_vt)
@@ -493,7 +493,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [keyboard.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-222)
 
-Source: [vterm.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-372) · [LMX adapter: ui.lm2:12943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12943)
+Source: [vterm.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-372) · [LMX adapter: ui.lm2:12942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12942)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -515,7 +515,7 @@ void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_keyboard_key`](../ui.lm2#L12597):**
+**Call shape [`vterm_keyboard_key`](../ui.lm2#L12596):**
 
 ```lm2
 ui.terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
@@ -523,7 +523,7 @@ ui.terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
 
 **C implementation:** [keyboard.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-128)
 
-Source: [vterm.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-369) · [LMX adapter: ui.lm2:12589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12589)
+Source: [vterm.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-369) · [LMX adapter: ui.lm2:12588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12588)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -543,7 +543,7 @@ void vterm_keyboard_start_paste ( VTerm * vt )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_keyboard_start_paste`](../ui.lm2#L12957):**
+**Call shape [`vterm_keyboard_start_paste`](../ui.lm2#L12956):**
 
 ```lm2
 ui.terminal\libvterm\vterm_keyboard_start_paste(input_vt)
@@ -551,7 +551,7 @@ ui.terminal\libvterm\vterm_keyboard_start_paste(input_vt)
 
 **C implementation:** [keyboard.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-216)
 
-Source: [vterm.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-371) · [LMX adapter: ui.lm2:12943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12943)
+Source: [vterm.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-371) · [LMX adapter: ui.lm2:12942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12942)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -573,7 +573,7 @@ void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_keyboard_unichar`](../ui.lm2#L12731):**
+**Call shape [`vterm_keyboard_unichar`](../ui.lm2#L12730):**
 
 ```lm2
 ui.terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
@@ -581,7 +581,7 @@ ui.terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
 
 **C implementation:** [keyboard.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=en#line-7)
 
-Source: [vterm.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-368) · [LMX adapter: ui.lm2:12723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12723)
+Source: [vterm.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-368) · [LMX adapter: ui.lm2:12722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12722)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -604,7 +604,7 @@ void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier
 
 **Native result:** `void`.
 
-**Call shape [`vterm_mouse_button`](../ui.lm2#L12663):**
+**Call shape [`vterm_mouse_button`](../ui.lm2#L12662):**
 
 ```lm2
 ui.terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
@@ -612,7 +612,7 @@ ui.terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed inpu
 
 **C implementation:** [mouse.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=en#line-73)
 
-Source: [vterm.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-375) · [LMX adapter: ui.lm2:12653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12653)
+Source: [vterm.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-375) · [LMX adapter: ui.lm2:12652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12652)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -635,7 +635,7 @@ void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_mouse_move`](../ui.lm2#L12648):**
+**Call shape [`vterm_mouse_move`](../ui.lm2#L12647):**
 
 ```lm2
 ui.terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
@@ -643,7 +643,7 @@ ui.terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
 
 **C implementation:** [mouse.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=en#line-54)
 
-Source: [vterm.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-374) · [LMX adapter: ui.lm2:12639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12639)
+Source: [vterm.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-374) · [LMX adapter: ui.lm2:12638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12638)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -688,7 +688,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Read text with escape sequences from a file or standard input. Example license — MIT.
 
-**Call shape [`vterm_new`](../ui.lm2#L12277):**
+**Call shape [`vterm_new`](../ui.lm2#L12276):**
 
 ```lm2
 ui.terminal\libvterm\vterm_new(input_rows input_cols)
@@ -696,7 +696,7 @@ ui.terminal\libvterm\vterm_new(input_rows input_cols)
 
 **C implementation:** [vterm.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-30)
 
-Source: [vterm.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-340) · [LMX adapter: ui.lm2:12270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12270) · [vterm.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-341) · [LMX adapter: ui.lm2:12270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12270) · [vterm-dump.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-228)
+Source: [vterm.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-340) · [LMX adapter: ui.lm2:12269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12269) · [vterm.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-341) · [LMX adapter: ui.lm2:12269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12269) · [vterm-dump.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-228)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -713,24 +713,24 @@ MoreSystemsTerminalCursor:
     return: int
     run:
         terminal :@ui.terminal\libvterm\VTerm ui.terminal\libvterm\vterm_new(2 8)
-        Standard\assert(terminal != 0)
+        standard.assert(terminal != 0)
         screen :@ui.terminal\libvterm\VTermScreen ui.terminal\libvterm\vterm_obtain_screen(terminal)
         ui.terminal\libvterm\vterm_screen_reset(screen 1)
-        Standard\assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+        standard.assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
         area :ui.terminal\libvterm\VTermRect
         area\start_row := 0
         area\end_row := 1
         area\start_col := 0
         area\end_col := 3
         text :[8]char
-        Standard\memset(@text[0] 0 8)
-        Standard\assert(ui.terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
-        Standard\assert(Standard\memcmp(@text[0] "Xbc" 3) = 0)
+        standard.memset(@text[0] 0 8)
+        standard.assert(ui.terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
+        standard.assert(standard.memcmp(@text[0] "Xbc" 3) = 0)
         cursor :ui.terminal\libvterm\VTermPos
         ui.terminal\libvterm\vterm_state_get_cursorpos(ui.terminal\libvterm\vterm_obtain_state(terminal) @cursor)
-        Standard\assert(cursor\row = 0 && cursor\col = 1)
+        standard.assert(cursor\row = 0 && cursor\col = 1)
         ui.terminal\libvterm\vterm_free(terminal)
-        Standard\puts("terminal text = Xbc; cursor = (0, 1)")
+        standard.puts("terminal text = Xbc; cursor = (0, 1)")
         return: 0
 ```
 
@@ -761,7 +761,7 @@ VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions
 
 **Native result:** `VTerm *`.
 
-**Call shape [`vterm_new_with_allocator`](../ui.lm2#L12341):**
+**Call shape [`vterm_new_with_allocator`](../ui.lm2#L12340):**
 
 ```lm2
 ui.terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
@@ -769,7 +769,7 @@ ui.terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs 
 
 **C implementation:** [vterm.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-38)
 
-Source: [vterm.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-342) · [LMX adapter: ui.lm2:12330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12330) · [vterm.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-343) · [LMX adapter: ui.lm2:12330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12330)
+Source: [vterm.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-342) · [LMX adapter: ui.lm2:12329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12329) · [vterm.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-343) · [LMX adapter: ui.lm2:12329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12329)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -791,7 +791,7 @@ VTermScreen * vterm_obtain_screen ( VTerm * vt )
 
 **Native result:** `VTermScreen *`.
 
-**Call shape [`vterm_obtain_screen`](../ui.lm2#L12930):**
+**Call shape [`vterm_obtain_screen`](../ui.lm2#L12929):**
 
 ```lm2
 ui.terminal\libvterm\vterm_obtain_screen(input_vt)
@@ -799,7 +799,7 @@ ui.terminal\libvterm\vterm_obtain_screen(input_vt)
 
 **C implementation:** [screen.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1021)
 
-Source: [vterm.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-546) · [LMX adapter: ui.lm2:12925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12925)
+Source: [vterm.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-546) · [LMX adapter: ui.lm2:12924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12924)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -821,7 +821,7 @@ VTermState * vterm_obtain_state ( VTerm * vt )
 
 **Native result:** `VTermState *`.
 
-**Call shape [`vterm_obtain_state`](../ui.lm2#L12939):**
+**Call shape [`vterm_obtain_state`](../ui.lm2#L12938):**
 
 ```lm2
 ui.terminal\libvterm\vterm_obtain_state(input_vt)
@@ -829,7 +829,7 @@ ui.terminal\libvterm\vterm_obtain_state(input_vt)
 
 **C implementation:** [state.c:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2059)
 
-Source: [vterm.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-457) · [LMX adapter: ui.lm2:12934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12934)
+Source: [vterm.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-457) · [LMX adapter: ui.lm2:12933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12933)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -851,7 +851,7 @@ size_t vterm_output_get_buffer_current ( const VTerm * vt )
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_output_get_buffer_current`](../ui.lm2#L13027):**
+**Call shape [`vterm_output_get_buffer_current`](../ui.lm2#L13026):**
 
 ```lm2
 ui.terminal\libvterm\vterm_output_get_buffer_current(input_vt)
@@ -859,7 +859,7 @@ ui.terminal\libvterm\vterm_output_get_buffer_current(input_vt)
 
 **C implementation:** [vterm.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-241)
 
-Source: [vterm.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-362) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13022)
+Source: [vterm.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-362) · [LMX adapter: ui.lm2:13021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13021)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -881,7 +881,7 @@ size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_output_get_buffer_remaining`](../ui.lm2#L13032):**
+**Call shape [`vterm_output_get_buffer_remaining`](../ui.lm2#L13031):**
 
 ```lm2
 ui.terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
@@ -889,7 +889,7 @@ ui.terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 
 **C implementation:** [vterm.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-246)
 
-Source: [vterm.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-363) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13022)
+Source: [vterm.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-363) · [LMX adapter: ui.lm2:13021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13021)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -913,7 +913,7 @@ size_t vterm_output_get_buffer_size ( const VTerm * vt )
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_output_get_buffer_size`](../ui.lm2#L13039):**
+**Call shape [`vterm_output_get_buffer_size`](../ui.lm2#L13038):**
 
 ```lm2
 ui.terminal\libvterm\vterm_output_get_buffer_size(input_vt)
@@ -933,7 +933,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [vterm.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-236)
 
-Source: [vterm.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-359) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13022) · [vterm.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-361) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13022)
+Source: [vterm.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-359) · [LMX adapter: ui.lm2:13021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13021) · [vterm.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-361) · [LMX adapter: ui.lm2:13021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13021)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -959,7 +959,7 @@ size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_output_read`](../ui.lm2#L12704):**
+**Call shape [`vterm_output_read`](../ui.lm2#L12703):**
 
 ```lm2
 ui.terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
@@ -967,7 +967,7 @@ ui.terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
 
 **C implementation:** [vterm.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-251)
 
-Source: [vterm.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-365) · [LMX adapter: ui.lm2:12694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12694) · [vterm.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-366) · [LMX adapter: ui.lm2:12694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12694)
+Source: [vterm.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-365) · [LMX adapter: ui.lm2:12693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12693) · [vterm.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-366) · [LMX adapter: ui.lm2:12693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12693)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -989,7 +989,7 @@ void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void 
 
 **Native result:** `void`.
 
-**Call shape [`vterm_output_set_callback`](../ui.lm2#L12689):**
+**Call shape [`vterm_output_set_callback`](../ui.lm2#L12688):**
 
 ```lm2
 ui.terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
@@ -1010,7 +1010,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [vterm.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-138)
 
-Source: [vterm.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-357) · [LMX adapter: ui.lm2:12681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12681)
+Source: [vterm.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-357) · [LMX adapter: ui.lm2:12680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12680)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1032,7 +1032,7 @@ void * vterm_parser_get_cbdata ( VTerm * vt )
 
 **Native result:** `void *`.
 
-**Call shape [`vterm_parser_get_cbdata`](../ui.lm2#L12921):**
+**Call shape [`vterm_parser_get_cbdata`](../ui.lm2#L12920):**
 
 ```lm2
 ui.terminal\libvterm\vterm_parser_get_cbdata(input_vt)
@@ -1040,7 +1040,7 @@ ui.terminal\libvterm\vterm_parser_get_cbdata(input_vt)
 
 **C implementation:** [parser.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-394)
 
-Source: [vterm.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-416) · [LMX adapter: ui.lm2:12916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12916)
+Source: [vterm.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-416) · [LMX adapter: ui.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12915)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1082,7 +1082,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Read text with escape sequences from a file or standard input. Example license — MIT.
 
-**Call shape [`vterm_parser_set_callbacks`](../ui.lm2#L12718):**
+**Call shape [`vterm_parser_set_callbacks`](../ui.lm2#L12717):**
 
 ```lm2
 ui.terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
@@ -1090,7 +1090,7 @@ ui.terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_u
 
 **C implementation:** [parser.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-388)
 
-Source: [vterm.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-415) · [LMX adapter: ui.lm2:12709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12709) · [vterm-dump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-230)
+Source: [vterm.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-415) · [LMX adapter: ui.lm2:12708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12708) · [vterm-dump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-230)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1133,7 +1133,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Read text with escape sequences from a file or standard input. Example license — MIT.
 
-**Call shape [`vterm_parser_set_emit_nul`](../ui.lm2#L12676):**
+**Call shape [`vterm_parser_set_emit_nul`](../ui.lm2#L12675):**
 
 ```lm2
 ui.terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
@@ -1141,7 +1141,7 @@ ui.terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
 
 **C implementation:** [parser.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-399)
 
-Source: [vterm.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-418) · [LMX adapter: ui.lm2:12668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12668) · [vterm.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-421) · [LMX adapter: ui.lm2:12668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12668) · [vterm-dump.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-231)
+Source: [vterm.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-418) · [LMX adapter: ui.lm2:12667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12667) · [vterm.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-421) · [LMX adapter: ui.lm2:12667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12667) · [vterm-dump.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-231)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1166,15 +1166,15 @@ static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
 
 **Native result:** `int`.
 
-**Call shape [`vterm_pos_cmp`](../ui.lm2#L12245):**
+**Call shape [`vterm_pos_cmp`](../ui.lm2#L12244):**
 
 ```lm2
 ui.terminal\libvterm\vterm_pos_cmp(input_a input_b)
 ```
 
-**Implementation in header:** [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-38) · [LMX adapter: ui.lm2:12238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12238)
+**Implementation in header:** [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-38) · [LMX adapter: ui.lm2:12237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12237)
 
-Source: [vterm.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-37) · [LMX adapter: ui.lm2:12238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12238) · [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-38) · [LMX adapter: ui.lm2:12238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12238)
+Source: [vterm.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-37) · [LMX adapter: ui.lm2:12237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12237) · [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-38) · [LMX adapter: ui.lm2:12237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12237)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1199,15 +1199,15 @@ static inline int vterm_rect_contains ( VTermRect r , VTermPos p )
 
 **Native result:** `int`.
 
-**Call shape [`vterm_rect_contains`](../ui.lm2#L12290):**
+**Call shape [`vterm_rect_contains`](../ui.lm2#L12289):**
 
 ```lm2
 ui.terminal\libvterm\vterm_rect_contains(input_r input_p)
 ```
 
-**Implementation in header:** [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-51) · [LMX adapter: ui.lm2:12282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12282)
+**Implementation in header:** [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-51) · [LMX adapter: ui.lm2:12281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12281)
 
-Source: [vterm.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-50) · [LMX adapter: ui.lm2:12282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12282) · [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-51) · [LMX adapter: ui.lm2:12282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12282)
+Source: [vterm.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-50) · [LMX adapter: ui.lm2:12281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12281) · [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-51) · [LMX adapter: ui.lm2:12281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12281)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1231,15 +1231,15 @@ static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_
 
 **Native result:** `void`.
 
-**Call shape [`vterm_rect_move`](../ui.lm2#L12380):**
+**Call shape [`vterm_rect_move`](../ui.lm2#L12379):**
 
 ```lm2
 ui.terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 ```
 
-**Implementation in header:** [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-58) · [LMX adapter: ui.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12372)
+**Implementation in header:** [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-58) · [LMX adapter: ui.lm2:12371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12371)
 
-Source: [vterm.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-57) · [LMX adapter: ui.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12372) · [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-58) · [LMX adapter: ui.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12372)
+Source: [vterm.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-57) · [LMX adapter: ui.lm2:12371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12371) · [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-58) · [LMX adapter: ui.lm2:12371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12371)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1262,7 +1262,7 @@ void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L12770):**
+**Call shape [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L12769):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
@@ -1270,7 +1270,7 @@ ui.terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
 
 **C implementation:** [screen.c:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1155)
 
-Source: [vterm.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-602) · [LMX adapter: ui.lm2:12763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12763) · [vterm.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-606) · [LMX adapter: ui.lm2:12763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12763)
+Source: [vterm.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-602) · [LMX adapter: ui.lm2:12762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12762) · [vterm.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-606) · [LMX adapter: ui.lm2:12762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12762)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1293,7 +1293,7 @@ void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_enable_altscreen`](../ui.lm2#L12403):**
+**Call shape [`vterm_screen_enable_altscreen`](../ui.lm2#L12402):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
@@ -1301,7 +1301,7 @@ ui.terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
 
 **C implementation:** [screen.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1043)
 
-Source: [vterm.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-556) · [LMX adapter: ui.lm2:12396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12396) · [vterm.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-559) · [LMX adapter: ui.lm2:12396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12396)
+Source: [vterm.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-556) · [LMX adapter: ui.lm2:12395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12395) · [vterm.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-559) · [LMX adapter: ui.lm2:12395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12395)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1322,7 +1322,7 @@ void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_enable_reflow`](../ui.lm2#L12424):**
+**Call shape [`vterm_screen_enable_reflow`](../ui.lm2#L12423):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
@@ -1330,7 +1330,7 @@ ui.terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
 
 **C implementation:** [screen.c:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1032)
 
-Source: [vterm.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-554) · [LMX adapter: ui.lm2:12418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12418)
+Source: [vterm.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-554) · [LMX adapter: ui.lm2:12417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12417)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1350,7 +1350,7 @@ void vterm_screen_flush_damage ( VTermScreen * screen )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_flush_damage`](../ui.lm2#L12980):**
+**Call shape [`vterm_screen_flush_damage`](../ui.lm2#L12979):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_flush_damage(input_screen)
@@ -1358,7 +1358,7 @@ ui.terminal\libvterm\vterm_screen_flush_damage(input_screen)
 
 **C implementation:** [screen.c:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1074)
 
-Source: [vterm.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-570) · [LMX adapter: ui.lm2:12976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12976)
+Source: [vterm.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-570) · [LMX adapter: ui.lm2:12975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12975)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1383,7 +1383,7 @@ int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * ext
 
 **Native result:** `int`.
 
-**Call shape [`vterm_screen_get_attrs_extent`](../ui.lm2#L12786):**
+**Call shape [`vterm_screen_get_attrs_extent`](../ui.lm2#L12785):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
@@ -1391,7 +1391,7 @@ ui.terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent inp
 
 **C implementation:** [screen.c:1127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1127)
 
-Source: [vterm.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-596) · [LMX adapter: ui.lm2:12775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12775)
+Source: [vterm.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-596) · [LMX adapter: ui.lm2:12774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12774)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1413,7 +1413,7 @@ void * vterm_screen_get_cbdata ( VTermScreen * screen )
 
 **Native result:** `void *`.
 
-**Call shape [`vterm_screen_get_cbdata`](../ui.lm2#L12967):**
+**Call shape [`vterm_screen_get_cbdata`](../ui.lm2#L12966):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_cbdata(input_screen)
@@ -1421,7 +1421,7 @@ ui.terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 
 **C implementation:** [screen.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1059)
 
-Source: [vterm.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-549) · [LMX adapter: ui.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12962)
+Source: [vterm.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-549) · [LMX adapter: ui.lm2:12961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12961)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1447,7 +1447,7 @@ int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScr
 
 **Native result:** `int`.
 
-**Call shape [`vterm_screen_get_cell`](../ui.lm2#L12758):**
+**Call shape [`vterm_screen_get_cell`](../ui.lm2#L12757):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
@@ -1455,7 +1455,7 @@ ui.terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 
 **C implementation:** [screen.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-971)
 
-Source: [screen.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-970) · [vterm.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-598) · [LMX adapter: ui.lm2:12748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12748)
+Source: [screen.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-970) · [vterm.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-598) · [LMX adapter: ui.lm2:12747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12747)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1482,7 +1482,7 @@ size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , 
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_screen_get_chars`](../ui.lm2#L12819):**
+**Call shape [`vterm_screen_get_chars`](../ui.lm2#L12818):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
@@ -1490,7 +1490,7 @@ ui.terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len i
 
 **C implementation:** [screen.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-960)
 
-Source: [vterm.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-575) · [LMX adapter: ui.lm2:12807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12807) · [vterm.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-576) · [LMX adapter: ui.lm2:12807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12807)
+Source: [vterm.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-575) · [LMX adapter: ui.lm2:12806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12806) · [vterm.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-576) · [LMX adapter: ui.lm2:12806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12806)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1515,7 +1515,7 @@ size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t 
 
 **Native result:** `size_t`.
 
-**Call shape [`vterm_screen_get_text`](../ui.lm2#L12802):**
+**Call shape [`vterm_screen_get_text`](../ui.lm2#L12801):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
@@ -1523,7 +1523,7 @@ ui.terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len inpu
 
 **C implementation:** [screen.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-965)
 
-Source: [vterm.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-577) · [LMX adapter: ui.lm2:12791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12791)
+Source: [vterm.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-577) · [LMX adapter: ui.lm2:12790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12790)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1545,7 +1545,7 @@ void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
 
 **Native result:** `void *`.
 
-**Call shape [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L12972):**
+**Call shape [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L12971):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
@@ -1553,7 +1553,7 @@ ui.terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
 
 **C implementation:** [screen.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1069)
 
-Source: [vterm.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-552) · [LMX adapter: ui.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12962)
+Source: [vterm.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-552) · [LMX adapter: ui.lm2:12961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12961)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1576,7 +1576,7 @@ int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
 
 **Native result:** `int`.
 
-**Call shape [`vterm_screen_is_eol`](../ui.lm2#L12743):**
+**Call shape [`vterm_screen_is_eol`](../ui.lm2#L12742):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
@@ -1584,7 +1584,7 @@ ui.terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
 
 **C implementation:** [screen.c:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1009)
 
-Source: [vterm.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-600) · [LMX adapter: ui.lm2:12736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12736)
+Source: [vterm.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-600) · [LMX adapter: ui.lm2:12735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12735)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1605,7 +1605,7 @@ void vterm_screen_reset ( VTermScreen * screen , int hard )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_reset`](../ui.lm2#L12413):**
+**Call shape [`vterm_screen_reset`](../ui.lm2#L12412):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_reset(input_screen input_hard)
@@ -1613,7 +1613,7 @@ ui.terminal\libvterm\vterm_screen_reset(input_screen input_hard)
 
 **C implementation:** [screen.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-902)
 
-Source: [vterm.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-573) · [LMX adapter: ui.lm2:12407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12407)
+Source: [vterm.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-573) · [LMX adapter: ui.lm2:12406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12406)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1635,7 +1635,7 @@ void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallba
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_set_callbacks`](../ui.lm2#L12451):**
+**Call shape [`vterm_screen_set_callbacks`](../ui.lm2#L12450):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
@@ -1643,7 +1643,7 @@ ui.terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks inp
 
 **C implementation:** [screen.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1053)
 
-Source: [vterm.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-548) · [LMX adapter: ui.lm2:12442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12442)
+Source: [vterm.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-548) · [LMX adapter: ui.lm2:12441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12441)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1664,7 +1664,7 @@ void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_set_damage_merge`](../ui.lm2#L12391):**
+**Call shape [`vterm_screen_set_damage_merge`](../ui.lm2#L12390):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
@@ -1672,7 +1672,7 @@ ui.terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 
 **C implementation:** [screen.c:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1091)
 
-Source: [vterm.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-571) · [LMX adapter: ui.lm2:12385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12385)
+Source: [vterm.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-571) · [LMX adapter: ui.lm2:12384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12384)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1696,7 +1696,7 @@ void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor *
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_set_default_colors`](../ui.lm2#L12437):**
+**Call shape [`vterm_screen_set_default_colors`](../ui.lm2#L12436):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
@@ -1704,7 +1704,7 @@ ui.terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_
 
 **C implementation:** [screen.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1172)
 
-Source: [vterm.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-608) · [LMX adapter: ui.lm2:12429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12429) · [vterm.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-612) · [LMX adapter: ui.lm2:12429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12429)
+Source: [vterm.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-608) · [LMX adapter: ui.lm2:12428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12428) · [vterm.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-612) · [LMX adapter: ui.lm2:12428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12428)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1726,7 +1726,7 @@ void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTer
 
 **Native result:** `void`.
 
-**Call shape [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L12465):**
+**Call shape [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L12464):**
 
 ```lm2
 ui.terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
@@ -1734,7 +1734,7 @@ ui.terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_
 
 **C implementation:** [screen.c:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-1064)
 
-Source: [vterm.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-551) · [LMX adapter: ui.lm2:12456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12456)
+Source: [vterm.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-551) · [LMX adapter: ui.lm2:12455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12455)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1759,7 +1759,7 @@ void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( *
 
 **Native result:** `void`.
 
-**Call shape [`vterm_scroll_rect`](../ui.lm2#L12325):**
+**Call shape [`vterm_scroll_rect`](../ui.lm2#L12324):**
 
 ```lm2
 ui.terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
@@ -1767,7 +1767,7 @@ ui.terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward
 
 **C implementation:** [vterm.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-305)
 
-Source: [vterm.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-621) · [LMX adapter: ui.lm2:12310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12310)
+Source: [vterm.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-621) · [LMX adapter: ui.lm2:12309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12309)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1789,7 +1789,7 @@ void vterm_set_size ( VTerm * vt , int rows , int cols )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_set_size`](../ui.lm2#L12634):**
+**Call shape [`vterm_set_size`](../ui.lm2#L12633):**
 
 ```lm2
 ui.terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
@@ -1797,7 +1797,7 @@ ui.terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
 
 **C implementation:** [vterm.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-116)
 
-Source: [vterm.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-348) · [LMX adapter: ui.lm2:12627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12627)
+Source: [vterm.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-348) · [LMX adapter: ui.lm2:12626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12626)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1838,7 +1838,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Read text with escape sequences from a file or standard input. Example license — MIT.
 
-**Call shape [`vterm_set_utf8`](../ui.lm2#L12622):**
+**Call shape [`vterm_set_utf8`](../ui.lm2#L12621):**
 
 ```lm2
 ui.terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
@@ -1859,7 +1859,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [vterm.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-133)
 
-Source: [vterm.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-351) · [LMX adapter: ui.lm2:12616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12616) · [vterm-dump.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-229)
+Source: [vterm.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-351) · [LMX adapter: ui.lm2:12615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12615) · [vterm-dump.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-229)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1882,7 +1882,7 @@ void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * 
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_convert_color_to_rgb`](../ui.lm2#L12874):**
+**Call shape [`vterm_state_convert_color_to_rgb`](../ui.lm2#L12873):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
@@ -1890,7 +1890,7 @@ ui.terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
 
 **C implementation:** [pen.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-263)
 
-Source: [vterm.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-478) · [LMX adapter: ui.lm2:12866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12866) · [vterm.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-488) · [LMX adapter: ui.lm2:12866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12866)
+Source: [vterm.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-478) · [LMX adapter: ui.lm2:12865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12865) · [vterm.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-488) · [LMX adapter: ui.lm2:12865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12865)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1910,7 +1910,7 @@ void vterm_state_focus_in ( VTermState * state )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_focus_in`](../ui.lm2#L13003):**
+**Call shape [`vterm_state_focus_in`](../ui.lm2#L13002):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_focus_in(input_state)
@@ -1918,7 +1918,7 @@ ui.terminal\libvterm\vterm_state_focus_in(input_state)
 
 **C implementation:** [state.c:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2239)
 
-Source: [vterm.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-474) · [LMX adapter: ui.lm2:12999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12999)
+Source: [vterm.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-474) · [LMX adapter: ui.lm2:12998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12998)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1938,7 +1938,7 @@ void vterm_state_focus_out ( VTermState * state )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_focus_out`](../ui.lm2#L13008):**
+**Call shape [`vterm_state_focus_out`](../ui.lm2#L13007):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_focus_out(input_state)
@@ -1946,7 +1946,7 @@ ui.terminal\libvterm\vterm_state_focus_out(input_state)
 
 **C implementation:** [state.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2245)
 
-Source: [vterm.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-475) · [LMX adapter: ui.lm2:12999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12999)
+Source: [vterm.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-475) · [LMX adapter: ui.lm2:12998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12998)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1968,7 +1968,7 @@ void * vterm_state_get_cbdata ( VTermState * state )
 
 **Native result:** `void *`.
 
-**Call shape [`vterm_state_get_cbdata`](../ui.lm2#L12990):**
+**Call shape [`vterm_state_get_cbdata`](../ui.lm2#L12989):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_cbdata(input_state)
@@ -1976,7 +1976,7 @@ ui.terminal\libvterm\vterm_state_get_cbdata(input_state)
 
 **C implementation:** [state.c:2159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2159)
 
-Source: [vterm.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-460) · [LMX adapter: ui.lm2:12985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12985)
+Source: [vterm.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-460) · [LMX adapter: ui.lm2:12984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12984)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1997,7 +1997,7 @@ void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_get_cursorpos`](../ui.lm2#L12899):**
+**Call shape [`vterm_state_get_cursorpos`](../ui.lm2#L12898):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
@@ -2018,7 +2018,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [state.c:2139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2139)
 
-Source: [vterm.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-466) · [LMX adapter: ui.lm2:12892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12892)
+Source: [vterm.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-466) · [LMX adapter: ui.lm2:12891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12891)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2040,7 +2040,7 @@ void vterm_state_get_default_colors ( const VTermState * state , VTermColor * de
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_get_default_colors`](../ui.lm2#L12887):**
+**Call shape [`vterm_state_get_default_colors`](../ui.lm2#L12886):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
@@ -2048,7 +2048,7 @@ ui.terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg
 
 **C implementation:** [pen.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-231)
 
-Source: [vterm.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-467) · [LMX adapter: ui.lm2:12879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12879)
+Source: [vterm.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-467) · [LMX adapter: ui.lm2:12878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12878)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2071,7 +2071,7 @@ const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int 
 
 **Native result:** `const VTermLineInfo *`.
 
-**Call shape [`vterm_state_get_lineinfo`](../ui.lm2#L12847):**
+**Call shape [`vterm_state_get_lineinfo`](../ui.lm2#L12846):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
@@ -2079,7 +2079,7 @@ ui.terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
 
 **C implementation:** [state.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2251)
 
-Source: [vterm.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-476) · [LMX adapter: ui.lm2:12839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12839)
+Source: [vterm.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-476) · [LMX adapter: ui.lm2:12838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12838)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2101,7 +2101,7 @@ void vterm_state_get_palette_color ( const VTermState * state , int index , VTer
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_get_palette_color`](../ui.lm2#L12861):**
+**Call shape [`vterm_state_get_palette_color`](../ui.lm2#L12860):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
@@ -2109,7 +2109,7 @@ ui.terminal\libvterm\vterm_state_get_palette_color(input_state input_index input
 
 **C implementation:** [pen.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-237)
 
-Source: [vterm.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-468) · [LMX adapter: ui.lm2:12852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12852)
+Source: [vterm.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-468) · [LMX adapter: ui.lm2:12851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12851)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2133,7 +2133,7 @@ int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermV
 
 **Native result:** `int`.
 
-**Call shape [`vterm_state_get_penattr`](../ui.lm2#L12834):**
+**Call shape [`vterm_state_get_penattr`](../ui.lm2#L12833):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
@@ -2141,7 +2141,7 @@ ui.terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
 
 **C implementation:** [pen.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-551)
 
-Source: [vterm.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-472) · [LMX adapter: ui.lm2:12824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12824)
+Source: [vterm.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-472) · [LMX adapter: ui.lm2:12823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12823)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2163,7 +2163,7 @@ void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
 
 **Native result:** `void *`.
 
-**Call shape [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L12995):**
+**Call shape [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L12994):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
@@ -2171,7 +2171,7 @@ ui.terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
 
 **C implementation:** [state.c:2176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2176)
 
-Source: [vterm.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-463) · [LMX adapter: ui.lm2:12985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12985)
+Source: [vterm.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-463) · [LMX adapter: ui.lm2:12984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12984)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2192,7 +2192,7 @@ void vterm_state_reset ( VTermState * state , int hard )
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_reset`](../ui.lm2#L12514):**
+**Call shape [`vterm_state_reset`](../ui.lm2#L12513):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_reset(input_state input_hard)
@@ -2200,7 +2200,7 @@ ui.terminal\libvterm\vterm_state_reset(input_state input_hard)
 
 **C implementation:** [state.c:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2072)
 
-Source: [vterm.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-465) · [LMX adapter: ui.lm2:12508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12508)
+Source: [vterm.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-465) · [LMX adapter: ui.lm2:12507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12507)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2222,7 +2222,7 @@ void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask ,
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_send_selection`](../ui.lm2#L12493):**
+**Call shape [`vterm_state_send_selection`](../ui.lm2#L12492):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
@@ -2230,7 +2230,7 @@ ui.terminal\libvterm\vterm_state_send_selection(input_state input_mask input_fra
 
 **C implementation:** [state.c:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2268)
 
-Source: [vterm.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-493) · [LMX adapter: ui.lm2:12485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12485)
+Source: [vterm.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-493) · [LMX adapter: ui.lm2:12484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12484)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2251,7 +2251,7 @@ void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbrig
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_bold_highbright`](../ui.lm2#L12504):**
+**Call shape [`vterm_state_set_bold_highbright`](../ui.lm2#L12503):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
@@ -2259,7 +2259,7 @@ ui.terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_h
 
 **C implementation:** [pen.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-271)
 
-Source: [vterm.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-471) · [LMX adapter: ui.lm2:12498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12498)
+Source: [vterm.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-471) · [LMX adapter: ui.lm2:12497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12497)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2281,7 +2281,7 @@ void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks 
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_callbacks`](../ui.lm2#L12570):**
+**Call shape [`vterm_state_set_callbacks`](../ui.lm2#L12569):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
@@ -2289,7 +2289,7 @@ ui.terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input
 
 **C implementation:** [state.c:2144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2144)
 
-Source: [vterm.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-459) · [LMX adapter: ui.lm2:12561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12561)
+Source: [vterm.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-459) · [LMX adapter: ui.lm2:12560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12560)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2311,7 +2311,7 @@ void vterm_state_set_default_colors ( VTermState * state , const VTermColor * de
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_default_colors`](../ui.lm2#L12539):**
+**Call shape [`vterm_state_set_default_colors`](../ui.lm2#L12538):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
@@ -2319,7 +2319,7 @@ ui.terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg
 
 **C implementation:** [pen.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-242)
 
-Source: [vterm.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-469) · [LMX adapter: ui.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12532)
+Source: [vterm.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-469) · [LMX adapter: ui.lm2:12531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12531)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2341,7 +2341,7 @@ void vterm_state_set_palette_color ( VTermState * state , int index , const VTer
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_palette_color`](../ui.lm2#L12527):**
+**Call shape [`vterm_state_set_palette_color`](../ui.lm2#L12526):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
@@ -2349,7 +2349,7 @@ ui.terminal\libvterm\vterm_state_set_palette_color(input_state input_index input
 
 **C implementation:** [pen.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=en#line-257)
 
-Source: [vterm.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-470) · [LMX adapter: ui.lm2:12519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12519)
+Source: [vterm.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-470) · [LMX adapter: ui.lm2:12518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12518)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2373,7 +2373,7 @@ void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelec
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_selection_callbacks`](../ui.lm2#L12556):**
+**Call shape [`vterm_state_set_selection_callbacks`](../ui.lm2#L12555):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
@@ -2381,7 +2381,7 @@ ui.terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callb
 
 **C implementation:** [state.c:2256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2256)
 
-Source: [vterm.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-490) · [LMX adapter: ui.lm2:12544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12544)
+Source: [vterm.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-490) · [LMX adapter: ui.lm2:12543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12543)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2405,7 +2405,7 @@ int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue 
 
 **Native result:** `int`.
 
-**Call shape [`vterm_state_set_termprop`](../ui.lm2#L12480):**
+**Call shape [`vterm_state_set_termprop`](../ui.lm2#L12479):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
@@ -2413,7 +2413,7 @@ ui.terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
 
 **C implementation:** [state.c:2181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2181)
 
-Source: [vterm.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-473) · [LMX adapter: ui.lm2:12470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12470)
+Source: [vterm.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-473) · [LMX adapter: ui.lm2:12469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12469)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2435,7 +2435,7 @@ void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermSt
 
 **Native result:** `void`.
 
-**Call shape [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L12584):**
+**Call shape [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L12583):**
 
 ```lm2
 ui.terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
@@ -2443,6 +2443,6 @@ ui.terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fa
 
 **C implementation:** [state.c:2164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=en#line-2164)
 
-Source: [vterm.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-462) · [LMX adapter: ui.lm2:12575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12575)
+Source: [vterm.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-462) · [LMX adapter: ui.lm2:12574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12574)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)

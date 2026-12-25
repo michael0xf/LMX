@@ -7,20 +7,20 @@ MoreSystemsQuircReadCode:
     return: int
     run:
         reader :@image.code\quirc\struct_quirc image.code\quirc\quirc_new()
-        Standard\assert(reader != 0)
-        temporary :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uchar
-        qr :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uchar
-        Standard\assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative.qrcodegen_Ecc_LOW() 1 1 QrcodeNative.qrcodegen_Mask_0() 0))
+        standard.assert(reader != 0)
+        temporary :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uchar
+        qr :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uchar
+        standard.assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] qrcodegen.qrcodegen_Ecc_LOW() 1 1 qrcodegen.qrcodegen_Mask_0() 0))
         int:
             modules := image.code\qrcodegen\qrcodegen_getSize(@qr[0])
             side := (modules + 8) * 4
-        Standard\assert(image.code\quirc\quirc_resize(reader side side) = 0)
+        standard.assert(image.code\quirc\quirc_resize(reader side side) = 0)
         int:
             width := 0
             height := 0
         pixels :@uchar image.code\quirc\quirc_begin(reader @width @height)
-        Standard\assert(pixels != 0 && width = side && height = side)
-        Standard\memset(pixels 255 side * side)
+        standard.assert(pixels != 0 && width = side && height = side)
+        standard.memset(pixels 255 side * side)
         y :int 0
         while: y < modules
             x :int 0
@@ -36,12 +36,12 @@ MoreSystemsQuircReadCode:
                 x += 1
             y += 1
         image.code\quirc\quirc_end(reader)
-        Standard\assert(image.code\quirc\quirc_count(reader) = 1)
+        standard.assert(image.code\quirc\quirc_count(reader) = 1)
         code :image.code\quirc\struct_quirc_code
         data :image.code\quirc\struct_quirc_data
         image.code\quirc\quirc_extract(reader 0 @code)
-        Standard\assert(image.code\quirc\quirc_decode(@code @data) = QuircNative.QUIRC_SUCCESS())
-        Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
+        standard.assert(image.code\quirc\quirc_decode(@code @data) = extras_quirc.QUIRC_SUCCESS())
+        standard.assert(data\payload_len = 3 && standard.memcmp(data\payload "LMX" 3) = 0)
         image.code\quirc\quirc_destroy(reader)
-        Standard\puts("QR decoded text = LMX")
+        standard.puts("QR decoded text = LMX")
         return: 0

@@ -121,8 +121,8 @@ The calendar date 2000-01-01 is converted. No physical time scale is selected he
 ```lmx
 double: base day fraction
 int: year month date
-Standard\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
-Standard\assert(base + day = 2451544.5)
+standard.assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)
+standard.assert(base + day = 2451544.5)
 ```
 
 A [Julian date](../read.html?doc=html/operators/astro.en.md&lang=en#purpose-time) reaches a whole number at noon. The sum `2451544.5` therefore corresponds to midnight at the start of 1 January 2000. Add half a day to get `2451545.0`. If a reverse conversion yields noon when you expected midnight, check that half-day first.
@@ -152,8 +152,8 @@ In an observation series, time becomes an axis of a [scientific array, a multidi
 base and day contain the two parts of the preceding result; calendar output variables are declared.
 
 ```lmx
-Standard\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
-Standard\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
+standard.assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)
+standard.assert(year = 2000 && month = 1 && date = 1 && fraction = 0)
 ```
 
 The result is 2000-01-01 with zero fraction of a day, checking the calendar conversion’s reversibility.
@@ -185,7 +185,7 @@ line1 and line2 contain a year-2000 TLE; tle, position and velocity are allocate
 ```lmx
 orbit.parseLines(@tle @line1[0] @line2[0])
 orbit.getRV(@tle 0 @position[0] @velocity[0])
-Standard\assert(tle\sgp4Error = 0)
+standard.assert(tle\sgp4Error = 0)
 ```
 
 The model is evaluated at its initial epoch; sgp4Error checks completion of this particular calculation.

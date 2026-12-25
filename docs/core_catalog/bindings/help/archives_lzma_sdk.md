@@ -57,13 +57,13 @@ void Z7_FASTCALL AesCbc_Decode ( UInt32 * ivAes , Byte * data , size_t numBlocks
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Decode`](../archive.lm2#L6200):**
+**Call shape [`AesCbc_Decode`](../archive.lm2#L6199):**
 
 ```lm2
 archive.lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-48) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+Source: [Aes.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-48) · [LMX adapter: archive.lm2:6189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -87,13 +87,13 @@ void Z7_FASTCALL AesCbc_Decode_HW ( UInt32 * ivAes , Byte * data , size_t numBlo
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Decode_HW`](../archive.lm2#L6208):**
+**Call shape [`AesCbc_Decode_HW`](../archive.lm2#L6207):**
 
 ```lm2
 archive.lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-52) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+Source: [Aes.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-52) · [LMX adapter: archive.lm2:6189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -117,13 +117,13 @@ void Z7_FASTCALL AesCbc_Decode_HW_256 ( UInt32 * ivAes , Byte * data , size_t nu
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Decode_HW_256`](../archive.lm2#L6216):**
+**Call shape [`AesCbc_Decode_HW_256`](../archive.lm2#L6215):**
 
 ```lm2
 archive.lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-55) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+Source: [Aes.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-55) · [LMX adapter: archive.lm2:6189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -147,13 +147,13 @@ void Z7_FASTCALL AesCbc_Encode ( UInt32 * ivAes , Byte * data , size_t numBlocks
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Encode`](../archive.lm2#L6224):**
+**Call shape [`AesCbc_Encode`](../archive.lm2#L6223):**
 
 ```lm2
 archive.lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-47) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+Source: [Aes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-47) · [LMX adapter: archive.lm2:6189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -177,13 +177,13 @@ void Z7_FASTCALL AesCbc_Encode_HW ( UInt32 * ivAes , Byte * data , size_t numBlo
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Encode_HW`](../archive.lm2#L6232):**
+**Call shape [`AesCbc_Encode_HW`](../archive.lm2#L6231):**
 
 ```lm2
 archive.lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-51) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+Source: [Aes.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-51) · [LMX adapter: archive.lm2:6189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -206,13 +206,13 @@ void AesCbc_Init ( UInt32 * ivAes , const Byte * iv )
 
 **Native result:** `void`.
 
-**Call shape [`AesCbc_Init`](../archive.lm2#L6268):**
+**Call shape [`AesCbc_Init`](../archive.lm2#L6267):**
 
 ```lm2
 archive.lzma_sdk\AesCbc_Init(input_ivAes input_iv)
 ```
 
-Source: [Aes.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-27) · [LMX adapter: archive.lm2:6261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6261) · [Aes.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-28) · [LMX adapter: archive.lm2:6261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6261)
+Source: [Aes.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-27) · [LMX adapter: archive.lm2:6260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6260) · [Aes.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-28) · [LMX adapter: archive.lm2:6260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6260)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -236,13 +236,13 @@ void Z7_FASTCALL AesCtr_Code ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCtr_Code`](../archive.lm2#L6240):**
+**Call shape [`AesCtr_Code`](../archive.lm2#L6239):**
 
 ```lm2
 archive.lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-49) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+Source: [Aes.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-49) · [LMX adapter: archive.lm2:6189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -266,13 +266,13 @@ void Z7_FASTCALL AesCtr_Code_HW ( UInt32 * ivAes , Byte * data , size_t numBlock
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCtr_Code_HW`](../archive.lm2#L6248):**
+**Call shape [`AesCtr_Code_HW`](../archive.lm2#L6247):**
 
 ```lm2
 archive.lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-53) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+Source: [Aes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-53) · [LMX adapter: archive.lm2:6189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -296,13 +296,13 @@ void Z7_FASTCALL AesCtr_Code_HW_256 ( UInt32 * ivAes , Byte * data , size_t numB
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCtr_Code_HW_256`](../archive.lm2#L6256):**
+**Call shape [`AesCtr_Code_HW_256`](../archive.lm2#L6255):**
 
 ```lm2
 archive.lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-56) · [LMX adapter: archive.lm2:6190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+Source: [Aes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-56) · [LMX adapter: archive.lm2:6189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -324,7 +324,7 @@ EXTERN_C_BEGIN void AesGenTables ( void )
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`AesGenTables`](../archive.lm2#L6610):**
+**Call shape [`AesGenTables`](../archive.lm2#L6609):**
 
 ```lm2
 archive.lzma_sdk\AesGenTables()
@@ -343,7 +343,7 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-Source: [Aes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-13) · [LMX adapter: archive.lm2:6604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6604) · [Aes.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-14) · [LMX adapter: archive.lm2:6604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6604)
+Source: [Aes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-13) · [LMX adapter: archive.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6603) · [Aes.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-14) · [LMX adapter: archive.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6603)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -367,13 +367,13 @@ void Z7_FASTCALL Aes_SetKey_Dec ( UInt32 * aes , const Byte * key , unsigned key
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`Aes_SetKey_Dec`](../archive.lm2#L6282):**
+**Call shape [`Aes_SetKey_Dec`](../archive.lm2#L6281):**
 
 ```lm2
 archive.lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
 ```
 
-Source: [Aes.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-25) · [LMX adapter: archive.lm2:6273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6273)
+Source: [Aes.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-25) · [LMX adapter: archive.lm2:6272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6272)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -397,13 +397,13 @@ void Z7_FASTCALL Aes_SetKey_Enc ( UInt32 * aes , const Byte * key , unsigned key
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`Aes_SetKey_Enc`](../archive.lm2#L6289):**
+**Call shape [`Aes_SetKey_Enc`](../archive.lm2#L6288):**
 
 ```lm2
 archive.lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
 ```
 
-Source: [Aes.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-24) · [LMX adapter: archive.lm2:6273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6273)
+Source: [Aes.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-24) · [LMX adapter: archive.lm2:6272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6272)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -423,13 +423,13 @@ void AlignOffsetAlloc_CreateVTable ( CAlignOffsetAlloc * p )
 
 **Native result:** `void`.
 
-**Call shape [`AlignOffsetAlloc_CreateVTable`](../archive.lm2#L6721):**
+**Call shape [`AlignOffsetAlloc_CreateVTable`](../archive.lm2#L6720):**
 
 ```lm2
 archive.lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
 ```
 
-Source: [Alloc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-71) · [LMX adapter: archive.lm2:6716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6716) · [Alloc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-69) · [LMX adapter: archive.lm2:6716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6716)
+Source: [Alloc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-71) · [LMX adapter: archive.lm2:6715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6715) · [Alloc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-69) · [LMX adapter: archive.lm2:6715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6715)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -452,13 +452,13 @@ WRes AutoResetEvent_Create ( CAutoResetEvent * p , int signaled )
 
 **Native result:** `WRes`.
 
-**Call shape [`AutoResetEvent_Create`](../archive.lm2#L5137):**
+**Call shape [`AutoResetEvent_Create`](../archive.lm2#L5136):**
 
 ```lm2
 archive.lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
 ```
 
-Source: [Threads.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-173) · [LMX adapter: archive.lm2:5130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5130)
+Source: [Threads.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-173) · [LMX adapter: archive.lm2:5129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5129)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -480,13 +480,13 @@ WRes AutoResetEvent_CreateNotSignaled ( CAutoResetEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`AutoResetEvent_CreateNotSignaled`](../archive.lm2#L6731):**
+**Call shape [`AutoResetEvent_CreateNotSignaled`](../archive.lm2#L6730):**
 
 ```lm2
 archive.lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
 ```
 
-Source: [Threads.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-174) · [LMX adapter: archive.lm2:6726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6726)
+Source: [Threads.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-174) · [LMX adapter: archive.lm2:6725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6725)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -508,13 +508,13 @@ WRes AutoResetEvent_OptCreate_And_Reset ( CAutoResetEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`AutoResetEvent_OptCreate_And_Reset`](../archive.lm2#L6736):**
+**Call shape [`AutoResetEvent_OptCreate_And_Reset`](../archive.lm2#L6735):**
 
 ```lm2
 archive.lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
 ```
 
-Source: [Threads.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-256) · [LMX adapter: archive.lm2:6726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6726)
+Source: [Threads.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-256) · [LMX adapter: archive.lm2:6725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6725)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -537,7 +537,7 @@ SRes Bcj2Dec_Decode ( CBcj2Dec * p )
 **Result:** SZ_OK
 SZ_ERROR_DATA : if data in 5 starting bytes of BCJ2_STREAM_RC stream are not correct
 
-**Call shape [`Bcj2Dec_Decode`](../archive.lm2#L6748):**
+**Call shape [`Bcj2Dec_Decode`](../archive.lm2#L6747):**
 
 ```lm2
 archive.lzma_sdk\Bcj2Dec_Decode(input_p)
@@ -560,7 +560,7 @@ Calling `run` yields a `SRes` value that another method of the same input type c
 
 **C implementation:** [Bcj2.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-28)
 
-Source: [Bcj2.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-117) · [LMX adapter: archive.lm2:6741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6741) · [Bcj2.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-122) · [LMX adapter: archive.lm2:6741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6741) · [Bcj2.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-107) · [LMX adapter: archive.lm2:6741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6741)
+Source: [Bcj2.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-117) · [LMX adapter: archive.lm2:6740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6740) · [Bcj2.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-122) · [LMX adapter: archive.lm2:6740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6740) · [Bcj2.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-107) · [LMX adapter: archive.lm2:6740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6740)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -582,7 +582,7 @@ void Bcj2Dec_Init ( CBcj2Dec * p )
 
 **Native result:** `void`.
 
-**Call shape [`Bcj2Dec_Init`](../archive.lm2#L6759):**
+**Call shape [`Bcj2Dec_Init`](../archive.lm2#L6758):**
 
 ```lm2
 archive.lzma_sdk\Bcj2Dec_Init(input_p)
@@ -597,7 +597,7 @@ UInt32 bcj2_stats[256 + 2][2];
 
 **C implementation:** [Bcj2.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-16)
 
-Source: [Bcj2.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-14) · [Bcj2.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-110) · [LMX adapter: archive.lm2:6752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6752) · [Bcj2.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-114) · [LMX adapter: archive.lm2:6752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6752) · [Bcj2.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-107) · [LMX adapter: archive.lm2:6752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6752)
+Source: [Bcj2.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-14) · [Bcj2.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-110) · [LMX adapter: archive.lm2:6751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6751) · [Bcj2.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-114) · [LMX adapter: archive.lm2:6751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6751) · [Bcj2.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-107) · [LMX adapter: archive.lm2:6751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6751)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -619,13 +619,13 @@ void Bcj2Enc_Encode ( CBcj2Enc * p )
 
 **Native result:** `void`.
 
-**Call shape [`Bcj2Enc_Encode`](../archive.lm2#L6772):**
+**Call shape [`Bcj2Enc_Encode`](../archive.lm2#L6771):**
 
 ```lm2
 archive.lzma_sdk\Bcj2Enc_Encode(input_p)
 ```
 
-Source: [Bcj2.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-294) · [LMX adapter: archive.lm2:6764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6764) · [Bcj2.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-302) · [LMX adapter: archive.lm2:6764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6764) · [Bcj2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-289) · [LMX adapter: archive.lm2:6764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6764)
+Source: [Bcj2.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-294) · [LMX adapter: archive.lm2:6763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6763) · [Bcj2.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-302) · [LMX adapter: archive.lm2:6763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6763) · [Bcj2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-289) · [LMX adapter: archive.lm2:6763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6763)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -645,7 +645,7 @@ void Bcj2Enc_Init ( CBcj2Enc * p )
 
 **Native result:** `void`.
 
-**Call shape [`Bcj2Enc_Init`](../archive.lm2#L6778):**
+**Call shape [`Bcj2Enc_Init`](../archive.lm2#L6777):**
 
 ```lm2
 archive.lzma_sdk\Bcj2Enc_Init(input_p)
@@ -664,7 +664,7 @@ if: settingsChanged
 
 The next pass skips the call. Set the flag again when the settings change.
 
-Source: [Bcj2.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-291) · [LMX adapter: archive.lm2:6764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6764) · [Bcj2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-289) · [LMX adapter: archive.lm2:6764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6764)
+Source: [Bcj2.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-291) · [LMX adapter: archive.lm2:6763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6763) · [Bcj2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-289) · [LMX adapter: archive.lm2:6763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6763)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -686,13 +686,13 @@ void * BigAlloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`BigAlloc`](../archive.lm2#L7499):**
+**Call shape [`BigAlloc`](../archive.lm2#L7498):**
 
 ```lm2
 archive.lzma_sdk\BigAlloc(input_size)
 ```
 
-Source: [Alloc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-53) · [LMX adapter: archive.lm2:7494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7494)
+Source: [Alloc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-53) · [LMX adapter: archive.lm2:7493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7493)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -712,13 +712,13 @@ void BigFree ( void * address )
 
 **Native result:** `void`.
 
-**Call shape [`BigFree`](../archive.lm2#L6675):**
+**Call shape [`BigFree`](../archive.lm2#L6674):**
 
 ```lm2
 archive.lzma_sdk\BigFree(input_address)
 ```
 
-Source: [Alloc.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-54) · [LMX adapter: archive.lm2:6671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6671)
+Source: [Alloc.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-54) · [LMX adapter: archive.lm2:6670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6670)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -741,13 +741,13 @@ UInt32 * Bt3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
 
 **Native result:** `UInt32 *`.
 
-**Call shape [`Bt3Zip_MatchFinder_GetMatches`](../archive.lm2#L5527):**
+**Call shape [`Bt3Zip_MatchFinder_GetMatches`](../archive.lm2#L5526):**
 
 ```lm2
 archive.lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
 ```
 
-Source: [LzFind.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-150) · [LMX adapter: archive.lm2:5519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5519)
+Source: [LzFind.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-150) · [LMX adapter: archive.lm2:5518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5518)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -768,13 +768,13 @@ void Bt3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
 
 **Native result:** `void`.
 
-**Call shape [`Bt3Zip_MatchFinder_Skip`](../archive.lm2#L5478):**
+**Call shape [`Bt3Zip_MatchFinder_Skip`](../archive.lm2#L5477):**
 
 ```lm2
 archive.lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
 ```
 
-Source: [LzFind.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-153) · [LMX adapter: archive.lm2:5472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5472)
+Source: [LzFind.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-153) · [LMX adapter: archive.lm2:5471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5471)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -798,7 +798,7 @@ int Buf_Create ( CBuf * p , size_t size , ISzAllocPtr alloc )
 
 **Native result:** `int`.
 
-**Call shape [`Buf_Create`](../archive.lm2#L5162):**
+**Call shape [`Buf_Create`](../archive.lm2#L5161):**
 
 ```lm2
 archive.lzma_sdk\Buf_Create(input_p input_size input_alloc)
@@ -806,7 +806,7 @@ archive.lzma_sdk\Buf_Create(input_p input_size input_alloc)
 
 **C implementation:** [7zBuf.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-14)
 
-Source: [7zBuf.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-18) · [LMX adapter: archive.lm2:5153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5153) · [7zBuf.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-15) · [LMX adapter: archive.lm2:5153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5153)
+Source: [7zBuf.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-18) · [LMX adapter: archive.lm2:5152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5152) · [7zBuf.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-15) · [LMX adapter: archive.lm2:5152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5152)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -827,7 +827,7 @@ void Buf_Free ( CBuf * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Buf_Free`](../archive.lm2#L5148):**
+**Call shape [`Buf_Free`](../archive.lm2#L5147):**
 
 ```lm2
 archive.lzma_sdk\Buf_Free(input_p input_alloc)
@@ -835,7 +835,7 @@ archive.lzma_sdk\Buf_Free(input_p input_alloc)
 
 **C implementation:** [7zBuf.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-31)
 
-Source: [7zBuf.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-19) · [LMX adapter: archive.lm2:5142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5142) · [7zBuf.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-15) · [LMX adapter: archive.lm2:5142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5142)
+Source: [7zBuf.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-19) · [LMX adapter: archive.lm2:5141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5141) · [7zBuf.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-15) · [LMX adapter: archive.lm2:5141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5141)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -857,7 +857,7 @@ void Buf_Init ( CBuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`Buf_Init`](../archive.lm2#L6788):**
+**Call shape [`Buf_Init`](../archive.lm2#L6787):**
 
 ```lm2
 archive.lzma_sdk\Buf_Init(input_p)
@@ -865,7 +865,7 @@ archive.lzma_sdk\Buf_Init(input_p)
 
 **C implementation:** [7zBuf.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-8)
 
-Source: [7zBuf.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-1) · [7zBuf.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-17) · [LMX adapter: archive.lm2:6783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6783) · [7zBuf.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-15) · [LMX adapter: archive.lm2:6783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6783)
+Source: [7zBuf.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-1) · [7zBuf.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-17) · [LMX adapter: archive.lm2:6782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6782) · [7zBuf.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-15) · [LMX adapter: archive.lm2:6782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6782)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -885,7 +885,7 @@ BoolInt CPU_IsSupported_AES ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AES`](../archive.lm2#L6512):**
+**Call shape [`CPU_IsSupported_AES`](../archive.lm2#L6511):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_AES()
@@ -893,7 +893,7 @@ archive.lzma_sdk\CPU_IsSupported_AES()
 
 **C implementation — source variants:** [CpuArch.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-459) · [CpuArch.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-855)
 
-Source: [CpuArch.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-679) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-679) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -915,7 +915,7 @@ BoolInt CPU_IsSupported_AVX ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AVX`](../archive.lm2#L6520):**
+**Call shape [`CPU_IsSupported_AVX`](../archive.lm2#L6519):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_AVX()
@@ -923,7 +923,7 @@ archive.lzma_sdk\CPU_IsSupported_AVX()
 
 **C implementation:** [CpuArch.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-646)
 
-Source: [CpuArch.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-638) · [CpuArch.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-680) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-638) · [CpuArch.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-680) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -943,7 +943,7 @@ BoolInt CPU_IsSupported_AVX2 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AVX2`](../archive.lm2#L6525):**
+**Call shape [`CPU_IsSupported_AVX2`](../archive.lm2#L6524):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_AVX2()
@@ -951,7 +951,7 @@ archive.lzma_sdk\CPU_IsSupported_AVX2()
 
 **C implementation:** [CpuArch.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-706)
 
-Source: [CpuArch.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-681) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-681) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -971,7 +971,7 @@ BoolInt CPU_IsSupported_AVX512F_AVX512VL ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AVX512F_AVX512VL`](../archive.lm2#L6530):**
+**Call shape [`CPU_IsSupported_AVX512F_AVX512VL`](../archive.lm2#L6529):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
@@ -979,7 +979,7 @@ archive.lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
 
 **C implementation:** [CpuArch.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-722)
 
-Source: [CpuArch.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-682) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-682) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -999,7 +999,7 @@ BoolInt CPU_IsSupported_CMOV ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_CMOV`](../archive.lm2#L6535):**
+**Call shape [`CPU_IsSupported_CMOV`](../archive.lm2#L6534):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_CMOV()
@@ -1007,7 +1007,7 @@ archive.lzma_sdk\CPU_IsSupported_CMOV()
 
 **C implementation:** [CpuArch.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-421)
 
-Source: [CpuArch.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-684) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-684) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1027,7 +1027,7 @@ BoolInt CPU_IsSupported_CRC32 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_CRC32`](../archive.lm2#L6540):**
+**Call shape [`CPU_IsSupported_CRC32`](../archive.lm2#L6539):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_CRC32()
@@ -1035,7 +1035,7 @@ archive.lzma_sdk\CPU_IsSupported_CRC32()
 
 **C implementation — source variants:** [CpuArch.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-787) · [CpuArch.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-825)
 
-Source: [CpuArch.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-695) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-695) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
@@ -1055,7 +1055,7 @@ BoolInt CPU_IsSupported_CRYPTO ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_CRYPTO`](../archive.lm2#L6545):**
+**Call shape [`CPU_IsSupported_CRYPTO`](../archive.lm2#L6544):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_CRYPTO()
@@ -1063,7 +1063,7 @@ archive.lzma_sdk\CPU_IsSupported_CRYPTO()
 
 **C implementation:** [CpuArch.c:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-788)
 
-Source: [CpuArch.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-699) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-699) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1083,7 +1083,7 @@ BoolInt CPU_IsSupported_NEON ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_NEON`](../archive.lm2#L6550):**
+**Call shape [`CPU_IsSupported_NEON`](../archive.lm2#L6549):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_NEON()
@@ -1091,7 +1091,7 @@ archive.lzma_sdk\CPU_IsSupported_NEON()
 
 **C implementation — source variants:** [CpuArch.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-789) · [CpuArch.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-830) · [CpuArch.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-904) · [CpuArch.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-920)
 
-Source: [CpuArch.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-696) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-696) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1111,7 +1111,7 @@ BoolInt CPU_IsSupported_PageGB ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_PageGB`](../archive.lm2#L6555):**
+**Call shape [`CPU_IsSupported_PageGB`](../archive.lm2#L6554):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_PageGB()
@@ -1119,7 +1119,7 @@ archive.lzma_sdk\CPU_IsSupported_PageGB()
 
 **C implementation:** [CpuArch.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-767)
 
-Source: [CpuArch.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-691) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-691) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1139,7 +1139,7 @@ BoolInt CPU_IsSupported_SHA ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA`](../archive.lm2#L6560):**
+**Call shape [`CPU_IsSupported_SHA`](../archive.lm2#L6559):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_SHA()
@@ -1147,7 +1147,7 @@ archive.lzma_sdk\CPU_IsSupported_SHA()
 
 **C implementation:** [CpuArch.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-474)
 
-Source: [CpuArch.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-689) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-689) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1169,7 +1169,7 @@ BoolInt CPU_IsSupported_SHA1 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA1`](../archive.lm2#L6566):**
+**Call shape [`CPU_IsSupported_SHA1`](../archive.lm2#L6565):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_SHA1()
@@ -1177,7 +1177,7 @@ archive.lzma_sdk\CPU_IsSupported_SHA1()
 
 **C implementation:** [CpuArch.c:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-853)
 
-Source: [CpuArch.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-840) · [CpuArch.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-704) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-840) · [CpuArch.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-704) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1197,7 +1197,7 @@ BoolInt CPU_IsSupported_SHA2 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA2`](../archive.lm2#L6571):**
+**Call shape [`CPU_IsSupported_SHA2`](../archive.lm2#L6570):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_SHA2()
@@ -1205,7 +1205,7 @@ archive.lzma_sdk\CPU_IsSupported_SHA2()
 
 **C implementation:** [CpuArch.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-854)
 
-Source: [CpuArch.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-705) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-705) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1225,7 +1225,7 @@ BoolInt CPU_IsSupported_SHA512 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA512`](../archive.lm2#L6576):**
+**Call shape [`CPU_IsSupported_SHA512`](../archive.lm2#L6575):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_SHA512()
@@ -1233,7 +1233,7 @@ archive.lzma_sdk\CPU_IsSupported_SHA512()
 
 **C implementation — source variants:** [CpuArch.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-488) · [CpuArch.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-835)
 
-Source: [CpuArch.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-690) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-690) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1253,7 +1253,7 @@ BoolInt CPU_IsSupported_SSE ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSE`](../archive.lm2#L6581):**
+**Call shape [`CPU_IsSupported_SSE`](../archive.lm2#L6580):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_SSE()
@@ -1261,7 +1261,7 @@ archive.lzma_sdk\CPU_IsSupported_SSE()
 
 **C implementation:** [CpuArch.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-429)
 
-Source: [CpuArch.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-685) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-685) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1281,7 +1281,7 @@ BoolInt CPU_IsSupported_SSE2 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSE2`](../archive.lm2#L6586):**
+**Call shape [`CPU_IsSupported_SSE2`](../archive.lm2#L6585):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_SSE2()
@@ -1289,7 +1289,7 @@ archive.lzma_sdk\CPU_IsSupported_SSE2()
 
 **C implementation:** [CpuArch.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-438)
 
-Source: [CpuArch.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-686) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-686) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1309,7 +1309,7 @@ BoolInt CPU_IsSupported_SSE41 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSE41`](../archive.lm2#L6591):**
+**Call shape [`CPU_IsSupported_SSE41`](../archive.lm2#L6590):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_SSE41()
@@ -1317,7 +1317,7 @@ archive.lzma_sdk\CPU_IsSupported_SSE41()
 
 **C implementation:** [CpuArch.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-469)
 
-Source: [CpuArch.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-688) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-688) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1337,7 +1337,7 @@ BoolInt CPU_IsSupported_SSSE3 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSSE3`](../archive.lm2#L6596):**
+**Call shape [`CPU_IsSupported_SSSE3`](../archive.lm2#L6595):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_SSSE3()
@@ -1345,7 +1345,7 @@ archive.lzma_sdk\CPU_IsSupported_SSSE3()
 
 **C implementation:** [CpuArch.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-464)
 
-Source: [CpuArch.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-687) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-687) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1365,7 +1365,7 @@ BoolInt CPU_IsSupported_VAES_AVX2 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_VAES_AVX2`](../archive.lm2#L6601):**
+**Call shape [`CPU_IsSupported_VAES_AVX2`](../archive.lm2#L6600):**
 
 ```lm2
 archive.lzma_sdk\CPU_IsSupported_VAES_AVX2()
@@ -1373,7 +1373,7 @@ archive.lzma_sdk\CPU_IsSupported_VAES_AVX2()
 
 **C implementation:** [CpuArch.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-750)
 
-Source: [CpuArch.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-683) · [LMX adapter: archive.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6507)
+Source: [CpuArch.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-683) · [LMX adapter: archive.lm2:6506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1395,13 +1395,13 @@ EXTERN_C_BEGIN void Z7_FASTCALL Crc64GenerateTable ( void )
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Call shape [`Crc64GenerateTable`](../archive.lm2#L6625):**
+**Call shape [`Crc64GenerateTable`](../archive.lm2#L6624):**
 
 ```lm2
 archive.lzma_sdk\Crc64GenerateTable()
 ```
 
-Source: [XzCrc64.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-13) · [LMX adapter: archive.lm2:6619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6619) · [XzCrc64.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-15) · [LMX adapter: archive.lm2:6619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6619)
+Source: [XzCrc64.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-13) · [LMX adapter: archive.lm2:6618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6618) · [XzCrc64.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-15) · [LMX adapter: archive.lm2:6618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6618)
 
 [Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
@@ -1427,13 +1427,13 @@ UInt64 Z7_FASTCALL Crc64Update ( UInt64 crc , const void * data , size_t size )
 
 **Native result:** `UInt64 Z7_FASTCALL`.
 
-**Call shape [`Crc64Update`](../archive.lm2#L4770):**
+**Call shape [`Crc64Update`](../archive.lm2#L4769):**
 
 ```lm2
 archive.lzma_sdk\Crc64Update(input_crc input_data input_size)
 ```
 
-Source: [XzCrc64.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-19) · [LMX adapter: archive.lm2:4760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4760) · [XzCrc64.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-21) · [LMX adapter: archive.lm2:4760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4760)
+Source: [XzCrc64.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-19) · [LMX adapter: archive.lm2:4759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4759) · [XzCrc64.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-21) · [LMX adapter: archive.lm2:4759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4759)
 
 [Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
@@ -1456,7 +1456,7 @@ UInt32 Z7_FASTCALL CrcCalc ( const void * data , size_t size )
 
 **Native result:** `UInt32 Z7_FASTCALL`.
 
-**Call shape [`CrcCalc`](../archive.lm2#L4809):**
+**Call shape [`CrcCalc`](../archive.lm2#L4808):**
 
 ```lm2
 archive.lzma_sdk\CrcCalc(input_data input_size)
@@ -1464,7 +1464,7 @@ archive.lzma_sdk\CrcCalc(input_data input_size)
 
 **C implementation:** [7zCrc.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=en#line-298)
 
-Source: [7zCrc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-21) · [LMX adapter: archive.lm2:4802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4802)
+Source: [7zCrc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-21) · [LMX adapter: archive.lm2:4801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4801)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1486,7 +1486,7 @@ void Z7_FASTCALL CrcGenerateTable ( void )
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`CrcGenerateTable`](../archive.lm2#L6666):**
+**Call shape [`CrcGenerateTable`](../archive.lm2#L6665):**
 
 ```lm2
 archive.lzma_sdk\CrcGenerateTable()
@@ -1507,7 +1507,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [7zCrc.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=en#line-308)
 
-Source: [7zCrc.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-13) · [LMX adapter: archive.lm2:6660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6660) · [7zCrc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-14) · [LMX adapter: archive.lm2:6660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6660)
+Source: [7zCrc.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-13) · [LMX adapter: archive.lm2:6659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6659) · [7zCrc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-14) · [LMX adapter: archive.lm2:6659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6659)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1531,13 +1531,13 @@ UInt32 Z7_FASTCALL CrcUpdate ( UInt32 crc , const void * data , size_t size )
 
 **Native result:** `UInt32 Z7_FASTCALL`.
 
-**Call shape [`CrcUpdate`](../archive.lm2#L4729):**
+**Call shape [`CrcUpdate`](../archive.lm2#L4728):**
 
 ```lm2
 archive.lzma_sdk\CrcUpdate(input_crc input_data input_size)
 ```
 
-Source: [7zCrc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-20) · [LMX adapter: archive.lm2:4720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4720)
+Source: [7zCrc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-20) · [LMX adapter: archive.lm2:4719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4719)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1557,13 +1557,13 @@ void CriticalSection_Delete ( CCriticalSection * cs )
 
 **Native result:** `void`.
 
-**Call shape [`CriticalSection_Delete`](../archive.lm2#L6797):**
+**Call shape [`CriticalSection_Delete`](../archive.lm2#L6796):**
 
 ```lm2
 archive.lzma_sdk\CriticalSection_Delete(input_cs)
 ```
 
-Source: [Threads.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-247) · [LMX adapter: archive.lm2:6793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6793)
+Source: [Threads.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-247) · [LMX adapter: archive.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6792)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1583,13 +1583,13 @@ void CriticalSection_Enter ( CCriticalSection * cs )
 
 **Native result:** `void`.
 
-**Call shape [`CriticalSection_Enter`](../archive.lm2#L6802):**
+**Call shape [`CriticalSection_Enter`](../archive.lm2#L6801):**
 
 ```lm2
 archive.lzma_sdk\CriticalSection_Enter(input_cs)
 ```
 
-Source: [Threads.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-248) · [LMX adapter: archive.lm2:6793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6793)
+Source: [Threads.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-248) · [LMX adapter: archive.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6792)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1611,13 +1611,13 @@ WRes CriticalSection_Init ( CCriticalSection * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`CriticalSection_Init`](../archive.lm2#L6816):**
+**Call shape [`CriticalSection_Init`](../archive.lm2#L6815):**
 
 ```lm2
 archive.lzma_sdk\CriticalSection_Init(input_p)
 ```
 
-Source: [Threads.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-187) · [LMX adapter: archive.lm2:6811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6811)
+Source: [Threads.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-187) · [LMX adapter: archive.lm2:6810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6810)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1637,13 +1637,13 @@ void CriticalSection_Leave ( CCriticalSection * cs )
 
 **Native result:** `void`.
 
-**Call shape [`CriticalSection_Leave`](../archive.lm2#L6807):**
+**Call shape [`CriticalSection_Leave`](../archive.lm2#L6806):**
 
 ```lm2
 archive.lzma_sdk\CriticalSection_Leave(input_cs)
 ```
 
-Source: [Threads.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-249) · [LMX adapter: archive.lm2:6793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6793)
+Source: [Threads.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-249) · [LMX adapter: archive.lm2:6792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6792)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1666,7 +1666,7 @@ void Delta_Decode ( Byte * state , unsigned delta , Byte * data , SizeT size )
 
 **Native result:** `void`.
 
-**Call shape [`Delta_Decode`](../archive.lm2#L5116):**
+**Call shape [`Delta_Decode`](../archive.lm2#L5115):**
 
 ```lm2
 archive.lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
@@ -1674,7 +1674,7 @@ archive.lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
 
 **C implementation:** [Delta.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-89)
 
-Source: [Delta.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-15) · [LMX adapter: archive.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5105)
+Source: [Delta.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-15) · [LMX adapter: archive.lm2:5104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5104)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1697,7 +1697,7 @@ void Delta_Encode ( Byte * state , unsigned delta , Byte * data , SizeT size )
 
 **Native result:** `void`.
 
-**Call shape [`Delta_Encode`](../archive.lm2#L5125):**
+**Call shape [`Delta_Encode`](../archive.lm2#L5124):**
 
 ```lm2
 archive.lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
@@ -1705,7 +1705,7 @@ archive.lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
 
 **C implementation:** [Delta.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-16)
 
-Source: [Delta.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-14) · [LMX adapter: archive.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5105)
+Source: [Delta.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-14) · [LMX adapter: archive.lm2:5104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5104)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1727,11 +1727,11 @@ LzmaDelta:
             original := [10, 13, 16, 19]
         archive.Delta_Init(@state[0])
         archive.Delta_Encode(@state[0], 1, @samples[0], 4)
-        Standard\assert(samples[0] = 10 && samples[1] = 3 && samples[2] = 3 && samples[3] = 3)
+        standard.assert(samples[0] = 10 && samples[1] = 3 && samples[2] = 3 && samples[3] = 3)
         archive.Delta_Init(@state[0])
         archive.Delta_Decode(@state[0], 1, @samples[0], 4)
-        Standard\assert(Standard\memcmp(@samples[0], @original[0], 4) = 0)
-        Standard\puts("delta: 10, 3, 3, 3; restored 4 samples")
+        standard.assert(standard.memcmp(@samples[0], @original[0], 4) = 0)
+        standard.puts("delta: 10, 3, 3, 3; restored 4 samples")
         return: 0
 ```
 
@@ -1759,7 +1759,7 @@ EXTERN_C_BEGIN void Delta_Init ( Byte * state )
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`Delta_Init`](../archive.lm2#L6711):**
+**Call shape [`Delta_Init`](../archive.lm2#L6710):**
 
 ```lm2
 archive.lzma_sdk\Delta_Init(input_state)
@@ -1775,7 +1775,7 @@ Delta.c -- Delta converter
 
 **C implementation:** [Delta.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-8)
 
-Source: [Delta.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-1) · [Delta.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-1) · [LMX adapter: archive.lm2:6704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6704) · [Delta.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-13) · [LMX adapter: archive.lm2:6704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6704)
+Source: [Delta.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-1) · [Delta.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-1) · [LMX adapter: archive.lm2:6703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6703) · [Delta.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-13) · [LMX adapter: archive.lm2:6703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6703)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1797,7 +1797,7 @@ void DynBuf_Construct ( CDynBuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`DynBuf_Construct`](../archive.lm2#L6826):**
+**Call shape [`DynBuf_Construct`](../archive.lm2#L6825):**
 
 ```lm2
 archive.lzma_sdk\DynBuf_Construct(input_p)
@@ -1805,7 +1805,7 @@ archive.lzma_sdk\DynBuf_Construct(input_p)
 
 **C implementation:** [7zBuf2.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-10)
 
-Source: [7zBuf2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-1) · [7zBuf.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-28) · [LMX adapter: archive.lm2:6821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6821) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:6821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6821)
+Source: [7zBuf2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-1) · [7zBuf.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-28) · [LMX adapter: archive.lm2:6820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6820) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:6820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6820)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1826,7 +1826,7 @@ void DynBuf_Free ( CDynBuf * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`DynBuf_Free`](../archive.lm2#L5173):**
+**Call shape [`DynBuf_Free`](../archive.lm2#L5172):**
 
 ```lm2
 archive.lzma_sdk\DynBuf_Free(input_p input_alloc)
@@ -1834,7 +1834,7 @@ archive.lzma_sdk\DynBuf_Free(input_p input_alloc)
 
 **C implementation:** [7zBuf2.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-46)
 
-Source: [7zBuf.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-31) · [LMX adapter: archive.lm2:5167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5167) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:5167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5167)
+Source: [7zBuf.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-31) · [LMX adapter: archive.lm2:5166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5166) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:5166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5166)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1854,7 +1854,7 @@ void DynBuf_SeekToBeg ( CDynBuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`DynBuf_SeekToBeg`](../archive.lm2#L6831):**
+**Call shape [`DynBuf_SeekToBeg`](../archive.lm2#L6830):**
 
 ```lm2
 archive.lzma_sdk\DynBuf_SeekToBeg(input_p)
@@ -1862,7 +1862,7 @@ archive.lzma_sdk\DynBuf_SeekToBeg(input_p)
 
 **C implementation:** [7zBuf2.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-17)
 
-Source: [7zBuf.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-29) · [LMX adapter: archive.lm2:6821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6821) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:6821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6821)
+Source: [7zBuf.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-29) · [LMX adapter: archive.lm2:6820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6820) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:6820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6820)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1887,7 +1887,7 @@ int DynBuf_Write ( CDynBuf * p , const Byte * buf , size_t size , ISzAllocPtr al
 
 **Native result:** `int`.
 
-**Call shape [`DynBuf_Write`](../archive.lm2#L5189):**
+**Call shape [`DynBuf_Write`](../archive.lm2#L5188):**
 
 ```lm2
 archive.lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
@@ -1895,7 +1895,7 @@ archive.lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
 
 **C implementation:** [7zBuf2.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-22)
 
-Source: [7zBuf.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-30) · [LMX adapter: archive.lm2:5178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5178) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:5178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5178)
+Source: [7zBuf.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-30) · [LMX adapter: archive.lm2:5177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5177) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:5177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5177)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1917,13 +1917,13 @@ WRes Event_Close ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Close`](../archive.lm2#L6841):**
+**Call shape [`Event_Close`](../archive.lm2#L6840):**
 
 ```lm2
 archive.lzma_sdk\Event_Close(input_p)
 ```
 
-Source: [Threads.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-218) · [LMX adapter: archive.lm2:6836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6836)
+Source: [Threads.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-218) · [LMX adapter: archive.lm2:6835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6835)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1945,13 +1945,13 @@ WRes Event_Reset ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Reset`](../archive.lm2#L6846):**
+**Call shape [`Event_Reset`](../archive.lm2#L6845):**
 
 ```lm2
 archive.lzma_sdk\Event_Reset(input_p)
 ```
 
-Source: [Threads.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-170) · [LMX adapter: archive.lm2:6836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6836)
+Source: [Threads.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-170) · [LMX adapter: archive.lm2:6835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6835)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -1973,13 +1973,13 @@ WRes Event_Set ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Set`](../archive.lm2#L6851):**
+**Call shape [`Event_Set`](../archive.lm2#L6850):**
 
 ```lm2
 archive.lzma_sdk\Event_Set(input_p)
 ```
 
-Source: [Threads.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-169) · [LMX adapter: archive.lm2:6836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6836)
+Source: [Threads.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-169) · [LMX adapter: archive.lm2:6835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6835)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2001,13 +2001,13 @@ WRes Event_Wait ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Wait`](../archive.lm2#L6856):**
+**Call shape [`Event_Wait`](../archive.lm2#L6855):**
 
 ```lm2
 archive.lzma_sdk\Event_Wait(input_p)
 ```
 
-Source: [Threads.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-217) · [LMX adapter: archive.lm2:6836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6836)
+Source: [Threads.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-217) · [LMX adapter: archive.lm2:6835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6835)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2027,7 +2027,7 @@ void FileInStream_CreateVTable ( CFileInStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`FileInStream_CreateVTable`](../archive.lm2#L6866):**
+**Call shape [`FileInStream_CreateVTable`](../archive.lm2#L6865):**
 
 ```lm2
 archive.lzma_sdk\FileInStream_CreateVTable(input_p)
@@ -2035,7 +2035,7 @@ archive.lzma_sdk\FileInStream_CreateVTable(input_p)
 
 **C implementation:** [7zFile.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-423)
 
-Source: [7zFile.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-77) · [LMX adapter: archive.lm2:6861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6861) · [7zFile.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-75) · [LMX adapter: archive.lm2:6861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6861)
+Source: [7zFile.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-77) · [LMX adapter: archive.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6860) · [7zFile.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-75) · [LMX adapter: archive.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6860)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2055,7 +2055,7 @@ void FileOutStream_CreateVTable ( CFileOutStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`FileOutStream_CreateVTable`](../archive.lm2#L6876):**
+**Call shape [`FileOutStream_CreateVTable`](../archive.lm2#L6875):**
 
 ```lm2
 archive.lzma_sdk\FileOutStream_CreateVTable(input_p)
@@ -2063,7 +2063,7 @@ archive.lzma_sdk\FileOutStream_CreateVTable(input_p)
 
 **C implementation:** [7zFile.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-440)
 
-Source: [7zFile.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-87) · [LMX adapter: archive.lm2:6871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6871) · [7zFile.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-85) · [LMX adapter: archive.lm2:6871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6871)
+Source: [7zFile.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-87) · [LMX adapter: archive.lm2:6870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6870) · [7zFile.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-85) · [LMX adapter: archive.lm2:6870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6870)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2083,7 +2083,7 @@ void FileSeqInStream_CreateVTable ( CFileSeqInStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`FileSeqInStream_CreateVTable`](../archive.lm2#L6886):**
+**Call shape [`FileSeqInStream_CreateVTable`](../archive.lm2#L6885):**
 
 ```lm2
 archive.lzma_sdk\FileSeqInStream_CreateVTable(input_p)
@@ -2091,7 +2091,7 @@ archive.lzma_sdk\FileSeqInStream_CreateVTable(input_p)
 
 **C implementation:** [7zFile.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-399)
 
-Source: [7zFile.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-67) · [LMX adapter: archive.lm2:6881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6881) · [7zFile.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-65) · [LMX adapter: archive.lm2:6881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6881)
+Source: [7zFile.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-67) · [LMX adapter: archive.lm2:6880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6880) · [7zFile.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-65) · [LMX adapter: archive.lm2:6880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6880)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2113,7 +2113,7 @@ WRes File_Close ( CSzFile * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Close`](../archive.lm2#L7272):**
+**Call shape [`File_Close`](../archive.lm2#L7271):**
 
 ```lm2
 archive.lzma_sdk\File_Close(input_p)
@@ -2121,7 +2121,7 @@ archive.lzma_sdk\File_Close(input_p)
 
 **C implementation:** [7zFile.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-115)
 
-Source: [7zFile.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-46) · [LMX adapter: archive.lm2:7267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7267)
+Source: [7zFile.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-46) · [LMX adapter: archive.lm2:7266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7266)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2143,7 +2143,7 @@ void File_Construct ( CSzFile * p )
 
 **Native result:** `void`.
 
-**Call shape [`File_Construct`](../archive.lm2#L7284):**
+**Call shape [`File_Construct`](../archive.lm2#L7283):**
 
 ```lm2
 archive.lzma_sdk\File_Construct(input_p)
@@ -2151,7 +2151,7 @@ archive.lzma_sdk\File_Construct(input_p)
 
 **C implementation:** [7zFile.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-40)
 
-Source: [7zFile.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-26) · [7zFile.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-37) · [LMX adapter: archive.lm2:7276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7276)
+Source: [7zFile.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-26) · [7zFile.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-37) · [LMX adapter: archive.lm2:7275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7275)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2174,7 +2174,7 @@ WRes File_GetLength ( CSzFile * p , UInt64 * length )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_GetLength`](../archive.lm2#L5806):**
+**Call shape [`File_GetLength`](../archive.lm2#L5805):**
 
 ```lm2
 archive.lzma_sdk\File_GetLength(input_p input_length)
@@ -2198,7 +2198,7 @@ Calling `run` yields a `WRes` value that another method of the same input type c
 
 **C implementation:** [7zFile.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-344)
 
-Source: [7zFile.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-55) · [LMX adapter: archive.lm2:5799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5799)
+Source: [7zFile.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-55) · [LMX adapter: archive.lm2:5798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5798)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2224,7 +2224,7 @@ WRes File_Read ( CSzFile * p , void * data , size_t * size )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Read`](../archive.lm2#L5821):**
+**Call shape [`File_Read`](../archive.lm2#L5820):**
 
 ```lm2
 archive.lzma_sdk\File_Read(input_p input_data input_size)
@@ -2232,7 +2232,7 @@ archive.lzma_sdk\File_Read(input_p input_data input_size)
 
 **C implementation:** [7zFile.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-155)
 
-Source: [7zFile.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-48) · [LMX adapter: archive.lm2:5811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5811) · [7zFile.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-49) · [LMX adapter: archive.lm2:5811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5811)
+Source: [7zFile.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-48) · [LMX adapter: archive.lm2:5810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5810) · [7zFile.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-49) · [LMX adapter: archive.lm2:5810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5810)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2256,7 +2256,7 @@ WRes File_Seek ( CSzFile * p , Int64 * pos , ESzSeek origin )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Seek`](../archive.lm2#L5794):**
+**Call shape [`File_Seek`](../archive.lm2#L5793):**
 
 ```lm2
 archive.lzma_sdk\File_Seek(input_p input_pos input_origin)
@@ -2264,7 +2264,7 @@ archive.lzma_sdk\File_Seek(input_p input_pos input_origin)
 
 **C implementation:** [7zFile.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-283)
 
-Source: [7zFile.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-54) · [LMX adapter: archive.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5785)
+Source: [7zFile.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-54) · [LMX adapter: archive.lm2:5784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5784)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2290,7 +2290,7 @@ WRes File_Write ( CSzFile * p , const void * data , size_t * size )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Write`](../archive.lm2#L5780):**
+**Call shape [`File_Write`](../archive.lm2#L5779):**
 
 ```lm2
 archive.lzma_sdk\File_Write(input_p input_data input_size)
@@ -2298,7 +2298,7 @@ archive.lzma_sdk\File_Write(input_p input_data input_size)
 
 **C implementation:** [7zFile.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-221)
 
-Source: [7zFile.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-51) · [LMX adapter: archive.lm2:5770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5770) · [7zFile.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-52) · [LMX adapter: archive.lm2:5770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5770)
+Source: [7zFile.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-51) · [LMX adapter: archive.lm2:5769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5769) · [7zFile.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-52) · [LMX adapter: archive.lm2:5769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5769)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2329,13 +2329,13 @@ UInt32 * GetMatchesSpec1 ( UInt32 lenLimit , UInt32 curMatch , UInt32 pos , cons
 
 **Native result:** `UInt32 *`.
 
-**Call shape [`GetMatchesSpec1`](../archive.lm2#L4703):**
+**Call shape [`GetMatchesSpec1`](../archive.lm2#L4702):**
 
 ```lm2
 archive.lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
 ```
 
-Source: [LzFind.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-117) · [LMX adapter: archive.lm2:4682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4682)
+Source: [LzFind.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-117) · [LMX adapter: archive.lm2:4681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4681)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2359,13 +2359,13 @@ Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RE
 
 **Native result:** `Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes`.
 
-**Call shape [`HandlePtr_Close`](../archive.lm2#L7400):**
+**Call shape [`HandlePtr_Close`](../archive.lm2#L7399):**
 
 ```lm2
 archive.lzma_sdk\HandlePtr_Close(input_h)
 ```
 
-Source: [Threads.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-21) · [LMX adapter: archive.lm2:7394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7394) · [Threads.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-41) · [LMX adapter: archive.lm2:7394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7394)
+Source: [Threads.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-21) · [LMX adapter: archive.lm2:7393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7393) · [Threads.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-41) · [LMX adapter: archive.lm2:7393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7393)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2387,13 +2387,13 @@ WRes Handle_WaitObject ( HANDLE h )
 
 **Native result:** `WRes`.
 
-**Call shape [`Handle_WaitObject`](../archive.lm2#L4186):**
+**Call shape [`Handle_WaitObject`](../archive.lm2#L4185):**
 
 ```lm2
 archive.lzma_sdk\Handle_WaitObject(input_h)
 ```
 
-Source: [Threads.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-42) · [LMX adapter: archive.lm2:4181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4181)
+Source: [Threads.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-42) · [LMX adapter: archive.lm2:4180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4180)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2416,13 +2416,13 @@ UInt32 * Hc3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
 
 **Native result:** `UInt32 *`.
 
-**Call shape [`Hc3Zip_MatchFinder_GetMatches`](../archive.lm2#L5534):**
+**Call shape [`Hc3Zip_MatchFinder_GetMatches`](../archive.lm2#L5533):**
 
 ```lm2
 archive.lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
 ```
 
-Source: [LzFind.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-151) · [LMX adapter: archive.lm2:5519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5519)
+Source: [LzFind.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-151) · [LMX adapter: archive.lm2:5518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5518)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2443,13 +2443,13 @@ void Hc3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
 
 **Native result:** `void`.
 
-**Call shape [`Hc3Zip_MatchFinder_Skip`](../archive.lm2#L5484):**
+**Call shape [`Hc3Zip_MatchFinder_Skip`](../archive.lm2#L5483):**
 
 ```lm2
 archive.lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
 ```
 
-Source: [LzFind.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-154) · [LMX adapter: archive.lm2:5472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5472)
+Source: [LzFind.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-154) · [LMX adapter: archive.lm2:5471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5471)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2474,13 +2474,13 @@ EXTERN_C_BEGIN void Z7_FASTCALL HeapSort ( UInt32 * p , size_t size )
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Call shape [`HeapSort`](../archive.lm2#L6312):**
+**Call shape [`HeapSort`](../archive.lm2#L6311):**
 
 ```lm2
 archive.lzma_sdk\HeapSort(input_p input_size)
 ```
 
-Source: [Sort.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=en#line-1) · [LMX adapter: archive.lm2:6304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6304) · [Sort.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=en#line-11) · [LMX adapter: archive.lm2:6304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6304)
+Source: [Sort.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=en#line-1) · [LMX adapter: archive.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6303) · [Sort.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=en#line-11) · [LMX adapter: archive.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6303)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2503,7 +2503,7 @@ WRes InFile_Open ( CSzFile * p , const char * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`InFile_Open`](../archive.lm2#L5759):**
+**Call shape [`InFile_Open`](../archive.lm2#L5758):**
 
 ```lm2
 archive.lzma_sdk\InFile_Open(input_p input_name)
@@ -2511,7 +2511,7 @@ archive.lzma_sdk\InFile_Open(input_p input_name)
 
 **C implementation:** [7zFile.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-86)
 
-Source: [7zFile.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-39) · [LMX adapter: archive.lm2:5752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5752)
+Source: [7zFile.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-39) · [LMX adapter: archive.lm2:5751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5751)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2534,7 +2534,7 @@ WRes InFile_OpenW ( CSzFile * p , const WCHAR * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`InFile_OpenW`](../archive.lm2#L5833):**
+**Call shape [`InFile_OpenW`](../archive.lm2#L5832):**
 
 ```lm2
 archive.lzma_sdk\InFile_OpenW(input_p input_name)
@@ -2542,7 +2542,7 @@ archive.lzma_sdk\InFile_OpenW(input_p input_name)
 
 **C implementation:** [7zFile.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-111)
 
-Source: [7zFile.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-43) · [LMX adapter: archive.lm2:5826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5826)
+Source: [7zFile.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-43) · [LMX adapter: archive.lm2:5825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5825)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2564,13 +2564,13 @@ LONG InterlockedDecrement ( LONG volatile * addend )
 
 **Native result:** `LONG`.
 
-**Call shape [`InterlockedDecrement`](../archive.lm2#L7410):**
+**Call shape [`InterlockedDecrement`](../archive.lm2#L7409):**
 
 ```lm2
 archive.lzma_sdk\InterlockedDecrement(input_addend)
 ```
 
-Source: [Threads.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-252) · [LMX adapter: archive.lm2:7405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7405)
+Source: [Threads.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-252) · [LMX adapter: archive.lm2:7404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7404)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2592,13 +2592,13 @@ LONG InterlockedIncrement ( LONG volatile * addend )
 
 **Native result:** `LONG`.
 
-**Call shape [`InterlockedIncrement`](../archive.lm2#L7415):**
+**Call shape [`InterlockedIncrement`](../archive.lm2#L7414):**
 
 ```lm2
 archive.lzma_sdk\InterlockedIncrement(input_addend)
 ```
 
-Source: [Threads.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-251) · [LMX adapter: archive.lm2:7405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7405)
+Source: [Threads.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-251) · [LMX adapter: archive.lm2:7404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7404)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2616,13 +2616,13 @@ void LoadSecurityDlls ( void )
 
 **Native result:** `void`.
 
-**Call shape [`LoadSecurityDlls`](../archive.lm2#L6640):**
+**Call shape [`LoadSecurityDlls`](../archive.lm2#L6639):**
 
 ```lm2
 archive.lzma_sdk\LoadSecurityDlls()
 ```
 
-Source: [DllSecur.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-14) · [LMX adapter: archive.lm2:6636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6636)
+Source: [DllSecur.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-14) · [LMX adapter: archive.lm2:6635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6635)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2646,7 +2646,7 @@ SRes LookInStream_LookRead ( ILookInStreamPtr stream , void * buf , size_t * siz
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_LookRead`](../archive.lm2#L4558):**
+**Call shape [`LookInStream_LookRead`](../archive.lm2#L4557):**
 
 ```lm2
 archive.lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
@@ -2654,7 +2654,7 @@ archive.lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
 
 **C implementation:** [7zStream.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-67)
 
-Source: [7zTypes.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-402) · [LMX adapter: archive.lm2:4548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4548)
+Source: [7zTypes.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-402) · [LMX adapter: archive.lm2:4547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4547)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2678,7 +2678,7 @@ SRes LookInStream_Read ( ILookInStreamPtr stream , void * buf , size_t size )
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_Read`](../archive.lm2#L4572):**
+**Call shape [`LookInStream_Read`](../archive.lm2#L4571):**
 
 ```lm2
 archive.lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
@@ -2686,7 +2686,7 @@ archive.lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
 
 **C implementation:** [7zStream.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-91)
 
-Source: [7zTypes.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-407) · [LMX adapter: archive.lm2:4563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4563)
+Source: [7zTypes.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-407) · [LMX adapter: archive.lm2:4562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4562)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2713,7 +2713,7 @@ SRes LookInStream_Read2 ( ILookInStreamPtr stream , void * buf , size_t size , S
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_Read2`](../archive.lm2#L4589):**
+**Call shape [`LookInStream_Read2`](../archive.lm2#L4588):**
 
 ```lm2
 archive.lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
@@ -2721,7 +2721,7 @@ archive.lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_erro
 
 **C implementation:** [7zStream.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-77)
 
-Source: [7zTypes.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-405) · [LMX adapter: archive.lm2:4577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4577) · [7zTypes.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-406) · [LMX adapter: archive.lm2:4577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4577)
+Source: [7zTypes.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-405) · [LMX adapter: archive.lm2:4576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4576) · [7zTypes.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-406) · [LMX adapter: archive.lm2:4576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4576)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2744,7 +2744,7 @@ SRes LookInStream_SeekTo ( ILookInStreamPtr stream , UInt64 offset )
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_SeekTo`](../archive.lm2#L4543):**
+**Call shape [`LookInStream_SeekTo`](../archive.lm2#L4542):**
 
 ```lm2
 archive.lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
@@ -2752,7 +2752,7 @@ archive.lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
 
 **C implementation:** [7zStream.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-61)
 
-Source: [7zTypes.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-403) · [LMX adapter: archive.lm2:4536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4536)
+Source: [7zTypes.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-403) · [LMX adapter: archive.lm2:4535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4535)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2773,7 +2773,7 @@ void LookToRead2_CreateVTable ( CLookToRead2 * p , int lookahead )
 
 **Native result:** `void`.
 
-**Call shape [`LookToRead2_CreateVTable`](../archive.lm2#L5201):**
+**Call shape [`LookToRead2_CreateVTable`](../archive.lm2#L5200):**
 
 ```lm2
 archive.lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
@@ -2781,7 +2781,7 @@ archive.lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
 
 **C implementation:** [7zStream.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-167)
 
-Source: [7zTypes.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-423) · [LMX adapter: archive.lm2:5194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5194) · [7zTypes.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-421) · [LMX adapter: archive.lm2:5194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5194)
+Source: [7zTypes.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-423) · [LMX adapter: archive.lm2:5193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5193) · [7zTypes.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-421) · [LMX adapter: archive.lm2:5193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5193)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2799,13 +2799,13 @@ void LzFindPrepare ( void )
 
 **Native result:** `void`.
 
-**Call shape [`LzFindPrepare`](../archive.lm2#L6645):**
+**Call shape [`LzFindPrepare`](../archive.lm2#L6644):**
 
 ```lm2
 archive.lzma_sdk\LzFindPrepare()
 ```
 
-Source: [LzFind.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-156) · [LMX adapter: archive.lm2:6636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6636)
+Source: [LzFind.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-156) · [LMX adapter: archive.lm2:6635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6635)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2827,13 +2827,13 @@ void Lzma2DecMtProps_Init ( CLzma2DecMtProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2DecMtProps_Init`](../archive.lm2#L6906):**
+**Call shape [`Lzma2DecMtProps_Init`](../archive.lm2#L6905):**
 
 ```lm2
 archive.lzma_sdk\Lzma2DecMtProps_Init(input_p)
 ```
 
-Source: [Lzma2DecMt.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-24) · [LMX adapter: archive.lm2:6900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6900) · [Lzma2DecMt.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-25) · [LMX adapter: archive.lm2:6900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6900) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:6900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6900)
+Source: [Lzma2DecMt.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-24) · [LMX adapter: archive.lm2:6899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6899) · [Lzma2DecMt.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-25) · [LMX adapter: archive.lm2:6899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6899) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:6899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6899)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2858,13 +2858,13 @@ CLzma2DecMtHandle Lzma2DecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 
 **Native result:** `CLzma2DecMtHandle`.
 
-**Call shape [`Lzma2DecMt_Create`](../archive.lm2#L4230):**
+**Call shape [`Lzma2DecMt_Create`](../archive.lm2#L4229):**
 
 ```lm2
 archive.lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
 ```
 
-Source: [Lzma2DecMt.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-43) · [LMX adapter: archive.lm2:4223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4223) · [Lzma2DecMt.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-45) · [LMX adapter: archive.lm2:4223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4223)
+Source: [Lzma2DecMt.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-43) · [LMX adapter: archive.lm2:4222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4222) · [Lzma2DecMt.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-45) · [LMX adapter: archive.lm2:4222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4222)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2895,13 +2895,13 @@ SRes Lzma2DecMt_Decode ( CLzma2DecMtHandle p , Byte prop , const CLzma2DecMtProp
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2DecMt_Decode`](../archive.lm2#L4280):**
+**Call shape [`Lzma2DecMt_Decode`](../archive.lm2#L4279):**
 
 ```lm2
 archive.lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
 ```
 
-Source: [Lzma2DecMt.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-48) · [LMX adapter: archive.lm2:4255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4255) · [Lzma2DecMt.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-53) · [LMX adapter: archive.lm2:4255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4255) · [Lzma2DecMt.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-60) · [LMX adapter: archive.lm2:4255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4255) · [Lzma2DecMt.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-52) · [LMX adapter: archive.lm2:4255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4255) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:4255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4255)
+Source: [Lzma2DecMt.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-48) · [LMX adapter: archive.lm2:4254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4254) · [Lzma2DecMt.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-53) · [LMX adapter: archive.lm2:4254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4254) · [Lzma2DecMt.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-60) · [LMX adapter: archive.lm2:4254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4254) · [Lzma2DecMt.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-52) · [LMX adapter: archive.lm2:4254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4254) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:4254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4254)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2921,13 +2921,13 @@ void Lzma2DecMt_Destroy ( CLzma2DecMtHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2DecMt_Destroy`](../archive.lm2#L4120):**
+**Call shape [`Lzma2DecMt_Destroy`](../archive.lm2#L4119):**
 
 ```lm2
 archive.lzma_sdk\Lzma2DecMt_Destroy(input_p)
 ```
 
-Source: [Lzma2DecMt.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-46) · [LMX adapter: archive.lm2:4115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4115)
+Source: [Lzma2DecMt.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-46) · [LMX adapter: archive.lm2:4114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4114)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2954,13 +2954,13 @@ SRes Lzma2DecMt_Init ( CLzma2DecMtHandle pp , Byte prop , const CLzma2DecMtProps
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2DecMt_Init`](../archive.lm2#L4302):**
+**Call shape [`Lzma2DecMt_Init`](../archive.lm2#L4301):**
 
 ```lm2
 archive.lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
 ```
 
-Source: [Lzma2DecMt.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-68) · [LMX adapter: archive.lm2:4285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4285) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:4285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4285)
+Source: [Lzma2DecMt.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-68) · [LMX adapter: archive.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4284) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4284)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -2985,13 +2985,13 @@ SRes Lzma2DecMt_Read ( CLzma2DecMtHandle pp , Byte * data , size_t * outSize , U
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2DecMt_Read`](../archive.lm2#L4320):**
+**Call shape [`Lzma2DecMt_Read`](../archive.lm2#L4319):**
 
 ```lm2
 archive.lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
 ```
 
-Source: [Lzma2DecMt.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-74) · [LMX adapter: archive.lm2:4307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4307)
+Source: [Lzma2DecMt.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-74) · [LMX adapter: archive.lm2:4306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4306)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3015,7 +3015,7 @@ SRes Lzma2Dec_Allocate ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Dec_Allocate`](../archive.lm2#L5215):**
+**Call shape [`Lzma2Dec_Allocate`](../archive.lm2#L5214):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
@@ -3023,7 +3023,7 @@ archive.lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
 
 **C implementation:** [Lzma2Dec.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-78)
 
-Source: [Lzma2Dec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5206)
+Source: [Lzma2Dec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5205)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3047,7 +3047,7 @@ SRes Lzma2Dec_AllocateProbs ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Dec_AllocateProbs`](../archive.lm2#L5222):**
+**Call shape [`Lzma2Dec_AllocateProbs`](../archive.lm2#L5221):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
@@ -3055,7 +3055,7 @@ archive.lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
 
 **C implementation:** [Lzma2Dec.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-71)
 
-Source: [Lzma2Dec.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-30) · [LMX adapter: archive.lm2:5206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5206)
+Source: [Lzma2Dec.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-30) · [LMX adapter: archive.lm2:5205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5205)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3083,7 +3083,7 @@ SRes Lzma2Dec_DecodeToBuf ( CLzma2Dec * p , Byte * dest , SizeT * destLen , cons
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Dec_DecodeToBuf`](../archive.lm2#L5290):**
+**Call shape [`Lzma2Dec_DecodeToBuf`](../archive.lm2#L5289):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -3091,7 +3091,7 @@ archive.lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src
 
 **C implementation:** [Lzma2Dec.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-430)
 
-Source: [Lzma2Dec.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-52) · [LMX adapter: archive.lm2:5271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5271)
+Source: [Lzma2Dec.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-52) · [LMX adapter: archive.lm2:5270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5270)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3125,7 +3125,7 @@ LZMA_STATUS_NOT_FINISHED
 LZMA_STATUS_NEEDS_MORE_INPUT
 SZ_ERROR_DATA - Data error
 
-**Call shape [`Lzma2Dec_DecodeToDic`](../archive.lm2#L5247):**
+**Call shape [`Lzma2Dec_DecodeToDic`](../archive.lm2#L5246):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -3133,7 +3133,7 @@ archive.lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_src
 
 **C implementation:** [Lzma2Dec.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-178)
 
-Source: [Lzma2Dec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-34) · [LMX adapter: archive.lm2:5227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5227) · [Lzma2Dec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-49) · [LMX adapter: archive.lm2:5227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5227) · [Lzma2Dec.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-35) · [LMX adapter: archive.lm2:5227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5227) · [Lzma2Dec.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-42) · [LMX adapter: archive.lm2:5227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5227)
+Source: [Lzma2Dec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-34) · [LMX adapter: archive.lm2:5226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5226) · [Lzma2Dec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-49) · [LMX adapter: archive.lm2:5226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5226) · [Lzma2Dec.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-35) · [LMX adapter: archive.lm2:5226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5226) · [Lzma2Dec.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-42) · [LMX adapter: archive.lm2:5226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5226)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3153,7 +3153,7 @@ void Lzma2Dec_Init ( CLzma2Dec * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2Dec_Init`](../archive.lm2#L6895):**
+**Call shape [`Lzma2Dec_Init`](../archive.lm2#L6894):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Dec_Init(input_p)
@@ -3161,7 +3161,7 @@ archive.lzma_sdk\Lzma2Dec_Init(input_p)
 
 **C implementation:** [Lzma2Dec.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-85)
 
-Source: [Lzma2Dec.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-32) · [LMX adapter: archive.lm2:6891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6891)
+Source: [Lzma2Dec.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-32) · [LMX adapter: archive.lm2:6890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6890)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3187,7 +3187,7 @@ ELzma2ParseStatus Lzma2Dec_Parse ( CLzma2Dec * p , SizeT outSize , const Byte * 
 
 **Native result:** `ELzma2ParseStatus`.
 
-**Call shape [`Lzma2Dec_Parse`](../archive.lm2#L5266):**
+**Call shape [`Lzma2Dec_Parse`](../archive.lm2#L5265):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
@@ -3195,7 +3195,7 @@ archive.lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen inp
 
 **C implementation:** [Lzma2Dec.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-309)
 
-Source: [Lzma2Dec.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-79) · [LMX adapter: archive.lm2:5252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5252) · [Lzma2Dec.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-82) · [LMX adapter: archive.lm2:5252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5252) · [Lzma2Dec.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-80) · [LMX adapter: archive.lm2:5252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5252)
+Source: [Lzma2Dec.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-79) · [LMX adapter: archive.lm2:5251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5251) · [Lzma2Dec.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-82) · [LMX adapter: archive.lm2:5251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5251) · [Lzma2Dec.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-80) · [LMX adapter: archive.lm2:5251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5251)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3233,7 +3233,7 @@ SZ_ERROR_MEM  - Memory allocation error
 SZ_ERROR_UNSUPPORTED - Unsupported properties
 SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
 
-**Call shape [`Lzma2Decode`](../archive.lm2#L5045):**
+**Call shape [`Lzma2Decode`](../archive.lm2#L5044):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
@@ -3241,7 +3241,7 @@ archive.lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen inp
 
 **C implementation:** [Lzma2Dec.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-471)
 
-Source: [Lzma2Dec.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-99) · [LMX adapter: archive.lm2:5020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5020) · [Lzma2Dec.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-116) · [LMX adapter: archive.lm2:5020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5020) · [Lzma2Dec.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-100) · [LMX adapter: archive.lm2:5020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5020) · [Lzma2Dec.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-107) · [LMX adapter: archive.lm2:5020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5020)
+Source: [Lzma2Dec.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-99) · [LMX adapter: archive.lm2:5019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5019) · [Lzma2Dec.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-116) · [LMX adapter: archive.lm2:5019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5019) · [Lzma2Dec.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-100) · [LMX adapter: archive.lm2:5019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5019) · [Lzma2Dec.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-107) · [LMX adapter: archive.lm2:5019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5019)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3261,13 +3261,13 @@ void Lzma2EncProps_Init ( CLzma2EncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2EncProps_Init`](../archive.lm2#L6916):**
+**Call shape [`Lzma2EncProps_Init`](../archive.lm2#L6915):**
 
 ```lm2
 archive.lzma_sdk\Lzma2EncProps_Init(input_p)
 ```
 
-Source: [Lzma2Enc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-24) · [LMX adapter: archive.lm2:6911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6911) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6911)
+Source: [Lzma2Enc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-24) · [LMX adapter: archive.lm2:6910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6910) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6910)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3287,13 +3287,13 @@ void Lzma2EncProps_Normalize ( CLzma2EncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2EncProps_Normalize`](../archive.lm2#L6922):**
+**Call shape [`Lzma2EncProps_Normalize`](../archive.lm2#L6921):**
 
 ```lm2
 archive.lzma_sdk\Lzma2EncProps_Normalize(input_p)
 ```
 
-Source: [Lzma2Enc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-25) · [LMX adapter: archive.lm2:6911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6911) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6911)
+Source: [Lzma2Enc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-25) · [LMX adapter: archive.lm2:6910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6910) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6910)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3318,13 +3318,13 @@ CLzma2EncHandle Lzma2Enc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 
 **Native result:** `CLzma2EncHandle`.
 
-**Call shape [`Lzma2Enc_Create`](../archive.lm2#L4208):**
+**Call shape [`Lzma2Enc_Create`](../archive.lm2#L4207):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
 ```
 
-Source: [Lzma2Enc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-42) · [LMX adapter: archive.lm2:4201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4201) · [Lzma2Enc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-44) · [LMX adapter: archive.lm2:4201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4201)
+Source: [Lzma2Enc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-42) · [LMX adapter: archive.lm2:4200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4200) · [Lzma2Enc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-44) · [LMX adapter: archive.lm2:4200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4200)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3344,13 +3344,13 @@ void Lzma2Enc_Destroy ( CLzma2EncHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2Enc_Destroy`](../archive.lm2#L4138):**
+**Call shape [`Lzma2Enc_Destroy`](../archive.lm2#L4137):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Enc_Destroy(input_p)
 ```
 
-Source: [Lzma2Enc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-45) · [LMX adapter: archive.lm2:4134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4134)
+Source: [Lzma2Enc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-45) · [LMX adapter: archive.lm2:4133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4133)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3379,13 +3379,13 @@ SRes Lzma2Enc_Encode2 ( CLzma2EncHandle p , ISeqOutStreamPtr outStream , Byte * 
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Enc_Encode2`](../archive.lm2#L4344):**
+**Call shape [`Lzma2Enc_Encode2`](../archive.lm2#L4343):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_outBufSize input_inStream input_inData input_inDataSize input_progress)
 ```
 
-Source: [Lzma2Enc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4325)
+Source: [Lzma2Enc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4324)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3406,13 +3406,13 @@ void Lzma2Enc_SetDataSize ( CLzma2EncHandle p , UInt64 expectedDataSiize )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2Enc_SetDataSize`](../archive.lm2#L4355):**
+**Call shape [`Lzma2Enc_SetDataSize`](../archive.lm2#L4354):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
 ```
 
-Source: [Lzma2Enc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4349)
+Source: [Lzma2Enc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4348)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3435,13 +3435,13 @@ SRes Lzma2Enc_SetProps ( CLzma2EncHandle p , const CLzma2EncProps * props )
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Enc_SetProps`](../archive.lm2#L4368):**
+**Call shape [`Lzma2Enc_SetProps`](../archive.lm2#L4367):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
 ```
 
-Source: [Lzma2Enc.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-46) · [LMX adapter: archive.lm2:4360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4360) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:4360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4360)
+Source: [Lzma2Enc.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-46) · [LMX adapter: archive.lm2:4359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4359) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:4359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4359)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3463,13 +3463,13 @@ Byte Lzma2Enc_WriteProperties ( CLzma2EncHandle p )
 
 **Native result:** `Byte`.
 
-**Call shape [`Lzma2Enc_WriteProperties`](../archive.lm2#L4130):**
+**Call shape [`Lzma2Enc_WriteProperties`](../archive.lm2#L4129):**
 
 ```lm2
 archive.lzma_sdk\Lzma2Enc_WriteProperties(input_p)
 ```
 
-Source: [Lzma2Enc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-48) · [LMX adapter: archive.lm2:4125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4125)
+Source: [Lzma2Enc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-48) · [LMX adapter: archive.lm2:4124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4124)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3496,13 +3496,13 @@ SRes Lzma86_Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * 
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma86_Decode`](../archive.lm2#L5015):**
+**Call shape [`Lzma86_Decode`](../archive.lm2#L5014):**
 
 ```lm2
 archive.lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
 ```
 
-Source: [Lzma86.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-89) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5001) · [Lzma86.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-107) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5001) · [Lzma86.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-92) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5001) · [Lzma86.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-93) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5001) · [Lzma86.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-94) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5001) · [Lzma86.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-95) · [LMX adapter: archive.lm2:5001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5001)
+Source: [Lzma86.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-89) · [LMX adapter: archive.lm2:5000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5000) · [Lzma86.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-107) · [LMX adapter: archive.lm2:5000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5000) · [Lzma86.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-92) · [LMX adapter: archive.lm2:5000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5000) · [Lzma86.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-93) · [LMX adapter: archive.lm2:5000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5000) · [Lzma86.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-94) · [LMX adapter: archive.lm2:5000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5000) · [Lzma86.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-95) · [LMX adapter: archive.lm2:5000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5000)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3530,13 +3530,13 @@ SRes Lzma86_Encode ( Byte * dest , size_t * destLen , const Byte * src , size_t 
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma86_Encode`](../archive.lm2#L5100):**
+**Call shape [`Lzma86_Encode`](../archive.lm2#L5099):**
 
 ```lm2
 archive.lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen input_level input_dictSize input_filterMode)
 ```
 
-Source: [Lzma86.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-71) · [LMX adapter: archive.lm2:5083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5083)
+Source: [Lzma86.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-71) · [LMX adapter: archive.lm2:5082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5082)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3562,13 +3562,13 @@ SRes Lzma86_GetUnpackSize ( const Byte * src , SizeT srcLen , UInt64 * unpackSiz
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma86_GetUnpackSize`](../archive.lm2#L6340):**
+**Call shape [`Lzma86_GetUnpackSize`](../archive.lm2#L6339):**
 
 ```lm2
 archive.lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
 ```
 
-Source: [Lzma86.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-75) · [LMX adapter: archive.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6329) · [Lzma86.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-87) · [LMX adapter: archive.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6329) · [Lzma86.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-78) · [LMX adapter: archive.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6329) · [Lzma86.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-79) · [LMX adapter: archive.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6329) · [Lzma86.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-81) · [LMX adapter: archive.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6329)
+Source: [Lzma86.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-75) · [LMX adapter: archive.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6328) · [Lzma86.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-87) · [LMX adapter: archive.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6328) · [Lzma86.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-78) · [LMX adapter: archive.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6328) · [Lzma86.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-79) · [LMX adapter: archive.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6328) · [Lzma86.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-81) · [LMX adapter: archive.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6328)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3608,7 +3608,7 @@ SZ_ERROR_PARAM      - Incorrect paramater
 SZ_ERROR_OUTPUT_EOF - output buffer overflow
 SZ_ERROR_THREAD     - errors in multithreading functions (only for Mt version)
 
-**Call shape [`LzmaCompress`](../archive.lm2#L6503):**
+**Call shape [`LzmaCompress`](../archive.lm2#L6502):**
 
 ```lm2
 archive.lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
@@ -3683,7 +3683,7 @@ destLen  - processed output size
 
 </details>
 
-Source: [LzmaLib.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-28) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-103) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-89) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-90) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-59) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-80) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-66) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-40) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-70) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-85) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-104) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-76) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-91) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-92) · [LMX adapter: archive.lm2:6464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464)
+Source: [LzmaLib.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-28) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-103) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-89) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-90) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-59) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-80) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-66) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-40) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-70) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-85) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-104) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-76) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-91) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-92) · [LMX adapter: archive.lm2:6463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3708,7 +3708,7 @@ SRes LzmaDec_Allocate ( CLzmaDec * p , const Byte * props , unsigned propsSize ,
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaDec_Allocate`](../archive.lm2#L5376):**
+**Call shape [`LzmaDec_Allocate`](../archive.lm2#L5375):**
 
 ```lm2
 archive.lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
@@ -3716,7 +3716,7 @@ archive.lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_allo
 
 **C implementation:** [LzmaDec.c:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1312)
 
-Source: [LzmaDec.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-143) · [LMX adapter: archive.lm2:5365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5365)
+Source: [LzmaDec.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-143) · [LMX adapter: archive.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5364)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3743,7 +3743,7 @@ SRes LzmaDec_AllocateProbs ( CLzmaDec * p , const Byte * props , unsigned propsS
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaDec_AllocateProbs`](../archive.lm2#L5387):**
+**Call shape [`LzmaDec_AllocateProbs`](../archive.lm2#L5386):**
 
 ```lm2
 archive.lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
@@ -3761,7 +3761,7 @@ SZ_ERROR_UNSUPPORTED - Unsupported properties
 
 **C implementation:** [LzmaDec.c:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1303)
 
-Source: [LzmaDec.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-128) · [LMX adapter: archive.lm2:5365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5365) · [LzmaDec.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-140) · [LMX adapter: archive.lm2:5365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5365)
+Source: [LzmaDec.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-128) · [LMX adapter: archive.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5364) · [LzmaDec.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-140) · [LMX adapter: archive.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5364)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3791,7 +3791,7 @@ SRes LzmaDec_DecodeToBuf ( CLzmaDec * p , Byte * dest , SizeT * destLen , const 
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaDec_DecodeToBuf`](../archive.lm2#L5360):**
+**Call shape [`LzmaDec_DecodeToBuf`](../archive.lm2#L5359):**
 
 ```lm2
 archive.lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -3809,7 +3809,7 @@ LZMA_FINISH_END - Stream must be finished after (*destLen).
 
 **C implementation:** [LzmaDec.c:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1204)
 
-Source: [LzmaDec.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-194) · [LMX adapter: archive.lm2:5338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5338) · [LzmaDec.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-205) · [LMX adapter: archive.lm2:5338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5338) · [LzmaDec.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-199) · [LMX adapter: archive.lm2:5338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5338)
+Source: [LzmaDec.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-194) · [LMX adapter: archive.lm2:5337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5337) · [LzmaDec.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-205) · [LMX adapter: archive.lm2:5337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5337) · [LzmaDec.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-199) · [LMX adapter: archive.lm2:5337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5337)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3845,7 +3845,7 @@ LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK
 SZ_ERROR_DATA - Data error
 SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-**Call shape [`LzmaDec_DecodeToDic`](../archive.lm2#L5333):**
+**Call shape [`LzmaDec_DecodeToDic`](../archive.lm2#L5332):**
 
 ```lm2
 archive.lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -3866,7 +3866,7 @@ LZMA_FINISH_END - Stream must be finished after dicLimit.
 
 **C implementation:** [LzmaDec.c:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-956)
 
-Source: [LzmaDec.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-167) · [LMX adapter: archive.lm2:5312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5312) · [LzmaDec.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-188) · [LMX adapter: archive.lm2:5312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5312) · [LzmaDec.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-172) · [LMX adapter: archive.lm2:5312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5312) · [LzmaDec.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-179) · [LMX adapter: archive.lm2:5312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5312)
+Source: [LzmaDec.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-167) · [LMX adapter: archive.lm2:5311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5311) · [LzmaDec.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-188) · [LMX adapter: archive.lm2:5311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5311) · [LzmaDec.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-172) · [LMX adapter: archive.lm2:5311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5311) · [LzmaDec.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-179) · [LMX adapter: archive.lm2:5311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5311)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3887,7 +3887,7 @@ void LzmaDec_Free ( CLzmaDec * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaDec_Free`](../archive.lm2#L5301):**
+**Call shape [`LzmaDec_Free`](../archive.lm2#L5300):**
 
 ```lm2
 archive.lzma_sdk\LzmaDec_Free(input_p input_alloc)
@@ -3895,7 +3895,7 @@ archive.lzma_sdk\LzmaDec_Free(input_p input_alloc)
 
 **C implementation:** [LzmaDec.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1256)
 
-Source: [LzmaDec.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-144) · [LMX adapter: archive.lm2:5295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5295)
+Source: [LzmaDec.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-144) · [LMX adapter: archive.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5294)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3916,7 +3916,7 @@ void LzmaDec_FreeProbs ( CLzmaDec * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaDec_FreeProbs`](../archive.lm2#L5307):**
+**Call shape [`LzmaDec_FreeProbs`](../archive.lm2#L5306):**
 
 ```lm2
 archive.lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
@@ -3924,7 +3924,7 @@ archive.lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
 
 **C implementation:** [LzmaDec.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1244)
 
-Source: [LzmaDec.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-141) · [LMX adapter: archive.lm2:5295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5295)
+Source: [LzmaDec.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-141) · [LMX adapter: archive.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5294)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3944,7 +3944,7 @@ void LzmaDec_Init ( CLzmaDec * p )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaDec_Init`](../archive.lm2#L6931):**
+**Call shape [`LzmaDec_Init`](../archive.lm2#L6930):**
 
 ```lm2
 archive.lzma_sdk\LzmaDec_Init(input_p)
@@ -3952,7 +3952,7 @@ archive.lzma_sdk\LzmaDec_Init(input_p)
 
 **C implementation:** [LzmaDec.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-926)
 
-Source: [LzmaDec.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-79) · [LMX adapter: archive.lm2:6927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6927)
+Source: [LzmaDec.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-79) · [LMX adapter: archive.lm2:6926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6926)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -3993,7 +3993,7 @@ SZ_ERROR_UNSUPPORTED - Unsupported properties
 SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
 SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-**Call shape [`LzmaDecode`](../archive.lm2#L5078):**
+**Call shape [`LzmaDecode`](../archive.lm2#L5077):**
 
 ```lm2
 archive.lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
@@ -4011,7 +4011,7 @@ LZMA_FINISH_END - Stream must be finished after (*destLen).
 
 **C implementation:** [LzmaDec.c:1344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1344)
 
-Source: [LzmaDec.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-211) · [LMX adapter: archive.lm2:5050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5050) · [LzmaDec.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-231) · [LMX adapter: archive.lm2:5050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5050) · [LzmaDec.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-213) · [LMX adapter: archive.lm2:5050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5050) · [LzmaDec.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-220) · [LMX adapter: archive.lm2:5050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5050)
+Source: [LzmaDec.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-211) · [LMX adapter: archive.lm2:5049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5049) · [LzmaDec.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-231) · [LMX adapter: archive.lm2:5049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5049) · [LzmaDec.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-213) · [LMX adapter: archive.lm2:5049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5049) · [LzmaDec.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-220) · [LMX adapter: archive.lm2:5049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5049)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4033,13 +4033,13 @@ UInt32 LzmaEncProps_GetDictSize ( const CLzmaEncProps * props2 )
 
 **Native result:** `UInt32`.
 
-**Call shape [`LzmaEncProps_GetDictSize`](../archive.lm2#L7426):**
+**Call shape [`LzmaEncProps_GetDictSize`](../archive.lm2#L7425):**
 
 ```lm2
 archive.lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
 ```
 
-Source: [LzmaEnc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7420) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:7420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7420)
+Source: [LzmaEnc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7419) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:7419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7419)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4059,13 +4059,13 @@ void LzmaEncProps_Init ( CLzmaEncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEncProps_Init`](../archive.lm2#L6941):**
+**Call shape [`LzmaEncProps_Init`](../archive.lm2#L6940):**
 
 ```lm2
 archive.lzma_sdk\LzmaEncProps_Init(input_p)
 ```
 
-Source: [LzmaEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:6936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6936) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6936)
+Source: [LzmaEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:6935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6935) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6935)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4085,13 +4085,13 @@ void LzmaEncProps_Normalize ( CLzmaEncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEncProps_Normalize`](../archive.lm2#L6947):**
+**Call shape [`LzmaEncProps_Normalize`](../archive.lm2#L6946):**
 
 ```lm2
 archive.lzma_sdk\LzmaEncProps_Normalize(input_p)
 ```
 
-Source: [LzmaEnc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-42) · [LMX adapter: archive.lm2:6936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6936) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6936)
+Source: [LzmaEnc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-42) · [LMX adapter: archive.lm2:6935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6935) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6935)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4115,13 +4115,13 @@ CLzmaEncHandle LzmaEnc_Create ( ISzAllocPtr alloc )
 
 **Native result:** `CLzmaEncHandle`.
 
-**Call shape [`LzmaEnc_Create`](../archive.lm2#L4250):**
+**Call shape [`LzmaEnc_Create`](../archive.lm2#L4249):**
 
 ```lm2
 archive.lzma_sdk\LzmaEnc_Create(input_alloc)
 ```
 
-Source: [LzmaEnc.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-61) · [LMX adapter: archive.lm2:4244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4244) · [LzmaEnc.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-63) · [LMX adapter: archive.lm2:4244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4244)
+Source: [LzmaEnc.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-61) · [LMX adapter: archive.lm2:4243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4243) · [LzmaEnc.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-63) · [LMX adapter: archive.lm2:4243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4243)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4143,13 +4143,13 @@ void LzmaEnc_Destroy ( CLzmaEncHandle p , ISzAllocPtr alloc , ISzAllocPtr allocB
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEnc_Destroy`](../archive.lm2#L4399):**
+**Call shape [`LzmaEnc_Destroy`](../archive.lm2#L4398):**
 
 ```lm2
 archive.lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
 ```
 
-Source: [LzmaEnc.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-64) · [LMX adapter: archive.lm2:4392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4392)
+Source: [LzmaEnc.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-64) · [LMX adapter: archive.lm2:4391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4391)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4176,13 +4176,13 @@ SRes LzmaEnc_Encode ( CLzmaEncHandle p , ISeqOutStreamPtr outStream , ISeqInStre
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_Encode`](../archive.lm2#L4387):**
+**Call shape [`LzmaEnc_Encode`](../archive.lm2#L4386):**
 
 ```lm2
 archive.lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_progress input_alloc input_allocBig)
 ```
 
-Source: [LzmaEnc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-71) · [LMX adapter: archive.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4373)
+Source: [LzmaEnc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-71) · [LMX adapter: archive.lm2:4372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4372)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4204,13 +4204,13 @@ unsigned LzmaEnc_IsWriteEndMark ( CLzmaEncHandle p )
 
 **Native result:** `unsigned`.
 
-**Call shape [`LzmaEnc_IsWriteEndMark`](../archive.lm2#L4148):**
+**Call shape [`LzmaEnc_IsWriteEndMark`](../archive.lm2#L4147):**
 
 ```lm2
 archive.lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
 ```
 
-Source: [LzmaEnc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-69) · [LMX adapter: archive.lm2:4143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4143)
+Source: [LzmaEnc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-69) · [LMX adapter: archive.lm2:4142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4142)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4240,13 +4240,13 @@ SRes LzmaEnc_MemEncode ( CLzmaEncHandle p , Byte * dest , SizeT * destLen , cons
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_MemEncode`](../archive.lm2#L4449):**
+**Call shape [`LzmaEnc_MemEncode`](../archive.lm2#L4448):**
 
 ```lm2
 archive.lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src input_srcLen input_writeEndMark input_progress input_alloc input_allocBig)
 ```
 
-Source: [LzmaEnc.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-73) · [LMX adapter: archive.lm2:4429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4429)
+Source: [LzmaEnc.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-73) · [LMX adapter: archive.lm2:4428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4428)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4267,13 +4267,13 @@ void LzmaEnc_SetDataSize ( CLzmaEncHandle p , UInt64 expectedDataSiize )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEnc_SetDataSize`](../archive.lm2#L4410):**
+**Call shape [`LzmaEnc_SetDataSize`](../archive.lm2#L4409):**
 
 ```lm2
 archive.lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
 ```
 
-Source: [LzmaEnc.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-67) · [LMX adapter: archive.lm2:4404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4404)
+Source: [LzmaEnc.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-67) · [LMX adapter: archive.lm2:4403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4403)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4296,13 +4296,13 @@ SRes LzmaEnc_SetProps ( CLzmaEncHandle p , const CLzmaEncProps * props )
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_SetProps`](../archive.lm2#L4462):**
+**Call shape [`LzmaEnc_SetProps`](../archive.lm2#L4461):**
 
 ```lm2
 archive.lzma_sdk\LzmaEnc_SetProps(input_p input_props)
 ```
 
-Source: [LzmaEnc.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-66) · [LMX adapter: archive.lm2:4454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4454) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:4454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4454)
+Source: [LzmaEnc.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-66) · [LMX adapter: archive.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4453) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4453)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4326,13 +4326,13 @@ SRes LzmaEnc_WriteProperties ( CLzmaEncHandle p , Byte * properties , SizeT * si
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_WriteProperties`](../archive.lm2#L4424):**
+**Call shape [`LzmaEnc_WriteProperties`](../archive.lm2#L4423):**
 
 ```lm2
 archive.lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
 ```
 
-Source: [LzmaEnc.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-68) · [LMX adapter: archive.lm2:4415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4415)
+Source: [LzmaEnc.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-68) · [LMX adapter: archive.lm2:4414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4414)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4364,13 +4364,13 @@ SRes LzmaEncode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT srcLe
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEncode`](../archive.lm2#L4996):**
+**Call shape [`LzmaEncode`](../archive.lm2#L4995):**
 
 ```lm2
 archive.lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen input_props input_propsEncoded input_propsSize input_writeEndMark input_progress input_alloc input_allocBig)
 ```
 
-Source: [LzmaEnc.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-79) · [LMX adapter: archive.lm2:4971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4971) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:4971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4971)
+Source: [LzmaEnc.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-79) · [LMX adapter: archive.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4970) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4970)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4397,7 +4397,7 @@ SRes LzmaProps_Decode ( CLzmaProps * p , const Byte * data , unsigned size )
 **Result:** SZ_OK
 SZ_ERROR_UNSUPPORTED - Unsupported properties
 
-**Call shape [`LzmaProps_Decode`](../archive.lm2#L5403):**
+**Call shape [`LzmaProps_Decode`](../archive.lm2#L5402):**
 
 ```lm2
 archive.lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
@@ -4405,7 +4405,7 @@ archive.lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
 
 **C implementation:** [LzmaDec.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1262)
 
-Source: [LzmaDec.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-37) · [LMX adapter: archive.lm2:5392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5392) · [LzmaDec.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-43) · [LMX adapter: archive.lm2:5392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5392) · [LzmaDec.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-35) · [LMX adapter: archive.lm2:5392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5392)
+Source: [LzmaDec.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-37) · [LMX adapter: archive.lm2:5391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5391) · [LzmaDec.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-43) · [LMX adapter: archive.lm2:5391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5391) · [LzmaDec.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-35) · [LMX adapter: archive.lm2:5391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5391)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4438,13 +4438,13 @@ SZ_ERROR_MEM         - Memory allocation arror
 SZ_ERROR_UNSUPPORTED - Unsupported properties
 SZ_ERROR_INPUT_EOF   - it needs more bytes in input buffer (src)
 
-**Call shape [`LzmaUncompress`](../archive.lm2#L6459):**
+**Call shape [`LzmaUncompress`](../archive.lm2#L6458):**
 
 ```lm2
 archive.lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
 ```
 
-Source: [LzmaLib.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-114) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6440) · [LzmaLib.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-133) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6440) · [LzmaLib.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-118) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6440) · [LzmaLib.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-119) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6440) · [LzmaLib.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-120) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6440) · [LzmaLib.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-121) · [LMX adapter: archive.lm2:6440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6440)
+Source: [LzmaLib.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-114) · [LMX adapter: archive.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6439) · [LzmaLib.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-133) · [LMX adapter: archive.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6439) · [LzmaLib.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-118) · [LMX adapter: archive.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6439) · [LzmaLib.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-119) · [LMX adapter: archive.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6439) · [LzmaLib.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-120) · [LMX adapter: archive.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6439) · [LzmaLib.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-121) · [LMX adapter: archive.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6439)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4467,13 +4467,13 @@ WRes ManualResetEvent_Create ( CManualResetEvent * p , int signaled )
 
 **Native result:** `WRes`.
 
-**Call shape [`ManualResetEvent_Create`](../archive.lm2#L5415):**
+**Call shape [`ManualResetEvent_Create`](../archive.lm2#L5414):**
 
 ```lm2
 archive.lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
 ```
 
-Source: [Threads.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-171) · [LMX adapter: archive.lm2:5408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5408)
+Source: [Threads.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-171) · [LMX adapter: archive.lm2:5407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5407)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4495,13 +4495,13 @@ WRes ManualResetEvent_CreateNotSignaled ( CManualResetEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`ManualResetEvent_CreateNotSignaled`](../archive.lm2#L6957):**
+**Call shape [`ManualResetEvent_CreateNotSignaled`](../archive.lm2#L6956):**
 
 ```lm2
 archive.lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
 ```
 
-Source: [Threads.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-172) · [LMX adapter: archive.lm2:6952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6952)
+Source: [Threads.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-172) · [LMX adapter: archive.lm2:6951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6951)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4523,13 +4523,13 @@ void MatchFinderMt_Construct ( CMatchFinderMt * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_Construct`](../archive.lm2#L7023):**
+**Call shape [`MatchFinderMt_Construct`](../archive.lm2#L7022):**
 
 ```lm2
 archive.lzma_sdk\MatchFinderMt_Construct(input_p)
 ```
 
-Source: [LzFindMt.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-100) · [LMX adapter: archive.lm2:7018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7018) · [LzFindMt.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-101) · [LMX adapter: archive.lm2:7018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7018)
+Source: [LzFindMt.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-100) · [LMX adapter: archive.lm2:7017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7017) · [LzFindMt.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-101) · [LMX adapter: archive.lm2:7017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7017)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4556,13 +4556,13 @@ SRes MatchFinderMt_Create ( CMatchFinderMt * p , UInt32 historySize , UInt32 kee
 
 **Native result:** `SRes`.
 
-**Call shape [`MatchFinderMt_Create`](../archive.lm2#L5444):**
+**Call shape [`MatchFinderMt_Create`](../archive.lm2#L5443):**
 
 ```lm2
 archive.lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
 ```
 
-Source: [LzFindMt.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-104) · [LMX adapter: archive.lm2:5431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5431)
+Source: [LzFindMt.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-104) · [LMX adapter: archive.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5430)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4583,13 +4583,13 @@ void MatchFinderMt_CreateVTable ( CMatchFinderMt * p , IMatchFinder2 * vTable )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_CreateVTable`](../archive.lm2#L5456):**
+**Call shape [`MatchFinderMt_CreateVTable`](../archive.lm2#L5455):**
 
 ```lm2
 archive.lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
 ```
 
-Source: [LzFindMt.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-106) · [LMX adapter: archive.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5449)
+Source: [LzFindMt.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-106) · [LMX adapter: archive.lm2:5448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5448)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4610,13 +4610,13 @@ void MatchFinderMt_Destruct ( CMatchFinderMt * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_Destruct`](../archive.lm2#L5426):**
+**Call shape [`MatchFinderMt_Destruct`](../archive.lm2#L5425):**
 
 ```lm2
 archive.lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
 ```
 
-Source: [LzFindMt.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-102) · [LMX adapter: archive.lm2:5420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5420)
+Source: [LzFindMt.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-102) · [LMX adapter: archive.lm2:5419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5419)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4640,13 +4640,13 @@ SRes MatchFinderMt_InitMt ( CMatchFinderMt * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MatchFinderMt_InitMt`](../archive.lm2#L7014):**
+**Call shape [`MatchFinderMt_InitMt`](../archive.lm2#L7013):**
 
 ```lm2
 archive.lzma_sdk\MatchFinderMt_InitMt(input_p)
 ```
 
-Source: [LzFindMt.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-108) · [LMX adapter: archive.lm2:7008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7008) · [LzFindMt.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-109) · [LMX adapter: archive.lm2:7008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7008)
+Source: [LzFindMt.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-108) · [LMX adapter: archive.lm2:7007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7007) · [LzFindMt.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-109) · [LMX adapter: archive.lm2:7007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7007)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4666,13 +4666,13 @@ void MatchFinderMt_ReleaseStream ( CMatchFinderMt * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_ReleaseStream`](../archive.lm2#L7028):**
+**Call shape [`MatchFinderMt_ReleaseStream`](../archive.lm2#L7027):**
 
 ```lm2
 archive.lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
 ```
 
-Source: [LzFindMt.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-110) · [LMX adapter: archive.lm2:7018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7018)
+Source: [LzFindMt.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-110) · [LMX adapter: archive.lm2:7017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7017)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4692,13 +4692,13 @@ void MatchFinder_Construct ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Construct`](../archive.lm2#L6977):**
+**Call shape [`MatchFinder_Construct`](../archive.lm2#L6976):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_Construct(input_p)
 ```
 
-Source: [LzFind.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-72) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)
+Source: [LzFind.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-72) · [LMX adapter: archive.lm2:6972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6972)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4725,13 +4725,13 @@ int MatchFinder_Create ( CMatchFinder * p , UInt32 historySize , UInt32 keepAddB
 
 **Native result:** `int`.
 
-**Call shape [`MatchFinder_Create`](../archive.lm2#L5502):**
+**Call shape [`MatchFinder_Create`](../archive.lm2#L5501):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
 ```
 
-Source: [LzFind.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-99) · [LMX adapter: archive.lm2:5489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5489)
+Source: [LzFind.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-99) · [LMX adapter: archive.lm2:5488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5488)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4752,13 +4752,13 @@ void MatchFinder_CreateVTable ( CMatchFinder * p , IMatchFinder2 * vTable )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_CreateVTable`](../archive.lm2#L5514):**
+**Call shape [`MatchFinder_CreateVTable`](../archive.lm2#L5513):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
 ```
 
-Source: [LzFind.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-142) · [LMX adapter: archive.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5507)
+Source: [LzFind.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-142) · [LMX adapter: archive.lm2:5506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5506)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4779,13 +4779,13 @@ void MatchFinder_Free ( CMatchFinder * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Free`](../archive.lm2#L5467):**
+**Call shape [`MatchFinder_Free`](../archive.lm2#L5466):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_Free(input_p input_alloc)
 ```
 
-Source: [LzFind.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-102) · [LMX adapter: archive.lm2:5461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5461)
+Source: [LzFind.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-102) · [LMX adapter: archive.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5460)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4807,13 +4807,13 @@ void MatchFinder_Init ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init`](../archive.lm2#L6694):**
+**Call shape [`MatchFinder_Init`](../archive.lm2#L6693):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_Init(input_p)
 ```
 
-Source: [LzFind.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-147) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689) · [LzFind.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-148) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689)
+Source: [LzFind.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-147) · [LMX adapter: archive.lm2:6688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6688) · [LzFind.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-148) · [LMX adapter: archive.lm2:6688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6688)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4833,13 +4833,13 @@ void MatchFinder_Init_4 ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init_4`](../archive.lm2#L6982):**
+**Call shape [`MatchFinder_Init_4`](../archive.lm2#L6981):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_Init_4(input_p)
 ```
 
-Source: [LzFind.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-146) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)
+Source: [LzFind.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-146) · [LMX adapter: archive.lm2:6972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6972)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4859,13 +4859,13 @@ void MatchFinder_Init_HighHash ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init_HighHash`](../archive.lm2#L6987):**
+**Call shape [`MatchFinder_Init_HighHash`](../archive.lm2#L6986):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_Init_HighHash(input_p)
 ```
 
-Source: [LzFind.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-145) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)
+Source: [LzFind.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-145) · [LMX adapter: archive.lm2:6972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6972)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4885,13 +4885,13 @@ void MatchFinder_Init_LowHash ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init_LowHash`](../archive.lm2#L6992):**
+**Call shape [`MatchFinder_Init_LowHash`](../archive.lm2#L6991):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_Init_LowHash(input_p)
 ```
 
-Source: [LzFind.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-144) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)
+Source: [LzFind.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-144) · [LMX adapter: archive.lm2:6972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6972)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4913,13 +4913,13 @@ void MatchFinder_MoveBlock ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_MoveBlock`](../archive.lm2#L6998):**
+**Call shape [`MatchFinder_MoveBlock`](../archive.lm2#L6997):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_MoveBlock(input_p)
 ```
 
-Source: [LzFind.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-68) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973) · [LzFind.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-69) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)
+Source: [LzFind.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-68) · [LMX adapter: archive.lm2:6972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6972) · [LzFind.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-69) · [LMX adapter: archive.lm2:6972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6972)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4943,13 +4943,13 @@ int MatchFinder_NeedMove ( CMatchFinder * p )
 
 **Native result:** `int`.
 
-**Call shape [`MatchFinder_NeedMove`](../archive.lm2#L6969):**
+**Call shape [`MatchFinder_NeedMove`](../archive.lm2#L6968):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_NeedMove(input_p)
 ```
 
-Source: [LzFind.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-60) · [LMX adapter: archive.lm2:6962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6962) · [LzFind.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-67) · [LMX adapter: archive.lm2:6962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6962)
+Source: [LzFind.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-60) · [LMX adapter: archive.lm2:6961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6961) · [LzFind.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-67) · [LMX adapter: archive.lm2:6961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6961)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4971,13 +4971,13 @@ void MatchFinder_Normalize3 ( UInt32 subValue , CLzRef * items , size_t numItems
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Normalize3`](../archive.lm2#L4742):**
+**Call shape [`MatchFinder_Normalize3`](../archive.lm2#L4741):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
 ```
 
-Source: [LzFind.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-103) · [LMX adapter: archive.lm2:4734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4734)
+Source: [LzFind.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-103) · [LMX adapter: archive.lm2:4733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4733)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -4997,13 +4997,13 @@ void MatchFinder_ReadIfRequired ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_ReadIfRequired`](../archive.lm2#L7003):**
+**Call shape [`MatchFinder_ReadIfRequired`](../archive.lm2#L7002):**
 
 ```lm2
 archive.lzma_sdk\MatchFinder_ReadIfRequired(input_p)
 ```
 
-Source: [LzFind.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-70) · [LMX adapter: archive.lm2:6973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6973)
+Source: [LzFind.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-70) · [LMX adapter: archive.lm2:6972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6972)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5025,13 +5025,13 @@ void * MidAlloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`MidAlloc`](../archive.lm2#L7504):**
+**Call shape [`MidAlloc`](../archive.lm2#L7503):**
 
 ```lm2
 archive.lzma_sdk\MidAlloc(input_size)
 ```
 
-Source: [Alloc.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-32) · [LMX adapter: archive.lm2:7494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7494)
+Source: [Alloc.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-32) · [LMX adapter: archive.lm2:7493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7493)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5051,13 +5051,13 @@ void MidFree ( void * address )
 
 **Native result:** `void`.
 
-**Call shape [`MidFree`](../archive.lm2#L6680):**
+**Call shape [`MidFree`](../archive.lm2#L6679):**
 
 ```lm2
 archive.lzma_sdk\MidFree(input_address)
 ```
 
-Source: [Alloc.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-33) · [LMX adapter: archive.lm2:6671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6671)
+Source: [Alloc.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-33) · [LMX adapter: archive.lm2:6670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6670)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5079,13 +5079,13 @@ SRes MtCoder_Code ( CMtCoder * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtCoder_Code`](../archive.lm2#L7038):**
+**Call shape [`MtCoder_Code`](../archive.lm2#L7037):**
 
 ```lm2
 archive.lzma_sdk\MtCoder_Code(input_p)
 ```
 
-Source: [MtCoder.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-136) · [LMX adapter: archive.lm2:7033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7033)
+Source: [MtCoder.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-136) · [LMX adapter: archive.lm2:7032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7032)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5105,13 +5105,13 @@ void MtCoder_Construct ( CMtCoder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtCoder_Construct`](../archive.lm2#L7046):**
+**Call shape [`MtCoder_Construct`](../archive.lm2#L7045):**
 
 ```lm2
 archive.lzma_sdk\MtCoder_Construct(input_p)
 ```
 
-Source: [MtCoder.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-134) · [LMX adapter: archive.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7042)
+Source: [MtCoder.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-134) · [LMX adapter: archive.lm2:7041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7041)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5131,13 +5131,13 @@ void MtCoder_Destruct ( CMtCoder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtCoder_Destruct`](../archive.lm2#L7051):**
+**Call shape [`MtCoder_Destruct`](../archive.lm2#L7050):**
 
 ```lm2
 archive.lzma_sdk\MtCoder_Destruct(input_p)
 ```
 
-Source: [MtCoder.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-135) · [LMX adapter: archive.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7042)
+Source: [MtCoder.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-135) · [LMX adapter: archive.lm2:7041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7041)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5157,13 +5157,13 @@ void MtDecThread_FreeInBufs ( CMtDecThread * t )
 
 **Native result:** `void`.
 
-**Call shape [`MtDecThread_FreeInBufs`](../archive.lm2#L7104):**
+**Call shape [`MtDecThread_FreeInBufs`](../archive.lm2#L7103):**
 
 ```lm2
 archive.lzma_sdk\MtDecThread_FreeInBufs(input_t)
 ```
 
-Source: [MtDec.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-56) · [LMX adapter: archive.lm2:7099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7099) · [MtDec.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-54) · [LMX adapter: archive.lm2:7099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7099)
+Source: [MtDec.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-56) · [LMX adapter: archive.lm2:7098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7098) · [MtDec.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-54) · [LMX adapter: archive.lm2:7098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7098)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5187,13 +5187,13 @@ SRes MtDec_Code ( CMtDec * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtDec_Code`](../archive.lm2#L7063):**
+**Call shape [`MtDec_Code`](../archive.lm2#L7062):**
 
 ```lm2
 archive.lzma_sdk\MtDec_Code(input_p)
 ```
 
-Source: [MtDec.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-186) · [LMX adapter: archive.lm2:7056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7056) · [MtDec.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-192) · [LMX adapter: archive.lm2:7056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7056)
+Source: [MtDec.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-186) · [LMX adapter: archive.lm2:7055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7055) · [MtDec.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-192) · [LMX adapter: archive.lm2:7055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7055)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5213,13 +5213,13 @@ void MtDec_Construct ( CMtDec * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtDec_Construct`](../archive.lm2#L7089):**
+**Call shape [`MtDec_Construct`](../archive.lm2#L7088):**
 
 ```lm2
 archive.lzma_sdk\MtDec_Construct(input_p)
 ```
 
-Source: [MtDec.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-183) · [LMX adapter: archive.lm2:7085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7085)
+Source: [MtDec.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-183) · [LMX adapter: archive.lm2:7084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7084)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5239,13 +5239,13 @@ void MtDec_Destruct ( CMtDec * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtDec_Destruct`](../archive.lm2#L7094):**
+**Call shape [`MtDec_Destruct`](../archive.lm2#L7093):**
 
 ```lm2
 archive.lzma_sdk\MtDec_Destruct(input_p)
 ```
 
-Source: [MtDec.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-184) · [LMX adapter: archive.lm2:7085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7085)
+Source: [MtDec.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-184) · [LMX adapter: archive.lm2:7084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7084)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5267,13 +5267,13 @@ Byte * MtDec_GetCrossBuff ( CMtDec * p )
 
 **Native result:** `Byte *`.
 
-**Call shape [`MtDec_GetCrossBuff`](../archive.lm2#L7081):**
+**Call shape [`MtDec_GetCrossBuff`](../archive.lm2#L7080):**
 
 ```lm2
 archive.lzma_sdk\MtDec_GetCrossBuff(input_p)
 ```
 
-Source: [MtDec.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-193) · [LMX adapter: archive.lm2:7076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7076)
+Source: [MtDec.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-193) · [LMX adapter: archive.lm2:7075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7075)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5295,13 +5295,13 @@ int MtDec_PrepareRead ( CMtDec * p )
 
 **Native result:** `int`.
 
-**Call shape [`MtDec_PrepareRead`](../archive.lm2#L7072):**
+**Call shape [`MtDec_PrepareRead`](../archive.lm2#L7071):**
 
 ```lm2
 archive.lzma_sdk\MtDec_PrepareRead(input_p)
 ```
 
-Source: [MtDec.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-195) · [LMX adapter: archive.lm2:7067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7067)
+Source: [MtDec.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-195) · [LMX adapter: archive.lm2:7066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7066)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5324,13 +5324,13 @@ const Byte * MtDec_Read ( CMtDec * p , size_t * inLim )
 
 **Native result:** `const Byte *`.
 
-**Call shape [`MtDec_Read`](../archive.lm2#L5546):**
+**Call shape [`MtDec_Read`](../archive.lm2#L5545):**
 
 ```lm2
 archive.lzma_sdk\MtDec_Read(input_p input_inLim)
 ```
 
-Source: [MtDec.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-196) · [LMX adapter: archive.lm2:5539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5539)
+Source: [MtDec.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-196) · [LMX adapter: archive.lm2:5538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5538)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5350,13 +5350,13 @@ void MtProgressThunk_CreateVTable ( CMtProgressThunk * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtProgressThunk_CreateVTable`](../archive.lm2#L7131):**
+**Call shape [`MtProgressThunk_CreateVTable`](../archive.lm2#L7130):**
 
 ```lm2
 archive.lzma_sdk\MtProgressThunk_CreateVTable(input_p)
 ```
 
-Source: [MtCoder.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-38) · [LMX adapter: archive.lm2:7126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7126) · [MtCoder.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-36) · [LMX adapter: archive.lm2:7126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7126)
+Source: [MtCoder.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-38) · [LMX adapter: archive.lm2:7125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7125) · [MtCoder.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-36) · [LMX adapter: archive.lm2:7125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7125)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5378,7 +5378,7 @@ SRes MtProgress_GetError ( CMtProgress * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtProgress_GetError`](../archive.lm2#L7115):**
+**Call shape [`MtProgress_GetError`](../archive.lm2#L7114):**
 
 ```lm2
 archive.lzma_sdk\MtProgress_GetError(input_p)
@@ -5399,7 +5399,7 @@ ReadMtProgressGetError:
 
 Calling `run` yields a `SRes` value that another method of the same input type can receive.
 
-Source: [MtDec.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-36) · [LMX adapter: archive.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7109) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7109)
+Source: [MtDec.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-36) · [LMX adapter: archive.lm2:7108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7108) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:7108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7108)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5420,13 +5420,13 @@ void MtProgress_Init ( CMtProgress * p , ICompressProgressPtr progress )
 
 **Native result:** `void`.
 
-**Call shape [`MtProgress_Init`](../archive.lm2#L5558):**
+**Call shape [`MtProgress_Init`](../archive.lm2#L5557):**
 
 ```lm2
 archive.lzma_sdk\MtProgress_Init(input_p input_progress)
 ```
 
-Source: [MtDec.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-33) · [LMX adapter: archive.lm2:5551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5551) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5551)
+Source: [MtDec.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-33) · [LMX adapter: archive.lm2:5550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5550) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5550)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5450,13 +5450,13 @@ SRes MtProgress_ProgressAdd ( CMtProgress * p , UInt64 inSize , UInt64 outSize )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtProgress_ProgressAdd`](../archive.lm2#L5584):**
+**Call shape [`MtProgress_ProgressAdd`](../archive.lm2#L5583):**
 
 ```lm2
 archive.lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
 ```
 
-Source: [MtDec.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-35) · [LMX adapter: archive.lm2:5575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5575) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5575)
+Source: [MtDec.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-35) · [LMX adapter: archive.lm2:5574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5574) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5574)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5478,13 +5478,13 @@ SRes MtProgress_Progress_ST ( CMtProgress * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtProgress_Progress_ST`](../archive.lm2#L7121):**
+**Call shape [`MtProgress_Progress_ST`](../archive.lm2#L7120):**
 
 ```lm2
 archive.lzma_sdk\MtProgress_Progress_ST(input_p)
 ```
 
-Source: [MtDec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-34) · [LMX adapter: archive.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7109) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7109)
+Source: [MtDec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-34) · [LMX adapter: archive.lm2:7108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7108) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:7108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7108)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5505,13 +5505,13 @@ void MtProgress_SetError ( CMtProgress * p , SRes res )
 
 **Native result:** `void`.
 
-**Call shape [`MtProgress_SetError`](../archive.lm2#L5570):**
+**Call shape [`MtProgress_SetError`](../archive.lm2#L5569):**
 
 ```lm2
 archive.lzma_sdk\MtProgress_SetError(input_p input_res)
 ```
 
-Source: [MtDec.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-37) · [LMX adapter: archive.lm2:5563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5563) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5563)
+Source: [MtDec.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-37) · [LMX adapter: archive.lm2:5562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5562) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5562)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5535,13 +5535,13 @@ EXTERN_C_BEGIN void * MyAlloc ( size_t size )
 
 **Native result:** `EXTERN_C_BEGIN void *`.
 
-**Call shape [`MyAlloc`](../archive.lm2#L7522):**
+**Call shape [`MyAlloc`](../archive.lm2#L7521):**
 
 ```lm2
 archive.lzma_sdk\MyAlloc(input_size)
 ```
 
-Source: [Alloc.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-11) · [LMX adapter: archive.lm2:7513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7513) · [Alloc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-21) · [LMX adapter: archive.lm2:7513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7513)
+Source: [Alloc.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-11) · [LMX adapter: archive.lm2:7512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7512) · [Alloc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-21) · [LMX adapter: archive.lm2:7512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7512)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5561,13 +5561,13 @@ void MyFree ( void * address )
 
 **Native result:** `void`.
 
-**Call shape [`MyFree`](../archive.lm2#L6685):**
+**Call shape [`MyFree`](../archive.lm2#L6684):**
 
 ```lm2
 archive.lzma_sdk\MyFree(input_address)
 ```
 
-Source: [Alloc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6671)
+Source: [Alloc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6670)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5590,13 +5590,13 @@ void * MyRealloc ( void * address , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`MyRealloc`](../archive.lm2#L6324):**
+**Call shape [`MyRealloc`](../archive.lm2#L6323):**
 
 ```lm2
 archive.lzma_sdk\MyRealloc(input_address input_size)
 ```
 
-Source: [Alloc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-23) · [LMX adapter: archive.lm2:6317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6317)
+Source: [Alloc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-23) · [LMX adapter: archive.lm2:6316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6316)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5618,13 +5618,13 @@ EXTERN_C_BEGIN void My_SetDefaultDllDirectories ( void )
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`My_SetDefaultDllDirectories`](../archive.lm2#L6616):**
+**Call shape [`My_SetDefaultDllDirectories`](../archive.lm2#L6615):**
 
 ```lm2
 archive.lzma_sdk\My_SetDefaultDllDirectories()
 ```
 
-Source: [DllSecur.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-1) · [LMX adapter: archive.lm2:6604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6604) · [DllSecur.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-13) · [LMX adapter: archive.lm2:6604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6604)
+Source: [DllSecur.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-1) · [LMX adapter: archive.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6603) · [DllSecur.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-13) · [LMX adapter: archive.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6603)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5647,7 +5647,7 @@ WRes OutFile_Open ( CSzFile * p , const char * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`OutFile_Open`](../archive.lm2#L5765):**
+**Call shape [`OutFile_Open`](../archive.lm2#L5764):**
 
 ```lm2
 archive.lzma_sdk\OutFile_Open(input_p input_name)
@@ -5655,7 +5655,7 @@ archive.lzma_sdk\OutFile_Open(input_p input_name)
 
 **C implementation:** [7zFile.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-88)
 
-Source: [7zFile.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-40) · [LMX adapter: archive.lm2:5752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5752)
+Source: [7zFile.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-40) · [LMX adapter: archive.lm2:5751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5751)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5678,7 +5678,7 @@ WRes OutFile_OpenW ( CSzFile * p , const WCHAR * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`OutFile_OpenW`](../archive.lm2#L5839):**
+**Call shape [`OutFile_OpenW`](../archive.lm2#L5838):**
 
 ```lm2
 archive.lzma_sdk\OutFile_OpenW(input_p input_name)
@@ -5686,7 +5686,7 @@ archive.lzma_sdk\OutFile_OpenW(input_p input_name)
 
 **C implementation:** [7zFile.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-112)
 
-Source: [7zFile.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-44) · [LMX adapter: archive.lm2:5826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5826)
+Source: [7zFile.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-44) · [LMX adapter: archive.lm2:5825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5825)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5710,7 +5710,7 @@ BoolInt Ppmd7_Alloc ( CPpmd7 * p , UInt32 size , ISzAllocPtr alloc )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`Ppmd7_Alloc`](../archive.lm2#L5609):**
+**Call shape [`Ppmd7_Alloc`](../archive.lm2#L5608):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
@@ -5718,7 +5718,7 @@ archive.lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
 
 **C implementation:** [Ppmd7.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-92)
 
-Source: [Ppmd7.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-107) · [LMX adapter: archive.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5600)
+Source: [Ppmd7.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-107) · [LMX adapter: archive.lm2:5599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5599)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5738,7 +5738,7 @@ void Ppmd7_Construct ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Construct`](../archive.lm2#L7155):**
+**Call shape [`Ppmd7_Construct`](../archive.lm2#L7154):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7_Construct(input_p)
@@ -5746,7 +5746,7 @@ archive.lzma_sdk\Ppmd7_Construct(input_p)
 
 **C implementation:** [Ppmd7.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-52)
 
-Source: [Ppmd7.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-106) · [LMX adapter: archive.lm2:7151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7151)
+Source: [Ppmd7.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-106) · [LMX adapter: archive.lm2:7150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7150)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5767,7 +5767,7 @@ void Ppmd7_Free ( CPpmd7 * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Free`](../archive.lm2#L5595):**
+**Call shape [`Ppmd7_Free`](../archive.lm2#L5594):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7_Free(input_p input_alloc)
@@ -5775,7 +5775,7 @@ archive.lzma_sdk\Ppmd7_Free(input_p input_alloc)
 
 **C implementation:** [Ppmd7.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-84)
 
-Source: [Ppmd7.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-108) · [LMX adapter: archive.lm2:5589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5589)
+Source: [Ppmd7.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-108) · [LMX adapter: archive.lm2:5588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5588)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5796,7 +5796,7 @@ void Ppmd7_Init ( CPpmd7 * p , unsigned maxOrder )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Init`](../archive.lm2#L5633):**
+**Call shape [`Ppmd7_Init`](../archive.lm2#L5632):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
@@ -5804,7 +5804,7 @@ archive.lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
 
 **C implementation:** [Ppmd7.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-431)
 
-Source: [Ppmd7.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-109) · [LMX adapter: archive.lm2:5627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5627)
+Source: [Ppmd7.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-109) · [LMX adapter: archive.lm2:5626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5626)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5828,7 +5828,7 @@ CPpmd_See * Ppmd7_MakeEscFreq ( CPpmd7 * p , unsigned numMasked , UInt32 * scale
 
 **Native result:** `CPpmd_See *`.
 
-**Call shape [`Ppmd7_MakeEscFreq`](../archive.lm2#L5648):**
+**Call shape [`Ppmd7_MakeEscFreq`](../archive.lm2#L5647):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
@@ -5836,7 +5836,7 @@ archive.lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
 
 **C implementation:** [Ppmd7.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-930)
 
-Source: [Ppmd7.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-135) · [LMX adapter: archive.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5638)
+Source: [Ppmd7.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-135) · [LMX adapter: archive.lm2:5637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5637)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5856,7 +5856,7 @@ void Ppmd7_Update1 ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Update1`](../archive.lm2#L7160):**
+**Call shape [`Ppmd7_Update1`](../archive.lm2#L7159):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7_Update1(input_p)
@@ -5864,7 +5864,7 @@ archive.lzma_sdk\Ppmd7_Update1(input_p)
 
 **C implementation:** [Ppmd7.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-970)
 
-Source: [Ppmd7.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-119) · [LMX adapter: archive.lm2:7151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7151)
+Source: [Ppmd7.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-119) · [LMX adapter: archive.lm2:7150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7150)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5884,7 +5884,7 @@ void Ppmd7_Update1_0 ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Update1_0`](../archive.lm2#L7165):**
+**Call shape [`Ppmd7_Update1_0`](../archive.lm2#L7164):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7_Update1_0(input_p)
@@ -5892,7 +5892,7 @@ archive.lzma_sdk\Ppmd7_Update1_0(input_p)
 
 **C implementation:** [Ppmd7.c:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-988)
 
-Source: [Ppmd7.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-120) · [LMX adapter: archive.lm2:7151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7151)
+Source: [Ppmd7.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-120) · [LMX adapter: archive.lm2:7150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7150)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5914,7 +5914,7 @@ void Ppmd7_Update2 ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Update2`](../archive.lm2#L7172):**
+**Call shape [`Ppmd7_Update2`](../archive.lm2#L7171):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7_Update2(input_p)
@@ -5922,7 +5922,7 @@ archive.lzma_sdk\Ppmd7_Update2(input_p)
 
 **C implementation:** [Ppmd7.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-1016)
 
-Source: [Ppmd7.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-1005) · [Ppmd7.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-121) · [LMX adapter: archive.lm2:7151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7151)
+Source: [Ppmd7.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-1005) · [Ppmd7.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-121) · [LMX adapter: archive.lm2:7150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7150)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5944,13 +5944,13 @@ int Ppmd7a_DecodeSymbol ( CPpmd7 * p )
 
 **Native result:** `int`.
 
-**Call shape [`Ppmd7a_DecodeSymbol`](../archive.lm2#L7141):**
+**Call shape [`Ppmd7a_DecodeSymbol`](../archive.lm2#L7140):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
 ```
 
-Source: [Ppmd7.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-163) · [LMX adapter: archive.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7136)
+Source: [Ppmd7.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-163) · [LMX adapter: archive.lm2:7135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7135)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -5974,13 +5974,13 @@ BoolInt Ppmd7a_RangeDec_Init ( CPpmd7_RangeDec * p )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`Ppmd7a_RangeDec_Init`](../archive.lm2#L7194):**
+**Call shape [`Ppmd7a_RangeDec_Init`](../archive.lm2#L7193):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
 ```
 
-Source: [Ppmd7.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-160) · [LMX adapter: archive.lm2:7187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7187) · [Ppmd7.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-161) · [LMX adapter: archive.lm2:7187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7187) · [Ppmd7.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-59) · [LMX adapter: archive.lm2:7187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7187)
+Source: [Ppmd7.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-160) · [LMX adapter: archive.lm2:7186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7186) · [Ppmd7.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-161) · [LMX adapter: archive.lm2:7186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7186) · [Ppmd7.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-59) · [LMX adapter: archive.lm2:7186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7186)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6004,7 +6004,7 @@ int Ppmd7z_DecodeSymbol ( CPpmd7 * p )
 
 **Native result:** `int`.
 
-**Call shape [`Ppmd7z_DecodeSymbol`](../archive.lm2#L7147):**
+**Call shape [`Ppmd7z_DecodeSymbol`](../archive.lm2#L7146):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
@@ -6012,7 +6012,7 @@ archive.lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
 
 **C implementation:** [Ppmd7Dec.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-64)
 
-Source: [Ppmd7Dec.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-62) · [Ppmd7.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-168) · [LMX adapter: archive.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7136)
+Source: [Ppmd7Dec.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-62) · [Ppmd7.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-168) · [LMX adapter: archive.lm2:7135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7135)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6036,13 +6036,13 @@ void Ppmd7z_EncodeSymbols ( CPpmd7 * p , const Byte * buf , const Byte * lim )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7z_EncodeSymbols`](../archive.lm2#L5622):**
+**Call shape [`Ppmd7z_EncodeSymbols`](../archive.lm2#L5621):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
 ```
 
-Source: [Ppmd7.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-176) · [LMX adapter: archive.lm2:5614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5614) · [Ppmd7.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-177) · [LMX adapter: archive.lm2:5614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5614)
+Source: [Ppmd7.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-176) · [LMX adapter: archive.lm2:5613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5613) · [Ppmd7.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-177) · [LMX adapter: archive.lm2:5613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5613)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6062,13 +6062,13 @@ void Ppmd7z_Flush_RangeEnc ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7z_Flush_RangeEnc`](../archive.lm2#L7177):**
+**Call shape [`Ppmd7z_Flush_RangeEnc`](../archive.lm2#L7176):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
 ```
 
-Source: [Ppmd7.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-175) · [LMX adapter: archive.lm2:7151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7151)
+Source: [Ppmd7.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-175) · [LMX adapter: archive.lm2:7150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7150)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6088,13 +6088,13 @@ void Ppmd7z_Init_RangeEnc ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7z_Init_RangeEnc`](../archive.lm2#L7182):**
+**Call shape [`Ppmd7z_Init_RangeEnc`](../archive.lm2#L7181):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
 ```
 
-Source: [Ppmd7.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-174) · [LMX adapter: archive.lm2:7151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7151)
+Source: [Ppmd7.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-174) · [LMX adapter: archive.lm2:7150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7150)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6118,7 +6118,7 @@ BoolInt Ppmd7z_RangeDec_Init ( CPpmd7_RangeDec * p )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`Ppmd7z_RangeDec_Init`](../archive.lm2#L7201):**
+**Call shape [`Ppmd7z_RangeDec_Init`](../archive.lm2#L7200):**
 
 ```lm2
 archive.lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
@@ -6136,7 +6136,7 @@ PPMd var.H (2001): Dmitry Shkarin : Public domain
 
 **C implementation:** [Ppmd7Dec.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-16)
 
-Source: [Ppmd7Dec.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-1) · [Ppmd7.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-165) · [LMX adapter: archive.lm2:7187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7187) · [Ppmd7.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-166) · [LMX adapter: archive.lm2:7187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7187) · [Ppmd7.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-59) · [LMX adapter: archive.lm2:7187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7187)
+Source: [Ppmd7Dec.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-1) · [Ppmd7.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-165) · [LMX adapter: archive.lm2:7186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7186) · [Ppmd7.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-166) · [LMX adapter: archive.lm2:7186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7186) · [Ppmd7.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-59) · [LMX adapter: archive.lm2:7186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7186)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6156,7 +6156,7 @@ void SecToLook_CreateVTable ( CSecToLook * p )
 
 **Native result:** `void`.
 
-**Call shape [`SecToLook_CreateVTable`](../archive.lm2#L7210):**
+**Call shape [`SecToLook_CreateVTable`](../archive.lm2#L7209):**
 
 ```lm2
 archive.lzma_sdk\SecToLook_CreateVTable(input_p)
@@ -6164,7 +6164,7 @@ archive.lzma_sdk\SecToLook_CreateVTable(input_p)
 
 **C implementation:** [7zStream.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-185)
 
-Source: [7zTypes.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-434) · [LMX adapter: archive.lm2:7206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7206) · [7zTypes.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-432) · [LMX adapter: archive.lm2:7206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7206)
+Source: [7zTypes.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-434) · [LMX adapter: archive.lm2:7205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7205) · [7zTypes.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-432) · [LMX adapter: archive.lm2:7205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7205)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6184,7 +6184,7 @@ void SecToRead_CreateVTable ( CSecToRead * p )
 
 **Native result:** `void`.
 
-**Call shape [`SecToRead_CreateVTable`](../archive.lm2#L7219):**
+**Call shape [`SecToRead_CreateVTable`](../archive.lm2#L7218):**
 
 ```lm2
 archive.lzma_sdk\SecToRead_CreateVTable(input_p)
@@ -6192,7 +6192,7 @@ archive.lzma_sdk\SecToRead_CreateVTable(input_p)
 
 **C implementation:** [7zStream.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-196)
 
-Source: [7zTypes.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-444) · [LMX adapter: archive.lm2:7215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7215) · [7zTypes.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-442) · [LMX adapter: archive.lm2:7215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7215)
+Source: [7zTypes.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-444) · [LMX adapter: archive.lm2:7214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7214) · [7zTypes.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-442) · [LMX adapter: archive.lm2:7214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7214)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6214,13 +6214,13 @@ WRes Semaphore_Close ( CSemaphore * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Close`](../archive.lm2#L7229):**
+**Call shape [`Semaphore_Close`](../archive.lm2#L7228):**
 
 ```lm2
 archive.lzma_sdk\Semaphore_Close(input_p)
 ```
 
-Source: [Threads.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-238) · [LMX adapter: archive.lm2:7224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7224)
+Source: [Threads.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-238) · [LMX adapter: archive.lm2:7223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7223)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6244,13 +6244,13 @@ WRes Semaphore_Create ( CSemaphore * p , UInt32 initCount , UInt32 maxCount )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Create`](../archive.lm2#L5673):**
+**Call shape [`Semaphore_Create`](../archive.lm2#L5672):**
 
 ```lm2
 archive.lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
 ```
 
-Source: [Threads.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-181) · [LMX adapter: archive.lm2:5665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5665)
+Source: [Threads.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-181) · [LMX adapter: archive.lm2:5664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5664)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6274,13 +6274,13 @@ WRes Semaphore_OptCreateInit ( CSemaphore * p , UInt32 initCount , UInt32 maxCou
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_OptCreateInit`](../archive.lm2#L5680):**
+**Call shape [`Semaphore_OptCreateInit`](../archive.lm2#L5679):**
 
 ```lm2
 archive.lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
 ```
 
-Source: [Threads.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-182) · [LMX adapter: archive.lm2:5665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5665)
+Source: [Threads.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-182) · [LMX adapter: archive.lm2:5664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5664)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6302,13 +6302,13 @@ WRes Semaphore_Release1 ( CSemaphore * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Release1`](../archive.lm2#L7234):**
+**Call shape [`Semaphore_Release1`](../archive.lm2#L7233):**
 
 ```lm2
 archive.lzma_sdk\Semaphore_Release1(input_p)
 ```
 
-Source: [Threads.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-184) · [LMX adapter: archive.lm2:7224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7224)
+Source: [Threads.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-184) · [LMX adapter: archive.lm2:7223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7223)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6331,13 +6331,13 @@ WRes Semaphore_ReleaseN ( CSemaphore * p , UInt32 num )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_ReleaseN`](../archive.lm2#L5660):**
+**Call shape [`Semaphore_ReleaseN`](../archive.lm2#L5659):**
 
 ```lm2
 archive.lzma_sdk\Semaphore_ReleaseN(input_p input_num)
 ```
 
-Source: [Threads.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-183) · [LMX adapter: archive.lm2:5653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5653)
+Source: [Threads.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-183) · [LMX adapter: archive.lm2:5652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5652)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6359,13 +6359,13 @@ WRes Semaphore_Wait ( CSemaphore * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Wait`](../archive.lm2#L7239):**
+**Call shape [`Semaphore_Wait`](../archive.lm2#L7238):**
 
 ```lm2
 archive.lzma_sdk\Semaphore_Wait(input_p)
 ```
 
-Source: [Threads.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-237) · [LMX adapter: archive.lm2:7224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7224)
+Source: [Threads.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-237) · [LMX adapter: archive.lm2:7223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7223)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6390,7 +6390,7 @@ SRes SeqInStream_ReadByte ( ISeqInStreamPtr stream , Byte * buf )
 
 **Native result:** `SRes`.
 
-**Call shape [`SeqInStream_ReadByte`](../archive.lm2#L4603):**
+**Call shape [`SeqInStream_ReadByte`](../archive.lm2#L4602):**
 
 ```lm2
 archive.lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
@@ -6422,7 +6422,7 @@ return SeqInStream_Read2(stream, buf, size, SZ_ERROR_INPUT_EOF);
 
 **C implementation:** [7zStream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-52)
 
-Source: [7zStream.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-30) · [7zTypes.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-353) · [LMX adapter: archive.lm2:4594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4594) · [7zTypes.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-355) · [LMX adapter: archive.lm2:4594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4594)
+Source: [7zStream.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-30) · [7zTypes.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-353) · [LMX adapter: archive.lm2:4593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4593) · [7zTypes.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-355) · [LMX adapter: archive.lm2:4593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4593)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6448,7 +6448,7 @@ SRes SeqInStream_ReadMax ( ISeqInStreamPtr stream , void * buf , size_t * proces
 
 **Native result:** `SRes`.
 
-**Call shape [`SeqInStream_ReadMax`](../archive.lm2#L4619):**
+**Call shape [`SeqInStream_ReadMax`](../archive.lm2#L4618):**
 
 ```lm2
 archive.lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
@@ -6464,7 +6464,7 @@ archive.lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
 
 **C implementation:** [7zStream.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-11)
 
-Source: [7zStream.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-1) · [7zTypes.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-350) · [LMX adapter: archive.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4608) · [7zTypes.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-351) · [LMX adapter: archive.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4608)
+Source: [7zStream.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-1) · [7zTypes.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-350) · [LMX adapter: archive.lm2:4607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4607) · [7zTypes.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-351) · [LMX adapter: archive.lm2:4607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4607)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6484,13 +6484,13 @@ void Sha256Prepare ( void )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256Prepare`](../archive.lm2#L6652):**
+**Call shape [`Sha256Prepare`](../archive.lm2#L6651):**
 
 ```lm2
 archive.lzma_sdk\Sha256Prepare()
 ```
 
-Source: [Sha256.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-77) · [LMX adapter: archive.lm2:6636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6636) · [Sha256.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-82) · [LMX adapter: archive.lm2:6636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6636)
+Source: [Sha256.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-77) · [LMX adapter: archive.lm2:6635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6635) · [Sha256.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-82) · [LMX adapter: archive.lm2:6635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6635)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6511,13 +6511,13 @@ void Sha256_Final ( CSha256 * p , Byte * digest )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_Final`](../archive.lm2#L5691):**
+**Call shape [`Sha256_Final`](../archive.lm2#L5690):**
 
 ```lm2
 archive.lzma_sdk\Sha256_Final(input_p input_digest)
 ```
 
-Source: [Sha256.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-70) · [LMX adapter: archive.lm2:5685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5685)
+Source: [Sha256.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-70) · [LMX adapter: archive.lm2:5684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5684)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6537,13 +6537,13 @@ void Sha256_Init ( CSha256 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_Init`](../archive.lm2#L7248):**
+**Call shape [`Sha256_Init`](../archive.lm2#L7247):**
 
 ```lm2
 archive.lzma_sdk\Sha256_Init(input_p)
 ```
 
-Source: [Sha256.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-68) · [LMX adapter: archive.lm2:7244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7244)
+Source: [Sha256.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-68) · [LMX adapter: archive.lm2:7243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7243)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6563,13 +6563,13 @@ void Sha256_InitState ( CSha256 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_InitState`](../archive.lm2#L7253):**
+**Call shape [`Sha256_InitState`](../archive.lm2#L7252):**
 
 ```lm2
 archive.lzma_sdk\Sha256_InitState(input_p)
 ```
 
-Source: [Sha256.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-67) · [LMX adapter: archive.lm2:7244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7244)
+Source: [Sha256.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-67) · [LMX adapter: archive.lm2:7243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7243)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6595,7 +6595,7 @@ BoolInt Sha256_SetFunction ( CSha256 * p , unsigned algo )
 **Result:** 0 - (algo) value is not supported, and func_UpdateBlocks was not changed
 1 - func_UpdateBlocks was set according (algo) value.
 
-**Call shape [`Sha256_SetFunction`](../archive.lm2#L5719):**
+**Call shape [`Sha256_SetFunction`](../archive.lm2#L5718):**
 
 ```lm2
 archive.lzma_sdk\Sha256_SetFunction(input_p input_algo)
@@ -6617,7 +6617,7 @@ ReadSha256SetFunction:
 
 Calling `run` yields a `BoolInt` value that another method of the same input type can receive.
 
-Source: [Sha256.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-58) · [LMX adapter: archive.lm2:5709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5709) · [Sha256.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-65) · [LMX adapter: archive.lm2:5709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5709)
+Source: [Sha256.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-58) · [LMX adapter: archive.lm2:5708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5708) · [Sha256.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-65) · [LMX adapter: archive.lm2:5708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5708)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6639,13 +6639,13 @@ void Sha256_Update ( CSha256 * p , const Byte * data , size_t size )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_Update`](../archive.lm2#L5704):**
+**Call shape [`Sha256_Update`](../archive.lm2#L5703):**
 
 ```lm2
 archive.lzma_sdk\Sha256_Update(input_p input_data input_size)
 ```
 
-Source: [Sha256.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-69) · [LMX adapter: archive.lm2:5696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5696)
+Source: [Sha256.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-69) · [LMX adapter: archive.lm2:5695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5695)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6670,7 +6670,7 @@ EXTERN_C_BEGIN void * SzAlloc ( ISzAllocPtr p , size_t size )
 
 **Native result:** `EXTERN_C_BEGIN void *`.
 
-**Call shape [`SzAlloc`](../archive.lm2#L4677):**
+**Call shape [`SzAlloc`](../archive.lm2#L4676):**
 
 ```lm2
 archive.lzma_sdk\SzAlloc(input_p input_size)
@@ -6678,7 +6678,7 @@ archive.lzma_sdk\SzAlloc(input_p input_size)
 
 **C implementation:** [7zAlloc.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-38)
 
-Source: [7zAlloc.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-1) · [LMX adapter: archive.lm2:4669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4669) · [7zAlloc.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-11) · [LMX adapter: archive.lm2:4669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4669)
+Source: [7zAlloc.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-1) · [LMX adapter: archive.lm2:4668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4668) · [7zAlloc.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-11) · [LMX adapter: archive.lm2:4668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4668)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6701,7 +6701,7 @@ void * SzAllocTemp ( ISzAllocPtr p , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`SzAllocTemp`](../archive.lm2#L4665):**
+**Call shape [`SzAllocTemp`](../archive.lm2#L4664):**
 
 ```lm2
 archive.lzma_sdk\SzAllocTemp(input_p input_size)
@@ -6709,7 +6709,7 @@ archive.lzma_sdk\SzAllocTemp(input_p input_size)
 
 **C implementation:** [7zAlloc.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-59)
 
-Source: [7zAlloc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-14) · [LMX adapter: archive.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4658)
+Source: [7zAlloc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-14) · [LMX adapter: archive.lm2:4657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4657)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6742,7 +6742,7 @@ SRes SzArEx_Extract ( const CSzArEx * db , ILookInStreamPtr inStream , UInt32 fi
 
 **Native result:** `SRes`.
 
-**Call shape [`SzArEx_Extract`](../archive.lm2#L6381):**
+**Call shape [`SzArEx_Extract`](../archive.lm2#L6380):**
 
 ```lm2
 archive.lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
@@ -6771,7 +6771,7 @@ Free *outBuffer and set *outBuffer to 0, if you want to flush cache.
 
 **C implementation:** [7zArcIn.c:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-1603)
 
-Source: [7z.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-155) · [LMX adapter: archive.lm2:6360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6360) · [7z.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-175) · [LMX adapter: archive.lm2:6360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6360) · [7z.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-179) · [LMX adapter: archive.lm2:6360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6360) · [7z.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-178) · [LMX adapter: archive.lm2:6360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6360) · [7z.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-182) · [LMX adapter: archive.lm2:6360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6360) · [7z.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-180) · [LMX adapter: archive.lm2:6360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6360) · [7z.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-181) · [LMX adapter: archive.lm2:6360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6360) · [7z.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-183) · [LMX adapter: archive.lm2:6360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6360)
+Source: [7z.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-155) · [LMX adapter: archive.lm2:6359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6359) · [7z.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-175) · [LMX adapter: archive.lm2:6359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6359) · [7z.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-179) · [LMX adapter: archive.lm2:6359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6359) · [7z.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-178) · [LMX adapter: archive.lm2:6359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6359) · [7z.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-182) · [LMX adapter: archive.lm2:6359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6359) · [7z.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-180) · [LMX adapter: archive.lm2:6359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6359) · [7z.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-181) · [LMX adapter: archive.lm2:6359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6359) · [7z.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-183) · [LMX adapter: archive.lm2:6359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6359)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6792,13 +6792,13 @@ void SzArEx_Free ( CSzArEx * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`SzArEx_Free`](../archive.lm2#L5747):**
+**Call shape [`SzArEx_Free`](../archive.lm2#L5746):**
 
 ```lm2
 archive.lzma_sdk\SzArEx_Free(input_p input_alloc)
 ```
 
-Source: [7z.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-136) · [LMX adapter: archive.lm2:5741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5741)
+Source: [7z.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-136) · [LMX adapter: archive.lm2:5740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5740)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6824,7 +6824,7 @@ size_t SzArEx_GetFileNameUtf16 ( const CSzArEx * p , size_t fileIndex , UInt16 *
 
 **Native result:** `size_t`.
 
-**Call shape [`SzArEx_GetFileNameUtf16`](../archive.lm2#L6399):**
+**Call shape [`SzArEx_GetFileNameUtf16`](../archive.lm2#L6398):**
 
 ```lm2
 archive.lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
@@ -6832,7 +6832,7 @@ archive.lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
 
 **C implementation:** [7zArcIn.c:1680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-1680)
 
-Source: [7z.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-140) · [LMX adapter: archive.lm2:6386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6386) · [7z.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-146) · [LMX adapter: archive.lm2:6386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6386)
+Source: [7z.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-140) · [LMX adapter: archive.lm2:6385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6385) · [7z.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-146) · [LMX adapter: archive.lm2:6385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6385)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6904,13 +6904,13 @@ void SzArEx_Init ( CSzArEx * p )
 
 **Native result:** `void`.
 
-**Call shape [`SzArEx_Init`](../archive.lm2#L7262):**
+**Call shape [`SzArEx_Init`](../archive.lm2#L7261):**
 
 ```lm2
 archive.lzma_sdk\SzArEx_Init(input_p)
 ```
 
-Source: [7z.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-135) · [LMX adapter: archive.lm2:7258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7258)
+Source: [7z.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-135) · [LMX adapter: archive.lm2:7257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7257)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6937,7 +6937,7 @@ SRes SzArEx_Open ( CSzArEx * p , ILookInStreamPtr inStream , ISzAllocPtr allocMa
 
 **Native result:** `SRes`.
 
-**Call shape [`SzArEx_Open`](../archive.lm2#L5736):**
+**Call shape [`SzArEx_Open`](../archive.lm2#L5735):**
 
 ```lm2
 archive.lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
@@ -6945,7 +6945,7 @@ archive.lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocT
 
 **C implementation:** [7zArcIn.c:1593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-1593)
 
-Source: [7z.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-188) · [LMX adapter: archive.lm2:5724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5724) · [7z.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-199) · [LMX adapter: archive.lm2:5724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5724)
+Source: [7z.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-188) · [LMX adapter: archive.lm2:5723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5723) · [7z.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-199) · [LMX adapter: archive.lm2:5723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5723)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -6973,7 +6973,7 @@ SRes SzAr_DecodeFolder ( const CSzAr * p , UInt32 folderIndex , ILookInStreamPtr
 
 **Native result:** `SRes`.
 
-**Call shape [`SzAr_DecodeFolder`](../archive.lm2#L6435):**
+**Call shape [`SzAr_DecodeFolder`](../archive.lm2#L6434):**
 
 ```lm2
 archive.lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
@@ -6981,7 +6981,7 @@ archive.lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_
 
 **C implementation:** [7zDec.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zDec.c&lang=en#line-630)
 
-Source: [7z.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-100) · [LMX adapter: archive.lm2:6417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6417)
+Source: [7z.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-100) · [LMX adapter: archive.lm2:6416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6416)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7004,7 +7004,7 @@ UInt64 SzAr_GetFolderUnpackSize ( const CSzAr * p , UInt32 folderIndex )
 
 **Native result:** `UInt64`.
 
-**Call shape [`SzAr_GetFolderUnpackSize`](../archive.lm2#L6412):**
+**Call shape [`SzAr_GetFolderUnpackSize`](../archive.lm2#L6411):**
 
 ```lm2
 archive.lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
@@ -7012,7 +7012,7 @@ archive.lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
 
 **C implementation:** [7zArcIn.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-816)
 
-Source: [7z.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-98) · [LMX adapter: archive.lm2:6404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6404)
+Source: [7z.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-98) · [LMX adapter: archive.lm2:6403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6403)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7033,7 +7033,7 @@ void SzFree ( ISzAllocPtr p , void * address )
 
 **Native result:** `void`.
 
-**Call shape [`SzFree`](../archive.lm2#L4647):**
+**Call shape [`SzFree`](../archive.lm2#L4646):**
 
 ```lm2
 archive.lzma_sdk\SzFree(input_p input_address)
@@ -7041,7 +7041,7 @@ archive.lzma_sdk\SzFree(input_p input_address)
 
 **C implementation:** [7zAlloc.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-49)
 
-Source: [7zAlloc.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-12) · [LMX adapter: archive.lm2:4641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4641)
+Source: [7zAlloc.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-12) · [LMX adapter: archive.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4640)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7062,7 +7062,7 @@ void SzFreeTemp ( ISzAllocPtr p , void * address )
 
 **Native result:** `void`.
 
-**Call shape [`SzFreeTemp`](../archive.lm2#L4653):**
+**Call shape [`SzFreeTemp`](../archive.lm2#L4652):**
 
 ```lm2
 archive.lzma_sdk\SzFreeTemp(input_p input_address)
@@ -7070,7 +7070,7 @@ archive.lzma_sdk\SzFreeTemp(input_p input_address)
 
 **C implementation:** [7zAlloc.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-75)
 
-Source: [7zAlloc.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-15) · [LMX adapter: archive.lm2:4641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4641)
+Source: [7zAlloc.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-15) · [LMX adapter: archive.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4640)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7093,7 +7093,7 @@ SRes SzGetNextFolderItem ( CSzFolder * f , CSzData * sd )
 
 **Native result:** `SRes`.
 
-**Call shape [`SzGetNextFolderItem`](../archive.lm2#L5851):**
+**Call shape [`SzGetNextFolderItem`](../archive.lm2#L5850):**
 
 ```lm2
 archive.lzma_sdk\SzGetNextFolderItem(input_f input_sd)
@@ -7101,7 +7101,7 @@ archive.lzma_sdk\SzGetNextFolderItem(input_f input_sd)
 
 **C implementation:** [7zArcIn.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-424)
 
-Source: [7z.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-54) · [LMX adapter: archive.lm2:5844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5844) · [7z.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-51) · [LMX adapter: archive.lm2:5844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5844) · [7z.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-20) · [LMX adapter: archive.lm2:5844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5844)
+Source: [7z.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-54) · [LMX adapter: archive.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5843) · [7z.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-51) · [LMX adapter: archive.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5843) · [7z.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-20) · [LMX adapter: archive.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5843)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7123,13 +7123,13 @@ unsigned ThreadNextGroup_GetNext ( CThreadNextGroup * p )
 
 **Native result:** `unsigned`.
 
-**Call shape [`ThreadNextGroup_GetNext`](../archive.lm2#L7309):**
+**Call shape [`ThreadNextGroup_GetNext`](../archive.lm2#L7308):**
 
 ```lm2
 archive.lzma_sdk\ThreadNextGroup_GetNext(input_p)
 ```
 
-Source: [Threads.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-157) · [LMX adapter: archive.lm2:7304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7304) · [Threads.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-154) · [LMX adapter: archive.lm2:7304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7304)
+Source: [Threads.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-157) · [LMX adapter: archive.lm2:7303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7303) · [Threads.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-154) · [LMX adapter: archive.lm2:7303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7303)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7151,13 +7151,13 @@ void ThreadNextGroup_Init ( CThreadNextGroup * p , unsigned numGroups , unsigned
 
 **Native result:** `void`.
 
-**Call shape [`ThreadNextGroup_Init`](../archive.lm2#L5863):**
+**Call shape [`ThreadNextGroup_Init`](../archive.lm2#L5862):**
 
 ```lm2
 archive.lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
 ```
 
-Source: [Threads.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-156) · [LMX adapter: archive.lm2:5856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5856) · [Threads.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-154) · [LMX adapter: archive.lm2:5856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5856)
+Source: [Threads.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-156) · [LMX adapter: archive.lm2:5855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5855) · [Threads.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-154) · [LMX adapter: archive.lm2:5855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5855)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7179,13 +7179,13 @@ WRes Thread_Close ( CThread * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Close`](../archive.lm2#L7294):**
+**Call shape [`Thread_Close`](../archive.lm2#L7293):**
 
 ```lm2
 archive.lzma_sdk\Thread_Close(input_p)
 ```
 
-Source: [Threads.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-83) · [LMX adapter: archive.lm2:7289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7289)
+Source: [Threads.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-83) · [LMX adapter: archive.lm2:7288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7288)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7209,13 +7209,13 @@ WRes Thread_Create ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param )
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create`](../archive.lm2#L5877):**
+**Call shape [`Thread_Create`](../archive.lm2#L5876):**
 
 ```lm2
 archive.lzma_sdk\Thread_Create(input_p input_func input_param)
 ```
 
-Source: [Threads.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-138) · [LMX adapter: archive.lm2:5868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5868)
+Source: [Threads.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-138) · [LMX adapter: archive.lm2:5867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5867)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7240,13 +7240,13 @@ WRes Thread_Create_With_Affinity ( CThread * p , THREAD_FUNC_TYPE func , LPVOID 
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create_With_Affinity`](../archive.lm2#L5893):**
+**Call shape [`Thread_Create_With_Affinity`](../archive.lm2#L5892):**
 
 ```lm2
 archive.lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
 ```
 
-Source: [Threads.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-139) · [LMX adapter: archive.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5882)
+Source: [Threads.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-139) · [LMX adapter: archive.lm2:5881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5881)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7271,13 +7271,13 @@ WRes Thread_Create_With_CpuSet ( CThread * p , THREAD_FUNC_TYPE func , LPVOID pa
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create_With_CpuSet`](../archive.lm2#L5909):**
+**Call shape [`Thread_Create_With_CpuSet`](../archive.lm2#L5908):**
 
 ```lm2
 archive.lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
 ```
 
-Source: [Threads.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-147) · [LMX adapter: archive.lm2:5898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5898)
+Source: [Threads.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-147) · [LMX adapter: archive.lm2:5897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5897)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7303,13 +7303,13 @@ WRes Thread_Create_With_Group ( CThread * p , THREAD_FUNC_TYPE func , LPVOID par
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create_With_Group`](../archive.lm2#L5927):**
+**Call shape [`Thread_Create_With_Group`](../archive.lm2#L5926):**
 
 ```lm2
 archive.lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
 ```
 
-Source: [Threads.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-143) · [LMX adapter: archive.lm2:5914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5914)
+Source: [Threads.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-143) · [LMX adapter: archive.lm2:5913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5913)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7331,13 +7331,13 @@ WRes Thread_Wait_Close ( CThread * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Wait_Close`](../archive.lm2#L7299):**
+**Call shape [`Thread_Wait_Close`](../archive.lm2#L7298):**
 
 ```lm2
 archive.lzma_sdk\Thread_Wait_Close(input_p)
 ```
 
-Source: [Threads.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-140) · [LMX adapter: archive.lm2:7289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7289)
+Source: [Threads.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-140) · [LMX adapter: archive.lm2:7288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7288)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7360,13 +7360,13 @@ SRes XzBlock_Parse ( CXzBlock * p , const Byte * header )
 
 **Native result:** `SRes`.
 
-**Call shape [`XzBlock_Parse`](../archive.lm2#L5957):**
+**Call shape [`XzBlock_Parse`](../archive.lm2#L5956):**
 
 ```lm2
 archive.lzma_sdk\XzBlock_Parse(input_p input_header)
 ```
 
-Source: [Xz.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-58) · [LMX adapter: archive.lm2:5949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5949) · [Xz.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-51) · [LMX adapter: archive.lm2:5949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5949)
+Source: [Xz.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-58) · [LMX adapter: archive.lm2:5948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5948) · [Xz.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-51) · [LMX adapter: archive.lm2:5948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5948)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7391,13 +7391,13 @@ SRes XzBlock_ReadHeader ( CXzBlock * p , ISeqInStreamPtr inStream , BoolInt * is
 
 **Native result:** `SRes`.
 
-**Call shape [`XzBlock_ReadHeader`](../archive.lm2#L5944):**
+**Call shape [`XzBlock_ReadHeader`](../archive.lm2#L5943):**
 
 ```lm2
 archive.lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
 ```
 
-Source: [Xz.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-59) · [LMX adapter: archive.lm2:5932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5932) · [Xz.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-51) · [LMX adapter: archive.lm2:5932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5932)
+Source: [Xz.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-59) · [LMX adapter: archive.lm2:5931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5931) · [Xz.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-51) · [LMX adapter: archive.lm2:5931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5931)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7420,13 +7420,13 @@ int XzCheck_Final ( CXzCheck * p , Byte * digest )
 
 **Native result:** `int`.
 
-**Call shape [`XzCheck_Final`](../archive.lm2#L5984):**
+**Call shape [`XzCheck_Final`](../archive.lm2#L5983):**
 
 ```lm2
 archive.lzma_sdk\XzCheck_Final(input_p input_digest)
 ```
 
-Source: [Xz.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-97) · [LMX adapter: archive.lm2:5976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5976) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:5976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5976)
+Source: [Xz.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-97) · [LMX adapter: archive.lm2:5975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5975) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:5975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5975)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7447,13 +7447,13 @@ void XzCheck_Init ( CXzCheck * p , unsigned mode )
 
 **Native result:** `void`.
 
-**Call shape [`XzCheck_Init`](../archive.lm2#L5996):**
+**Call shape [`XzCheck_Init`](../archive.lm2#L5995):**
 
 ```lm2
 archive.lzma_sdk\XzCheck_Init(input_p input_mode)
 ```
 
-Source: [Xz.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-95) · [LMX adapter: archive.lm2:5989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5989) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:5989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5989)
+Source: [Xz.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-95) · [LMX adapter: archive.lm2:5988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5988) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:5988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5988)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7475,13 +7475,13 @@ void XzCheck_Update ( CXzCheck * p , const void * data , size_t size )
 
 **Native result:** `void`.
 
-**Call shape [`XzCheck_Update`](../archive.lm2#L5971):**
+**Call shape [`XzCheck_Update`](../archive.lm2#L5970):**
 
 ```lm2
 archive.lzma_sdk\XzCheck_Update(input_p input_data input_size)
 ```
 
-Source: [Xz.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-96) · [LMX adapter: archive.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5962) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5962)
+Source: [Xz.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-96) · [LMX adapter: archive.lm2:5961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5961) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:5961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5961)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7501,13 +7501,13 @@ void XzDecMtProps_Init ( CXzDecMtProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzDecMtProps_Init`](../archive.lm2#L7319):**
+**Call shape [`XzDecMtProps_Init`](../archive.lm2#L7318):**
 
 ```lm2
 archive.lzma_sdk\XzDecMtProps_Init(input_p)
 ```
 
-Source: [Xz.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-457) · [LMX adapter: archive.lm2:7314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7314) · [Xz.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-455) · [LMX adapter: archive.lm2:7314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7314)
+Source: [Xz.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-457) · [LMX adapter: archive.lm2:7313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7313) · [Xz.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-455) · [LMX adapter: archive.lm2:7313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7313)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7530,13 +7530,13 @@ CXzDecMtHandle XzDecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 
 **Native result:** `CXzDecMtHandle`.
 
-**Call shape [`XzDecMt_Create`](../archive.lm2#L4240):**
+**Call shape [`XzDecMt_Create`](../archive.lm2#L4239):**
 
 ```lm2
 archive.lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
 ```
 
-Source: [Xz.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-463) · [LMX adapter: archive.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4234) · [Xz.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-468) · [LMX adapter: archive.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4234)
+Source: [Xz.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-463) · [LMX adapter: archive.lm2:4233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4233) · [Xz.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-468) · [LMX adapter: archive.lm2:4233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4233)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7568,7 +7568,7 @@ SRes XzDecMt_Decode ( CXzDecMtHandle p , const CXzDecMtProps * props , const UIn
 
 **Native result:** `SRes`.
 
-**Call shape [`XzDecMt_Decode`](../archive.lm2#L4491):**
+**Call shape [`XzDecMt_Decode`](../archive.lm2#L4490):**
 
 ```lm2
 archive.lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
@@ -7596,7 +7596,7 @@ MY_SRes_HRESULT_FROM_WRes(WRes_error) - error in multi-threading function
 
 </details>
 
-Source: [Xz.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-504) · [LMX adapter: archive.lm2:4467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4467) · [Xz.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-527) · [LMX adapter: archive.lm2:4467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4467) · [Xz.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-530) · [LMX adapter: archive.lm2:4467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4467) · [Xz.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-536) · [LMX adapter: archive.lm2:4467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4467) · [Xz.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-529) · [LMX adapter: archive.lm2:4467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4467) · [Xz.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-455) · [LMX adapter: archive.lm2:4467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4467) · [Xz.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-535) · [LMX adapter: archive.lm2:4467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4467)
+Source: [Xz.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-504) · [LMX adapter: archive.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4466) · [Xz.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-527) · [LMX adapter: archive.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4466) · [Xz.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-530) · [LMX adapter: archive.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4466) · [Xz.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-536) · [LMX adapter: archive.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4466) · [Xz.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-529) · [LMX adapter: archive.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4466) · [Xz.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-455) · [LMX adapter: archive.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4466) · [Xz.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-535) · [LMX adapter: archive.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4466)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7616,13 +7616,13 @@ void XzDecMt_Destroy ( CXzDecMtHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`XzDecMt_Destroy`](../archive.lm2#L4157):**
+**Call shape [`XzDecMt_Destroy`](../archive.lm2#L4156):**
 
 ```lm2
 archive.lzma_sdk\XzDecMt_Destroy(input_p)
 ```
 
-Source: [Xz.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-469) · [LMX adapter: archive.lm2:4153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4153)
+Source: [Xz.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-469) · [LMX adapter: archive.lm2:4152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4152)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7647,13 +7647,13 @@ CXzEncHandle XzEnc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 
 **Native result:** `CXzEncHandle`.
 
-**Call shape [`XzEnc_Create`](../archive.lm2#L4219):**
+**Call shape [`XzEnc_Create`](../archive.lm2#L4218):**
 
 ```lm2
 archive.lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
 ```
 
-Source: [XzEnc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4212) · [XzEnc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4212)
+Source: [XzEnc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4211) · [XzEnc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4211)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7673,13 +7673,13 @@ void XzEnc_Destroy ( CXzEncHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`XzEnc_Destroy`](../archive.lm2#L4166):**
+**Call shape [`XzEnc_Destroy`](../archive.lm2#L4165):**
 
 ```lm2
 archive.lzma_sdk\XzEnc_Destroy(input_p)
 ```
 
-Source: [XzEnc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-50) · [LMX adapter: archive.lm2:4162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4162)
+Source: [XzEnc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-50) · [LMX adapter: archive.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4161)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7704,13 +7704,13 @@ SRes XzEnc_Encode ( CXzEncHandle p , ISeqOutStreamPtr outStream , ISeqInStreamPt
 
 **Native result:** `SRes`.
 
-**Call shape [`XzEnc_Encode`](../archive.lm2#L4507):**
+**Call shape [`XzEnc_Encode`](../archive.lm2#L4506):**
 
 ```lm2
 archive.lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progress)
 ```
 
-Source: [XzEnc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-53) · [LMX adapter: archive.lm2:4496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4496)
+Source: [XzEnc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-53) · [LMX adapter: archive.lm2:4495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4495)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7731,13 +7731,13 @@ void XzEnc_SetDataSize ( CXzEncHandle p , UInt64 expectedDataSiize )
 
 **Native result:** `void`.
 
-**Call shape [`XzEnc_SetDataSize`](../archive.lm2#L4518):**
+**Call shape [`XzEnc_SetDataSize`](../archive.lm2#L4517):**
 
 ```lm2
 archive.lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
 ```
 
-Source: [XzEnc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-52) · [LMX adapter: archive.lm2:4512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4512)
+Source: [XzEnc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-52) · [LMX adapter: archive.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4511)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7760,13 +7760,13 @@ SRes XzEnc_SetProps ( CXzEncHandle p , const CXzProps * props )
 
 **Native result:** `SRes`.
 
-**Call shape [`XzEnc_SetProps`](../archive.lm2#L4531):**
+**Call shape [`XzEnc_SetProps`](../archive.lm2#L4530):**
 
 ```lm2
 archive.lzma_sdk\XzEnc_SetProps(input_p input_props)
 ```
 
-Source: [XzEnc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-51) · [LMX adapter: archive.lm2:4523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4523) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4523)
+Source: [XzEnc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-51) · [LMX adapter: archive.lm2:4522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4522) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4522)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7786,13 +7786,13 @@ void XzFilterProps_Init ( CXzFilterProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzFilterProps_Init`](../archive.lm2#L7329):**
+**Call shape [`XzFilterProps_Init`](../archive.lm2#L7328):**
 
 ```lm2
 archive.lzma_sdk\XzFilterProps_Init(input_p)
 ```
 
-Source: [XzEnc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-26) · [LMX adapter: archive.lm2:7324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7324) · [XzEnc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-24) · [LMX adapter: archive.lm2:7324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7324)
+Source: [XzEnc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-26) · [LMX adapter: archive.lm2:7323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7323) · [XzEnc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-24) · [LMX adapter: archive.lm2:7323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7323)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7814,13 +7814,13 @@ unsigned XzFlags_GetCheckSize ( CXzStreamFlags f )
 
 **Native result:** `unsigned`.
 
-**Call shape [`XzFlags_GetCheckSize`](../archive.lm2#L4176):**
+**Call shape [`XzFlags_GetCheckSize`](../archive.lm2#L4175):**
 
 ```lm2
 archive.lzma_sdk\XzFlags_GetCheckSize(input_f)
 ```
 
-Source: [Xz.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-104) · [LMX adapter: archive.lm2:4171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4171)
+Source: [Xz.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-104) · [LMX adapter: archive.lm2:4170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4170)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7840,13 +7840,13 @@ void XzProps_Init ( CXzProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzProps_Init`](../archive.lm2#L7339):**
+**Call shape [`XzProps_Init`](../archive.lm2#L7338):**
 
 ```lm2
 archive.lzma_sdk\XzProps_Init(input_p)
 ```
 
-Source: [XzEnc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7334) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7334)
+Source: [XzEnc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7333) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:7333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7333)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7866,13 +7866,13 @@ void XzStatInfo_Clear ( CXzStatInfo * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzStatInfo_Clear`](../archive.lm2#L7349):**
+**Call shape [`XzStatInfo_Clear`](../archive.lm2#L7348):**
 
 ```lm2
 archive.lzma_sdk\XzStatInfo_Clear(input_p)
 ```
 
-Source: [Xz.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-502) · [LMX adapter: archive.lm2:7344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7344) · [Xz.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-500) · [LMX adapter: archive.lm2:7344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7344)
+Source: [Xz.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-502) · [LMX adapter: archive.lm2:7343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7343) · [Xz.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-500) · [LMX adapter: archive.lm2:7343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7343)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7924,13 +7924,13 @@ It's possible to get that error, if xz stream was finished and the stream
 contains some another data. In that case you can call XzUnpacker_GetExtraSize()
 function to get real size of xz stream.
 
-**Call shape [`XzUnpacker_Code`](../archive.lm2#L6107):**
+**Call shape [`XzUnpacker_Code`](../archive.lm2#L6106):**
 
 ```lm2
 archive.lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
 ```
 
-Source: [Xz.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-333) · [LMX adapter: archive.lm2:6071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6071) · [Xz.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-365) · [LMX adapter: archive.lm2:6071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6071) · [Xz.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-334) · [LMX adapter: archive.lm2:6071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6071) · [Xz.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-341) · [LMX adapter: archive.lm2:6071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6071)
+Source: [Xz.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-333) · [LMX adapter: archive.lm2:6070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6070) · [Xz.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-365) · [LMX adapter: archive.lm2:6070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6070) · [Xz.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-334) · [LMX adapter: archive.lm2:6070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6070) · [Xz.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-341) · [LMX adapter: archive.lm2:6070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6070)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7958,13 +7958,13 @@ SRes XzUnpacker_CodeFull ( CXzUnpacker * p , Byte * dest , SizeT * destLen , con
 
 **Native result:** `SRes`.
 
-**Call shape [`XzUnpacker_CodeFull`](../archive.lm2#L6066):**
+**Call shape [`XzUnpacker_CodeFull`](../archive.lm2#L6065):**
 
 ```lm2
 archive.lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
 ```
 
-Source: [Xz.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-369) · [LMX adapter: archive.lm2:6047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6047)
+Source: [Xz.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-369) · [LMX adapter: archive.lm2:6046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6046)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -7985,13 +7985,13 @@ void XzUnpacker_Construct ( CXzUnpacker * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_Construct`](../archive.lm2#L6042):**
+**Call shape [`XzUnpacker_Construct`](../archive.lm2#L6041):**
 
 ```lm2
 archive.lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
 ```
 
-Source: [Xz.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-281) · [LMX adapter: archive.lm2:6036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6036) · [Xz.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-282) · [LMX adapter: archive.lm2:6036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6036)
+Source: [Xz.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-281) · [LMX adapter: archive.lm2:6035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6035) · [Xz.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-282) · [LMX adapter: archive.lm2:6035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6035)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8011,13 +8011,13 @@ void XzUnpacker_Free ( CXzUnpacker * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_Free`](../archive.lm2#L7367):**
+**Call shape [`XzUnpacker_Free`](../archive.lm2#L7366):**
 
 ```lm2
 archive.lzma_sdk\XzUnpacker_Free(input_p)
 ```
 
-Source: [Xz.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-285) · [LMX adapter: archive.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7363)
+Source: [Xz.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-285) · [LMX adapter: archive.lm2:7362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7362)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8041,7 +8041,7 @@ UInt64 XzUnpacker_GetExtraSize ( const CXzUnpacker * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`XzUnpacker_GetExtraSize`](../archive.lm2#L7472):**
+**Call shape [`XzUnpacker_GetExtraSize`](../archive.lm2#L7471):**
 
 ```lm2
 archive.lzma_sdk\XzUnpacker_GetExtraSize(input_p)
@@ -8057,7 +8057,7 @@ res == SZ_ERROR_NO_ARCHIVE
 
 </details>
 
-Source: [Xz.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-380) · [LMX adapter: archive.lm2:7464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7464) · [Xz.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-392) · [LMX adapter: archive.lm2:7464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7464)
+Source: [Xz.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-380) · [LMX adapter: archive.lm2:7463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7463) · [Xz.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-392) · [LMX adapter: archive.lm2:7463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7463)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8077,13 +8077,13 @@ void XzUnpacker_Init ( CXzUnpacker * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_Init`](../archive.lm2#L7372):**
+**Call shape [`XzUnpacker_Init`](../archive.lm2#L7371):**
 
 ```lm2
 archive.lzma_sdk\XzUnpacker_Init(input_p)
 ```
 
-Source: [Xz.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-283) · [LMX adapter: archive.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7363)
+Source: [Xz.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-283) · [LMX adapter: archive.lm2:7362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7362)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8105,13 +8105,13 @@ BoolInt XzUnpacker_IsBlockFinished ( const CXzUnpacker * p )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`XzUnpacker_IsBlockFinished`](../archive.lm2#L7453):**
+**Call shape [`XzUnpacker_IsBlockFinished`](../archive.lm2#L7452):**
 
 ```lm2
 archive.lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
 ```
 
-Source: [Xz.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-408) · [LMX adapter: archive.lm2:7448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7448)
+Source: [Xz.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-408) · [LMX adapter: archive.lm2:7447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7447)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8135,13 +8135,13 @@ BoolInt XzUnpacker_IsStreamWasFinished ( const CXzUnpacker * p )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`XzUnpacker_IsStreamWasFinished`](../archive.lm2#L7460):**
+**Call shape [`XzUnpacker_IsStreamWasFinished`](../archive.lm2#L7459):**
 
 ```lm2
 archive.lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
 ```
 
-Source: [Xz.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-373) · [LMX adapter: archive.lm2:7448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7448) · [Xz.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-378) · [LMX adapter: archive.lm2:7448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7448)
+Source: [Xz.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-373) · [LMX adapter: archive.lm2:7447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7447) · [Xz.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-378) · [LMX adapter: archive.lm2:7447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7447)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8163,13 +8163,13 @@ void XzUnpacker_PrepareToRandomBlockDecoding ( CXzUnpacker * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../archive.lm2#L7379):**
+**Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../archive.lm2#L7378):**
 
 ```lm2
 archive.lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
 ```
 
-Source: [Xz.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-395) · [LMX adapter: archive.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7363) · [Xz.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-407) · [LMX adapter: archive.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7363)
+Source: [Xz.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-395) · [LMX adapter: archive.lm2:7362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7362) · [Xz.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-407) · [LMX adapter: archive.lm2:7362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7362)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8191,13 +8191,13 @@ void XzUnpacker_SetOutBuf ( CXzUnpacker * p , Byte * outBuf , size_t outBufSize 
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_SetOutBuf`](../archive.lm2#L6121):**
+**Call shape [`XzUnpacker_SetOutBuf`](../archive.lm2#L6120):**
 
 ```lm2
 archive.lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
 ```
 
-Source: [Xz.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-284) · [LMX adapter: archive.lm2:6112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6112)
+Source: [Xz.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-284) · [LMX adapter: archive.lm2:6111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6111)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8217,13 +8217,13 @@ void Xz_Construct ( CXzStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`Xz_Construct`](../archive.lm2#L7358):**
+**Call shape [`Xz_Construct`](../archive.lm2#L7357):**
 
 ```lm2
 archive.lzma_sdk\Xz_Construct(input_p)
 ```
 
-Source: [Xz.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-125) · [LMX adapter: archive.lm2:7354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7354) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7354)
+Source: [Xz.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-125) · [LMX adapter: archive.lm2:7353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7353) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7353)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8248,13 +8248,13 @@ SRes Xz_Encode ( ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , const C
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_Encode`](../archive.lm2#L4636):**
+**Call shape [`Xz_Encode`](../archive.lm2#L4635):**
 
 ```lm2
 archive.lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_progress)
 ```
 
-Source: [XzEnc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-55) · [LMX adapter: archive.lm2:4624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4624) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4624)
+Source: [XzEnc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-55) · [LMX adapter: archive.lm2:4623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4623) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4623)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8276,13 +8276,13 @@ SRes Xz_EncodeEmpty ( ISeqOutStreamPtr outStream )
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_EncodeEmpty`](../archive.lm2#L4196):**
+**Call shape [`Xz_EncodeEmpty`](../archive.lm2#L4195):**
 
 ```lm2
 archive.lzma_sdk\Xz_EncodeEmpty(input_outStream)
 ```
 
-Source: [XzEnc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-58) · [LMX adapter: archive.lm2:4191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4191)
+Source: [XzEnc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-58) · [LMX adapter: archive.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4190)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8303,13 +8303,13 @@ void Xz_Free ( CXzStream * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Xz_Free`](../archive.lm2#L6031):**
+**Call shape [`Xz_Free`](../archive.lm2#L6030):**
 
 ```lm2
 archive.lzma_sdk\Xz_Free(input_p input_alloc)
 ```
 
-Source: [Xz.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-126) · [LMX adapter: archive.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6025) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6025)
+Source: [Xz.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-126) · [LMX adapter: archive.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6024) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:6024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6024)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8331,13 +8331,13 @@ UInt64 Xz_GetPackSize ( const CXzStream * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xz_GetPackSize`](../archive.lm2#L7437):**
+**Call shape [`Xz_GetPackSize`](../archive.lm2#L7436):**
 
 ```lm2
 archive.lzma_sdk\Xz_GetPackSize(input_p)
 ```
 
-Source: [Xz.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-131) · [LMX adapter: archive.lm2:7431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7431) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7431)
+Source: [Xz.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-131) · [LMX adapter: archive.lm2:7430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7430) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7430)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8359,13 +8359,13 @@ UInt64 Xz_GetUnpackSize ( const CXzStream * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xz_GetUnpackSize`](../archive.lm2#L7443):**
+**Call shape [`Xz_GetUnpackSize`](../archive.lm2#L7442):**
 
 ```lm2
 archive.lzma_sdk\Xz_GetUnpackSize(input_p)
 ```
 
-Source: [Xz.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-130) · [LMX adapter: archive.lm2:7431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7431) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7431)
+Source: [Xz.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-130) · [LMX adapter: archive.lm2:7430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7430) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7430)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8388,13 +8388,13 @@ SRes Xz_ParseHeader ( CXzStreamFlags * p , const Byte * buf )
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_ParseHeader`](../archive.lm2#L6020):**
+**Call shape [`Xz_ParseHeader`](../archive.lm2#L6019):**
 
 ```lm2
 archive.lzma_sdk\Xz_ParseHeader(input_p input_buf)
 ```
 
-Source: [Xz.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-106) · [LMX adapter: archive.lm2:6013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6013)
+Source: [Xz.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-106) · [LMX adapter: archive.lm2:6012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6012)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8417,13 +8417,13 @@ SRes Xz_ReadHeader ( CXzStreamFlags * p , ISeqInStreamPtr inStream )
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_ReadHeader`](../archive.lm2#L6008):**
+**Call shape [`Xz_ReadHeader`](../archive.lm2#L6007):**
 
 ```lm2
 archive.lzma_sdk\Xz_ReadHeader(input_p input_inStream)
 ```
 
-Source: [Xz.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-107) · [LMX adapter: archive.lm2:6001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6001)
+Source: [Xz.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-107) · [LMX adapter: archive.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6000)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8449,13 +8449,13 @@ EXTERN_C_BEGIN unsigned Xz_ReadVarInt ( const Byte * p , size_t maxSize , UInt64
 
 **Native result:** `EXTERN_C_BEGIN unsigned`.
 
-**Call shape [`Xz_ReadVarInt`](../archive.lm2#L6355):**
+**Call shape [`Xz_ReadVarInt`](../archive.lm2#L6354):**
 
 ```lm2
 archive.lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
 ```
 
-Source: [Xz.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-1) · [LMX adapter: archive.lm2:6345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6345) · [Xz.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-24) · [LMX adapter: archive.lm2:6345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6345)
+Source: [Xz.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-1) · [LMX adapter: archive.lm2:6344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6344) · [Xz.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-24) · [LMX adapter: archive.lm2:6344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6344)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8480,13 +8480,13 @@ SRes Xz_StateCoder_Bc_SetFromMethod_Func ( IStateCoder * p , UInt64 id , Xz_Func
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_StateCoder_Bc_SetFromMethod_Func`](../archive.lm2#L6172):**
+**Call shape [`Xz_StateCoder_Bc_SetFromMethod_Func`](../archive.lm2#L6171):**
 
 ```lm2
 archive.lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
 ```
 
-Source: [Xz.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-198) · [LMX adapter: archive.lm2:6160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6160)
+Source: [Xz.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-198) · [LMX adapter: archive.lm2:6159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6159)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8509,13 +8509,13 @@ unsigned Xz_WriteVarInt ( Byte * buf , UInt64 v )
 
 **Native result:** `unsigned`.
 
-**Call shape [`Xz_WriteVarInt`](../archive.lm2#L4966):**
+**Call shape [`Xz_WriteVarInt`](../archive.lm2#L4965):**
 
 ```lm2
 archive.lzma_sdk\Xz_WriteVarInt(input_buf input_v)
 ```
 
-Source: [Xz.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-25) · [LMX adapter: archive.lm2:4959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4959)
+Source: [Xz.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-25) · [LMX adapter: archive.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4958)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8535,13 +8535,13 @@ void Xzs_Construct ( CXzs * p )
 
 **Native result:** `void`.
 
-**Call shape [`Xzs_Construct`](../archive.lm2#L7389):**
+**Call shape [`Xzs_Construct`](../archive.lm2#L7388):**
 
 ```lm2
 archive.lzma_sdk\Xzs_Construct(input_p)
 ```
 
-Source: [Xz.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-141) · [LMX adapter: archive.lm2:7384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7384) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7384)
+Source: [Xz.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-141) · [LMX adapter: archive.lm2:7383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7383) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7383)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8562,13 +8562,13 @@ void Xzs_Free ( CXzs * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Xzs_Free`](../archive.lm2#L6155):**
+**Call shape [`Xzs_Free`](../archive.lm2#L6154):**
 
 ```lm2
 archive.lzma_sdk\Xzs_Free(input_p input_alloc)
 ```
 
-Source: [Xz.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-142) · [LMX adapter: archive.lm2:6148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6148) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:6148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6148)
+Source: [Xz.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-142) · [LMX adapter: archive.lm2:6147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6147) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:6147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6147)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8590,13 +8590,13 @@ UInt64 Xzs_GetNumBlocks ( const CXzs * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xzs_GetNumBlocks`](../archive.lm2#L7483):**
+**Call shape [`Xzs_GetNumBlocks`](../archive.lm2#L7482):**
 
 ```lm2
 archive.lzma_sdk\Xzs_GetNumBlocks(input_p)
 ```
 
-Source: [Xz.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-149) · [LMX adapter: archive.lm2:7477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7477) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7477)
+Source: [Xz.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-149) · [LMX adapter: archive.lm2:7476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7476) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7476)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8618,13 +8618,13 @@ UInt64 Xzs_GetUnpackSize ( const CXzs * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xzs_GetUnpackSize`](../archive.lm2#L7489):**
+**Call shape [`Xzs_GetUnpackSize`](../archive.lm2#L7488):**
 
 ```lm2
 archive.lzma_sdk\Xzs_GetUnpackSize(input_p)
 ```
 
-Source: [Xz.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-150) · [LMX adapter: archive.lm2:7477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7477) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7477)
+Source: [Xz.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-150) · [LMX adapter: archive.lm2:7476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7476) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7476)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8652,13 +8652,13 @@ SRes Xzs_ReadBackward ( CXzs * p , ILookInStreamPtr inStream , Int64 * startOffs
 
 **Native result:** `SRes`.
 
-**Call shape [`Xzs_ReadBackward`](../archive.lm2#L6143):**
+**Call shape [`Xzs_ReadBackward`](../archive.lm2#L6142):**
 
 ```lm2
 archive.lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
 ```
 
-Source: [Xz.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-143) · [LMX adapter: archive.lm2:6126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6126) · [Xz.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-147) · [LMX adapter: archive.lm2:6126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6126) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:6126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6126)
+Source: [Xz.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-143) · [LMX adapter: archive.lm2:6125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6125) · [Xz.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-147) · [LMX adapter: archive.lm2:6125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6125) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:6125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6125)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8680,13 +8680,13 @@ void * z7_AlignedAlloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`z7_AlignedAlloc`](../archive.lm2#L7509):**
+**Call shape [`z7_AlignedAlloc`](../archive.lm2#L7508):**
 
 ```lm2
 archive.lzma_sdk\z7_AlignedAlloc(input_size)
 ```
 
-Source: [Alloc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-25) · [LMX adapter: archive.lm2:7494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7494)
+Source: [Alloc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-25) · [LMX adapter: archive.lm2:7493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7493)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8706,13 +8706,13 @@ void z7_AlignedFree ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`z7_AlignedFree`](../archive.lm2#L6699):**
+**Call shape [`z7_AlignedFree`](../archive.lm2#L6698):**
 
 ```lm2
 archive.lzma_sdk\z7_AlignedFree(input_p)
 ```
 
-Source: [Alloc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-26) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689)
+Source: [Alloc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-26) · [LMX adapter: archive.lm2:6688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6688)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8737,13 +8737,13 @@ Byte * z7_BranchConvSt_X86_Dec ( Byte * data , SizeT size , UInt32 pc , UInt32 *
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConvSt_X86_Dec`](../archive.lm2#L4945):**
+**Call shape [`z7_BranchConvSt_X86_Dec`](../archive.lm2#L4944):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
 ```
 
-Source: [Bra.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-27) · [LMX adapter: archive.lm2:4933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4933)
+Source: [Bra.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-27) · [LMX adapter: archive.lm2:4932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4932)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8768,13 +8768,13 @@ Byte * z7_BranchConvSt_X86_Enc ( Byte * data , SizeT size , UInt32 pc , UInt32 *
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConvSt_X86_Enc`](../archive.lm2#L4954):**
+**Call shape [`z7_BranchConvSt_X86_Enc`](../archive.lm2#L4953):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_state)
 ```
 
-Source: [Bra.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-28) · [LMX adapter: archive.lm2:4933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4933)
+Source: [Bra.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-28) · [LMX adapter: archive.lm2:4932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4932)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8798,13 +8798,13 @@ Byte * z7_BranchConv_ARM64_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM64_Dec`](../archive.lm2#L4824):**
+**Call shape [`z7_BranchConv_ARM64_Dec`](../archive.lm2#L4823):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-34) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-34) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8828,13 +8828,13 @@ Byte * z7_BranchConv_ARM64_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM64_Enc`](../archive.lm2#L4832):**
+**Call shape [`z7_BranchConv_ARM64_Enc`](../archive.lm2#L4831):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-34) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-34) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8858,13 +8858,13 @@ Byte * z7_BranchConv_ARMT_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARMT_Dec`](../archive.lm2#L4840):**
+**Call shape [`z7_BranchConv_ARMT_Dec`](../archive.lm2#L4839):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-36) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-36) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8888,13 +8888,13 @@ Byte * z7_BranchConv_ARMT_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARMT_Enc`](../archive.lm2#L4848):**
+**Call shape [`z7_BranchConv_ARMT_Enc`](../archive.lm2#L4847):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-36) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-36) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8918,13 +8918,13 @@ Byte * z7_BranchConv_ARM_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM_Dec`](../archive.lm2#L4856):**
+**Call shape [`z7_BranchConv_ARM_Dec`](../archive.lm2#L4855):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-35) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-35) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8948,13 +8948,13 @@ Byte * z7_BranchConv_ARM_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM_Enc`](../archive.lm2#L4864):**
+**Call shape [`z7_BranchConv_ARM_Enc`](../archive.lm2#L4863):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-35) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-35) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -8978,13 +8978,13 @@ Byte * z7_BranchConv_IA64_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_IA64_Dec`](../archive.lm2#L4872):**
+**Call shape [`z7_BranchConv_IA64_Dec`](../archive.lm2#L4871):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-39) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-39) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9008,13 +9008,13 @@ Byte * z7_BranchConv_IA64_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_IA64_Enc`](../archive.lm2#L4880):**
+**Call shape [`z7_BranchConv_IA64_Enc`](../archive.lm2#L4879):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-39) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-39) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9038,13 +9038,13 @@ Byte * z7_BranchConv_PPC_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_PPC_Dec`](../archive.lm2#L4888):**
+**Call shape [`z7_BranchConv_PPC_Dec`](../archive.lm2#L4887):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-37) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-37) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9068,13 +9068,13 @@ Byte * z7_BranchConv_PPC_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_PPC_Enc`](../archive.lm2#L4896):**
+**Call shape [`z7_BranchConv_PPC_Enc`](../archive.lm2#L4895):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-37) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-37) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9098,13 +9098,13 @@ Byte * z7_BranchConv_RISCV_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_RISCV_Dec`](../archive.lm2#L4904):**
+**Call shape [`z7_BranchConv_RISCV_Dec`](../archive.lm2#L4903):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-40) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-40) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9128,13 +9128,13 @@ Byte * z7_BranchConv_RISCV_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_RISCV_Enc`](../archive.lm2#L4912):**
+**Call shape [`z7_BranchConv_RISCV_Enc`](../archive.lm2#L4911):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-40) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-40) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9158,13 +9158,13 @@ Byte * z7_BranchConv_SPARC_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_SPARC_Dec`](../archive.lm2#L4920):**
+**Call shape [`z7_BranchConv_SPARC_Dec`](../archive.lm2#L4919):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-38) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-38) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9188,13 +9188,13 @@ Byte * z7_BranchConv_SPARC_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_SPARC_Enc`](../archive.lm2#L4928):**
+**Call shape [`z7_BranchConv_SPARC_Enc`](../archive.lm2#L4927):**
 
 ```lm2
 archive.lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-38) · [LMX adapter: archive.lm2:4814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+Source: [Bra.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-38) · [LMX adapter: archive.lm2:4813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9216,7 +9216,7 @@ Z7_CRC_UPDATE_FUNC z7_GetFunc_CrcUpdate ( unsigned algo )
 
 **Native result:** `Z7_CRC_UPDATE_FUNC`.
 
-**Call shape [`z7_GetFunc_CrcUpdate`](../archive.lm2#L7533):**
+**Call shape [`z7_GetFunc_CrcUpdate`](../archive.lm2#L7532):**
 
 ```lm2
 archive.lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
@@ -9224,7 +9224,7 @@ archive.lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
 
 **C implementation:** [7zCrc.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=en#line-377)
 
-Source: [7zCrc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-24) · [LMX adapter: archive.lm2:7527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7527)
+Source: [7zCrc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-24) · [LMX adapter: archive.lm2:7526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7526)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9246,13 +9246,13 @@ void z7_LargePage_Set ( UInt32 flags , size_t pageSize , size_t threshold )
 
 **Native result:** `void`.
 
-**Call shape [`z7_LargePage_Set`](../archive.lm2#L4755):**
+**Call shape [`z7_LargePage_Set`](../archive.lm2#L4754):**
 
 ```lm2
 archive.lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
 ```
 
-Source: [Alloc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-51) · [LMX adapter: archive.lm2:4747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4747)
+Source: [Alloc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-51) · [LMX adapter: archive.lm2:4746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4746)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9277,7 +9277,7 @@ EXTERN_C_BEGIN void z7_SwapBytes2 ( UInt16 * data , size_t numItems )
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`z7_SwapBytes2`](../archive.lm2#L6185):**
+**Call shape [`z7_SwapBytes2`](../archive.lm2#L6184):**
 
 ```lm2
 archive.lzma_sdk\z7_SwapBytes2(input_data input_numItems)
@@ -9296,7 +9296,7 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-Source: [SwapBytes.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-1) · [LMX adapter: archive.lm2:6177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6177) · [SwapBytes.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-11) · [LMX adapter: archive.lm2:6177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6177)
+Source: [SwapBytes.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-1) · [LMX adapter: archive.lm2:6176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6176) · [SwapBytes.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-11) · [LMX adapter: archive.lm2:6176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6176)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9317,13 +9317,13 @@ void z7_SwapBytes4 ( UInt32 * data , size_t numItems )
 
 **Native result:** `void`.
 
-**Call shape [`z7_SwapBytes4`](../archive.lm2#L6300):**
+**Call shape [`z7_SwapBytes4`](../archive.lm2#L6299):**
 
 ```lm2
 archive.lzma_sdk\z7_SwapBytes4(input_data input_numItems)
 ```
 
-Source: [SwapBytes.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-12) · [LMX adapter: archive.lm2:6294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6294)
+Source: [SwapBytes.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-12) · [LMX adapter: archive.lm2:6293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6293)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9341,13 +9341,13 @@ void z7_SwapBytesPrepare ( void )
 
 **Native result:** `void`.
 
-**Call shape [`z7_SwapBytesPrepare`](../archive.lm2#L6657):**
+**Call shape [`z7_SwapBytesPrepare`](../archive.lm2#L6656):**
 
 ```lm2
 archive.lzma_sdk\z7_SwapBytesPrepare()
 ```
 
-Source: [SwapBytes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-13) · [LMX adapter: archive.lm2:6636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6636)
+Source: [SwapBytes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-13) · [LMX adapter: archive.lm2:6635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6635)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9373,7 +9373,7 @@ int z7_sysctlbyname_Get ( const char * name , void * buf , size_t * bufSize )
 
 **Native result:** `int`.
 
-**Call shape [`z7_sysctlbyname_Get`](../archive.lm2#L4797):**
+**Call shape [`z7_sysctlbyname_Get`](../archive.lm2#L4796):**
 
 ```lm2
 archive.lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
@@ -9381,7 +9381,7 @@ archive.lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
 
 **C implementation:** [CpuArch.c:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-956)
 
-Source: [CpuArch.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-942) · [CpuArch.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-713) · [LMX adapter: archive.lm2:4787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4787)
+Source: [CpuArch.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-942) · [CpuArch.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-713) · [LMX adapter: archive.lm2:4786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4786)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9404,7 +9404,7 @@ int z7_sysctlbyname_Get_UInt32 ( const char * name , UInt32 * val )
 
 **Native result:** `int`.
 
-**Call shape [`z7_sysctlbyname_Get_UInt32`](../archive.lm2#L4782):**
+**Call shape [`z7_sysctlbyname_Get_UInt32`](../archive.lm2#L4781):**
 
 ```lm2
 archive.lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
@@ -9412,7 +9412,7 @@ archive.lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
 
 **C implementation:** [CpuArch.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-961)
 
-Source: [CpuArch.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-714) · [LMX adapter: archive.lm2:4775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4775)
+Source: [CpuArch.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-714) · [LMX adapter: archive.lm2:4774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4774)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9435,7 +9435,7 @@ EXTERN_C_BEGIN void Z7_FASTCALL z7_x86_cpuid ( UInt32 a [ 4 ] , UInt32 function 
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Call shape [`z7_x86_cpuid`](../archive.lm2#L4715):**
+**Call shape [`z7_x86_cpuid`](../archive.lm2#L4714):**
 
 ```lm2
 archive.lzma_sdk\z7_x86_cpuid(input_a input_function)
@@ -9443,7 +9443,7 @@ archive.lzma_sdk\z7_x86_cpuid(input_a input_function)
 
 **C implementation — source variants:** [CpuArch.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-84) · [CpuArch.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-147) · [CpuArch.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-195)
 
-Source: [CpuArch.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-671) · [LMX adapter: archive.lm2:4708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4708)
+Source: [CpuArch.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-671) · [LMX adapter: archive.lm2:4707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4707)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
@@ -9463,7 +9463,7 @@ UInt32 Z7_FASTCALL z7_x86_cpuid_GetMaxFunc ( void )
 
 **Native result:** `UInt32 Z7_FASTCALL`.
 
-**Call shape [`z7_x86_cpuid_GetMaxFunc`](../archive.lm2#L6633):**
+**Call shape [`z7_x86_cpuid_GetMaxFunc`](../archive.lm2#L6632):**
 
 ```lm2
 archive.lzma_sdk\z7_x86_cpuid_GetMaxFunc()
@@ -9471,6 +9471,6 @@ archive.lzma_sdk\z7_x86_cpuid_GetMaxFunc()
 
 **C implementation — source variants:** [CpuArch.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-152) · [CpuArch.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-161)
 
-Source: [CpuArch.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-672) · [LMX adapter: archive.lm2:6628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6628)
+Source: [CpuArch.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-672) · [LMX adapter: archive.lm2:6627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6627)
 
 [Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)

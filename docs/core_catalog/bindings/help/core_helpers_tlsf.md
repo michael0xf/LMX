@@ -55,7 +55,7 @@ pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
 
 **Native result:** `pool_t`.
 
-**Call shape [`tlsf_add_pool`](../os.lm2#L5573):**
+**Call shape [`tlsf_add_pool`](../os.lm2#L5572):**
 
 ```lm2
 os.memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
@@ -63,7 +63,7 @@ os.memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
 
 **C implementation:** [tlsf.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-980)
 
-Source: [tlsf.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-58) · [LMX adapter: os.lm2:5563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5563) · [tlsf.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-59) · [LMX adapter: os.lm2:5563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5563)
+Source: [tlsf.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-58) · [LMX adapter: os.lm2:5562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5562) · [tlsf.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-59) · [LMX adapter: os.lm2:5562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5562)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -91,7 +91,7 @@ os.memory\tlsf\tlsf_align_size()
 
 Expected result — `8`.
 
-**Call shape [`tlsf_align_size`](../os.lm2#L5625):**
+**Call shape [`tlsf_align_size`](../os.lm2#L5624):**
 
 ```lm2
 os.memory\tlsf\tlsf_align_size()
@@ -99,7 +99,7 @@ os.memory\tlsf\tlsf_align_size()
 
 **C implementation:** [tlsf.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-950)
 
-Source: [tlsf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-73) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
+Source: [tlsf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-73) · [LMX adapter: os.lm2:5619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5619)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -119,7 +119,7 @@ size_t tlsf_alloc_overhead ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_alloc_overhead`](../os.lm2#L5630):**
+**Call shape [`tlsf_alloc_overhead`](../os.lm2#L5629):**
 
 ```lm2
 os.memory\tlsf\tlsf_alloc_overhead()
@@ -127,7 +127,7 @@ os.memory\tlsf\tlsf_alloc_overhead()
 
 **C implementation:** [tlsf.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-975)
 
-Source: [tlsf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-77) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
+Source: [tlsf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-77) · [LMX adapter: os.lm2:5619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5619)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -151,7 +151,7 @@ size_t tlsf_block_size ( void * ptr )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_block_size`](../os.lm2#L5684):**
+**Call shape [`tlsf_block_size`](../os.lm2#L5683):**
 
 ```lm2
 os.memory\tlsf\tlsf_block_size(input_ptr)
@@ -159,7 +159,7 @@ os.memory\tlsf\tlsf_block_size(input_ptr)
 
 **C implementation:** [tlsf.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-921)
 
-Source: [tlsf.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-68) · [LMX adapter: os.lm2:5678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5678) · [tlsf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-69) · [LMX adapter: os.lm2:5678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5678)
+Source: [tlsf.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-68) · [LMX adapter: os.lm2:5677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5677) · [tlsf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-69) · [LMX adapter: os.lm2:5677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5677)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -179,7 +179,7 @@ size_t tlsf_block_size_max ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_block_size_max`](../os.lm2#L5635):**
+**Call shape [`tlsf_block_size_max`](../os.lm2#L5634):**
 
 ```lm2
 os.memory\tlsf\tlsf_block_size_max()
@@ -187,7 +187,7 @@ os.memory\tlsf\tlsf_block_size_max()
 
 **C implementation:** [tlsf.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-960)
 
-Source: [tlsf.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-75) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
+Source: [tlsf.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-75) · [LMX adapter: os.lm2:5619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5619)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -207,7 +207,7 @@ size_t tlsf_block_size_min ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_block_size_min`](../os.lm2#L5640):**
+**Call shape [`tlsf_block_size_min`](../os.lm2#L5639):**
 
 ```lm2
 os.memory\tlsf\tlsf_block_size_min()
@@ -215,7 +215,7 @@ os.memory\tlsf\tlsf_block_size_min()
 
 **C implementation:** [tlsf.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-955)
 
-Source: [tlsf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-74) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
+Source: [tlsf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-74) · [LMX adapter: os.lm2:5619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5619)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -239,7 +239,7 @@ int tlsf_check ( tlsf_t tlsf )
 
 **Native result:** `int`.
 
-**Call shape [`tlsf_check`](../os.lm2#L5695):**
+**Call shape [`tlsf_check`](../os.lm2#L5694):**
 
 ```lm2
 os.memory\tlsf\tlsf_check(input_tlsf)
@@ -258,7 +258,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tlsf.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-844)
 
-Source: [tlsf.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-82) · [LMX adapter: os.lm2:5689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5689) · [tlsf.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-83) · [LMX adapter: os.lm2:5689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5689)
+Source: [tlsf.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-82) · [LMX adapter: os.lm2:5688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5688) · [tlsf.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-83) · [LMX adapter: os.lm2:5688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5688)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -280,7 +280,7 @@ int tlsf_check_pool ( pool_t pool )
 
 **Native result:** `int`.
 
-**Call shape [`tlsf_check_pool`](../os.lm2#L5663):**
+**Call shape [`tlsf_check_pool`](../os.lm2#L5662):**
 
 ```lm2
 os.memory\tlsf\tlsf_check_pool(input_pool)
@@ -288,7 +288,7 @@ os.memory\tlsf\tlsf_check_pool(input_pool)
 
 **C implementation:** [tlsf.c:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-932)
 
-Source: [tlsf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-84) · [LMX adapter: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5658)
+Source: [tlsf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-84) · [LMX adapter: os.lm2:5657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5657)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -312,7 +312,7 @@ tlsf_t tlsf_create ( void * mem )
 
 **Native result:** `tlsf_t`.
 
-**Call shape [`tlsf_create`](../os.lm2#L5674):**
+**Call shape [`tlsf_create`](../os.lm2#L5673):**
 
 ```lm2
 os.memory\tlsf\tlsf_create(input_mem)
@@ -320,7 +320,7 @@ os.memory\tlsf\tlsf_create(input_mem)
 
 **C implementation:** [tlsf.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1076)
 
-Source: [tlsf.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-52) · [LMX adapter: os.lm2:5668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5668) · [tlsf.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-53) · [LMX adapter: os.lm2:5668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5668)
+Source: [tlsf.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-52) · [LMX adapter: os.lm2:5667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5667) · [tlsf.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-53) · [LMX adapter: os.lm2:5667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5667)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -343,7 +343,7 @@ tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )
 
 **Native result:** `tlsf_t`.
 
-**Call shape [`tlsf_create_with_pool`](../os.lm2#L5536):**
+**Call shape [`tlsf_create_with_pool`](../os.lm2#L5535):**
 
 ```lm2
 os.memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
@@ -351,7 +351,7 @@ os.memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
 
 **C implementation:** [tlsf.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1097)
 
-Source: [tlsf.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-54) · [LMX adapter: os.lm2:5529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5529)
+Source: [tlsf.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-54) · [LMX adapter: os.lm2:5528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5528)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -367,21 +367,21 @@ include: "../bindings/standard.lm2"
 MoreSystemsTlsfResize:
     return: int
     run:
-        storage :@ Standard\malloc(8192)
-        Standard\assert(storage != 0)
+        storage :@ standard.malloc(8192)
+        standard.assert(storage != 0)
         pool :os.memory\tlsf\tlsf_t os.memory\tlsf\tlsf_create_with_pool(storage 8192)
-        Standard\assert(pool != 0)
+        standard.assert(pool != 0)
         text :@char os.memory\tlsf\tlsf_malloc(pool 16)
-        Standard\assert(text != 0)
-        Standard\memcpy(text "saved message" 14)
+        standard.assert(text != 0)
+        standard.memcpy(text "saved message" 14)
         larger :@char os.memory\tlsf\tlsf_realloc(pool text 128)
-        Standard\assert(larger != 0 && Standard\strcmp(larger "saved message") = 0)
-        Standard\assert(os.memory\tlsf\tlsf_block_size(larger) >= 128)
+        standard.assert(larger != 0 && standard.strcmp(larger "saved message") = 0)
+        standard.assert(os.memory\tlsf\tlsf_block_size(larger) >= 128)
         os.memory\tlsf\tlsf_free(pool larger)
-        Standard\assert(os.memory\tlsf\tlsf_check(pool) = 0)
+        standard.assert(os.memory\tlsf\tlsf_check(pool) = 0)
         os.memory\tlsf\tlsf_destroy(pool)
-        Standard\free(storage)
-        Standard\puts("TLSF: message preserved after growth")
+        standard.free(storage)
+        standard.puts("TLSF: message preserved after growth")
         return: 0
 ```
 
@@ -405,7 +405,7 @@ void tlsf_destroy ( tlsf_t tlsf )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_destroy`](../os.lm2#L5712):**
+**Call shape [`tlsf_destroy`](../os.lm2#L5711):**
 
 ```lm2
 os.memory\tlsf\tlsf_destroy(input_tlsf)
@@ -413,7 +413,7 @@ os.memory\tlsf\tlsf_destroy(input_tlsf)
 
 **C implementation:** [tlsf.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1104)
 
-Source: [tlsf.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-55) · [LMX adapter: os.lm2:5708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5708)
+Source: [tlsf.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-55) · [LMX adapter: os.lm2:5707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5707)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -434,7 +434,7 @@ void tlsf_free ( tlsf_t tlsf , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_free`](../os.lm2#L5558):**
+**Call shape [`tlsf_free`](../os.lm2#L5557):**
 
 ```lm2
 os.memory\tlsf\tlsf_free(input_tlsf input_ptr)
@@ -442,7 +442,7 @@ os.memory\tlsf\tlsf_free(input_tlsf input_ptr)
 
 **C implementation:** [tlsf.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1180)
 
-Source: [tlsf.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-66) · [LMX adapter: os.lm2:5552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5552)
+Source: [tlsf.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-66) · [LMX adapter: os.lm2:5551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5551)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -464,7 +464,7 @@ pool_t tlsf_get_pool ( tlsf_t tlsf )
 
 **Native result:** `pool_t`.
 
-**Call shape [`tlsf_get_pool`](../os.lm2#L5704):**
+**Call shape [`tlsf_get_pool`](../os.lm2#L5703):**
 
 ```lm2
 os.memory\tlsf\tlsf_get_pool(input_tlsf)
@@ -472,7 +472,7 @@ os.memory\tlsf\tlsf_get_pool(input_tlsf)
 
 **C implementation:** [tlsf.c:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1110)
 
-Source: [tlsf.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-56) · [LMX adapter: os.lm2:5699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5699)
+Source: [tlsf.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-56) · [LMX adapter: os.lm2:5698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5698)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -497,7 +497,7 @@ void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
 
 **Native result:** `void *`.
 
-**Call shape [`tlsf_malloc`](../os.lm2#L5603):**
+**Call shape [`tlsf_malloc`](../os.lm2#L5602):**
 
 ```lm2
 os.memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
@@ -505,7 +505,7 @@ os.memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
 
 **C implementation:** [tlsf.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1115)
 
-Source: [tlsf.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-62) · [LMX adapter: os.lm2:5595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5595) · [tlsf.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-63) · [LMX adapter: os.lm2:5595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5595)
+Source: [tlsf.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-62) · [LMX adapter: os.lm2:5594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5594) · [tlsf.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-63) · [LMX adapter: os.lm2:5594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5594)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -529,7 +529,7 @@ void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
 
 **Native result:** `void *`.
 
-**Call shape [`tlsf_memalign`](../os.lm2#L5616):**
+**Call shape [`tlsf_memalign`](../os.lm2#L5615):**
 
 ```lm2
 os.memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
@@ -537,7 +537,7 @@ os.memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
 
 **C implementation:** [tlsf.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1123)
 
-Source: [tlsf.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-64) · [LMX adapter: os.lm2:5608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5608)
+Source: [tlsf.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-64) · [LMX adapter: os.lm2:5607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5607)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -559,7 +559,7 @@ size_t tlsf_pool_overhead ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_pool_overhead`](../os.lm2#L5647):**
+**Call shape [`tlsf_pool_overhead`](../os.lm2#L5646):**
 
 ```lm2
 os.memory\tlsf\tlsf_pool_overhead()
@@ -567,7 +567,7 @@ os.memory\tlsf\tlsf_pool_overhead()
 
 **C implementation:** [tlsf.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-970)
 
-Source: [tlsf.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-965) · [tlsf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-76) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
+Source: [tlsf.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-965) · [tlsf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-76) · [LMX adapter: os.lm2:5619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5619)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -593,7 +593,7 @@ void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`tlsf_realloc`](../os.lm2#L5590):**
+**Call shape [`tlsf_realloc`](../os.lm2#L5589):**
 
 ```lm2
 os.memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
@@ -601,7 +601,7 @@ os.memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
 
 **C implementation:** [tlsf.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1208)
 
-Source: [tlsf.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1195) · [tlsf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-65) · [LMX adapter: os.lm2:5577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5577)
+Source: [tlsf.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1195) · [tlsf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-65) · [LMX adapter: os.lm2:5576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5576)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -622,7 +622,7 @@ void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_remove_pool`](../os.lm2#L5547):**
+**Call shape [`tlsf_remove_pool`](../os.lm2#L5546):**
 
 ```lm2
 os.memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
@@ -630,7 +630,7 @@ os.memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 
 **C implementation:** [tlsf.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1029)
 
-Source: [tlsf.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-60) · [LMX adapter: os.lm2:5541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5541)
+Source: [tlsf.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-60) · [LMX adapter: os.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5540)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -652,7 +652,7 @@ size_t tlsf_size ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_size`](../os.lm2#L5653):**
+**Call shape [`tlsf_size`](../os.lm2#L5652):**
 
 ```lm2
 os.memory\tlsf\tlsf_size()
@@ -680,7 +680,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [tlsf.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-945)
 
-Source: [tlsf.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-941) · [tlsf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-71) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620) · [tlsf.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-72) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
+Source: [tlsf.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-941) · [tlsf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-71) · [LMX adapter: os.lm2:5619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5619) · [tlsf.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-72) · [LMX adapter: os.lm2:5619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5619)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
@@ -702,7 +702,7 @@ void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_walk_pool`](../os.lm2#L5524):**
+**Call shape [`tlsf_walk_pool`](../os.lm2#L5523):**
 
 ```lm2
 os.memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
@@ -710,6 +710,6 @@ os.memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
 
 **C implementation:** [tlsf.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-904)
 
-Source: [tlsf.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-81) · [LMX adapter: os.lm2:5516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5516)
+Source: [tlsf.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-81) · [LMX adapter: os.lm2:5515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5515)
 
 [Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)

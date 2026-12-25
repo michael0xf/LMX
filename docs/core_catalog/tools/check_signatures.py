@@ -238,7 +238,9 @@ def run(root, project):
                                 for p in plans.values() if p["id"] in binding_index["entries"]}):
             binding_file = root / relative
             if binding_file not in definition_cache:
-                definition_cache[binding_file] = simple_definitions(read(binding_file))[0]
+                definition_cache[binding_file] = {
+                    binding_file.stem + "\\" + field
+                    for field in simple_definitions(read(binding_file))[0]}
             binding_definitions.update(definition_cache[binding_file])
         all_definitions.update(binding_definitions)
         wrapper = root / "signature_adapters" / (ci + ".lm2")
@@ -410,6 +412,16 @@ def run(root, project):
         counts["generated_signature_references"] += 1
     for path in sorted((root / "signatures/examples").glob("*.lm2")):
         text = read(path)
+        # Check membership in the actual file. The declared Structure may
+        # have an unrelated name, and an identical field in another file
+        # must not accidentally satisfy this reference.
+        included = {}
+        for target in re.findall(r'^\s*include:\s*"([^"]+\.lmx)"', text, re.M):
+            component = (path.parent / target).resolve()
+            if component in source_cache:
+                included[component.stem] = simple_definitions(read(component))[0]
+        for name, ref in re.findall(r"@(?:(\w+)\.)?(C99Signatures_\w+(?:\\\w+)+)", text):
+            check(ref in included.get(name, ()), path.name + ": missing file field " + name + "." + ref)
         for ref in set(re.findall(r"\bC99(?:Signatures|CallbackAdapter|CallbackFrameAdapter|HandwrittenSignatures|MatrixSignatures)[A-Za-z_0-9]*(?:\\[A-Za-z_]\w*)+", text)):
             check(ref in all_definitions, path.name + ": example reference missing: " + ref)
             counts["example_references"] += 1

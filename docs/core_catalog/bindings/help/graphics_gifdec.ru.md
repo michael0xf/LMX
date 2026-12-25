@@ -47,7 +47,7 @@ void gd_close_gif ( gd_GIF * gif )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`gd_close_gif`](../image.lm2#L2555):**
+**Форма вызова [`gd_close_gif`](../image.lm2#L2554):**
 
 ```lm2
 image.gifdec\gd_close_gif(input_gif)
@@ -55,7 +55,7 @@ image.gifdec\gd_close_gif(input_gif)
 
 **Реализация C:** [gifdec.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-525)
 
-Источник: [gifdec.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [LMX adapter: image.lm2:2551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2551) · [gifdec.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [LMX adapter: image.lm2:2551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2551)
+Источник: [gifdec.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [LMX adapter: image.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2550) · [gifdec.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [LMX adapter: image.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2550)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -79,7 +79,7 @@ int gd_get_frame ( gd_GIF * gif )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`gd_get_frame`](../image.lm2#L2547):**
+**Форма вызова [`gd_get_frame`](../image.lm2#L2546):**
 
 ```lm2
 image.gifdec\gd_get_frame(input_gif)
@@ -87,7 +87,7 @@ image.gifdec\gd_get_frame(input_gif)
 
 **Реализация C:** [gifdec.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-486)
 
-Источник: [gifdec.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-484) · [gifdec.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-46) · [LMX adapter: image.lm2:2541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2541) · [gifdec.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-46) · [LMX adapter: image.lm2:2541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2541)
+Источник: [gifdec.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-484) · [gifdec.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-46) · [LMX adapter: image.lm2:2540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2540) · [gifdec.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-46) · [LMX adapter: image.lm2:2540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2540)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -110,7 +110,7 @@ int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`gd_is_bgcolor`](../image.lm2#L2536):**
+**Форма вызова [`gd_is_bgcolor`](../image.lm2#L2535):**
 
 ```lm2
 image.gifdec\gd_is_bgcolor(input_gif input_color)
@@ -118,7 +118,7 @@ image.gifdec\gd_is_bgcolor(input_gif input_color)
 
 **Реализация C:** [gifdec.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-513)
 
-Источник: [gifdec.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [LMX adapter: image.lm2:2529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2529) · [gifdec.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [LMX adapter: image.lm2:2529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2529)
+Источник: [gifdec.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [LMX adapter: image.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2528) · [gifdec.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [LMX adapter: image.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2528)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -140,7 +140,7 @@ gd_GIF * gd_open_gif ( const char * fname )
 
 **Нативный результат:** `gd_GIF *`.
 
-**Форма вызова [`gd_open_gif`](../image.lm2#L2513):**
+**Форма вызова [`gd_open_gif`](../image.lm2#L2512):**
 
 ```lm2
 image.gifdec\gd_open_gif(input_fname)
@@ -148,7 +148,7 @@ image.gifdec\gd_open_gif(input_fname)
 
 **Реализация C:** [gifdec.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-41)
 
-Источник: [gifdec.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-45) · [LMX adapter: image.lm2:2508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2508) · [gifdec.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-45) · [LMX adapter: image.lm2:2508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2508)
+Источник: [gifdec.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-45) · [LMX adapter: image.lm2:2507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2507) · [gifdec.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-45) · [LMX adapter: image.lm2:2507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2507)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -165,21 +165,21 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsGifSingleFrame:
     return: int
     run:
-        file :@Standard\File Standard\fopen("pixel.gif" "wb")
-        Standard\assert(file != 0 && Standard\fwrite(@(SystemsFixtures\gif[0]) 1 length(SystemsFixtures\gif) file) = length(SystemsFixtures\gif))
-        Standard\assert(Standard\fclose(file) = 0)
+        file :@standard.File standard.fopen("pixel.gif" "wb")
+        standard.assert(file != 0 && standard.fwrite(@(more_systems_media.SystemsFixtures\gif[0]) 1 length(more_systems_media.SystemsFixtures\gif) file) = length(more_systems_media.SystemsFixtures\gif))
+        standard.assert(standard.fclose(file) = 0)
         gif :@image.gifdec\gd_GIF image.gifdec\gd_open_gif("pixel.gif")
-        Standard\assert(gif != 0 && gif\width = 1 && gif\height = 1)
+        standard.assert(gif != 0 && gif\width = 1 && gif\height = 1)
         rgb :[3]uchar
-        Standard\assert(image.gifdec\gd_get_frame(gif) = 1)
+        standard.assert(image.gifdec\gd_get_frame(gif) = 1)
         image.gifdec\gd_render_frame(gif @rgb[0])
-        Standard\assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
-        Standard\assert(image.gifdec\gd_get_frame(gif) = 0)
+        standard.assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
+        standard.assert(image.gifdec\gd_get_frame(gif) = 0)
         image.gifdec\gd_rewind(gif)
-        Standard\assert(image.gifdec\gd_get_frame(gif) = 1)
+        standard.assert(image.gifdec\gd_get_frame(gif) = 1)
         image.gifdec\gd_close_gif(gif)
-        Standard\assert(Standard\remove("pixel.gif") = 0)
-        Standard\puts("GIF: red frame, end, rewind")
+        standard.assert(standard.remove("pixel.gif") = 0)
+        standard.puts("GIF: red frame, end, rewind")
         return: 0
 ```
 
@@ -204,7 +204,7 @@ void gd_render_frame ( gd_GIF * gif , uint8_t * buffer )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`gd_render_frame`](../image.lm2#L2524):**
+**Форма вызова [`gd_render_frame`](../image.lm2#L2523):**
 
 ```lm2
 image.gifdec\gd_render_frame(input_gif input_buffer)
@@ -212,7 +212,7 @@ image.gifdec\gd_render_frame(input_gif input_buffer)
 
 **Реализация C:** [gifdec.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-506)
 
-Источник: [gifdec.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [LMX adapter: image.lm2:2518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2518) · [gifdec.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [LMX adapter: image.lm2:2518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2518)
+Источник: [gifdec.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [LMX adapter: image.lm2:2517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2517) · [gifdec.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [LMX adapter: image.lm2:2517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2517)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -232,7 +232,7 @@ void gd_rewind ( gd_GIF * gif )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`gd_rewind`](../image.lm2#L2560):**
+**Форма вызова [`gd_rewind`](../image.lm2#L2559):**
 
 ```lm2
 image.gifdec\gd_rewind(input_gif)
@@ -240,6 +240,6 @@ image.gifdec\gd_rewind(input_gif)
 
 **Реализация C:** [gifdec.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-519)
 
-Источник: [gifdec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [LMX adapter: image.lm2:2551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2551) · [gifdec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [LMX adapter: image.lm2:2551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2551)
+Источник: [gifdec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [LMX adapter: image.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2550) · [gifdec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [LMX adapter: image.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2550)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)

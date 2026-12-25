@@ -12,7 +12,7 @@ JIT строит машинный код во время работы прогр
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| SLJIT | [Справка](../../docs/core_catalog/bindings/base_sljit.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_sljit.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/code.lm2#L696) | Переносимая низкоуровневая JIT-генерация через объект компилятора. |
+| SLJIT | [Справка](../../docs/core_catalog/bindings/base_sljit.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_sljit.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/code.lm2#L695) | Переносимая низкоуровневая JIT-генерация через объект компилятора. |
 
 ## Содержание
 
@@ -37,11 +37,11 @@ Emit-методы добавляют инструкции в текущий ко
 | `buffers` | Необязательная связная цепочка описаний буферов размещается после метки; каждый получает отдельный участок и метку адреса. |
 | `jump` | `jump` — ранее созданное описание перехода; jump_is_mov_addr проверяет, создано ли оно операцией mov_addr. |
 
-- [`code.jit\sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L991)
+- [`code.jit\sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L990)
 
   Создает метку, адрес которой соответствует степени значения 2. Когда для выравнивания метки необходимо добавить дополнительное пространство, оно заполняется инструкциями SLJIT_NOP. Эти метки обычно обозначают конец блока компиляции, а за ним следуют новая function или некоторые данные, доступные read-only (например, таблица переходов). В этих типичных случаях SLJIT_NOPs никогда не выполняется.
 
-  **Форма вызова [`sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L991):**
+  **Форма вызова [`sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L990):**
 
   ```lm2
   code.jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
@@ -82,7 +82,7 @@ Emit-методы добавляют инструкции в текущий ко
 
   </details>
 
-  Источник: [sljitLir.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1681) · [LMX adapter: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977) · [sljitLir.h:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1711) · [LMX adapter: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977)
+  Источник: [sljitLir.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1681) · [LMX adapter: code.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-976) · [sljitLir.h:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1711) · [LMX adapter: code.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-976)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_296c709d002e404d).
 
@@ -90,9 +90,9 @@ Emit-методы добавляют инструкции в текущий ко
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2085)
+- [`code.jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2084)
 
-  **Форма вызова [`sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2085):**
+  **Форма вызова [`sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2084):**
 
   ```lm2
   code.jit\sljit\sljit_jump_is_mov_addr(input_jump)
@@ -115,7 +115,7 @@ Emit-методы добавляют инструкции в текущий ко
 
   **Реализация C:** [sljitSerialize.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-45)
 
-  Источник: [sljitLir.h:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2604) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
+  Источник: [sljitLir.h:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2604) · [LMX adapter: code.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2066)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2d956b71920baa4d).
 
@@ -135,11 +135,11 @@ SIMD обрабатывает несколько элементов регист
 | `dst_reg`, `mem_reg`, `src_reg`, `temp_reg` | В атомарных операциях `mem_reg` содержит адрес памяти, `dst_reg` получает прочитанное значение; `src_reg` задаёт записываемое, `temp_reg` — временный регистр. |
 | `vreg`, `dst_vreg`, `src1_vreg`, `lane_index`, `src_lane_index` | Векторные регистры источника/назначения и индексы их элементов. Флаги SIMD задают размер регистра и элемента; у `lane_mov` флаг STORE выбирает передачу из векторного регистра. |
 
-- [`code.jit\sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1055)
+- [`code.jit\sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1054)
 
   Пара операций sljit_emit_atomic_load и sljit_emit_atomic_store может выполнять atomic операцию чтения-изменения-записи. Сначала необходимо загрузить unsigned значение из memory с помощью sljit_emit_atomic_load. Затем обновленное значение должно быть записано обратно в ту же ячейку memory с помощью sljit_emit_atomic_store. thread может выполнять только одну atomic операцию за раз.
 
-  **Форма вызова [`sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1055):**
+  **Форма вызова [`sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1054):**
 
   ```lm2
   code.jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
@@ -177,7 +177,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2378) · [LMX adapter: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042) · [sljitLir.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2401) · [LMX adapter: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042)
+  Источник: [sljitLir.h:2378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2378) · [LMX adapter: code.lm2:1041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1041) · [sljitLir.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2401) · [LMX adapter: code.lm2:1041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1041)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6aa5a5f908f7baf1).
 
@@ -185,11 +185,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1148)
+- [`code.jit\sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1147)
 
   Операции sljit_emit_atomic_load и sljit_emit_atomic_store позволяют выполнять atomic операции чтения-изменения-записи. См. описание sljit_emit_atomic_load.
 
-  **Форма вызова [`sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1148):**
+  **Форма вызова [`sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1147):**
 
   ```lm2
   code.jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
@@ -223,7 +223,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2405) · [LMX adapter: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135) · [sljitLir.h:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2422) · [LMX adapter: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135)
+  Источник: [sljitLir.h:2405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2405) · [LMX adapter: code.lm2:1134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1134) · [sljitLir.h:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2422) · [LMX adapter: code.lm2:1134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1134)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_22365a0f0e1ca400).
 
@@ -231,11 +231,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1340)
+- [`code.jit\sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1339)
 
   Расширяет элементы и сохраняет их в векторном регистре. Операция расширения увеличивает размер элементов (например, с bit 16 до bit 64). Для integer значений расширение может быть подписанным или unsigned.
 
-  **Форма вызова [`sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1340):**
+  **Форма вызова [`sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1339):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
@@ -267,7 +267,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2295) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327) · [sljitLir.h:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2313) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
+  Источник: [sljitLir.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2295) · [LMX adapter: code.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1326) · [sljitLir.h:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2313) · [LMX adapter: code.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_24434f760eb220a0).
 
@@ -275,11 +275,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1232)
+- [`code.jit\sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1231)
 
   Перемещает данные между дорожкой векторного регистра и регистром или memory. Если argument srcdst является регистром, он должен быть регистром с плавающей запятой, если указан SLJIT_SIMD_FLOAT, или регистром общего назначения в противном случае.
 
-  **Форма вызова [`sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1232):**
+  **Форма вызова [`sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1231):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
@@ -314,7 +314,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2234) · [LMX adapter: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218) · [sljitLir.h:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2261) · [LMX adapter: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218)
+  Источник: [sljitLir.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2234) · [LMX adapter: code.lm2:1217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1217) · [sljitLir.h:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2261) · [LMX adapter: code.lm2:1217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1217)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_f4e79027b1601892).
 
@@ -322,11 +322,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1163)
+- [`code.jit\sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1162)
 
   Реплицирует скалярное значение из дорожки во все дорожки векторного регистра.
 
-  **Форма вызова [`sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1163):**
+  **Форма вызова [`sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1162):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
@@ -358,7 +358,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2265) · [LMX adapter: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152) · [sljitLir.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2280) · [LMX adapter: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152)
+  Источник: [sljitLir.h:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2265) · [LMX adapter: code.lm2:1151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1151) · [sljitLir.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2280) · [LMX adapter: code.lm2:1151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_35d416cd69e0bd0f).
 
@@ -366,11 +366,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1366)
+- [`code.jit\sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1365)
 
   Перемещает данные между векторным регистром и memory.
 
-  **Форма вызова [`sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1366):**
+  **Форма вызова [`sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1365):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
@@ -423,7 +423,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2183) · [LMX adapter: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354) · [sljitLir.h:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2201) · [LMX adapter: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354)
+  Источник: [sljitLir.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2183) · [LMX adapter: code.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1353) · [sljitLir.h:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2201) · [LMX adapter: code.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1353)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_fe406532e63186fd).
 
@@ -431,11 +431,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1214)
+- [`code.jit\sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1213)
 
   Выполняйте операции SIMD с использованием векторных регистров.
 
-  **Форма вызова [`sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1214):**
+  **Форма вызова [`sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1213):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
@@ -468,7 +468,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2346) · [LMX adapter: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201) · [sljitLir.h:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2361) · [LMX adapter: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201)
+  Источник: [sljitLir.h:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2346) · [LMX adapter: code.lm2:1200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1200) · [sljitLir.h:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2361) · [LMX adapter: code.lm2:1200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_44249766b2c6bf1a).
 
@@ -476,11 +476,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1350)
+- [`code.jit\sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1349)
 
   Реплицирует скалярное значение на все дорожки векторного регистра.
 
-  **Форма вызова [`sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1350):**
+  **Форма вызова [`sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1349):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
@@ -516,7 +516,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2205) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327) · [sljitLir.h:2223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2223) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
+  Источник: [sljitLir.h:2205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2205) · [LMX adapter: code.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1326) · [sljitLir.h:2223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2223) · [LMX adapter: code.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_62fad6277fa678c6).
 
@@ -524,11 +524,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1323)
+- [`code.jit\sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1322)
 
   Извлеките старший bit (обычно знаковый bit) из каждого элемента вектора.
 
-  **Форма вызова [`sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1323):**
+  **Форма вызова [`sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1322):**
 
   ```lm2
   code.jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
@@ -559,7 +559,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2317) · [LMX adapter: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311) · [sljitLir.h:2331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2331) · [LMX adapter: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311)
+  Источник: [sljitLir.h:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2317) · [LMX adapter: code.lm2:1310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1310) · [sljitLir.h:2331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2331) · [LMX adapter: code.lm2:1310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1310)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_df1a6fd74c14c05f).
 
@@ -580,11 +580,11 @@ SIMD обрабатывает несколько элементов регист
 | `shift_arg` | Число битов сдвига второго операнда в `sljit_emit_op2_shift`: складываются `src1` и `src2 << shift_arg`. |
 | `instruction`, `size` | Уже закодированная нативная инструкция и её длина в байтах для `emit_op_custom`. |
 
-- [`code.jit\sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1574)
+- [`code.jit\sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1573)
 
   Операция integer сравнения. В большинстве архитектур это реализовано как операция сравнения (sljit_emit_op2u с SLJIT_SUB), за которой следует sljit_emit_jump. Однако некоторые архитектуры (например, ARM64 или RISCV) могут дополнительно оптимизировать сгенерированный код. При необходимости рекомендуется использовать эту форму сравнения. type должен быть между SLJIT_EQUAL и SLJIT_SIG_LESS_EQUAL. type можно комбинировать (или редактировать) с SLJIT_32 или SLJIT_REWRITABLE_JUMP.
 
-  **Форма вызова [`sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1574):**
+  **Форма вызова [`sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1573):**
 
   ```lm2
   code.jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
@@ -599,7 +599,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitLir.c:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3572) · [sljitNativeLOONGARCH_64.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=ru#line-2907) · [sljitNativeMIPS_common.c:3611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=ru#line-3611) · [sljitNativeRISCV_common.c:3561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=ru#line-3561)
 
-  Источник: [sljitLir.h:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1866) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556) · [sljitLir.h:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1875) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
+  Источник: [sljitLir.h:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1866) · [LMX adapter: code.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1555) · [sljitLir.h:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1875) · [LMX adapter: code.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1555)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_bf11b4c3cd5e9b56).
 
@@ -607,11 +607,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1295)
+- [`code.jit\sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1294)
 
   sljit_emit_mem выдает инструкции для различных операций с memory:
 
-  **Форма вызова [`sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1295):**
+  **Форма вызова [`sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1294):**
 
   ```lm2
   code.jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
@@ -653,7 +653,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2051) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283) · [sljitLir.h:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2079) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
+  Источник: [sljitLir.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2051) · [LMX adapter: code.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1282) · [sljitLir.h:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2079) · [LMX adapter: code.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_ddc85f4a8ee2b31e).
 
@@ -661,11 +661,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1307)
+- [`code.jit\sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1306)
 
   Выполните одну загрузку или сохранение memory с помощью инструкции обновления. Если запрошенная форма инструкции не поддерживается CPU, она возвращает SLJIT_ERR_UNSUPPORTED вместо эмуляции инструкции. Это позволяет специализировать жесткие циклы на основе поддерживаемых форм инструкций (см. flag SLJIT_MEM_SUPP). Формы абсолютного адреса (SLJIT_MEM0) никогда не поддерживаются, а базовый (первый) регистр, указанный argument mem, не должен быть SLJIT_SP, а также должен отличаться от регистра, указанного argument reg.
 
-  **Форма вызова [`sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1307):**
+  **Форма вызова [`sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1306):**
 
   ```lm2
   code.jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
@@ -691,7 +691,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2083) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283) · [sljitLir.h:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2100) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
+  Источник: [sljitLir.h:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2083) · [LMX adapter: code.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1282) · [sljitLir.h:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2100) · [LMX adapter: code.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e53b20a91e5cd4b5).
 
@@ -699,11 +699,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L911)
+- [`code.jit\sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L910)
 
   flag: - (может уничтожить flag) Пропускать stack frame перед возвратом, если включена технология Intel Control-flow Enforcement (CET). Для других архитектур инструкции не выдаются.
 
-  **Форма вызова [`sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L911):**
+  **Форма вызова [`sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L910):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op0(input_compiler input_op)
@@ -741,7 +741,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1224) · [LMX adapter: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902) · [sljitLir.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1230) · [LMX adapter: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902)
+  Источник: [sljitLir.h:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1224) · [LMX adapter: code.lm2:901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-901) · [sljitLir.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1230) · [LMX adapter: code.lm2:901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-901)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_3d0c4359f8810532).
 
@@ -749,11 +749,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1533)
+- [`code.jit\sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1532)
 
   Следующие унарные операции поддерживаются с помощью sljit_emit_op2: - двоичное not: SLJIT_XOR с немедленным -1 в качестве src1 или src2 - отрицание: SLJIT_SUB с немедленным 0 в качестве src1
 
-  **Форма вызова [`sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1533):**
+  **Форма вызова [`sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1532):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
@@ -786,7 +786,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitNativeS390X.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=ru#line-2118) · [sljitLir.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1313) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
+  Источник: [sljitNativeS390X.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=ru#line-2118) · [sljitLir.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1313) · [LMX adapter: code.lm2:1504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1504)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e9f435b919df9c97).
 
@@ -794,11 +794,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1651)
+- [`code.jit\sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1650)
 
   flag: - (может уничтожить flag) Пусть bit_length будет длиной операции поворота: 32 или 64. Второй операнд всегда маскируется (bit_length - 1).
 
-  **Форма вызова [`sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1651):**
+  **Форма вызова [`sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1650):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -820,7 +820,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1394) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618) · [sljitLir.h:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1400) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
+  Источник: [sljitLir.h:1394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1394) · [LMX adapter: code.lm2:1617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1617) · [sljitLir.h:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1400) · [LMX adapter: code.lm2:1617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_cee8276803d6605e).
 
@@ -828,11 +828,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1613)
+- [`code.jit\sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1612)
 
   Выполняет операцию сложения, при которой второй argument сдвигается на значение.
 
-  **Форма вызова [`sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1613):**
+  **Форма вызова [`sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1612):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
@@ -863,7 +863,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1477) · [LMX adapter: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593) · [sljitLir.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1482) · [LMX adapter: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593)
+  Источник: [sljitLir.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1477) · [LMX adapter: code.lm2:1592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1592) · [sljitLir.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1482) · [LMX adapter: code.lm2:1592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1592)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_cd75c21c3dc411b2).
 
@@ -871,11 +871,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1677)
+- [`code.jit\sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1676)
 
   Выполните integer арифметическую операцию, затем ее результат сравнивается с нулем. В большинстве архитектур он реализуется как sljit_emit_op2, за которым следует sljit_emit_jump. Однако некоторые архитектуры (например: RISCV) могут дополнительно оптимизировать сгенерированный код. Рекомендуется использовать эту форму операции, когда это необходимо (например, для циклов со счетчиками).
 
-  **Форма вызова [`sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1677):**
+  **Форма вызова [`sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1676):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -893,7 +893,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitLir.c:3683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3683) · [sljitLir.c:3700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3700)
 
-  Источник: [sljitLir.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1897) · [LMX adapter: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655) · [sljitLir.h:1911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1911) · [LMX adapter: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655)
+  Источник: [sljitLir.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1897) · [LMX adapter: code.lm2:1654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1654) · [sljitLir.h:1911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1911) · [LMX adapter: code.lm2:1654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1654)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6544ad6fbf9e7e21).
 
@@ -901,11 +901,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1110)
+- [`code.jit\sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1109)
 
   Аналогично sljit_emit_fop2, за исключением того, что местом назначения всегда является регистр.
 
-  **Форма вызова [`sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1110):**
+  **Форма вызова [`sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1109):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
@@ -927,7 +927,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1419) · [LMX adapter: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094) · [sljitLir.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1420) · [LMX adapter: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094)
+  Источник: [sljitLir.h:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1419) · [LMX adapter: code.lm2:1093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1093) · [sljitLir.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1420) · [LMX adapter: code.lm2:1093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1093)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e65778ab4885b559).
 
@@ -935,11 +935,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1552)
+- [`code.jit\sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1551)
 
   function sljit_emit_op2u аналогична sljit_emit_op2, за исключением того, что результат отбрасывается.
 
-  **Форма вызова [`sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1552):**
+  **Форма вызова [`sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1551):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
@@ -961,7 +961,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1405) · [LMX adapter: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537) · [sljitLir.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1408) · [LMX adapter: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537)
+  Источник: [sljitLir.h:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1405) · [LMX adapter: code.lm2:1536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1536) · [sljitLir.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1408) · [LMX adapter: code.lm2:1536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1536)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_7c9af844d1b221d1).
 
@@ -969,11 +969,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1439)
+- [`code.jit\sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1438)
 
   Сохраните значение метки (см.: sljit_set_label / sljit_set_target) Flags: - (не изменяет flag)
 
-  **Форма вызова [`sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1439):**
+  **Форма вызова [`sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1438):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
@@ -995,7 +995,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2463) · [LMX adapter: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428) · [sljitLir.h:2465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2465) · [LMX adapter: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428)
+  Источник: [sljitLir.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2463) · [LMX adapter: code.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1427) · [sljitLir.h:2465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2465) · [LMX adapter: code.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1427)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b5375daf8329889f).
 
@@ -1003,11 +1003,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L883)
+- [`code.jit\sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L882)
 
   Любая инструкция может быть вставлена в stream команд с помощью sljit_emit_op_custom. Он имеет ту же цель, что и встроенная сборка. parameter size должен соответствовать размеру инструкции целевой архитектуры:
 
-  **Форма вызова [`sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L883):**
+  **Форма вызова [`sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L882):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
@@ -1040,7 +1040,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2529) · [LMX adapter: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872) · [sljitLir.h:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2540) · [LMX adapter: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872)
+  Источник: [sljitLir.h:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2529) · [LMX adapter: code.lm2:871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-871) · [sljitLir.h:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2540) · [LMX adapter: code.lm2:871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-871)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_bada82f2c1c0695b).
 
@@ -1048,11 +1048,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1424)
+- [`code.jit\sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1423)
 
   Копирует обратный адрес в dst. Адрес возврата — это адрес, по которому выполнение продолжается после возврата вызванной function (см.: sljit_emit_return / sljit_emit_return_void). Flags: — (не изменяет flag)
 
-  **Форма вызова [`sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1424):**
+  **Форма вызова [`sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1423):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
@@ -1074,7 +1074,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1532) · [LMX adapter: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412) · [sljitLir.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1538) · [LMX adapter: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412)
+  Источник: [sljitLir.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1532) · [LMX adapter: code.lm2:1411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1411) · [sljitLir.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1538) · [LMX adapter: code.lm2:1411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1411)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_505ea03dc1f47d16).
 
@@ -1082,11 +1082,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1500)
+- [`code.jit\sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1499)
 
   Выполните операцию, используя условные flag в качестве второго argument. type всегда должен находиться в диапазоне от SLJIT_EQUAL до SLJIT_ORDERED_LESS_EQUAL. Значение, представленное type, равно 1, если условие, представленное type, выполнено, и 0 в противном случае.
 
-  **Форма вызова [`sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1500):**
+  **Форма вызова [`sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1499):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
@@ -1118,7 +1118,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1939) · [LMX adapter: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485) · [sljitLir.h:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1951) · [LMX adapter: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485)
+  Источник: [sljitLir.h:1939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1939) · [LMX adapter: code.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1484) · [sljitLir.h:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1951) · [LMX adapter: code.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_74952049f64c7b61).
 
@@ -1126,11 +1126,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1456)
+- [`code.jit\sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1455)
 
   Предварительная выборка значения, которое используется только один раз (и может быть впоследствии удалено).
 
-  **Форма вызова [`sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1456):**
+  **Форма вызова [`sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1455):**
 
   ```lm2
   code.jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
@@ -1163,7 +1163,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1518) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443) · [sljitLir.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1525) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
+  Источник: [sljitLir.h:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1518) · [LMX adapter: code.lm2:1442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1442) · [sljitLir.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1525) · [LMX adapter: code.lm2:1442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1442)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b018c06c5401ee25).
 
@@ -1171,11 +1171,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1407)
+- [`code.jit\sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1406)
 
   Выдайте команду условного выбора, которая перемещает src1 в dst_reg, если установлен условный flag, или src2_reg в dst_reg в противном случае. Условный flag должен быть установлен перед выполнением инструкции выбора, если не указан SLJIT_COMPARE_SELECT.
 
-  **Форма вызова [`sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1407):**
+  **Форма вызова [`sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1406):**
 
   ```lm2
   code.jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
@@ -1216,7 +1216,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1961) · [LMX adapter: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391) · [sljitLir.h:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1995) · [LMX adapter: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391)
+  Источник: [sljitLir.h:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1961) · [LMX adapter: code.lm2:1390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1390) · [sljitLir.h:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1995) · [LMX adapter: code.lm2:1390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1390)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_710286f6686cd228).
 
@@ -1224,11 +1224,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1130)
+- [`code.jit\sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1129)
 
   Операнд src3 содержит ненулевое значение. Улучшает сгенерированный код на определенных архитектурах, что обеспечивает небольшое повышение производительности.
 
-  **Форма вызова [`sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1130):**
+  **Форма вызова [`sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1129):**
 
   ```lm2
   code.jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
@@ -1250,7 +1250,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1459) · [LMX adapter: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115) · [sljitLir.h:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1464) · [LMX adapter: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115)
+  Источник: [sljitLir.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1459) · [LMX adapter: code.lm2:1114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1114) · [sljitLir.h:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1464) · [LMX adapter: code.lm2:1114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_32703b839d146144).
 
@@ -1269,11 +1269,11 @@ SIMD обрабатывает несколько элементов регист
 | `src`, `srcw`, `src1`, `src1w`, `src2`, `src2w`, `dst`, `dstw`, `mem`, `memw` | Пары `src/srcw`, `dst/dstw` и аналогичные задают регистр, адрес памяти либо непосредственное значение. Дополнительное слово хранит значение или смещение; назначение выбирается среди допустимых для инструкции регистров и адресов. |
 | `freg`, `dst_freg`, `src2_freg`, `reg` | Вещественные регистры и целочисленный регистр для копирования представления; `dst_freg` получает результат. В загрузке/записи направление выбирается флагами операции. |
 
-- [`code.jit\sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1588)
+- [`code.jit\sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1587)
 
   Операция сравнения с плавающей запятой. В большинстве архитектур это реализовано как операция SLJIT_CMP_F32/64  (установка соответствующих flag), за которой следует sljit_emit_jump. Однако некоторые архитектуры (например: MIPS) могут дополнительно оптимизировать сгенерированный код. При необходимости рекомендуется использовать эту форму сравнения. type должен быть между SLJIT_F_EQUAL и SLJIT_ORDERED_LESS_EQUAL. type можно комбинировать (или редактировать) с SLJIT_32 или SLJIT_REWRITABLE_JUMP.
 
-  **Форма вызова [`sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1588):**
+  **Форма вызова [`sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1587):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
@@ -1289,7 +1289,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3665)
 
-  Источник: [sljitLir.h:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1879) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556) · [sljitLir.h:1889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1889) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
+  Источник: [sljitLir.h:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1879) · [LMX adapter: code.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1555) · [sljitLir.h:1889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1889) · [LMX adapter: code.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1555)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e0c4f88879c156c9).
 
@@ -1297,11 +1297,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1069)
+- [`code.jit\sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1068)
 
   Специальное копирование данных, включающее регистры с плавающей запятой.
 
-  **Форма вызова [`sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1069):**
+  **Форма вызова [`sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1068):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
@@ -1352,7 +1352,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1656) · [LMX adapter: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059) · [sljitLir.h:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1662) · [LMX adapter: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059)
+  Источник: [sljitLir.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1656) · [LMX adapter: code.lm2:1058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1058) · [sljitLir.h:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1662) · [LMX adapter: code.lm2:1058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1058)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_57c4dfc0095f6ae5).
 
@@ -1360,11 +1360,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1269)
+- [`code.jit\sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1268)
 
   То же, что sljit_emit_mem, за исключением следующего:
 
-  **Форма вызова [`sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1269):**
+  **Форма вызова [`sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1268):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
@@ -1393,7 +1393,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2104) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257) · [sljitLir.h:2116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2116) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
+  Источник: [sljitLir.h:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2104) · [LMX adapter: code.lm2:1256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1256) · [sljitLir.h:2116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2116) · [LMX adapter: code.lm2:1256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1256)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_12710799cc4f94d4).
 
@@ -1401,11 +1401,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1279)
+- [`code.jit\sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1278)
 
   То же, что sljit_emit_mem_update, за исключением следующего:
 
-  **Форма вызова [`sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1279):**
+  **Форма вызова [`sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1278):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
@@ -1422,7 +1422,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitLir.c:3760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3760) · [sljitNativeARM_64.c:2909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=ru#line-2909) · [sljitNativePPC_common.c:3271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-3271)
 
-  Источник: [sljitLir.h:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2120) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257) · [sljitLir.h:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2130) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
+  Источник: [sljitLir.h:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2120) · [LMX adapter: code.lm2:1256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1256) · [sljitLir.h:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2130) · [LMX adapter: code.lm2:1256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1256)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_58369f4d532d513e).
 
@@ -1430,11 +1430,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1520)
+- [`code.jit\sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1519)
 
   flag: - (может уничтожить flag)
 
-  **Форма вызова [`sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1520):**
+  **Форма вызова [`sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1519):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
@@ -1456,7 +1456,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1578) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505) · [sljitLir.h:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1582) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
+  Источник: [sljitLir.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1578) · [LMX adapter: code.lm2:1504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1504) · [sljitLir.h:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1582) · [LMX adapter: code.lm2:1504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1504)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_83b455229edfb9da).
 
@@ -1464,11 +1464,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1637)
+- [`code.jit\sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1636)
 
   flag: - (может уничтожить flag)
 
-  **Форма вызова [`sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1637):**
+  **Форма вызова [`sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1636):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -1490,7 +1490,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1598) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618) · [sljitLir.h:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1602) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
+  Источник: [sljitLir.h:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1598) · [LMX adapter: code.lm2:1617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1617) · [sljitLir.h:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1602) · [LMX adapter: code.lm2:1617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b340ec0317bbb8ec).
 
@@ -1498,11 +1498,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1090)
+- [`code.jit\sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1089)
 
   Аналогично sljit_emit_fop2, за исключением того, что местом назначения всегда является регистр.
 
-  **Форма вызова [`sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1090):**
+  **Форма вызова [`sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1089):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
@@ -1510,7 +1510,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitLir.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3552) · [sljitNativeLOONGARCH_64.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=ru#line-2650) · [sljitNativeS390X.c:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=ru#line-3590) · [sljitNativeX86_common.c:3525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=ru#line-3525)
 
-  Источник: [sljitLir.h:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1614) · [LMX adapter: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074) · [sljitLir.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1615) · [LMX adapter: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074)
+  Источник: [sljitLir.h:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1614) · [LMX adapter: code.lm2:1073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1073) · [sljitLir.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1615) · [LMX adapter: code.lm2:1073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1073)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b9f62ba062960d38).
 
@@ -1518,11 +1518,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1387)
+- [`code.jit\sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1386)
 
   Выдайте команду условного выбора с плавающей запятой, которая перемещает src1 в dst_reg, если установлен условный flag, или src2_reg в dst_reg в противном случае. Условный flag должен быть установлен перед выполнением инструкции выбора.
 
-  **Форма вызова [`sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1387):**
+  **Форма вызова [`sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1386):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
@@ -1555,7 +1555,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2000) · [LMX adapter: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371) · [sljitLir.h:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2015) · [LMX adapter: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371)
+  Источник: [sljitLir.h:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2000) · [LMX adapter: code.lm2:1370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1370) · [sljitLir.h:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2015) · [LMX adapter: code.lm2:1370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1370)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_731e65a0d6314bfa).
 
@@ -1579,17 +1579,17 @@ SIMD обрабатывает несколько элементов регист
 | `addr`, `new_target`, `executable_offset` | Адрес изменяемого перехода, новый адрес цели и смещение исполняемого отображения относительно доступного для записи. |
 | `arg_types` | Сигнатура вызова: тип результата и типы аргументов, закодированные через `SLJIT_ARGS*`. |
 
-- [`code.jit\sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L1984)
+- [`code.jit\sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L1983)
 
-  **Форма вызова [`sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L1984):**
+  **Форма вызова [`sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L1983):**
 
   ```lm2
   code.jit\sljit\sljit_get_first_jump(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [LMX adapter: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
+  **Реализация в заголовке:** [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [LMX adapter: code.lm2:1978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1978)
 
-  Источник: [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [LMX adapter: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
+  Источник: [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [LMX adapter: code.lm2:1978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1978)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_5a839b5f4ebd55b6).
 
@@ -1597,19 +1597,19 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L1996)
+- [`code.jit\sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L1995)
 
   function перечисления меток/переходов/констант. Элементы в каждой группе нумеруются в порядке создания. Сериализация/десериализация сохраняет этот порядок для каждой группы. Например, пятая метка после десериализации относится к тому же местоположению машинного кода, что и пятая метка до сериализации.
 
-  **Форма вызова [`sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L1996):**
+  **Форма вызова [`sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L1995):**
 
   ```lm2
   code.jit\sljit\sljit_get_first_label(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
+  **Реализация в заголовке:** [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [LMX adapter: code.lm2:1987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1987)
 
-  Источник: [sljitLir.h:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2572) · [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988) · [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
+  Источник: [sljitLir.h:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2572) · [LMX adapter: code.lm2:1987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1987) · [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [LMX adapter: code.lm2:1987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1987)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_d095412b00b097f6).
 
@@ -1617,19 +1617,19 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2106)
+- [`code.jit\sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2105)
 
   Возвращает address инструкций перехода и константы после вызова sljit_generate_code и до освобождения compiler с помощью sljit_free_compiler. Рекомендуется сохранить эти address в другом месте до вызова sljit_free_compiler.
 
-  **Форма вызова [`sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2106):**
+  **Форма вызова [`sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2105):**
 
   ```lm2
   code.jit\sljit\sljit_get_jump_addr(input_jump)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
+  **Реализация в заголовке:** [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [LMX adapter: code.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2097)
 
-  Источник: [sljitLir.h:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2483) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098) · [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
+  Источник: [sljitLir.h:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2483) · [LMX adapter: code.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2097) · [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [LMX adapter: code.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2097)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_aee8914cb283a0d3).
 
@@ -1637,17 +1637,17 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2142)
+- [`code.jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2141)
 
-  **Форма вызова [`sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2142):**
+  **Форма вызова [`sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2141):**
 
   ```lm2
   code.jit\sljit\sljit_get_label_abs_addr(input_label)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137) · [sljitLir.h:2480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2480) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
+  **Реализация в заголовке — варианты исходников:** [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2136) · [sljitLir.h:2480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2480) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2136)
 
-  Источник: [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
+  Источник: [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_0f1a0192338594a0).
 
@@ -1655,11 +1655,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2149)
+- [`code.jit\sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2148)
 
   Возвращает address метки после вызова sljit_generate_code и до освобождения compiler с помощью sljit_free_compiler. Рекомендуется сохранить эти address в другом месте до вызова sljit_free_compiler.
 
-  **Форма вызова [`sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2149):**
+  **Форма вызова [`sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2148):**
 
   ```lm2
   code.jit\sljit\sljit_get_label_addr(input_label)
@@ -1672,9 +1672,9 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  **Реализация в заголовке:** [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
+  **Реализация в заголовке:** [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2136)
 
-  Источник: [sljitLir.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2468) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137) · [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
+  Источник: [sljitLir.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2468) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2136) · [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [LMX adapter: code.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_1d168eeab7ab7dd9).
 
@@ -1682,11 +1682,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2133)
+- [`code.jit\sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2132)
 
   Каждой метке присваивается номер, начинающийся с 0, который представляет index ее создания. Первая метка, созданная compiler, имеет index 0, вторая — index 1, третья — index 2 и так далее. Возвращаемое значение не указано после вызова sljit_generate_code().
 
-  **Форма вызова [`sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2133):**
+  **Форма вызова [`sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2132):**
 
   ```lm2
   code.jit\sljit\sljit_get_label_index(input_label)
@@ -1701,7 +1701,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitSerialize.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-30)
 
-  Источник: [sljitLir.h:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2585) · [LMX adapter: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125) · [sljitLir.h:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2594) · [LMX adapter: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125)
+  Источник: [sljitLir.h:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2585) · [LMX adapter: code.lm2:2124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2124) · [sljitLir.h:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2594) · [LMX adapter: code.lm2:2124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2124)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_3e1db3cf0361fb88).
 
@@ -1709,17 +1709,17 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2063)
+- [`code.jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2062)
 
-  **Форма вызова [`sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2063):**
+  **Форма вызова [`sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2062):**
 
   ```lm2
   code.jit\sljit\sljit_get_next_jump(input_jump)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [LMX adapter: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
+  **Реализация в заголовке:** [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [LMX adapter: code.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2057)
 
-  Источник: [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [LMX adapter: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
+  Источник: [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [LMX adapter: code.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2057)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2f7cc0cfca1c0862).
 
@@ -1727,17 +1727,17 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2121)
+- [`code.jit\sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2120)
 
-  **Форма вызова [`sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2121):**
+  **Форма вызова [`sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2120):**
 
   ```lm2
   code.jit\sljit\sljit_get_next_label(input_label)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [LMX adapter: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
+  **Реализация в заголовке:** [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [LMX adapter: code.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2115)
 
-  Источник: [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [LMX adapter: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
+  Источник: [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [LMX adapter: code.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_0f5e97140ac38178).
 
@@ -1745,17 +1745,17 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2094)
+- [`code.jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2093)
 
-  **Форма вызова [`sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2094):**
+  **Форма вызова [`sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2093):**
 
   ```lm2
   code.jit\sljit\sljit_jump_get_label(input_jump)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [LMX adapter: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
+  **Реализация в заголовке:** [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [LMX adapter: code.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2088)
 
-  Источник: [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [LMX adapter: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
+  Источник: [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [LMX adapter: code.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2088)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_20f5537baa7c3a08).
 
@@ -1763,17 +1763,17 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2111)
+- [`code.jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2110)
 
-  **Форма вызова [`sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2111):**
+  **Форма вызова [`sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2110):**
 
   ```lm2
   code.jit\sljit\sljit_jump_get_target(input_jump)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
+  **Реализация в заголовке:** [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [LMX adapter: code.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2097)
 
-  Источник: [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
+  Источник: [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [LMX adapter: code.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2097)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b4def31a1a0d27b6).
 
@@ -1781,11 +1781,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2075)
+- [`code.jit\sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2074)
 
   function sljit_jump_has_label() и sljit_jump_has_target() возвращают ненулевое значение, если для перехода установлена метка или цель соответственно. Оба могут вернуться с нулевым значением. Две другие function возвращают значение, присвоенное переходу.
 
-  **Форма вызова [`sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2075):**
+  **Форма вызова [`sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2074):**
 
   ```lm2
   code.jit\sljit\sljit_jump_has_label(input_jump)
@@ -1793,7 +1793,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitSerialize.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-35)
 
-  Источник: [sljitLir.h:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2596) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067) · [sljitLir.h:2600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2600) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
+  Источник: [sljitLir.h:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2596) · [LMX adapter: code.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2066) · [sljitLir.h:2600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2600) · [LMX adapter: code.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2066)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2fd3eb74e4e623bc).
 
@@ -1801,9 +1801,9 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2080)
+- [`code.jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2079)
 
-  **Форма вызова [`sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2080):**
+  **Форма вызова [`sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2079):**
 
   ```lm2
   code.jit\sljit\sljit_jump_has_target(input_jump)
@@ -1811,7 +1811,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitSerialize.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-40)
 
-  Источник: [sljitLir.h:2602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2602) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
+  Источник: [sljitLir.h:2602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2602) · [LMX adapter: code.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2066)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_32cc30e5e6f91921).
 
@@ -1819,11 +1819,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1835)
+- [`code.jit\sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1834)
 
   Для выполнения динамических модификаций кода требуются только адрес и исполняемое offset. См. function sljit_get_executable_offset.
 
-  **Форма вызова [`sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1835):**
+  **Форма вызова [`sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1834):**
 
   ```lm2
   code.jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
@@ -1848,7 +1848,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2490) · [LMX adapter: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824) · [sljitLir.h:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2492) · [LMX adapter: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824)
+  Источник: [sljitLir.h:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2490) · [LMX adapter: code.lm2:1823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1823) · [sljitLir.h:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2492) · [LMX adapter: code.lm2:1823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_47e5e6375a190554).
 
@@ -1856,11 +1856,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1744)
+- [`code.jit\sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1743)
 
   Установите пункт назначения перехода на эту метку.
 
-  **Форма вызова [`sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1744):**
+  **Форма вызова [`sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1743):**
 
   ```lm2
   code.jit\sljit\sljit_set_label(input_jump input_label)
@@ -1868,7 +1868,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-631)
 
-  Источник: [sljitLir.h:1916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1916) · [LMX adapter: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736) · [sljitLir.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1917) · [LMX adapter: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736)
+  Источник: [sljitLir.h:1916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1916) · [LMX adapter: code.lm2:1735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1735) · [sljitLir.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1917) · [LMX adapter: code.lm2:1735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1735)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_4c91f95f854e2630).
 
@@ -1876,11 +1876,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1037)
+- [`code.jit\sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1036)
 
   Вызов function, совместимой с compiler C (ABI). type должен быть SLJIT_CALL или SLJIT_CALL_REG_ARG. type можно комбинировать (или редактировать) с SLJIT_REWRITABLE_JUMP и/или SLJIT_CALL_RETURN arg_types , можно указать с помощью макроса SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) .
 
-  **Форма вызова [`sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1037):**
+  **Форма вызова [`sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1036):**
 
   ```lm2
   code.jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
@@ -1911,7 +1911,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1858) · [LMX adapter: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025) · [sljitLir.h:1864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1864) · [LMX adapter: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025)
+  Источник: [sljitLir.h:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1858) · [LMX adapter: code.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1024) · [sljitLir.h:1864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1864) · [LMX adapter: code.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1024)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6b9ddf9c8f47f674).
 
@@ -1919,11 +1919,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1253)
+- [`code.jit\sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1252)
 
   Вызов function, совместимой с compiler C (ABI). Прямая форма: установите src в SLJIT_IMM() и srcw в адрес Косвенная форма: любой другой допустимый type режима адресации должен быть SLJIT_CALL или SLJIT_CALL_REG_ARG. type можно комбинировать (или редактировать) с SLJIT_CALL_RETURN arg_types может быть указан с помощью макроса SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) .
 
-  **Форма вызова [`sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1253):**
+  **Форма вызова [`sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1252):**
 
   ```lm2
   code.jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
@@ -1954,7 +1954,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1929) · [LMX adapter: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237) · [sljitLir.h:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1937) · [LMX adapter: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237)
+  Источник: [sljitLir.h:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1929) · [LMX adapter: code.lm2:1236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1236) · [sljitLir.h:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1937) · [LMX adapter: code.lm2:1236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_49bae83f20a9a67e).
 
@@ -1962,11 +1962,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1480)
+- [`code.jit\sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1479)
 
   Выполните непрямой прыжок или быстрый вызов. Прямая форма: установите для src значение SLJIT_IMM() и для srcw адрес. Косвенная форма: любой другой допустимый type режима адресации должен находиться между SLJIT_JUMP и SLJIT_FAST_CALL.
 
-  **Форма вызова [`sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1480):**
+  **Форма вызова [`sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1479):**
 
   ```lm2
   code.jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
@@ -1995,7 +1995,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1921) · [LMX adapter: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468) · [sljitLir.h:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1927) · [LMX adapter: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468)
+  Источник: [sljitLir.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1921) · [LMX adapter: code.lm2:1467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1467) · [sljitLir.h:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1927) · [LMX adapter: code.lm2:1467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1467)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_749a507ea3af7d07).
 
@@ -2003,11 +2003,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L939)
+- [`code.jit\sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L938)
 
   Выдать команду перехода. Пункт назначения не задан, только type прыжка. type должен быть между SLJIT_JUMP и SLJIT_FAST_CALL. type можно комбинировать (или редактировать) с SLJIT_REWRITABLE_JUMP.
 
-  **Форма вызова [`sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L939):**
+  **Форма вызова [`sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L938):**
 
   ```lm2
   code.jit\sljit\sljit_emit_jump(input_compiler input_type)
@@ -2036,7 +2036,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1851) · [LMX adapter: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930) · [sljitLir.h:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1856) · [LMX adapter: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930)
+  Источник: [sljitLir.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1851) · [LMX adapter: code.lm2:929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-929) · [sljitLir.h:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1856) · [LMX adapter: code.lm2:929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-929)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_13cfe4257a58a99d).
 
@@ -2044,11 +2044,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1966)
+- [`code.jit\sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1965)
 
   Создает метку, которая может быть целью инструкций перехода / mov_addr.
 
-  **Форма вызова [`sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1966):**
+  **Форма вызова [`sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1965):**
 
   ```lm2
   code.jit\sljit\sljit_emit_label(input_compiler)
@@ -2082,7 +2082,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1667) · [LMX adapter: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960) · [sljitLir.h:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1669) · [LMX adapter: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960)
+  Источник: [sljitLir.h:1667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1667) · [LMX adapter: code.lm2:1959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1959) · [sljitLir.h:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1669) · [LMX adapter: code.lm2:1959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_d88ccb833f6ff19b).
 
@@ -2090,9 +2090,9 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1464)
+- [`code.jit\sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1463)
 
-  **Форма вызова [`sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1464):**
+  **Форма вызова [`sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1463):**
 
   ```lm2
   code.jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
@@ -2100,7 +2100,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:3533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3533)
 
-  Источник: [sljitLir.h:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-967) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
+  Источник: [sljitLir.h:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-967) · [LMX adapter: code.lm2:1442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1442)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_27c67c56ff6514d4).
 
@@ -2108,11 +2108,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1713)
+- [`code.jit\sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1712)
 
   Восстанавливает сохраненные регистры и освобождает область stack, затем выполнение продолжается с адреса, указанного исходным операндом. Эта операция аналогична sljit_emit_return, но игнорирует обратный адрес. Код, в котором продолжается выполнение, должен использовать тот же context, что и вызывающая function (см. sljit_set_context). Значение слова (pointer) можно передать в регистр SLJIT_RETURN_REG. Эту function можно использовать для перехода к обработчикам исключений.
 
-  **Форма вызова [`sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1713):**
+  **Форма вызова [`sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1712):**
 
   ```lm2
   code.jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
@@ -2135,7 +2135,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-970) · [LMX adapter: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700) · [sljitLir.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-978) · [LMX adapter: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700)
+  Источник: [sljitLir.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-970) · [LMX adapter: code.lm2:1699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1699) · [sljitLir.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-978) · [LMX adapter: code.lm2:1699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1699)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_37a2c9f6df6f1bf7).
 
@@ -2143,11 +2143,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1923)
+- [`code.jit\sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1922)
 
   Вернитесь к вызывающей function. function sljit_emit_return_void не возвращает никакого значения. function sljit_emit_return возвращает одно значение, загруженное из исходного операнда. Операция загрузки может быть между SLJIT_MOV и SLJIT_MOV_P (см. sljit_emit_op1) и SLJIT_MOV_F32/SLJIT_MOV_F64 ( (см. sljit_emit_fop1) в зависимости от return value, указанного sljit_emit_enter/sljit_set_context..
 
-  **Форма вызова [`sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1923):**
+  **Форма вызова [`sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1922):**
 
   ```lm2
   code.jit\sljit\sljit_emit_return_void(input_compiler)
@@ -2170,7 +2170,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-958) · [LMX adapter: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914) · [sljitLir.h:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-965) · [LMX adapter: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914)
+  Источник: [sljitLir.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-958) · [LMX adapter: code.lm2:1913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1913) · [sljitLir.h:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-965) · [LMX adapter: code.lm2:1913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1913)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_f57e898c45e43f9c).
 
@@ -2193,11 +2193,11 @@ SIMD обрабатывает несколько элементов регист
 | `stack`, `start_size`, `max_size`, `new_start`, `extra_allocation`, `allocator_data` | Стек SLJIT, начальный/предельный размеры и резерв в байтах, новая начальная граница при resize; `allocator_data` передаётся выделителю. |
 | `func_ptr`, `context`, `func` | `set_function_context` заполняет `context` по адресу `addr` и функции `func`; `func_ptr`, если передан, получает адрес этого описания. |
 
-- [`code.jit\sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1819)
+- [`code.jit\sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1818)
 
   Выделяет новый stack. Возвращает NULL в случае неудачи.
 
-  **Форма вызова [`sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1819):**
+  **Форма вызова [`sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1818):**
 
   ```lm2
   code.jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
@@ -2214,7 +2214,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitUtils.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-190) · [sljitUtils.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-267)
 
-  Источник: [sljitLir.h:2714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2714) · [LMX adapter: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809) · [sljitLir.h:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2716) · [LMX adapter: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809)
+  Источник: [sljitLir.h:2714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2714) · [LMX adapter: code.lm2:1808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1808) · [sljitLir.h:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2716) · [LMX adapter: code.lm2:1808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_c0d0ccc561e36951).
 
@@ -2222,9 +2222,9 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1769)
+- [`code.jit\sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1768)
 
-  **Форма вызова [`sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1769):**
+  **Форма вызова [`sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1768):**
 
   ```lm2
   code.jit\sljit\sljit_free_stack(input_stack input_allocator_data)
@@ -2232,7 +2232,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitUtils.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-220) · [sljitUtils.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-245) · [sljitUtils.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-255)
 
-  Источник: [sljitLir.h:2717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2717) · [LMX adapter: code.lm2:1762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1762)
+  Источник: [sljitLir.h:2717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2717) · [LMX adapter: code.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1761)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_4f0fb179182bcbb8).
 
@@ -2240,17 +2240,17 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2053)
+- [`code.jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2052)
 
-  **Форма вызова [`sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2053):**
+  **Форма вызова [`sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2052):**
 
   ```lm2
   code.jit\sljit\sljit_get_const_addr(input_const_)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [LMX adapter: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
+  **Реализация в заголовке:** [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [LMX adapter: code.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2046)
 
-  Источник: [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [LMX adapter: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
+  Источник: [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [LMX adapter: code.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2046)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_15d73ba7aaf58862).
 
@@ -2258,17 +2258,17 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L1975)
+- [`code.jit\sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L1974)
 
-  **Форма вызова [`sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L1975):**
+  **Форма вызова [`sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L1974):**
 
   ```lm2
   code.jit\sljit\sljit_get_first_const(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [LMX adapter: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
+  **Реализация в заголовке:** [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [LMX adapter: code.lm2:1969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1969)
 
-  Источник: [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [LMX adapter: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
+  Источник: [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [LMX adapter: code.lm2:1969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1969)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_46300508dc8ab139).
 
@@ -2276,11 +2276,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1731)
+- [`code.jit\sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1730)
 
   Копирует базовый адрес SLJIT_SP + offset в dst. offset может представлять начальный адрес значения в локальных данных (stack). offset не ограничено пределами локальных данных и может иметь любое значение. Например, если в stack хранится array byte со offset 0x40, а R0 содержит offset элемента array плюс 0x120, этот элемент можно изменить двумя инструкциями SLJIT:
 
-  **Форма вызова [`sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1731):**
+  **Форма вызова [`sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1730):**
 
   ```lm2
   code.jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
@@ -2297,7 +2297,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitLir.c:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3893) · [sljitNativeARM_64.c:3669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=ru#line-3669) · [sljitNativeX86_common.c:5225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=ru#line-5225)
 
-  Источник: [sljitLir.h:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2427) · [LMX adapter: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718) · [sljitLir.h:2438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2438) · [LMX adapter: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718)
+  Источник: [sljitLir.h:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2427) · [LMX adapter: code.lm2:1717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1717) · [sljitLir.h:2438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2438) · [LMX adapter: code.lm2:1717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a59a49327611f990).
 
@@ -2305,17 +2305,17 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2043)
+- [`code.jit\sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2042)
 
-  **Форма вызова [`sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2043):**
+  **Форма вызова [`sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2042):**
 
   ```lm2
   code.jit\sljit\sljit_get_next_const(input_const_)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [LMX adapter: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
+  **Реализация в заголовке:** [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [LMX adapter: code.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2036)
 
-  Источник: [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [LMX adapter: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
+  Источник: [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [LMX adapter: code.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2036)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_15e35a565499d4c7).
 
@@ -2323,11 +2323,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2171)
+- [`code.jit\sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2170)
 
   Следующая function является вспомогательной для sljit_emit_op_custom. Он возвращает реальный index регистра машины ( >=0 ) всех регистров.
 
-  **Форма вызова [`sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2171):**
+  **Форма вызова [`sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2170):**
 
   ```lm2
   code.jit\sljit\sljit_get_register_index(input_type input_reg)
@@ -2365,7 +2365,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2512) · [LMX adapter: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163) · [sljitLir.h:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2527) · [LMX adapter: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163)
+  Источник: [sljitLir.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2512) · [LMX adapter: code.lm2:2162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2162) · [sljitLir.h:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2527) · [LMX adapter: code.lm2:2162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2162)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_c1043f8d4f46cc27).
 
@@ -2373,11 +2373,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1804)
+- [`code.jit\sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1803)
 
   Для кода операции должно быть установлено то же значение, которое было передано в sljit_emit_const.
 
-  **Форма вызова [`sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1804):**
+  **Форма вызова [`sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1803):**
 
   ```lm2
   code.jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
@@ -2399,7 +2399,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2493) · [LMX adapter: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792) · [sljitLir.h:2494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2494) · [LMX adapter: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792)
+  Источник: [sljitLir.h:2493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2493) · [LMX adapter: code.lm2:1791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1791) · [sljitLir.h:2494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2494) · [LMX adapter: code.lm2:1791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1791)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2cd05aab0b797262).
 
@@ -2407,11 +2407,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1196)
+- [`code.jit\sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1195)
 
   compiler SLJIT имеет текущий context (который содержит размер локального стекового пространства, количество используемых регистров и т. д.), который инициализируется sljit_emit_enter. Некоторым function (например, sljit_emit_return) требуется этот context, чтобы иметь возможность генерировать соответствующий код. Однако некоторые фрагменты кода (скомпилированные отдельно) могут не иметь нормальной точки входа, поэтому их context неизвестен compiler.
 
-  **Форма вызова [`sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1196):**
+  **Форма вызова [`sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1195):**
 
   ```lm2
   code.jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
@@ -2443,7 +2443,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-941) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168) · [sljitLir.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-954) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
+  Источник: [sljitLir.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-941) · [LMX adapter: code.lm2:1167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1167) · [sljitLir.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-954) · [LMX adapter: code.lm2:1167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_0e16c90d30ed64b3).
 
@@ -2451,11 +2451,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L824)
+- [`code.jit\sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L823)
 
   Заполните argument context, используя адрес и function. Если func_ptr равен NULL, он не будет установлен в адрес context. Если addr равен NULL, адрес function также берется из pointer function.
 
-  **Форма вызова [`sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L824):**
+  **Форма вызова [`sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L823):**
 
   ```lm2
   code.jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
@@ -2470,7 +2470,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitNativePPC_common.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-295)
 
-  Источник: [sljitNativePPC_common.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-270) · [sljitLir.h:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2768) · [LMX adapter: code.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-810)
+  Источник: [sljitNativePPC_common.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-270) · [sljitLir.h:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2768) · [LMX adapter: code.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_97843b57a7cf1127).
 
@@ -2478,11 +2478,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1757)
+- [`code.jit\sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1756)
 
   Установите адрес назначения перехода на эту метку.
 
-  **Форма вызова [`sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1757):**
+  **Форма вызова [`sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1756):**
 
   ```lm2
   code.jit\sljit\sljit_set_target(input_jump input_target)
@@ -2490,7 +2490,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-639)
 
-  Источник: [sljitLir.h:1918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1918) · [LMX adapter: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749) · [sljitLir.h:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1919) · [LMX adapter: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749)
+  Источник: [sljitLir.h:1918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1918) · [LMX adapter: code.lm2:1748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1748) · [sljitLir.h:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1919) · [LMX adapter: code.lm2:1748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_d811d6781fc64e0e).
 
@@ -2498,11 +2498,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1787)
+- [`code.jit\sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1786)
 
   Может использоваться для увеличения (расширения) или уменьшения (сжатия) области стековой memory. Новое начальное местоположение внутри области memory stack передается в argument new_start. Если операция прошла успешно, возвращаемое значение содержит начальное местоположение. Это значение также устанавливается в стартовом field object stack. В случае ошибки object stack не изменяется, и возвращается значение NULL. function всегда завершается с ошибкой, если new_start меньше min_start или больше конечных field object stack.
 
-  **Форма вызова [`sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1787):**
+  **Форма вызова [`sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1786):**
 
   ```lm2
   code.jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)
@@ -2544,7 +2544,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitUtils.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-227) · [sljitUtils.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-328)
 
-  Источник: [sljitLir.h:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2719) · [LMX adapter: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774) · [sljitLir.h:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2743) · [LMX adapter: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774)
+  Источник: [sljitLir.h:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2719) · [LMX adapter: code.lm2:1773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1773) · [sljitLir.h:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2743) · [LMX adapter: code.lm2:1773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1773)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_118ab28167165076).
 
@@ -2552,11 +2552,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1695)
+- [`code.jit\sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1694)
 
   Сохраните значение, которое можно изменить во время выполнения. Константой можно управлять с помощью sljit_get_const_addr и sljit_set_const.
 
-  **Форма вызова [`sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1695):**
+  **Форма вызова [`sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1694):**
 
   ```lm2
   code.jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
@@ -2590,7 +2590,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2440) · [LMX adapter: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682) · [sljitLir.h:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2450) · [LMX adapter: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682)
+  Источник: [sljitLir.h:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2440) · [LMX adapter: code.lm2:1681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1681) · [sljitLir.h:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2450) · [LMX adapter: code.lm2:1681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_f8269fd3ab88345d).
 
@@ -2598,11 +2598,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1181)
+- [`code.jit\sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1180)
 
   local_size должен быть >= 0 и <= SLJIT_MAX_LOCAL_SIZE.
 
-  **Форма вызова [`sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1181):**
+  **Форма вызова [`sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1180):**
 
   ```lm2
   code.jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
@@ -2625,7 +2625,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-934) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168) · [sljitLir.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-937) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
+  Источник: [sljitLir.h:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-934) · [LMX adapter: code.lm2:1167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1167) · [sljitLir.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-937) · [LMX adapter: code.lm2:1167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b9e11618c06dbbf5).
 
@@ -2633,11 +2633,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1006)
+- [`code.jit\sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1005)
 
   Устанавливает в регистр с плавающей запятой немедленное значение.
 
-  **Форма вызова [`sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1006):**
+  **Форма вызова [`sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1005):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
@@ -2660,7 +2660,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1620) · [LMX adapter: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996) · [sljitLir.h:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1622) · [LMX adapter: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996)
+  Источник: [sljitLir.h:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1620) · [LMX adapter: code.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-995) · [sljitLir.h:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1622) · [LMX adapter: code.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-995)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a9ad0efac3ae5827).
 
@@ -2668,9 +2668,9 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1020)
+- [`code.jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1019)
 
-  **Форма вызова [`sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1020):**
+  **Форма вызова [`sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1019):**
 
   ```lm2
   code.jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
@@ -2696,7 +2696,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1624) · [LMX adapter: code.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1011)
+  Источник: [sljitLir.h:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1624) · [LMX adapter: code.lm2:1010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6da5fc994adf04f6).
 
@@ -2717,11 +2717,11 @@ SIMD обрабатывает несколько элементов регист
 | `code`, `exec_allocator_data` | `generate_code` возвращает исполняемый код; `options` выбирает SLJIT_GENERATE_CODE_*. `exec_allocator_data` относится к allocator исполняемой памяти и передаётся также в free_code. |
 | `verbose` | Поток FILE для диагностического вывода; NULL отключает вывод. |
 
-- [`code.jit\sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L926)
+- [`code.jit\sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L925)
 
   Выделите небольшой объем memory.
 
-  **Форма вызова [`sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L926):**
+  **Форма вызова [`sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L925):**
 
   ```lm2
   code.jit\sljit\sljit_alloc_memory(input_compiler input_size)
@@ -2736,7 +2736,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-715)
 
-  Источник: [sljitLir.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-690) · [LMX adapter: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915) · [sljitLir.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-699) · [LMX adapter: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915)
+  Источник: [sljitLir.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-690) · [LMX adapter: code.lm2:914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-914) · [sljitLir.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-699) · [LMX adapter: code.lm2:914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-914)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e89b0a52ecf8cbb8).
 
@@ -2744,19 +2744,19 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1951)
+- [`code.jit\sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1950)
 
   Возвращает данные allocator, переданные в sljit_create_compiler.
 
-  **Форма вызова [`sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1951):**
+  **Форма вызова [`sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1950):**
 
   ```lm2
   code.jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
+  **Реализация в заголовке:** [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [LMX adapter: code.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1944)
 
-  Источник: [sljitLir.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-701) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945) · [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
+  Источник: [sljitLir.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-701) · [LMX adapter: code.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1944) · [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [LMX adapter: code.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1944)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_fe7cf6c412eca20e).
 
@@ -2764,17 +2764,17 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1956)
+- [`code.jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1955)
 
-  **Форма вызова [`sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1956):**
+  **Форма вызова [`sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1955):**
 
   ```lm2
   code.jit\sljit\sljit_compiler_get_user_data(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
+  **Реализация в заголовке:** [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [LMX adapter: code.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1944)
 
-  Источник: [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
+  Источник: [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [LMX adapter: code.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1944)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b1e07e9c1248f388).
 
@@ -2782,19 +2782,19 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L854)
+- [`code.jit\sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L853)
 
   Устанавливает/получает пользовательские данные для compiler.
 
-  **Форма вызова [`sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L854):**
+  **Форма вызова [`sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L853):**
 
   ```lm2
   code.jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
+  **Реализация в заголовке:** [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [LMX adapter: code.lm2:846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-846)
 
-  Источник: [sljitLir.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-703) · [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847) · [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
+  Источник: [sljitLir.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-703) · [LMX adapter: code.lm2:846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-846) · [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [LMX adapter: code.lm2:846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-846)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_48c07dc146d75ffa).
 
@@ -2802,11 +2802,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L867)
+- [`code.jit\sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L866)
 
   Передача NULL отключает подробную информацию.
 
-  **Форма вызова [`sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L867):**
+  **Форма вызова [`sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L866):**
 
   ```lm2
   code.jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
@@ -2814,7 +2814,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-1168)
 
-  Источник: [sljitLir.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-708) · [LMX adapter: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859) · [sljitLir.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-709) · [LMX adapter: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859)
+  Источник: [sljitLir.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-708) · [LMX adapter: code.lm2:858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-858) · [sljitLir.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-709) · [LMX adapter: code.lm2:858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-858)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_06b5b0ec035a99da).
 
@@ -2822,11 +2822,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1898)
+- [`code.jit\sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1897)
 
   Создает compiler SLJIT. allocator_data требуется некоторым специальным менеджерам memory. Этот pointer передается макросам SLJIT_MALLOC и SLJIT_FREE. Большинство allocator (в том числе и по умолчанию) игнорируют это значение, и рекомендуется передавать NULL в качестве фиктивного значения для allocator_data.
 
-  **Форма вызова [`sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1898):**
+  **Форма вызова [`sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1897):**
 
   ```lm2
   code.jit\sljit\sljit_create_compiler(input_allocator_data)
@@ -2841,7 +2841,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-486)
 
-  Источник: [sljitLir.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-663) · [LMX adapter: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890) · [sljitLir.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-670) · [LMX adapter: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890)
+  Источник: [sljitLir.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-663) · [LMX adapter: code.lm2:1889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1889) · [sljitLir.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-670) · [LMX adapter: code.lm2:1889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1889)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a4af95035a7ed909).
 
@@ -2863,17 +2863,17 @@ SIMD обрабатывает несколько элементов регист
       return: int
       run:
           compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
-          Standard\assert(compiler != 0)
-          Standard\assert(code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative.SLJIT_SUCCESS())
-          Standard\assert(code.jit\sljit\sljit_emit_op2(compiler SljitNative.SLJIT_ADD() SljitNative.SLJIT_R0() 0 SljitNative.SLJIT_S0() 0 SljitNative.SLJIT_S1() 0) = SljitNative.SLJIT_SUCCESS())
-          Standard\assert(code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0) = SljitNative.SLJIT_SUCCESS())
+          standard.assert(compiler != 0)
+          standard.assert(code.jit\sljit\sljit_emit_enter(compiler 0 base_sljit.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = base_sljit.SLJIT_SUCCESS())
+          standard.assert(code.jit\sljit\sljit_emit_op2(compiler base_sljit.SLJIT_ADD() base_sljit.SLJIT_R0() 0 base_sljit.SLJIT_S0() 0 base_sljit.SLJIT_S1() 0) = base_sljit.SLJIT_SUCCESS())
+          standard.assert(code.jit\sljit\sljit_emit_return(compiler base_sljit.SLJIT_MOV() base_sljit.SLJIT_R0() 0) = base_sljit.SLJIT_SUCCESS())
           machineCode :@ code.jit\sljit\sljit_generate_code(compiler 0 0)
-          Standard\assert(machineCode != 0)
+          standard.assert(machineCode != 0)
           code.jit\sljit\sljit_free_compiler(compiler)
-          Standard\assert(SljitNative.callSum(machineCode 20 22) = 42)
-          Standard\assert(SljitNative.callSum(machineCode, -3, 4) = 1)
+          standard.assert(base_sljit.callSum(machineCode 20 22) = 42)
+          standard.assert(base_sljit.callSum(machineCode, -3, 4) = 1)
           code.jit\sljit\sljit_free_code(machineCode 0)
-          Standard\puts("JIT sums: 20 + 22 = 42; -3 + 4 = 1")
+          standard.puts("JIT sums: 20 + 22 = 42; -3 + 4 = 1")
           return: 0
   ```
 
@@ -2881,11 +2881,11 @@ SIMD обрабатывает несколько элементов регист
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sljit_sum.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sljit_sum.lm3&lang=ru&ref=main#line-1)
 
-- [`code.jit\sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L842)
+- [`code.jit\sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L841)
 
   Создайте новый instance compiler из buffer, созданного sljit_serialize_compiler(). Если операция прошла успешно, возвращается новый instance compiler. В противном случае возвращаемое значение — NULL.
 
-  **Форма вызова [`sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L842):**
+  **Форма вызова [`sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L841):**
 
   ```lm2
   code.jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
@@ -2908,7 +2908,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitSerialize.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-323)
 
-  Источник: [sljitLir.h:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2637) · [LMX adapter: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829) · [sljitLir.h:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2661) · [LMX adapter: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829)
+  Источник: [sljitLir.h:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2637) · [LMX adapter: code.lm2:828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-828) · [sljitLir.h:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2661) · [LMX adapter: code.lm2:828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-828)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_872a5a2a475c00bb).
 
@@ -2916,11 +2916,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1909)
+- [`code.jit\sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1908)
 
   Бесплатный исполняемый код.
 
-  **Форма вызова [`sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1909):**
+  **Форма вызова [`sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1908):**
 
   ```lm2
   code.jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
@@ -2928,7 +2928,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-624)
 
-  Источник: [sljitLir.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-733) · [LMX adapter: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902) · [sljitLir.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-735) · [LMX adapter: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902)
+  Источник: [sljitLir.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-733) · [LMX adapter: code.lm2:1901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1901) · [sljitLir.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-735) · [LMX adapter: code.lm2:1901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1901)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_9501204662de9933).
 
@@ -2936,11 +2936,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1933)
+- [`code.jit\sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1932)
 
   Освобождает все, кроме скомпилированного машинного кода.
 
-  **Форма вызова [`sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1933):**
+  **Форма вызова [`sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1932):**
 
   ```lm2
   code.jit\sljit\sljit_free_compiler(input_compiler)
@@ -2948,7 +2948,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-591)
 
-  Источник: [sljitLir.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-672) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927) · [sljitLir.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-673) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
+  Источник: [sljitLir.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-672) · [LMX adapter: code.lm2:1926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1926) · [sljitLir.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-673) · [LMX adapter: code.lm2:1926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1926)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_7dfaf473734e3b73).
 
@@ -2956,11 +2956,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1875)
+- [`code.jit\sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1874)
 
   Свободная неиспользуемая исполняемая memory. allocator сохраняет некоторую свободную memory, чтобы уменьшить количество выделений memory для исполняемых файлов OS. Это повышает производительность, поскольку такие вызовы являются дорогостоящими. Однако иногда желательно освободить все неиспользуемые области memory, например. до завершения работы приложения.
 
-  **Форма вызова [`sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1875):**
+  **Форма вызова [`sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1874):**
 
   ```lm2
   code.jit\sljit\sljit_free_unused_memory_exec()
@@ -2968,7 +2968,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitExecAllocatorCore.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitExecAllocatorCore.c&lang=ru#line-297) · [sljitWXExecAllocatorPosix.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorPosix.c&lang=ru#line-141) · [sljitWXExecAllocatorWindows.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorWindows.c&lang=ru#line-99)
 
-  Источник: [sljitLir.h:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2776) · [LMX adapter: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867) · [sljitLir.h:2781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2781) · [LMX adapter: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867)
+  Источник: [sljitLir.h:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2776) · [LMX adapter: code.lm2:1866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1866) · [sljitLir.h:2781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2781) · [LMX adapter: code.lm2:1866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1866)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_56bef411404977c5).
 
@@ -2976,11 +2976,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L955)
+- [`code.jit\sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L954)
 
   Создайте исполняемый код из stream инструкций. Это последний шаг генерации кода, и после этого вызова больше никаких инструкций выдаваться не может.
 
-  **Форма вызова [`sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L955):**
+  **Форма вызова [`sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L954):**
 
   ```lm2
   code.jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
@@ -3009,7 +3009,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-724) · [LMX adapter: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944) · [sljitLir.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-731) · [LMX adapter: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944)
+  Источник: [sljitLir.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-724) · [LMX adapter: code.lm2:943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-943) · [sljitLir.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-731) · [LMX adapter: code.lm2:943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-943)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_19caaac27d8c7c51).
 
@@ -3017,11 +3017,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2008)
+- [`code.jit\sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2007)
 
   Возвращает текущий error code. Если возникает ошибка, будущие вызовы, использующие тот же argument compiler, возвращаются раньше с тем же error code. Таким образом, нет необходимости проверять ошибку после каждого вызова, достаточно сделать это после компиляции кода. Удаление этих проверок повышает производительность процесса компиляции.
 
-  **Форма вызова [`sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2008):**
+  **Форма вызова [`sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2007):**
 
   ```lm2
   code.jit\sljit\sljit_get_compiler_error(input_compiler)
@@ -3039,9 +3039,9 @@ SIMD обрабатывает несколько элементов регист
 
   Возвращаемый код сообщает ошибку генератора. Это ещё не результат выполнения созданной функции и не доказательство правильности её алгоритма.
 
-  **Реализация в заголовке:** [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
+  **Реализация в заголовке:** [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [LMX adapter: code.lm2:1999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1999)
 
-  Источник: [sljitLir.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-675) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000) · [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
+  Источник: [sljitLir.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-675) · [LMX adapter: code.lm2:1999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1999) · [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [LMX adapter: code.lm2:1999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1999)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b9a63a4225f0c477).
 
@@ -3049,11 +3049,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2021)
+- [`code.jit\sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2020)
 
   Когда используется защищенный allocator исполняемых файлов, код JIT сопоставляется дважды.
 
-  **Форма вызова [`sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2021):**
+  **Форма вызова [`sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2020):**
 
   ```lm2
   code.jit\sljit\sljit_get_executable_offset(input_compiler)
@@ -3068,9 +3068,9 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  **Реализация в заголовке:** [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
+  **Реализация в заголовке:** [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [LMX adapter: code.lm2:2011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2011)
 
-  Источник: [sljitLir.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-737) · [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012) · [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
+  Источник: [sljitLir.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-737) · [LMX adapter: code.lm2:2011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2011) · [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [LMX adapter: code.lm2:2011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_37f7766a0f632dd7).
 
@@ -3078,11 +3078,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2032)
+- [`code.jit\sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2031)
 
   С помощью этой function можно получить информацию о потреблении исполняемой memory сгенерированного кода. Возвращаемое значение можно использовать в статистических целях.
 
-  **Форма вызова [`sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2032):**
+  **Форма вызова [`sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2031):**
 
   ```lm2
   code.jit\sljit\sljit_get_generated_code_size(input_compiler)
@@ -3095,8 +3095,8 @@ SIMD обрабатывает несколько элементов регист
 
   ```lm2
   compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
-  code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)
-  code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)
+  code.jit\sljit\sljit_emit_enter(compiler 0 base_sljit.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)
+  code.jit\sljit\sljit_emit_return(compiler base_sljit.SLJIT_MOV() base_sljit.SLJIT_R0() 0)
   code.jit\sljit\sljit_generate_code(compiler 0 0)
   code.jit\sljit\sljit_get_generated_code_size(compiler)
   ```
@@ -3110,9 +3110,9 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  **Реализация в заголовке:** [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
+  **Реализация в заголовке:** [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [LMX adapter: code.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2024)
 
-  Источник: [sljitLir.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-748) · [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025) · [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
+  Источник: [sljitLir.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-748) · [LMX adapter: code.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2024) · [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [LMX adapter: code.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2024)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_406080f344b99a1e).
 
@@ -3120,11 +3120,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L972)
+- [`code.jit\sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L971)
 
   Сериализуйте внутреннюю structure compiler в buffer. Если сериализация прошла успешно, возвращаемое значение представляет собой вновь выделенный buffer, который выделяется memory allocator, назначенным compiler. В противном случае возвращаемое значение — NULL. В отличие от sljit_generate_code(), сериализация не изменяет внутреннее состояние compiler, поэтому генерацию кода можно продолжить.
 
-  **Форма вызова [`sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L972):**
+  **Форма вызова [`sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L971):**
 
   ```lm2
   code.jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
@@ -3147,7 +3147,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitSerialize.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-129)
 
-  Источник: [sljitLir.h:2612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2612) · [LMX adapter: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960) · [sljitLir.h:2634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2634) · [LMX adapter: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960)
+  Источник: [sljitLir.h:2612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2612) · [LMX adapter: code.lm2:959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-959) · [sljitLir.h:2634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2634) · [LMX adapter: code.lm2:959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e2201e439a5d8198).
 
@@ -3155,11 +3155,11 @@ SIMD обрабатывает несколько элементов регист
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1941)
+- [`code.jit\sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1940)
 
   Устанавливает error code compiler SLJIT_ERR_ALLOC_FAILED, за исключением случаев, когда ошибка была обнаружена ранее. После установки error code compiler ведет себя так, как если бы ошибка выделения произошла во время вызова function SLJIT. Это может значительно упростить проверку ошибок, поскольку достаточно проверить состояние compiler после компиляции кода.
 
-  **Форма вызова [`sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1941):**
+  **Форма вызова [`sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1940):**
 
   ```lm2
   code.jit\sljit\sljit_set_compiler_memory_error(input_compiler)
@@ -3167,7 +3167,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-618)
 
-  Источник: [sljitLir.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-682) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927) · [sljitLir.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-688) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
+  Источник: [sljitLir.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-682) · [LMX adapter: code.lm2:1926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1926) · [sljitLir.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-688) · [LMX adapter: code.lm2:1926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1926)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_7c032810fffdca05).
 
@@ -3208,11 +3208,11 @@ ReadyToCompile:
 | `compiler`, `current_flags` | `set_current_flags` сообщает `compiler`, какие flags уже установлены перед следующим использованием. |
 | `addr`, `size`, `executable_offset` | Адрес и размер в байтах выбирают буфер только для чтения; `executable_offset` связывает записываемое и исполняемое отображения. Пара start_writing → end_writing разрешает изменение одного буфера за раз. |
 
-- [`code.jit\sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2183)
+- [`code.jit\sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2182)
 
   Если type находится между SLJIT_ORDERED_EQUAL и SLJIT_ORDERED_LESS_EQUAL, sljit_cmp_info , возвращается: ноль — если процессор поддерживает type сравнения с плавающей запятой один — если для сравнения требуется две машинные инструкции два — если для сравнения требуется более двух машинных инструкций
 
-  **Форма вызова [`sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2183):**
+  **Форма вызова [`sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2182):**
 
   ```lm2
   code.jit\sljit\sljit_cmp_info(input_type)
@@ -3242,7 +3242,7 @@ ReadyToCompile:
 
   </details>
 
-  Источник: [sljitLir.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-818) · [LMX adapter: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175) · [sljitLir.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-828) · [LMX adapter: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175)
+  Источник: [sljitLir.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-818) · [LMX adapter: code.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2174) · [sljitLir.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-828) · [LMX adapter: code.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_242972bdfcc2c16c).
 
@@ -3250,11 +3250,11 @@ ReadyToCompile:
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1885)
+- [`code.jit\sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1884)
 
   Получите удобочитаемое имя платформы. Может быть полезно на таких платформах, как ARM, где function ARM и Thumb2 могут быть смешаны, и полезно знать type генератора кода.
 
-  **Форма вызова [`sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1885):**
+  **Форма вызова [`sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1884):**
 
   ```lm2
   code.jit\sljit\sljit_get_platform_name()
@@ -3276,7 +3276,7 @@ ReadyToCompile:
 
   </details>
 
-  Источник: [sljitLir.h:2668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2668) · [LMX adapter: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878) · [sljitLir.h:2671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2671) · [LMX adapter: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878)
+  Источник: [sljitLir.h:2668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2668) · [LMX adapter: code.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1877) · [sljitLir.h:2671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2671) · [LMX adapter: code.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1877)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_33ffb3378d7e33f7).
 
@@ -3284,9 +3284,9 @@ ReadyToCompile:
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2159)
+- [`code.jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2158)
 
-  **Форма вызова [`sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2159):**
+  **Форма вызова [`sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2158):**
 
   ```lm2
   code.jit\sljit\sljit_has_cpu_feature(input_feature_type)
@@ -3323,7 +3323,7 @@ ReadyToCompile:
 
   </details>
 
-  Источник: [sljitLir.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-816) · [LMX adapter: code.lm2:2154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2154)
+  Источник: [sljitLir.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-816) · [LMX adapter: code.lm2:2153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_fa5718aae5b7d38b).
 
@@ -3331,9 +3331,9 @@ ReadyToCompile:
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1848)
+- [`code.jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1847)
 
-  **Форма вызова [`sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1848):**
+  **Форма вызова [`sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1847):**
 
   ```lm2
   code.jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
@@ -3341,7 +3341,7 @@ ReadyToCompile:
 
   **Реализация C:** [sljitLir.c:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3918)
 
-  Источник: [sljitLir.h:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2499) · [LMX adapter: code.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1839)
+  Источник: [sljitLir.h:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2499) · [LMX adapter: code.lm2:1838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1838)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a79ca1cd787517cf).
 
@@ -3349,11 +3349,11 @@ ReadyToCompile:
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1863)
+- [`code.jit\sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1862)
 
   Одновременно доступен для записи только один buffer, поэтому sljit_read_only_buffer_end_writing() необходимо вызвать перед повторным вызовом sljit_read_only_buffer_start_writing().
 
-  **Форма вызова [`sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1863):**
+  **Форма вызова [`sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1862):**
 
   ```lm2
   code.jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
@@ -3361,7 +3361,7 @@ ReadyToCompile:
 
   **Реализация C:** [sljitLir.c:3909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3909)
 
-  Источник: [sljitLir.h:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2496) · [LMX adapter: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852) · [sljitLir.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2498) · [LMX adapter: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852)
+  Источник: [sljitLir.h:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2496) · [LMX adapter: code.lm2:1851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1851) · [sljitLir.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2498) · [LMX adapter: code.lm2:1851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1851)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_ce2eda03dea317c4).
 
@@ -3369,11 +3369,11 @@ ReadyToCompile:
 
   [По теме: Как JIT превращает промежуточные операции в machine code](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
-- [`code.jit\sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L898)
+- [`code.jit\sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L897)
 
   Определите доступные на данный момент flag состояния CPU. Обычно он используется после операций sljit_emit_label или sljit_emit_op_custom, чтобы определить, какие flag состояния CPU доступны.
 
-  **Форма вызова [`sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L898):**
+  **Форма вызова [`sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L897):**
 
   ```lm2
   code.jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
@@ -3388,7 +3388,7 @@ ReadyToCompile:
 
   **Реализация C:** [sljitLir.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-650)
 
-  Источник: [sljitLir.h:2558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2558) · [LMX adapter: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888) · [sljitLir.h:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2565) · [LMX adapter: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888)
+  Источник: [sljitLir.h:2558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2558) · [LMX adapter: code.lm2:887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-887) · [sljitLir.h:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2565) · [LMX adapter: code.lm2:887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-887)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_bfc39a8d1d233241).
 

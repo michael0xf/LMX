@@ -10,12 +10,12 @@ Group: `fs`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L1993) | Memory, strings, containers, files and system services. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L9) | Portable files and directories, buffering, locking and metadata. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L3244) | Platform directories and file access through the storage interface. |
-| FatFs | [Help](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L1234) | FAT filesystem implementation over an application-supplied block-device interface. |
-| littlefs | [Help](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L2476) | A small power-loss-resilient filesystem whose metadata uses an incremental CRC helper. |
-| SPIFFS | [Help](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L3756) | A small flash filesystem with application-owned flash callbacks and file descriptors. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L1992) | Memory, strings, containers, files and system services. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L8) | Portable files and directories, buffering, locking and metadata. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L3243) | Platform directories and file access through the storage interface. |
+| FatFs | [Help](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L1233) | FAT filesystem implementation over an application-supplied block-device interface. |
+| littlefs | [Help](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L2475) | A small power-loss-resilient filesystem whose metadata uses an incremental CRC helper. |
+| SPIFFS | [Help](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#example) | [Adapters](../../docs/core_catalog/bindings/fs.lm2#L3755) | A small flash filesystem with application-owned flash callbacks and file descriptors. |
 
 ## Contents
 
@@ -39,13 +39,13 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 | `path` | An object path; old/new or from/to distinguishes move/copy source and destination. |
 | `pdrv`, `config`, `buff`, `sector`, `count`, `work`, `cfg`, `block_count` | Device configuration and filesystem work buffers. Sector/count selects a physical-device range; cache and descriptor-table storage has separate capacities. |
 
-- [`fs.GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3682)
+- [`fs.GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3681)
 
   Queries the remaining space in a storage container.
 
   **Result:** the amount of remaining space, in bytes.
 
-  **Call shape [`SDL_GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3682):**
+  **Call shape [`SDL_GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3681):**
 
   ```lm2
   fs.sdl\GetStorageSpaceRemaining(input_storage)
@@ -78,7 +78,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [SDL_storage.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-412)
 
-  Source: [SDL_storage.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-627) · [LMX adapter: fs.lm2:3675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3675) · [SDL_storage.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-638) · [LMX adapter: fs.lm2:3675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3675)
+  Source: [SDL_storage.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-627) · [LMX adapter: fs.lm2:3674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3674) · [SDL_storage.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-638) · [LMX adapter: fs.lm2:3674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3674)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9830a7767881e7f).
 
@@ -86,11 +86,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4256)
+- [`fs.SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4255)
 
   Runs a consistency check on given filesystem.
 
-  **Call shape [`SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4256):**
+  **Call shape [`SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4255):**
 
   ```lm2
   fs.spiffs\SPIFFS_check(input_fs)
@@ -98,7 +98,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [spiffs_hydrogen.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1147)
 
-  Source: [spiffs.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-601) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250) · [spiffs.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-605) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250)
+  Source: [spiffs.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-601) · [LMX adapter: fs.lm2:4249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4249) · [spiffs.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-605) · [LMX adapter: fs.lm2:4249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_031d6b881f475947).
 
@@ -106,11 +106,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4268)
+- [`fs.SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4267)
 
   Formats the entire file system. All data will be lost. The filesystem must not be mounted when calling this.
 
-  **Call shape [`SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4268):**
+  **Call shape [`SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4267):**
 
   ```lm2
   fs.spiffs\SPIFFS_format(input_fs)
@@ -130,7 +130,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [spiffs_hydrogen.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-30)
 
-  Source: [spiffs.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-621) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250) · [spiffs.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-634) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250)
+  Source: [spiffs.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-621) · [LMX adapter: fs.lm2:4249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4249) · [spiffs.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-634) · [LMX adapter: fs.lm2:4249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_dca7746b18558b3d).
 
@@ -138,11 +138,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4245)
+- [`fs.SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4244)
 
   Will try to make room for given amount of bytes in the filesystem by moving pages and erasing blocks. If it is physically impossible, err_no will be set to SPIFFS_ERR_FULL. If there already is this amount (or more) of free space, SPIFFS_gc will silently return. It is recommended to call SPIFFS_info before invoking this method in order to determine what amount of bytes to give.
 
-  **Call shape [`SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4245):**
+  **Call shape [`SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4244):**
 
   ```lm2
   fs.spiffs\SPIFFS_gc(input_fs input_size)
@@ -161,7 +161,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [spiffs_hydrogen.c:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1219)
 
-  Source: [spiffs.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-667) · [LMX adapter: fs.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4234) · [spiffs.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-684) · [LMX adapter: fs.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4234)
+  Source: [spiffs.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-667) · [LMX adapter: fs.lm2:4233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4233) · [spiffs.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-684) · [LMX adapter: fs.lm2:4233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_0174057ca7a93fa8).
 
@@ -169,11 +169,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4176)
+- [`fs.SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4175)
 
   Tries to find a block where most or all pages are deleted, and erase that block if found. Does not care for wear levelling. Will not move pages around. If parameter max_free_pages are set to 0, only blocks with only deleted pages will be selected.
 
-  **Call shape [`SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4176):**
+  **Call shape [`SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4175):**
 
   ```lm2
   fs.spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
@@ -199,7 +199,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [spiffs_hydrogen.c:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1199)
 
-  Source: [spiffs.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-642) · [LMX adapter: fs.lm2:4166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4166) · [spiffs.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-665) · [LMX adapter: fs.lm2:4166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4166)
+  Source: [spiffs.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-642) · [LMX adapter: fs.lm2:4165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4165) · [spiffs.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-665) · [LMX adapter: fs.lm2:4165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5c1f460d045df2e3).
 
@@ -207,11 +207,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3903)
+- [`fs.SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3902)
 
   Initializes the file system dynamic parameters and mounts the filesystem. If SPIFFS_USE_MAGIC is enabled the mounting may fail with SPIFFS_ERR_NOT_A_FS if the flash does not contain a recognizable file system. In this case, SPIFFS_format must be called prior to remounting.
 
-  **Call shape [`SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3903):**
+  **Call shape [`SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3902):**
 
   ```lm2
   fs.spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
@@ -219,7 +219,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [spiffs_hydrogen.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-71)
 
-  Source: [spiffs.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-376) · [LMX adapter: fs.lm2:3881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3881) · [spiffs.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-391) · [LMX adapter: fs.lm2:3881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3881)
+  Source: [spiffs.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-376) · [LMX adapter: fs.lm2:3880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3880) · [spiffs.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-391) · [LMX adapter: fs.lm2:3880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3880)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_ba9e4ef8efb9bb83).
 
@@ -227,11 +227,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4284)
+- [`fs.SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4283)
 
   Returns nonzero if spiffs is mounted, or zero if unmounted.
 
-  **Call shape [`SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4284):**
+  **Call shape [`SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4283):**
 
   ```lm2
   fs.spiffs\SPIFFS_mounted(input_fs)
@@ -239,7 +239,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [spiffs_hydrogen.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-26)
 
-  Source: [spiffs.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-636) · [LMX adapter: fs.lm2:4278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4278) · [spiffs.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-640) · [LMX adapter: fs.lm2:4278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4278)
+  Source: [spiffs.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-636) · [LMX adapter: fs.lm2:4277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4277) · [spiffs.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-640) · [LMX adapter: fs.lm2:4277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9f858b4a3277e95d).
 
@@ -247,11 +247,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4322)
+- [`fs.SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4321)
 
   Special function. This takes a spiffs config struct and returns the number of blocks this file system was formatted with. This function relies on that following info is set correctly in given config struct:
 
-  **Call shape [`SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4322):**
+  **Call shape [`SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4321):**
 
   ```lm2
   fs.spiffs\SPIFFS_probe_fs(input_config)
@@ -286,7 +286,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [spiffs_hydrogen.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-63)
 
-  Source: [spiffs.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-343) · [LMX adapter: fs.lm2:4315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4315) · [spiffs.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-373) · [LMX adapter: fs.lm2:4315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4315)
+  Source: [spiffs.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-343) · [LMX adapter: fs.lm2:4314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4314) · [spiffs.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-373) · [LMX adapter: fs.lm2:4314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4314)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_d2d4d784d9a22385).
 
@@ -294,11 +294,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4299)
+- [`fs.SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4298)
 
   Unmounts the file system. All file handles will be flushed of any cached writes and closed.
 
-  **Call shape [`SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4299):**
+  **Call shape [`SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4298):**
 
   ```lm2
   fs.spiffs\SPIFFS_unmount(input_fs)
@@ -306,7 +306,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [spiffs_hydrogen.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-155)
 
-  Source: [spiffs.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-396) · [LMX adapter: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4288) · [spiffs.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-401) · [LMX adapter: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4288)
+  Source: [spiffs.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-396) · [LMX adapter: fs.lm2:4287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4287) · [spiffs.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-401) · [LMX adapter: fs.lm2:4287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_bc3e2686f725ce0d).
 
@@ -314,11 +314,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4274)
+- [`fs.SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4273)
 
   Prints out a visualization of the filesystem.
 
-  **Call shape [`SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4274):**
+  **Call shape [`SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4273):**
 
   ```lm2
   fs.spiffs\SPIFFS_vis(input_fs)
@@ -326,7 +326,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [spiffs_hydrogen.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1430)
 
-  Source: [spiffs.h:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-796) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250) · [spiffs.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-800) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250)
+  Source: [spiffs.h:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-796) · [LMX adapter: fs.lm2:4249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4249) · [spiffs.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-800) · [LMX adapter: fs.lm2:4249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9c3719bb0e0fe071).
 
@@ -406,11 +406,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1727)
+- [`fs.f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1726)
 
   Get number of free clusters on the drive
 
-  **Call shape [`f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1727):**
+  **Call shape [`f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1726):**
 
   ```lm2
   fs.fatfs\f_getfree(input_path input_nclst input_fatfs)
@@ -418,7 +418,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [ff.c:4944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4944)
 
-  Source: [ff.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-344) · [LMX adapter: fs.lm2:1717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1717) · [ff.c:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4947)
+  Source: [ff.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-344) · [LMX adapter: fs.lm2:1716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1716) · [ff.c:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4947)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_161f538904957afb).
 
@@ -426,11 +426,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1768)
+- [`fs.f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1767)
 
   Get volume label
 
-  **Call shape [`f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1768):**
+  **Call shape [`f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1767):**
 
   ```lm2
   fs.fatfs\f_getlabel(input_path input_label input_vsn)
@@ -438,7 +438,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [ff.c:5507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5507)
 
-  Source: [ff.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-345) · [LMX adapter: fs.lm2:1758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1758) · [ff.c:5509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5509)
+  Source: [ff.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-345) · [LMX adapter: fs.lm2:1757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1757) · [ff.c:5509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5509)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_eeab82ac7969cd42).
 
@@ -446,11 +446,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1798)
+- [`fs.f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1797)
 
   Create a FAT volume
 
-  **Call shape [`f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1798):**
+  **Call shape [`f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1797):**
 
   ```lm2
   fs.fatfs\f_mkfs(input_path input_opt input_work input_len)
@@ -458,7 +458,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [ff.c:6048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6048)
 
-  Source: [ff.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-350) · [LMX adapter: fs.lm2:1786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1786) · [ff.c:6052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6052)
+  Source: [ff.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-350) · [LMX adapter: fs.lm2:1785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1785) · [ff.c:6052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6052)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_3ba4962843481532).
 
@@ -466,11 +466,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1576)
+- [`fs.f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1575)
 
   Mount/Unmount a logical drive
 
-  **Call shape [`f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1576):**
+  **Call shape [`f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1575):**
 
   ```lm2
   fs.fatfs\f_mount(input_fs input_path input_opt)
@@ -478,7 +478,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [ff.c:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3744)
 
-  Source: [ff.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-349) · [LMX adapter: fs.lm2:1566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1566) · [ff.c:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3745)
+  Source: [ff.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-349) · [LMX adapter: fs.lm2:1565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1565) · [ff.c:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_3d0c9226b48a115f).
 
@@ -486,11 +486,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1863)
+- [`fs.f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1862)
 
   Set volume label
 
-  **Call shape [`f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1863):**
+  **Call shape [`f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1862):**
 
   ```lm2
   fs.fatfs\f_setlabel(input_label)
@@ -498,7 +498,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [ff.c:5608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5608)
 
-  Source: [ff.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-346) · [LMX adapter: fs.lm2:1857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1857) · [ff.c:5609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5609)
+  Source: [ff.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-346) · [LMX adapter: fs.lm2:1856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1856) · [ff.c:5609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f44ffb14ab3399f1).
 
@@ -506,11 +506,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2632)
+- [`fs.lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2631)
 
   Format a block device with the littlefs
 
-  **Call shape [`lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2632):**
+  **Call shape [`lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2631):**
 
   ```lm2
   fs.littlefs\lfs_format(input_lfs input_config)
@@ -531,7 +531,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [lfs.c:5980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-5980)
 
-  Source: [lfs.c:5978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-5978) · [lfs.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-477) · [LMX adapter: fs.lm2:2623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2623)
+  Source: [lfs.c:5978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-5978) · [lfs.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-477) · [LMX adapter: fs.lm2:2622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2622)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d121f19bace7d4eb).
 
@@ -539,11 +539,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2915)
+- [`fs.lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2914)
 
   Attempt any janitorial work
 
-  **Call shape [`lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2915):**
+  **Call shape [`lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2914):**
 
   ```lm2
   fs.littlefs\lfs_fs_gc(input_lfs)
@@ -569,7 +569,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [lfs.c:6497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6497)
 
-  Source: [lfs.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-749) · [LMX adapter: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2909) · [lfs.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-763) · [LMX adapter: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2909)
+  Source: [lfs.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-749) · [LMX adapter: fs.lm2:2908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2908) · [lfs.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-763) · [LMX adapter: fs.lm2:2908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2908)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_44fe64437205c7fa).
 
@@ -577,11 +577,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2605)
+- [`fs.lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2604)
 
   Grows the filesystem to a new size, updating the superblock with the new block count.
 
-  **Call shape [`lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2605):**
+  **Call shape [`lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2604):**
 
   ```lm2
   fs.littlefs\lfs_fs_grow(input_lfs input_block_count)
@@ -602,7 +602,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [lfs.c:6513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6513)
 
-  Source: [lfs.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-767) · [LMX adapter: fs.lm2:2597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2597) · [lfs.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-777) · [LMX adapter: fs.lm2:2597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2597)
+  Source: [lfs.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-767) · [LMX adapter: fs.lm2:2596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2596) · [lfs.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-777) · [LMX adapter: fs.lm2:2596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2596)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_a00f8b023b4041c8).
 
@@ -610,11 +610,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2921)
+- [`fs.lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2920)
 
   Attempt to make the filesystem consistent and ready for writing
 
-  **Call shape [`lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2921):**
+  **Call shape [`lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2920):**
 
   ```lm2
   fs.littlefs\lfs_fs_mkconsistent(input_lfs)
@@ -634,7 +634,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [lfs.c:6481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6481)
 
-  Source: [lfs.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-737) · [LMX adapter: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2909) · [lfs.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-745) · [LMX adapter: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2909)
+  Source: [lfs.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-737) · [LMX adapter: fs.lm2:2908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2908) · [lfs.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-745) · [LMX adapter: fs.lm2:2908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2908)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_a1e4e1d35ef5a281).
 
@@ -642,11 +642,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2592)
+- [`fs.lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2591)
 
   Traverse through all blocks in use by the filesystem
 
-  **Call shape [`lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2592):**
+  **Call shape [`lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2591):**
 
   ```lm2
   fs.littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
@@ -665,7 +665,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [lfs.c:6465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6465)
 
-  Source: [lfs.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-727) · [LMX adapter: fs.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2582) · [lfs.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-734) · [LMX adapter: fs.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2582)
+  Source: [lfs.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-727) · [LMX adapter: fs.lm2:2581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2581) · [lfs.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-734) · [LMX adapter: fs.lm2:2581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2581)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d281d61542ee7c6e).
 
@@ -673,11 +673,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2619)
+- [`fs.lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2618)
 
   Attempts to migrate a previous version of littlefs
 
-  **Call shape [`lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2619):**
+  **Call shape [`lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2618):**
 
   ```lm2
   fs.littlefs\lfs_migrate(input_lfs input_cfg)
@@ -700,7 +700,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [lfs.c:6529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6529)
 
-  Source: [lfs.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-782) · [LMX adapter: fs.lm2:2610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2610) · [lfs.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-793) · [LMX adapter: fs.lm2:2610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2610)
+  Source: [lfs.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-782) · [LMX adapter: fs.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2609) · [lfs.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-793) · [LMX adapter: fs.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_be348c9b5fab59dc).
 
@@ -708,11 +708,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2640)
+- [`fs.lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2639)
 
   Mounts a littlefs
 
-  **Call shape [`lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2640):**
+  **Call shape [`lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2639):**
 
   ```lm2
   fs.littlefs\lfs_mount(input_lfs input_config)
@@ -732,7 +732,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [lfs.c:6010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6010)
 
-  Source: [lfs.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-487) · [LMX adapter: fs.lm2:2623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2623) · [lfs.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-495) · [LMX adapter: fs.lm2:2623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2623)
+  Source: [lfs.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-487) · [LMX adapter: fs.lm2:2622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2622) · [lfs.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-495) · [LMX adapter: fs.lm2:2622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2622)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_aced235de146b953).
 
@@ -740,11 +740,11 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2927)
+- [`fs.lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2926)
 
   Unmounts a littlefs
 
-  **Call shape [`lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2927):**
+  **Call shape [`lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2926):**
 
   ```lm2
   fs.littlefs\lfs_unmount(input_lfs)
@@ -760,7 +760,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **C implementation:** [lfs.c:6039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6039)
 
-  Source: [lfs.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-497) · [LMX adapter: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2909) · [lfs.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-501) · [LMX adapter: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2909)
+  Source: [lfs.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-497) · [LMX adapter: fs.lm2:2908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2908) · [lfs.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-501) · [LMX adapter: fs.lm2:2908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2908)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d2935483c91c5e03).
 
@@ -779,7 +779,7 @@ A path locates a file relative to a current directory, root or selected storage.
 | `path`, `newpath`, `oldpath`, `filepath` | An object path; old/new or from/to distinguishes move/copy source and destination. |
 | `p`, `flags`, `liststr`, `pathelts`, `rootpath`, `addpath`, `org`, `app` | Path components, root and appended part, or organization/application for a system directory. Flags/style controls normalization and path syntax. |
 
-- [`fs.GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3659)
+- [`fs.GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3658)
 
   Get the directory where the application was run from.
 
@@ -788,7 +788,7 @@ A path locates a file relative to a current directory, root or selected storage.
   doesn't implement this functionality, call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3659):**
+  **Call shape [`SDL_GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3658):**
 
   ```lm2
   fs.sdl\GetBasePath()
@@ -837,7 +837,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation:** [SDL_filesystem.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-487)
 
-  Source: [SDL_filesystem.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-57) · [LMX adapter: fs.lm2:3651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3651) · [SDL_filesystem.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-101) · [LMX adapter: fs.lm2:3651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3651)
+  Source: [SDL_filesystem.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-57) · [LMX adapter: fs.lm2:3650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3650) · [SDL_filesystem.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-101) · [LMX adapter: fs.lm2:3650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3650)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97652b340912f89b).
 
@@ -845,14 +845,14 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3477)
+- [`fs.GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3476)
 
   Get information about a filesystem path.
 
   **Result:** true on success or false if the file doesn't exist, or another
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3477):**
+  **Call shape [`SDL_GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3476):**
 
   ```lm2
   fs.sdl\GetPathInfo(input_path input_info)
@@ -873,7 +873,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation:** [SDL_filesystem.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-130)
 
-  Source: [SDL_filesystem.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-456) · [LMX adapter: fs.lm2:3466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3466) · [SDL_filesystem.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-473) · [LMX adapter: fs.lm2:3466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3466)
+  Source: [SDL_filesystem.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-456) · [LMX adapter: fs.lm2:3465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3465) · [SDL_filesystem.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-473) · [LMX adapter: fs.lm2:3465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b36a89da1a90c489).
 
@@ -881,7 +881,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3369)
+- [`fs.GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3368)
 
   Get the user-and-app-specific path where files can be written.
 
@@ -890,7 +890,7 @@ A path locates a file relative to a current directory, root or selected storage.
   etc.). This should be freed with SDL_free() when it is no longer
   needed.
 
-  **Call shape [`SDL_GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3369):**
+  **Call shape [`SDL_GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3368):**
 
   ```lm2
   fs.sdl\GetPrefPath(input_org input_app)
@@ -954,7 +954,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation:** [SDL_filesystem.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-522)
 
-  Source: [SDL_filesystem.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-103) · [LMX adapter: fs.lm2:3360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3360) · [SDL_filesystem.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-164) · [LMX adapter: fs.lm2:3360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3360)
+  Source: [SDL_filesystem.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-103) · [LMX adapter: fs.lm2:3359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3359) · [SDL_filesystem.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-164) · [LMX adapter: fs.lm2:3359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2af244a456a90e8d).
 
@@ -962,14 +962,14 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3598)
+- [`fs.GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3597)
 
   Get information about a filesystem path in a storage container.
 
   **Result:** true on success or false if the file doesn't exist, or another
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3598):**
+  **Call shape [`SDL_GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3597):**
 
   ```lm2
   fs.sdl\GetStoragePathInfo(input_storage input_path input_info)
@@ -986,7 +986,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation:** [SDL_storage.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-387)
 
-  Source: [SDL_storage.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-611) · [LMX adapter: fs.lm2:3585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3585) · [SDL_storage.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-625) · [LMX adapter: fs.lm2:3585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3585)
+  Source: [SDL_storage.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-611) · [LMX adapter: fs.lm2:3584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3584) · [SDL_storage.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-625) · [LMX adapter: fs.lm2:3584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3584)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_781a7a4ec93efa1f).
 
@@ -994,14 +994,14 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3387)
+- [`fs.RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3386)
 
   Remove a file or an empty directory.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3387):**
+  **Call shape [`SDL_RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3386):**
 
   ```lm2
   fs.sdl\RemovePath(input_path)
@@ -1035,7 +1035,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation:** [SDL_filesystem.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-28)
 
-  Source: [SDL_filesystem.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-371) · [LMX adapter: fs.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3373) · [SDL_filesystem.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-385) · [LMX adapter: fs.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3373)
+  Source: [SDL_filesystem.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-371) · [LMX adapter: fs.lm2:3372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3372) · [SDL_filesystem.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-385) · [LMX adapter: fs.lm2:3372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7b76c5154df8fd7).
 
@@ -1043,14 +1043,14 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3499)
+- [`fs.RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3498)
 
   Remove a file or an empty directory in a writable storage container.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3499):**
+  **Call shape [`SDL_RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3498):**
 
   ```lm2
   fs.sdl\RemoveStoragePath(input_storage input_path)
@@ -1067,7 +1067,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation:** [SDL_storage.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-321)
 
-  Source: [SDL_storage.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-567) · [LMX adapter: fs.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3482) · [SDL_storage.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-579) · [LMX adapter: fs.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3482)
+  Source: [SDL_storage.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-567) · [LMX adapter: fs.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3481) · [SDL_storage.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-579) · [LMX adapter: fs.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3481)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f839314b14c1b49).
 
@@ -1075,14 +1075,14 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3356)
+- [`fs.RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3355)
 
   Rename a file or directory.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3356):**
+  **Call shape [`SDL_RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3355):**
 
   ```lm2
   fs.sdl\RenamePath(input_oldpath input_newpath)
@@ -1110,7 +1110,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation:** [SDL_filesystem.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-36)
 
-  Source: [SDL_filesystem.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-387) · [LMX adapter: fs.lm2:3340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3340) · [SDL_filesystem.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-410) · [LMX adapter: fs.lm2:3340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3340)
+  Source: [SDL_filesystem.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-387) · [LMX adapter: fs.lm2:3339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3339) · [SDL_filesystem.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-410) · [LMX adapter: fs.lm2:3339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3339)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_303d15e92f2a2e0d).
 
@@ -1118,14 +1118,14 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3541)
+- [`fs.RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3540)
 
   Rename a file or directory in a writable storage container.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3541):**
+  **Call shape [`SDL_RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3540):**
 
   ```lm2
   fs.sdl\RenameStoragePath(input_storage input_oldpath input_newpath)
@@ -1142,7 +1142,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation:** [SDL_storage.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-339)
 
-  Source: [SDL_storage.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-581) · [LMX adapter: fs.lm2:3522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3522) · [SDL_storage.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-594) · [LMX adapter: fs.lm2:3522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3522)
+  Source: [SDL_storage.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-581) · [LMX adapter: fs.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3521) · [SDL_storage.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-594) · [LMX adapter: fs.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d60c14348e5b3d3).
 
@@ -1150,11 +1150,11 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L729)
+- [`fs.filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L728)
 
   Determine the encoding used internally by the FilePath functions Use apr_os_locale_encoding() and/or apr_os_default_encoding() to get the name of the path encoding if it's not UTF-8.
 
-  **Call shape [`apr_filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L729):**
+  **Call shape [`apr_filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L728):**
 
   ```lm2
   fs.apr\filepath_encoding(input_style input_p)
@@ -1162,7 +1162,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation — source variants:** [unix/filepath.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-306) · [win32/filepath.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=en#line-993)
 
-  Source: [apr_file_info.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-412) · [LMX adapter: fs.lm2:720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-720) · [apr_file_info.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-419) · [LMX adapter: fs.lm2:720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-720)
+  Source: [apr_file_info.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-412) · [LMX adapter: fs.lm2:719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-719) · [apr_file_info.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-419) · [LMX adapter: fs.lm2:719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-719)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b1a5a55affbcff30).
 
@@ -1170,11 +1170,11 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L974)
+- [`fs.filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L973)
 
   Return the default file path (for relative file names)
 
-  **Call shape [`apr_filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L974):**
+  **Call shape [`apr_filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L973):**
 
   ```lm2
   fs.apr\filepath_get(input_path input_flags input_p)
@@ -1182,7 +1182,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation — source variants:** [netware/filesys.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilesys.c&lang=en#line-67) · [os2/filesys.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilesys.c&lang=en#line-109) · [filepath.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-37) · [win32/filesys.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilesys.c&lang=en#line-173)
 
-  Source: [apr_file_info.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-386) · [LMX adapter: fs.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-964) · [apr_file_info.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-393) · [LMX adapter: fs.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-964)
+  Source: [apr_file_info.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-386) · [LMX adapter: fs.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-963) · [apr_file_info.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-393) · [LMX adapter: fs.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-963)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f433b74409a52857).
 
@@ -1190,11 +1190,11 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1011)
+- [`fs.filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1010)
 
   Merge a list of search path components into a single search path emtpy strings in the source array are ignored. the path separator in `liststr` is system specific; e.g., ':' on Unix, ';' on Windows, etc.
 
-  **Call shape [`apr_filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1011):**
+  **Call shape [`apr_filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1010):**
 
   ```lm2
   fs.apr\filepath_list_merge(input_liststr input_pathelts input_p)
@@ -1202,7 +1202,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation — source variants:** [unix/filepath.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-299) · [win32/filepath.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=en#line-985)
 
-  Source: [apr_file_info.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-373) · [LMX adapter: fs.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1000) · [apr_file_info.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-382) · [LMX adapter: fs.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1000)
+  Source: [apr_file_info.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-373) · [LMX adapter: fs.lm2:999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-999) · [apr_file_info.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-382) · [LMX adapter: fs.lm2:999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ffb64ba2016ab025).
 
@@ -1210,11 +1210,11 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L760)
+- [`fs.filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L759)
 
   Split a search path into separate components empty path components do not become part of `pathelts.` the path separator in `liststr` is system specific; e.g., ':' on Unix, ';' on Windows, etc.
 
-  **Call shape [`apr_filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L760):**
+  **Call shape [`apr_filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L759):**
 
   ```lm2
   fs.apr\filepath_list_split(input_pathelts input_liststr input_p)
@@ -1222,7 +1222,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation — source variants:** [unix/filepath.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-292) · [win32/filepath.c:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=en#line-978)
 
-  Source: [apr_file_info.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-360) · [LMX adapter: fs.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-749) · [apr_file_info.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-369) · [LMX adapter: fs.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-749)
+  Source: [apr_file_info.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-360) · [LMX adapter: fs.lm2:748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-748) · [apr_file_info.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-369) · [LMX adapter: fs.lm2:748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-748)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9095b6d45911e65b).
 
@@ -1230,11 +1230,11 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L995)
+- [`fs.filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L994)
 
   Merge additional file path onto the previously processed rootpath if the flag APR_FILEPATH_TRUENAME is given, and the addpath contains wildcard characters ('*', '?') on platforms that don't support such characters within filenames, the paths will be merged, but the result code will be APR_EPATHWILD, and all further segments will not reflect the true filenames including the wildcard and following segments.
 
-  **Call shape [`apr_filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L995):**
+  **Call shape [`apr_filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L994):**
 
   ```lm2
   fs.apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags input_p)
@@ -1242,7 +1242,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation — source variants:** [unix/filepath.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-81) · [win32/filepath.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=en#line-352)
 
-  Source: [apr_file_info.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-341) · [LMX adapter: fs.lm2:979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-979) · [apr_file_info.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-354) · [LMX adapter: fs.lm2:979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-979)
+  Source: [apr_file_info.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-341) · [LMX adapter: fs.lm2:978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-978) · [apr_file_info.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-354) · [LMX adapter: fs.lm2:978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-978)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d5706720145d03e1).
 
@@ -1250,11 +1250,11 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L340)
+- [`fs.filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L339)
 
   Extract the rootpath from the given filepath on return, filepath points to the first non-root character in the given filepath. In the simplest example, given a filepath of "/foo", returns the rootpath of "/" and filepath points at "foo". This is far more complex on other platforms, which will canonicalize the root form to a consistant format, given the APR_FILEPATH_TRUENAME flag, and also test for the validity of that root (e.g., that a drive d:/ or network share //machine/foovol/).
 
-  **Call shape [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L340):**
+  **Call shape [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L339):**
 
   ```lm2
   fs.apr\filepath_root(input_rootpath input_filepath input_flags input_p)
@@ -1271,7 +1271,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation — source variants:** [unix/filepath.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-64) · [win32/filepath.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=en#line-40)
 
-  Source: [apr_file_info.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-313) · [LMX adapter: fs.lm2:325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-325) · [apr_file_info.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-336) · [LMX adapter: fs.lm2:325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-325)
+  Source: [apr_file_info.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-313) · [LMX adapter: fs.lm2:324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-324) · [apr_file_info.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-336) · [LMX adapter: fs.lm2:324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe4c4aa63578b8c6).
 
@@ -1279,11 +1279,11 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L392)
+- [`fs.filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L391)
 
   Set the default file path (for relative file names)
 
-  **Call shape [`apr_filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L392):**
+  **Call shape [`apr_filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L391):**
 
   ```lm2
   fs.apr\filepath_set(input_path input_p)
@@ -1291,7 +1291,7 @@ A path locates a file relative to a current directory, root or selected storage.
 
   **C implementation — source variants:** [netware/filesys.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilesys.c&lang=en#line-98) · [os2/filesys.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilesys.c&lang=en#line-137) · [filepath.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-56) · [win32/filesys.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilesys.c&lang=en#line-206)
 
-  Source: [apr_file_info.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-396) · [LMX adapter: fs.lm2:384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-384) · [apr_file_info.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-401) · [LMX adapter: fs.lm2:384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-384)
+  Source: [apr_file_info.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-396) · [LMX adapter: fs.lm2:383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-383) · [apr_file_info.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-401) · [LMX adapter: fs.lm2:383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1ec7bf2314b39b02).
 
@@ -1310,14 +1310,14 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 | `path`, `dirname` | An object path; old/new or from/to distinguishes move/copy source and destination. |
 | `pattern`, `callback`, `userdata`, `fno`, `count`, `perm`, `e`, `info` | An entry pattern, traversal callback and entry information. Wanted selects metadata fields; off is the directory position, and perm/mode sets new-directory permissions. |
 
-- [`fs.CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3380)
+- [`fs.CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3379)
 
   Create a directory, and any missing parent directories.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3380):**
+  **Call shape [`SDL_CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3379):**
 
   ```lm2
   fs.sdl\CreateDirectory(input_path)
@@ -1353,7 +1353,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [SDL_filesystem.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-58)
 
-  Source: [SDL_filesystem.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-288) · [LMX adapter: fs.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3373) · [SDL_filesystem.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-304) · [LMX adapter: fs.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3373)
+  Source: [SDL_filesystem.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-288) · [LMX adapter: fs.lm2:3372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3372) · [SDL_filesystem.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-304) · [LMX adapter: fs.lm2:3372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d6836e2b5b1f093f).
 
@@ -1361,14 +1361,14 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3491)
+- [`fs.CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3490)
 
   Create a directory in a writable storage container.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3491):**
+  **Call shape [`SDL_CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3490):**
 
   ```lm2
   fs.sdl\CreateStorageDirectory(input_storage input_path)
@@ -1385,7 +1385,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [SDL_storage.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-286)
 
-  Source: [SDL_storage.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-524) · [LMX adapter: fs.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3482) · [SDL_storage.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-536) · [LMX adapter: fs.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3482)
+  Source: [SDL_storage.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-524) · [LMX adapter: fs.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3481) · [SDL_storage.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-536) · [LMX adapter: fs.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3481)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_211db76e32ca46d5).
 
@@ -1393,14 +1393,14 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3414)
+- [`fs.EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3413)
 
   Enumerate a directory through a callback function.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3414):**
+  **Call shape [`SDL_EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3413):**
 
   ```lm2
   fs.sdl\EnumerateDirectory(input_path input_callback input_userdata)
@@ -1427,7 +1427,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [SDL_filesystem.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-119)
 
-  Source: [SDL_filesystem.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-346) · [LMX adapter: fs.lm2:3403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3403) · [SDL_filesystem.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-369) · [LMX adapter: fs.lm2:3403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3403)
+  Source: [SDL_filesystem.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-346) · [LMX adapter: fs.lm2:3402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3402) · [SDL_filesystem.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-369) · [LMX adapter: fs.lm2:3402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_305bc1c363fa4943).
 
@@ -1435,14 +1435,14 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3517)
+- [`fs.EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3516)
 
   Enumerate a directory in a storage container through a callback function.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3517):**
+  **Call shape [`SDL_EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3516):**
 
   ```lm2
   fs.sdl\EnumerateStorageDirectory(input_storage input_path input_callback input_userdata)
@@ -1472,7 +1472,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [SDL_storage.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-304)
 
-  Source: [SDL_storage.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-538) · [LMX adapter: fs.lm2:3504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3504) · [SDL_storage.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-565) · [LMX adapter: fs.lm2:3504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3504)
+  Source: [SDL_storage.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-538) · [LMX adapter: fs.lm2:3503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3503) · [SDL_storage.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-565) · [LMX adapter: fs.lm2:3503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3503)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_831715042406bdf8).
 
@@ -1480,7 +1480,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3670)
+- [`fs.GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3669)
 
   Get what the system believes is the "current working directory."
 
@@ -1488,7 +1488,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   platform-dependent notation. NULL if there's a problem. This
   should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3670):**
+  **Call shape [`SDL_GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3669):**
 
   ```lm2
   fs.sdl\GetCurrentDirectory()
@@ -1515,7 +1515,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [SDL_filesystem.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-537)
 
-  Source: [SDL_filesystem.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-508) · [LMX adapter: fs.lm2:3662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3662) · [SDL_filesystem.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-529) · [LMX adapter: fs.lm2:3662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3662)
+  Source: [SDL_filesystem.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-508) · [LMX adapter: fs.lm2:3661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3661) · [SDL_filesystem.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-529) · [LMX adapter: fs.lm2:3661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c6d6b69233691886).
 
@@ -1523,7 +1523,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3446)
+- [`fs.GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3445)
 
   Enumerate a directory tree, filtered by pattern, and return a list.
 
@@ -1531,7 +1531,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   SDL_GetError() for more information. This is a single allocation
   that should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3446):**
+  **Call shape [`SDL_GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3445):**
 
   ```lm2
   fs.sdl\GlobDirectory(input_path input_pattern input_flags input_count)
@@ -1562,7 +1562,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [SDL_filesystem.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-478)
 
-  Source: [SDL_filesystem.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-475) · [LMX adapter: fs.lm2:3433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3433) · [SDL_filesystem.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-506) · [LMX adapter: fs.lm2:3433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3433)
+  Source: [SDL_filesystem.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-475) · [LMX adapter: fs.lm2:3432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3432) · [SDL_filesystem.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-506) · [LMX adapter: fs.lm2:3432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a7cbea0d7456677).
 
@@ -1570,7 +1570,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3562)
+- [`fs.GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3561)
 
   Enumerate a directory tree, filtered by pattern, and return a list.
 
@@ -1580,7 +1580,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   allocation that should be freed with SDL_free() when it is no
   longer needed.
 
-  **Call shape [`SDL_GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3562):**
+  **Call shape [`SDL_GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3561):**
 
   ```lm2
   fs.sdl\GlobStorageDirectory(input_storage input_path input_pattern input_flags input_count)
@@ -1615,7 +1615,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [SDL_storage.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-434)
 
-  Source: [SDL_storage.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-640) · [LMX adapter: fs.lm2:3546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3546) · [SDL_storage.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-678) · [LMX adapter: fs.lm2:3546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3546)
+  Source: [SDL_storage.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-640) · [LMX adapter: fs.lm2:3545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3545) · [SDL_storage.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-678) · [LMX adapter: fs.lm2:3545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ea66b209feff787).
 
@@ -1623,11 +1623,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3924)
+- [`fs.SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3923)
 
   Opens a file by given dir entry. Optimization purposes, when traversing a file system with SPIFFS_readdir a normal SPIFFS_open would need to traverse the filesystem again to find the file, whilst SPIFFS_open_by_dirent already knows where the file resides.
 
-  **Call shape [`SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3924):**
+  **Call shape [`SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3923):**
 
   ```lm2
   fs.spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
@@ -1635,7 +1635,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [spiffs_hydrogen.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-290)
 
-  Source: [spiffs.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-422) · [LMX adapter: fs.lm2:3908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3908) · [spiffs.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-435) · [LMX adapter: fs.lm2:3908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3908)
+  Source: [spiffs.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-422) · [LMX adapter: fs.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3907) · [spiffs.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-435) · [LMX adapter: fs.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_e73c615f884b2035).
 
@@ -1643,11 +1643,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1022)
+- [`fs.dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1021)
 
   close the specified directory.
 
-  **Call shape [`apr_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1022):**
+  **Call shape [`apr_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1021):**
 
   ```lm2
   fs.apr\dir_close(input_thedir)
@@ -1655,7 +1655,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation — source variants:** [os2/dir.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-54) · [unix/dir.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-109) · [win32/dir.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-106)
 
-  Source: [apr_file_info.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-248) · [LMX adapter: fs.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1016) · [apr_file_info.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-252) · [LMX adapter: fs.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1016)
+  Source: [apr_file_info.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-248) · [LMX adapter: fs.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1015) · [apr_file_info.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-252) · [LMX adapter: fs.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_520432253d0f410c).
 
@@ -1663,11 +1663,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.dir_make`](../../docs/core_catalog/bindings/fs.lm2#L251)
+- [`fs.dir_make`](../../docs/core_catalog/bindings/fs.lm2#L250)
 
   Create a new directory on the file system.
 
-  **Call shape [`apr_dir_make`](../../docs/core_catalog/bindings/fs.lm2#L251):**
+  **Call shape [`apr_dir_make`](../../docs/core_catalog/bindings/fs.lm2#L250):**
 
   ```lm2
   fs.apr\dir_make(input_path input_perm input_pool)
@@ -1675,7 +1675,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation — source variants:** [os2/dir.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-133) · [unix/dir.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-297) · [win32/dir.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-289)
 
-  Source: [apr_file_io.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-895) · [LMX adapter: fs.lm2:241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-241) · [apr_file_io.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-901) · [LMX adapter: fs.lm2:241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-241)
+  Source: [apr_file_io.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-895) · [LMX adapter: fs.lm2:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-240) · [apr_file_io.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-901) · [LMX adapter: fs.lm2:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d0740ae945ca9a98).
 
@@ -1683,11 +1683,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L260)
+- [`fs.dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L259)
 
   Creates a new directory on the file system, but behaves like 'mkdir -p'. Creates intermediate directories as required. No error will be reported if PATH already exists.
 
-  **Call shape [`apr_dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L260):**
+  **Call shape [`apr_dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L259):**
 
   ```lm2
   fs.apr\dir_make_recursive(input_path input_perm input_pool)
@@ -1695,7 +1695,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation — source variants:** [dir_make_recurse.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir_make_recurse.c&lang=en#line-63) · [unix/dir.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-310) · [win32/dir.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-342)
 
-  Source: [apr_file_io.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-904) · [LMX adapter: fs.lm2:241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-241) · [apr_file_io.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-911) · [LMX adapter: fs.lm2:241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-241)
+  Source: [apr_file_io.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-904) · [LMX adapter: fs.lm2:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-240) · [apr_file_io.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-911) · [LMX adapter: fs.lm2:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9f33f97e584c1b1a).
 
@@ -1703,11 +1703,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.dir_open`](../../docs/core_catalog/bindings/fs.lm2#L775)
+- [`fs.dir_open`](../../docs/core_catalog/bindings/fs.lm2#L774)
 
   Open the specified directory.
 
-  **Call shape [`apr_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L775):**
+  **Call shape [`apr_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L774):**
 
   ```lm2
   fs.apr\dir_open(input_new_dir input_dirname input_pool)
@@ -1715,7 +1715,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation — source variants:** [os2/dir.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-32) · [unix/dir.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-75) · [win32/dir.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-48)
 
-  Source: [apr_file_info.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-238) · [LMX adapter: fs.lm2:765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-765) · [apr_file_info.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-244) · [LMX adapter: fs.lm2:765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-765)
+  Source: [apr_file_info.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-238) · [LMX adapter: fs.lm2:764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-764) · [apr_file_info.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-244) · [LMX adapter: fs.lm2:764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-764)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_58d3f8992031c0ae).
 
@@ -1723,11 +1723,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.dir_read`](../../docs/core_catalog/bindings/fs.lm2#L653)
+- [`fs.dir_read`](../../docs/core_catalog/bindings/fs.lm2#L652)
 
   Read the next entry from the specified directory. No ordering is guaranteed for the entries read.
 
-  **Call shape [`apr_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L653):**
+  **Call shape [`apr_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L652):**
 
   ```lm2
   fs.apr\dir_read(input_finfo input_wanted input_thedir)
@@ -1745,7 +1745,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation — source variants:** [os2/dir.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-71) · [unix/dir.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-142) · [win32/dir.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-112)
 
-  Source: [apr_file_info.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-254) · [LMX adapter: fs.lm2:643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-643) · [apr_file_info.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-267) · [LMX adapter: fs.lm2:643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-643)
+  Source: [apr_file_info.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-254) · [LMX adapter: fs.lm2:642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-642) · [apr_file_info.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-267) · [LMX adapter: fs.lm2:642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4ed769e871310094).
 
@@ -1753,11 +1753,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L405)
+- [`fs.dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L404)
 
   Remove directory from the file system. Removing a directory which is in-use (e.g., the current working directory, or during apr_dir_read, or with an open file) is not portable.
 
-  **Call shape [`apr_dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L405):**
+  **Call shape [`apr_dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L404):**
 
   ```lm2
   fs.apr\dir_remove(input_path input_pool)
@@ -1765,7 +1765,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation — source variants:** [os2/dir.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-140) · [unix/dir.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-343) · [win32/dir.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-381)
 
-  Source: [apr_file_io.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-915) · [LMX adapter: fs.lm2:396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-396) · [apr_file_io.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-922) · [LMX adapter: fs.lm2:396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-396)
+  Source: [apr_file_io.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-915) · [LMX adapter: fs.lm2:395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-395) · [apr_file_io.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-922) · [LMX adapter: fs.lm2:395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_be557cc404fa2da8).
 
@@ -1773,11 +1773,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1028)
+- [`fs.dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1027)
 
   Rewind the directory to the first entry.
 
-  **Call shape [`apr_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1028):**
+  **Call shape [`apr_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1027):**
 
   ```lm2
   fs.apr\dir_rewind(input_thedir)
@@ -1785,7 +1785,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation — source variants:** [os2/dir.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-126) · [unix/dir.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-291) · [win32/dir.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-274)
 
-  Source: [apr_file_info.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-270) · [LMX adapter: fs.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1016) · [apr_file_info.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-274) · [LMX adapter: fs.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1016)
+  Source: [apr_file_info.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-270) · [LMX adapter: fs.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1015) · [apr_file_info.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-274) · [LMX adapter: fs.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8e52ae2a98e41d7b).
 
@@ -1793,11 +1793,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L366)
+- [`fs.temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L365)
 
   Find an existing directory suitable as a temporary storage location.
 
-  **Call shape [`apr_temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L366):**
+  **Call shape [`apr_temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L365):**
 
   ```lm2
   fs.apr\temp_dir_get(input_temp_dir input_p)
@@ -1813,7 +1813,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [tempdir.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ftempdir.c&lang=en#line-40)
 
-  Source: [apr_file_io.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-987) · [LMX adapter: fs.lm2:358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-358) · [apr_file_io.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-996) · [LMX adapter: fs.lm2:358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-358)
+  Source: [apr_file_io.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-987) · [LMX adapter: fs.lm2:357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-357) · [apr_file_io.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-996) · [LMX adapter: fs.lm2:357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2fc657f8e04622e5).
 
@@ -1821,11 +1821,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1884)
+- [`fs.f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1883)
 
   Change current directory
 
-  **Call shape [`f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1884):**
+  **Call shape [`f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1883):**
 
   ```lm2
   fs.fatfs\f_chdir(input_path)
@@ -1833,7 +1833,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [ff.c:4362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4362)
 
-  Source: [ff.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-341) · [LMX adapter: fs.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1878) · [ff.c:4363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4363)
+  Source: [ff.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-341) · [LMX adapter: fs.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1877) · [ff.c:4363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4363)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f577d9c0633b09c8).
 
@@ -1841,11 +1841,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1890)
+- [`fs.f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1889)
 
   Change current drive
 
-  **Call shape [`f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1890):**
+  **Call shape [`f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1889):**
 
   ```lm2
   fs.fatfs\f_chdrive(input_path)
@@ -1853,7 +1853,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [ff.c:4340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4340)
 
-  Source: [ff.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-342) · [LMX adapter: fs.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1878) · [ff.c:4341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4341)
+  Source: [ff.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-342) · [LMX adapter: fs.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1877) · [ff.c:4341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_bd2f150a1217df5d).
 
@@ -1861,11 +1861,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1548)
+- [`fs.f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1547)
 
   Find first file
 
-  **Call shape [`f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1548):**
+  **Call shape [`f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1547):**
 
   ```lm2
   fs.fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
@@ -1873,7 +1873,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [ff.c:4880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4880)
 
-  Source: [ff.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-333) · [LMX adapter: fs.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1537) · [ff.c:4881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4881)
+  Source: [ff.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-333) · [LMX adapter: fs.lm2:1536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1536) · [ff.c:4881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_8ec1ca3dd8b399b6).
 
@@ -1881,11 +1881,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1525)
+- [`fs.f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1524)
 
   Find next file
 
-  **Call shape [`f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1525):**
+  **Call shape [`f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1524):**
 
   ```lm2
   fs.fatfs\f_findnext(input_dp input_fno)
@@ -1893,7 +1893,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [ff.c:4855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4855)
 
-  Source: [ff.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-334) · [LMX adapter: fs.lm2:1517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1517) · [ff.c:4856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4856)
+  Source: [ff.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-334) · [LMX adapter: fs.lm2:1516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1516) · [ff.c:4856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4856)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_b63876a51434d249).
 
@@ -1901,11 +1901,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1896)
+- [`fs.f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1895)
 
   Create a sub directory
 
-  **Call shape [`f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1896):**
+  **Call shape [`f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1895):**
 
   ```lm2
   fs.fatfs\f_mkdir(input_path)
@@ -1913,7 +1913,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [ff.c:5181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5181)
 
-  Source: [ff.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-335) · [LMX adapter: fs.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1878) · [ff.c:5182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5182)
+  Source: [ff.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-335) · [LMX adapter: fs.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1877) · [ff.c:5182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_749028598b9b9a9c).
 
@@ -1921,11 +1921,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2653)
+- [`fs.lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2652)
 
   Close a directory
 
-  **Call shape [`lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2653):**
+  **Call shape [`lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2652):**
 
   ```lm2
   fs.littlefs\lfs_dir_close(input_lfs input_dir)
@@ -1941,7 +1941,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [lfs.c:6365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6365)
 
-  Source: [lfs.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-676) · [LMX adapter: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2645) · [lfs.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-680) · [LMX adapter: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2645)
+  Source: [lfs.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-676) · [LMX adapter: fs.lm2:2644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2644) · [lfs.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-680) · [LMX adapter: fs.lm2:2644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2644)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_888448bad9b79919).
 
@@ -1949,11 +1949,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2687)
+- [`fs.lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2686)
 
   Open a directory
 
-  **Call shape [`lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2687):**
+  **Call shape [`lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2686):**
 
   ```lm2
   fs.littlefs\lfs_dir_open(input_lfs input_dir input_path)
@@ -1969,7 +1969,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [lfs.c:6350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6350)
 
-  Source: [lfs.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-670) · [LMX adapter: fs.lm2:2677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2677) · [lfs.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-674) · [LMX adapter: fs.lm2:2677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2677)
+  Source: [lfs.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-670) · [LMX adapter: fs.lm2:2676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2676) · [lfs.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-674) · [LMX adapter: fs.lm2:2676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2676)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d228af52ecc9100b).
 
@@ -1977,11 +1977,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2717)
+- [`fs.lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2716)
 
   Read an entry in the directory
 
-  **Call shape [`lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2717):**
+  **Call shape [`lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2716):**
 
   ```lm2
   fs.littlefs\lfs_dir_read(input_lfs input_dir input_info)
@@ -1998,7 +1998,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [lfs.c:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6379)
 
-  Source: [lfs.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-682) · [LMX adapter: fs.lm2:2707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2707) · [lfs.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-687) · [LMX adapter: fs.lm2:2707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2707)
+  Source: [lfs.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-682) · [LMX adapter: fs.lm2:2706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2706) · [lfs.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-687) · [LMX adapter: fs.lm2:2706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_45e9f601871c8e69).
 
@@ -2006,11 +2006,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2660)
+- [`fs.lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2659)
 
   Change the position of the directory to the beginning of the directory
 
-  **Call shape [`lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2660):**
+  **Call shape [`lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2659):**
 
   ```lm2
   fs.littlefs\lfs_dir_rewind(input_lfs input_dir)
@@ -2025,7 +2025,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [lfs.c:6423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6423)
 
-  Source: [lfs.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-705) · [LMX adapter: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2645) · [lfs.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-708) · [LMX adapter: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2645)
+  Source: [lfs.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-705) · [LMX adapter: fs.lm2:2644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2644) · [lfs.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-708) · [LMX adapter: fs.lm2:2644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2644)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6ee038a45fe40691).
 
@@ -2033,11 +2033,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2702)
+- [`fs.lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2701)
 
   Change the position of the directory
 
-  **Call shape [`lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2702):**
+  **Call shape [`lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2701):**
 
   ```lm2
   fs.littlefs\lfs_dir_seek(input_lfs input_dir input_off)
@@ -2055,7 +2055,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [lfs.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6394)
 
-  Source: [lfs.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-689) · [LMX adapter: fs.lm2:2692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2692) · [lfs.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-695) · [LMX adapter: fs.lm2:2692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2692)
+  Source: [lfs.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-689) · [LMX adapter: fs.lm2:2691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2691) · [lfs.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-695) · [LMX adapter: fs.lm2:2691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2691)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_83d833cf91e17ead).
 
@@ -2063,11 +2063,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2672)
+- [`fs.lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2671)
 
   Return the position of the directory
 
-  **Call shape [`lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2672):**
+  **Call shape [`lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2671):**
 
   ```lm2
   fs.littlefs\lfs_dir_tell(input_lfs input_dir)
@@ -2085,7 +2085,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [lfs.c:6409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6409)
 
-  Source: [lfs.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-697) · [LMX adapter: fs.lm2:2664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2664) · [lfs.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-703) · [LMX adapter: fs.lm2:2664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2664)
+  Source: [lfs.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-697) · [LMX adapter: fs.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2663) · [lfs.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-703) · [LMX adapter: fs.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2663)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_da313469df66e007).
 
@@ -2093,11 +2093,11 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2488)
+- [`fs.lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2487)
 
   Create a directory
 
-  **Call shape [`lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2488):**
+  **Call shape [`lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2487):**
 
   ```lm2
   fs.littlefs\lfs_mkdir(input_lfs input_path)
@@ -2112,7 +2112,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   **C implementation:** [lfs.c:6335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6335)
 
-  Source: [lfs.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-664) · [LMX adapter: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2480) · [lfs.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-667) · [LMX adapter: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2480)
+  Source: [lfs.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-664) · [LMX adapter: fs.lm2:2479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2479) · [lfs.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-667) · [LMX adapter: fs.lm2:2479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2479)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6236ae4923d8b151).
 
@@ -2133,11 +2133,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 | `filename` | An object path; old/new or from/to distinguishes move/copy source and destination. |
 | `pool`, `in`, `out`, `flags`, `blocking`, `std`, `pool_in`, `pool_out` | Pipe ends, blocking mode and the selected standard stream. Memory pools control APR handle lifetime. |
 
-- [`fs.file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L237)
+- [`fs.file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L236)
 
   Create a named pipe.
 
-  **Call shape [`apr_file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L237):**
+  **Call shape [`apr_file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L236):**
 
   ```lm2
   fs.apr\file_namedpipe_create(input_filename input_perm input_pool)
@@ -2145,7 +2145,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [netware/pipe.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-232) · [os2/pipe.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-166) · [unix/pipe.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-280) · [win32/pipe.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-228)
 
-  Source: [apr_file_io.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-760) · [LMX adapter: fs.lm2:227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-227) · [apr_file_io.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-766) · [LMX adapter: fs.lm2:227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-227)
+  Source: [apr_file_io.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-760) · [LMX adapter: fs.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-226) · [apr_file_io.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-766) · [LMX adapter: fs.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_62db23e9835d74ca).
 
@@ -2153,11 +2153,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L791)
+- [`fs.file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L790)
 
   open standard error as an apr file pointer, with flags. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Call shape [`apr_file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L791):**
+  **Call shape [`apr_file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L790):**
 
   ```lm2
   fs.apr\file_open_flags_stderr(input_thefile input_flags input_pool)
@@ -2174,7 +2174,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/open.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-225) · [unix/open.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-333) · [win32/open.c:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-679)
 
-  Source: [apr_file_io.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-373) · [LMX adapter: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780) · [apr_file_io.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-390) · [LMX adapter: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780)
+  Source: [apr_file_io.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-373) · [LMX adapter: fs.lm2:779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-779) · [apr_file_io.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-390) · [LMX adapter: fs.lm2:779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-779)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_60246772f8fee89f).
 
@@ -2182,11 +2182,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L800)
+- [`fs.file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L799)
 
   open standard input as an apr file pointer, with flags. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Call shape [`apr_file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L800):**
+  **Call shape [`apr_file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L799):**
 
   ```lm2
   fs.apr\file_open_flags_stdin(input_thefile input_flags input_pool)
@@ -2203,7 +2203,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/open.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-245) · [unix/open.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-351) · [win32/open.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-717)
 
-  Source: [apr_file_io.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-415) · [LMX adapter: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780) · [apr_file_io.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-432) · [LMX adapter: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780)
+  Source: [apr_file_io.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-415) · [LMX adapter: fs.lm2:779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-779) · [apr_file_io.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-432) · [LMX adapter: fs.lm2:779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-779)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e9c73078a15e3a1).
 
@@ -2211,11 +2211,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L809)
+- [`fs.file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L808)
 
   open standard output as an apr file pointer, with flags. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Call shape [`apr_file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L809):**
+  **Call shape [`apr_file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L808):**
 
   ```lm2
   fs.apr\file_open_flags_stdout(input_thefile input_flags input_pool)
@@ -2232,7 +2232,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/open.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-235) · [unix/open.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-342) · [win32/open.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-698)
 
-  Source: [apr_file_io.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-394) · [LMX adapter: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780) · [apr_file_io.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-411) · [LMX adapter: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780)
+  Source: [apr_file_io.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-394) · [LMX adapter: fs.lm2:779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-779) · [apr_file_io.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-411) · [LMX adapter: fs.lm2:779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-779)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4690aacf9a0e88a0).
 
@@ -2240,11 +2240,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L871)
+- [`fs.file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L870)
 
   Open standard error as an apr file pointer. The only reason that the apr_file_open_std* functions exist is that you may not always have a stderr/out/in on Windows. This is generally a problem with newer versions of Windows and services.
 
-  **Call shape [`apr_file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L871):**
+  **Call shape [`apr_file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L870):**
 
   ```lm2
   fs.apr\file_open_stderr(input_thefile input_pool)
@@ -2263,7 +2263,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/open.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-255) · [unix/open.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-360) · [win32/open.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-736)
 
-  Source: [apr_file_io.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-335) · [LMX adapter: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861) · [apr_file_io.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-350) · [LMX adapter: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861)
+  Source: [apr_file_io.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-335) · [LMX adapter: fs.lm2:860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-860) · [apr_file_io.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-350) · [LMX adapter: fs.lm2:860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_31b5660a33f5ad6b).
 
@@ -2271,11 +2271,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L878)
+- [`fs.file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L877)
 
   open standard input as an apr file pointer. See remarks for apr_file_open_stderr().
 
-  **Call shape [`apr_file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L878):**
+  **Call shape [`apr_file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L877):**
 
   ```lm2
   fs.apr\file_open_stdin(input_thefile input_pool)
@@ -2283,7 +2283,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/open.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-267) · [unix/open.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-372) · [win32/open.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-746)
 
-  Source: [apr_file_io.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-363) · [LMX adapter: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861) · [apr_file_io.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-370) · [LMX adapter: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861)
+  Source: [apr_file_io.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-363) · [LMX adapter: fs.lm2:860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-860) · [apr_file_io.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-370) · [LMX adapter: fs.lm2:860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9ad779bc6b9d0370).
 
@@ -2291,11 +2291,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L885)
+- [`fs.file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L884)
 
   open standard output as an apr file pointer. See remarks for apr_file_open_stderr().
 
-  **Call shape [`apr_file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L885):**
+  **Call shape [`apr_file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L884):**
 
   ```lm2
   fs.apr\file_open_stdout(input_thefile input_pool)
@@ -2303,7 +2303,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/open.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-261) · [unix/open.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-366) · [win32/open.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-741)
 
-  Source: [apr_file_io.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-353) · [LMX adapter: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861) · [apr_file_io.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-360) · [LMX adapter: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861)
+  Source: [apr_file_io.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-353) · [LMX adapter: fs.lm2:860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-860) · [apr_file_io.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-360) · [LMX adapter: fs.lm2:860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fb0dab6eaaeb4e6c).
 
@@ -2311,11 +2311,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L959)
+- [`fs.file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L958)
 
   Create an anonymous pipe. By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app.
 
-  **Call shape [`apr_file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L959):**
+  **Call shape [`apr_file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L958):**
 
   ```lm2
   fs.apr\file_pipe_create(input_in input_out input_pool)
@@ -2330,7 +2330,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [netware/pipe.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-197) · [os2/pipe.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-127) · [unix/pipe.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-244) · [win32/pipe.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-66)
 
-  Source: [apr_file_io.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-691) · [LMX adapter: fs.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-947) · [apr_file_io.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-704) · [LMX adapter: fs.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-947)
+  Source: [apr_file_io.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-691) · [LMX adapter: fs.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-946) · [apr_file_io.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-704) · [LMX adapter: fs.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7a96ecbcbc374075).
 
@@ -2338,11 +2338,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L922)
+- [`fs.file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L921)
 
   Create an anonymous pipe which portably supports async timeout options. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create().
 
-  **Call shape [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L922):**
+  **Call shape [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L921):**
 
   ```lm2
   fs.apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
@@ -2359,7 +2359,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [netware/pipe.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-202) · [os2/pipe.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-134) · [unix/pipe.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-250) · [win32/pipe.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-74)
 
-  Source: [apr_file_io.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-708) · [LMX adapter: fs.lm2:908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-908) · [apr_file_io.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-728) · [LMX adapter: fs.lm2:908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-908)
+  Source: [apr_file_io.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-708) · [LMX adapter: fs.lm2:907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-907) · [apr_file_io.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-728) · [LMX adapter: fs.lm2:907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cc8a7d22733b4991).
 
@@ -2367,11 +2367,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L942)
+- [`fs.file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L941)
 
   Create an anonymous pipe which portably supports async timeout options, placing each side of the pipe in a different pool. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create().
 
-  **Call shape [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L942):**
+  **Call shape [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L941):**
 
   ```lm2
   fs.apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
@@ -2386,7 +2386,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [netware/pipe.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-218) · [os2/pipe.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-149) · [unix/pipe.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-266) · [win32/pipe.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-82)
 
-  Source: [apr_file_io.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-733) · [LMX adapter: fs.lm2:927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-927) · [apr_file_io.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-754) · [LMX adapter: fs.lm2:927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-927)
+  Source: [apr_file_io.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-733) · [LMX adapter: fs.lm2:926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-926) · [apr_file_io.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-754) · [LMX adapter: fs.lm2:926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-926)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0901a5455c854fd6).
 
@@ -2394,9 +2394,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2051)
+- [`fs.file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2050)
 
-  **Call shape [`gb_file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2051):**
+  **Call shape [`gb_file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2050):**
 
   ```lm2
   fs.gb\file_get_standard(input_std)
@@ -2417,9 +2417,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Calling `run` yields a `gbFile_ptr_const` value that another method of the same input type can receive.
 
-  **Implementation in header — source variants:** [gb.h:7823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7823) · [LMX adapter: fs.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2046) · [gb.h:7873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7873) · [LMX adapter: fs.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2046)
+  **Implementation in header — source variants:** [gb.h:7823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7823) · [LMX adapter: fs.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2045) · [gb.h:7873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7873) · [LMX adapter: fs.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2045)
 
-  Source: [gb.h:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2020) · [LMX adapter: fs.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2046)
+  Source: [gb.h:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2020) · [LMX adapter: fs.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2045)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8680cfcf445858e).
 
@@ -2435,7 +2435,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 | `path` | An object path; old/new or from/to distinguishes move/copy source and destination. |
 | `props`, `iface`, `userdata`, `override`, `org`, `app`, `folder` | SDL storage settings, interface implementation and its userdata. Org/app selects application storage; folder selects a system directory. |
 
-- [`fs.CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3695)
+- [`fs.CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3694)
 
   Closes and frees a storage container.
 
@@ -2444,7 +2444,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
   returns an error, the container data will be freed; the error is
   only for informational purposes.
 
-  **Call shape [`SDL_CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3695):**
+  **Call shape [`SDL_CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3694):**
 
   ```lm2
   fs.sdl\CloseStorage(input_storage)
@@ -2478,7 +2478,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [SDL_storage.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-204)
 
-  Source: [SDL_storage.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-434) · [LMX adapter: fs.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3686) · [SDL_storage.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-450) · [LMX adapter: fs.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3686)
+  Source: [SDL_storage.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-434) · [LMX adapter: fs.lm2:3685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3685) · [SDL_storage.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-450) · [LMX adapter: fs.lm2:3685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3685)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f851946feb817339).
 
@@ -2486,14 +2486,14 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3335)
+- [`fs.GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3334)
 
   Finds the most suitable user folder for a specific purpose.
 
   **Result:** either a null-terminated C string containing the full path to the
   folder, or NULL if an error happened.
 
-  **Call shape [`SDL_GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3335):**
+  **Call shape [`SDL_GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3334):**
 
   ```lm2
   fs.sdl\GetUserFolder(input_folder)
@@ -2524,7 +2524,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [SDL_filesystem.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-498)
 
-  Source: [SDL_filesystem.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-211) · [LMX adapter: fs.lm2:3328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3328) · [SDL_filesystem.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-236) · [LMX adapter: fs.lm2:3328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3328)
+  Source: [SDL_filesystem.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-211) · [LMX adapter: fs.lm2:3327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3327) · [SDL_filesystem.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-236) · [LMX adapter: fs.lm2:3327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ccbd93bc0c53f339).
 
@@ -2532,14 +2532,14 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3398)
+- [`fs.OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3397)
 
   Opens up a container for local filesystem storage.
 
   **Result:** a filesystem storage container on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3398):**
+  **Call shape [`SDL_OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3397):**
 
   ```lm2
   fs.sdl\OpenFileStorage(input_path)
@@ -2566,7 +2566,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [SDL_storage.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-177)
 
-  Source: [SDL_storage.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-381) · [LMX adapter: fs.lm2:3391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3391) · [SDL_storage.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-403) · [LMX adapter: fs.lm2:3391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3391)
+  Source: [SDL_storage.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-381) · [LMX adapter: fs.lm2:3390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3390) · [SDL_storage.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-403) · [LMX adapter: fs.lm2:3390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3390)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56af0fa2cf883a5a).
 
@@ -2574,14 +2574,14 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3647)
+- [`fs.OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3646)
 
   Opens up a container using a client-provided storage interface.
 
   **Result:** a storage container on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3647):**
+  **Call shape [`SDL_OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3646):**
 
   ```lm2
   fs.sdl\OpenStorage(input_iface input_userdata)
@@ -2612,7 +2612,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [SDL_storage.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-182)
 
-  Source: [SDL_storage.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-405) · [LMX adapter: fs.lm2:3637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3637) · [SDL_storage.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-432) · [LMX adapter: fs.lm2:3637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3637)
+  Source: [SDL_storage.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-405) · [LMX adapter: fs.lm2:3636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3636) · [SDL_storage.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-432) · [LMX adapter: fs.lm2:3636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3636)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da91d02b23e15b1f).
 
@@ -2620,14 +2620,14 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3428)
+- [`fs.OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3427)
 
   Opens up a read-only container for the application's filesystem.
 
   **Result:** a title storage container on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3428):**
+  **Call shape [`SDL_OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3427):**
 
   ```lm2
   fs.sdl\OpenTitleStorage(input_override input_props)
@@ -2651,7 +2651,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [SDL_storage.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-89)
 
-  Source: [SDL_storage.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-334) · [LMX adapter: fs.lm2:3419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3419) · [SDL_storage.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-353) · [LMX adapter: fs.lm2:3419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3419)
+  Source: [SDL_storage.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-334) · [LMX adapter: fs.lm2:3418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3418) · [SDL_storage.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-353) · [LMX adapter: fs.lm2:3418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_141aba106bb0a091).
 
@@ -2659,14 +2659,14 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3461)
+- [`fs.OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3460)
 
   Opens up a container for a user's unique read/write filesystem.
 
   **Result:** a user storage container on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3461):**
+  **Call shape [`SDL_OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3460):**
 
   ```lm2
   fs.sdl\OpenUserStorage(input_org input_app input_props)
@@ -2694,7 +2694,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [SDL_storage.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-133)
 
-  Source: [SDL_storage.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-355) · [LMX adapter: fs.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3451) · [SDL_storage.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-379) · [LMX adapter: fs.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3451)
+  Source: [SDL_storage.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-355) · [LMX adapter: fs.lm2:3450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3450) · [SDL_storage.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-379) · [LMX adapter: fs.lm2:3450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3450)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c73bd0d00f7320bd).
 
@@ -2710,11 +2710,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 | `path`, `filename`, `fname`, `name` | An object path; old/new or from/to distinguishes move/copy source and destination. |
 | `mode`, `flags`, `new_file`, `old_file`, `flag`, `perm`, `newf`, `templ` | Open mode/permissions, source/new handles for duplication, a temporary-name template and file-buffer configuration. |
 
-- [`fs.SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3954)
+- [`fs.SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3953)
 
   Closes a filehandle. If there are pending write operations, these are finalized before closing.
 
-  **Call shape [`SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3954):**
+  **Call shape [`SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3953):**
 
   ```lm2
   fs.spiffs\SPIFFS_close(input_fs input_fh)
@@ -2722,7 +2722,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [spiffs_hydrogen.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-894)
 
-  Source: [spiffs.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-531) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946) · [spiffs.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-536) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  Source: [spiffs.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-531) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945) · [spiffs.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-536) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_173f1b6ea97c8787).
 
@@ -2730,11 +2730,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4310)
+- [`fs.SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4309)
 
   Closes a directory stream
 
-  **Call shape [`SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4310):**
+  **Call shape [`SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4309):**
 
   ```lm2
   fs.spiffs\SPIFFS_closedir(input_d)
@@ -2742,7 +2742,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [spiffs_hydrogen.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1140)
 
-  Source: [spiffs.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-587) · [LMX adapter: fs.lm2:4304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4304) · [spiffs.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-591) · [LMX adapter: fs.lm2:4304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4304)
+  Source: [spiffs.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-587) · [LMX adapter: fs.lm2:4303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4303) · [spiffs.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-591) · [LMX adapter: fs.lm2:4303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_d1d0605692f34462).
 
@@ -2750,11 +2750,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3876)
+- [`fs.SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3875)
 
   Creates a new file.
 
-  **Call shape [`SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3876):**
+  **Call shape [`SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3875):**
 
   ```lm2
   fs.spiffs\SPIFFS_creat(input_fs input_path input_mode)
@@ -2762,7 +2762,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [spiffs_hydrogen.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-184)
 
-  Source: [spiffs.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-403) · [LMX adapter: fs.lm2:3866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3866) · [spiffs.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-409) · [LMX adapter: fs.lm2:3866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3866)
+  Source: [spiffs.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-403) · [LMX adapter: fs.lm2:3865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3865) · [spiffs.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-409) · [LMX adapter: fs.lm2:3865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3865)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_3b805087fd28709b).
 
@@ -2770,11 +2770,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3861)
+- [`fs.SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3860)
 
   Opens/creates a file.
 
-  **Call shape [`SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3861):**
+  **Call shape [`SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3860):**
 
   ```lm2
   fs.spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
@@ -2782,7 +2782,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [spiffs_hydrogen.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-209)
 
-  Source: [spiffs.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-411) · [LMX adapter: fs.lm2:3848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3848) · [spiffs.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-420) · [LMX adapter: fs.lm2:3848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3848)
+  Source: [spiffs.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-411) · [LMX adapter: fs.lm2:3847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3847) · [spiffs.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-420) · [LMX adapter: fs.lm2:3847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3847)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_7828c9983e54fee1).
 
@@ -2790,11 +2790,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4161)
+- [`fs.SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4160)
 
   Opens a file by given page index. Optimization purposes, opens a file by directly pointing to the page index in the spi flash. If the page index does not point to a file header SPIFFS_ERR_NOT_A_FILE is returned.
 
-  **Call shape [`SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4161):**
+  **Call shape [`SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4160):**
 
   ```lm2
   fs.spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
@@ -2802,7 +2802,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [spiffs_hydrogen.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-323)
 
-  Source: [spiffs.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-437) · [LMX adapter: fs.lm2:4146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4146) · [spiffs.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-451) · [LMX adapter: fs.lm2:4146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4146)
+  Source: [spiffs.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-437) · [LMX adapter: fs.lm2:4145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4145) · [spiffs.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-451) · [LMX adapter: fs.lm2:4145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_6b5a3d4c7e487728).
 
@@ -2810,11 +2810,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3828)
+- [`fs.SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3827)
 
   Opens a directory stream corresponding to the given name. The stream is positioned at the first entry in the directory. On hydrogen builds the name argument is ignored as hydrogen builds always correspond to a flat file structure - no directories.
 
-  **Call shape [`SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3828):**
+  **Call shape [`SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3827):**
 
   ```lm2
   fs.spiffs\SPIFFS_opendir(input_fs input_name input_d)
@@ -2822,7 +2822,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [spiffs_hydrogen.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1045)
 
-  Source: [spiffs.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-576) · [LMX adapter: fs.lm2:3816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3816) · [spiffs.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-585) · [LMX adapter: fs.lm2:3816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3816)
+  Source: [spiffs.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-576) · [LMX adapter: fs.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3815) · [spiffs.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-585) · [LMX adapter: fs.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9455808d5c3552c4).
 
@@ -2830,11 +2830,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_close`](../../docs/core_catalog/bindings/fs.lm2#L1051)
+- [`fs.file_close`](../../docs/core_catalog/bindings/fs.lm2#L1050)
 
   Close the specified file.
 
-  **Call shape [`apr_file_close`](../../docs/core_catalog/bindings/fs.lm2#L1051):**
+  **Call shape [`apr_file_close`](../../docs/core_catalog/bindings/fs.lm2#L1050):**
 
   ```lm2
   fs.apr\file_close(input_file)
@@ -2842,7 +2842,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/open.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-122) · [unix/open.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-253) · [win32/open.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-493)
 
-  Source: [apr_file_io.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-254) · [LMX adapter: fs.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1045) · [apr_file_io.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-258) · [LMX adapter: fs.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1045)
+  Source: [apr_file_io.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-254) · [LMX adapter: fs.lm2:1044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1044) · [apr_file_io.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-258) · [LMX adapter: fs.lm2:1044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1044)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4fc11637ae78cc36).
 
@@ -2850,11 +2850,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_dup`](../../docs/core_catalog/bindings/fs.lm2#L846)
+- [`fs.file_dup`](../../docs/core_catalog/bindings/fs.lm2#L845)
 
   Duplicate the specified file descriptor. *new_file must point to a valid apr_file_t, or point to NULL.
 
-  **Call shape [`apr_file_dup`](../../docs/core_catalog/bindings/fs.lm2#L846):**
+  **Call shape [`apr_file_dup`](../../docs/core_catalog/bindings/fs.lm2#L845):**
 
   ```lm2
   fs.apr\file_dup(input_new_file input_old_file input_p)
@@ -2862,7 +2862,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/filedup.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=en#line-66) · [unix/filedup.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=en#line-128) · [win32/filedup.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=en#line-26)
 
-  Source: [apr_file_io.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-617) · [LMX adapter: fs.lm2:836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-836) · [apr_file_io.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-624) · [LMX adapter: fs.lm2:836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-836)
+  Source: [apr_file_io.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-617) · [LMX adapter: fs.lm2:835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-835) · [apr_file_io.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-624) · [LMX adapter: fs.lm2:835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c0b7800318bdd098).
 
@@ -2870,11 +2870,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L578)
+- [`fs.file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L577)
 
   Duplicate the specified file descriptor and close the original new_file MUST point at a valid apr_file_t. It cannot be NULL.
 
-  **Call shape [`apr_file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L578):**
+  **Call shape [`apr_file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L577):**
 
   ```lm2
   fs.apr\file_dup2(input_new_file input_old_file input_p)
@@ -2882,7 +2882,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/filedup.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=en#line-78) · [unix/filedup.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=en#line-134) · [win32/filedup.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=en#line-69)
 
-  Source: [apr_file_io.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-628) · [LMX adapter: fs.lm2:568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-568) · [apr_file_io.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-636) · [LMX adapter: fs.lm2:568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-568)
+  Source: [apr_file_io.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-628) · [LMX adapter: fs.lm2:567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-567) · [apr_file_io.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-636) · [LMX adapter: fs.lm2:567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec633c45883679ca).
 
@@ -2890,11 +2890,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L903)
+- [`fs.file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L902)
 
   Open a temporary file
 
-  **Call shape [`apr_file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L903):**
+  **Call shape [`apr_file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L902):**
 
   ```lm2
   fs.apr\file_mktemp(input_fp input_templ input_flags input_p)
@@ -2913,7 +2913,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [netware/mktemp.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fmktemp.c&lang=en#line-26) · [unix/mktemp.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fmktemp.c&lang=en#line-176)
 
-  Source: [apr_file_io.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-966) · [LMX adapter: fs.lm2:890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-890) · [apr_file_io.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-983) · [LMX adapter: fs.lm2:890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-890)
+  Source: [apr_file_io.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-966) · [LMX adapter: fs.lm2:889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-889) · [apr_file_io.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-983) · [LMX adapter: fs.lm2:889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-889)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d52131b97f4ac852).
 
@@ -2921,11 +2921,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_open`](../../docs/core_catalog/bindings/fs.lm2#L831)
+- [`fs.file_open`](../../docs/core_catalog/bindings/fs.lm2#L830)
 
   Open the specified file. #APR_FOPEN_READ open for reading #APR_FOPEN_WRITE open for writing #APR_FOPEN_CREATE create the file if not there #APR_FOPEN_APPEND file ptr is set to end prior to all writes #APR_FOPEN_TRUNCATE set length to zero if file exists #APR_FOPEN_BINARY not a text file #APR_FOPEN_BUFFERED buffer the data.
 
-  **Call shape [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L831):**
+  **Call shape [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L830):**
 
   ```lm2
   fs.apr\file_open(input_newf input_fname input_flag input_perm input_pool)
@@ -2944,7 +2944,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/open.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-33) · [unix/open.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-90) · [win32/open.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-321)
 
-  Source: [apr_file_io.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-212) · [LMX adapter: fs.lm2:814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-814) · [apr_file_io.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-250) · [LMX adapter: fs.lm2:814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-814)
+  Source: [apr_file_io.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-212) · [LMX adapter: fs.lm2:813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-813) · [apr_file_io.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-250) · [LMX adapter: fs.lm2:813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d1827ef6050e00ff).
 
@@ -2952,11 +2952,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_close`](../../docs/core_catalog/bindings/fs.lm2#L1840)
+- [`fs.f_close`](../../docs/core_catalog/bindings/fs.lm2#L1839)
 
   Close an open file object
 
-  **Call shape [`f_close`](../../docs/core_catalog/bindings/fs.lm2#L1840):**
+  **Call shape [`f_close`](../../docs/core_catalog/bindings/fs.lm2#L1839):**
 
   ```lm2
   fs.fatfs\f_close(input_fp)
@@ -2979,7 +2979,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [ff.c:4304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4304)
 
-  Source: [ff.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-324) · [LMX adapter: fs.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1834) · [ff.c:4305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4305)
+  Source: [ff.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-324) · [LMX adapter: fs.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1833) · [ff.c:4305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_40d9de916f340e83).
 
@@ -2987,11 +2987,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1829)
+- [`fs.f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1828)
 
   Close an open directory
 
-  **Call shape [`f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1829):**
+  **Call shape [`f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1828):**
 
   ```lm2
   fs.fatfs\f_closedir(input_dp)
@@ -2999,7 +2999,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [ff.c:4786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4786)
 
-  Source: [ff.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-331) · [LMX adapter: fs.lm2:1823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1823) · [ff.c:4787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4787)
+  Source: [ff.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-331) · [LMX adapter: fs.lm2:1822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1822) · [ff.c:4787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4787)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_1ba4f53c16859693).
 
@@ -3007,11 +3007,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_open`](../../docs/core_catalog/bindings/fs.lm2#L1670)
+- [`fs.f_open`](../../docs/core_catalog/bindings/fs.lm2#L1669)
 
   Open or create a file
 
-  **Call shape [`f_open`](../../docs/core_catalog/bindings/fs.lm2#L1670):**
+  **Call shape [`f_open`](../../docs/core_catalog/bindings/fs.lm2#L1669):**
 
   ```lm2
   fs.fatfs\f_open(input_fp input_path input_mode)
@@ -3019,7 +3019,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [ff.c:3804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3804)
 
-  Source: [ff.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-323) · [LMX adapter: fs.lm2:1660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1660) · [ff.c:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3805)
+  Source: [ff.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-323) · [LMX adapter: fs.lm2:1659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1659) · [ff.c:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3805)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_9e5d0e73fde725df).
 
@@ -3027,11 +3027,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1561)
+- [`fs.f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1560)
 
   Open a directory
 
-  **Call shape [`f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1561):**
+  **Call shape [`f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1560):**
 
   ```lm2
   fs.fatfs\f_opendir(input_dp input_path)
@@ -3039,7 +3039,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [ff.c:4724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4724)
 
-  Source: [ff.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-330) · [LMX adapter: fs.lm2:1553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1553) · [ff.c:4725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4725)
+  Source: [ff.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-330) · [LMX adapter: fs.lm2:1552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1552) · [ff.c:4725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_8f202c6ecdab47c7).
 
@@ -3047,17 +3047,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L2284)
+- [`fs.gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L2283)
 
-  **Call shape [`gb_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2284):**
+  **Call shape [`gb_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2283):**
 
   ```lm2
   fs.gb\file_close(input_file)
   ```
 
-  **Implementation in header:** [gb.h:7714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7714) · [LMX adapter: fs.lm2:2279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2279)
+  **Implementation in header:** [gb.h:7714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7714) · [LMX adapter: fs.lm2:2278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2278)
 
-  Source: [gb.h:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2034) · [LMX adapter: fs.lm2:2279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2279)
+  Source: [gb.h:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2034) · [LMX adapter: fs.lm2:2278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8d2ef6134158117).
 
@@ -3065,17 +3065,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_create`](../../docs/core_catalog/bindings/fs.lm2#L2090)
+- [`fs.file_create`](../../docs/core_catalog/bindings/fs.lm2#L2089)
 
-  **Call shape [`gb_file_create`](../../docs/core_catalog/bindings/fs.lm2#L2090):**
+  **Call shape [`gb_file_create`](../../docs/core_catalog/bindings/fs.lm2#L2089):**
 
   ```lm2
   fs.gb\file_create(input_file input_filename)
   ```
 
-  **Implementation in header:** [gb.h:7794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7794) · [LMX adapter: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2083)
+  **Implementation in header:** [gb.h:7794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7794) · [LMX adapter: fs.lm2:2082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2082)
 
-  Source: [gb.h:2022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2022) · [LMX adapter: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2083)
+  Source: [gb.h:2022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2022) · [LMX adapter: fs.lm2:2082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2082)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_03e369028914cfcf).
 
@@ -3083,17 +3083,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L2096)
+- [`fs.gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L2095)
 
-  **Call shape [`gb_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2096):**
+  **Call shape [`gb_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2095):**
 
   ```lm2
   fs.gb\file_open(input_file input_filename)
   ```
 
-  **Implementation in header:** [gb.h:7799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7799) · [LMX adapter: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2083)
+  **Implementation in header:** [gb.h:7799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7799) · [LMX adapter: fs.lm2:2082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2082)
 
-  Source: [gb.h:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2023) · [LMX adapter: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2083)
+  Source: [gb.h:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2023) · [LMX adapter: fs.lm2:2082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2082)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_02cce8b6e229675f).
 
@@ -3101,17 +3101,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2174)
+- [`fs.file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2173)
 
-  **Call shape [`gb_file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2174):**
+  **Call shape [`gb_file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2173):**
 
   ```lm2
   fs.gb\file_open_mode(input_file input_mode input_filename)
   ```
 
-  **Implementation in header:** [gb.h:7701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7701) · [LMX adapter: fs.lm2:2165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2165)
+  **Implementation in header:** [gb.h:7701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7701) · [LMX adapter: fs.lm2:2164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2164)
 
-  Source: [gb.h:2024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2024) · [LMX adapter: fs.lm2:2165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2165)
+  Source: [gb.h:2024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2024) · [LMX adapter: fs.lm2:2164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2164)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b59661983b80b74f).
 
@@ -3119,11 +3119,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2730)
+- [`fs.lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2729)
 
   Close a file
 
-  **Call shape [`lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2730):**
+  **Call shape [`lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2729):**
 
   ```lm2
   fs.littlefs\lfs_file_close(input_lfs input_file)
@@ -3141,7 +3141,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [lfs.c:6187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6187)
 
-  Source: [lfs.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-596) · [LMX adapter: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2722) · [lfs.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-602) · [LMX adapter: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2722)
+  Source: [lfs.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-596) · [LMX adapter: fs.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2721) · [lfs.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-602) · [LMX adapter: fs.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2721)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_fac298f7bfa02e40).
 
@@ -3149,11 +3149,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2780)
+- [`fs.lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2779)
 
   Open a file
 
-  **Call shape [`lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2780):**
+  **Call shape [`lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2779):**
 
   ```lm2
   fs.littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
@@ -3171,7 +3171,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [lfs.c:6150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6150)
 
-  Source: [lfs.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-569) · [LMX adapter: fs.lm2:2768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2768) · [lfs.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-575) · [LMX adapter: fs.lm2:2768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2768)
+  Source: [lfs.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-569) · [LMX adapter: fs.lm2:2767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2767) · [lfs.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-575) · [LMX adapter: fs.lm2:2767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2767)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_690940a9fd865800).
 
@@ -3179,11 +3179,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2800)
+- [`fs.lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2799)
 
   Open a file with extra configuration
 
-  **Call shape [`lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2800):**
+  **Call shape [`lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2799):**
 
   ```lm2
   fs.littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
@@ -3205,7 +3205,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [lfs.c:6167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6167)
 
-  Source: [lfs.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-582) · [LMX adapter: fs.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2785) · [lfs.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-592) · [LMX adapter: fs.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2785)
+  Source: [lfs.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-582) · [LMX adapter: fs.lm2:2784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2784) · [lfs.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-592) · [LMX adapter: fs.lm2:2784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2784)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6e8b268b535e49a0).
 
@@ -3221,11 +3221,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 | `fname`, `filename`, `from_path`, `to_path` | An object path; old/new or from/to distinguishes move/copy source and destination. |
 | `data`, `key`, `perms`, `buffer`, `bufsize`, `cleanup`, `attributes`, `attr_mask` | File buffering/user data, cleanup/event callback, permissions and an attribute-change mask. Offset/bytes specifies a position change. |
 
-- [`fs.SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4008)
+- [`fs.SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4007)
 
   Registers a callback function that keeps track on operations on file headers. Do note, that this callback is called from within internal spiffs mechanisms. Any operations on the actual file system being callbacked from in this callback will mess things up for sure - do not do this. This can be used to track where files are and move around during garbage collection, which in turn can be used to build location tables in ram. Used in conjuction with SPIFFS_open_by_page this may improve performance when opening a lot of files. Must be invoked after mount.
 
-  **Call shape [`SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4008):**
+  **Call shape [`SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4007):**
 
   ```lm2
   fs.spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
@@ -3233,7 +3233,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [spiffs_hydrogen.c:1286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1286)
 
-  Source: [spiffs.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-700) · [LMX adapter: fs.lm2:3997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3997) · [spiffs.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-714) · [LMX adapter: fs.lm2:3997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3997)
+  Source: [spiffs.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-700) · [LMX adapter: fs.lm2:3996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3996) · [spiffs.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-714) · [LMX adapter: fs.lm2:3996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_f1174040a3d05cbb).
 
@@ -3241,11 +3241,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_append`](../../docs/core_catalog/bindings/fs.lm2#L295)
+- [`fs.file_append`](../../docs/core_catalog/bindings/fs.lm2#L294)
 
   Append the specified file to another file. The new file does not need to exist, it will be created if required. Note that advanced filesystem permissions such as ACLs are not duplicated by this API. The target permissions (including duplicating the source file permissions) are assigned only when the target file does not yet exist.
 
-  **Call shape [`apr_file_append`](../../docs/core_catalog/bindings/fs.lm2#L295):**
+  **Call shape [`apr_file_append`](../../docs/core_catalog/bindings/fs.lm2#L294):**
 
   ```lm2
   fs.apr\file_append(input_from_path input_to_path input_perms input_pool)
@@ -3253,7 +3253,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [copy.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fcopy.c&lang=en#line-110)
 
-  Source: [apr_file_io.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-308) · [LMX adapter: fs.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-280) · [apr_file_io.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-323) · [LMX adapter: fs.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-280)
+  Source: [apr_file_io.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-308) · [LMX adapter: fs.lm2:279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-279) · [apr_file_io.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-323) · [LMX adapter: fs.lm2:279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_81ded4b79e7ab9c0).
 
@@ -3261,11 +3261,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L209)
+- [`fs.file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L208)
 
   Set attributes of the specified file. #APR_FILE_ATTR_READONLY - make the file readonly #APR_FILE_ATTR_EXECUTABLE - make the file executable #APR_FILE_ATTR_HIDDEN - make the file hidden This function should be used in preference to explicit manipulation of the file permissions, because the operations to provide these attributes are platform specific and may involve more than simply setting permission bits.
 
-  **Call shape [`apr_file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L209):**
+  **Call shape [`apr_file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L208):**
 
   ```lm2
   fs.apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
@@ -3281,7 +3281,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [netware/filestat.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=en#line-141) · [os2/filestat.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=en#line-180) · [unix/filestat.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=en#line-184) · [win32/filestat.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=en#line-796)
 
-  Source: [apr_file_io.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-862) · [LMX adapter: fs.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-195) · [apr_file_io.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-878) · [LMX adapter: fs.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-195)
+  Source: [apr_file_io.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-862) · [LMX adapter: fs.lm2:194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-194) · [apr_file_io.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-878) · [LMX adapter: fs.lm2:194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b082afbc4ce7eb92).
 
@@ -3289,11 +3289,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L608)
+- [`fs.file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L607)
 
   Give the specified apr file handle a new buffer It is possible to add a buffer to previously unbuffered file handles, the #APR_FOPEN_BUFFERED flag will be added to the file handle's flags. Likewise, with buffer=NULL and bufsize=0 arguments it is possible to make a previously buffered file handle unbuffered.
 
-  **Call shape [`apr_file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L608):**
+  **Call shape [`apr_file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L607):**
 
   ```lm2
   fs.apr\file_buffer_set(input_thefile input_buffer input_bufsize)
@@ -3301,7 +3301,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/buffer.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fbuffer.c&lang=en#line-20) · [unix/buffer.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fbuffer.c&lang=en#line-21) · [win32/buffer.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fbuffer.c&lang=en#line-20)
 
-  Source: [apr_file_io.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-655) · [LMX adapter: fs.lm2:596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-596) · [apr_file_io.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-666) · [LMX adapter: fs.lm2:596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-596)
+  Source: [apr_file_io.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-655) · [LMX adapter: fs.lm2:595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-595) · [apr_file_io.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-666) · [LMX adapter: fs.lm2:595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ac9e30e222cf1ef1).
 
@@ -3309,11 +3309,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L744)
+- [`fs.file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L743)
 
   Return the data associated with the current file.
 
-  **Call shape [`apr_file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L744):**
+  **Call shape [`apr_file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L743):**
 
   ```lm2
   fs.apr\file_data_get(input_data input_key input_file)
@@ -3321,7 +3321,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [fileacc.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=en#line-108)
 
-  Source: [apr_file_io.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-816) · [LMX adapter: fs.lm2:734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-734) · [apr_file_io.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-822) · [LMX adapter: fs.lm2:734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-734)
+  Source: [apr_file_io.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-816) · [LMX adapter: fs.lm2:733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-733) · [apr_file_io.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-822) · [LMX adapter: fs.lm2:733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9492d6c0968a0290).
 
@@ -3329,11 +3329,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L545)
+- [`fs.file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L544)
 
   Set the data associated with the current file.
 
-  **Call shape [`apr_file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L545):**
+  **Call shape [`apr_file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L544):**
 
   ```lm2
   fs.apr\file_data_set(input_file input_data input_key input_cleanup)
@@ -3341,7 +3341,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [fileacc.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=en#line-114)
 
-  Source: [apr_file_io.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-825) · [LMX adapter: fs.lm2:533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-533) · [apr_file_io.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-832) · [LMX adapter: fs.lm2:533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-533)
+  Source: [apr_file_io.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-825) · [LMX adapter: fs.lm2:532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-532) · [apr_file_io.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-832) · [LMX adapter: fs.lm2:532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-532)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1b34cac6d3ac8dda).
 
@@ -3349,13 +3349,13 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1041)
+- [`fs.file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1040)
 
   Retrieve the flags that were passed into apr_file_open() when the file was opened.
 
   **Result:** apr_int32_t the flags
 
-  **Call shape [`apr_file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1041):**
+  **Call shape [`apr_file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1040):**
 
   ```lm2
   fs.apr\file_flags_get(input_f)
@@ -3378,7 +3378,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [fileacc.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=en#line-29)
 
-  Source: [apr_file_io.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-943) · [LMX adapter: fs.lm2:1033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1033) · [apr_file_io.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-948) · [LMX adapter: fs.lm2:1033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1033)
+  Source: [apr_file_io.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-943) · [LMX adapter: fs.lm2:1032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1032) · [apr_file_io.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-948) · [LMX adapter: fs.lm2:1032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1032)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1046752e221e8a0b).
 
@@ -3386,11 +3386,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L353)
+- [`fs.file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L352)
 
   return the file name of the current file.
 
-  **Call shape [`apr_file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L353):**
+  **Call shape [`apr_file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L352):**
 
   ```lm2
   fs.apr\file_name_get(input_new_path input_thefile)
@@ -3398,7 +3398,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [fileacc.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=en#line-22)
 
-  Source: [apr_file_io.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-808) · [LMX adapter: fs.lm2:345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-345) · [apr_file_io.h:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-813) · [LMX adapter: fs.lm2:345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-345)
+  Source: [apr_file_io.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-808) · [LMX adapter: fs.lm2:344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-344) · [apr_file_io.h:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-813) · [LMX adapter: fs.lm2:344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-344)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5bd3395cb8ed3871).
 
@@ -3406,11 +3406,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L222)
+- [`fs.file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L221)
 
   set the specified file's permission bits.
 
-  **Call shape [`apr_file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L222):**
+  **Call shape [`apr_file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L221):**
 
   ```lm2
   fs.apr\file_perms_set(input_fname input_perms)
@@ -3430,7 +3430,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [netware/filestat.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=en#line-131) · [os2/filestat.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=en#line-128) · [unix/filestat.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=en#line-174) · [win32/filestat.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=en#line-567)
 
-  Source: [apr_file_io.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-847) · [LMX adapter: fs.lm2:214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-214) · [apr_file_io.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-859) · [LMX adapter: fs.lm2:214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-214)
+  Source: [apr_file_io.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-847) · [LMX adapter: fs.lm2:213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-213) · [apr_file_io.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-859) · [LMX adapter: fs.lm2:213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_57f929965ebd4766).
 
@@ -3438,11 +3438,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L856)
+- [`fs.file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L855)
 
   Move the specified file descriptor to a new pool Unlike apr_file_dup2(), this function doesn't do an OS dup() operation on the underlying descriptor; it just moves the descriptor's apr_file_t wrapper to a new pool. The new pool need not be an ancestor of old_file's pool. After calling this function, old_file may not be used
 
-  **Call shape [`apr_file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L856):**
+  **Call shape [`apr_file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L855):**
 
   ```lm2
   fs.apr\file_setaside(input_new_file input_old_file input_p)
@@ -3450,7 +3450,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/filedup.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=en#line-85) · [unix/filedup.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=en#line-140) · [win32/filedup.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=en#line-189)
 
-  Source: [apr_file_io.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-640) · [LMX adapter: fs.lm2:836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-836) · [apr_file_io.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-651) · [LMX adapter: fs.lm2:836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-836)
+  Source: [apr_file_io.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-640) · [LMX adapter: fs.lm2:835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-835) · [apr_file_io.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-651) · [LMX adapter: fs.lm2:835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_27b8c0e3e4ff41ed).
 
@@ -3458,11 +3458,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L439)
+- [`fs.file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L438)
 
   Truncate the file's length to the specified offset The read/write file offset is repositioned to offset.
 
-  **Call shape [`apr_file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L439):**
+  **Call shape [`apr_file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L438):**
 
   ```lm2
   fs.apr\file_trunc(input_fp input_offset)
@@ -3470,7 +3470,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation — source variants:** [os2/seek.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fseek.c&lang=en#line-107) · [unix/seek.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fseek.c&lang=en#line-99) · [win32/seek.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fseek.c&lang=en#line-157)
 
-  Source: [apr_file_io.h:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-935) · [LMX adapter: fs.lm2:431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-431) · [apr_file_io.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-941) · [LMX adapter: fs.lm2:431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-431)
+  Source: [apr_file_io.h:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-935) · [LMX adapter: fs.lm2:430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-430) · [apr_file_io.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-941) · [LMX adapter: fs.lm2:430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c74c947e0c5d767e).
 
@@ -3478,11 +3478,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1473)
+- [`fs.f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1472)
 
   Divide a physical drive into some partitions
 
-  **Call shape [`f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1473):**
+  **Call shape [`f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1472):**
 
   ```lm2
   fs.fatfs\f_fdisk(input_pdrv input_ptbl input_work)
@@ -3490,7 +3490,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [ff.c:6554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6554)
 
-  Source: [ff.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-351) · [LMX adapter: fs.lm2:1463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1463) · [ff.c:6555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6555)
+  Source: [ff.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-351) · [LMX adapter: fs.lm2:1462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1462) · [ff.c:6555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6555)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_ac57f737ccf36558).
 
@@ -3498,11 +3498,11 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1426)
+- [`fs.f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1425)
 
   Set current code page
 
-  **Call shape [`f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1426):**
+  **Call shape [`f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1425):**
 
   ```lm2
   fs.fatfs\f_setcp(input_cp)
@@ -3510,7 +3510,7 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **C implementation:** [ff.c:7232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-7232)
 
-  Source: [ff.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-352) · [LMX adapter: fs.lm2:1420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1420) · [ff.c:7233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-7233)
+  Source: [ff.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-352) · [LMX adapter: fs.lm2:1419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1419) · [ff.c:7233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-7233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_162b2d1a5b8bec64).
 
@@ -3518,17 +3518,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2312)
+- [`fs.file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2311)
 
-  **Call shape [`gb_file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2312):**
+  **Call shape [`gb_file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2311):**
 
   ```lm2
   fs.gb\file_free_contents(input_fc)
   ```
 
-  **Implementation in header:** [gb.h:8063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8063) · [LMX adapter: fs.lm2:2308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2308)
+  **Implementation in header:** [gb.h:8063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8063) · [LMX adapter: fs.lm2:2307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2307)
 
-  Source: [gb.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2053) · [LMX adapter: fs.lm2:2308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2308)
+  Source: [gb.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2053) · [LMX adapter: fs.lm2:2307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_761b154322dc8fd6).
 
@@ -3536,17 +3536,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2266)
+- [`fs.file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2265)
 
-  **Call shape [`gb_file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2266):**
+  **Call shape [`gb_file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2265):**
 
   ```lm2
   fs.gb\file_has_changed(input_file)
   ```
 
-  **Implementation in header:** [gb.h:7806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7806) · [LMX adapter: fs.lm2:2261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2261)
+  **Implementation in header:** [gb.h:7806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7806) · [LMX adapter: fs.lm2:2260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2260)
 
-  Source: [gb.h:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2040) · [LMX adapter: fs.lm2:2261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2261)
+  Source: [gb.h:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2040) · [LMX adapter: fs.lm2:2260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_dee8d3e8285f6394).
 
@@ -3554,17 +3554,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_move`](../../docs/core_catalog/bindings/fs.lm2#L2013)
+- [`fs.file_move`](../../docs/core_catalog/bindings/fs.lm2#L2012)
 
-  **Call shape [`gb_file_move`](../../docs/core_catalog/bindings/fs.lm2#L2013):**
+  **Call shape [`gb_file_move`](../../docs/core_catalog/bindings/fs.lm2#L2012):**
 
   ```lm2
   fs.gb\file_move(input_existing_filename input_new_filename)
   ```
 
-  **Implementation in header — source variants:** [gb.h:7950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7950) · [LMX adapter: fs.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2007) · [gb.h:8018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8018) · [LMX adapter: fs.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2007)
+  **Implementation in header — source variants:** [gb.h:7950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7950) · [LMX adapter: fs.lm2:2006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2006) · [gb.h:8018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8018) · [LMX adapter: fs.lm2:2006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2006)
 
-  Source: [gb.h:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2060) · [LMX adapter: fs.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2007)
+  Source: [gb.h:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2060) · [LMX adapter: fs.lm2:2006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2006)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_474004d76d4a09e4).
 
@@ -3572,17 +3572,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_name`](../../docs/core_catalog/bindings/fs.lm2#L2275)
+- [`fs.file_name`](../../docs/core_catalog/bindings/fs.lm2#L2274)
 
-  **Call shape [`gb_file_name`](../../docs/core_catalog/bindings/fs.lm2#L2275):**
+  **Call shape [`gb_file_name`](../../docs/core_catalog/bindings/fs.lm2#L2274):**
 
   ```lm2
   fs.gb\file_name(input_file)
   ```
 
-  **Implementation in header:** [gb.h:7804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7804) · [LMX adapter: fs.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2270)
+  **Implementation in header:** [gb.h:7804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7804) · [LMX adapter: fs.lm2:2269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2269)
 
-  Source: [gb.h:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2038) · [LMX adapter: fs.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2270)
+  Source: [gb.h:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2038) · [LMX adapter: fs.lm2:2269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ec3d9848c7b259b0).
 
@@ -3590,17 +3590,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_new`](../../docs/core_catalog/bindings/fs.lm2#L2160)
+- [`fs.file_new`](../../docs/core_catalog/bindings/fs.lm2#L2159)
 
-  **Call shape [`gb_file_new`](../../docs/core_catalog/bindings/fs.lm2#L2160):**
+  **Call shape [`gb_file_new`](../../docs/core_catalog/bindings/fs.lm2#L2159):**
 
   ```lm2
   fs.gb\file_new(input_file input_fd input_ops input_filename)
   ```
 
-  **Implementation in header:** [gb.h:7684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7684) · [LMX adapter: fs.lm2:2149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2149)
+  **Implementation in header:** [gb.h:7684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7684) · [LMX adapter: fs.lm2:2148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2148)
 
-  Source: [gb.h:2025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2025) · [LMX adapter: fs.lm2:2149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2149)
+  Source: [gb.h:2025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2025) · [LMX adapter: fs.lm2:2148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c4b9bf1c4e91af21).
 
@@ -3608,17 +3608,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2186)
+- [`fs.file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2185)
 
-  **Call shape [`gb_file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2186):**
+  **Call shape [`gb_file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2185):**
 
   ```lm2
   fs.gb\file_skip(input_file input_bytes)
   ```
 
-  **Implementation in header:** [gb.h:7777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7777) · [LMX adapter: fs.lm2:2179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2179)
+  **Implementation in header:** [gb.h:7777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7777) · [LMX adapter: fs.lm2:2178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2178)
 
-  Source: [gb.h:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2032) · [LMX adapter: fs.lm2:2179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2179)
+  Source: [gb.h:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2032) · [LMX adapter: fs.lm2:2178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2178)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6e2ddd6689a36a24).
 
@@ -3638,14 +3638,14 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 | `buffer`, `size`, `len`, `buf`, `buff`, `nbytes`, `bytes_read`, `destination` | Destination buffer and requested byte count. Bytes_read/br or the API’s counter receives the actual count, which can be smaller than requested. |
 | `offset`, `whence`, `ch`, `offs`, `off`, `ofs`, `fptr`, `where` | Seek offset and origin, or storage for one character. Zero_terminate requests NUL termination in the corresponding string-reading variant. |
 
-- [`fs.ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3632)
+- [`fs.ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3631)
 
   Synchronously read a file from a storage container into a client-provided buffer.
 
   **Result:** true if the file was read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3632):**
+  **Call shape [`SDL_ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3631):**
 
   ```lm2
   fs.sdl\ReadStorageFile(input_storage input_path input_destination input_length)
@@ -3668,7 +3668,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [SDL_storage.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-244)
 
-  Source: [SDL_storage.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-483) · [LMX adapter: fs.lm2:3619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3619) · [SDL_storage.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-504) · [LMX adapter: fs.lm2:3619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3619)
+  Source: [SDL_storage.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-483) · [LMX adapter: fs.lm2:3618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3618) · [SDL_storage.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-504) · [LMX adapter: fs.lm2:3618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3618)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa12b3b3e250ad1a).
 
@@ -3676,13 +3676,13 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3702)
+- [`fs.StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3701)
 
   Checks if the storage container is ready to use.
 
   **Result:** true if the container is ready, false otherwise.
 
-  **Call shape [`SDL_StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3702):**
+  **Call shape [`SDL_StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3701):**
 
   ```lm2
   fs.sdl\StorageReady(input_storage)
@@ -3716,7 +3716,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [SDL_storage.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-217)
 
-  Source: [SDL_storage.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-452) · [LMX adapter: fs.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3686) · [SDL_storage.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-465) · [LMX adapter: fs.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3686)
+  Source: [SDL_storage.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-452) · [LMX adapter: fs.lm2:3685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3685) · [SDL_storage.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-465) · [LMX adapter: fs.lm2:3685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3685)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6408e5f648424621).
 
@@ -3724,11 +3724,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3961)
+- [`fs.SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3960)
 
   Check if EOF reached.
 
-  **Call shape [`SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3961):**
+  **Call shape [`SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3960):**
 
   ```lm2
   fs.spiffs\SPIFFS_eof(input_fs input_fh)
@@ -3736,7 +3736,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [spiffs_hydrogen.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1238)
 
-  Source: [spiffs.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-686) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946) · [spiffs.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-691) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  Source: [spiffs.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-686) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945) · [spiffs.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-691) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cb9acf17835425ae).
 
@@ -3744,11 +3744,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4110)
+- [`fs.SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4109)
 
   Moves the read/write file offset. Resulting offset is returned or negative if error. lseek(fs, fd, 0, SPIFFS_SEEK_CUR) will thus return current offset.
 
-  **Call shape [`SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4110):**
+  **Call shape [`SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4109):**
 
   ```lm2
   fs.spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
@@ -3756,7 +3756,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [spiffs_hydrogen.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-599)
 
-  Source: [spiffs.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-473) · [LMX adapter: fs.lm2:4095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4095) · [spiffs.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-483) · [LMX adapter: fs.lm2:4095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4095)
+  Source: [spiffs.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-473) · [LMX adapter: fs.lm2:4094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4094) · [spiffs.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-483) · [LMX adapter: fs.lm2:4094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4094)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5cc8653fdc3557d3).
 
@@ -3764,13 +3764,13 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4041)
+- [`fs.SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4040)
 
   Reads from given filehandle.
 
   **Result:** number of bytes read, or -1 if error
 
-  **Call shape [`SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4041):**
+  **Call shape [`SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4040):**
 
   ```lm2
   fs.spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
@@ -3778,7 +3778,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [spiffs_hydrogen.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-424)
 
-  Source: [spiffs.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-453) · [LMX adapter: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4028) · [spiffs.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-461) · [LMX adapter: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4028)
+  Source: [spiffs.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-453) · [LMX adapter: fs.lm2:4027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4027) · [spiffs.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-461) · [LMX adapter: fs.lm2:4027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5066c634cb8c45e1).
 
@@ -3786,13 +3786,13 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3769)
+- [`fs.SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3768)
 
   Reads a directory into given spifs_dirent struct.
 
   **Result:** null if error or end of stream, else given dirent is returned
 
-  **Call shape [`SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3769):**
+  **Call shape [`SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3768):**
 
   ```lm2
   fs.spiffs\SPIFFS_readdir(input_d input_e)
@@ -3800,7 +3800,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [spiffs_hydrogen.c:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1103)
 
-  Source: [spiffs.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-593) · [LMX adapter: fs.lm2:3760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3760) · [spiffs.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-599) · [LMX adapter: fs.lm2:3760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3760)
+  Source: [spiffs.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-593) · [LMX adapter: fs.lm2:3759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3759) · [spiffs.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-599) · [LMX adapter: fs.lm2:3759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3759)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_b4ad350957b1335f).
 
@@ -3808,11 +3808,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3992)
+- [`fs.SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3991)
 
   Get position in file.
 
-  **Call shape [`SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3992):**
+  **Call shape [`SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3991):**
 
   ```lm2
   fs.spiffs\SPIFFS_tell(input_fs input_fh)
@@ -3820,7 +3820,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [spiffs_hydrogen.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1262)
 
-  Source: [spiffs.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-693) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946) · [spiffs.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-698) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  Source: [spiffs.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-693) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945) · [spiffs.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-698) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_fd1061728c57b3a0).
 
@@ -3828,11 +3828,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1061)
+- [`fs.file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1060)
 
   Are we at the end of the file Returns #APR_EOF if we are at the end of file, #APR_SUCCESS otherwise.
 
-  **Call shape [`apr_file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1061):**
+  **Call shape [`apr_file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1060):**
 
   ```lm2
   fs.apr\file_eof(input_fptr)
@@ -3840,7 +3840,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation — source variants:** [os2/open.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-216) · [unix/open.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-325) · [win32/open.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-671)
 
-  Source: [apr_file_io.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-328) · [LMX adapter: fs.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1055) · [apr_file_io.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-333) · [LMX adapter: fs.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1055)
+  Source: [apr_file_io.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-328) · [LMX adapter: fs.lm2:1054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1054) · [apr_file_io.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-333) · [LMX adapter: fs.lm2:1054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ac8f030924868b5c).
 
@@ -3848,11 +3848,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_getc`](../../docs/core_catalog/bindings/fs.lm2#L715)
+- [`fs.file_getc`](../../docs/core_catalog/bindings/fs.lm2#L714)
 
   Read a character from the specified file.
 
-  **Call shape [`apr_file_getc`](../../docs/core_catalog/bindings/fs.lm2#L715):**
+  **Call shape [`apr_file_getc`](../../docs/core_catalog/bindings/fs.lm2#L714):**
 
   ```lm2
   fs.apr\file_getc(input_ch input_thefile)
@@ -3860,7 +3860,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation — source variants:** [os2/readwrite.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-249) · [unix/readwrite.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-301) · [win32/readwrite.c:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-557)
 
-  Source: [apr_file_io.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-567) · [LMX adapter: fs.lm2:707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-707) · [apr_file_io.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-572) · [LMX adapter: fs.lm2:707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-707)
+  Source: [apr_file_io.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-567) · [LMX adapter: fs.lm2:706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-706) · [apr_file_io.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-572) · [LMX adapter: fs.lm2:706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_19695abc2f106907).
 
@@ -3868,11 +3868,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_gets`](../../docs/core_catalog/bindings/fs.lm2#L702)
+- [`fs.file_gets`](../../docs/core_catalog/bindings/fs.lm2#L701)
 
   Read a line from the specified file The buffer will be NUL-terminated if any characters are stored. The newline at the end of the line will not be stripped.
 
-  **Call shape [`apr_file_gets`](../../docs/core_catalog/bindings/fs.lm2#L702):**
+  **Call shape [`apr_file_gets`](../../docs/core_catalog/bindings/fs.lm2#L701):**
 
   ```lm2
   fs.apr\file_gets(input_str input_len input_thefile)
@@ -3880,7 +3880,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation — source variants:** [os2/readwrite.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-317) · [unix/readwrite.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-413) · [win32/readwrite.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-583)
 
-  Source: [apr_file_io.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-581) · [LMX adapter: fs.lm2:691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-691) · [apr_file_io.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-589) · [LMX adapter: fs.lm2:691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-691)
+  Source: [apr_file_io.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-581) · [LMX adapter: fs.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-690) · [apr_file_io.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-589) · [LMX adapter: fs.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d47bd9b96bb6d82a).
 
@@ -3888,11 +3888,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_read`](../../docs/core_catalog/bindings/fs.lm2#L563)
+- [`fs.file_read`](../../docs/core_catalog/bindings/fs.lm2#L562)
 
   Read data from the specified file. apr_file_read() will read up to the specified number of bytes, but never more. If there isn't enough data to fill that number of bytes, all of the available data is read. The third argument is modified to reflect the number of bytes read. If a char was put back into the stream via ungetc, it will be the first character returned.
 
-  **Call shape [`apr_file_read`](../../docs/core_catalog/bindings/fs.lm2#L563):**
+  **Call shape [`apr_file_read`](../../docs/core_catalog/bindings/fs.lm2#L562):**
 
   ```lm2
   fs.apr\file_read(input_thefile input_buf input_nbytes)
@@ -3908,7 +3908,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation — source variants:** [os2/readwrite.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-27) · [unix/readwrite.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-85) · [win32/readwrite.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-227)
 
-  Source: [apr_file_io.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-436) · [LMX adapter: fs.lm2:550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-550) · [apr_file_io.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-453) · [LMX adapter: fs.lm2:550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-550)
+  Source: [apr_file_io.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-436) · [LMX adapter: fs.lm2:549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-549) · [apr_file_io.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-453) · [LMX adapter: fs.lm2:549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7316e6875aa50689).
 
@@ -3916,11 +3916,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L528)
+- [`fs.file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L527)
 
   Read data from the specified file, ensuring that the buffer is filled before returning. apr_file_read_full() will read up to the specified number of bytes, but never more. If there isn't enough data to fill that number of bytes, then the process/thread will block until it is available or EOF is reached. If a char was put back into the stream via ungetc, it will be the first character returned.
 
-  **Call shape [`apr_file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L528):**
+  **Call shape [`apr_file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L527):**
 
   ```lm2
   fs.apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
@@ -3939,7 +3939,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [fullrw.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=en#line-20)
 
-  Source: [apr_file_io.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-493) · [LMX adapter: fs.lm2:513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-513) · [apr_file_io.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-513) · [LMX adapter: fs.lm2:513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-513)
+  Source: [apr_file_io.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-493) · [LMX adapter: fs.lm2:512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-512) · [apr_file_io.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-513) · [LMX adapter: fs.lm2:512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_df6e4d6aaea5281c).
 
@@ -3947,11 +3947,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_seek`](../../docs/core_catalog/bindings/fs.lm2#L456)
+- [`fs.file_seek`](../../docs/core_catalog/bindings/fs.lm2#L455)
 
   Move the read/write file offset to a specified byte within a file. #APR_SET -- set the offset to offset #APR_CUR -- add the offset to the current position #APR_END -- add the offset to the current file size The third argument is modified to be the offset the pointer was actually moved to.
 
-  **Call shape [`apr_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L456):**
+  **Call shape [`apr_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L455):**
 
   ```lm2
   fs.apr\file_seek(input_thefile input_where input_offset)
@@ -3959,7 +3959,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation — source variants:** [os2/seek.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fseek.c&lang=en#line-56) · [unix/seek.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fseek.c&lang=en#line-52) · [win32/seek.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fseek.c&lang=en#line-72)
 
-  Source: [apr_file_io.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-676) · [LMX adapter: fs.lm2:444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-444) · [apr_file_io.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-687) · [LMX adapter: fs.lm2:444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-444)
+  Source: [apr_file_io.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-676) · [LMX adapter: fs.lm2:443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-443) · [apr_file_io.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-687) · [LMX adapter: fs.lm2:443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_12cbfb044421a2ec).
 
@@ -3967,11 +3967,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L190)
+- [`fs.file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L189)
 
   Put a character back onto a specified stream.
 
-  **Call shape [`apr_file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L190):**
+  **Call shape [`apr_file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L189):**
 
   ```lm2
   fs.apr\file_ungetc(input_ch input_thefile)
@@ -3979,7 +3979,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation — source variants:** [os2/readwrite.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-242) · [unix/readwrite.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-295) · [win32/readwrite.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-551)
 
-  Source: [apr_file_io.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-574) · [LMX adapter: fs.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-175) · [apr_file_io.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-579) · [LMX adapter: fs.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-175)
+  Source: [apr_file_io.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-574) · [LMX adapter: fs.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-174) · [apr_file_io.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-579) · [LMX adapter: fs.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_077f3893eb90d63e).
 
@@ -3987,11 +3987,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1683)
+- [`fs.f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1682)
 
   Get current directory
 
-  **Call shape [`f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1683):**
+  **Call shape [`f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1682):**
 
   ```lm2
   fs.fatfs\f_getcwd(input_buff input_len)
@@ -3999,7 +3999,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [ff.c:4424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4424)
 
-  Source: [ff.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-343) · [LMX adapter: fs.lm2:1675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1675) · [ff.c:4425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4425)
+  Source: [ff.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-343) · [LMX adapter: fs.lm2:1674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1674) · [ff.c:4425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4425)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7191cb83e00d0cab).
 
@@ -4007,11 +4007,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1698)
+- [`fs.f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1697)
 
   Get a string from the file
 
-  **Call shape [`f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1698):**
+  **Call shape [`f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1697):**
 
   ```lm2
   fs.fatfs\f_gets(input_buff input_len input_fp)
@@ -4019,7 +4019,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [ff.c:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6594)
 
-  Source: [ff.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-356) · [LMX adapter: fs.lm2:1688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1688) · [ff.c:6595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6595)
+  Source: [ff.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-356) · [LMX adapter: fs.lm2:1687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1687) · [ff.c:6595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0f9485a2f0b0de64).
 
@@ -4027,11 +4027,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1589)
+- [`fs.f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1588)
 
   Move file pointer of the file object
 
-  **Call shape [`f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1589):**
+  **Call shape [`f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1588):**
 
   ```lm2
   fs.fatfs\f_lseek(input_fp input_ofs)
@@ -4039,7 +4039,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [ff.c:4560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4560)
 
-  Source: [ff.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-327) · [LMX adapter: fs.lm2:1581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1581) · [ff.c:4561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4561)
+  Source: [ff.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-327) · [LMX adapter: fs.lm2:1580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1580) · [ff.c:4561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_52fdb19ad85e85a2).
 
@@ -4047,11 +4047,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_read`](../../docs/core_catalog/bindings/fs.lm2#L1655)
+- [`fs.f_read`](../../docs/core_catalog/bindings/fs.lm2#L1654)
 
   Read data from the file
 
-  **Call shape [`f_read`](../../docs/core_catalog/bindings/fs.lm2#L1655):**
+  **Call shape [`f_read`](../../docs/core_catalog/bindings/fs.lm2#L1654):**
 
   ```lm2
   fs.fatfs\f_read(input_fp input_buff input_btr input_br)
@@ -4059,7 +4059,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [ff.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4001)
 
-  Source: [ff.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-325) · [LMX adapter: fs.lm2:1643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1643) · [ff.c:4005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4005)
+  Source: [ff.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-325) · [LMX adapter: fs.lm2:1642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1642) · [ff.c:4005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4005)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_59fbb6e1ff4223b9).
 
@@ -4067,11 +4067,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1532)
+- [`fs.f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1531)
 
   Read a directory item
 
-  **Call shape [`f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1532):**
+  **Call shape [`f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1531):**
 
   ```lm2
   fs.fatfs\f_readdir(input_dp input_fno)
@@ -4079,7 +4079,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [ff.c:4816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4816)
 
-  Source: [ff.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-332) · [LMX adapter: fs.lm2:1517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1517) · [ff.c:4817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4817)
+  Source: [ff.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-332) · [LMX adapter: fs.lm2:1516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1516) · [ff.c:4817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4817)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_4d5f0efef7654c48).
 
@@ -4087,17 +4087,17 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L2222)
+- [`fs.gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L2221)
 
-  **Call shape [`gb_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2222):**
+  **Call shape [`gb_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2221):**
 
   ```lm2
   fs.gb\file_read(input_file input_buffer input_size)
   ```
 
-  **Implementation in header:** [gb.h:7790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7790) · [LMX adapter: fs.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2213)
+  **Implementation in header:** [gb.h:7790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7790) · [LMX adapter: fs.lm2:2212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2212)
 
-  Source: [gb.h:2035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2035) · [LMX adapter: fs.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2213)
+  Source: [gb.h:2035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2035) · [LMX adapter: fs.lm2:2212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_144a5a6b55ac0d77).
 
@@ -4105,17 +4105,17 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2238)
+- [`fs.file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2237)
 
-  **Call shape [`gb_file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2238):**
+  **Call shape [`gb_file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2237):**
 
   ```lm2
   fs.gb\file_read_at(input_file input_buffer input_size input_offset)
   ```
 
-  **Implementation in header:** [gb.h:7754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7754) · [LMX adapter: fs.lm2:2227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2227)
+  **Implementation in header:** [gb.h:7754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7754) · [LMX adapter: fs.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2226)
 
-  Source: [gb.h:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2028) · [LMX adapter: fs.lm2:2227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2227)
+  Source: [gb.h:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2028) · [LMX adapter: fs.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6df142cd4568c230).
 
@@ -4123,17 +4123,17 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2256)
+- [`fs.file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2255)
 
-  **Call shape [`gb_file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2256):**
+  **Call shape [`gb_file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2255):**
 
   ```lm2
   fs.gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
   ```
 
-  **Implementation in header:** [gb.h:7743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7743) · [LMX adapter: fs.lm2:2243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2243)
+  **Implementation in header:** [gb.h:7743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7743) · [LMX adapter: fs.lm2:2242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2242)
 
-  Source: [gb.h:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2026) · [LMX adapter: fs.lm2:2243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2243)
+  Source: [gb.h:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2026) · [LMX adapter: fs.lm2:2242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4266d094b7a15631).
 
@@ -4141,17 +4141,17 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2078)
+- [`fs.file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2077)
 
-  **Call shape [`gb_file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2078):**
+  **Call shape [`gb_file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2077):**
 
   ```lm2
   fs.gb\file_read_contents(input_a input_zero_terminate input_filepath)
   ```
 
-  **Implementation in header:** [gb.h:8040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8040) · [LMX adapter: fs.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2069)
+  **Implementation in header:** [gb.h:8040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8040) · [LMX adapter: fs.lm2:2068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2068)
 
-  Source: [gb.h:2052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2052) · [LMX adapter: fs.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2069)
+  Source: [gb.h:2052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2052) · [LMX adapter: fs.lm2:2068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2068)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_116d1014a0058092).
 
@@ -4159,17 +4159,17 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2197)
+- [`fs.gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2196)
 
-  **Call shape [`gb_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2197):**
+  **Call shape [`gb_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2196):**
 
   ```lm2
   fs.gb\file_seek(input_file input_offset)
   ```
 
-  **Implementation in header:** [gb.h:7762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7762) · [LMX adapter: fs.lm2:2190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2190)
+  **Implementation in header:** [gb.h:7762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7762) · [LMX adapter: fs.lm2:2189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2189)
 
-  Source: [gb.h:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2030) · [LMX adapter: fs.lm2:2190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2190)
+  Source: [gb.h:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2030) · [LMX adapter: fs.lm2:2189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_50077bcd4d58b0e3).
 
@@ -4177,17 +4177,17 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2293)
+- [`fs.file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2292)
 
-  **Call shape [`gb_file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2293):**
+  **Call shape [`gb_file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2292):**
 
   ```lm2
   fs.gb\file_seek_to_end(input_file)
   ```
 
-  **Implementation in header:** [gb.h:7769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7769) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
+  **Implementation in header:** [gb.h:7769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7769) · [LMX adapter: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2287)
 
-  Source: [gb.h:2031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2031) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
+  Source: [gb.h:2031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2031) · [LMX adapter: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0aaf7e7296ef4ae3).
 
@@ -4195,17 +4195,17 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2303)
+- [`fs.file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2302)
 
-  **Call shape [`gb_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2303):**
+  **Call shape [`gb_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2302):**
 
   ```lm2
   fs.gb\file_tell(input_file)
   ```
 
-  **Implementation in header:** [gb.h:7784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7784) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
+  **Implementation in header:** [gb.h:7784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7784) · [LMX adapter: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2287)
 
-  Source: [gb.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2033) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
+  Source: [gb.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2033) · [LMX adapter: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_bc5e55abee7354fd).
 
@@ -4213,11 +4213,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2866)
+- [`fs.lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2865)
 
   Read data from file
 
-  **Call shape [`lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2866):**
+  **Call shape [`lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2865):**
 
   ```lm2
   fs.littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
@@ -4233,7 +4233,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [lfs.c:6219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6219)
 
-  Source: [lfs.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-610) · [LMX adapter: fs.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2854) · [lfs.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-614) · [LMX adapter: fs.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2854)
+  Source: [lfs.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-610) · [LMX adapter: fs.lm2:2853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2853) · [lfs.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-614) · [LMX adapter: fs.lm2:2853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2853)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_10fd33f8982a93bb).
 
@@ -4241,11 +4241,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2737)
+- [`fs.lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2736)
 
   Change the position of the file to the beginning of the file
 
-  **Call shape [`lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2737):**
+  **Call shape [`lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2736):**
 
   ```lm2
   fs.littlefs\lfs_file_rewind(input_lfs input_file)
@@ -4261,7 +4261,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [lfs.c:6305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6305)
 
-  Source: [lfs.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-648) · [LMX adapter: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2722) · [lfs.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-652) · [LMX adapter: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2722)
+  Source: [lfs.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-648) · [LMX adapter: fs.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2721) · [lfs.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-652) · [LMX adapter: fs.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2721)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_1ce652a11d5ec996).
 
@@ -4269,11 +4269,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2849)
+- [`fs.lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2848)
 
   Change the position of the file
 
-  **Call shape [`lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2849):**
+  **Call shape [`lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2848):**
 
   ```lm2
   fs.littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
@@ -4289,7 +4289,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [lfs.c:6255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6255)
 
-  Source: [lfs.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-628) · [LMX adapter: fs.lm2:2837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2837) · [lfs.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-632) · [LMX adapter: fs.lm2:2837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2837)
+  Source: [lfs.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-628) · [LMX adapter: fs.lm2:2836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2836) · [lfs.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-632) · [LMX adapter: fs.lm2:2836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2836)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_fd0262a1d612a677).
 
@@ -4297,11 +4297,11 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2763)
+- [`fs.lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2762)
 
   Return the position of the file
 
-  **Call shape [`lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2763):**
+  **Call shape [`lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2762):**
 
   ```lm2
   fs.littlefs\lfs_file_tell(input_lfs input_file)
@@ -4317,7 +4317,7 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **C implementation:** [lfs.c:6290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6290)
 
-  Source: [lfs.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-642) · [LMX adapter: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2748) · [lfs.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-646) · [LMX adapter: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2748)
+  Source: [lfs.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-642) · [LMX adapter: fs.lm2:2747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2747) · [lfs.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-646) · [LMX adapter: fs.lm2:2747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2747)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_695b3e309f358952).
 
@@ -4385,14 +4385,14 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 | `size`, `buffer`, `nbytes`, `buf`, `bytes_written`, `vec`, `nvec`, `source` | Source bytes and count; bytes_written/bf receives the actual count written. Vec/nvec supplies a buffer array for writev. |
 | `str`, `offset`, `varargs`, `fsz`, `new_size`, `format`, `ch` | Write position or a new file size; format/varargs and str/ch supplies formatted text, a string or a character. |
 
-- [`fs.CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3348)
+- [`fs.CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3347)
 
   Copy a file.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3348):**
+  **Call shape [`SDL_CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3347):**
 
   ```lm2
   fs.sdl\CopyFile(input_oldpath input_newpath)
@@ -4453,7 +4453,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [SDL_filesystem.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-47)
 
-  Source: [SDL_filesystem.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-412) · [LMX adapter: fs.lm2:3340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3340) · [SDL_filesystem.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-454) · [LMX adapter: fs.lm2:3340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3340)
+  Source: [SDL_filesystem.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-412) · [LMX adapter: fs.lm2:3339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3339) · [SDL_filesystem.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=en#line-454) · [LMX adapter: fs.lm2:3339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3339)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_488ec7a9ef294808).
 
@@ -4461,14 +4461,14 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3532)
+- [`fs.CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3531)
 
   Copy a file in a writable storage container.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3532):**
+  **Call shape [`SDL_CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3531):**
 
   ```lm2
   fs.sdl\CopyStorageFile(input_storage input_oldpath input_newpath)
@@ -4485,7 +4485,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [SDL_storage.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-363)
 
-  Source: [SDL_storage.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-596) · [LMX adapter: fs.lm2:3522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3522) · [SDL_storage.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-609) · [LMX adapter: fs.lm2:3522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3522)
+  Source: [SDL_storage.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-596) · [LMX adapter: fs.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3521) · [SDL_storage.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-609) · [LMX adapter: fs.lm2:3521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_591e50dac0874ec8).
 
@@ -4493,14 +4493,14 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3580)
+- [`fs.WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3579)
 
   Synchronously write a file from client memory into a storage container.
 
   **Result:** true if the file was written or false on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3580):**
+  **Call shape [`SDL_WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3579):**
 
   ```lm2
   fs.sdl\WriteStorageFile(input_storage input_path input_source input_length)
@@ -4519,7 +4519,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [SDL_storage.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-265)
 
-  Source: [SDL_storage.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-506) · [LMX adapter: fs.lm2:3567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3567) · [SDL_storage.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-522) · [LMX adapter: fs.lm2:3567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3567)
+  Source: [SDL_storage.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-506) · [LMX adapter: fs.lm2:3566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3566) · [SDL_storage.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-522) · [LMX adapter: fs.lm2:3566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95b9256cd3268895).
 
@@ -4527,11 +4527,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3968)
+- [`fs.SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3967)
 
   Flushes all pending write operations from cache for given file
 
-  **Call shape [`SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3968):**
+  **Call shape [`SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3967):**
 
   ```lm2
   fs.spiffs\SPIFFS_fflush(input_fs input_fh)
@@ -4539,7 +4539,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [spiffs_hydrogen.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-877)
 
-  Source: [spiffs.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-524) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946) · [spiffs.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-529) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  Source: [spiffs.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-524) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945) · [spiffs.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-529) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cbcbaa717885764c).
 
@@ -4547,11 +4547,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3975)
+- [`fs.SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3974)
 
   Removes a file by filehandle
 
-  **Call shape [`SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3975):**
+  **Call shape [`SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3974):**
 
   ```lm2
   fs.spiffs\SPIFFS_fremove(input_fs input_fh)
@@ -4559,7 +4559,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [spiffs_hydrogen.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-694)
 
-  Source: [spiffs.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-492) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946) · [spiffs.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-497) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  Source: [spiffs.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-492) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945) · [spiffs.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-497) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_b0f084af325fcfbc).
 
@@ -4567,13 +4567,13 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4126)
+- [`fs.SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4125)
 
   Truncates a file at given size
 
   **Result:** 0 on success, error code otherwise
 
-  **Call shape [`SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4126):**
+  **Call shape [`SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4125):**
 
   ```lm2
   fs.spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
@@ -4581,7 +4581,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [spiffs_hydrogen.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-729)
 
-  Source: [spiffs.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-499) · [LMX adapter: fs.lm2:4115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4115) · [spiffs.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-506) · [LMX adapter: fs.lm2:4115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4115)
+  Source: [spiffs.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-499) · [LMX adapter: fs.lm2:4114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4114) · [spiffs.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-506) · [LMX adapter: fs.lm2:4114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_00062190d14f2844).
 
@@ -4589,11 +4589,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3782)
+- [`fs.SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3781)
 
   Removes a file by path
 
-  **Call shape [`SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3782):**
+  **Call shape [`SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3781):**
 
   ```lm2
   fs.spiffs\SPIFFS_remove(input_fs input_path)
@@ -4601,7 +4601,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [spiffs_hydrogen.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-651)
 
-  Source: [spiffs.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-485) · [LMX adapter: fs.lm2:3774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3774) · [spiffs.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-490) · [LMX adapter: fs.lm2:3774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3774)
+  Source: [spiffs.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-485) · [LMX adapter: fs.lm2:3773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3773) · [spiffs.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-490) · [LMX adapter: fs.lm2:3773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3773)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_d73c4f68368b6d7d).
 
@@ -4609,11 +4609,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3796)
+- [`fs.SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3795)
 
   Renames a file
 
-  **Call shape [`SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3796):**
+  **Call shape [`SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3795):**
 
   ```lm2
   fs.spiffs\SPIFFS_rename(input_fs input_old input_newPath)
@@ -4621,7 +4621,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [spiffs_hydrogen.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-915)
 
-  Source: [spiffs.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-538) · [LMX adapter: fs.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3787) · [spiffs.h:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-544) · [LMX adapter: fs.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3787)
+  Source: [spiffs.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-538) · [LMX adapter: fs.lm2:3786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3786) · [spiffs.h:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-544) · [LMX adapter: fs.lm2:3786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3786)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_4fdf5f03beb3949b).
 
@@ -4629,13 +4629,13 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4051)
+- [`fs.SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4050)
 
   Writes to given filehandle.
 
   **Result:** number of bytes written, or -1 if error
 
-  **Call shape [`SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4051):**
+  **Call shape [`SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4050):**
 
   ```lm2
   fs.spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
@@ -4643,7 +4643,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [spiffs_hydrogen.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-458)
 
-  Source: [spiffs.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-463) · [LMX adapter: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4028) · [spiffs.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-471) · [LMX adapter: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4028)
+  Source: [spiffs.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-463) · [LMX adapter: fs.lm2:4027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4027) · [spiffs.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-471) · [LMX adapter: fs.lm2:4027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9d3ee9e9dc17d877).
 
@@ -4669,38 +4669,38 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
           file :fs.spiffs\spiffs_file
           work :[512]uint8_t
           output :[6]char
-          Standard\memset(@output[0], 0, 6)
+          standard.memset(@output[0], 0, 6)
           @:
-              descriptors := Standard\malloc(4096)
-              cache := Standard\malloc(4096)
-          Standard\assert(descriptors != 0 && cache != 0)
-          Standard\memset(@filesystem, 0, sizeof(filesystem))
-          Standard\memset(@options, 0, sizeof(options))
-          SpiffsNative.resetMemoryDevice()
-          options\phys_size := SpiffsNative.memoryDeviceSize()
+              descriptors := standard.malloc(4096)
+              cache := standard.malloc(4096)
+          standard.assert(descriptors != 0 && cache != 0)
+          standard.memset(@filesystem, 0, sizeof(filesystem))
+          standard.memset(@options, 0, sizeof(options))
+          storage_extra_spiffs.resetMemoryDevice()
+          options\phys_size := storage_extra_spiffs.memoryDeviceSize()
           options\phys_erase_block := 4096
           options\log_block_size := 4096
           options\log_page_size := 256
-          options\hal_read_f := SpiffsNative.readCallback()
-          options\hal_write_f := SpiffsNative.writeCallback()
-          options\hal_erase_f := SpiffsNative.eraseCallback()
-          Standard\assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative.SPIFFS_ERR_NOT_A_FS())
-          Standard\assert(fs.SPIFFS_format(@filesystem) = SpiffsNative.SPIFFS_OK())
-          Standard\assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative.SPIFFS_OK())
-          file := fs.SPIFFS_open(@filesystem, "sample", SpiffsNative.SPIFFS_CREAT() | SpiffsNative.SPIFFS_RDWR(), 0)
-          Standard\assert(file >= 0)
-          Standard\assert(fs.SPIFFS_write(@filesystem, file, "flash", 5) = 5)
-          Standard\assert(fs.SPIFFS_close(@filesystem, file) = SpiffsNative.SPIFFS_OK())
+          options\hal_read_f := storage_extra_spiffs.readCallback()
+          options\hal_write_f := storage_extra_spiffs.writeCallback()
+          options\hal_erase_f := storage_extra_spiffs.eraseCallback()
+          standard.assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = storage_extra_spiffs.SPIFFS_ERR_NOT_A_FS())
+          standard.assert(fs.SPIFFS_format(@filesystem) = storage_extra_spiffs.SPIFFS_OK())
+          standard.assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = storage_extra_spiffs.SPIFFS_OK())
+          file := fs.SPIFFS_open(@filesystem, "sample", storage_extra_spiffs.SPIFFS_CREAT() | storage_extra_spiffs.SPIFFS_RDWR(), 0)
+          standard.assert(file >= 0)
+          standard.assert(fs.SPIFFS_write(@filesystem, file, "flash", 5) = 5)
+          standard.assert(fs.SPIFFS_close(@filesystem, file) = storage_extra_spiffs.SPIFFS_OK())
           fs.SPIFFS_unmount(@filesystem)
-          Standard\assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = SpiffsNative.SPIFFS_OK())
-          file := fs.SPIFFS_open(@filesystem, "sample", SpiffsNative.SPIFFS_RDONLY(), 0)
-          Standard\assert(file >= 0)
-          Standard\assert(fs.SPIFFS_read(@filesystem, file, @output[0], 5) = 5 && Standard\strcmp(@output[0], "flash") = 0)
-          Standard\assert(fs.SPIFFS_close(@filesystem, file) = SpiffsNative.SPIFFS_OK())
+          standard.assert(fs.SPIFFS_mount(@filesystem, @options, @work[0], descriptors, 4096, cache, 4096, 0) = storage_extra_spiffs.SPIFFS_OK())
+          file := fs.SPIFFS_open(@filesystem, "sample", storage_extra_spiffs.SPIFFS_RDONLY(), 0)
+          standard.assert(file >= 0)
+          standard.assert(fs.SPIFFS_read(@filesystem, file, @output[0], 5) = 5 && standard.strcmp(@output[0], "flash") = 0)
+          standard.assert(fs.SPIFFS_close(@filesystem, file) = storage_extra_spiffs.SPIFFS_OK())
           fs.SPIFFS_unmount(@filesystem)
-          Standard\free(cache)
-          Standard\free(descriptors)
-          Standard\puts("SPIFFS after remount: flash")
+          standard.free(cache)
+          standard.free(descriptors)
+          standard.puts("SPIFFS after remount: flash")
           return: 0
   ```
 
@@ -4708,11 +4708,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.lm3&lang=en&ref=main#line-1)
 
-- [`fs.file_copy`](../../docs/core_catalog/bindings/fs.lm2#L306)
+- [`fs.file_copy`](../../docs/core_catalog/bindings/fs.lm2#L305)
 
   Copy the specified file to another file. The new file does not need to exist, it will be created if required.
 
-  **Call shape [`apr_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L306):**
+  **Call shape [`apr_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L305):**
 
   ```lm2
   fs.apr\file_copy(input_from_path input_to_path input_perms input_pool)
@@ -4727,7 +4727,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [copy.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fcopy.c&lang=en#line-99)
 
-  Source: [apr_file_io.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-291) · [LMX adapter: fs.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-280) · [apr_file_io.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-303) · [LMX adapter: fs.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-280)
+  Source: [apr_file_io.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-291) · [LMX adapter: fs.lm2:279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-279) · [apr_file_io.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-303) · [LMX adapter: fs.lm2:279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_622f6a0911a2975c).
 
@@ -4735,11 +4735,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1081)
+- [`fs.file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1080)
 
   Transfer all file modified data to disk.
 
-  **Call shape [`apr_file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1081):**
+  **Call shape [`apr_file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1080):**
 
   ```lm2
   fs.apr\file_datasync(input_thefile)
@@ -4747,7 +4747,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation — source variants:** [os2/readwrite.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-312) · [unix/readwrite.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-377) · [win32/readwrite.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-729)
 
-  Source: [apr_file_io.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-611) · [LMX adapter: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075) · [apr_file_io.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-615) · [LMX adapter: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075)
+  Source: [apr_file_io.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-611) · [LMX adapter: fs.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1074) · [apr_file_io.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-615) · [LMX adapter: fs.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1074)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0a844364560d5893).
 
@@ -4755,11 +4755,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1087)
+- [`fs.file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1086)
 
   Flush the file's buffer.
 
-  **Call shape [`apr_file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1087):**
+  **Call shape [`apr_file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1086):**
 
   ```lm2
   fs.apr\file_flush(input_thefile)
@@ -4767,7 +4767,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation — source variants:** [os2/readwrite.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-284) · [unix/readwrite.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-338) · [win32/readwrite.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-689)
 
-  Source: [apr_file_io.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-599) · [LMX adapter: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075) · [apr_file_io.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-603) · [LMX adapter: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075)
+  Source: [apr_file_io.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-599) · [LMX adapter: fs.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1074) · [apr_file_io.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-603) · [LMX adapter: fs.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1074)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_16b398c43792622f).
 
@@ -4775,11 +4775,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_link`](../../docs/core_catalog/bindings/fs.lm2#L170)
+- [`fs.file_link`](../../docs/core_catalog/bindings/fs.lm2#L169)
 
   Create a hard link to the specified file. Both files must reside on the same device.
 
-  **Call shape [`apr_file_link`](../../docs/core_catalog/bindings/fs.lm2#L170):**
+  **Call shape [`apr_file_link`](../../docs/core_catalog/bindings/fs.lm2#L169):**
 
   ```lm2
   fs.apr\file_link(input_from_path input_to_path)
@@ -4787,7 +4787,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation — source variants:** [unix/open.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-409) · [win32/open.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-588)
 
-  Source: [apr_file_io.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-282) · [LMX adapter: fs.lm2:163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-163) · [apr_file_io.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-288) · [LMX adapter: fs.lm2:163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-163)
+  Source: [apr_file_io.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-282) · [LMX adapter: fs.lm2:162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-162) · [apr_file_io.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-288) · [LMX adapter: fs.lm2:162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7a67f89a6fdcaa8e).
 
@@ -4813,11 +4813,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_putc`](../../docs/core_catalog/bindings/fs.lm2#L183)
+- [`fs.file_putc`](../../docs/core_catalog/bindings/fs.lm2#L182)
 
   Write a character into the specified file.
 
-  **Call shape [`apr_file_putc`](../../docs/core_catalog/bindings/fs.lm2#L183):**
+  **Call shape [`apr_file_putc`](../../docs/core_catalog/bindings/fs.lm2#L182):**
 
   ```lm2
   fs.apr\file_putc(input_ch input_thefile)
@@ -4825,7 +4825,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation — source variants:** [os2/readwrite.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-222) · [unix/readwrite.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-288) · [win32/readwrite.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-544)
 
-  Source: [apr_file_io.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-560) · [LMX adapter: fs.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-175) · [apr_file_io.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-565) · [LMX adapter: fs.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-175)
+  Source: [apr_file_io.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-560) · [LMX adapter: fs.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-174) · [apr_file_io.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-565) · [LMX adapter: fs.lm2:174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dabc8e32d904d8aa).
 
@@ -4833,11 +4833,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_puts`](../../docs/core_catalog/bindings/fs.lm2#L379)
+- [`fs.file_puts`](../../docs/core_catalog/bindings/fs.lm2#L378)
 
   Write the string into the specified file.
 
-  **Call shape [`apr_file_puts`](../../docs/core_catalog/bindings/fs.lm2#L379):**
+  **Call shape [`apr_file_puts`](../../docs/core_catalog/bindings/fs.lm2#L378):**
 
   ```lm2
   fs.apr\file_puts(input_str input_thefile)
@@ -4845,7 +4845,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation — source variants:** [os2/readwrite.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-275) · [unix/readwrite.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-308) · [win32/readwrite.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-576)
 
-  Source: [apr_file_io.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-592) · [LMX adapter: fs.lm2:371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-371) · [apr_file_io.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-597) · [LMX adapter: fs.lm2:371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-371)
+  Source: [apr_file_io.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-592) · [LMX adapter: fs.lm2:370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-370) · [apr_file_io.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-597) · [LMX adapter: fs.lm2:370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8b179abc63941d00).
 
@@ -4853,11 +4853,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_remove`](../../docs/core_catalog/bindings/fs.lm2#L412)
+- [`fs.file_remove`](../../docs/core_catalog/bindings/fs.lm2#L411)
 
   Delete the specified file. If the file is open, it won't be removed until all instances are closed.
 
-  **Call shape [`apr_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L412):**
+  **Call shape [`apr_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L411):**
 
   ```lm2
   fs.apr\file_remove(input_path input_pool)
@@ -4865,7 +4865,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation — source variants:** [os2/open.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-154) · [unix/open.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-258) · [win32/open.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-508)
 
-  Source: [apr_file_io.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-260) · [LMX adapter: fs.lm2:396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-396) · [apr_file_io.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-267) · [LMX adapter: fs.lm2:396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-396)
+  Source: [apr_file_io.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-260) · [LMX adapter: fs.lm2:395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-395) · [apr_file_io.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-267) · [LMX adapter: fs.lm2:395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_70800fd3450d4b86).
 
@@ -4873,11 +4873,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_rename`](../../docs/core_catalog/bindings/fs.lm2#L320)
+- [`fs.file_rename`](../../docs/core_catalog/bindings/fs.lm2#L319)
 
   Rename the specified file.
 
-  **Call shape [`apr_file_rename`](../../docs/core_catalog/bindings/fs.lm2#L320):**
+  **Call shape [`apr_file_rename`](../../docs/core_catalog/bindings/fs.lm2#L319):**
 
   ```lm2
   fs.apr\file_rename(input_from_path input_to_path input_pool)
@@ -4894,7 +4894,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation — source variants:** [os2/open.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-162) · [unix/open.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-268) · [win32/open.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-531)
 
-  Source: [apr_file_io.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-269) · [LMX adapter: fs.lm2:311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-311) · [apr_file_io.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-278) · [LMX adapter: fs.lm2:311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-311)
+  Source: [apr_file_io.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-269) · [LMX adapter: fs.lm2:310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-310) · [apr_file_io.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-278) · [LMX adapter: fs.lm2:310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_03437c3735bb5f9b).
 
@@ -4902,11 +4902,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1093)
+- [`fs.file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1092)
 
   Transfer all file modified data and metadata to disk.
 
-  **Call shape [`apr_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1093):**
+  **Call shape [`apr_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1092):**
 
   ```lm2
   fs.apr\file_sync(input_thefile)
@@ -4914,7 +4914,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation — source variants:** [os2/readwrite.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-307) · [unix/readwrite.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-353) · [win32/readwrite.c:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-714)
 
-  Source: [apr_file_io.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-605) · [LMX adapter: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075) · [apr_file_io.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-609) · [LMX adapter: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075)
+  Source: [apr_file_io.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-605) · [LMX adapter: fs.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1074) · [apr_file_io.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-609) · [LMX adapter: fs.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1074)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2eba101bfc2753c6).
 
@@ -4922,11 +4922,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_write`](../../docs/core_catalog/bindings/fs.lm2#L493)
+- [`fs.file_write`](../../docs/core_catalog/bindings/fs.lm2#L492)
 
   Write data to the specified file. apr_file_write() will write up to the specified number of bytes, but never more. If the OS cannot write that many bytes, it will write as many as it can. The third argument is modified to reflect the * number of bytes written.
 
-  **Call shape [`apr_file_write`](../../docs/core_catalog/bindings/fs.lm2#L493):**
+  **Call shape [`apr_file_write`](../../docs/core_catalog/bindings/fs.lm2#L492):**
 
   ```lm2
   fs.apr\file_write(input_thefile input_buf input_nbytes)
@@ -4942,7 +4942,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation — source variants:** [os2/readwrite.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-125) · [unix/readwrite.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-147) · [win32/readwrite.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-368)
 
-  Source: [apr_file_io.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-456) · [LMX adapter: fs.lm2:481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-481) · [apr_file_io.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-471) · [LMX adapter: fs.lm2:481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-481)
+  Source: [apr_file_io.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-456) · [LMX adapter: fs.lm2:480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-480) · [apr_file_io.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-471) · [LMX adapter: fs.lm2:480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-480)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bb33ed27d5708a6e).
 
@@ -4950,11 +4950,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L476)
+- [`fs.file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L475)
 
   Write data to the specified file, ensuring that all of the data is written before returning. apr_file_write_full() will write up to the specified number of bytes, but never more. If the OS cannot write that many bytes, the process/thread will block until they can be written. Exceptional error such as "out of space" or "pipe closed" will terminate with an error.
 
-  **Call shape [`apr_file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L476):**
+  **Call shape [`apr_file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L475):**
 
   ```lm2
   fs.apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
@@ -4973,7 +4973,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [fullrw.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=en#line-42)
 
-  Source: [apr_file_io.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-517) · [LMX adapter: fs.lm2:461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-461) · [apr_file_io.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-537) · [LMX adapter: fs.lm2:461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-461)
+  Source: [apr_file_io.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-517) · [LMX adapter: fs.lm2:460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-460) · [apr_file_io.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-537) · [LMX adapter: fs.lm2:460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_defbdecafd6ab312).
 
@@ -4981,11 +4981,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_writev`](../../docs/core_catalog/bindings/fs.lm2#L627)
+- [`fs.file_writev`](../../docs/core_catalog/bindings/fs.lm2#L626)
 
   Write data from iovec array to the specified file. It is possible for both bytes to be written and an error to be returned. #APR_EINTR is never returned.
 
-  **Call shape [`apr_file_writev`](../../docs/core_catalog/bindings/fs.lm2#L627):**
+  **Call shape [`apr_file_writev`](../../docs/core_catalog/bindings/fs.lm2#L626):**
 
   ```lm2
   fs.apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
@@ -5001,7 +5001,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation — source variants:** [os2/readwrite.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-198) · [unix/readwrite.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-227) · [win32/readwrite.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-521)
 
-  Source: [apr_file_io.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-474) · [LMX adapter: fs.lm2:613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-613) · [apr_file_io.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-489) · [LMX adapter: fs.lm2:613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-613)
+  Source: [apr_file_io.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-474) · [LMX adapter: fs.lm2:612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-612) · [apr_file_io.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-489) · [LMX adapter: fs.lm2:612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-612)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3886f11bc50ef52a).
 
@@ -5009,11 +5009,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L638)
+- [`fs.file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L637)
 
   Write data from iovec array to the specified file, ensuring that all of the data is written before returning. apr_file_writev_full() is available even if the underlying operating system doesn't provide writev().
 
-  **Call shape [`apr_file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L638):**
+  **Call shape [`apr_file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L637):**
 
   ```lm2
   fs.apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
@@ -5021,7 +5021,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [fullrw.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=en#line-65)
 
-  Source: [apr_file_io.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-543) · [LMX adapter: fs.lm2:613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-613) · [apr_file_io.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-556) · [LMX adapter: fs.lm2:613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-613)
+  Source: [apr_file_io.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-543) · [LMX adapter: fs.lm2:612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-612) · [apr_file_io.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-556) · [LMX adapter: fs.lm2:612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-612)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_263aea955ed78401).
 
@@ -5029,11 +5029,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1604)
+- [`fs.f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1603)
 
   Allocate a contiguous block to the file
 
-  **Call shape [`f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1604):**
+  **Call shape [`f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1603):**
 
   ```lm2
   fs.fatfs\f_expand(input_fp input_fsz input_opt)
@@ -5041,7 +5041,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [ff.c:5731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5731)
 
-  Source: [ff.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-348) · [LMX adapter: fs.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1594) · [ff.c:5732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5732)
+  Source: [ff.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-348) · [LMX adapter: fs.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1593) · [ff.c:5732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5732)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_d54c3636327add94).
 
@@ -5049,11 +5049,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1638)
+- [`fs.f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1637)
 
   Forward data to the stream
 
-  **Call shape [`f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1638):**
+  **Call shape [`f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1637):**
 
   ```lm2
   fs.fatfs\f_forward(input_fp input_func input_btf input_bf)
@@ -5061,7 +5061,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [ff.c:5827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5827)
 
-  Source: [ff.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-347) · [LMX adapter: fs.lm2:1626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1626) · [ff.c:5831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5831)
+  Source: [ff.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-347) · [LMX adapter: fs.lm2:1625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1625) · [ff.c:5831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_b164a46a855ab0ee).
 
@@ -5085,11 +5085,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1499)
+- [`fs.f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1498)
 
   Put a character to the file
 
-  **Call shape [`f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1499):**
+  **Call shape [`f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1498):**
 
   ```lm2
   fs.fatfs\f_putc(input_c input_fp)
@@ -5097,7 +5097,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [ff.c:6900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6900)
 
-  Source: [ff.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-353) · [LMX adapter: fs.lm2:1491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1491) · [ff.c:6901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6901)
+  Source: [ff.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-353) · [LMX adapter: fs.lm2:1490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1490) · [ff.c:6901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6901)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0a164f301bf89b8c).
 
@@ -5105,11 +5105,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1740)
+- [`fs.f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1739)
 
   Put a string to the file
 
-  **Call shape [`f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1740):**
+  **Call shape [`f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1739):**
 
   ```lm2
   fs.fatfs\f_puts(input_str input_cp)
@@ -5117,7 +5117,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [ff.c:6920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6920)
 
-  Source: [ff.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-354) · [LMX adapter: fs.lm2:1732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1732) · [ff.c:6922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6922)
+  Source: [ff.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-354) · [LMX adapter: fs.lm2:1731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1731) · [ff.c:6922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6922)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_d1566d0689001688).
 
@@ -5125,11 +5125,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1874)
+- [`fs.f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1873)
 
   Rename/Move a file or directory
 
-  **Call shape [`f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1874):**
+  **Call shape [`f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1873):**
 
   ```lm2
   fs.fatfs\f_rename(input_path_old input_path_new)
@@ -5137,7 +5137,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [ff.c:5266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5266)
 
-  Source: [ff.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-337) · [LMX adapter: fs.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1867) · [ff.c:5268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5268)
+  Source: [ff.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-337) · [LMX adapter: fs.lm2:1866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1866) · [ff.c:5268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_88250c5e2d917287).
 
@@ -5145,11 +5145,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1846)
+- [`fs.f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1845)
 
   Flush cached data of the writing file
 
-  **Call shape [`f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1846):**
+  **Call shape [`f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1845):**
 
   ```lm2
   fs.fatfs\f_sync(input_fp)
@@ -5157,7 +5157,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [ff.c:4223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4223)
 
-  Source: [ff.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-329) · [LMX adapter: fs.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1834) · [ff.c:4224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4224)
+  Source: [ff.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-329) · [LMX adapter: fs.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1833) · [ff.c:4224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4224)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_70c715ab40f8b4d8).
 
@@ -5165,11 +5165,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1852)
+- [`fs.f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1851)
 
   Truncate the file
 
-  **Call shape [`f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1852):**
+  **Call shape [`f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1851):**
 
   ```lm2
   fs.fatfs\f_truncate(input_fp)
@@ -5177,7 +5177,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [ff.c:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5041)
 
-  Source: [ff.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-328) · [LMX adapter: fs.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1834) · [ff.c:5042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5042)
+  Source: [ff.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-328) · [LMX adapter: fs.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1833) · [ff.c:5042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_414c58f1bb7b512d).
 
@@ -5185,11 +5185,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1902)
+- [`fs.f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1901)
 
   Delete an existing file or directory
 
-  **Call shape [`f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1902):**
+  **Call shape [`f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1901):**
 
   ```lm2
   fs.fatfs\f_unlink(input_path)
@@ -5197,7 +5197,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [ff.c:5092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5092)
 
-  Source: [ff.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-336) · [LMX adapter: fs.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1878) · [ff.c:5093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5093)
+  Source: [ff.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-336) · [LMX adapter: fs.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1877) · [ff.c:5093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5093)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_cb32b6184aa1540f).
 
@@ -5205,11 +5205,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_write`](../../docs/core_catalog/bindings/fs.lm2#L1621)
+- [`fs.f_write`](../../docs/core_catalog/bindings/fs.lm2#L1620)
 
   Write data to the file
 
-  **Call shape [`f_write`](../../docs/core_catalog/bindings/fs.lm2#L1621):**
+  **Call shape [`f_write`](../../docs/core_catalog/bindings/fs.lm2#L1620):**
 
   ```lm2
   fs.fatfs\f_write(input_fp input_buff input_btw input_bw)
@@ -5217,7 +5217,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [ff.c:4102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4102)
 
-  Source: [ff.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-326) · [LMX adapter: fs.lm2:1609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1609) · [ff.c:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4105)
+  Source: [ff.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-326) · [LMX adapter: fs.lm2:1608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1608) · [ff.c:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_39ebf2fc77beda30).
 
@@ -5240,25 +5240,25 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
       run:
           filesystem :fs.fatfs\FATFS
           file :fs.fatfs\FIL
-          FatfsNative.FormatOptions: options
-          Standard\memset(@options, 0, sizeof(options))
+          storage_extra_fatfs.FormatOptions: options
+          standard.memset(@options, 0, sizeof(options))
           work :[4096]uint8_t
           output :[6]char
-          Standard\memset(@output[0], 0, 6)
+          standard.memset(@output[0], 0, 6)
           transferred :uint 0
-          options\fmt := FatfsNative.FM_FAT() | FatfsNative.FM_SFD()
-          FatfsNative.resetMemoryDisk()
-          Standard\assert(fs.f_mkfs("0:", @options, @work[0], 4096) = FatfsNative.FR_OK())
-          Standard\assert(fs.f_mount(@filesystem, "0:", 1) = FatfsNative.FR_OK())
-          Standard\assert(fs.f_open(@file, "0:/VALUE.TXT", FatfsNative.FA_CREATE_ALWAYS() | FatfsNative.FA_WRITE()) = FatfsNative.FR_OK())
-          Standard\assert(fs.f_write(@file, "hello", 5, @transferred) = FatfsNative.FR_OK() && transferred = 5)
-          Standard\assert(fs.f_close(@file) = FatfsNative.FR_OK() && fs.f_mount(0, "0:", 0) = FatfsNative.FR_OK())
-          Standard\assert(fs.f_mount(@filesystem, "0:", 1) = FatfsNative.FR_OK())
-          Standard\assert(fs.f_open(@file, "0:/VALUE.TXT", FatfsNative.FA_READ()) = FatfsNative.FR_OK())
-          Standard\assert(fs.f_read(@file, @output[0], 5, @transferred) = FatfsNative.FR_OK() && transferred = 5)
-          Standard\assert(Standard\strcmp(@output[0], "hello") = 0)
-          Standard\assert(fs.f_close(@file) = FatfsNative.FR_OK() && fs.f_mount(0, "0:", 0) = FatfsNative.FR_OK())
-          Standard\puts("FAT memory disk VALUE.TXT: hello")
+          options\fmt := storage_extra_fatfs.FM_FAT() | storage_extra_fatfs.FM_SFD()
+          storage_extra_fatfs.resetMemoryDisk()
+          standard.assert(fs.f_mkfs("0:", @options, @work[0], 4096) = storage_extra_fatfs.FR_OK())
+          standard.assert(fs.f_mount(@filesystem, "0:", 1) = storage_extra_fatfs.FR_OK())
+          standard.assert(fs.f_open(@file, "0:/VALUE.TXT", storage_extra_fatfs.FA_CREATE_ALWAYS() | storage_extra_fatfs.FA_WRITE()) = storage_extra_fatfs.FR_OK())
+          standard.assert(fs.f_write(@file, "hello", 5, @transferred) = storage_extra_fatfs.FR_OK() && transferred = 5)
+          standard.assert(fs.f_close(@file) = storage_extra_fatfs.FR_OK() && fs.f_mount(0, "0:", 0) = storage_extra_fatfs.FR_OK())
+          standard.assert(fs.f_mount(@filesystem, "0:", 1) = storage_extra_fatfs.FR_OK())
+          standard.assert(fs.f_open(@file, "0:/VALUE.TXT", storage_extra_fatfs.FA_READ()) = storage_extra_fatfs.FR_OK())
+          standard.assert(fs.f_read(@file, @output[0], 5, @transferred) = storage_extra_fatfs.FR_OK() && transferred = 5)
+          standard.assert(standard.strcmp(@output[0], "hello") = 0)
+          standard.assert(fs.f_close(@file) = storage_extra_fatfs.FR_OK() && fs.f_mount(0, "0:", 0) = storage_extra_fatfs.FR_OK())
+          standard.puts("FAT memory disk VALUE.TXT: hello")
           return: 0
   ```
 
@@ -5266,17 +5266,17 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.lm3&lang=en&ref=main#line-1)
 
-- [`fs.gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2064)
+- [`fs.gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2063)
 
-  **Call shape [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2064):**
+  **Call shape [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2063):**
 
   ```lm2
   fs.gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
   ```
 
-  **Implementation in header — source variants:** [gb.h:7931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7931) · [LMX adapter: fs.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2056) · [gb.h:7998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7998) · [LMX adapter: fs.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2056)
+  **Implementation in header — source variants:** [gb.h:7931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7931) · [LMX adapter: fs.lm2:2055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2055) · [gb.h:7998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7998) · [LMX adapter: fs.lm2:2055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2055)
 
-  Source: [gb.h:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2059) · [LMX adapter: fs.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2056)
+  Source: [gb.h:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2059) · [LMX adapter: fs.lm2:2055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2055)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1559058ac8a22cb6).
 
@@ -5284,17 +5284,17 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2022)
+- [`fs.gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2021)
 
-  **Call shape [`gb_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2022):**
+  **Call shape [`gb_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2021):**
 
   ```lm2
   fs.gb\file_remove(input_filename)
   ```
 
-  **Implementation in header — source variants:** [gb.h:7969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7969) · [LMX adapter: fs.lm2:2017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2017) · [gb.h:8025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8025) · [LMX adapter: fs.lm2:2017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2017)
+  **Implementation in header — source variants:** [gb.h:7969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7969) · [LMX adapter: fs.lm2:2016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2016) · [gb.h:8025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8025) · [LMX adapter: fs.lm2:2016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2016)
 
-  Source: [gb.h:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2061) · [LMX adapter: fs.lm2:2017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2017)
+  Source: [gb.h:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2061) · [LMX adapter: fs.lm2:2016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2016)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a60b72607ee02635).
 
@@ -5302,17 +5302,17 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2208)
+- [`fs.file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2207)
 
-  **Call shape [`gb_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2208):**
+  **Call shape [`gb_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2207):**
 
   ```lm2
   fs.gb\file_truncate(input_file input_size)
   ```
 
-  **Implementation in header — source variants:** [gb.h:7841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7841) · [LMX adapter: fs.lm2:2201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2201) · [gb.h:7894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7894) · [LMX adapter: fs.lm2:2201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2201)
+  **Implementation in header — source variants:** [gb.h:7841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7841) · [LMX adapter: fs.lm2:2200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2200) · [gb.h:7894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7894) · [LMX adapter: fs.lm2:2200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2200)
 
-  Source: [gb.h:2039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2039) · [LMX adapter: fs.lm2:2201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2201)
+  Source: [gb.h:2039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2039) · [LMX adapter: fs.lm2:2200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7fa0e0d40894c993).
 
@@ -5320,17 +5320,17 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L2110)
+- [`fs.gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L2109)
 
-  **Call shape [`gb_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2110):**
+  **Call shape [`gb_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2109):**
 
   ```lm2
   fs.gb\file_write(input_file input_buffer input_size)
   ```
 
-  **Implementation in header:** [gb.h:7791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7791) · [LMX adapter: fs.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2101)
+  **Implementation in header:** [gb.h:7791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7791) · [LMX adapter: fs.lm2:2100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2100)
 
-  Source: [gb.h:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2036) · [LMX adapter: fs.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2101)
+  Source: [gb.h:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2036) · [LMX adapter: fs.lm2:2100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e49789aceb5d7098).
 
@@ -5338,17 +5338,17 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2126)
+- [`fs.file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2125)
 
-  **Call shape [`gb_file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2126):**
+  **Call shape [`gb_file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2125):**
 
   ```lm2
   fs.gb\file_write_at(input_file input_buffer input_size input_offset)
   ```
 
-  **Implementation in header:** [gb.h:7758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7758) · [LMX adapter: fs.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2115)
+  **Implementation in header:** [gb.h:7758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7758) · [LMX adapter: fs.lm2:2114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2114)
 
-  Source: [gb.h:2029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2029) · [LMX adapter: fs.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2115)
+  Source: [gb.h:2029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2029) · [LMX adapter: fs.lm2:2114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_96319c4b6766be36).
 
@@ -5356,17 +5356,17 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2144)
+- [`fs.file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2143)
 
-  **Call shape [`gb_file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2144):**
+  **Call shape [`gb_file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2143):**
 
   ```lm2
   fs.gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
   ```
 
-  **Implementation in header:** [gb.h:7748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7748) · [LMX adapter: fs.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2131)
+  **Implementation in header:** [gb.h:7748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7748) · [LMX adapter: fs.lm2:2130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2130)
 
-  Source: [gb.h:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2027) · [LMX adapter: fs.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2131)
+  Source: [gb.h:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2027) · [LMX adapter: fs.lm2:2130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_24ae88842ef7d9bb).
 
@@ -5374,11 +5374,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2744)
+- [`fs.lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2743)
 
   Synchronize a file on storage
 
-  **Call shape [`lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2744):**
+  **Call shape [`lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2743):**
 
   ```lm2
   fs.littlefs\lfs_file_sync(input_lfs input_file)
@@ -5394,7 +5394,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [lfs.c:6203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6203)
 
-  Source: [lfs.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-604) · [LMX adapter: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2722) · [lfs.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-608) · [LMX adapter: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2722)
+  Source: [lfs.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-604) · [LMX adapter: fs.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2721) · [lfs.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-608) · [LMX adapter: fs.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2721)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_fbd86351756b9f08).
 
@@ -5402,11 +5402,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2832)
+- [`fs.lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2831)
 
   Truncates the size of the file to the specified size
 
-  **Call shape [`lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2832):**
+  **Call shape [`lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2831):**
 
   ```lm2
   fs.littlefs\lfs_file_truncate(input_lfs input_file input_size)
@@ -5421,7 +5421,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [lfs.c:6273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6273)
 
-  Source: [lfs.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-636) · [LMX adapter: fs.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2822) · [lfs.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-639) · [LMX adapter: fs.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2822)
+  Source: [lfs.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-636) · [LMX adapter: fs.lm2:2821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2821) · [lfs.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-639) · [LMX adapter: fs.lm2:2821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_aaa6f67f738228e6).
 
@@ -5429,11 +5429,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2817)
+- [`fs.lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2816)
 
   Write data to file
 
-  **Call shape [`lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2817):**
+  **Call shape [`lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2816):**
 
   ```lm2
   fs.littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
@@ -5451,7 +5451,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [lfs.c:6237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6237)
 
-  Source: [lfs.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-618) · [LMX adapter: fs.lm2:2805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2805) · [lfs.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-624) · [LMX adapter: fs.lm2:2805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2805)
+  Source: [lfs.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-618) · [LMX adapter: fs.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2804) · [lfs.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-624) · [LMX adapter: fs.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2804)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_9de086690de004a7).
 
@@ -5475,18 +5475,18 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
           filesystem :fs.littlefs\lfs_t
           file :fs.littlefs\lfs_file_t
           output :[7]char
-          Standard\memset(@output[0], 0, 7)
-          LittlefsNative.resetMemoryDevice()
-          Standard\assert(fs.lfs_format(@filesystem, LittlefsNative.memoryDeviceConfig()) = 0)
-          Standard\assert(fs.lfs_mount(@filesystem, LittlefsNative.memoryDeviceConfig()) = 0)
-          Standard\assert(fs.lfs_file_open(@filesystem, @file, "sample", LittlefsNative.LFS_O_CREAT() | LittlefsNative.LFS_O_WRONLY()) = 0)
-          Standard\assert(fs.lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
-          Standard\assert(fs.lfs_file_close(@filesystem, @file) = 0 && fs.lfs_unmount(@filesystem) = 0)
-          Standard\assert(fs.lfs_mount(@filesystem, LittlefsNative.memoryDeviceConfig()) = 0)
-          Standard\assert(fs.lfs_file_open(@filesystem, @file, "sample", LittlefsNative.LFS_O_RDONLY()) = 0)
-          Standard\assert(fs.lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
-          Standard\assert(fs.lfs_file_close(@filesystem, @file) = 0 && fs.lfs_unmount(@filesystem) = 0)
-          Standard\puts("littlefs after remount: abc123")
+          standard.memset(@output[0], 0, 7)
+          storage_extra_littlefs.resetMemoryDevice()
+          standard.assert(fs.lfs_format(@filesystem, storage_extra_littlefs.memoryDeviceConfig()) = 0)
+          standard.assert(fs.lfs_mount(@filesystem, storage_extra_littlefs.memoryDeviceConfig()) = 0)
+          standard.assert(fs.lfs_file_open(@filesystem, @file, "sample", storage_extra_littlefs.LFS_O_CREAT() | storage_extra_littlefs.LFS_O_WRONLY()) = 0)
+          standard.assert(fs.lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
+          standard.assert(fs.lfs_file_close(@filesystem, @file) = 0 && fs.lfs_unmount(@filesystem) = 0)
+          standard.assert(fs.lfs_mount(@filesystem, storage_extra_littlefs.memoryDeviceConfig()) = 0)
+          standard.assert(fs.lfs_file_open(@filesystem, @file, "sample", storage_extra_littlefs.LFS_O_RDONLY()) = 0)
+          standard.assert(fs.lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && standard.strcmp(@output[0], "abc123") = 0)
+          standard.assert(fs.lfs_file_close(@filesystem, @file) = 0 && fs.lfs_unmount(@filesystem) = 0)
+          standard.puts("littlefs after remount: abc123")
           return: 0
   ```
 
@@ -5494,11 +5494,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.lm3&lang=en&ref=main#line-1)
 
-- [`fs.lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2495)
+- [`fs.lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2494)
 
   Removes a file or directory
 
-  **Call shape [`lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2495):**
+  **Call shape [`lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2494):**
 
   ```lm2
   fs.littlefs\lfs_remove(input_lfs input_path)
@@ -5514,7 +5514,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [lfs.c:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6054)
 
-  Source: [lfs.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-506) · [LMX adapter: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2480) · [lfs.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-510) · [LMX adapter: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2480)
+  Source: [lfs.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-506) · [LMX adapter: fs.lm2:2479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2479) · [lfs.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-510) · [LMX adapter: fs.lm2:2479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2479)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_7e16810b5cc7fb9c).
 
@@ -5522,11 +5522,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2539)
+- [`fs.lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2538)
 
   Removes a custom attribute
 
-  **Call shape [`lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2539):**
+  **Call shape [`lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2538):**
 
   ```lm2
   fs.littlefs\lfs_removeattr(input_lfs input_path input_type)
@@ -5543,7 +5543,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [lfs.c:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6134)
 
-  Source: [lfs.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-557) · [LMX adapter: fs.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2529) · [lfs.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-562) · [LMX adapter: fs.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2529)
+  Source: [lfs.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-557) · [LMX adapter: fs.lm2:2528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2528) · [lfs.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-562) · [LMX adapter: fs.lm2:2528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2528)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_605604dc0f4d5f20).
 
@@ -5551,11 +5551,11 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2509)
+- [`fs.lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2508)
 
   Rename or move a file or directory
 
-  **Call shape [`lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2509):**
+  **Call shape [`lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2508):**
 
   ```lm2
   fs.littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
@@ -5573,7 +5573,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **C implementation:** [lfs.c:6070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6070)
 
-  Source: [lfs.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-514) · [LMX adapter: fs.lm2:2500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2500) · [lfs.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-520) · [LMX adapter: fs.lm2:2500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2500)
+  Source: [lfs.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-514) · [LMX adapter: fs.lm2:2499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2499) · [lfs.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-520) · [LMX adapter: fs.lm2:2499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2499)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_165f07a9105c62e7).
 
@@ -5592,14 +5592,14 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 | `path`, `filepath`, `fname`, `name` | An object path; old/new or from/to distinguishes move/copy source and destination. |
 | `finfo`, `fno`, `meta`, `wanted`, `timeout`, `buffer`, `size`, `info` | File metadata/attributes and requested-field mask; mtime sets modification time, and total/used receives storage capacity/usage. |
 
-- [`fs.GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3614)
+- [`fs.GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3613)
 
   Query the size of a file within a storage container.
 
   **Result:** true if the file could be queried or false on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3614):**
+  **Call shape [`SDL_GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3613):**
 
   ```lm2
   fs.sdl\GetStorageFileSize(input_storage input_path input_length)
@@ -5617,7 +5617,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [SDL_storage.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-227)
 
-  Source: [SDL_storage.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-467) · [LMX adapter: fs.lm2:3603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3603) · [SDL_storage.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-481) · [LMX adapter: fs.lm2:3603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3603)
+  Source: [SDL_storage.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-467) · [LMX adapter: fs.lm2:3602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3602) · [SDL_storage.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=en#line-481) · [LMX adapter: fs.lm2:3602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12abf134a1feb7ab).
 
@@ -5625,11 +5625,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`fs.SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4090)
+- [`fs.SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4089)
 
   Gets file status by filehandle
 
-  **Call shape [`SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4090):**
+  **Call shape [`SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4089):**
 
   ```lm2
   fs.spiffs\SPIFFS_fstat(input_fs input_fh input_s)
@@ -5637,7 +5637,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [spiffs_hydrogen.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-817)
 
-  Source: [spiffs.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-516) · [LMX adapter: fs.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4080) · [spiffs.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-522) · [LMX adapter: fs.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4080)
+  Source: [spiffs.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-516) · [LMX adapter: fs.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4079) · [spiffs.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-522) · [LMX adapter: fs.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4079)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5234e69ce0b9efd2).
 
@@ -5645,11 +5645,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4023)
+- [`fs.SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4022)
 
   Updates file's metadata
 
-  **Call shape [`SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4023):**
+  **Call shape [`SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4022):**
 
   ```lm2
   fs.spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
@@ -5657,7 +5657,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [spiffs_hydrogen.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1011)
 
-  Source: [spiffs.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-555) · [LMX adapter: fs.lm2:4013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4013) · [spiffs.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-561) · [LMX adapter: fs.lm2:4013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4013)
+  Source: [spiffs.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-555) · [LMX adapter: fs.lm2:4012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4012) · [spiffs.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-561) · [LMX adapter: fs.lm2:4012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4012)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_460b0907e5239997).
 
@@ -5665,11 +5665,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3941)
+- [`fs.SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3940)
 
   Returns number of total bytes available and number of used bytes. This is an estimation, and depends on if there a many files with little data or few files with much data. NB: If used number of bytes exceeds total bytes, a SPIFFS_check should run. This indicates a power loss in midst of things. In worst case (repeated powerlosses in mending or gc) you might have to delete some files.
 
-  **Call shape [`SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3941):**
+  **Call shape [`SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3940):**
 
   ```lm2
   fs.spiffs\SPIFFS_info(input_fs input_total input_used)
@@ -5677,7 +5677,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [spiffs_hydrogen.c:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1174)
 
-  Source: [spiffs.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-607) · [LMX adapter: fs.lm2:3929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3929) · [spiffs.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-619) · [LMX adapter: fs.lm2:3929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3929)
+  Source: [spiffs.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-607) · [LMX adapter: fs.lm2:3928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3928) · [spiffs.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-619) · [LMX adapter: fs.lm2:3928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3928)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_2736da3112d6b159).
 
@@ -5685,11 +5685,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3843)
+- [`fs.SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3842)
 
   Gets file status by path
 
-  **Call shape [`SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3843):**
+  **Call shape [`SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3842):**
 
   ```lm2
   fs.spiffs\SPIFFS_stat(input_fs input_path input_s)
@@ -5697,7 +5697,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [spiffs_hydrogen.c:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-795)
 
-  Source: [spiffs.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-508) · [LMX adapter: fs.lm2:3833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3833) · [spiffs.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-514) · [LMX adapter: fs.lm2:3833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3833)
+  Source: [spiffs.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-508) · [LMX adapter: fs.lm2:3832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3832) · [spiffs.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-514) · [LMX adapter: fs.lm2:3832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3832)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_3e398e7ee15d5ca2).
 
@@ -5705,11 +5705,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3811)
+- [`fs.SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3810)
 
   Updates file's metadata
 
-  **Call shape [`SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3811):**
+  **Call shape [`SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3810):**
 
   ```lm2
   fs.spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
@@ -5717,7 +5717,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [spiffs_hydrogen.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-971)
 
-  Source: [spiffs.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-547) · [LMX adapter: fs.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3801) · [spiffs.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-553) · [LMX adapter: fs.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3801)
+  Source: [spiffs.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-547) · [LMX adapter: fs.lm2:3800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3800) · [spiffs.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-553) · [LMX adapter: fs.lm2:3800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3800)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_ecabda1cb65f9601).
 
@@ -5725,11 +5725,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1071)
+- [`fs.file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1070)
 
   Get the size of any buffer for the specified apr file handle
 
-  **Call shape [`apr_file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1071):**
+  **Call shape [`apr_file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1070):**
 
   ```lm2
   fs.apr\file_buffer_size_get(input_thefile)
@@ -5737,7 +5737,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation — source variants:** [os2/buffer.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fbuffer.c&lang=en#line-56) · [unix/buffer.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fbuffer.c&lang=en#line-57) · [win32/buffer.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fbuffer.c&lang=en#line-62)
 
-  Source: [apr_file_io.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-670) · [LMX adapter: fs.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1065) · [apr_file_io.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-674) · [LMX adapter: fs.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1065)
+  Source: [apr_file_io.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-670) · [LMX adapter: fs.lm2:1064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1064) · [apr_file_io.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-674) · [LMX adapter: fs.lm2:1064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1064)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2e8365ad0dce8f9f).
 
@@ -5745,11 +5745,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L668)
+- [`fs.file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L667)
 
   get the specified file's stats.
 
-  **Call shape [`apr_file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L668):**
+  **Call shape [`apr_file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L667):**
 
   ```lm2
   fs.apr\file_info_get(input_finfo input_wanted input_thefile)
@@ -5757,7 +5757,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation — source variants:** [netware/filestat.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=en#line-107) · [os2/filestat.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=en#line-89) · [unix/filestat.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=en#line-151) · [win32/filestat.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=en#line-486)
 
-  Source: [apr_file_io.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-924) · [LMX adapter: fs.lm2:658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-658) · [apr_file_io.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-930) · [LMX adapter: fs.lm2:658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-658)
+  Source: [apr_file_io.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-924) · [LMX adapter: fs.lm2:657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-657) · [apr_file_io.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-930) · [LMX adapter: fs.lm2:657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-657)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_52bf3629dbf4a40b).
 
@@ -5765,11 +5765,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_lock`](../../docs/core_catalog/bindings/fs.lm2#L508)
+- [`fs.file_lock`](../../docs/core_catalog/bindings/fs.lm2#L507)
 
   Establish a lock on the specified, open file. The lock may be advisory or mandatory, at the discretion of the platform. The lock applies to the file as a whole, rather than a specific range. Locks are established on a per-thread/process basis; a second lock by the same thread will not block.
 
-  **Call shape [`apr_file_lock`](../../docs/core_catalog/bindings/fs.lm2#L508):**
+  **Call shape [`apr_file_lock`](../../docs/core_catalog/bindings/fs.lm2#L507):**
 
   ```lm2
   fs.apr\file_lock(input_thefile input_type)
@@ -5777,7 +5777,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation — source variants:** [netware/flock.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fflock.c&lang=en#line-21) · [os2/flock.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fflock.c&lang=en#line-19) · [unix/flock.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fflock.c&lang=en#line-26) · [win32/flock.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fflock.c&lang=en#line-19)
 
-  Source: [apr_file_io.h:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-789) · [LMX adapter: fs.lm2:498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-498) · [apr_file_io.h:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-798) · [LMX adapter: fs.lm2:498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-498)
+  Source: [apr_file_io.h:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-789) · [LMX adapter: fs.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-497) · [apr_file_io.h:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-798) · [LMX adapter: fs.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a143e04bc1047cbc).
 
@@ -5785,11 +5785,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L275)
+- [`fs.file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L274)
 
   Set the mtime of the specified file.
 
-  **Call shape [`apr_file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L275):**
+  **Call shape [`apr_file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L274):**
 
   ```lm2
   fs.apr\file_mtime_set(input_fname input_mtime input_pool)
@@ -5805,7 +5805,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation — source variants:** [netware/filestat.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=en#line-376) · [os2/filestat.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=en#line-225) · [unix/filestat.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=en#line-240) · [win32/filestat.c:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=en#line-868)
 
-  Source: [apr_file_io.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-883) · [LMX adapter: fs.lm2:265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-265) · [apr_file_io.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-891) · [LMX adapter: fs.lm2:265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-265)
+  Source: [apr_file_io.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-883) · [LMX adapter: fs.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-264) · [apr_file_io.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-891) · [LMX adapter: fs.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bdefca3781d3a09d).
 
@@ -5813,11 +5813,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L591)
+- [`fs.file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L590)
 
   Get the timeout value for a pipe or manipulate the blocking state.
 
-  **Call shape [`apr_file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L591):**
+  **Call shape [`apr_file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L590):**
 
   ```lm2
   fs.apr\file_pipe_timeout_get(input_thepipe input_timeout)
@@ -5825,7 +5825,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation — source variants:** [netware/pipe.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-90) · [os2/pipe.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-197) · [unix/pipe.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-127) · [win32/pipe.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-58)
 
-  Source: [apr_file_io.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-770) · [LMX adapter: fs.lm2:583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-583) · [apr_file_io.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-775) · [LMX adapter: fs.lm2:583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-583)
+  Source: [apr_file_io.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-770) · [LMX adapter: fs.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-582) · [apr_file_io.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-775) · [LMX adapter: fs.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_12df88ef2f19ba88).
 
@@ -5833,11 +5833,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L426)
+- [`fs.file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L425)
 
   Set the timeout value for a pipe or manipulate the blocking state.
 
-  **Call shape [`apr_file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L426):**
+  **Call shape [`apr_file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L425):**
 
   ```lm2
   fs.apr\file_pipe_timeout_set(input_thepipe input_timeout)
@@ -5845,7 +5845,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation — source variants:** [netware/pipe.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-71) · [os2/pipe.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-174) · [unix/pipe.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-108) · [win32/pipe.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-38)
 
-  Source: [apr_file_io.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-778) · [LMX adapter: fs.lm2:417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-417) · [apr_file_io.h:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-784) · [LMX adapter: fs.lm2:417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-417)
+  Source: [apr_file_io.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-778) · [LMX adapter: fs.lm2:416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-416) · [apr_file_io.h:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-784) · [LMX adapter: fs.lm2:416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-416)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dab7da466f853bde).
 
@@ -5853,11 +5853,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1099)
+- [`fs.file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1098)
 
   Remove any outstanding locks on the file.
 
-  **Call shape [`apr_file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1099):**
+  **Call shape [`apr_file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1098):**
 
   ```lm2
   fs.apr\file_unlock(input_thefile)
@@ -5865,7 +5865,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation — source variants:** [netware/flock.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fflock.c&lang=en#line-33) · [os2/flock.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fflock.c&lang=en#line-30) · [unix/flock.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fflock.c&lang=en#line-85) · [win32/flock.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fflock.c&lang=en#line-65)
 
-  Source: [apr_file_io.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-800) · [LMX adapter: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075) · [apr_file_io.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-804) · [LMX adapter: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075)
+  Source: [apr_file_io.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-800) · [LMX adapter: fs.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1074) · [apr_file_io.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-804) · [LMX adapter: fs.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1074)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bb8e3cd0d573fbdb).
 
@@ -5873,11 +5873,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.stat`](../../docs/core_catalog/bindings/fs.lm2#L686)
+- [`fs.stat`](../../docs/core_catalog/bindings/fs.lm2#L685)
 
   get the specified file's stats. The file is specified by filename, instead of using a pre-opened file.
 
-  **Call shape [`apr_stat`](../../docs/core_catalog/bindings/fs.lm2#L686):**
+  **Call shape [`apr_stat`](../../docs/core_catalog/bindings/fs.lm2#L685):**
 
   ```lm2
   fs.apr\stat(input_finfo input_fname input_wanted input_pool)
@@ -5894,7 +5894,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation — source variants:** [netware/filestat.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=en#line-313) · [os2/filestat.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=en#line-134) · [unix/filestat.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=en#line-284) · [win32/filestat.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=en#line-573)
 
-  Source: [apr_file_info.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-215) · [LMX adapter: fs.lm2:673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-673) · [apr_file_info.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-229) · [LMX adapter: fs.lm2:673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-673)
+  Source: [apr_file_info.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-215) · [LMX adapter: fs.lm2:672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-672) · [apr_file_info.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-229) · [LMX adapter: fs.lm2:672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-672)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_87070d34a5343c60).
 
@@ -5902,11 +5902,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`fs.f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1712)
+- [`fs.f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1711)
 
   Change attribute of a file/dir
 
-  **Call shape [`f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1712):**
+  **Call shape [`f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1711):**
 
   ```lm2
   fs.fatfs\f_chmod(input_path input_attr input_mask)
@@ -5914,7 +5914,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [ff.c:5390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5390)
 
-  Source: [ff.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-339) · [LMX adapter: fs.lm2:1703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1703) · [ff.c:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5392)
+  Source: [ff.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-339) · [LMX adapter: fs.lm2:1702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1702) · [ff.c:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_cede3b1efc930057).
 
@@ -5922,11 +5922,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1753)
+- [`fs.f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1752)
 
   Get file status
 
-  **Call shape [`f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1753):**
+  **Call shape [`f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1752):**
 
   ```lm2
   fs.fatfs\f_stat(input_path input_fno)
@@ -5934,7 +5934,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [ff.c:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4907)
 
-  Source: [ff.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-338) · [LMX adapter: fs.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1745) · [ff.c:4909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4909)
+  Source: [ff.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-338) · [LMX adapter: fs.lm2:1744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1744) · [ff.c:4909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4909)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_04909a77c6946780).
 
@@ -5942,11 +5942,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1781)
+- [`fs.f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1780)
 
   Change timestamp of a file/dir
 
-  **Call shape [`f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1781):**
+  **Call shape [`f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1780):**
 
   ```lm2
   fs.fatfs\f_utime(input_path input_fno)
@@ -5954,7 +5954,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [ff.c:5439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5439)
 
-  Source: [ff.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-340) · [LMX adapter: fs.lm2:1773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1773) · [ff.c:5441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5441)
+  Source: [ff.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-340) · [LMX adapter: fs.lm2:1772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1772) · [ff.c:5441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5441)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_423a51211db1ed86).
 
@@ -5962,19 +5962,19 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2032)
+- [`fs.file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2031)
 
   Should these have different na,es as they do not take in a gbFile * ???
 
-  **Call shape [`gb_file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2032):**
+  **Call shape [`gb_file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2031):**
 
   ```lm2
   fs.gb\file_exists(input_filepath)
   ```
 
-  **Implementation in header — source variants:** [gb.h:7853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7853) · [LMX adapter: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2026) · [gb.h:7901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7901) · [LMX adapter: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2026)
+  **Implementation in header — source variants:** [gb.h:7853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7853) · [LMX adapter: fs.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2025) · [gb.h:7901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7901) · [LMX adapter: fs.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2025)
 
-  Source: [gb.h:2056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2056) · [LMX adapter: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2026) · [gb.h:2057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2057) · [LMX adapter: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2026)
+  Source: [gb.h:2056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2056) · [LMX adapter: fs.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2025) · [gb.h:2057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2057) · [LMX adapter: fs.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2025)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3a32827dc94ed59b).
 
@@ -5982,17 +5982,17 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2041)
+- [`fs.file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2040)
 
-  **Call shape [`gb_file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2041):**
+  **Call shape [`gb_file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2040):**
 
   ```lm2
   fs.gb\file_last_write_time(input_filepath)
   ```
 
-  **Implementation in header — source variants:** [gb.h:7909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7909) · [LMX adapter: fs.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2036) · [gb.h:7986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7986) · [LMX adapter: fs.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2036)
+  **Implementation in header — source variants:** [gb.h:7909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7909) · [LMX adapter: fs.lm2:2035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2035) · [gb.h:7986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7986) · [LMX adapter: fs.lm2:2035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2035)
 
-  Source: [gb.h:2058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2058) · [LMX adapter: fs.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2036)
+  Source: [gb.h:2058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2058) · [LMX adapter: fs.lm2:2035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2035)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b14ce91ae27718ea).
 
@@ -6000,17 +6000,17 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.file_size`](../../docs/core_catalog/bindings/fs.lm2#L2298)
+- [`fs.file_size`](../../docs/core_catalog/bindings/fs.lm2#L2297)
 
-  **Call shape [`gb_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2298):**
+  **Call shape [`gb_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2297):**
 
   ```lm2
   fs.gb\file_size(input_file)
   ```
 
-  **Implementation in header — source variants:** [gb.h:7835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7835) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288) · [gb.h:7885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7885) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
+  **Implementation in header — source variants:** [gb.h:7835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7835) · [LMX adapter: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2287) · [gb.h:7885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7885) · [LMX adapter: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2287)
 
-  Source: [gb.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2037) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
+  Source: [gb.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2037) · [LMX adapter: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a7fae2b54f384058).
 
@@ -6018,17 +6018,17 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1808)
+- [`fs.get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1807)
 
   RTC function (provided by user)
 
-  **Call shape [`get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1808):**
+  **Call shape [`get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1807):**
 
   ```lm2
   fs.fatfs\get_fattime()
   ```
 
-  Source: [ff.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-376) · [LMX adapter: fs.lm2:1802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1802) · [ff.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-378) · [LMX adapter: fs.lm2:1802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1802)
+  Source: [ff.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-376) · [LMX adapter: fs.lm2:1801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1801) · [ff.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-378) · [LMX adapter: fs.lm2:1801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1801)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_6ece739b2b358b5c).
 
@@ -6036,11 +6036,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2756)
+- [`fs.lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2755)
 
   Return the size of the file
 
-  **Call shape [`lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2756):**
+  **Call shape [`lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2755):**
 
   ```lm2
   fs.littlefs\lfs_file_size(input_lfs input_file)
@@ -6056,7 +6056,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [lfs.c:6319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6319)
 
-  Source: [lfs.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-654) · [LMX adapter: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2748) · [lfs.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-658) · [LMX adapter: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2748)
+  Source: [lfs.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-654) · [LMX adapter: fs.lm2:2747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2747) · [lfs.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-658) · [LMX adapter: fs.lm2:2747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2747)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_184f71b945ba3346).
 
@@ -6064,11 +6064,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2937)
+- [`fs.lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2936)
 
   Finds the current size of the filesystem
 
-  **Call shape [`lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2937):**
+  **Call shape [`lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2936):**
 
   ```lm2
   fs.littlefs\lfs_fs_size(input_lfs)
@@ -6101,7 +6101,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [lfs.c:6451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6451)
 
-  Source: [lfs.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-719) · [LMX adapter: fs.lm2:2931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2931) · [lfs.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-725) · [LMX adapter: fs.lm2:2931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2931)
+  Source: [lfs.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-719) · [LMX adapter: fs.lm2:2930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2930) · [lfs.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-725) · [LMX adapter: fs.lm2:2930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2930)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_2b2c64b0a60be730).
 
@@ -6109,11 +6109,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2879)
+- [`fs.lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2878)
 
   Filesystem-level filesystem operations
 
-  **Call shape [`lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2879):**
+  **Call shape [`lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2878):**
 
   ```lm2
   fs.littlefs\lfs_fs_stat(input_lfs input_fsinfo)
@@ -6131,7 +6131,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [lfs.c:6437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6437)
 
-  Source: [lfs.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-711) · [LMX adapter: fs.lm2:2871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2871) · [lfs.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-717) · [LMX adapter: fs.lm2:2871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2871)
+  Source: [lfs.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-711) · [LMX adapter: fs.lm2:2870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2870) · [lfs.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-717) · [LMX adapter: fs.lm2:2870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d3841decb195e8a7).
 
@@ -6139,11 +6139,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2577)
+- [`fs.lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2576)
 
   Get a custom attribute
 
-  **Call shape [`lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2577):**
+  **Call shape [`lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2576):**
 
   ```lm2
   fs.littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
@@ -6167,7 +6167,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [lfs.c:6099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6099)
 
-  Source: [lfs.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-529) · [LMX adapter: fs.lm2:2563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2563) · [lfs.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-541) · [LMX adapter: fs.lm2:2563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2563)
+  Source: [lfs.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-529) · [LMX adapter: fs.lm2:2562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2562) · [lfs.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-541) · [LMX adapter: fs.lm2:2562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_980354c31342d150).
 
@@ -6175,11 +6175,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2558)
+- [`fs.lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2557)
 
   Set custom attributes
 
-  **Call shape [`lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2558):**
+  **Call shape [`lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2557):**
 
   ```lm2
   fs.littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
@@ -6198,7 +6198,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [lfs.c:6116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6116)
 
-  Source: [lfs.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-545) · [LMX adapter: fs.lm2:2544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2544) · [lfs.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-552) · [LMX adapter: fs.lm2:2544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2544)
+  Source: [lfs.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-545) · [LMX adapter: fs.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2543) · [lfs.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-552) · [LMX adapter: fs.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2543)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_9c2b2494b2cf7a90).
 
@@ -6206,11 +6206,11 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2524)
+- [`fs.lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2523)
 
   Find info about a file or directory
 
-  **Call shape [`lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2524):**
+  **Call shape [`lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2523):**
 
   ```lm2
   fs.littlefs\lfs_stat(input_lfs input_path input_info)
@@ -6226,7 +6226,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   **C implementation:** [lfs.c:6085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6085)
 
-  Source: [lfs.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-523) · [LMX adapter: fs.lm2:2514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2514) · [lfs.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-527) · [LMX adapter: fs.lm2:2514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2514)
+  Source: [lfs.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-523) · [LMX adapter: fs.lm2:2513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2513) · [lfs.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-527) · [LMX adapter: fs.lm2:2513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_627816752992aa9c).
 
@@ -6244,11 +6244,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 | `fs`, `fh` | A filesystem, storage object or open file/directory. Continue using the handle with the API that opened it. |
 | `a`, `b`, `cp`, `uni`, `alignment`, `size`, `oem`, `num_pages` | Support-memory size/alignment, page map and byte range, or a code-page character to convert. CRC takes bytes and prior checksum state. |
 
-- [`fs.SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4230)
+- [`fs.SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4229)
 
   Returns number of bytes needed for the cache buffer given amount of cache pages.
 
-  **Call shape [`SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4230):**
+  **Call shape [`SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4229):**
 
   ```lm2
   fs.spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
@@ -6256,7 +6256,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [spiffs_hydrogen.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-20)
 
-  Source: [spiffs.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-811) · [LMX adapter: fs.lm2:4222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4222) · [spiffs.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-815) · [LMX adapter: fs.lm2:4222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4222)
+  Source: [spiffs.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-811) · [LMX adapter: fs.lm2:4221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4221) · [spiffs.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-815) · [LMX adapter: fs.lm2:4221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4221)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_987d276ada44983a).
 
@@ -6264,11 +6264,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4218)
+- [`fs.SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4217)
 
   Returns number of bytes needed for the filedescriptor buffer given amount of file descriptors.
 
-  **Call shape [`SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4218):**
+  **Call shape [`SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4217):**
 
   ```lm2
   fs.spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
@@ -6276,7 +6276,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [spiffs_hydrogen.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-16)
 
-  Source: [spiffs.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-804) · [LMX adapter: fs.lm2:4210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4210) · [spiffs.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-808) · [LMX adapter: fs.lm2:4210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4210)
+  Source: [spiffs.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-804) · [LMX adapter: fs.lm2:4209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4209) · [spiffs.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-808) · [LMX adapter: fs.lm2:4209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cbd45b4bc8c53f12).
 
@@ -6284,14 +6284,14 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4191)
+- [`fs.SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4190)
 
   Utility function to get number of spiffs_page_ix entries a map buffer must contain on order to map given amount of file data in bytes. See function SPIFFS_ix_map and SPIFFS_ix_map_entries_to_bytes.
 
   **Result:** needed number of elements in a spiffs_page_ix array needed to
   map given amount of bytes in a file
 
-  **Call shape [`SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4191):**
+  **Call shape [`SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4190):**
 
   ```lm2
   fs.spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
@@ -6312,7 +6312,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [spiffs_hydrogen.c:1416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1416)
 
-  Source: [spiffs.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-770) · [LMX adapter: fs.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4181) · [spiffs.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-779) · [LMX adapter: fs.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4181)
+  Source: [spiffs.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-770) · [LMX adapter: fs.lm2:4180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4180) · [spiffs.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-779) · [LMX adapter: fs.lm2:4180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_faad740fc7c28d8f).
 
@@ -6320,11 +6320,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4293)
+- [`fs.SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4292)
 
   Clears last error.
 
-  **Call shape [`SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4293):**
+  **Call shape [`SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4292):**
 
   ```lm2
   fs.spiffs\SPIFFS_clearerr(input_fs)
@@ -6332,7 +6332,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [spiffs_hydrogen.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-179)
 
-  Source: [spiffs.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-570) · [LMX adapter: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4288) · [spiffs.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-574) · [LMX adapter: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4288)
+  Source: [spiffs.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-570) · [LMX adapter: fs.lm2:4287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4287) · [spiffs.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-574) · [LMX adapter: fs.lm2:4287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cbb5602700c22c54).
 
@@ -6340,11 +6340,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4262)
+- [`fs.SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4261)
 
   Returns last error of last file operation.
 
-  **Call shape [`SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4262):**
+  **Call shape [`SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4261):**
 
   ```lm2
   fs.spiffs\SPIFFS_errno(input_fs)
@@ -6352,7 +6352,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [spiffs_hydrogen.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-175)
 
-  Source: [spiffs.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-564) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250) · [spiffs.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-568) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250)
+  Source: [spiffs.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-564) · [LMX adapter: fs.lm2:4249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4249) · [spiffs.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-568) · [LMX adapter: fs.lm2:4249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_064dc8b54420982e).
 
@@ -6360,11 +6360,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4075)
+- [`fs.SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4074)
 
   Maps the first level index lookup to a given memory map. This will make reading big files faster, as the memory map will be used for looking up data pages instead of searching for the indices on the physical medium. When mapping, all affected indicies are found and the information is copied to the array.
 
-  **Call shape [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4075):**
+  **Call shape [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4074):**
 
   ```lm2
   fs.spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
@@ -6385,7 +6385,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [spiffs_hydrogen.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1296)
 
-  Source: [spiffs.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-718) · [LMX adapter: fs.lm2:4056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4056) · [spiffs.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-745) · [LMX adapter: fs.lm2:4056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4056)
+  Source: [spiffs.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-718) · [LMX adapter: fs.lm2:4055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4055) · [spiffs.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-745) · [LMX adapter: fs.lm2:4055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4055)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_e299f66c1cbf6e30).
 
@@ -6393,14 +6393,14 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4206)
+- [`fs.SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4205)
 
   Utility function to amount of file data bytes that can be mapped when mapping a file with buffer having given number of spiffs_page_ix entries. See function SPIFFS_ix_map and SPIFFS_bytes_to_ix_map_entries.
 
   **Result:** amount of file data in bytes that can be mapped given a map
   buffer having given amount of spiffs_page_ix entries
 
-  **Call shape [`SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4206):**
+  **Call shape [`SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4205):**
 
   ```lm2
   fs.spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
@@ -6408,7 +6408,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [spiffs_hydrogen.c:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1422)
 
-  Source: [spiffs.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-781) · [LMX adapter: fs.lm2:4195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4195) · [spiffs.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-790) · [LMX adapter: fs.lm2:4195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4195)
+  Source: [spiffs.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-781) · [LMX adapter: fs.lm2:4194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4194) · [spiffs.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-790) · [LMX adapter: fs.lm2:4194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_fd36db41e0b707f7).
 
@@ -6416,11 +6416,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4141)
+- [`fs.SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4140)
 
   Moves the offset for the index map given in function SPIFFS_ix_map. Parts or all of the map buffer will repopulated.
 
-  **Call shape [`SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4141):**
+  **Call shape [`SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4140):**
 
   ```lm2
   fs.spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
@@ -6428,7 +6428,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [spiffs_hydrogen.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1353)
 
-  Source: [spiffs.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-761) · [LMX adapter: fs.lm2:4130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4130) · [spiffs.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-768) · [LMX adapter: fs.lm2:4130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4130)
+  Source: [spiffs.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-761) · [LMX adapter: fs.lm2:4129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4129) · [spiffs.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-768) · [LMX adapter: fs.lm2:4129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9164d3b0c2a61b3a).
 
@@ -6436,11 +6436,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3985)
+- [`fs.SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3984)
 
   Unmaps the index lookup from this filehandle. All future readings will proceed as normal, requiring reading of the first level indices from physical media. The map and map buffer given in function SPIFFS_ix_map will no longer be referenced by spiffs. It is not strictly necessary to unmap a file before closing it, as closing a file will automatically unmap it.
 
-  **Call shape [`SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3985):**
+  **Call shape [`SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3984):**
 
   ```lm2
   fs.spiffs\SPIFFS_ix_unmap(input_fs input_fh)
@@ -6448,7 +6448,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [spiffs_hydrogen.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1330)
 
-  Source: [spiffs.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-748) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946) · [spiffs.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-759) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  Source: [spiffs.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-748) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945) · [spiffs.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-759) · [LMX adapter: fs.lm2:3945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_0a84ba82c555a96d).
 
@@ -6456,11 +6456,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1415)
+- [`fs.ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1414)
 
   Allocate memory block
 
-  **Call shape [`ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1415):**
+  **Call shape [`ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1414):**
 
   ```lm2
   fs.fatfs\ff_memalloc(input_msize)
@@ -6468,7 +6468,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [ffsystem.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-17)
 
-  Source: [ff.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-394) · [LMX adapter: fs.lm2:1409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1409) · [ffsystem.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-18)
+  Source: [ff.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-394) · [LMX adapter: fs.lm2:1408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1408) · [ffsystem.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_16f5f86e9828ccbc).
 
@@ -6476,11 +6476,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1818)
+- [`fs.ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1817)
 
   Free memory block
 
-  **Call shape [`ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1818):**
+  **Call shape [`ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1817):**
 
   ```lm2
   fs.fatfs\ff_memfree(input_mblock)
@@ -6488,7 +6488,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [ffsystem.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-25)
 
-  Source: [ff.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-395) · [LMX adapter: fs.lm2:1813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1813) · [ffsystem.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-26)
+  Source: [ff.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-395) · [LMX adapter: fs.lm2:1812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1812) · [ffsystem.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-26)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_db041e9eb754e70b).
 
@@ -6496,11 +6496,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1437)
+- [`fs.ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1436)
 
   Create a sync object
 
-  **Call shape [`ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1437):**
+  **Call shape [`ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1436):**
 
   ```lm2
   fs.fatfs\ff_mutex_create(input_vol)
@@ -6508,7 +6508,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [ffsystem.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-79)
 
-  Source: [ff.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-398) · [LMX adapter: fs.lm2:1431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1431) · [ffsystem.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-80)
+  Source: [ff.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-398) · [LMX adapter: fs.lm2:1430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1430) · [ffsystem.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-80)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_70763e2c8a569165).
 
@@ -6516,11 +6516,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1452)
+- [`fs.ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1451)
 
   Delete a sync object
 
-  **Call shape [`ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1452):**
+  **Call shape [`ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1451):**
 
   ```lm2
   fs.fatfs\ff_mutex_delete(input_vol)
@@ -6528,7 +6528,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [ffsystem.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-120)
 
-  Source: [ff.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-399) · [LMX adapter: fs.lm2:1447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1447) · [ffsystem.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-121)
+  Source: [ff.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-399) · [LMX adapter: fs.lm2:1446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1446) · [ffsystem.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_20112cada1e07768).
 
@@ -6536,11 +6536,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1458)
+- [`fs.ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1457)
 
   Unlock sync object
 
-  **Call shape [`ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1458):**
+  **Call shape [`ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1457):**
 
   ```lm2
   fs.fatfs\ff_mutex_give(input_vol)
@@ -6548,7 +6548,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [ffsystem.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-185)
 
-  Source: [ff.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-401) · [LMX adapter: fs.lm2:1447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1447) · [ffsystem.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-186)
+  Source: [ff.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-401) · [LMX adapter: fs.lm2:1446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1446) · [ffsystem.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-186)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_c9bc79d5ae9498a9).
 
@@ -6556,11 +6556,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1443)
+- [`fs.ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1442)
 
   Lock sync object
 
-  **Call shape [`ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1443):**
+  **Call shape [`ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1442):**
 
   ```lm2
   fs.fatfs\ff_mutex_take(input_vol)
@@ -6568,7 +6568,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [ffsystem.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-152)
 
-  Source: [ff.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-400) · [LMX adapter: fs.lm2:1431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1431) · [ffsystem.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-153)
+  Source: [ff.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-400) · [LMX adapter: fs.lm2:1430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1430) · [ffsystem.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_399423854342c596).
 
@@ -6576,11 +6576,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1512)
+- [`fs.ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1511)
 
   LFN support functions (defined in ffunicode.c)
 
-  **Call shape [`ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1512):**
+  **Call shape [`ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1511):**
 
   ```lm2
   fs.fatfs\ff_oem2uni(input_oem input_cp)
@@ -6588,7 +6588,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [ffunicode.c:10758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10758)
 
-  Source: [ff.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-382) · [LMX adapter: fs.lm2:1504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1504) · [ff.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-385) · [LMX adapter: fs.lm2:1504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1504)
+  Source: [ff.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-382) · [LMX adapter: fs.lm2:1503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1503) · [ff.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-385) · [LMX adapter: fs.lm2:1503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1503)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_a0eb8380a2094c06).
 
@@ -6596,11 +6596,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1486)
+- [`fs.ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1485)
 
   Unicode to OEM code conversion
 
-  **Call shape [`ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1486):**
+  **Call shape [`ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1485):**
 
   ```lm2
   fs.fatfs\ff_uni2oem(input_uni input_cp)
@@ -6608,7 +6608,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [ffunicode.c:10735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10735)
 
-  Source: [ff.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-386) · [LMX adapter: fs.lm2:1478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1478) · [ffunicode.c:10737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10737)
+  Source: [ff.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-386) · [LMX adapter: fs.lm2:1477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1477) · [ffunicode.c:10737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_97db878b74e3c424).
 
@@ -6616,11 +6616,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1404)
+- [`fs.ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1403)
 
   Unicode upper-case conversion
 
-  **Call shape [`ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1404):**
+  **Call shape [`ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1403):**
 
   ```lm2
   fs.fatfs\ff_wtoupper(input_uni)
@@ -6628,7 +6628,7 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [ffunicode.c:10780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10780)
 
-  Source: [ff.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-387) · [LMX adapter: fs.lm2:1398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1398) · [ffunicode.c:10781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10781)
+  Source: [ff.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-387) · [LMX adapter: fs.lm2:1397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1397) · [ffunicode.c:10781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10781)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_234f37c346faef77).
 
@@ -6636,19 +6636,19 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3004)
+- [`fs.lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3003)
 
   Align to nearest multiple of a size
 
-  **Call shape [`lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3004):**
+  **Call shape [`lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3003):**
 
   ```lm2
   fs.littlefs\lfs_aligndown(input_a input_alignment)
   ```
 
-  **Implementation in header:** [lfs_util.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-135) · [LMX adapter: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2997)
+  **Implementation in header:** [lfs_util.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-135) · [LMX adapter: fs.lm2:2996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2996)
 
-  Source: [lfs_util.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-134) · [LMX adapter: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2997) · [lfs_util.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-135) · [LMX adapter: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2997)
+  Source: [lfs_util.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-134) · [LMX adapter: fs.lm2:2996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2996) · [lfs_util.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-135) · [LMX adapter: fs.lm2:2996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_c67498f5d593b974).
 
@@ -6656,17 +6656,17 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3010)
+- [`fs.lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3009)
 
-  **Call shape [`lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3010):**
+  **Call shape [`lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3009):**
 
   ```lm2
   fs.littlefs\lfs_alignup(input_a input_alignment)
   ```
 
-  **Implementation in header:** [lfs_util.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-139) · [LMX adapter: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2997)
+  **Implementation in header:** [lfs_util.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-139) · [LMX adapter: fs.lm2:2996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2996)
 
-  Source: [lfs_util.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-139) · [LMX adapter: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2997)
+  Source: [lfs_util.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-139) · [LMX adapter: fs.lm2:2996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_736ce293ff8efd3e).
 
@@ -6674,11 +6674,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2894)
+- [`fs.lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2893)
 
   Software CRC implementation with small lookup table
 
-  **Call shape [`lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2894):**
+  **Call shape [`lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2893):**
 
   ```lm2
   fs.littlefs\lfs_crc(input_crc input_buffer input_size)
@@ -6686,9 +6686,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   **C implementation:** [lfs_util.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=en#line-17)
 
-  **Implementation in header:** [lfs_util.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-234) · [LMX adapter: fs.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2884)
+  **Implementation in header:** [lfs_util.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-234) · [LMX adapter: fs.lm2:2883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2883)
 
-  Source: [lfs_util.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=en#line-16) · [lfs_util.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-238) · [LMX adapter: fs.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2884)
+  Source: [lfs_util.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=en#line-16) · [lfs_util.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-238) · [LMX adapter: fs.lm2:2883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2883)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_f288d7d026fe4d39).
 
@@ -6696,19 +6696,19 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2959)
+- [`fs.lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2958)
 
   Count the number of trailing binary zeros in a lfs_ctz(0) may be undefined
 
-  **Call shape [`lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2959):**
+  **Call shape [`lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2958):**
 
   ```lm2
   fs.littlefs\lfs_ctz(input_a)
   ```
 
-  **Implementation in header:** [lfs_util.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-161) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  **Implementation in header:** [lfs_util.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-161) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
-  Source: [lfs_util.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-159) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953) · [lfs_util.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-161) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  Source: [lfs_util.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-159) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952) · [lfs_util.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-161) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_2d0092af553b87ec).
 
@@ -6716,19 +6716,19 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2904)
+- [`fs.lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2903)
 
   Deallocate memory, only used if buffers are not provided to littlefs
 
-  **Call shape [`lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2904):**
+  **Call shape [`lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2903):**
 
   ```lm2
   fs.littlefs\lfs_free(input_p)
   ```
 
-  **Implementation in header:** [lfs_util.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-257) · [LMX adapter: fs.lm2:2899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2899)
+  **Implementation in header:** [lfs_util.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-257) · [LMX adapter: fs.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2898)
 
-  Source: [lfs_util.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-256) · [LMX adapter: fs.lm2:2899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2899) · [lfs_util.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-257) · [LMX adapter: fs.lm2:2899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2899)
+  Source: [lfs_util.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-256) · [LMX adapter: fs.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2898) · [lfs_util.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-257) · [LMX adapter: fs.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_9cca701c6004bf99).
 
@@ -6736,19 +6736,19 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2965)
+- [`fs.lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2964)
 
   Convert between 32-bit big-endian and native order
 
-  **Call shape [`lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2965):**
+  **Call shape [`lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2964):**
 
   ```lm2
   fs.littlefs\lfs_frombe32(input_a)
   ```
 
-  **Implementation in header:** [lfs_util.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-210) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  **Implementation in header:** [lfs_util.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-210) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
-  Source: [lfs_util.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-209) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953) · [lfs_util.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-210) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  Source: [lfs_util.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-209) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952) · [lfs_util.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-210) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_bd152e8b78fa2fcd).
 
@@ -6756,19 +6756,19 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2971)
+- [`fs.lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2970)
 
   Convert between 32-bit little-endian and native order
 
-  **Call shape [`lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2971):**
+  **Call shape [`lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2970):**
 
   ```lm2
   fs.littlefs\lfs_fromle32(input_a)
   ```
 
-  **Implementation in header:** [lfs_util.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-187) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  **Implementation in header:** [lfs_util.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-187) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
-  Source: [lfs_util.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-186) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953) · [lfs_util.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-187) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  Source: [lfs_util.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-186) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952) · [lfs_util.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-187) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_58291d026c5bef02).
 
@@ -6776,11 +6776,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2948)
+- [`fs.lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2947)
 
   Allocate memory, only used if buffers are not provided to littlefs
 
-  **Call shape [`lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2948):**
+  **Call shape [`lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2947):**
 
   ```lm2
   fs.littlefs\lfs_malloc(input_size)
@@ -6794,9 +6794,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   </details>
 
-  **Implementation in header:** [lfs_util.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245) · [LMX adapter: fs.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2942)
+  **Implementation in header:** [lfs_util.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245) · [LMX adapter: fs.lm2:2941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2941)
 
-  Source: [lfs_util.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-241) · [LMX adapter: fs.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2942) · [lfs_util.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245) · [LMX adapter: fs.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2942)
+  Source: [lfs_util.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-241) · [LMX adapter: fs.lm2:2941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2941) · [lfs_util.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245) · [LMX adapter: fs.lm2:2941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2941)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_e625f27624dd60c8).
 
@@ -6804,11 +6804,11 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3022)
+- [`fs.lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3021)
 
   Builtin functions, these may be replaced by more efficient toolchain-specific implementations. LFS_NO_INTRINSICS falls back to a more expensive basic C implementation for debugging purposes
 
-  **Call shape [`lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3022):**
+  **Call shape [`lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3021):**
 
   ```lm2
   fs.littlefs\lfs_max(input_a input_b)
@@ -6821,9 +6821,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   </details>
 
-  **Implementation in header:** [lfs_util.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126) · [LMX adapter: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3014)
+  **Implementation in header:** [lfs_util.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126) · [LMX adapter: fs.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3013)
 
-  Source: [lfs_util.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-121) · [LMX adapter: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3014) · [lfs_util.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126) · [LMX adapter: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3014)
+  Source: [lfs_util.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-121) · [LMX adapter: fs.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3013) · [lfs_util.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126) · [LMX adapter: fs.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3013)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_685b4aac2078dfa0).
 
@@ -6831,17 +6831,17 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3028)
+- [`fs.lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3027)
 
-  **Call shape [`lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3028):**
+  **Call shape [`lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3027):**
 
   ```lm2
   fs.littlefs\lfs_min(input_a input_b)
   ```
 
-  **Implementation in header:** [lfs_util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-130) · [LMX adapter: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3014)
+  **Implementation in header:** [lfs_util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-130) · [LMX adapter: fs.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3013)
 
-  Source: [lfs_util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-130) · [LMX adapter: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3014)
+  Source: [lfs_util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-130) · [LMX adapter: fs.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3013)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_2f4bbe1e1dcf2f49).
 
@@ -6849,19 +6849,19 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2977)
+- [`fs.lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2976)
 
   Find the smallest power of 2 greater than or equal to a
 
-  **Call shape [`lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2977):**
+  **Call shape [`lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2976):**
 
   ```lm2
   fs.littlefs\lfs_npw2(input_a)
   ```
 
-  **Implementation in header:** [lfs_util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-144) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  **Implementation in header:** [lfs_util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-144) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
-  Source: [lfs_util.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-143) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953) · [lfs_util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-144) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  Source: [lfs_util.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-143) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952) · [lfs_util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-144) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_3476f2a76bf94a23).
 
@@ -6869,19 +6869,19 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2983)
+- [`fs.lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2982)
 
   Count the number of binary ones in a
 
-  **Call shape [`lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2983):**
+  **Call shape [`lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2982):**
 
   ```lm2
   fs.littlefs\lfs_popc(input_a)
   ```
 
-  **Implementation in header:** [lfs_util.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-170) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  **Implementation in header:** [lfs_util.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-170) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
-  Source: [lfs_util.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-169) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953) · [lfs_util.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-170) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  Source: [lfs_util.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-169) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952) · [lfs_util.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-170) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_809c15c037b7bbfc).
 
@@ -6889,19 +6889,19 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3039)
+- [`fs.lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3038)
 
   Find the sequence comparison of a and b, this is the distance between a and b ignoring overflow
 
-  **Call shape [`lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3039):**
+  **Call shape [`lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3038):**
 
   ```lm2
   fs.littlefs\lfs_scmp(input_a input_b)
   ```
 
-  **Implementation in header:** [lfs_util.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-182) · [LMX adapter: fs.lm2:3032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3032)
+  **Implementation in header:** [lfs_util.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-182) · [LMX adapter: fs.lm2:3031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3031)
 
-  Source: [lfs_util.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-180) · [LMX adapter: fs.lm2:3032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3032) · [lfs_util.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-182) · [LMX adapter: fs.lm2:3032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3032)
+  Source: [lfs_util.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-180) · [LMX adapter: fs.lm2:3031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3031) · [lfs_util.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-182) · [LMX adapter: fs.lm2:3031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3031)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6e6913024e7ed885).
 
@@ -6909,17 +6909,17 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2988)
+- [`fs.lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2987)
 
-  **Call shape [`lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2988):**
+  **Call shape [`lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2987):**
 
   ```lm2
   fs.littlefs\lfs_tobe32(input_a)
   ```
 
-  **Implementation in header:** [lfs_util.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-228) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  **Implementation in header:** [lfs_util.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-228) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
-  Source: [lfs_util.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-228) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  Source: [lfs_util.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-228) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_c2e9f788e7390168).
 
@@ -6927,17 +6927,17 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`fs.lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2993)
+- [`fs.lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2992)
 
-  **Call shape [`lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2993):**
+  **Call shape [`lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2992):**
 
   ```lm2
   fs.littlefs\lfs_tole32(input_a)
   ```
 
-  **Implementation in header:** [lfs_util.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-205) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  **Implementation in header:** [lfs_util.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-205) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
-  Source: [lfs_util.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-205) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  Source: [lfs_util.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-205) · [LMX adapter: fs.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_df9ba43deda98c35).
 

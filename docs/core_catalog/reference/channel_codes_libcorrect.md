@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/channel_codes_libcorrect.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [code.channel](../bindings/code.lm2#L7).
+Адаптеры: [code.channel](../bindings/code.lm2#L6).
 
 Версия: `pinned snapshot 2026-02-04; upstream has no release/tag`.
 Записей: **42**; кандидатов вызова: **42**; scalar prototypes: **1**.

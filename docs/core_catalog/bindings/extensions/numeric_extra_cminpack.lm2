@@ -2,11 +2,10 @@
 include: "../math.lm2"
 include: "../../examples/more_science_root_residual.h"
 
-CminpackNative:
-    SquareRootResidualCall:
-        return: math\fit\cminpack\cminpack_func_nn
-        run:
-            return: c.more_science_root_residual
-    ---
-    SquareRootResidualCallSignature :: SquareRootResidualCall
-    squareRootResidual :@SquareRootResidualCallSignature @(SquareRootResidualCall\run)
+SquareRootResidualCall:
+    return: math.fit\cminpack\cminpack_func_nn
+    run:
+        return: c.more_science_root_residual
+---
+SquareRootResidualCallSignature :: SquareRootResidualCall
+squareRootResidual :@SquareRootResidualCallSignature @(SquareRootResidualCall\run)

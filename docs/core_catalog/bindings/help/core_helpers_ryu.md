@@ -54,7 +54,7 @@ char * d2exp ( double d , uint32_t precision )
 
 **Native result:** `char *`.
 
-**Call shape [`d2exp`](../text.lm2#L7969):**
+**Call shape [`d2exp`](../text.lm2#L7968):**
 
 ```lm2
 text.ryu\d2exp(input_d input_precision)
@@ -62,7 +62,7 @@ text.ryu\d2exp(input_d input_precision)
 
 **C implementation:** [d2fixed.c:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-814)
 
-Source: [ryu.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-40) · [LMX adapter: text.lm2:7962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7962)
+Source: [ryu.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-40) · [LMX adapter: text.lm2:7961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7961)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -84,7 +84,7 @@ void d2exp_buffered ( double d , uint32_t precision , char * result )
 
 **Native result:** `void`.
 
-**Call shape [`d2exp_buffered`](../text.lm2#L8010):**
+**Call shape [`d2exp_buffered`](../text.lm2#L8009):**
 
 ```lm2
 text.ryu\d2exp_buffered(input_d input_precision input_result)
@@ -92,7 +92,7 @@ text.ryu\d2exp_buffered(input_d input_precision input_result)
 
 **C implementation:** [d2fixed.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-809)
 
-Source: [ryu.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-39) · [LMX adapter: text.lm2:8002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8002)
+Source: [ryu.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-39) · [LMX adapter: text.lm2:8001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8001)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -116,7 +116,7 @@ int d2exp_buffered_n ( double d , uint32_t precision , char * result )
 
 **Native result:** `int`.
 
-**Call shape [`d2exp_buffered_n`](../text.lm2#L7990):**
+**Call shape [`d2exp_buffered_n`](../text.lm2#L7989):**
 
 ```lm2
 text.ryu\d2exp_buffered_n(input_d input_precision input_result)
@@ -124,7 +124,7 @@ text.ryu\d2exp_buffered_n(input_d input_precision input_result)
 
 **C implementation:** [d2fixed.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-566)
 
-Source: [ryu.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-38) · [LMX adapter: text.lm2:7980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7980)
+Source: [ryu.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-38) · [LMX adapter: text.lm2:7979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7979)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -147,7 +147,7 @@ char * d2fixed ( double d , uint32_t precision )
 
 **Native result:** `char *`.
 
-**Call shape [`d2fixed`](../text.lm2#L7975):**
+**Call shape [`d2fixed`](../text.lm2#L7974):**
 
 ```lm2
 text.ryu\d2fixed(input_d input_precision)
@@ -155,7 +155,7 @@ text.ryu\d2fixed(input_d input_precision)
 
 **C implementation:** [d2fixed.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-557)
 
-Source: [ryu.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-36) · [LMX adapter: text.lm2:7962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7962)
+Source: [ryu.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-36) · [LMX adapter: text.lm2:7961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7961)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -177,7 +177,7 @@ void d2fixed_buffered ( double d , uint32_t precision , char * result )
 
 **Native result:** `void`.
 
-**Call shape [`d2fixed_buffered`](../text.lm2#L8017):**
+**Call shape [`d2fixed_buffered`](../text.lm2#L8016):**
 
 ```lm2
 text.ryu\d2fixed_buffered(input_d input_precision input_result)
@@ -185,7 +185,7 @@ text.ryu\d2fixed_buffered(input_d input_precision input_result)
 
 **C implementation:** [d2fixed.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-552)
 
-Source: [ryu.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-35) · [LMX adapter: text.lm2:8002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8002)
+Source: [ryu.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-35) · [LMX adapter: text.lm2:8001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8001)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -209,7 +209,7 @@ int d2fixed_buffered_n ( double d , uint32_t precision , char * result )
 
 **Native result:** `int`.
 
-**Call shape [`d2fixed_buffered_n`](../text.lm2#L7998):**
+**Call shape [`d2fixed_buffered_n`](../text.lm2#L7997):**
 
 ```lm2
 text.ryu\d2fixed_buffered_n(input_d input_precision input_result)
@@ -217,7 +217,7 @@ text.ryu\d2fixed_buffered_n(input_d input_precision input_result)
 
 **C implementation:** [d2fixed.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-358)
 
-Source: [ryu.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-34) · [LMX adapter: text.lm2:7980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7980)
+Source: [ryu.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-34) · [LMX adapter: text.lm2:7979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7979)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -237,13 +237,13 @@ RyuDecimal:
         int:
             priceLength := text.d2fixed_buffered_n(12.5, 2, @price[0])
             smallLength := text.d2s_buffered_n(0.000000125, @small[0])
-        Standard\assert(priceLength > 0 && priceLength < 32)
-        Standard\assert(smallLength > 0 && smallLength < 32)
+        standard.assert(priceLength > 0 && priceLength < 32)
+        standard.assert(smallLength > 0 && smallLength < 32)
         price[priceLength] := 0
         small[smallLength] := 0
-        Standard\assert(Standard\strcmp(@price[0], "12.50") = 0)
-        Standard\assert(Standard\strcmp(@small[0], "1.25E-7") = 0)
-        Standard\puts("price 12.50; small 1.25E-7")
+        standard.assert(standard.strcmp(@price[0], "12.50") = 0)
+        standard.assert(standard.strcmp(@small[0], "1.25E-7") = 0)
+        standard.puts("price 12.50; small 1.25E-7")
         return: 0
 ```
 
@@ -269,7 +269,7 @@ char * d2s ( double f )
 
 **Native result:** `char *`.
 
-**Call shape [`d2s`](../text.lm2#L7924):**
+**Call shape [`d2s`](../text.lm2#L7923):**
 
 ```lm2
 text.ryu\d2s(input_f)
@@ -289,7 +289,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [d2s.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-505)
 
-Source: [ryu.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-28) · [LMX adapter: text.lm2:7919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7919)
+Source: [ryu.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-28) · [LMX adapter: text.lm2:7918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7918)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -310,7 +310,7 @@ void d2s_buffered ( double f , char * result )
 
 **Native result:** `void`.
 
-**Call shape [`d2s_buffered`](../text.lm2#L7957):**
+**Call shape [`d2s_buffered`](../text.lm2#L7956):**
 
 ```lm2
 text.ryu\d2s_buffered(input_f input_result)
@@ -318,7 +318,7 @@ text.ryu\d2s_buffered(input_f input_result)
 
 **C implementation:** [d2s.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-498)
 
-Source: [ryu.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-27) · [LMX adapter: text.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7951)
+Source: [ryu.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-27) · [LMX adapter: text.lm2:7950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7950)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -341,7 +341,7 @@ int d2s_buffered_n ( double f , char * result )
 
 **Native result:** `int`.
 
-**Call shape [`d2s_buffered_n`](../text.lm2#L7947):**
+**Call shape [`d2s_buffered_n`](../text.lm2#L7946):**
 
 ```lm2
 text.ryu\d2s_buffered_n(input_f input_result)
@@ -349,7 +349,7 @@ text.ryu\d2s_buffered_n(input_f input_result)
 
 **C implementation:** [d2s.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-454)
 
-Source: [ryu.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-26) · [LMX adapter: text.lm2:7939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7939)
+Source: [ryu.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-26) · [LMX adapter: text.lm2:7938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7938)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -371,7 +371,7 @@ char * f2s ( float f )
 
 **Native result:** `char *`.
 
-**Call shape [`f2s`](../text.lm2#L7934):**
+**Call shape [`f2s`](../text.lm2#L7933):**
 
 ```lm2
 text.ryu\f2s(input_f)
@@ -379,7 +379,7 @@ text.ryu\f2s(input_f)
 
 **C implementation:** [f2s.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-341)
 
-Source: [ryu.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-32) · [LMX adapter: text.lm2:7929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7929)
+Source: [ryu.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-32) · [LMX adapter: text.lm2:7928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-7928)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -400,7 +400,7 @@ void f2s_buffered ( float f , char * result )
 
 **Native result:** `void`.
 
-**Call shape [`f2s_buffered`](../text.lm2#L8040):**
+**Call shape [`f2s_buffered`](../text.lm2#L8039):**
 
 ```lm2
 text.ryu\f2s_buffered(input_f input_result)
@@ -408,7 +408,7 @@ text.ryu\f2s_buffered(input_f input_result)
 
 **C implementation:** [f2s.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-334)
 
-Source: [ryu.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-31) · [LMX adapter: text.lm2:8034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8034)
+Source: [ryu.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-31) · [LMX adapter: text.lm2:8033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8033)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
@@ -431,7 +431,7 @@ int f2s_buffered_n ( float f , char * result )
 
 **Native result:** `int`.
 
-**Call shape [`f2s_buffered_n`](../text.lm2#L8030):**
+**Call shape [`f2s_buffered_n`](../text.lm2#L8029):**
 
 ```lm2
 text.ryu\f2s_buffered_n(input_f input_result)
@@ -439,6 +439,6 @@ text.ryu\f2s_buffered_n(input_f input_result)
 
 **C implementation:** [f2s.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-308)
 
-Source: [ryu.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-30) · [LMX adapter: text.lm2:8022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8022)
+Source: [ryu.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=en#line-30) · [LMX adapter: text.lm2:8021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8021)
 
 [Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)

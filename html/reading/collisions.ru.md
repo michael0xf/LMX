@@ -217,12 +217,12 @@ return: leftEnd - rightStart
 У circles radius = 1 и centres (0,0), (1.5,0). Contact уже объявлен и примет описание найденного соприкосновения.
 
 ```lmx
-Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b))
+standard.assert(geo.collision\cute_c2\c2CircletoCircle(a b))
 geo.collision\cute_c2\c2CircletoCircleManifold(a b @contact)
-Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
-Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
+standard.assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
+standard.assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
 b\p\x := 3
-Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
+standard.assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
 ```
 
 Сначала penetration равен 0.5; после x = 3 пересечения нет.
@@ -259,9 +259,9 @@ geo.collision\ccdVec3Set(@a 0 0 0)
 geo.collision\ccdVec3Set(@b 4 0 0)
 geo.collision\ccdVec3Set(@point 2 3 0)
 squared :double geo.collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
-Standard\assert(math.fabs(squared - 9) < 1e-12)
-Standard\assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
-Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
+standard.assert(math.fabs(squared - 9) < 1e-12)
+standard.assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
+standard.assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
 ```
 
 Nearest = (2,0,0); API возвращает squared distance 9.
@@ -289,11 +289,11 @@ Nearest = (2,0,0); API возвращает squared distance 9.
 ```lmx
 contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
 tess :@geo.tessellation\libtess2\TESStesselator geo.tessellation\tessNewTess(0)
-Standard\assert(tess != 0)
+standard.assert(tess != 0)
 geo.tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
-Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native.oddWinding() LibTess2Native.polygonElements() 3 2 0))
+standard.assert(geo.tessellation\tessTesselate(tess text_hash_extra_libtess2.oddWinding() text_hash_extra_libtess2.polygonElements() 3 2 0))
 count :int geo.tessellation\tessGetElementCount(tess)
-Standard\assert(count = 2)
+standard.assert(count = 2)
 ```
 
 Две triangles описывают ту же область, без расчёта движения.

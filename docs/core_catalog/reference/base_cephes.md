@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_cephes.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math](../bindings/math.lm2#L22).
+Адаптеры: [math](../bindings/math.lm2#L21).
 
 Версия: `Netlib Cephes double suite (release 2.8-era sources; primary archives verified 2026-11-25)`.
 Записей: **135**; кандидатов вызова: **135**; scalar prototypes: **101**.

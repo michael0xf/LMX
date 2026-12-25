@@ -67,7 +67,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_add_to_rate_limit_group ( struct buffereven
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_add_to_rate_limit_group`](../net.lm2#L11121):**
+**Форма вызова [`bufferevent_add_to_rate_limit_group`](../net.lm2#L11120):**
 
 ```lm2
 net.event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
@@ -85,7 +85,7 @@ net.event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
 
 **Реализация C:** [bufferevent_ratelim.c:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-735)
 
-Источник: [bufferevent.h:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-869) · [LMX adapter: net.lm2:11111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11111) · [bufferevent.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-880) · [LMX adapter: net.lm2:11111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11111)
+Источник: [bufferevent.h:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-869) · [LMX adapter: net.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11110) · [bufferevent.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-880) · [LMX adapter: net.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11110)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -110,7 +110,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_base_set ( struct event_base * base , struc
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`bufferevent_base_set`](../net.lm2#L12858):**
+**Форма вызова [`bufferevent_base_set`](../net.lm2#L12857):**
 
 ```lm2
 net.event\libevent\bufferevent_base_set(input_base input_bufev)
@@ -129,7 +129,7 @@ XXXX Должны ли это поддерживать события, не от
 
 **Реализация C:** [bufferevent_sock.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-678)
 
-Источник: [bufferevent_sock.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-676) · [bufferevent.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-256) · [LMX adapter: net.lm2:12849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12849) · [bufferevent.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-268) · [LMX adapter: net.lm2:12849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12849)
+Источник: [bufferevent_sock.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-676) · [bufferevent.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-256) · [LMX adapter: net.lm2:12848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12848) · [bufferevent.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-268) · [LMX adapter: net.lm2:12848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12848)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -153,7 +153,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decref ( struct bufferevent * bufev )
 
 **Результат:** 1, если событие буфера было освобождено, в противном случае 0 (ссылка все еще присутствует)
 
-**Форма вызова [`bufferevent_decref`](../net.lm2#L14830):**
+**Форма вызова [`bufferevent_decref`](../net.lm2#L14829):**
 
 ```lm2
 net.event\libevent\bufferevent_decref(input_bufev)
@@ -168,7 +168,7 @@ net.event\libevent\bufferevent_decref(input_bufev)
 
 **Реализация C:** [bufferevent.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-799)
 
-Источник: [bufferevent.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-580) · [LMX adapter: net.lm2:14823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14823) · [bufferevent.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-592) · [LMX adapter: net.lm2:14823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14823)
+Источник: [bufferevent.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-580) · [LMX adapter: net.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14822) · [bufferevent.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-592) · [LMX adapter: net.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14822)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -191,7 +191,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decrement_read_limit ( struct bufferevent *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_decrement_read_limit`](../net.lm2#L10919):**
+**Форма вызова [`bufferevent_decrement_read_limit`](../net.lm2#L10918):**
 
 ```lm2
 net.event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
@@ -199,7 +199,7 @@ net.event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
 
 **Реализация C:** [bufferevent_ratelim.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-969)
 
-Источник: [bufferevent.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-957) · [LMX adapter: net.lm2:10912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10912) · [bufferevent.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-972) · [LMX adapter: net.lm2:10912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10912)
+Источник: [bufferevent.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-957) · [LMX adapter: net.lm2:10911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10911) · [bufferevent.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-972) · [LMX adapter: net.lm2:10911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10911)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -222,7 +222,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decrement_write_limit ( struct bufferevent 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_decrement_write_limit`](../net.lm2#L10925):**
+**Форма вызова [`bufferevent_decrement_write_limit`](../net.lm2#L10924):**
 
 ```lm2
 net.event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
@@ -230,7 +230,7 @@ net.event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
 
 **Реализация C:** [bufferevent_ratelim.c:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-996)
 
-Источник: [bufferevent.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-974) · [LMX adapter: net.lm2:10912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10912)
+Источник: [bufferevent.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-974) · [LMX adapter: net.lm2:10911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10911)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -255,7 +255,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_disable ( struct bufferevent * bufev , shor
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`bufferevent_disable`](../net.lm2#L11194):**
+**Форма вызова [`bufferevent_disable`](../net.lm2#L11193):**
 
 ```lm2
 net.event\libevent\bufferevent_disable(input_bufev input_event)
@@ -270,7 +270,7 @@ net.event\libevent\bufferevent_disable(input_bufev input_event)
 
 **Реализация C:** [bufferevent.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-573)
 
-Источник: [bufferevent.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-465) · [LMX adapter: net.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11185) · [bufferevent.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-474) · [LMX adapter: net.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11185)
+Источник: [bufferevent.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-465) · [LMX adapter: net.lm2:11184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11184) · [bufferevent.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-474) · [LMX adapter: net.lm2:11184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11184)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -295,7 +295,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_enable ( struct bufferevent * bufev , short
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`bufferevent_enable`](../net.lm2#L11202):**
+**Форма вызова [`bufferevent_enable`](../net.lm2#L11201):**
 
 ```lm2
 net.event\libevent\bufferevent_enable(input_bufev input_event)
@@ -310,7 +310,7 @@ net.event\libevent\bufferevent_enable(input_bufev input_event)
 
 **Реализация C:** [bufferevent.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-482)
 
-Источник: [bufferevent.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-454) · [LMX adapter: net.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11185) · [bufferevent.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-463) · [LMX adapter: net.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11185)
+Источник: [bufferevent.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-454) · [LMX adapter: net.lm2:11184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11184) · [bufferevent.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-463) · [LMX adapter: net.lm2:11184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11184)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -339,7 +339,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_filter_new ( struct buffer
 
 **Нативный результат:** `struct bufferevent *`.
 
-**Форма вызова [`bufferevent_filter_new`](../net.lm2#L10891):**
+**Форма вызова [`bufferevent_filter_new`](../net.lm2#L10890):**
 
 ```lm2
 net.event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
@@ -347,7 +347,7 @@ net.event\libevent\bufferevent_filter_new(input_underlying input_input_filter in
 
 **Реализация C:** [bufferevent_filter.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_filter.c&lang=ru#line-170)
 
-Источник: [bufferevent.h:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-707) · [LMX adapter: net.lm2:10875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10875) · [bufferevent.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-722) · [LMX adapter: net.lm2:10875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10875)
+Источник: [bufferevent.h:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-707) · [LMX adapter: net.lm2:10874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10874) · [bufferevent.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-722) · [LMX adapter: net.lm2:10874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10874)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -373,7 +373,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_flush ( struct bufferevent * bufev , short 
 
 **Результат:** -1 в случае сбоя, 0, если данные не были созданы, 1, если данные были созданы
 
-**Форма вызова [`bufferevent_flush`](../net.lm2#L11218):**
+**Форма вызова [`bufferevent_flush`](../net.lm2#L11217):**
 
 ```lm2
 net.event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
@@ -381,7 +381,7 @@ net.event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
 
 **Реализация C:** [bufferevent.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-667)
 
-Источник: [bufferevent.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-609) · [LMX adapter: net.lm2:11207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11207) · [bufferevent.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-618) · [LMX adapter: net.lm2:11207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11207)
+Источник: [bufferevent.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-609) · [LMX adapter: net.lm2:11206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11206) · [bufferevent.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-618) · [LMX adapter: net.lm2:11206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11206)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -403,7 +403,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_free ( struct bufferevent * bufev )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_free`](../net.lm2#L14878):**
+**Форма вызова [`bufferevent_free`](../net.lm2#L14877):**
 
 ```lm2
 net.event\libevent\bufferevent_free(input_bufev)
@@ -418,7 +418,7 @@ net.event\libevent\bufferevent_free(input_bufev)
 
 **Реализация C:** [bufferevent.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-806)
 
-Источник: [bufferevent.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-296) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14873) · [bufferevent.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-305) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14873)
+Источник: [bufferevent.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-296) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14872) · [bufferevent.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-305) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14872)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -442,7 +442,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * bufferevent_get_base ( struct buffereve
 
 **Нативный результат:** `struct event_base *`.
 
-**Форма вызова [`bufferevent_get_base`](../net.lm2#L14787):**
+**Форма вызова [`bufferevent_get_base`](../net.lm2#L14786):**
 
 ```lm2
 net.event\libevent\bufferevent_get_base(input_bev)
@@ -450,7 +450,7 @@ net.event\libevent\bufferevent_get_base(input_bev)
 
 **Реализация C:** [bufferevent.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-436)
 
-Источник: [bufferevent.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-270) · [LMX adapter: net.lm2:14781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14781) · [bufferevent.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-274) · [LMX adapter: net.lm2:14781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14781)
+Источник: [bufferevent.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-270) · [LMX adapter: net.lm2:14780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14780) · [bufferevent.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-274) · [LMX adapter: net.lm2:14780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14780)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -474,7 +474,7 @@ EVENT2_EXPORT_SYMBOL short bufferevent_get_enabled ( struct bufferevent * bufev 
 
 **Результат:** Комбинация EV_READ | EV_WRITE
 
-**Форма вызова [`bufferevent_get_enabled`](../net.lm2#L14869):**
+**Форма вызова [`bufferevent_get_enabled`](../net.lm2#L14868):**
 
 ```lm2
 net.event\libevent\bufferevent_get_enabled(input_bufev)
@@ -482,7 +482,7 @@ net.event\libevent\bufferevent_get_enabled(input_bufev)
 
 **Реализация C:** [bufferevent.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-919)
 
-Источник: [bufferevent.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-476) · [LMX adapter: net.lm2:14862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14862) · [bufferevent.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-483) · [LMX adapter: net.lm2:14862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14862)
+Источник: [bufferevent.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-476) · [LMX adapter: net.lm2:14861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14861) · [bufferevent.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-483) · [LMX adapter: net.lm2:14861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14861)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -506,7 +506,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_input ( struct buffereven
 
 **Результат:** object evbuffer для input buffer
 
-**Форма вызова [`bufferevent_get_input`](../net.lm2#L14841):**
+**Форма вызова [`bufferevent_get_input`](../net.lm2#L14840):**
 
 ```lm2
 net.event\libevent\bufferevent_get_input(input_bufev)
@@ -533,7 +533,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [bufferevent.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-424)
 
-Источник: [bufferevent.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-427) · [LMX adapter: net.lm2:14834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14834) · [bufferevent.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-437) · [LMX adapter: net.lm2:14834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14834)
+Источник: [bufferevent.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-427) · [LMX adapter: net.lm2:14833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14833) · [bufferevent.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-437) · [LMX adapter: net.lm2:14833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14833)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -557,7 +557,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_read ( struct buffere
 
 **Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_max_single_read`](../net.lm2#L14718):**
+**Форма вызова [`bufferevent_get_max_single_read`](../net.lm2#L14717):**
 
 ```lm2
 net.event\libevent\bufferevent_get_max_single_read(input_bev)
@@ -565,7 +565,7 @@ net.event\libevent\bufferevent_get_max_single_read(input_bev)
 
 **Реализация C:** [bufferevent_ratelim.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-883)
 
-Источник: [bufferevent.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-907) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14712) · [bufferevent.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-909) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14712)
+Источник: [bufferevent.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-907) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14711) · [bufferevent.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-909) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14711)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -589,7 +589,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_write ( struct buffer
 
 **Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_max_single_write`](../net.lm2#L14724):**
+**Форма вызова [`bufferevent_get_max_single_write`](../net.lm2#L14723):**
 
 ```lm2
 net.event\libevent\bufferevent_get_max_single_write(input_bev)
@@ -597,7 +597,7 @@ net.event\libevent\bufferevent_get_max_single_write(input_bev)
 
 **Реализация C:** [bufferevent_ratelim.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-894)
 
-Источник: [bufferevent.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-911) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14712) · [bufferevent.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-913) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14712)
+Источник: [bufferevent.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-911) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14711) · [bufferevent.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-913) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14711)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -619,7 +619,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_read ( struct bufferevent
 
 **Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_max_to_read`](../net.lm2#L14729):**
+**Форма вызова [`bufferevent_get_max_to_read`](../net.lm2#L14728):**
 
 ```lm2
 net.event\libevent\bufferevent_get_max_to_read(input_bev)
@@ -627,7 +627,7 @@ net.event\libevent\bufferevent_get_max_to_read(input_bev)
 
 **Реализация C:** [bufferevent_ratelim.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-905)
 
-Источник: [bufferevent.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-933) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14712)
+Источник: [bufferevent.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-933) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14711)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -649,7 +649,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_write ( struct buffereven
 
 **Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_max_to_write`](../net.lm2#L14734):**
+**Форма вызова [`bufferevent_get_max_to_write`](../net.lm2#L14733):**
 
 ```lm2
 net.event\libevent\bufferevent_get_max_to_write(input_bev)
@@ -657,7 +657,7 @@ net.event\libevent\bufferevent_get_max_to_write(input_bev)
 
 **Реализация C:** [bufferevent_ratelim.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-915)
 
-Источник: [bufferevent.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-935) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14712)
+Источник: [bufferevent.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-935) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14711)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -681,13 +681,13 @@ EVENT2_EXPORT_SYMBOL unsigned long bufferevent_get_openssl_error ( struct buffer
 
 **Нативный результат:** `unsigned long`.
 
-**Форма вызова [`bufferevent_get_openssl_error`](../net.lm2#L14797):**
+**Форма вызова [`bufferevent_get_openssl_error`](../net.lm2#L14796):**
 
 ```lm2
 net.event\libevent\bufferevent_get_openssl_error(input_bev)
 ```
 
-Источник: [bufferevent_ssl.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-124) · [LMX adapter: net.lm2:14791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14791) · [bufferevent_ssl.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-126) · [LMX adapter: net.lm2:14791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14791)
+Источник: [bufferevent_ssl.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-124) · [LMX adapter: net.lm2:14790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14790) · [bufferevent_ssl.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-126) · [LMX adapter: net.lm2:14790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14790)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -711,7 +711,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_output ( struct buffereve
 
 **Результат:** object evbuffer для output buffer
 
-**Форма вызова [`bufferevent_get_output`](../net.lm2#L14848):**
+**Форма вызова [`bufferevent_get_output`](../net.lm2#L14847):**
 
 ```lm2
 net.event\libevent\bufferevent_get_output(input_bufev)
@@ -728,7 +728,7 @@ net.event\libevent\bufferevent_get_output(input_bufev)
 
 **Реализация C:** [bufferevent.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-430)
 
-Источник: [bufferevent.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-439) · [LMX adapter: net.lm2:14834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14834) · [bufferevent.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-452) · [LMX adapter: net.lm2:14834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14834)
+Источник: [bufferevent.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-439) · [LMX adapter: net.lm2:14833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14833) · [bufferevent.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-452) · [LMX adapter: net.lm2:14833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14833)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -752,7 +752,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_get_priority ( const struct bufferevent * b
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_get_priority`](../net.lm2#L14435):**
+**Форма вызова [`bufferevent_get_priority`](../net.lm2#L14434):**
 
 ```lm2
 net.event\libevent\bufferevent_get_priority(input_bufev)
@@ -767,7 +767,7 @@ net.event\libevent\bufferevent_get_priority(input_bufev)
 
 **Реализация C:** [bufferevent.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-442)
 
-Источник: [bufferevent.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-288) · [LMX adapter: net.lm2:14429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14429) · [bufferevent.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-294) · [LMX adapter: net.lm2:14429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14429)
+Источник: [bufferevent.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-288) · [LMX adapter: net.lm2:14428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14428) · [bufferevent.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-294) · [LMX adapter: net.lm2:14428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14428)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -791,7 +791,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_read_limit ( struct bufferevent 
 
 **Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_read_limit`](../net.lm2#L14741):**
+**Форма вызова [`bufferevent_get_read_limit`](../net.lm2#L14740):**
 
 ```lm2
 net.event\libevent\bufferevent_get_read_limit(input_bev)
@@ -814,7 +814,7 @@ ReadBuffereventGetReadLimit:
 
 **Реализация C:** [bufferevent_ratelim.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-819)
 
-Источник: [bufferevent_ratelim.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-816) · [bufferevent.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-915) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14712) · [bufferevent.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-927) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14712)
+Источник: [bufferevent_ratelim.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-816) · [bufferevent.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-915) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14711) · [bufferevent.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-927) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14711)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -836,7 +836,7 @@ EVENT2_EXPORT_SYMBOL const struct ev_token_bucket_cfg * bufferevent_get_token_bu
 
 **Нативный результат:** `const struct ev_token_bucket_cfg *`.
 
-**Форма вызова [`bufferevent_get_token_bucket_cfg`](../net.lm2#L14425):**
+**Форма вызова [`bufferevent_get_token_bucket_cfg`](../net.lm2#L14424):**
 
 ```lm2
 net.event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
@@ -844,7 +844,7 @@ net.event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
 
 **Реализация C:** [bufferevent_ratelim.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-925)
 
-Источник: [bufferevent.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-938) · [LMX adapter: net.lm2:14420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14420)
+Источник: [bufferevent.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-938) · [LMX adapter: net.lm2:14419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14419)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -868,7 +868,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_get_underlying ( struct bu
 
 **Нативный результат:** `struct bufferevent *`.
 
-**Форма вызова [`bufferevent_get_underlying`](../net.lm2#L14808):**
+**Форма вызова [`bufferevent_get_underlying`](../net.lm2#L14807):**
 
 ```lm2
 net.event\libevent\bufferevent_get_underlying(input_bufev)
@@ -876,7 +876,7 @@ net.event\libevent\bufferevent_get_underlying(input_bufev)
 
 **Реализация C:** [bufferevent.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-929)
 
-Источник: [bufferevent.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-365) · [LMX adapter: net.lm2:14801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14801) · [bufferevent.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-370) · [LMX adapter: net.lm2:14801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14801)
+Источник: [bufferevent.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-365) · [LMX adapter: net.lm2:14800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14800) · [bufferevent.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-370) · [LMX adapter: net.lm2:14800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14800)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -900,7 +900,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_write_limit ( struct bufferevent
 
 **Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_get_write_limit`](../net.lm2#L14748):**
+**Форма вызова [`bufferevent_get_write_limit`](../net.lm2#L14747):**
 
 ```lm2
 net.event\libevent\bufferevent_get_write_limit(input_bev)
@@ -908,7 +908,7 @@ net.event\libevent\bufferevent_get_write_limit(input_bev)
 
 **Реализация C:** [bufferevent_ratelim.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-838)
 
-Источник: [bufferevent_ratelim.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-835) · [bufferevent.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-929) · [LMX adapter: net.lm2:14712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14712)
+Источник: [bufferevent_ratelim.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-835) · [bufferevent.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-929) · [LMX adapter: net.lm2:14711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14711)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -934,7 +934,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_getcb ( struct bufferevent * bufev , buffe
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_getcb`](../net.lm2#L11076):**
+**Форма вызова [`bufferevent_getcb`](../net.lm2#L11075):**
 
 ```lm2
 net.event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
@@ -949,7 +949,7 @@ net.event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_
 
 **Реализация C:** [bufferevent.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-404)
 
-Источник: [bufferevent.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-327) · [LMX adapter: net.lm2:11060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11060) · [bufferevent.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-342) · [LMX adapter: net.lm2:11060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11060)
+Источник: [bufferevent.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-327) · [LMX adapter: net.lm2:11059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11059) · [bufferevent.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-342) · [LMX adapter: net.lm2:11059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11059)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -973,7 +973,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t bufferevent_getfd ( struct bufferevent * bu
 
 **Нативный результат:** `evutil_socket_t`.
 
-**Форма вызова [`bufferevent_getfd`](../net.lm2#L14819):**
+**Форма вызова [`bufferevent_getfd`](../net.lm2#L14818):**
 
 ```lm2
 net.event\libevent\bufferevent_getfd(input_bufev)
@@ -981,7 +981,7 @@ net.event\libevent\bufferevent_getfd(input_bufev)
 
 **Реализация C:** [bufferevent.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-880)
 
-Источник: [bufferevent.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-358) · [LMX adapter: net.lm2:14812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14812) · [bufferevent.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-363) · [LMX adapter: net.lm2:14812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14812)
+Источник: [bufferevent.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-358) · [LMX adapter: net.lm2:14811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14811) · [bufferevent.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-363) · [LMX adapter: net.lm2:14811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14811)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1008,7 +1008,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_getwatermark ( struct bufferevent * bufev ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_getwatermark`](../net.lm2#L11262):**
+**Форма вызова [`bufferevent_getwatermark`](../net.lm2#L11261):**
 
 ```lm2
 net.event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
@@ -1016,7 +1016,7 @@ net.event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowma
 
 **Реализация C:** [bufferevent.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-641)
 
-Источник: [bufferevent.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-540) · [LMX adapter: net.lm2:11250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11250) · [bufferevent.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-551) · [LMX adapter: net.lm2:11250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11250)
+Источник: [bufferevent.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-540) · [LMX adapter: net.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11249) · [bufferevent.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-551) · [LMX adapter: net.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11249)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1038,7 +1038,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_incref ( struct bufferevent * bufev )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_incref`](../net.lm2#L14885):**
+**Форма вызова [`bufferevent_incref`](../net.lm2#L14884):**
 
 ```lm2
 net.event\libevent\bufferevent_incref(input_bufev)
@@ -1046,7 +1046,7 @@ net.event\libevent\bufferevent_incref(input_bufev)
 
 **Реализация C:** [bufferevent.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-815)
 
-Источник: [bufferevent.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-569) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14873) · [bufferevent.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-578) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14873)
+Источник: [bufferevent.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-569) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14872) · [bufferevent.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-578) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14872)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1068,7 +1068,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_lock ( struct bufferevent * bufev )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_lock`](../net.lm2#L14891):**
+**Форма вызова [`bufferevent_lock`](../net.lm2#L14890):**
 
 ```lm2
 net.event\libevent\bufferevent_lock(input_bufev)
@@ -1083,7 +1083,7 @@ net.event\libevent\bufferevent_lock(input_bufev)
 
 **Реализация C:** [bufferevent.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-1027)
 
-Источник: [bufferevent.c:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-1024) · [bufferevent.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-554) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14873) · [bufferevent.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-559) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14873)
+Источник: [bufferevent.c:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-1024) · [bufferevent.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-554) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14872) · [bufferevent.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-559) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14872)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1111,7 +1111,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_new ( evutil_socket_t fd ,
 
 **Результат:** pointer на вновь выделенную структуру bufferevent или NULL, если произошла ошибка
 
-**Форма вызова [`bufferevent_new`](../net.lm2#L10484):**
+**Форма вызова [`bufferevent_new`](../net.lm2#L10483):**
 
 ```lm2
 net.event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
@@ -1140,7 +1140,7 @@ Libevent предоставляет абстракцию поверх обычн
 
 **Реализация C:** [bufferevent_sock.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-559)
 
-Источник: [bufferevent_compat.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=ru#line-36) · [LMX adapter: net.lm2:10468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10468) · [bufferevent_compat.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=ru#line-78) · [LMX adapter: net.lm2:10468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10468)
+Источник: [bufferevent_compat.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=ru#line-36) · [LMX adapter: net.lm2:10467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10467) · [bufferevent_compat.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=ru#line-78) · [LMX adapter: net.lm2:10467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10467)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1168,13 +1168,13 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_filter_new ( struc
 
 **Результат:** Новое событие буфера в случае успеха или NULL в случае неудачи.
 
-**Форма вызова [`bufferevent_openssl_filter_new`](../net.lm2#L12879):**
+**Форма вызова [`bufferevent_openssl_filter_new`](../net.lm2#L12878):**
 
 ```lm2
 net.event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
 ```
 
-Источник: [bufferevent_ssl.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-56) · [LMX adapter: net.lm2:12863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12863) · [bufferevent_ssl.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-69) · [LMX adapter: net.lm2:12863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12863)
+Источник: [bufferevent_ssl.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-56) · [LMX adapter: net.lm2:12862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12862) · [bufferevent_ssl.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-69) · [LMX adapter: net.lm2:12862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12862)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1198,7 +1198,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_openssl_get_allow_dirty_shutdown ( struct b
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L14758):**
+**Форма вызова [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L14757):**
 
 ```lm2
 net.event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
@@ -1216,7 +1216,7 @@ net.event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
 
 </details>
 
-Источник: [bufferevent_ssl.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-93) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752) · [bufferevent_ssl.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-110) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752)
+Источник: [bufferevent_ssl.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-93) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14751) · [bufferevent_ssl.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-110) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14751)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1240,13 +1240,13 @@ EVENT2_EXPORT_SYMBOL struct ssl_st * bufferevent_openssl_get_ssl ( struct buffer
 
 **Нативный результат:** `struct ssl_st *`.
 
-**Форма вызова [`bufferevent_openssl_get_ssl`](../net.lm2#L14858):**
+**Форма вызова [`bufferevent_openssl_get_ssl`](../net.lm2#L14857):**
 
 ```lm2
 net.event\libevent\bufferevent_openssl_get_ssl(input_bufev)
 ```
 
-Источник: [bufferevent_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-115) · [LMX adapter: net.lm2:14852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14852) · [bufferevent_ssl.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-118) · [LMX adapter: net.lm2:14852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14852)
+Источник: [bufferevent_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-115) · [LMX adapter: net.lm2:14851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14851) · [bufferevent_ssl.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-118) · [LMX adapter: net.lm2:14851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14851)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1267,13 +1267,13 @@ EVENT2_EXPORT_SYMBOL void bufferevent_openssl_set_allow_dirty_shutdown ( struct 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_openssl_set_allow_dirty_shutdown`](../net.lm2#L10949):**
+**Форма вызова [`bufferevent_openssl_set_allow_dirty_shutdown`](../net.lm2#L10948):**
 
 ```lm2
 net.event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
 ```
 
-Источник: [bufferevent_ssl.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-112) · [LMX adapter: net.lm2:10943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10943)
+Источник: [bufferevent_ssl.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-112) · [LMX adapter: net.lm2:10942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10942)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1301,13 +1301,13 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_socket_new ( struc
 
 **Результат:** Новое буферное событие в случае успеха или NULL в случае неудачи.
 
-**Форма вызова [`bufferevent_openssl_socket_new`](../net.lm2#L12668):**
+**Форма вызова [`bufferevent_openssl_socket_new`](../net.lm2#L12667):**
 
 ```lm2
 net.event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
 ```
 
-Источник: [bufferevent_ssl.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-75) · [LMX adapter: net.lm2:12653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12653) · [bufferevent_ssl.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-87) · [LMX adapter: net.lm2:12653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12653)
+Источник: [bufferevent_ssl.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-75) · [LMX adapter: net.lm2:12652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12652) · [bufferevent_ssl.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-87) · [LMX adapter: net.lm2:12652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12652)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1331,7 +1331,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_pair_get_partner ( struct 
 
 **Нативный результат:** `struct bufferevent *`.
 
-**Форма вызова [`bufferevent_pair_get_partner`](../net.lm2#L14708):**
+**Форма вызова [`bufferevent_pair_get_partner`](../net.lm2#L14707):**
 
 ```lm2
 net.event\libevent\bufferevent_pair_get_partner(input_bev)
@@ -1339,7 +1339,7 @@ net.event\libevent\bufferevent_pair_get_partner(input_bev)
 
 **Реализация C:** [bufferevent_pair.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=ru#line-340)
 
-Источник: [bufferevent.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-744) · [LMX adapter: net.lm2:14701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14701) · [bufferevent.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-749) · [LMX adapter: net.lm2:14701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14701)
+Источник: [bufferevent.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-744) · [LMX adapter: net.lm2:14700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14700) · [bufferevent.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-749) · [LMX adapter: net.lm2:14700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14700)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1365,7 +1365,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_pair_new ( struct event_base * base , int o
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`bufferevent_pair_new`](../net.lm2#L12787):**
+**Форма вызова [`bufferevent_pair_new`](../net.lm2#L12786):**
 
 ```lm2
 net.event\libevent\bufferevent_pair_new(input_base input_options input_pair)
@@ -1373,7 +1373,7 @@ net.event\libevent\bufferevent_pair_new(input_base input_options input_pair)
 
 **Реализация C:** [bufferevent_pair.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=ru#line-115)
 
-Источник: [bufferevent.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-730) · [LMX adapter: net.lm2:12775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12775) · [bufferevent.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-741) · [LMX adapter: net.lm2:12775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12775)
+Источник: [bufferevent.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-730) · [LMX adapter: net.lm2:12774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12774) · [bufferevent.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-741) · [LMX adapter: net.lm2:12774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12774)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1398,7 +1398,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_priority_set ( struct bufferevent * bufev ,
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`bufferevent_priority_set`](../net.lm2#L10962):**
+**Форма вызова [`bufferevent_priority_set`](../net.lm2#L10961):**
 
 ```lm2
 net.event\libevent\bufferevent_priority_set(input_bufev input_pri)
@@ -1415,7 +1415,7 @@ XXXX Должны ли это поддерживать события, не от
 
 **Реализация C:** [bufferevent_sock.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-654)
 
-Источник: [bufferevent_sock.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-652) · [bufferevent.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-276) · [LMX adapter: net.lm2:10953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10953) · [bufferevent.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-286) · [LMX adapter: net.lm2:10953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10953)
+Источник: [bufferevent_sock.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-652) · [bufferevent.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-276) · [LMX adapter: net.lm2:10952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10952) · [bufferevent.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-286) · [LMX adapter: net.lm2:10952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10952)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1438,7 +1438,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_read ( struct bu
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_rate_limit_group_decrement_read`](../net.lm2#L10988):**
+**Форма вызова [`bufferevent_rate_limit_group_decrement_read`](../net.lm2#L10987):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
@@ -1446,7 +1446,7 @@ net.event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_
 
 **Реализация C:** [bufferevent_ratelim.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1025)
 
-Источник: [bufferevent.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-977) · [LMX adapter: net.lm2:10980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10980) · [bufferevent.h:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-991) · [LMX adapter: net.lm2:10980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10980) · [bufferevent_ratelim.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1025)
+Источник: [bufferevent.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-977) · [LMX adapter: net.lm2:10979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10979) · [bufferevent.h:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-991) · [LMX adapter: net.lm2:10979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10979) · [bufferevent_ratelim.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1025)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1469,7 +1469,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_write ( struct b
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_rate_limit_group_decrement_write`](../net.lm2#L10995):**
+**Форма вызова [`bufferevent_rate_limit_group_decrement_write`](../net.lm2#L10994):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
@@ -1477,7 +1477,7 @@ net.event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input
 
 **Реализация C:** [bufferevent_ratelim.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1045)
 
-Источник: [bufferevent.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-994) · [LMX adapter: net.lm2:10980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10980) · [bufferevent_ratelim.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1045)
+Источник: [bufferevent.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-994) · [LMX adapter: net.lm2:10979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10979) · [bufferevent_ratelim.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1045)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1499,7 +1499,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_rate_limit_group_free`](../net.lm2#L14928):**
+**Форма вызова [`bufferevent_rate_limit_group_free`](../net.lm2#L14927):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_free(input_arg1)
@@ -1507,7 +1507,7 @@ net.event\libevent\bufferevent_rate_limit_group_free(input_arg1)
 
 **Реализация C:** [bufferevent_ratelim.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-724)
 
-Источник: [bufferevent.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-862) · [LMX adapter: net.lm2:14922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14922) · [bufferevent.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-867) · [LMX adapter: net.lm2:14922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14922) · [bufferevent_ratelim.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-724)
+Источник: [bufferevent.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-862) · [LMX adapter: net.lm2:14921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14921) · [bufferevent.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-867) · [LMX adapter: net.lm2:14921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14921) · [bufferevent_ratelim.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-724)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1531,7 +1531,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_read_limit ( st
 
 **Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_rate_limit_group_get_read_limit`](../net.lm2#L14910):**
+**Форма вызова [`bufferevent_rate_limit_group_get_read_limit`](../net.lm2#L14909):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
@@ -1539,7 +1539,7 @@ net.event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
 
 **Реализация C:** [bufferevent_ratelim.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-945)
 
-Источник: [bufferevent_ratelim.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-942) · [bufferevent.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-940) · [LMX adapter: net.lm2:14902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14902) · [bufferevent.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-950) · [LMX adapter: net.lm2:14902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14902) · [bufferevent_ratelim.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-945)
+Источник: [bufferevent_ratelim.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-942) · [bufferevent.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-940) · [LMX adapter: net.lm2:14901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14901) · [bufferevent.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-950) · [LMX adapter: net.lm2:14901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14901) · [bufferevent_ratelim.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-945)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1563,7 +1563,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct buffe
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L11024):**
+**Форма вызова [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L11023):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
@@ -1578,7 +1578,7 @@ net.event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total
 
 **Реализация C:** [bufferevent_ratelim.c:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1065)
 
-Источник: [bufferevent.h:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-999) · [LMX adapter: net.lm2:11015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11015) · [bufferevent.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-1006) · [LMX adapter: net.lm2:11015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11015)
+Источник: [bufferevent.h:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-999) · [LMX adapter: net.lm2:11014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11014) · [bufferevent.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-1006) · [LMX adapter: net.lm2:11014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11014)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1602,7 +1602,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_write_limit ( s
 
 **Нативный результат:** `ev_ssize_t`.
 
-**Форма вызова [`bufferevent_rate_limit_group_get_write_limit`](../net.lm2#L14918):**
+**Форма вызова [`bufferevent_rate_limit_group_get_write_limit`](../net.lm2#L14917):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
@@ -1610,7 +1610,7 @@ net.event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
 
 **Реализация C:** [bufferevent_ratelim.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-958)
 
-Источник: [bufferevent_ratelim.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-955) · [bufferevent.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-953) · [LMX adapter: net.lm2:14902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14902) · [bufferevent_ratelim.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-958)
+Источник: [bufferevent_ratelim.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-955) · [bufferevent.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-953) · [LMX adapter: net.lm2:14901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14901) · [bufferevent_ratelim.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-958)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1635,7 +1635,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent_rate_limit_group * bufferevent_rate_limi
 
 **Нативный результат:** `struct bufferevent_rate_limit_group *`.
 
-**Форма вызова [`bufferevent_rate_limit_group_new`](../net.lm2#L12817):**
+**Форма вызова [`bufferevent_rate_limit_group_new`](../net.lm2#L12816):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
@@ -1643,7 +1643,7 @@ net.event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
 
 **Реализация C:** [bufferevent_ratelim.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-638)
 
-Источник: [bufferevent.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-811) · [LMX adapter: net.lm2:12804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12804) · [bufferevent.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-829) · [LMX adapter: net.lm2:12804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12804)
+Источник: [bufferevent.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-811) · [LMX adapter: net.lm2:12803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12803) · [bufferevent.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-829) · [LMX adapter: net.lm2:12803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12803)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1665,7 +1665,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct buf
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L14938):**
+**Форма вызова [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L14937):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
@@ -1680,7 +1680,7 @@ net.event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
 
 **Реализация C:** [bufferevent_ratelim.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1076)
 
-Источник: [bufferevent.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-1010) · [LMX adapter: net.lm2:14932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14932) · [bufferevent.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-1017) · [LMX adapter: net.lm2:14932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14932)
+Источник: [bufferevent.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-1010) · [LMX adapter: net.lm2:14931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14931) · [bufferevent.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-1017) · [LMX adapter: net.lm2:14931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14931)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1705,7 +1705,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_cfg ( struct buffereve
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L11010):**
+**Форма вызова [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L11009):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
@@ -1720,7 +1720,7 @@ net.event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
 
 **Реализация C:** [bufferevent_ratelim.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-672)
 
-Источник: [bufferevent.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-832) · [LMX adapter: net.lm2:11000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11000) · [bufferevent.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-838) · [LMX adapter: net.lm2:11000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11000) · [bufferevent_ratelim.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-672)
+Источник: [bufferevent.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-832) · [LMX adapter: net.lm2:10999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10999) · [bufferevent.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-838) · [LMX adapter: net.lm2:10999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10999) · [bufferevent_ratelim.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-672)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1745,7 +1745,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_min_share ( struct buf
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L11039):**
+**Форма вызова [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L11038):**
 
 ```lm2
 net.event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
@@ -1764,7 +1764,7 @@ net.event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_a
 
 **Реализация C:** [bufferevent_ratelim.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-703)
 
-Источник: [bufferevent.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-842) · [LMX adapter: net.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11029) · [bufferevent.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-859) · [LMX adapter: net.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11029) · [bufferevent_ratelim.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-703)
+Источник: [bufferevent.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-842) · [LMX adapter: net.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11028) · [bufferevent.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-859) · [LMX adapter: net.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11028) · [bufferevent_ratelim.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-703)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1790,7 +1790,7 @@ EVENT2_EXPORT_SYMBOL size_t bufferevent_read ( struct bufferevent * bufev , void
 
 **Результат:** объем прочитанных данных в byte.
 
-**Форма вызова [`bufferevent_read`](../net.lm2#L11055):**
+**Форма вызова [`bufferevent_read`](../net.lm2#L11054):**
 
 ```lm2
 net.event\libevent\bufferevent_read(input_bufev input_data input_size)
@@ -1805,7 +1805,7 @@ function bufferevent_read() используется для чтения дан�
 
 **Реализация C:** [bufferevent.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-470)
 
-Источник: [bufferevent.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-403) · [LMX adapter: net.lm2:11044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11044) · [bufferevent.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-414) · [LMX adapter: net.lm2:11044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11044)
+Источник: [bufferevent.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-403) · [LMX adapter: net.lm2:11043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11043) · [bufferevent.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-414) · [LMX adapter: net.lm2:11043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11043)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1830,7 +1830,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_read_buffer ( struct bufferevent * bufev , 
 
 **Результат:** 0 в случае успеха или -1 в случае возникновения ошибки.
 
-**Форма вызова [`bufferevent_read_buffer`](../net.lm2#L11150):**
+**Форма вызова [`bufferevent_read_buffer`](../net.lm2#L11149):**
 
 ```lm2
 net.event\libevent\bufferevent_read_buffer(input_bufev input_buf)
@@ -1838,7 +1838,7 @@ net.event\libevent\bufferevent_read_buffer(input_bufev input_buf)
 
 **Реализация C:** [bufferevent.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-476)
 
-Источник: [bufferevent.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-416) · [LMX adapter: net.lm2:11141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11141) · [bufferevent.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-425) · [LMX adapter: net.lm2:11141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11141)
+Источник: [bufferevent.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-416) · [LMX adapter: net.lm2:11140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11140) · [bufferevent.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-425) · [LMX adapter: net.lm2:11140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11140)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1862,7 +1862,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_remove_from_rate_limit_group ( struct buffe
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_remove_from_rate_limit_group`](../net.lm2#L14764):**
+**Форма вызова [`bufferevent_remove_from_rate_limit_group`](../net.lm2#L14763):**
 
 ```lm2
 net.event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
@@ -1870,7 +1870,7 @@ net.event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
 
 **Реализация C:** [bufferevent_ratelim.c:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-781)
 
-Источник: [bufferevent.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-883) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752) · [bufferevent.h:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-885) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752)
+Источник: [bufferevent.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-883) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14751) · [bufferevent.h:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-885) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14751)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1895,7 +1895,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_read ( struct bufferevent * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_set_max_single_read`](../net.lm2#L11290):**
+**Форма вызова [`bufferevent_set_max_single_read`](../net.lm2#L11289):**
 
 ```lm2
 net.event\libevent\bufferevent_set_max_single_read(input_bev input_size)
@@ -1912,7 +1912,7 @@ net.event\libevent\bufferevent_set_max_single_read(input_bev input_size)
 
 **Реализация C:** [bufferevent_ratelim.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-855)
 
-Источник: [bufferevent.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-887) · [LMX adapter: net.lm2:11282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11282) · [bufferevent.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-895) · [LMX adapter: net.lm2:11282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11282)
+Источник: [bufferevent.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-887) · [LMX adapter: net.lm2:11281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11281) · [bufferevent.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-895) · [LMX adapter: net.lm2:11281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11281)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1937,7 +1937,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_write ( struct bufferevent *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_set_max_single_write`](../net.lm2#L11297):**
+**Форма вызова [`bufferevent_set_max_single_write`](../net.lm2#L11296):**
 
 ```lm2
 net.event\libevent\bufferevent_set_max_single_write(input_bev input_size)
@@ -1954,7 +1954,7 @@ net.event\libevent\bufferevent_set_max_single_write(input_bev input_size)
 
 **Реализация C:** [bufferevent_ratelim.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-869)
 
-Источник: [bufferevent.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-897) · [LMX adapter: net.lm2:11282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11282) · [bufferevent.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-905) · [LMX adapter: net.lm2:11282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11282)
+Источник: [bufferevent.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-897) · [LMX adapter: net.lm2:11281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11281) · [bufferevent.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-905) · [LMX adapter: net.lm2:11281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11281)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1979,7 +1979,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_rate_limit ( struct bufferevent * bev ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_set_rate_limit`](../net.lm2#L11136):**
+**Форма вызова [`bufferevent_set_rate_limit`](../net.lm2#L11135):**
 
 ```lm2
 net.event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
@@ -1997,7 +1997,7 @@ net.event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
 
 **Реализация C:** [bufferevent_ratelim.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-560)
 
-Источник: [bufferevent.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-796) · [LMX adapter: net.lm2:11126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11126) · [bufferevent.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-808) · [LMX adapter: net.lm2:11126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11126)
+Источник: [bufferevent.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-796) · [LMX adapter: net.lm2:11125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11125) · [bufferevent.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-808) · [LMX adapter: net.lm2:11125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11125)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2023,7 +2023,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_timeouts ( struct bufferevent * bufev ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_set_timeouts`](../net.lm2#L11106):**
+**Форма вызова [`bufferevent_set_timeouts`](../net.lm2#L11105):**
 
 ```lm2
 net.event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
@@ -2044,7 +2044,7 @@ timeout буферного события сработает в первый р�
 
 **Реализация C:** [bufferevent.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-506)
 
-Источник: [bufferevent.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-485) · [LMX adapter: net.lm2:11097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11097) · [bufferevent.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-512) · [LMX adapter: net.lm2:11097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11097)
+Источник: [bufferevent.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-485) · [LMX adapter: net.lm2:11096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11096) · [bufferevent.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-512) · [LMX adapter: net.lm2:11096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11096)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2070,7 +2070,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setcb ( struct bufferevent * bufev , buffe
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_setcb`](../net.lm2#L10870):**
+**Форма вызова [`bufferevent_setcb`](../net.lm2#L10869):**
 
 ```lm2
 net.event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
@@ -2085,7 +2085,7 @@ net.event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb inpu
 
 **Реализация C:** [bufferevent.c:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-389)
 
-Источник: [bufferevent.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-308) · [LMX adapter: net.lm2:10856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10856) · [bufferevent.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-323) · [LMX adapter: net.lm2:10856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10856)
+Источник: [bufferevent.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-308) · [LMX adapter: net.lm2:10855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10855) · [bufferevent.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-323) · [LMX adapter: net.lm2:10855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10855)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2110,7 +2110,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_setfd ( struct bufferevent * bufev , evutil
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_setfd`](../net.lm2#L10938):**
+**Форма вызова [`bufferevent_setfd`](../net.lm2#L10937):**
 
 ```lm2
 net.event\libevent\bufferevent_setfd(input_bufev input_fd)
@@ -2118,7 +2118,7 @@ net.event\libevent\bufferevent_setfd(input_bufev input_fd)
 
 **Реализация C:** [bufferevent.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-865)
 
-Источник: [bufferevent.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-348) · [LMX adapter: net.lm2:10930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10930) · [bufferevent.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-356) · [LMX adapter: net.lm2:10930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10930)
+Источник: [bufferevent.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-348) · [LMX adapter: net.lm2:10929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10929) · [bufferevent.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-356) · [LMX adapter: net.lm2:10929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10929)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2142,7 +2142,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_settimeout ( struct bufferevent * bufev , 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_settimeout`](../net.lm2#L10975):**
+**Форма вызова [`bufferevent_settimeout`](../net.lm2#L10974):**
 
 ```lm2
 net.event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
@@ -2157,7 +2157,7 @@ net.event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_t
 
 **Реализация C:** [bufferevent.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-533)
 
-Источник: [bufferevent.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-531) · [bufferevent_compat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=ru#line-82) · [LMX adapter: net.lm2:10967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10967) · [bufferevent_compat.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=ru#line-90) · [LMX adapter: net.lm2:10967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10967)
+Источник: [bufferevent.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-531) · [bufferevent_compat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=ru#line-82) · [LMX adapter: net.lm2:10966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10966) · [bufferevent_compat.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=ru#line-90) · [LMX adapter: net.lm2:10966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10966)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2182,7 +2182,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setwatermark ( struct bufferevent * bufev 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_setwatermark`](../net.lm2#L11277):**
+**Форма вызова [`bufferevent_setwatermark`](../net.lm2#L11276):**
 
 ```lm2
 net.event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
@@ -2202,7 +2202,7 @@ net.event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowma
 
 **Реализация C:** [bufferevent.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-594)
 
-Источник: [bufferevent.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-589) · [bufferevent.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-515) · [LMX adapter: net.lm2:11267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11267) · [bufferevent.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-537) · [LMX adapter: net.lm2:11267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11267)
+Источник: [bufferevent.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-589) · [bufferevent.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-515) · [LMX adapter: net.lm2:11266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11266) · [bufferevent.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-537) · [LMX adapter: net.lm2:11266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11266)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2228,7 +2228,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect ( struct bufferevent * , con
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`bufferevent_socket_connect`](../net.lm2#L11092):**
+**Форма вызова [`bufferevent_socket_connect`](../net.lm2#L11091):**
 
 ```lm2
 net.event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
@@ -2247,7 +2247,7 @@ net.event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [bufferevent_sock.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-384)
 
-Источник: [bufferevent.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-192) · [LMX adapter: net.lm2:11081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11081) · [bufferevent.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-212) · [LMX adapter: net.lm2:11081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11081) · [bufferevent_sock.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-384)
+Источник: [bufferevent.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-192) · [LMX adapter: net.lm2:11080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11080) · [bufferevent.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-212) · [LMX adapter: net.lm2:11080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11080) · [bufferevent_sock.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-384)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -2284,7 +2284,7 @@ www.example.com	(hostname)
 
 Примечание по производительности: если вы не укажете evdns_base, эта function может заблокироваться, пока она ожидает ответа DNS.	 Вероятно, это не то, чего вы хотите.
 
-**Форма вызова [`bufferevent_socket_connect_hostname`](../net.lm2#L11180):**
+**Форма вызова [`bufferevent_socket_connect_hostname`](../net.lm2#L11179):**
 
 ```lm2
 net.event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -2292,7 +2292,7 @@ net.event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 inp
 
 **Реализация C:** [bufferevent_sock.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-501)
 
-Источник: [bufferevent.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-215) · [LMX adapter: net.lm2:11163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11163) · [bufferevent.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-242) · [LMX adapter: net.lm2:11163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11163) · [bufferevent_sock.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-501)
+Источник: [bufferevent.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-215) · [LMX adapter: net.lm2:11162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11162) · [bufferevent.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-242) · [LMX adapter: net.lm2:11162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11162) · [bufferevent_sock.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-501)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -2316,7 +2316,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_get_dns_error ( struct bufferevent *
 
 **Результат:** error code DNS.
 
-**Форма вызова [`bufferevent_socket_get_dns_error`](../net.lm2#L14771):**
+**Форма вызова [`bufferevent_socket_get_dns_error`](../net.lm2#L14770):**
 
 ```lm2
 net.event\libevent\bufferevent_socket_get_dns_error(input_bev)
@@ -2331,7 +2331,7 @@ net.event\libevent\bufferevent_socket_get_dns_error(input_bev)
 
 **Реализация C:** [bufferevent_sock.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-535)
 
-Источник: [bufferevent.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-245) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752) · [bufferevent.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-254) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752)
+Источник: [bufferevent.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-245) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14751) · [bufferevent.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-254) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14751)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -2357,7 +2357,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_socket_new ( struct event_
 
 **Результат:** pointer на вновь выделенную структуру bufferevent или NULL, если произошла ошибка
 
-**Форма вызова [`bufferevent_socket_new`](../net.lm2#L12628):**
+**Форма вызова [`bufferevent_socket_new`](../net.lm2#L12627):**
 
 ```lm2
 net.event\libevent\bufferevent_socket_new(input_base input_fd input_options)
@@ -2372,7 +2372,7 @@ net.event\libevent\bufferevent_socket_new(input_base input_fd input_options)
 
 **Реализация C:** [bufferevent_sock.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-348)
 
-Источник: [bufferevent.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-176) · [LMX adapter: net.lm2:12615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12615) · [bufferevent.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-190) · [LMX adapter: net.lm2:12615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12615)
+Источник: [bufferevent.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-176) · [LMX adapter: net.lm2:12614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12614) · [bufferevent.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-190) · [LMX adapter: net.lm2:12614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12614)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -2396,13 +2396,13 @@ EVENT2_EXPORT_SYMBOL int bufferevent_ssl_renegotiate ( struct bufferevent * bev 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bufferevent_ssl_renegotiate`](../net.lm2#L14777):**
+**Форма вызова [`bufferevent_ssl_renegotiate`](../net.lm2#L14776):**
 
 ```lm2
 net.event\libevent\bufferevent_ssl_renegotiate(input_bev)
 ```
 
-Источник: [bufferevent_ssl.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-120) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752) · [bufferevent_ssl.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-122) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752)
+Источник: [bufferevent_ssl.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-120) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14751) · [bufferevent_ssl.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-122) · [LMX adapter: net.lm2:14751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14751)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2426,7 +2426,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger ( struct bufferevent * bufev , sho
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_trigger`](../net.lm2#L11232):**
+**Форма вызова [`bufferevent_trigger`](../net.lm2#L11231):**
 
 ```lm2
 net.event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
@@ -2441,7 +2441,7 @@ function будет учитывать водяные знаки, если па�
 
 **Реализация C:** [bufferevent.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-277)
 
-Источник: [bufferevent.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-637) · [LMX adapter: net.lm2:11223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11223) · [bufferevent.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-649) · [LMX adapter: net.lm2:11223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11223)
+Источник: [bufferevent.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-637) · [LMX adapter: net.lm2:11222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11222) · [bufferevent.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-649) · [LMX adapter: net.lm2:11222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11222)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2465,7 +2465,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger_event ( struct bufferevent * bufev
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_trigger_event`](../net.lm2#L11245):**
+**Форма вызова [`bufferevent_trigger_event`](../net.lm2#L11244):**
 
 ```lm2
 net.event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
@@ -2480,7 +2480,7 @@ net.event\libevent\bufferevent_trigger_event(input_bufev input_what input_option
 
 **Реализация C:** [bufferevent.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-301)
 
-Источник: [bufferevent.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-652) · [LMX adapter: net.lm2:11236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11236) · [bufferevent.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-662) · [LMX adapter: net.lm2:11236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11236)
+Источник: [bufferevent.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-652) · [LMX adapter: net.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11235) · [bufferevent.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-662) · [LMX adapter: net.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11235)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2502,7 +2502,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_unlock ( struct bufferevent * bufev )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bufferevent_unlock`](../net.lm2#L14897):**
+**Форма вызова [`bufferevent_unlock`](../net.lm2#L14896):**
 
 ```lm2
 net.event\libevent\bufferevent_unlock(input_bufev)
@@ -2510,7 +2510,7 @@ net.event\libevent\bufferevent_unlock(input_bufev)
 
 **Реализация C:** [bufferevent.c:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-1033)
 
-Источник: [bufferevent.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-561) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14873) · [bufferevent.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-566) · [LMX adapter: net.lm2:14873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14873)
+Источник: [bufferevent.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-561) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14872) · [bufferevent.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-566) · [LMX adapter: net.lm2:14872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14872)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2536,7 +2536,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_write ( struct bufferevent * bufev , const 
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`bufferevent_write`](../net.lm2#L10907):**
+**Форма вызова [`bufferevent_write`](../net.lm2#L10906):**
 
 ```lm2
 net.event\libevent\bufferevent_write(input_bufev input_data input_size)
@@ -2553,7 +2553,7 @@ function bufferevent_write() можно использовать для запи
 
 **Реализация C:** [bufferevent.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-452)
 
-Источник: [bufferevent.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-372) · [LMX adapter: net.lm2:10896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10896) · [bufferevent.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-386) · [LMX adapter: net.lm2:10896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10896)
+Источник: [bufferevent.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-372) · [LMX adapter: net.lm2:10895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10895) · [bufferevent.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-386) · [LMX adapter: net.lm2:10895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10895)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2578,7 +2578,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_write_buffer ( struct bufferevent * bufev ,
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`bufferevent_write_buffer`](../net.lm2#L11158):**
+**Форма вызова [`bufferevent_write_buffer`](../net.lm2#L11157):**
 
 ```lm2
 net.event\libevent\bufferevent_write_buffer(input_bufev input_buf)
@@ -2593,7 +2593,7 @@ net.event\libevent\bufferevent_write_buffer(input_bufev input_buf)
 
 **Реализация C:** [bufferevent.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-461)
 
-Источник: [bufferevent.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-390) · [LMX adapter: net.lm2:11141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11141) · [bufferevent.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-400) · [LMX adapter: net.lm2:11141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11141)
+Источник: [bufferevent.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-390) · [LMX adapter: net.lm2:11140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11140) · [bufferevent.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-400) · [LMX adapter: net.lm2:11140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11140)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2615,7 +2615,7 @@ EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ev_token_bucket_cfg_free`](../net.lm2#L14949):**
+**Форма вызова [`ev_token_bucket_cfg_free`](../net.lm2#L14948):**
 
 ```lm2
 net.event\libevent\ev_token_bucket_cfg_free(input_cfg)
@@ -2630,7 +2630,7 @@ net.event\libevent\ev_token_bucket_cfg_free(input_cfg)
 
 **Реализация C:** [bufferevent_ratelim.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-176)
 
-Источник: [bufferevent.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-788) · [LMX adapter: net.lm2:14943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14943) · [bufferevent.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-794) · [LMX adapter: net.lm2:14943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14943)
+Источник: [bufferevent.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-788) · [LMX adapter: net.lm2:14942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14942) · [bufferevent.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-794) · [LMX adapter: net.lm2:14942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14942)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2658,7 +2658,7 @@ EVENT2_EXPORT_SYMBOL struct ev_token_bucket_cfg * ev_token_bucket_cfg_new ( size
 
 **Нативный результат:** `struct ev_token_bucket_cfg *`.
 
-**Форма вызова [`ev_token_bucket_cfg_new`](../net.lm2#L14138):**
+**Форма вызова [`ev_token_bucket_cfg_new`](../net.lm2#L14137):**
 
 ```lm2
 net.event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
@@ -2666,7 +2666,7 @@ net.event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst inpu
 
 **Реализация C:** [bufferevent_ratelim.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-143)
 
-Источник: [bufferevent.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-766) · [LMX adapter: net.lm2:14125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14125) · [bufferevent.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-783) · [LMX adapter: net.lm2:14125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14125)
+Источник: [bufferevent.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-766) · [LMX adapter: net.lm2:14124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14124) · [bufferevent.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=ru#line-783) · [LMX adapter: net.lm2:14124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14124)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2692,7 +2692,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add ( struct evbuffer * buf , const void * dat
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_add`](../net.lm2#L11386):**
+**Форма вызова [`evbuffer_add`](../net.lm2#L11385):**
 
 ```lm2
 net.event\libevent\evbuffer_add(input_buf input_data input_datlen)
@@ -2707,7 +2707,7 @@ net.event\libevent\evbuffer_add(input_buf input_data input_datlen)
 
 **Реализация C:** [buffer.c:1735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1735)
 
-Источник: [buffer.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1732) · [buffer.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-327) · [LMX adapter: net.lm2:11375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11375) · [buffer.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-336) · [LMX adapter: net.lm2:11375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11375)
+Источник: [buffer.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1732) · [buffer.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-327) · [LMX adapter: net.lm2:11374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11374) · [buffer.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-336) · [LMX adapter: net.lm2:11374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11374)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2732,7 +2732,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer ( struct evbuffer * outbuf , struct
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_add_buffer`](../net.lm2#L15015):**
+**Форма вызова [`evbuffer_add_buffer`](../net.lm2#L15014):**
 
 ```lm2
 net.event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
@@ -2749,7 +2749,7 @@ net.event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
 
 **Реализация C:** [buffer.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-966)
 
-Источник: [buffer.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-441) · [LMX adapter: net.lm2:15007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15007) · [buffer.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-454) · [LMX adapter: net.lm2:15007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15007)
+Источник: [buffer.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-441) · [LMX adapter: net.lm2:15006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15006) · [buffer.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-454) · [LMX adapter: net.lm2:15006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15006)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2774,7 +2774,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer_reference ( struct evbuffer * outbu
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_add_buffer_reference`](../net.lm2#L15023):**
+**Форма вызова [`evbuffer_add_buffer_reference`](../net.lm2#L15022):**
 
 ```lm2
 net.event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
@@ -2791,7 +2791,7 @@ net.event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
 
 **Реализация C:** [buffer.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1012)
 
-Источник: [buffer.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-456) · [LMX adapter: net.lm2:15007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15007) · [buffer.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-470) · [LMX adapter: net.lm2:15007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15007)
+Источник: [buffer.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-456) · [LMX adapter: net.lm2:15006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15006) · [buffer.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-470) · [LMX adapter: net.lm2:15006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15006)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2817,7 +2817,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_cb_entry * evbuffer_add_cb ( struct evbuffe
 
 **Результат:** handle callback в случае успеха или NULL в случае неудачи.
 
-**Форма вызова [`evbuffer_add_cb`](../net.lm2#L11712):**
+**Форма вызова [`evbuffer_add_cb`](../net.lm2#L11711):**
 
 ```lm2
 net.event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
@@ -2832,7 +2832,7 @@ net.event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
 
 **Реализация C:** [buffer.c:3339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3339)
 
-Источник: [buffer.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-895) · [LMX adapter: net.lm2:11700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11700) · [buffer.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-907) · [LMX adapter: net.lm2:11700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11700)
+Источник: [buffer.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-895) · [LMX adapter: net.lm2:11699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11699) · [buffer.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-907) · [LMX adapter: net.lm2:11699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11699)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2859,7 +2859,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_file ( struct evbuffer * outbuf , int fd ,
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_add_file`](../net.lm2#L11832):**
+**Форма вызова [`evbuffer_add_file`](../net.lm2#L11831):**
 
 ```lm2
 net.event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
@@ -2880,7 +2880,7 @@ function владеет полученным file descriptor и закроет �
 
 **Реализация C:** [buffer.c:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3301)
 
-Источник: [buffer.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-502) · [LMX adapter: net.lm2:11819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11819) · [buffer.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-527) · [LMX adapter: net.lm2:11819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11819)
+Источник: [buffer.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-502) · [LMX adapter: net.lm2:11818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11818) · [buffer.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-527) · [LMX adapter: net.lm2:11818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11818)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2907,7 +2907,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_file_segment ( struct evbuffer * buf , str
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_add_file_segment`](../net.lm2#L12020):**
+**Форма вызова [`evbuffer_add_file_segment`](../net.lm2#L12019):**
 
 ```lm2
 net.event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
@@ -2924,7 +2924,7 @@ net.event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset in
 
 **Реализация C:** [buffer.c:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3199)
 
-Источник: [buffer.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-623) · [LMX adapter: net.lm2:12008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12008) · [buffer.h:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-646) · [LMX adapter: net.lm2:12008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12008)
+Источник: [buffer.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-623) · [LMX adapter: net.lm2:12007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12007) · [buffer.h:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-646) · [LMX adapter: net.lm2:12007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12007)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -2950,7 +2950,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_add_iovec ( struct evbuffer * buffer , stru
 
 **Результат:** количество byte, успешно записанных в output buffer.
 
-**Форма вызова [`evbuffer_add_iovec`](../net.lm2#L12051):**
+**Форма вызова [`evbuffer_add_iovec`](../net.lm2#L12050):**
 
 ```lm2
 net.event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
@@ -2965,7 +2965,7 @@ net.event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
 
 **Реализация C:** [buffer.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-635)
 
-Источник: [buffer.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1057) · [LMX adapter: net.lm2:12040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12040) · [buffer.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1071) · [LMX adapter: net.lm2:12040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12040)
+Источник: [buffer.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1057) · [LMX adapter: net.lm2:12039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12039) · [buffer.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1071) · [LMX adapter: net.lm2:12039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12039)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3036,7 +3036,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_reference ( struct evbuffer * outbuf , con
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_add_reference`](../net.lm2#L11422):**
+**Форма вызова [`evbuffer_add_reference`](../net.lm2#L11421):**
 
 ```lm2
 net.event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
@@ -3051,7 +3051,7 @@ memory должна оставаться действительной до те�
 
 **Реализация C:** [buffer.c:2926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2926)
 
-Источник: [buffer.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-482) · [LMX adapter: net.lm2:11406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11406) · [buffer.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-498) · [LMX adapter: net.lm2:11406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11406)
+Источник: [buffer.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-482) · [LMX adapter: net.lm2:11405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11405) · [buffer.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-498) · [LMX adapter: net.lm2:11405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11405)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3077,7 +3077,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_vprintf ( struct evbuffer * buf , const ch
 
 **Результат:** Количество добавленных byte в случае успеха или -1 в случае возникновения ошибки.
 
-**Форма вызова [`evbuffer_add_vprintf`](../net.lm2#L11354):**
+**Форма вызова [`evbuffer_add_vprintf`](../net.lm2#L11353):**
 
 ```lm2
 net.event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
@@ -3085,7 +3085,7 @@ net.event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
 
 **Реализация C:** [buffer.c:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2849)
 
-Источник: [buffer.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-668) · [LMX adapter: net.lm2:11343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11343) · [buffer.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-677) · [LMX adapter: net.lm2:11343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11343)
+Источник: [buffer.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-668) · [LMX adapter: net.lm2:11342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11342) · [buffer.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-677) · [LMX adapter: net.lm2:11342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11342)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3111,7 +3111,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_clear_flags ( struct evbuffer * buffer , st
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_cb_clear_flags`](../net.lm2#L11994):**
+**Форма вызова [`evbuffer_cb_clear_flags`](../net.lm2#L11993):**
 
 ```lm2
 net.event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
@@ -3119,7 +3119,7 @@ net.event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
 
 **Реализация C:** [buffer.c:3394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3394)
 
-Источник: [buffer.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-948) · [LMX adapter: net.lm2:11983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11983) · [buffer.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-956) · [LMX adapter: net.lm2:11983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11983)
+Источник: [buffer.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-948) · [LMX adapter: net.lm2:11982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11982) · [buffer.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-956) · [LMX adapter: net.lm2:11982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11982)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3145,7 +3145,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_set_flags ( struct evbuffer * buffer , stru
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_cb_set_flags`](../net.lm2#L12003):**
+**Форма вызова [`evbuffer_cb_set_flags`](../net.lm2#L12002):**
 
 ```lm2
 net.event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
@@ -3153,7 +3153,7 @@ net.event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
 
 **Реализация C:** [buffer.c:3382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3382)
 
-Источник: [buffer.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-937) · [LMX adapter: net.lm2:11983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11983) · [buffer.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-945) · [LMX adapter: net.lm2:11983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11983)
+Источник: [buffer.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-937) · [LMX adapter: net.lm2:11982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11982) · [buffer.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-945) · [LMX adapter: net.lm2:11982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11982)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3178,7 +3178,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_clear_flags ( struct evbuffer * buf , ev_uint6
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_clear_flags`](../net.lm2#L11662):**
+**Форма вызова [`evbuffer_clear_flags`](../net.lm2#L11661):**
 
 ```lm2
 net.event\libevent\evbuffer_clear_flags(input_buf input_flags)
@@ -3186,7 +3186,7 @@ net.event\libevent\evbuffer_clear_flags(input_buf input_flags)
 
 **Реализация C:** [buffer.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-387)
 
-Источник: [buffer.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-217) · [LMX adapter: net.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11653) · [buffer.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-225) · [LMX adapter: net.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11653)
+Источник: [buffer.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-217) · [LMX adapter: net.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11652) · [buffer.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-225) · [LMX adapter: net.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11652)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3212,7 +3212,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_commit_space ( struct evbuffer * buf , struct 
 
 **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_commit_space`](../net.lm2#L12036):**
+**Форма вызова [`evbuffer_commit_space`](../net.lm2#L12035):**
 
 ```lm2
 net.event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
@@ -3233,7 +3233,7 @@ net.event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
 
 **Реализация C:** [buffer.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-724)
 
-Источник: [buffer.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-302) · [LMX adapter: net.lm2:12025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12025) · [buffer.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-324) · [LMX adapter: net.lm2:12025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12025)
+Источник: [buffer.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-302) · [LMX adapter: net.lm2:12024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12024) · [buffer.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-324) · [LMX adapter: net.lm2:12024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12024)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3259,7 +3259,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout ( struct evbuffer * buf , void 
 
 **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-**Форма вызова [`evbuffer_copyout`](../net.lm2#L11877):**
+**Форма вызова [`evbuffer_copyout`](../net.lm2#L11876):**
 
 ```lm2
 net.event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
@@ -3274,7 +3274,7 @@ net.event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
 
 **Реализация C:** [buffer.c:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1189)
 
-Источник: [buffer.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-353) · [LMX adapter: net.lm2:11866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11866) · [buffer.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-365) · [LMX adapter: net.lm2:11866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11866)
+Источник: [buffer.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-353) · [LMX adapter: net.lm2:11865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11865) · [buffer.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-365) · [LMX adapter: net.lm2:11865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11865)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3301,7 +3301,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout_from ( struct evbuffer * buf , 
 
 **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-**Форма вызова [`evbuffer_copyout_from`](../net.lm2#L11895):**
+**Форма вызова [`evbuffer_copyout_from`](../net.lm2#L11894):**
 
 ```lm2
 net.event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
@@ -3316,7 +3316,7 @@ net.event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out inpu
 
 **Реализация C:** [buffer.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1195)
 
-Источник: [buffer.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-367) · [LMX adapter: net.lm2:11882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11882) · [buffer.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-380) · [LMX adapter: net.lm2:11882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11882)
+Источник: [buffer.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-367) · [LMX adapter: net.lm2:11881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11881) · [buffer.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-380) · [LMX adapter: net.lm2:11881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11881)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3341,7 +3341,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_defer_callbacks ( struct evbuffer * buffer , s
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evbuffer_defer_callbacks`](../net.lm2#L12118):**
+**Форма вызова [`evbuffer_defer_callbacks`](../net.lm2#L12117):**
 
 ```lm2
 net.event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
@@ -3356,7 +3356,7 @@ net.event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
 
 **Реализация C:** [buffer.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-411)
 
-Источник: [buffer.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1047) · [LMX adapter: net.lm2:12109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12109) · [buffer.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1055) · [LMX adapter: net.lm2:12109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12109)
+Источник: [buffer.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1047) · [LMX adapter: net.lm2:12108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12108) · [buffer.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1055) · [LMX adapter: net.lm2:12108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12108)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3381,7 +3381,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_drain ( struct evbuffer * buf , size_t len )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_drain`](../net.lm2#L12145):**
+**Форма вызова [`evbuffer_drain`](../net.lm2#L12144):**
 
 ```lm2
 net.event\libevent\evbuffer_drain(input_buf input_len)
@@ -3389,7 +3389,7 @@ net.event\libevent\evbuffer_drain(input_buf input_len)
 
 **Реализация C:** [buffer.c:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1106)
 
-Источник: [buffer.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-684) · [LMX adapter: net.lm2:12136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12136) · [buffer.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-692) · [LMX adapter: net.lm2:12136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12136)
+Источник: [buffer.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-684) · [LMX adapter: net.lm2:12135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12135) · [buffer.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-692) · [LMX adapter: net.lm2:12135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12135)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3414,7 +3414,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_enable_locking ( struct evbuffer * buf , void 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_enable_locking`](../net.lm2#L11846):**
+**Форма вызова [`evbuffer_enable_locking`](../net.lm2#L11845):**
 
 ```lm2
 net.event\libevent\evbuffer_enable_locking(input_buf input_lock)
@@ -3429,7 +3429,7 @@ net.event\libevent\evbuffer_enable_locking(input_buf input_lock)
 
 **Реализация C:** [buffer.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-424)
 
-Источник: [buffer.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-161) · [LMX adapter: net.lm2:11837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11837) · [buffer.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-174) · [LMX adapter: net.lm2:11837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11837)
+Источник: [buffer.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-161) · [LMX adapter: net.lm2:11836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11836) · [buffer.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-174) · [LMX adapter: net.lm2:11836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11836)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3454,7 +3454,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_expand ( struct evbuffer * buf , size_t datlen
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_expand`](../net.lm2#L12132):**
+**Форма вызова [`evbuffer_expand`](../net.lm2#L12131):**
 
 ```lm2
 net.event\libevent\evbuffer_expand(input_buf input_datlen)
@@ -3469,7 +3469,7 @@ net.event\libevent\evbuffer_expand(input_buf input_datlen)
 
 **Реализация C:** [buffer.c:2166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2166)
 
-Источник: [buffer.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-251) · [LMX adapter: net.lm2:12123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12123) · [buffer.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-262) · [LMX adapter: net.lm2:12123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12123)
+Источник: [buffer.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-251) · [LMX adapter: net.lm2:12122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12122) · [buffer.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-262) · [LMX adapter: net.lm2:12122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12122)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3493,7 +3493,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_add_cleanup_cb ( struct evbuffer
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L11791):**
+**Форма вызова [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L11790):**
 
 ```lm2
 net.event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
@@ -3508,7 +3508,7 @@ callback очистки будет вызван, когда больше не б
 
 **Реализация C:** [buffer.c:3151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3151)
 
-Источник: [buffer.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-612) · [LMX adapter: net.lm2:11781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11781) · [buffer.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-620) · [LMX adapter: net.lm2:11781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11781)
+Источник: [buffer.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-612) · [LMX adapter: net.lm2:11780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11780) · [buffer.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-620) · [LMX adapter: net.lm2:11780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11780)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3530,7 +3530,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segm
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evbuffer_file_segment_free`](../net.lm2#L15034):**
+**Форма вызова [`evbuffer_file_segment_free`](../net.lm2#L15033):**
 
 ```lm2
 net.event\libevent\evbuffer_file_segment_free(input_seg)
@@ -3545,7 +3545,7 @@ net.event\libevent\evbuffer_file_segment_free(input_seg)
 
 **Реализация C:** [buffer.c:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3160)
 
-Источник: [buffer.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-602) · [LMX adapter: net.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15028) · [buffer.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-610) · [LMX adapter: net.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15028)
+Источник: [buffer.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-602) · [LMX adapter: net.lm2:15027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15027) · [buffer.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-610) · [LMX adapter: net.lm2:15027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15027)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3572,7 +3572,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_file_segment * evbuffer_file_segment_new ( 
 
 **Результат:** новый evbuffer_file_segment или NULL в случае сбоя.
 
-**Форма вызова [`evbuffer_file_segment_new`](../net.lm2#L10601):**
+**Форма вызова [`evbuffer_file_segment_new`](../net.lm2#L10600):**
 
 ```lm2
 net.event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
@@ -3593,7 +3593,7 @@ TODO(niels): мы можем добавить автоматическое пр�
 
 **Реализация C:** [buffer.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2969)
 
-Источник: [buffer.c:2965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2965) · [buffer.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-576) · [LMX adapter: net.lm2:10588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10588) · [buffer.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-599) · [LMX adapter: net.lm2:10588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10588)
+Источник: [buffer.c:2965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2965) · [buffer.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-576) · [LMX adapter: net.lm2:10587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10587) · [buffer.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-599) · [LMX adapter: net.lm2:10587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10587)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3619,7 +3619,7 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_find ( struct evbuffer * buffer , 
 
 **Результат:** pointer на начало string поиска или NULL, если поиск не удался.
 
-**Форма вызова [`evbuffer_find`](../net.lm2#L11370):**
+**Форма вызова [`evbuffer_find`](../net.lm2#L11369):**
 
 ```lm2
 net.event\libevent\evbuffer_find(input_buffer input_what input_len)
@@ -3627,7 +3627,7 @@ net.event\libevent\evbuffer_find(input_buffer input_what input_len)
 
 **Реализация C:** [buffer.c:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2583)
 
-Источник: [buffer_compat.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-99) · [LMX adapter: net.lm2:11359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11359) · [buffer_compat.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-108) · [LMX adapter: net.lm2:11359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11359)
+Источник: [buffer_compat.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-99) · [LMX adapter: net.lm2:11358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11358) · [buffer_compat.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-108) · [LMX adapter: net.lm2:11358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11358)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3649,7 +3649,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_free ( struct evbuffer * buf )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evbuffer_free`](../net.lm2#L14959):**
+**Форма вызова [`evbuffer_free`](../net.lm2#L14958):**
 
 ```lm2
 net.event\libevent\evbuffer_free(input_buf)
@@ -3657,7 +3657,7 @@ net.event\libevent\evbuffer_free(input_buf)
 
 **Реализация C:** [buffer.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-588)
 
-Источник: [buffer.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-153) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14954) · [buffer.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-159) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14954)
+Источник: [buffer.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-153) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14953) · [buffer.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-159) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14953)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3682,7 +3682,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_freeze ( struct evbuffer * buf , int at_front 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_freeze`](../net.lm2#L11806):**
+**Форма вызова [`evbuffer_freeze`](../net.lm2#L11805):**
 
 ```lm2
 net.event\libevent\evbuffer_freeze(input_buf input_at_front)
@@ -3697,7 +3697,7 @@ net.event\libevent\evbuffer_freeze(input_buf input_at_front)
 
 **Реализация C:** [buffer.c:3406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3406)
 
-Источник: [buffer.h:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1019) · [LMX adapter: net.lm2:11796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11796) · [buffer.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1034) · [LMX adapter: net.lm2:11796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11796)
+Источник: [buffer.h:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1019) · [LMX adapter: net.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11795) · [buffer.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1034) · [LMX adapter: net.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11795)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3721,7 +3721,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_contiguous_space ( const struct evbuffe
 
 **Результат:** 0, если данные недоступны, в противном случае количество доступных byte в первой цепочке buffer.
 
-**Форма вызова [`evbuffer_get_contiguous_space`](../net.lm2#L14447):**
+**Форма вызова [`evbuffer_get_contiguous_space`](../net.lm2#L14446):**
 
 ```lm2
 net.event\libevent\evbuffer_get_contiguous_space(input_buf)
@@ -3748,7 +3748,7 @@ matches :int (observed = expected)
 
 **Реализация C:** [buffer.c:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-621)
 
-Источник: [buffer.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-236) · [LMX adapter: net.lm2:14440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14440) · [buffer.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-249) · [LMX adapter: net.lm2:14440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14440)
+Источник: [buffer.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-236) · [LMX adapter: net.lm2:14439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14439) · [buffer.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-249) · [LMX adapter: net.lm2:14439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14439)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3772,7 +3772,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )
 
 **Результат:** количество byte, хранящихся в evbuffer
 
-**Форма вызова [`evbuffer_get_length`](../net.lm2#L14454):**
+**Форма вызова [`evbuffer_get_length`](../net.lm2#L14453):**
 
 ```lm2
 net.event\libevent\evbuffer_get_length(input_buf)
@@ -3780,7 +3780,7 @@ net.event\libevent\evbuffer_get_length(input_buf)
 
 **Реализация C:** [buffer.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-607)
 
-Источник: [buffer.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-227) · [LMX adapter: net.lm2:14440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14440) · [buffer.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-234) · [LMX adapter: net.lm2:14440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14440)
+Источник: [buffer.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-227) · [LMX adapter: net.lm2:14439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14439) · [buffer.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-234) · [LMX adapter: net.lm2:14439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14439)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3802,7 +3802,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_lock ( struct evbuffer * buf )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evbuffer_lock`](../net.lm2#L14965):**
+**Форма вызова [`evbuffer_lock`](../net.lm2#L14964):**
 
 ```lm2
 net.event\libevent\evbuffer_lock(input_buf)
@@ -3810,7 +3810,7 @@ net.event\libevent\evbuffer_lock(input_buf)
 
 **Реализация C:** [buffer.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-595)
 
-Источник: [buffer.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-176) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14954) · [buffer.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-181) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14954)
+Источник: [buffer.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-176) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14953) · [buffer.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-181) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14953)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3832,7 +3832,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evbuffer_new ( void )
 
 **Результат:** pointer на вновь выделенную структуру evbuffer или NULL, если произошла ошибка
 
-**Форма вызова [`evbuffer_new`](../net.lm2#L14286):**
+**Форма вызова [`evbuffer_new`](../net.lm2#L14285):**
 
 ```lm2
 net.event\libevent\evbuffer_new()
@@ -3840,7 +3840,7 @@ net.event\libevent\evbuffer_new()
 
 **Реализация C:** [buffer.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-362)
 
-Источник: [buffer.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-145) · [LMX adapter: net.lm2:14279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14279) · [buffer.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-152) · [LMX adapter: net.lm2:14279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14279)
+Источник: [buffer.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-145) · [LMX adapter: net.lm2:14278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14278) · [buffer.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-152) · [LMX adapter: net.lm2:14278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14278)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3858,20 +3858,20 @@ MoreSystemsEventSplitLines:
     return: int
     run:
         buffer :@net.event\libevent\struct_evbuffer net.event\libevent\evbuffer_new()
-        Standard\assert(buffer != 0)
-        Standard\assert(net.event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
+        standard.assert(buffer != 0)
+        standard.assert(net.event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
         length :size_t 0
-        Standard\assert(net.event\libevent\evbuffer_readln(buffer @length EventNative.EVBUFFER_EOL_CRLF_STRICT()) = 0)
-        Standard\assert(net.event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
-        line :@char net.event\libevent\evbuffer_readln(buffer @length EventNative.EVBUFFER_EOL_CRLF_STRICT())
-        Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
-        Standard\free(line)
-        line := net.event\libevent\evbuffer_readln(buffer @length EventNative.EVBUFFER_EOL_CRLF_STRICT())
-        Standard\assert(line != 0 && length = 4 && Standard\strcmp(line "beta") = 0)
-        Standard\free(line)
-        Standard\assert(net.event\libevent\evbuffer_get_length(buffer) = 0)
+        standard.assert(net.event\libevent\evbuffer_readln(buffer @length network_extra_libevent.EVBUFFER_EOL_CRLF_STRICT()) = 0)
+        standard.assert(net.event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
+        line :@char net.event\libevent\evbuffer_readln(buffer @length network_extra_libevent.EVBUFFER_EOL_CRLF_STRICT())
+        standard.assert(line != 0 && length = 5 && standard.strcmp(line "alpha") = 0)
+        standard.free(line)
+        line := net.event\libevent\evbuffer_readln(buffer @length network_extra_libevent.EVBUFFER_EOL_CRLF_STRICT())
+        standard.assert(line != 0 && length = 4 && standard.strcmp(line "beta") = 0)
+        standard.free(line)
+        standard.assert(net.event\libevent\evbuffer_get_length(buffer) = 0)
         net.event\libevent\evbuffer_free(buffer)
-        Standard\puts("buffered lines = alpha, beta; remaining = 0")
+        standard.puts("buffered lines = alpha, beta; remaining = 0")
         return: 0
 ```
 
@@ -3903,7 +3903,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_peek ( struct evbuffer * buffer , ev_ssize_t l
 
 **Результат:** Необходимое количество экстентов.  Это может быть меньше, чем n_vec, если нам не нужны все данные evbuffer_iovecs, или больше, чем n_vec, если нам нужно больше, чтобы вернуть все запрошенные данные.
 
-**Форма вызова [`evbuffer_peek`](../net.lm2#L11482):**
+**Форма вызова [`evbuffer_peek`](../net.lm2#L11481):**
 
 ```lm2
 net.event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
@@ -3920,7 +3920,7 @@ pointer на данные возвращаются путем заполнени
 
 **Реализация C:** [buffer.c:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2790)
 
-Источник: [buffer.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-825) · [LMX adapter: net.lm2:11462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11462) · [buffer.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-854) · [LMX adapter: net.lm2:11462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11462)
+Источник: [buffer.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-825) · [LMX adapter: net.lm2:11461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11461) · [buffer.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-854) · [LMX adapter: net.lm2:11461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11461)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3946,7 +3946,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend ( struct evbuffer * buf , const void *
 
 **Результат:** 0 в случае успеха или -1 в противном случае.
 
-**Форма вызова [`evbuffer_prepend`](../net.lm2#L11401):**
+**Форма вызова [`evbuffer_prepend`](../net.lm2#L11400):**
 
 ```lm2
 net.event\libevent\evbuffer_prepend(input_buf input_data input_size)
@@ -3954,7 +3954,7 @@ net.event\libevent\evbuffer_prepend(input_buf input_data input_size)
 
 **Реализация C:** [buffer.c:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1832)
 
-Источник: [buffer.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-996) · [LMX adapter: net.lm2:11390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11390) · [buffer.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1006) · [LMX adapter: net.lm2:11390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11390)
+Источник: [buffer.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-996) · [LMX adapter: net.lm2:11389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11389) · [buffer.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1006) · [LMX adapter: net.lm2:11389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11389)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -3979,7 +3979,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend_buffer ( struct evbuffer * dst , struc
 
 **Результат:** 0 в случае успеха или -1 в противном случае.
 
-**Форма вызова [`evbuffer_prepend_buffer`](../net.lm2#L14994):**
+**Форма вызова [`evbuffer_prepend_buffer`](../net.lm2#L14993):**
 
 ```lm2
 net.event\libevent\evbuffer_prepend_buffer(input_dst input_src)
@@ -3987,7 +3987,7 @@ net.event\libevent\evbuffer_prepend_buffer(input_dst input_src)
 
 **Реализация C:** [buffer.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1060)
 
-Источник: [buffer.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1008) · [LMX adapter: net.lm2:14986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14986) · [buffer.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1017) · [LMX adapter: net.lm2:14986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14986)
+Источник: [buffer.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1008) · [LMX adapter: net.lm2:14985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14985) · [buffer.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1017) · [LMX adapter: net.lm2:14985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14985)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4014,7 +4014,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_ptr_set ( struct evbuffer * buffer , struct ev
 
 **Результат:** 0 в случае успеха или -1 в противном случае.
 
-**Форма вызова [`evbuffer_ptr_set`](../net.lm2#L12088):**
+**Форма вызова [`evbuffer_ptr_set`](../net.lm2#L12087):**
 
 ```lm2
 net.event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
@@ -4033,7 +4033,7 @@ evbuffer_ptr может представлять любую позицию от 
 
 **Реализация C:** [buffer.c:2628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2628)
 
-Источник: [buffer.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-780) · [LMX adapter: net.lm2:12075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12075) · [buffer.h:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-803) · [LMX adapter: net.lm2:12075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12075)
+Источник: [buffer.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-780) · [LMX adapter: net.lm2:12074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12074) · [buffer.h:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-803) · [LMX adapter: net.lm2:12074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12074)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4058,7 +4058,7 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_pullup ( struct evbuffer * buf , e
 
 **Результат:** pointer на непрерывный array memory или NULL, если размер параметра запрашивает больше данных, чем присутствует в buffer.
 
-**Форма вызова [`evbuffer_pullup`](../net.lm2#L11437):**
+**Форма вызова [`evbuffer_pullup`](../net.lm2#L11436):**
 
 ```lm2
 net.event\libevent\evbuffer_pullup(input_buf input_size)
@@ -4066,7 +4066,7 @@ net.event\libevent\evbuffer_pullup(input_buf input_size)
 
 **Реализация C:** [buffer.c:1355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1355)
 
-Источник: [buffer.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-983) · [LMX adapter: net.lm2:11427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11427) · [buffer.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-994) · [LMX adapter: net.lm2:11427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11427)
+Источник: [buffer.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-983) · [LMX adapter: net.lm2:11426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11426) · [buffer.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-994) · [LMX adapter: net.lm2:11426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11426)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4092,7 +4092,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_read ( struct evbuffer * buffer , evutil_socke
 
 **Результат:** количество прочитанных byte или -1, если произошла ошибка
 
-**Форма вызова [`evbuffer_read`](../net.lm2#L11776):**
+**Форма вызова [`evbuffer_read`](../net.lm2#L11775):**
 
 ```lm2
 net.event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
@@ -4109,7 +4109,7 @@ TODO(niels): должна ли эта function возвращать ev_ssize_t �
 
 **Реализация C:** [buffer.c:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2289)
 
-Источник: [buffer.c:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2286) · [buffer.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-724) · [LMX adapter: net.lm2:11764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11764) · [buffer.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-735) · [LMX adapter: net.lm2:11764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11764)
+Источник: [buffer.c:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2286) · [buffer.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-724) · [LMX adapter: net.lm2:11763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11763) · [buffer.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-735) · [LMX adapter: net.lm2:11763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11763)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4133,7 +4133,7 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readline ( struct evbuffer * buffer )
 
 **Результат:** pointer на одну строку или NULL, если произошла ошибка
 
-**Форма вызова [`evbuffer_readline`](../net.lm2#L14982):**
+**Форма вызова [`evbuffer_readline`](../net.lm2#L14981):**
 
 ```lm2
 net.event\libevent\evbuffer_readline(input_buffer)
@@ -4151,7 +4151,7 @@ net.event\libevent\evbuffer_readline(input_buffer)
 
 **Реализация C:** [buffer.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1473)
 
-Источник: [buffer.c:1468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1468) · [buffer_compat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-39) · [LMX adapter: net.lm2:14975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14975) · [buffer_compat.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-51) · [LMX adapter: net.lm2:14975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14975)
+Источник: [buffer.c:1468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1468) · [buffer_compat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-39) · [LMX adapter: net.lm2:14974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14974) · [buffer_compat.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-51) · [LMX adapter: net.lm2:14974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14974)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4177,7 +4177,7 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readln ( struct evbuffer * buffer , size_t 
 
 **Результат:** pointer на одну строку или NULL, если произошла ошибка
 
-**Форма вызова [`evbuffer_readln`](../net.lm2#L11964):**
+**Форма вызова [`evbuffer_readln`](../net.lm2#L11963):**
 
 ```lm2
 net.event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
@@ -4192,7 +4192,7 @@ net.event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style
 
 **Реализация C:** [buffer.c:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1692)
 
-Источник: [buffer.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-423) · [LMX adapter: net.lm2:11952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11952) · [buffer.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-438) · [LMX adapter: net.lm2:11952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11952)
+Источник: [buffer.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-423) · [LMX adapter: net.lm2:11951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11951) · [buffer.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-438) · [LMX adapter: net.lm2:11951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11951)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4218,7 +4218,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove ( struct evbuffer * buf , void * data ,
 
 **Результат:** количество прочитанных byte или -1, если мы не можем очистить buffer.
 
-**Форма вызова [`evbuffer_remove`](../net.lm2#L11862):**
+**Форма вызова [`evbuffer_remove`](../net.lm2#L11861):**
 
 ```lm2
 net.event\libevent\evbuffer_remove(input_buf input_data input_datlen)
@@ -4235,7 +4235,7 @@ net.event\libevent\evbuffer_remove(input_buf input_data input_datlen)
 
 **Реализация C:** [buffer.c:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1175)
 
-Источник: [buffer.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1173) · [buffer.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-339) · [LMX adapter: net.lm2:11851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11851) · [buffer.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-351) · [LMX adapter: net.lm2:11851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11851)
+Источник: [buffer.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1173) · [buffer.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-339) · [LMX adapter: net.lm2:11850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11850) · [buffer.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-351) · [LMX adapter: net.lm2:11850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11850)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4261,7 +4261,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_buffer ( struct evbuffer * src , struct
 
 **Результат:** количество прочитанных byte
 
-**Форма вызова [`evbuffer_remove_buffer`](../net.lm2#L12104):**
+**Форма вызова [`evbuffer_remove_buffer`](../net.lm2#L12103):**
 
 ```lm2
 net.event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
@@ -4278,7 +4278,7 @@ XXXX должен вернуть ev_ssize_t.
 
 **Реализация C:** [buffer.c:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1265)
 
-Источник: [buffer.c:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1263) · [buffer.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-382) · [LMX adapter: net.lm2:12093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12093) · [buffer.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-396) · [LMX adapter: net.lm2:12093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12093)
+Источник: [buffer.c:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1263) · [buffer.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-382) · [LMX adapter: net.lm2:12092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12092) · [buffer.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-396) · [LMX adapter: net.lm2:12092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12092)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4304,7 +4304,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb ( struct evbuffer * buffer , evbuffe
 
 **Результат:** 0, если callback был удален, или -1, если соответствующий callback не найден.
 
-**Форма вызова [`evbuffer_remove_cb`](../net.lm2#L11696):**
+**Форма вызова [`evbuffer_remove_cb`](../net.lm2#L11695):**
 
 ```lm2
 net.event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
@@ -4312,7 +4312,7 @@ net.event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
 
 **Реализация C:** [buffer.c:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3365)
 
-Источник: [buffer.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-921) · [LMX adapter: net.lm2:11685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11685) · [buffer.h:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-928) · [LMX adapter: net.lm2:11685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11685)
+Источник: [buffer.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-921) · [LMX adapter: net.lm2:11684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11684) · [buffer.h:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-928) · [LMX adapter: net.lm2:11684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11684)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4337,7 +4337,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb_entry ( struct evbuffer * buffer , s
 
 **Результат:** 0, если callback был удален, или -1, если соответствующий callback не найден.
 
-**Форма вызова [`evbuffer_remove_cb_entry`](../net.lm2#L11978):**
+**Форма вызова [`evbuffer_remove_cb_entry`](../net.lm2#L11977):**
 
 ```lm2
 net.event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
@@ -4352,7 +4352,7 @@ net.event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
 
 **Реализация C:** [buffer.c:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3354)
 
-Источник: [buffer.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-909) · [LMX adapter: net.lm2:11969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11969) · [buffer.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-918) · [LMX adapter: net.lm2:11969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11969)
+Источник: [buffer.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-909) · [LMX adapter: net.lm2:11968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11968) · [buffer.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-918) · [LMX adapter: net.lm2:11968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11968)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4379,7 +4379,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_reserve_space ( struct evbuffer * buf , ev_ssi
 
 **Результат:** количество предоставленных экстентов или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_reserve_space`](../net.lm2#L11457):**
+**Форма вызова [`evbuffer_reserve_space`](../net.lm2#L11456):**
 
 ```lm2
 net.event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
@@ -4405,7 +4405,7 @@ net.event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n
 
 **Реализация C:** [buffer.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-671)
 
-Источник: [buffer.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-264) · [LMX adapter: net.lm2:11442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11442) · [buffer.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-299) · [LMX adapter: net.lm2:11442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11442)
+Источник: [buffer.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-264) · [LMX adapter: net.lm2:11441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11441) · [buffer.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-299) · [LMX adapter: net.lm2:11441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11441)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4432,7 +4432,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search ( struct evbuffer * buf
 
 **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения string в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-**Форма вызова [`evbuffer_search`](../net.lm2#L11338):**
+**Форма вызова [`evbuffer_search`](../net.lm2#L11337):**
 
 ```lm2
 net.event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
@@ -4440,7 +4440,7 @@ net.event\libevent\evbuffer_search(input_buffer input_what input_len input_start
 
 **Реализация C:** [buffer.c:2720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2720)
 
-Источник: [buffer.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-737) · [LMX adapter: net.lm2:11324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11324) · [buffer.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-749) · [LMX adapter: net.lm2:11324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11324)
+Источник: [buffer.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-737) · [LMX adapter: net.lm2:11323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11323) · [buffer.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-749) · [LMX adapter: net.lm2:11323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11323)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4467,7 +4467,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_eol ( struct evbuffer *
 
 **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения EOL в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-**Форма вызова [`evbuffer_search_eol`](../net.lm2#L12070):**
+**Форма вызова [`evbuffer_search_eol`](../net.lm2#L12069):**
 
 ```lm2
 net.event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
@@ -4475,7 +4475,7 @@ net.event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_ou
 
 **Реализация C:** [buffer.c:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1602)
 
-Источник: [buffer.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-806) · [LMX adapter: net.lm2:12056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12056) · [buffer.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-821) · [LMX adapter: net.lm2:12056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12056)
+Источник: [buffer.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-806) · [LMX adapter: net.lm2:12055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12055) · [buffer.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-821) · [LMX adapter: net.lm2:12055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12055)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4503,7 +4503,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_range ( struct evbuffer
 
 **Результат:** структура evbuffer_ptr, field 'pos' которой имеет offset первого вхождения string в buffer после 'start'.  field 'pos' результата равно -1, если string не найдена.
 
-**Форма вызова [`evbuffer_search_range`](../net.lm2#L11319):**
+**Форма вызова [`evbuffer_search_range`](../net.lm2#L11318):**
 
 ```lm2
 net.event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
@@ -4511,7 +4511,7 @@ net.event\libevent\evbuffer_search_range(input_buffer input_what input_len input
 
 **Реализация C:** [buffer.c:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2726)
 
-Источник: [buffer.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-751) · [LMX adapter: net.lm2:11302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11302) · [buffer.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-766) · [LMX adapter: net.lm2:11302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11302)
+Источник: [buffer.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-751) · [LMX adapter: net.lm2:11301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11301) · [buffer.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-766) · [LMX adapter: net.lm2:11301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11301)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4536,7 +4536,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_set_flags ( struct evbuffer * buf , ev_uint64_
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_set_flags`](../net.lm2#L11670):**
+**Форма вызова [`evbuffer_set_flags`](../net.lm2#L11669):**
 
 ```lm2
 net.event\libevent\evbuffer_set_flags(input_buf input_flags)
@@ -4544,7 +4544,7 @@ net.event\libevent\evbuffer_set_flags(input_buf input_flags)
 
 **Реализация C:** [buffer.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-378)
 
-Источник: [buffer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-208) · [LMX adapter: net.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11653) · [buffer.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-216) · [LMX adapter: net.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11653)
+Источник: [buffer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-208) · [LMX adapter: net.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11652) · [buffer.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-216) · [LMX adapter: net.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11652)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4570,7 +4570,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_setcb ( struct evbuffer * buffer , evbuffer_cb
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evbuffer_setcb`](../net.lm2#L11729):**
+**Форма вызова [`evbuffer_setcb`](../net.lm2#L11728):**
 
 ```lm2
 net.event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
@@ -4587,7 +4587,7 @@ net.event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
 
 **Реализация C:** [buffer.c:3317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3317)
 
-Источник: [buffer_compat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-75) · [LMX adapter: net.lm2:11717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11717) · [buffer_compat.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-96) · [LMX adapter: net.lm2:11717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11717)
+Источник: [buffer_compat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-75) · [LMX adapter: net.lm2:11716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11716) · [buffer_compat.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=ru#line-96) · [LMX adapter: net.lm2:11716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11716)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4612,7 +4612,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_unfreeze ( struct evbuffer * buf , int at_fron
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evbuffer_unfreeze`](../net.lm2#L11814):**
+**Форма вызова [`evbuffer_unfreeze`](../net.lm2#L11813):**
 
 ```lm2
 net.event\libevent\evbuffer_unfreeze(input_buf input_at_front)
@@ -4620,7 +4620,7 @@ net.event\libevent\evbuffer_unfreeze(input_buf input_at_front)
 
 **Реализация C:** [buffer.c:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3418)
 
-Источник: [buffer.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1035) · [LMX adapter: net.lm2:11796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11796) · [buffer.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1044) · [LMX adapter: net.lm2:11796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11796)
+Источник: [buffer.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1035) · [LMX adapter: net.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11795) · [buffer.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-1044) · [LMX adapter: net.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11795)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4642,7 +4642,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_unlock ( struct evbuffer * buf )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evbuffer_unlock`](../net.lm2#L14971):**
+**Форма вызова [`evbuffer_unlock`](../net.lm2#L14970):**
 
 ```lm2
 net.event\libevent\evbuffer_unlock(input_buf)
@@ -4650,7 +4650,7 @@ net.event\libevent\evbuffer_unlock(input_buf)
 
 **Реализация C:** [buffer.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-601)
 
-Источник: [buffer.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-183) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14954) · [buffer.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-188) · [LMX adapter: net.lm2:14954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14954)
+Источник: [buffer.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-183) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14953) · [buffer.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-188) · [LMX adapter: net.lm2:14953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14953)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4675,7 +4675,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write ( struct evbuffer * buffer , evutil_sock
 
 **Результат:** количество записанных byte или -1, если произошла ошибка
 
-**Форма вызова [`evbuffer_write`](../net.lm2#L11743):**
+**Форма вызова [`evbuffer_write`](../net.lm2#L11742):**
 
 ```lm2
 net.event\libevent\evbuffer_write(input_buffer input_fd)
@@ -4692,7 +4692,7 @@ net.event\libevent\evbuffer_write(input_buffer input_fd)
 
 **Реализация C:** [buffer.c:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2577)
 
-Источник: [buffer.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-695) · [LMX adapter: net.lm2:11734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11734) · [buffer.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-706) · [LMX adapter: net.lm2:11734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11734)
+Источник: [buffer.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-695) · [LMX adapter: net.lm2:11733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11733) · [buffer.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-706) · [LMX adapter: net.lm2:11733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11733)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4718,7 +4718,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write_atmost ( struct evbuffer * buffer , evut
 
 **Результат:** количество записанных byte или -1, если произошла ошибка
 
-**Форма вызова [`evbuffer_write_atmost`](../net.lm2#L11759):**
+**Форма вызова [`evbuffer_write_atmost`](../net.lm2#L11758):**
 
 ```lm2
 net.event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
@@ -4735,7 +4735,7 @@ net.event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
 
 **Реализация C:** [buffer.c:2529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2529)
 
-Источник: [buffer.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-708) · [LMX adapter: net.lm2:11748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11748) · [buffer.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-721) · [LMX adapter: net.lm2:11748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11748)
+Источник: [buffer.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-708) · [LMX adapter: net.lm2:11747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11747) · [buffer.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=ru#line-721) · [LMX adapter: net.lm2:11747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11747)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4759,7 +4759,7 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_disable ( struct evconnlistener * lev )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evconnlistener_disable`](../net.lm2#L15055):**
+**Форма вызова [`evconnlistener_disable`](../net.lm2#L15054):**
 
 ```lm2
 net.event\libevent\evconnlistener_disable(input_lev)
@@ -4767,7 +4767,7 @@ net.event\libevent\evconnlistener_disable(input_lev)
 
 **Реализация C:** [listener.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-307)
 
-Источник: [listener.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-163) · [LMX adapter: net.lm2:15049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15049) · [listener.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-167) · [LMX adapter: net.lm2:15049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15049)
+Источник: [listener.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-163) · [LMX adapter: net.lm2:15048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15048) · [listener.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-167) · [LMX adapter: net.lm2:15048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15048)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4791,7 +4791,7 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_enable ( struct evconnlistener * lev )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evconnlistener_enable`](../net.lm2#L15061):**
+**Форма вызова [`evconnlistener_enable`](../net.lm2#L15060):**
 
 ```lm2
 net.event\libevent\evconnlistener_enable(input_lev)
@@ -4812,7 +4812,7 @@ int:
 
 **Реализация C:** [listener.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-293)
 
-Источник: [listener.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-158) · [LMX adapter: net.lm2:15049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15049) · [listener.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-162) · [LMX adapter: net.lm2:15049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15049)
+Источник: [listener.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-158) · [LMX adapter: net.lm2:15048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15048) · [listener.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-162) · [LMX adapter: net.lm2:15048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15048)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4834,7 +4834,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_free ( struct evconnlistener * lev )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evconnlistener_free`](../net.lm2#L15080):**
+**Форма вызова [`evconnlistener_free`](../net.lm2#L15079):**
 
 ```lm2
 net.event\libevent\evconnlistener_free(input_lev)
@@ -4842,7 +4842,7 @@ net.event\libevent\evconnlistener_free(input_lev)
 
 **Реализация C:** [listener.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-270)
 
-Источник: [listener.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-153) · [LMX adapter: net.lm2:15075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15075) · [listener.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-157) · [LMX adapter: net.lm2:15075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15075)
+Источник: [listener.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-153) · [LMX adapter: net.lm2:15074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15074) · [listener.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-157) · [LMX adapter: net.lm2:15074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15074)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4866,7 +4866,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * evconnlistener_get_base ( struct evconn
 
 **Нативный результат:** `struct event_base *`.
 
-**Форма вызова [`evconnlistener_get_base`](../net.lm2#L15071):**
+**Форма вызова [`evconnlistener_get_base`](../net.lm2#L15070):**
 
 ```lm2
 net.event\libevent\evconnlistener_get_base(input_lev)
@@ -4874,7 +4874,7 @@ net.event\libevent\evconnlistener_get_base(input_lev)
 
 **Реализация C:** [listener.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-352)
 
-Источник: [listener.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-169) · [LMX adapter: net.lm2:15065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15065) · [listener.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-171) · [LMX adapter: net.lm2:15065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15065)
+Источник: [listener.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-169) · [LMX adapter: net.lm2:15064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15064) · [listener.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-171) · [LMX adapter: net.lm2:15064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15064)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4898,7 +4898,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evconnlistener_get_fd ( struct evconnlisten
 
 **Нативный результат:** `evutil_socket_t`.
 
-**Форма вызова [`evconnlistener_get_fd`](../net.lm2#L15045):**
+**Форма вызова [`evconnlistener_get_fd`](../net.lm2#L15044):**
 
 ```lm2
 net.event\libevent\evconnlistener_get_fd(input_lev)
@@ -4906,7 +4906,7 @@ net.event\libevent\evconnlistener_get_fd(input_lev)
 
 **Реализация C:** [listener.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-334)
 
-Источник: [listener.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-173) · [LMX adapter: net.lm2:15039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15039) · [listener.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-175) · [LMX adapter: net.lm2:15039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15039)
+Источник: [listener.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-173) · [LMX adapter: net.lm2:15038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15038) · [listener.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-175) · [LMX adapter: net.lm2:15038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15038)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4935,7 +4935,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new ( struct event_b
 
 **Нативный результат:** `struct evconnlistener *`.
 
-**Форма вызова [`evconnlistener_new`](../net.lm2#L12568):**
+**Форма вызова [`evconnlistener_new`](../net.lm2#L12567):**
 
 ```lm2
 net.event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
@@ -4955,7 +4955,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [listener.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-157)
 
-Источник: [listener.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-113) · [LMX adapter: net.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12549) · [listener.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-131) · [LMX adapter: net.lm2:12549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12549)
+Источник: [listener.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-113) · [LMX adapter: net.lm2:12548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12548) · [listener.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-131) · [LMX adapter: net.lm2:12548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12548)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -4985,7 +4985,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new_bind ( struct ev
 
 **Нативный результат:** `struct evconnlistener *`.
 
-**Форма вызова [`evconnlistener_new_bind`](../net.lm2#L12593):**
+**Форма вызова [`evconnlistener_new_bind`](../net.lm2#L12592):**
 
 ```lm2
 net.event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
@@ -4993,7 +4993,7 @@ net.event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_f
 
 **Реализация C:** [listener.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-211)
 
-Источник: [listener.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-134) · [LMX adapter: net.lm2:12573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12573) · [listener.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-150) · [LMX adapter: net.lm2:12573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12573)
+Источник: [listener.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-134) · [LMX adapter: net.lm2:12572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12572) · [listener.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-150) · [LMX adapter: net.lm2:12572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12572)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -5017,7 +5017,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_cb ( struct evconnlistener * lev , 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evconnlistener_set_cb`](../net.lm2#L12159):**
+**Форма вызова [`evconnlistener_set_cb`](../net.lm2#L12158):**
 
 ```lm2
 net.event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
@@ -5025,7 +5025,7 @@ net.event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
 
 **Реализация C:** [listener.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-370)
 
-Источник: [listener.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-177) · [LMX adapter: net.lm2:12150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12150) · [listener.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-180) · [LMX adapter: net.lm2:12150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12150)
+Источник: [listener.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-177) · [LMX adapter: net.lm2:12149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12149) · [listener.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-180) · [LMX adapter: net.lm2:12149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12149)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -5048,7 +5048,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evconnlistener_set_error_cb`](../net.lm2#L12171):**
+**Форма вызова [`evconnlistener_set_error_cb`](../net.lm2#L12170):**
 
 ```lm2
 net.event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
@@ -5056,7 +5056,7 @@ net.event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
 
 **Реализация C:** [listener.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-385)
 
-Источник: [listener.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-183) · [LMX adapter: net.lm2:12164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12164) · [listener.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-185) · [LMX adapter: net.lm2:12164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12164)
+Источник: [listener.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-183) · [LMX adapter: net.lm2:12163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12163) · [listener.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=ru#line-185) · [LMX adapter: net.lm2:12163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12163)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -5083,7 +5083,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port ( evutil_s
 
 **Нативный результат:** `struct evdns_server_port *`.
 
-**Форма вызова [`evdns_add_server_port`](../net.lm2#L10501):**
+**Форма вызова [`evdns_add_server_port`](../net.lm2#L10500):**
 
 ```lm2
 net.event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
@@ -5098,7 +5098,7 @@ net.event\libevent\evdns_add_server_port(input_socket input_flags input_callback
 
 **Реализация C:** [evdns.c:1757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1757)
 
-Источник: [dns_compat.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-335) · [LMX adapter: net.lm2:10489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10489) · [dns_compat.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-345) · [LMX adapter: net.lm2:10489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10489)
+Источник: [dns_compat.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-335) · [LMX adapter: net.lm2:10488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10488) · [dns_compat.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-345) · [LMX adapter: net.lm2:10488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10488)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5126,7 +5126,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port_with_base 
 
 **Результат:** structure evdns_server_port для этого порта сервера или NULL, если произошла ошибка.
 
-**Форма вызова [`evdns_add_server_port_with_base`](../net.lm2#L12648):**
+**Форма вызова [`evdns_add_server_port_with_base`](../net.lm2#L12647):**
 
 ```lm2
 net.event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
@@ -5141,7 +5141,7 @@ net.event\libevent\evdns_add_server_port_with_base(input_base input_socket input
 
 **Реализация C:** [evdns.c:1726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1726)
 
-Источник: [evdns.c:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1724) · [dns.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-643) · [LMX adapter: net.lm2:12633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12633) · [dns.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-655) · [LMX adapter: net.lm2:12633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12633)
+Источник: [evdns.c:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1724) · [dns.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-643) · [LMX adapter: net.lm2:12632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12632) · [dns.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-655) · [LMX adapter: net.lm2:12632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12632)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5163,7 +5163,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_clear_host_addresses ( struct evdns_base * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_base_clear_host_addresses`](../net.lm2#L15127):**
+**Форма вызова [`evdns_base_clear_host_addresses`](../net.lm2#L15126):**
 
 ```lm2
 net.event\libevent\evdns_base_clear_host_addresses(input_base)
@@ -5171,7 +5171,7 @@ net.event\libevent\evdns_base_clear_host_addresses(input_base)
 
 **Реализация C:** [evdns.c:4173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4173)
 
-Источник: [dns.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-276) · [LMX adapter: net.lm2:15121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15121) · [dns.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-283) · [LMX adapter: net.lm2:15121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15121)
+Источник: [dns.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-276) · [LMX adapter: net.lm2:15120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15120) · [dns.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-283) · [LMX adapter: net.lm2:15120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15120)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5195,7 +5195,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_clear_nameservers_and_suspend ( struct evdns
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L15103):**
+**Форма вызова [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L15102):**
 
 ```lm2
 net.event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
@@ -5214,7 +5214,7 @@ Resolves не обязательно будет повторяться до те
 
 **Реализация C:** [evdns.c:2416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2416)
 
-Источник: [evdns.c:2414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2414) · [dns.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-325) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15096) · [dns.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-335) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15096)
+Источник: [evdns.c:2414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2414) · [dns.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-325) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15095) · [dns.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-335) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15095)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5238,7 +5238,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_config_windows_nameservers ( struct evdns_ba
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_base_config_windows_nameservers`](../net.lm2#L15092):**
+**Форма вызова [`evdns_base_config_windows_nameservers`](../net.lm2#L15091):**
 
 ```lm2
 net.event\libevent\evdns_base_config_windows_nameservers(input_arg1)
@@ -5255,7 +5255,7 @@ net.event\libevent\evdns_base_config_windows_nameservers(input_arg1)
 
 **Реализация C:** [evdns.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3928)
 
-Источник: [dns.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-515) · [LMX adapter: net.lm2:15085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15085) · [dns.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-526) · [LMX adapter: net.lm2:15085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15085) · [evdns.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3928)
+Источник: [dns.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-515) · [LMX adapter: net.lm2:15084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15084) · [dns.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-526) · [LMX adapter: net.lm2:15084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15084) · [evdns.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3928)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5279,7 +5279,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_count_nameservers ( struct evdns_base * base
 
 **Результат:** количество настроенных серверов имен
 
-**Форма вызова [`evdns_base_count_nameservers`](../net.lm2#L15110):**
+**Форма вызова [`evdns_base_count_nameservers`](../net.lm2#L15109):**
 
 ```lm2
 net.event\libevent\evdns_base_count_nameservers(input_base)
@@ -5311,7 +5311,7 @@ int:
 
 **Реализация C:** [evdns.c:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2390)
 
-Источник: [evdns.c:2388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2388) · [dns.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-310) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15096) · [dns.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-323) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15096)
+Источник: [evdns.c:2388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2388) · [dns.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-310) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15095) · [dns.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-323) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15095)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5334,7 +5334,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_free ( struct evdns_base * base , int fail_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_base_free`](../net.lm2#L12300):**
+**Форма вызова [`evdns_base_free`](../net.lm2#L12299):**
 
 ```lm2
 net.event\libevent\evdns_base_free(input_base input_fail_requests)
@@ -5351,7 +5351,7 @@ net.event\libevent\evdns_base_free(input_base input_fail_requests)
 
 **Реализация C:** [evdns.c:4166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4166)
 
-Источник: [dns.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-261) · [LMX adapter: net.lm2:12292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12292) · [dns.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-274) · [LMX adapter: net.lm2:12292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12292)
+Источник: [dns.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-261) · [LMX adapter: net.lm2:12291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12291) · [dns.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-274) · [LMX adapter: net.lm2:12291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12291)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5378,7 +5378,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_get_nameserver_addr ( struct evdns_base * ba
 
 **Результат:** количество byte, записанных в sa в случае успеха.  В случае ошибки возвращает -1, если idx больше количества настроенных серверов имен, или значение больше 'len', если len недостаточно велико.
 
-**Форма вызова [`evdns_base_get_nameserver_addr`](../net.lm2#L12336):**
+**Форма вызова [`evdns_base_get_nameserver_addr`](../net.lm2#L12335):**
 
 ```lm2
 net.event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
@@ -5386,7 +5386,7 @@ net.event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa 
 
 **Реализация C:** [evdns.c:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2691)
 
-Источник: [dns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-731) · [LMX adapter: net.lm2:12322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12322) · [dns.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-744) · [LMX adapter: net.lm2:12322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12322)
+Источник: [dns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-731) · [LMX adapter: net.lm2:12321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12321) · [dns.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-744) · [LMX adapter: net.lm2:12321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12321)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5411,7 +5411,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_load_hosts ( struct evdns_base * base , cons
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_base_load_hosts`](../net.lm2#L12195):**
+**Форма вызова [`evdns_base_load_hosts`](../net.lm2#L12194):**
 
 ```lm2
 net.event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
@@ -5432,7 +5432,7 @@ net.event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
 
 **Реализация C:** [evdns.c:4289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4289)
 
-Источник: [dns.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-498) · [LMX adapter: net.lm2:12187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12187) · [dns.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-512) · [LMX adapter: net.lm2:12187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12187)
+Источник: [dns.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-498) · [LMX adapter: net.lm2:12186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12186) · [dns.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-512) · [LMX adapter: net.lm2:12186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12186)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5457,7 +5457,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_add ( struct evdns_base * base , 
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_base_nameserver_add`](../net.lm2#L12419):**
+**Форма вызова [`evdns_base_nameserver_add`](../net.lm2#L12418):**
 
 ```lm2
 net.event\libevent\evdns_base_nameserver_add(input_base input_address)
@@ -5477,7 +5477,7 @@ type адреса выбирается таким, чтобы он соотве�
 
 **Реализация C:** [evdns.c:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2605)
 
-Источник: [evdns.c:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2603) · [dns.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-295) · [LMX adapter: net.lm2:12410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12410) · [dns.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-307) · [LMX adapter: net.lm2:12410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12410)
+Источник: [evdns.c:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2603) · [dns.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-295) · [LMX adapter: net.lm2:12409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12409) · [dns.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-307) · [LMX adapter: net.lm2:12409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12409)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5502,7 +5502,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_ip_add ( struct evdns_base * base
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_base_nameserver_ip_add`](../net.lm2#L12208):**
+**Форма вызова [`evdns_base_nameserver_ip_add`](../net.lm2#L12207):**
 
 ```lm2
 net.event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
@@ -5528,7 +5528,7 @@ net.event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
 
 **Реализация C:** [evdns.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2650)
 
-Источник: [evdns.c:2648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2648) · [dns.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-351) · [LMX adapter: net.lm2:12199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12199) · [dns.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-369) · [LMX adapter: net.lm2:12199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12199)
+Источник: [evdns.c:2648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2648) · [dns.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-351) · [LMX adapter: net.lm2:12198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12198) · [dns.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-369) · [LMX adapter: net.lm2:12198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12198)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5555,7 +5555,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_sockaddr_add ( struct evdns_base 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_base_nameserver_sockaddr_add`](../net.lm2#L12393):**
+**Форма вызова [`evdns_base_nameserver_sockaddr_add`](../net.lm2#L12392):**
 
 ```lm2
 net.event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
@@ -5563,7 +5563,7 @@ net.event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_
 
 **Реализация C:** [evdns.c:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2679)
 
-Источник: [dns.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-372) · [LMX adapter: net.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12381) · [dns.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-377) · [LMX adapter: net.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12381)
+Источник: [dns.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-372) · [LMX adapter: net.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12380) · [dns.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-377) · [LMX adapter: net.lm2:12380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12380)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5588,7 +5588,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_base_new ( struct event_base * ev
 
 **Результат:** object evdns_base в случае успеха или NULL в случае возникновения ошибки.
 
-**Форма вызова [`evdns_base_new`](../net.lm2#L12770):**
+**Форма вызова [`evdns_base_new`](../net.lm2#L12769):**
 
 ```lm2
 net.event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
@@ -5605,7 +5605,7 @@ net.event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
 
 **Реализация C:** [evdns.c:3966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3966)
 
-Источник: [dns.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-244) · [LMX adapter: net.lm2:12761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12761) · [dns.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-258) · [LMX adapter: net.lm2:12761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12761)
+Источник: [dns.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-244) · [LMX adapter: net.lm2:12760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12760) · [dns.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-258) · [LMX adapter: net.lm2:12760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12760)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5631,7 +5631,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_resolv_conf_parse ( struct evdns_base * base
 
 **Результат:** 0 в случае успеха или различные положительные error code в случае возникновения ошибки (см. выше).
 
-**Форма вызова [`evdns_base_resolv_conf_parse`](../net.lm2#L12317):**
+**Форма вызова [`evdns_base_resolv_conf_parse`](../net.lm2#L12316):**
 
 ```lm2
 net.event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
@@ -5654,7 +5654,7 @@ parameter 'flags' определяет, какая информация анал
 
 **Реализация C:** [evdns.c:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3632)
 
-Источник: [evdns.c:3630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3630) · [dns.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-473) · [LMX adapter: net.lm2:12305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12305) · [dns.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-496) · [LMX adapter: net.lm2:12305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12305)
+Источник: [evdns.c:3630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3630) · [dns.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-473) · [LMX adapter: net.lm2:12304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12304) · [dns.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-496) · [LMX adapter: net.lm2:12304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12304)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5682,7 +5682,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv4 ( struct evd
 
 **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
-**Форма вызова [`evdns_base_resolve_ipv4`](../net.lm2#L12264):**
+**Форма вызова [`evdns_base_resolve_ipv4`](../net.lm2#L12263):**
 
 ```lm2
 net.event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
@@ -5699,7 +5699,7 @@ net.event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags inp
 
 **Реализация C:** [evdns.c:2918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2918)
 
-Источник: [evdns.c:2916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2916) · [dns.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-382) · [LMX adapter: net.lm2:12249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12249) · [dns.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-394) · [LMX adapter: net.lm2:12249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12249)
+Источник: [evdns.c:2916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2916) · [dns.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-382) · [LMX adapter: net.lm2:12248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12248) · [dns.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-394) · [LMX adapter: net.lm2:12248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12248)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5727,7 +5727,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv6 ( struct evd
 
 **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
-**Форма вызова [`evdns_base_resolve_ipv6`](../net.lm2#L12275):**
+**Форма вызова [`evdns_base_resolve_ipv6`](../net.lm2#L12274):**
 
 ```lm2
 net.event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
@@ -5744,7 +5744,7 @@ net.event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags inp
 
 **Реализация C:** [evdns.c:2955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2955)
 
-Источник: [evdns.c:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2953) · [dns.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-396) · [LMX adapter: net.lm2:12249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12249) · [dns.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-408) · [LMX adapter: net.lm2:12249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12249)
+Источник: [evdns.c:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2953) · [dns.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-396) · [LMX adapter: net.lm2:12248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12248) · [dns.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-408) · [LMX adapter: net.lm2:12248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12248)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5772,7 +5772,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse ( struct 
 
 **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
-**Форма вызова [`evdns_base_resolve_reverse`](../net.lm2#L12376):**
+**Форма вызова [`evdns_base_resolve_reverse`](../net.lm2#L12375):**
 
 ```lm2
 net.event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
@@ -5787,7 +5787,7 @@ net.event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags in
 
 **Реализация C:** [evdns.c:2990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2990)
 
-Источник: [dns.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-413) · [LMX adapter: net.lm2:12361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12361) · [dns.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-425) · [LMX adapter: net.lm2:12361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12361)
+Источник: [dns.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-413) · [LMX adapter: net.lm2:12360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12360) · [dns.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-425) · [LMX adapter: net.lm2:12360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12360)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5815,7 +5815,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse_ipv6 ( st
 
 **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
-**Форма вызова [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L12356):**
+**Форма вызова [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L12355):**
 
 ```lm2
 net.event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
@@ -5830,7 +5830,7 @@ net.event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_fla
 
 **Реализация C:** [evdns.c:3024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3024)
 
-Источник: [dns.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-428) · [LMX adapter: net.lm2:12341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12341) · [dns.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-440) · [LMX adapter: net.lm2:12341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12341)
+Источник: [dns.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-428) · [LMX adapter: net.lm2:12340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12340) · [dns.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-440) · [LMX adapter: net.lm2:12340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12340)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5854,7 +5854,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_resume ( struct evdns_base * base )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_base_resume`](../net.lm2#L15117):**
+**Форма вызова [`evdns_base_resume`](../net.lm2#L15116):**
 
 ```lm2
 net.event\libevent\evdns_base_resume(input_base)
@@ -5873,7 +5873,7 @@ net.event\libevent\evdns_base_resume(input_base)
 
 **Реализация C:** [evdns.c:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2489)
 
-Источник: [evdns.c:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2487) · [dns.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-338) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15096) · [dns.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-349) · [LMX adapter: net.lm2:15096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15096)
+Источник: [evdns.c:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2487) · [dns.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-338) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15095) · [dns.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-349) · [LMX adapter: net.lm2:15095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15095)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5896,7 +5896,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_add ( struct evdns_base * base , con
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_base_search_add`](../net.lm2#L12183):**
+**Форма вызова [`evdns_base_search_add`](../net.lm2#L12182):**
 
 ```lm2
 net.event\libevent\evdns_base_search_add(input_base input_domain)
@@ -5911,7 +5911,7 @@ net.event\libevent\evdns_base_search_add(input_base input_domain)
 
 **Реализация C:** [evdns.c:3175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3175)
 
-Источник: [evdns.c:3173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3173) · [dns.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-538) · [LMX adapter: net.lm2:12176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12176) · [dns.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-544) · [LMX adapter: net.lm2:12176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12176)
+Источник: [evdns.c:3173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3173) · [dns.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-538) · [LMX adapter: net.lm2:12175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12175) · [dns.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-544) · [LMX adapter: net.lm2:12175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12175)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5933,7 +5933,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_clear ( struct evdns_base * base )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_base_search_clear`](../net.lm2#L15133):**
+**Форма вызова [`evdns_base_search_clear`](../net.lm2#L15132):**
 
 ```lm2
 net.event\libevent\evdns_base_search_clear(input_base)
@@ -5948,7 +5948,7 @@ net.event\libevent\evdns_base_search_clear(input_base)
 
 **Реализация C:** [evdns.c:3123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3123)
 
-Источник: [evdns.c:3121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3121) · [dns.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-531) · [LMX adapter: net.lm2:15121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15121) · [dns.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-535) · [LMX adapter: net.lm2:15121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15121)
+Источник: [evdns.c:3121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3121) · [dns.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-531) · [LMX adapter: net.lm2:15120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15120) · [dns.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-535) · [LMX adapter: net.lm2:15120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15120)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -5971,7 +5971,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_ndots_set ( struct evdns_base * base
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_base_search_ndots_set`](../net.lm2#L12287):**
+**Форма вызова [`evdns_base_search_ndots_set`](../net.lm2#L12286):**
 
 ```lm2
 net.event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
@@ -5988,7 +5988,7 @@ net.event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
 
 **Реализация C:** [evdns.c:3187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3187)
 
-Источник: [evdns.c:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3185) · [dns.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-547) · [LMX adapter: net.lm2:12280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12280) · [dns.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-556) · [LMX adapter: net.lm2:12280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12280)
+Источник: [evdns.c:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3185) · [dns.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-547) · [LMX adapter: net.lm2:12279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12279) · [dns.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-556) · [LMX adapter: net.lm2:12279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12279)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6014,7 +6014,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_set_option ( struct evdns_base * base , cons
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_base_set_option`](../net.lm2#L12223):**
+**Форма вызова [`evdns_base_set_option`](../net.lm2#L12222):**
 
 ```lm2
 net.event\libevent\evdns_base_set_option(input_base input_option input_val)
@@ -6035,7 +6035,7 @@ ndots, timeout, макс-timeout, макс-inflight, попытки, случа�
 
 **Реализация C:** [evdns.c:3461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3461)
 
-Источник: [evdns.c:3459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3459) · [dns.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-452) · [LMX adapter: net.lm2:12213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12213) · [dns.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-470) · [LMX adapter: net.lm2:12213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12213)
+Источник: [evdns.c:3459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3459) · [dns.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-452) · [LMX adapter: net.lm2:12212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12212) · [dns.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-470) · [LMX adapter: net.lm2:12212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12212)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6058,7 +6058,7 @@ EVENT2_EXPORT_SYMBOL void evdns_cancel_request ( struct evdns_base * base , stru
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_cancel_request`](../net.lm2#L12405):**
+**Форма вызова [`evdns_cancel_request`](../net.lm2#L12404):**
 
 ```lm2
 net.event\libevent\evdns_cancel_request(input_base input_req)
@@ -6075,7 +6075,7 @@ net.event\libevent\evdns_cancel_request(input_base input_req)
 
 **Реализация C:** [evdns.c:2882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2882)
 
-Источник: [evdns.c:2880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2880) · [dns.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-442) · [LMX adapter: net.lm2:12398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12398) · [dns.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-450) · [LMX adapter: net.lm2:12398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12398)
+Источник: [evdns.c:2880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2880) · [dns.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-442) · [LMX adapter: net.lm2:12397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12397) · [dns.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-450) · [LMX adapter: net.lm2:12397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12397)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6097,7 +6097,7 @@ EVENT2_EXPORT_SYMBOL int evdns_clear_nameservers_and_suspend ( void )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_clear_nameservers_and_suspend`](../net.lm2#L14212):**
+**Форма вызова [`evdns_clear_nameservers_and_suspend`](../net.lm2#L14211):**
 
 ```lm2
 net.event\libevent\evdns_clear_nameservers_and_suspend()
@@ -6116,7 +6116,7 @@ Resolves не обязательно будет повторяться до те
 
 **Реализация C:** [evdns.c:2481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2481)
 
-Источник: [dns_compat.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-137) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199) · [dns_compat.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-150) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199)
+Источник: [dns_compat.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-137) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198) · [dns_compat.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-150) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6138,7 +6138,7 @@ EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * p
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_close_server_port`](../net.lm2#L15154):**
+**Форма вызова [`evdns_close_server_port`](../net.lm2#L15153):**
 
 ```lm2
 net.event\libevent\evdns_close_server_port(input_port)
@@ -6153,7 +6153,7 @@ net.event\libevent\evdns_close_server_port(input_port)
 
 **Реализация C:** [evdns.c:1764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1764)
 
-Источник: [evdns.c:1762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1762) · [dns.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-656) · [LMX adapter: net.lm2:15149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15149) · [dns.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-658) · [LMX adapter: net.lm2:15149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15149)
+Источник: [evdns.c:1762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1762) · [dns.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-656) · [LMX adapter: net.lm2:15148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15148) · [dns.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-658) · [LMX adapter: net.lm2:15148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15148)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6173,7 +6173,7 @@ EVENT2_EXPORT_SYMBOL int evdns_config_windows_nameservers ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_config_windows_nameservers`](../net.lm2#L14217):**
+**Форма вызова [`evdns_config_windows_nameservers`](../net.lm2#L14216):**
 
 ```lm2
 net.event\libevent\evdns_config_windows_nameservers()
@@ -6181,7 +6181,7 @@ net.event\libevent\evdns_config_windows_nameservers()
 
 **Реализация C:** [evdns.c:3954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3954)
 
-Источник: [dns_compat.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-350) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199)
+Источник: [dns_compat.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-350) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6203,7 +6203,7 @@ EVENT2_EXPORT_SYMBOL int evdns_count_nameservers ( void )
 
 **Результат:** количество настроенных серверов имен
 
-**Форма вызова [`evdns_count_nameservers`](../net.lm2#L14224):**
+**Форма вызова [`evdns_count_nameservers`](../net.lm2#L14223):**
 
 ```lm2
 net.event\libevent\evdns_count_nameservers()
@@ -6222,7 +6222,7 @@ net.event\libevent\evdns_count_nameservers()
 
 **Реализация C:** [evdns.c:2409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2409)
 
-Источник: [dns_compat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-119) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199) · [dns_compat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-135) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199)
+Источник: [dns_compat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-119) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198) · [dns_compat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-135) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6246,7 +6246,7 @@ EVENT2_EXPORT_SYMBOL const char * evdns_err_to_string ( int err )
 
 **Результат:** string, содержащая объяснение error code
 
-**Форма вызова [`evdns_err_to_string`](../net.lm2#L10192):**
+**Форма вызова [`evdns_err_to_string`](../net.lm2#L10191):**
 
 ```lm2
 net.event\libevent\evdns_err_to_string(input_err)
@@ -6254,7 +6254,7 @@ net.event\libevent\evdns_err_to_string(input_err)
 
 **Реализация C:** [evdns.c:4067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4067)
 
-Источник: [dns.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-285) · [LMX adapter: net.lm2:10185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10185) · [dns.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-292) · [LMX adapter: net.lm2:10185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10185)
+Источник: [dns.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-285) · [LMX adapter: net.lm2:10184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10184) · [dns.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-292) · [LMX adapter: net.lm2:10184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10184)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6276,7 +6276,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_get_global_base ( void )
 
 **Нативный результат:** `struct evdns_base *`.
 
-**Форма вызова [`evdns_get_global_base`](../net.lm2#L14295):**
+**Форма вызова [`evdns_get_global_base`](../net.lm2#L14294):**
 
 ```lm2
 net.event\libevent\evdns_get_global_base()
@@ -6291,7 +6291,7 @@ net.event\libevent\evdns_get_global_base()
 
 **Реализация C:** [evdns.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-383)
 
-Источник: [dns_compat.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-74) · [LMX adapter: net.lm2:14289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14289) · [dns_compat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-82) · [LMX adapter: net.lm2:14289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14289)
+Источник: [dns_compat.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-74) · [LMX adapter: net.lm2:14288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14288) · [dns_compat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-82) · [LMX adapter: net.lm2:14288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14288)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6320,7 +6320,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_getaddrinfo_request * evdns_getaddrinfo ( stru
 
 **Нативный результат:** `struct evdns_getaddrinfo_request *`.
 
-**Форма вызова [`evdns_getaddrinfo`](../net.lm2#L12244):**
+**Форма вызова [`evdns_getaddrinfo`](../net.lm2#L12243):**
 
 ```lm2
 net.event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
@@ -6343,7 +6343,7 @@ net.event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servnam
 
 **Реализация C:** [evdns.c:4704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4704)
 
-Источник: [dns.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-701) · [LMX adapter: net.lm2:12228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12228) · [dns.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-719) · [LMX adapter: net.lm2:12228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12228)
+Источник: [dns.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-701) · [LMX adapter: net.lm2:12227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12227) · [dns.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-719) · [LMX adapter: net.lm2:12227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12227)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6365,7 +6365,7 @@ EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_re
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_getaddrinfo_cancel`](../net.lm2#L15144):**
+**Форма вызова [`evdns_getaddrinfo_cancel`](../net.lm2#L15143):**
 
 ```lm2
 net.event\libevent\evdns_getaddrinfo_cancel(input_req)
@@ -6386,7 +6386,7 @@ if: hasItem
 
 **Реализация C:** [evdns.c:4836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4836)
 
-Источник: [dns.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-725) · [LMX adapter: net.lm2:15138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15138) · [dns.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-729) · [LMX adapter: net.lm2:15138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15138)
+Источник: [dns.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-725) · [LMX adapter: net.lm2:15137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15137) · [dns.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-729) · [LMX adapter: net.lm2:15137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15137)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6408,7 +6408,7 @@ EVENT2_EXPORT_SYMBOL int evdns_init ( void )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_init`](../net.lm2#L14231):**
+**Форма вызова [`evdns_init`](../net.lm2#L14230):**
 
 ```lm2
 net.event\libevent\evdns_init()
@@ -6427,7 +6427,7 @@ net.event\libevent\evdns_init()
 
 **Реализация C:** [evdns.c:4055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4055)
 
-Источник: [dns_compat.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-54) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199) · [dns_compat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-71) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199)
+Источник: [dns_compat.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-54) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198) · [dns_compat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-71) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6451,7 +6451,7 @@ EVENT2_EXPORT_SYMBOL int evdns_nameserver_add ( unsigned long int address )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_nameserver_add`](../net.lm2#L15678):**
+**Форма вызова [`evdns_nameserver_add`](../net.lm2#L15677):**
 
 ```lm2
 net.event\libevent\evdns_nameserver_add(input_address)
@@ -6471,7 +6471,7 @@ type адреса выбран такой, чтобы он соответств�
 
 **Реализация C:** [evdns.c:2620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2620)
 
-Источник: [dns_compat.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-102) · [LMX adapter: net.lm2:15671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15671) · [dns_compat.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-117) · [LMX adapter: net.lm2:15671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15671)
+Источник: [dns_compat.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-102) · [LMX adapter: net.lm2:15670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15670) · [dns_compat.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-117) · [LMX adapter: net.lm2:15670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15670)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6495,7 +6495,7 @@ EVENT2_EXPORT_SYMBOL int evdns_nameserver_ip_add ( const char * ip_as_string )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_nameserver_ip_add`](../net.lm2#L9964):**
+**Форма вызова [`evdns_nameserver_ip_add`](../net.lm2#L9963):**
 
 ```lm2
 net.event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
@@ -6514,7 +6514,7 @@ net.event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
 
 **Реализация C:** [evdns.c:2672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2672)
 
-Источник: [dns_compat.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-168) · [LMX adapter: net.lm2:9957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9957) · [dns_compat.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-182) · [LMX adapter: net.lm2:9957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9957)
+Источник: [dns_compat.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-168) · [LMX adapter: net.lm2:9956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9956) · [dns_compat.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-182) · [LMX adapter: net.lm2:9956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9956)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6539,7 +6539,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolv_conf_parse ( int flags , const char * cons
 
 **Результат:** 0 в случае успеха или различные положительные error code в случае возникновения ошибки (см. выше).
 
-**Форма вызова [`evdns_resolv_conf_parse`](../net.lm2#L10534):**
+**Форма вызова [`evdns_resolv_conf_parse`](../net.lm2#L10533):**
 
 ```lm2
 net.event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
@@ -6562,7 +6562,7 @@ parameter 'flags' определяет, какая информация анал
 
 **Реализация C:** [evdns.c:3728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3728)
 
-Источник: [dns_compat.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-270) · [LMX adapter: net.lm2:10525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10525) · [dns_compat.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-296) · [LMX adapter: net.lm2:10525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10525)
+Источник: [dns_compat.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-270) · [LMX adapter: net.lm2:10524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10524) · [dns_compat.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-296) · [LMX adapter: net.lm2:10524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10524)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6589,7 +6589,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv4 ( const char * name , int flags , ev
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_resolve_ipv4`](../net.lm2#L10327):**
+**Форма вызова [`evdns_resolve_ipv4`](../net.lm2#L10326):**
 
 ```lm2
 net.event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
@@ -6606,7 +6606,7 @@ net.event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback inpu
 
 **Реализация C:** [evdns.c:2945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2945)
 
-Источник: [dns_compat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-184) · [LMX adapter: net.lm2:10314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10314) · [dns_compat.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-199) · [LMX adapter: net.lm2:10314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10314)
+Источник: [dns_compat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-184) · [LMX adapter: net.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10313) · [dns_compat.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-199) · [LMX adapter: net.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10313)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6633,7 +6633,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv6 ( const char * name , int flags , ev
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_resolve_ipv6`](../net.lm2#L10337):**
+**Форма вызова [`evdns_resolve_ipv6`](../net.lm2#L10336):**
 
 ```lm2
 net.event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
@@ -6648,7 +6648,7 @@ net.event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback inpu
 
 **Реализация C:** [evdns.c:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2983)
 
-Источник: [dns_compat.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-201) · [LMX adapter: net.lm2:10314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10314) · [dns_compat.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-212) · [LMX adapter: net.lm2:10314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10314)
+Источник: [dns_compat.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-201) · [LMX adapter: net.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10313) · [dns_compat.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-212) · [LMX adapter: net.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10313)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6675,7 +6675,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse ( const struct in_addr * in , int
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_resolve_reverse`](../net.lm2#L10835):**
+**Форма вызова [`evdns_resolve_reverse`](../net.lm2#L10834):**
 
 ```lm2
 net.event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
@@ -6692,7 +6692,7 @@ net.event\libevent\evdns_resolve_reverse(input_in input_flags input_callback inp
 
 **Реализация C:** [evdns.c:3018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3018)
 
-Источник: [dns_compat.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-217) · [LMX adapter: net.lm2:10822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10822) · [dns_compat.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-232) · [LMX adapter: net.lm2:10822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10822)
+Источник: [dns_compat.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-217) · [LMX adapter: net.lm2:10821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10821) · [dns_compat.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-232) · [LMX adapter: net.lm2:10821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10821)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6719,7 +6719,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse_ipv6 ( const struct in6_addr * in
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_resolve_reverse_ipv6`](../net.lm2#L10817):**
+**Форма вызова [`evdns_resolve_reverse_ipv6`](../net.lm2#L10816):**
 
 ```lm2
 net.event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
@@ -6736,7 +6736,7 @@ net.event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callbac
 
 **Реализация C:** [evdns.c:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3058)
 
-Источник: [dns_compat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-234) · [LMX adapter: net.lm2:10804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10804) · [dns_compat.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-249) · [LMX adapter: net.lm2:10804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10804)
+Источник: [dns_compat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-234) · [LMX adapter: net.lm2:10803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10803) · [dns_compat.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-249) · [LMX adapter: net.lm2:10803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10803)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6758,7 +6758,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resume ( void )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_resume`](../net.lm2#L14238):**
+**Форма вызова [`evdns_resume`](../net.lm2#L14237):**
 
 ```lm2
 net.event\libevent\evdns_resume()
@@ -6777,7 +6777,7 @@ net.event\libevent\evdns_resume()
 
 **Реализация C:** [evdns.c:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2499)
 
-Источник: [dns_compat.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-152) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199) · [dns_compat.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-166) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199)
+Источник: [dns_compat.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-152) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198) · [dns_compat.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-166) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6799,7 +6799,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_add ( const char * domain )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_search_add`](../net.lm2#L9942):**
+**Форма вызова [`evdns_search_add`](../net.lm2#L9941):**
 
 ```lm2
 net.event\libevent\evdns_search_add(input_domain)
@@ -6814,7 +6814,7 @@ net.event\libevent\evdns_search_add(input_domain)
 
 **Реализация C:** [evdns.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3181)
 
-Источник: [dns_compat.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-308) · [LMX adapter: net.lm2:9937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9937) · [dns_compat.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-318) · [LMX adapter: net.lm2:9937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9937)
+Источник: [dns_compat.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-308) · [LMX adapter: net.lm2:9936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9936) · [dns_compat.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-318) · [LMX adapter: net.lm2:9936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9936)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6834,7 +6834,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_clear ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_search_clear`](../net.lm2#L14366):**
+**Форма вызова [`evdns_search_clear`](../net.lm2#L14365):**
 
 ```lm2
 net.event\libevent\evdns_search_clear()
@@ -6849,7 +6849,7 @@ net.event\libevent\evdns_search_clear()
 
 **Реализация C:** [evdns.c:3131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3131)
 
-Источник: [dns_compat.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-298) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353) · [dns_compat.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-306) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353)
+Источник: [dns_compat.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-298) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352) · [dns_compat.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-306) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6871,7 +6871,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_ndots_set ( const int ndots )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_search_ndots_set`](../net.lm2#L10022):**
+**Форма вызова [`evdns_search_ndots_set`](../net.lm2#L10021):**
 
 ```lm2
 net.event\libevent\evdns_search_ndots_set(input_ndots)
@@ -6888,7 +6888,7 @@ net.event\libevent\evdns_search_ndots_set(input_ndots)
 
 **Реализация C:** [evdns.c:3195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3195)
 
-Источник: [dns_compat.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-320) · [LMX adapter: net.lm2:10017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10017) · [dns_compat.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-333) · [LMX adapter: net.lm2:10017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10017)
+Источник: [dns_compat.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-320) · [LMX adapter: net.lm2:10016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10016) · [dns_compat.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-333) · [LMX adapter: net.lm2:10016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10016)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6916,7 +6916,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_a_reply ( struct evdns_server_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_add_a_reply`](../net.lm2#L12454):**
+**Форма вызова [`evdns_server_request_add_a_reply`](../net.lm2#L12453):**
 
 ```lm2
 net.event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
@@ -6924,7 +6924,7 @@ net.event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n
 
 **Реализация C:** [evdns.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1851)
 
-Источник: [evdns.c:1849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1849) · [dns.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-671) · [LMX adapter: net.lm2:12440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12440)
+Источник: [evdns.c:1849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1849) · [dns.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-671) · [LMX adapter: net.lm2:12439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12439)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6952,7 +6952,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_aaaa_reply ( struct evdns_serv
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_add_aaaa_reply`](../net.lm2#L12464):**
+**Форма вызова [`evdns_server_request_add_aaaa_reply`](../net.lm2#L12463):**
 
 ```lm2
 net.event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
@@ -6960,7 +6960,7 @@ net.event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name inpu
 
 **Реализация C:** [evdns.c:1860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1860)
 
-Источник: [evdns.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1858) · [dns.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-673) · [LMX adapter: net.lm2:12440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12440)
+Источник: [evdns.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1858) · [dns.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-673) · [LMX adapter: net.lm2:12439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12439)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -6987,7 +6987,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_cname_reply ( struct evdns_ser
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_add_cname_reply`](../net.lm2#L12435):**
+**Форма вызова [`evdns_server_request_add_cname_reply`](../net.lm2#L12434):**
 
 ```lm2
 net.event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
@@ -6995,7 +6995,7 @@ net.event\libevent\evdns_server_request_add_cname_reply(input_req input_name inp
 
 **Реализация C:** [evdns.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1893)
 
-Источник: [evdns.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1891) · [dns.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-677) · [LMX adapter: net.lm2:12424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12424)
+Источник: [evdns.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1891) · [dns.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-677) · [LMX adapter: net.lm2:12423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12423)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7023,7 +7023,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_ptr_reply ( struct evdns_serve
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_add_ptr_reply`](../net.lm2#L12529):**
+**Форма вызова [`evdns_server_request_add_ptr_reply`](../net.lm2#L12528):**
 
 ```lm2
 net.event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
@@ -7031,7 +7031,7 @@ net.event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_i
 
 **Реализация C:** [evdns.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1869)
 
-Источник: [evdns.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1867) · [dns.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-675) · [LMX adapter: net.lm2:12516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12516)
+Источник: [evdns.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1867) · [dns.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-675) · [LMX adapter: net.lm2:12515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12515)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7063,7 +7063,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_reply ( struct evdns_server_re
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_add_reply`](../net.lm2#L12511):**
+**Форма вызова [`evdns_server_request_add_reply`](../net.lm2#L12510):**
 
 ```lm2
 net.event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
@@ -7078,7 +7078,7 @@ net.event\libevent\evdns_server_request_add_reply(input_req input_section input_
 
 **Реализация C:** [evdns.c:1778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1778)
 
-Источник: [evdns.c:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1776) · [dns.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-666) · [LMX adapter: net.lm2:12493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12493) · [dns.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-669) · [LMX adapter: net.lm2:12493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12493)
+Источник: [evdns.c:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1776) · [dns.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-666) · [LMX adapter: net.lm2:12492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12492) · [dns.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-669) · [LMX adapter: net.lm2:12492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12492)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7102,7 +7102,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_drop ( struct evdns_server_request
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_drop`](../net.lm2#L15165):**
+**Форма вызова [`evdns_server_request_drop`](../net.lm2#L15164):**
 
 ```lm2
 net.event\libevent\evdns_server_request_drop(input_req)
@@ -7130,7 +7130,7 @@ int:
 
 **Реализация C:** [evdns.c:2156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2156)
 
-Источник: [evdns.c:2154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2154) · [dns.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-684) · [LMX adapter: net.lm2:15159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15159) · [dns.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-688) · [LMX adapter: net.lm2:15159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15159)
+Источник: [evdns.c:2154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2154) · [dns.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-684) · [LMX adapter: net.lm2:15158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15158) · [dns.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-688) · [LMX adapter: net.lm2:15158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15158)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7156,7 +7156,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_get_requesting_addr ( struct evdns
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_get_requesting_addr`](../net.lm2#L12544):**
+**Форма вызова [`evdns_server_request_get_requesting_addr`](../net.lm2#L12543):**
 
 ```lm2
 net.event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
@@ -7171,7 +7171,7 @@ net.event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa i
 
 **Реализация C:** [evdns.c:2165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2165)
 
-Источник: [evdns.c:2163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2163) · [dns.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-690) · [LMX adapter: net.lm2:12534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12534) · [dns.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-694) · [LMX adapter: net.lm2:12534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12534)
+Источник: [evdns.c:2163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2163) · [dns.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-690) · [LMX adapter: net.lm2:12533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12533) · [dns.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-694) · [LMX adapter: net.lm2:12533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12533)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7196,7 +7196,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_respond ( struct evdns_server_requ
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evdns_server_request_respond`](../net.lm2#L12477):**
+**Форма вызова [`evdns_server_request_respond`](../net.lm2#L12476):**
 
 ```lm2
 net.event\libevent\evdns_server_request_respond(input_req input_err)
@@ -7211,7 +7211,7 @@ net.event\libevent\evdns_server_request_respond(input_req input_err)
 
 **Реализация C:** [evdns.c:2008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2008)
 
-Источник: [evdns.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2006) · [dns.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-679) · [LMX adapter: net.lm2:12469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12469) · [dns.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-683) · [LMX adapter: net.lm2:12469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12469)
+Источник: [evdns.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2006) · [dns.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-679) · [LMX adapter: net.lm2:12468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12468) · [dns.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-683) · [LMX adapter: net.lm2:12468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12468)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7234,7 +7234,7 @@ EVENT2_EXPORT_SYMBOL void evdns_server_request_set_flags ( struct evdns_server_r
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_server_request_set_flags`](../net.lm2#L12488):**
+**Форма вызова [`evdns_server_request_set_flags`](../net.lm2#L12487):**
 
 ```lm2
 net.event\libevent\evdns_server_request_set_flags(input_req input_flags)
@@ -7249,7 +7249,7 @@ net.event\libevent\evdns_server_request_set_flags(input_req input_flags)
 
 **Реализация C:** [evdns.c:1902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1902)
 
-Источник: [evdns.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1900) · [dns.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-660) · [LMX adapter: net.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12481) · [dns.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-664) · [LMX adapter: net.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12481)
+Источник: [evdns.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1900) · [dns.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-660) · [LMX adapter: net.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12480) · [dns.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-664) · [LMX adapter: net.lm2:12480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12480)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7271,7 +7271,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_log_fn ( evdns_debug_log_fn_type fn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_set_log_fn`](../net.lm2#L10045):**
+**Форма вызова [`evdns_set_log_fn`](../net.lm2#L10044):**
 
 ```lm2
 net.event\libevent\evdns_set_log_fn(input_fn)
@@ -7279,7 +7279,7 @@ net.event\libevent\evdns_set_log_fn(input_fn)
 
 **Реализация C:** [evdns.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-439)
 
-Источник: [dns.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-567) · [LMX adapter: net.lm2:10039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10039) · [dns.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-575) · [LMX adapter: net.lm2:10039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10039)
+Источник: [dns.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-567) · [LMX adapter: net.lm2:10038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10038) · [dns.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-575) · [LMX adapter: net.lm2:10038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10038)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7305,7 +7305,7 @@ EVENT2_EXPORT_SYMBOL int evdns_set_option ( const char * option , const char * v
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`evdns_set_option`](../net.lm2#L10232):**
+**Форма вызова [`evdns_set_option`](../net.lm2#L10231):**
 
 ```lm2
 net.event\libevent\evdns_set_option(input_option input_val input_flags)
@@ -7324,7 +7324,7 @@ ndots, timeout, максимальное timeout, максимальное вр�
 
 **Реализация C:** [evdns.c:3576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3576)
 
-Источник: [dns_compat.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-251) · [LMX adapter: net.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10222) · [dns_compat.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-268) · [LMX adapter: net.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10222)
+Источник: [dns_compat.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-251) · [LMX adapter: net.lm2:10221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10221) · [dns_compat.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-268) · [LMX adapter: net.lm2:10221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10221)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7346,7 +7346,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , s
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_set_random_bytes_fn`](../net.lm2#L10057):**
+**Форма вызова [`evdns_set_random_bytes_fn`](../net.lm2#L10056):**
 
 ```lm2
 net.event\libevent\evdns_set_random_bytes_fn(input_fn)
@@ -7361,7 +7361,7 @@ net.event\libevent\evdns_set_random_bytes_fn(input_fn)
 
 **Реализация C:** [evdns.c:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1327)
 
-Источник: [dns.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-590) · [LMX adapter: net.lm2:10050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10050) · [dns.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-600) · [LMX adapter: net.lm2:10050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10050)
+Источник: [dns.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-590) · [LMX adapter: net.lm2:10049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10049) · [dns.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-600) · [LMX adapter: net.lm2:10049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10049)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7383,7 +7383,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_transaction_id_fn ( ev_uint16_t ( * fn ) ( v
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_set_transaction_id_fn`](../net.lm2#L10069):**
+**Форма вызова [`evdns_set_transaction_id_fn`](../net.lm2#L10068):**
 
 ```lm2
 net.event\libevent\evdns_set_transaction_id_fn(input_fn)
@@ -7391,7 +7391,7 @@ net.event\libevent\evdns_set_transaction_id_fn(input_fn)
 
 **Реализация C:** [evdns.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1322)
 
-Источник: [dns.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-577) · [LMX adapter: net.lm2:10062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10062) · [dns.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-588) · [LMX adapter: net.lm2:10062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10062)
+Источник: [dns.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-577) · [LMX adapter: net.lm2:10061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10061) · [dns.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=ru#line-588) · [LMX adapter: net.lm2:10061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10061)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7413,7 +7413,7 @@ EVENT2_EXPORT_SYMBOL void evdns_shutdown ( int fail_requests )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evdns_shutdown`](../net.lm2#L10217):**
+**Форма вызова [`evdns_shutdown`](../net.lm2#L10216):**
 
 ```lm2
 net.event\libevent\evdns_shutdown(input_fail_requests)
@@ -7432,7 +7432,7 @@ net.event\libevent\evdns_shutdown(input_fail_requests)
 
 **Реализация C:** [evdns.c:4185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4185)
 
-Источник: [dns_compat.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-84) · [LMX adapter: net.lm2:10211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10211) · [dns_compat.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-100) · [LMX adapter: net.lm2:10211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10211)
+Источник: [dns_compat.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-84) · [LMX adapter: net.lm2:10210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10210) · [dns_compat.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=ru#line-100) · [LMX adapter: net.lm2:10210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10210)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -7456,7 +7456,7 @@ EVENT2_EXPORT_SYMBOL void event_active ( struct event * ev , int res , short nca
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_active`](../net.lm2#L13120):**
+**Форма вызова [`event_active`](../net.lm2#L13119):**
 
 ```lm2
 net.event\libevent\active(input_ev input_res input_ncalls)
@@ -7473,7 +7473,7 @@ net.event\libevent\active(input_ev input_res input_ncalls)
 
 **Реализация C:** [event.c:2915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2915)
 
-Источник: [event.h:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1276) · [LMX adapter: net.lm2:13111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13111) · [event.h:1291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1291) · [LMX adapter: net.lm2:13111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13111)
+Источник: [event.h:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1276) · [LMX adapter: net.lm2:13110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13110) · [event.h:1291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1291) · [LMX adapter: net.lm2:13110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13110)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7498,7 +7498,7 @@ EVENT2_EXPORT_SYMBOL int event_add ( struct event * ev , const struct timeval * 
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_add`](../net.lm2#L13134):**
+**Форма вызова [`event_add`](../net.lm2#L13133):**
 
 ```lm2
 net.event\libevent\add(input_ev input_timeout)
@@ -7517,7 +7517,7 @@ function event_add() планирует выполнение события 'ev'
 
 **Реализация C:** [event.c:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2498)
 
-Источник: [event.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1211) · [LMX adapter: net.lm2:13125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13125) · [event.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1233) · [LMX adapter: net.lm2:13125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13125)
+Источник: [event.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1211) · [LMX adapter: net.lm2:13124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13124) · [event.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1233) · [LMX adapter: net.lm2:13124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13124)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7546,7 +7546,7 @@ EVENT2_EXPORT_SYMBOL int event_assign ( struct event * , struct event_base * , e
 
 **Результат:** 0 в случае успеха или -1 в случае недопустимых argument.
 
-**Форма вызова [`event_assign`](../net.lm2#L13156):**
+**Форма вызова [`event_assign`](../net.lm2#L13155):**
 
 ```lm2
 net.event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -7573,7 +7573,7 @@ event_get_struct_event_size()
 
 **Реализация C:** [event.c:2127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2127)
 
-Источник: [event.h:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1093) · [LMX adapter: net.lm2:13139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13139) · [event.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1132) · [LMX adapter: net.lm2:13139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13139)
+Источник: [event.h:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1093) · [LMX adapter: net.lm2:13138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13138) · [event.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1132) · [LMX adapter: net.lm2:13138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13138)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7597,7 +7597,7 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_fd ( struct event_base * base , e
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_base_active_by_fd`](../net.lm2#L12682):**
+**Форма вызова [`event_base_active_by_fd`](../net.lm2#L12681):**
 
 ```lm2
 net.event\libevent\base_active_by_fd(input_base input_fd input_events)
@@ -7612,7 +7612,7 @@ net.event\libevent\base_active_by_fd(input_base input_fd input_events)
 
 **Реализация C:** [event.c:3840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3840)
 
-Источник: [event.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1562) · [LMX adapter: net.lm2:12673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12673) · [event.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1573) · [LMX adapter: net.lm2:12673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12673)
+Источник: [event.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1562) · [LMX adapter: net.lm2:12672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12672) · [event.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1573) · [LMX adapter: net.lm2:12672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12672)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7635,7 +7635,7 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_signal ( struct event_base * base
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_base_active_by_signal`](../net.lm2#L12757):**
+**Форма вызова [`event_base_active_by_signal`](../net.lm2#L12756):**
 
 ```lm2
 net.event\libevent\base_active_by_signal(input_base input_sig)
@@ -7663,7 +7663,7 @@ if: hasItem
 
 **Реализация C:** [event.c:3876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3876)
 
-Источник: [event.h:1575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1575) · [LMX adapter: net.lm2:12750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12750) · [event.h:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1585) · [LMX adapter: net.lm2:12750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12750)
+Источник: [event.h:1575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1575) · [LMX adapter: net.lm2:12749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12749) · [event.h:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1585) · [LMX adapter: net.lm2:12749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12749)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7687,7 +7687,7 @@ EVENT2_EXPORT_SYMBOL int event_base_dispatch ( struct event_base * )
 
 **Результат:** 0 в случае успеха, -1, если произошла ошибка, или 1, если мы вышли из-за отсутствия ожидающих или активных событий.
 
-**Форма вызова [`event_base_dispatch`](../net.lm2#L15230):**
+**Форма вызова [`event_base_dispatch`](../net.lm2#L15229):**
 
 ```lm2
 net.event\libevent\base_dispatch(input_arg1)
@@ -7704,7 +7704,7 @@ net.event\libevent\base_dispatch(input_arg1)
 
 **Реализация C:** [event.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1829)
 
-Источник: [event.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-359) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15223) · [event.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-373) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15223) · [event.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1829)
+Источник: [event.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-359) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15222) · [event.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-373) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15222) · [event.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1829)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7727,7 +7727,7 @@ EVENT2_EXPORT_SYMBOL void event_base_dump_events ( struct event_base * , FILE * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_base_dump_events`](../net.lm2#L12799):**
+**Форма вызова [`event_base_dump_events`](../net.lm2#L12798):**
 
 ```lm2
 net.event\libevent\base_dump_events(input_arg1 input_arg2)
@@ -7742,7 +7742,7 @@ net.event\libevent\base_dump_events(input_arg1 input_arg2)
 
 **Реализация C:** [event.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3828)
 
-Источник: [event.h:1548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1548) · [LMX adapter: net.lm2:12792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12792) · [event.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1559) · [LMX adapter: net.lm2:12792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12792) · [event.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3828)
+Источник: [event.h:1548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1548) · [LMX adapter: net.lm2:12791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12791) · [event.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1559) · [LMX adapter: net.lm2:12791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12791) · [event.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3828)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7768,7 +7768,7 @@ EVENT2_EXPORT_SYMBOL int event_base_foreach_event ( struct event_base * base , e
 
 **Результат:** 0, если мы перебирали каждое событие, или значение, возвращаемое callback, если цикл завершился досрочно.
 
-**Форма вызова [`event_base_foreach_event`](../net.lm2#L12610):**
+**Форма вызова [`event_base_foreach_event`](../net.lm2#L12609):**
 
 ```lm2
 net.event\libevent\base_foreach_event(input_base input_fn input_arg)
@@ -7789,7 +7789,7 @@ callback должна вернуть 0, чтобы продолжить итер
 
 **Реализация C:** [event.c:3813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3813)
 
-Источник: [event.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1592) · [LMX adapter: net.lm2:12598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12598) · [event.h:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1618) · [LMX adapter: net.lm2:12598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12598)
+Источник: [event.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1592) · [LMX adapter: net.lm2:12597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12597) · [event.h:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1618) · [LMX adapter: net.lm2:12597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12597)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7811,7 +7811,7 @@ EVENT2_EXPORT_SYMBOL void event_base_free ( struct event_base * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_base_free`](../net.lm2#L15267):**
+**Форма вызова [`event_base_free`](../net.lm2#L15266):**
 
 ```lm2
 net.event\libevent\base_free(input_arg1)
@@ -7828,7 +7828,7 @@ net.event\libevent\base_free(input_arg1)
 
 **Реализация C:** [event.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-955)
 
-Источник: [event.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-680) · [LMX adapter: net.lm2:15262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15262) · [event.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-692) · [LMX adapter: net.lm2:15262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15262) · [event.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-955)
+Источник: [event.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-680) · [LMX adapter: net.lm2:15261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15261) · [event.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-692) · [LMX adapter: net.lm2:15261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15261) · [event.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-955)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7850,7 +7850,7 @@ EVENT2_EXPORT_SYMBOL void event_base_free_nofinalize ( struct event_base * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_base_free_nofinalize`](../net.lm2#L15273):**
+**Форма вызова [`event_base_free_nofinalize`](../net.lm2#L15272):**
 
 ```lm2
 net.event\libevent\base_free_nofinalize(input_arg1)
@@ -7858,7 +7858,7 @@ net.event\libevent\base_free_nofinalize(input_arg1)
 
 **Реализация C:** [event.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-949)
 
-Источник: [event.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-694) · [LMX adapter: net.lm2:15262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15262) · [event.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-698) · [LMX adapter: net.lm2:15262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15262) · [event.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-949)
+Источник: [event.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-694) · [LMX adapter: net.lm2:15261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15261) · [event.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-698) · [LMX adapter: net.lm2:15261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15261) · [event.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-949)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7882,7 +7882,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_features ( const struct event_base * bas
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_base_get_features`](../net.lm2#L14545):**
+**Форма вызова [`event_base_get_features`](../net.lm2#L14544):**
 
 ```lm2
 net.event\libevent\base_get_features(input_base)
@@ -7897,7 +7897,7 @@ net.event\libevent\base_get_features(input_base)
 
 **Реализация C:** [event.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-564)
 
-Источник: [event.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-576) · [LMX adapter: net.lm2:14538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14538) · [event.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-584) · [LMX adapter: net.lm2:14538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14538)
+Источник: [event.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-576) · [LMX adapter: net.lm2:14537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14537) · [event.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-584) · [LMX adapter: net.lm2:14537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14537)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7923,7 +7923,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_max_events ( struct event_base * , unsig
 
 **Результат:** количество событий, указанное во flag
 
-**Форма вызова [`event_base_get_max_events`](../net.lm2#L12993):**
+**Форма вызова [`event_base_get_max_events`](../net.lm2#L12992):**
 
 ```lm2
 net.event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
@@ -7931,7 +7931,7 @@ net.event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [event.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1315)
 
-Источник: [event.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-443) · [LMX adapter: net.lm2:12982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12982) · [event.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-454) · [LMX adapter: net.lm2:12982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12982) · [event.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1315)
+Источник: [event.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-443) · [LMX adapter: net.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12981) · [event.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-454) · [LMX adapter: net.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12981) · [event.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1315)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7955,7 +7955,7 @@ EVENT2_EXPORT_SYMBOL const char * event_base_get_method ( const struct event_bas
 
 **Результат:** string, идентифицирующая механизм событий ядра (kqueue, epoll и т. д.).
 
-**Форма вызова [`event_base_get_method`](../net.lm2#L14534):**
+**Форма вызова [`event_base_get_method`](../net.lm2#L14533):**
 
 ```lm2
 net.event\libevent\base_get_method(input_arg1)
@@ -7963,7 +7963,7 @@ net.event\libevent\base_get_method(input_arg1)
 
 **Реализация C:** [event.c:1835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1835)
 
-Источник: [event.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-375) · [LMX adapter: net.lm2:14527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14527) · [event.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-382) · [LMX adapter: net.lm2:14527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14527) · [event.c:1835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1835)
+Источник: [event.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-375) · [LMX adapter: net.lm2:14526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14526) · [event.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-382) · [LMX adapter: net.lm2:14526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14526) · [event.c:1835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1835)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -7987,7 +7987,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_npriorities ( struct event_base * eb )
 
 **Результат:** Количество различных приоритетов событий
 
-**Форма вызова [`event_base_get_npriorities`](../net.lm2#L15342):**
+**Форма вызова [`event_base_get_npriorities`](../net.lm2#L15341):**
 
 ```lm2
 net.event\libevent\base_get_npriorities(input_eb)
@@ -8002,7 +8002,7 @@ net.event\libevent\base_get_npriorities(input_eb)
 
 **Реализация C:** [event.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1280)
 
-Источник: [event.h:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1471) · [LMX adapter: net.lm2:15335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15335) · [event.h:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1479) · [LMX adapter: net.lm2:15335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15335)
+Источник: [event.h:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1471) · [LMX adapter: net.lm2:15334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15334) · [event.h:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1479) · [LMX adapter: net.lm2:15334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15334)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8027,7 +8027,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_num_events ( struct event_base * , unsig
 
 **Результат:** количество событий, указанное во flag
 
-**Форма вызова [`event_base_get_num_events`](../net.lm2#L12977):**
+**Форма вызова [`event_base_get_num_events`](../net.lm2#L12976):**
 
 ```lm2
 net.event\libevent\base_get_num_events(input_arg1 input_arg2)
@@ -8057,7 +8057,7 @@ int:
 
 **Реализация C:** [event.c:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1294)
 
-Источник: [event.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-422) · [LMX adapter: net.lm2:12968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12968) · [event.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-441) · [LMX adapter: net.lm2:12968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12968) · [event.c:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1294)
+Источник: [event.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-422) · [LMX adapter: net.lm2:12967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12967) · [event.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-441) · [LMX adapter: net.lm2:12967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12967) · [event.c:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1294)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8081,7 +8081,7 @@ EVENT2_EXPORT_SYMBOL struct event * event_base_get_running_event ( struct event_
 
 **Нативный результат:** `struct event *`.
 
-**Форма вызова [`event_base_get_running_event`](../net.lm2#L15308):**
+**Форма вызова [`event_base_get_running_event`](../net.lm2#L15307):**
 
 ```lm2
 net.event\libevent\base_get_running_event(input_base)
@@ -8096,7 +8096,7 @@ net.event\libevent\base_get_running_event(input_base)
 
 **Реализация C:** [event.c:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2208)
 
-Источник: [event.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1309) · [LMX adapter: net.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15302) · [event.h:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1316) · [LMX adapter: net.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15302)
+Источник: [event.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1309) · [LMX adapter: net.lm2:15301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15301) · [event.h:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1316) · [LMX adapter: net.lm2:15301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15301)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8121,7 +8121,7 @@ EVENT2_EXPORT_SYMBOL int event_base_gettimeofday_cached ( struct event_base * ba
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_base_gettimeofday_cached`](../net.lm2#L12963):**
+**Форма вызова [`event_base_gettimeofday_cached`](../net.lm2#L12962):**
 
 ```lm2
 net.event\libevent\base_gettimeofday_cached(input_base input_tv)
@@ -8138,7 +8138,7 @@ net.event\libevent\base_gettimeofday_cached(input_base input_tv)
 
 **Реализация C:** [event.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-438)
 
-Источник: [event.h:1621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1621) · [LMX adapter: net.lm2:12954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12954) · [event.h:1633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1633) · [LMX adapter: net.lm2:12954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12954)
+Источник: [event.h:1621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1621) · [LMX adapter: net.lm2:12953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12953) · [event.h:1633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1633) · [LMX adapter: net.lm2:12953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12953)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8162,7 +8162,7 @@ EVENT2_EXPORT_SYMBOL int event_base_got_break ( struct event_base * )
 
 **Результат:** true, если event_base_loopbreak() был вызван в этой базе событий, или 0 в противном случае
 
-**Форма вызова [`event_base_got_break`](../net.lm2#L15237):**
+**Форма вызова [`event_base_got_break`](../net.lm2#L15236):**
 
 ```lm2
 net.event\libevent\base_got_break(input_arg1)
@@ -8180,7 +8180,7 @@ net.event\libevent\base_got_break(input_arg1)
 
 **Реализация C:** [event.c:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1909)
 
-Источник: [event.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-897) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15223) · [event.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-910) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15223) · [event.c:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1909)
+Источник: [event.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-897) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15222) · [event.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-910) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15222) · [event.c:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1909)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8204,7 +8204,7 @@ EVENT2_EXPORT_SYMBOL int event_base_got_exit ( struct event_base * )
 
 **Результат:** true, если event_base_loopexit() был вызван в этой базе событий, или 0 в противном случае
 
-**Форма вызова [`event_base_got_exit`](../net.lm2#L15244):**
+**Форма вызова [`event_base_got_exit`](../net.lm2#L15243):**
 
 ```lm2
 net.event\libevent\base_got_exit(input_arg1)
@@ -8222,7 +8222,7 @@ net.event\libevent\base_got_exit(input_arg1)
 
 **Реализация C:** [event.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1919)
 
-Источник: [event.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-882) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15223) · [event.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-895) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15223) · [event.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1919)
+Источник: [event.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-882) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15222) · [event.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-895) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15222) · [event.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1919)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8247,7 +8247,7 @@ EVENT2_EXPORT_SYMBOL const struct timeval * event_base_init_common_timeout ( str
 
 **Нативный результат:** `const struct timeval *`.
 
-**Форма вызова [`event_base_init_common_timeout`](../net.lm2#L12844):**
+**Форма вызова [`event_base_init_common_timeout`](../net.lm2#L12843):**
 
 ```lm2
 net.event\libevent\base_init_common_timeout(input_base input_duration)
@@ -8266,7 +8266,7 @@ net.event\libevent\base_init_common_timeout(input_base input_duration)
 
 **Реализация C:** [event.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1501)
 
-Источник: [event.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1492) · [LMX adapter: net.lm2:12836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12836) · [event.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1512) · [LMX adapter: net.lm2:12836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12836)
+Источник: [event.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1492) · [LMX adapter: net.lm2:12835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12835) · [event.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1512) · [LMX adapter: net.lm2:12835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12835)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8291,7 +8291,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loop ( struct event_base * , int )
 
 **Результат:** 0 в случае успеха, -1, если произошла ошибка, или 1, если мы вышли из-за отсутствия ожидающих или активных событий.
 
-**Форма вызова [`event_base_loop`](../net.lm2#L12738):**
+**Форма вызова [`event_base_loop`](../net.lm2#L12737):**
 
 ```lm2
 net.event\libevent\base_loop(input_arg1 input_arg2)
@@ -8311,7 +8311,7 @@ EVLOOP_NONBLOCK
 
 **Реализация C:** [event.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1937)
 
-Источник: [event.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-807) · [LMX adapter: net.lm2:12729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12729) · [event.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-826) · [LMX adapter: net.lm2:12729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12729) · [event.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1937)
+Источник: [event.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-807) · [LMX adapter: net.lm2:12728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12728) · [event.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-826) · [LMX adapter: net.lm2:12728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12728) · [event.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1937)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8335,7 +8335,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopbreak ( struct event_base * )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_base_loopbreak`](../net.lm2#L15251):**
+**Форма вызова [`event_base_loopbreak`](../net.lm2#L15250):**
 
 ```lm2
 net.event\libevent\base_loopbreak(input_arg1)
@@ -8355,7 +8355,7 @@ event_base_loop() прервет цикл после завершения сле
 
 **Реализация C:** [event.c:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1871)
 
-Источник: [event.h:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-846) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15223) · [event.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-860) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15223) · [event.c:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1871)
+Источник: [event.h:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-846) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15222) · [event.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-860) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15222) · [event.c:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1871)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8379,7 +8379,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopcontinue ( struct event_base * )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_base_loopcontinue`](../net.lm2#L15258):**
+**Форма вызова [`event_base_loopcontinue`](../net.lm2#L15257):**
 
 ```lm2
 net.event\libevent\base_loopcontinue(input_arg1)
@@ -8401,7 +8401,7 @@ event_base_loopbreak() обычно вызывается из callback этог�
 
 **Реализация C:** [event.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1890)
 
-Источник: [event.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-862) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15223) · [event.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-880) · [LMX adapter: net.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15223) · [event.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1890)
+Источник: [event.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-862) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15222) · [event.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-880) · [LMX adapter: net.lm2:15222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15222) · [event.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1890)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8426,7 +8426,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopexit ( struct event_base * , const struc
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_base_loopexit`](../net.lm2#L12832):**
+**Форма вызова [`event_base_loopexit`](../net.lm2#L12831):**
 
 ```lm2
 net.event\libevent\base_loopexit(input_arg1 input_arg2)
@@ -8445,7 +8445,7 @@ net.event\libevent\base_loopexit(input_arg1 input_arg2)
 
 **Реализация C:** [event.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1858)
 
-Источник: [event.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-828) · [LMX adapter: net.lm2:12822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12822) · [event.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-844) · [LMX adapter: net.lm2:12822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12822) · [event.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1858)
+Источник: [event.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-828) · [LMX adapter: net.lm2:12821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12821) · [event.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-844) · [LMX adapter: net.lm2:12821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12821) · [event.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1858)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8467,7 +8467,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new ( void )
 
 **Результат:** новый event_base в случае успеха или NULL в случае неудачи.
 
-**Форма вызова [`event_base_new`](../net.lm2#L14305):**
+**Форма вызова [`event_base_new`](../net.lm2#L14304):**
 
 ```lm2
 net.event\libevent\base_new()
@@ -8482,7 +8482,7 @@ net.event\libevent\base_new()
 
 **Реализация C:** [event.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-520)
 
-Источник: [event.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-336) · [LMX adapter: net.lm2:14298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14298) · [event.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-344) · [LMX adapter: net.lm2:14298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14298)
+Источник: [event.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-336) · [LMX adapter: net.lm2:14297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14297) · [event.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-344) · [LMX adapter: net.lm2:14297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14297)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8506,7 +8506,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new_with_config ( const stru
 
 **Результат:** инициализированный event_base, который можно использовать для регистрации событий, или NULL, если с помощью запрошенного event_config невозможно создать базу событий.
 
-**Форма вызова [`event_base_new_with_config`](../net.lm2#L14559):**
+**Форма вызова [`event_base_new_with_config`](../net.lm2#L14558):**
 
 ```lm2
 net.event\libevent\base_new_with_config(input_arg1)
@@ -8523,7 +8523,7 @@ net.event\libevent\base_new_with_config(input_arg1)
 
 **Реализация C:** [event.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-605)
 
-Источник: [event.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-665) · [LMX adapter: net.lm2:14550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14550) · [event.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-678) · [LMX adapter: net.lm2:14550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14550) · [event.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-605)
+Источник: [event.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-665) · [LMX adapter: net.lm2:14549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14549) · [event.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-678) · [LMX adapter: net.lm2:14549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14549) · [event.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-605)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8552,7 +8552,7 @@ EVENT2_EXPORT_SYMBOL int event_base_once ( struct event_base * , evutil_socket_t
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_base_once`](../net.lm2#L12704):**
+**Форма вызова [`event_base_once`](../net.lm2#L12703):**
 
 ```lm2
 net.event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -8569,7 +8569,7 @@ function event_base_once() аналогична event_new().  Однако он 
 
 **Реализация C:** [event.c:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2065)
 
-Источник: [event.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1184) · [LMX adapter: net.lm2:12687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12687) · [event.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1209) · [LMX adapter: net.lm2:12687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12687)
+Источник: [event.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1184) · [LMX adapter: net.lm2:12686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12686) · [event.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1209) · [LMX adapter: net.lm2:12686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12686)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8594,7 +8594,7 @@ EVENT2_EXPORT_SYMBOL int event_base_priority_init ( struct event_base * , int )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_base_priority_init`](../net.lm2#L12746):**
+**Форма вызова [`event_base_priority_init`](../net.lm2#L12745):**
 
 ```lm2
 net.event\libevent\base_priority_init(input_arg1 input_arg2)
@@ -8616,7 +8616,7 @@ net.event\libevent\base_priority_init(input_arg1 input_arg2)
 
 **Реализация C:** [event.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1240)
 
-Источник: [event.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1441) · [LMX adapter: net.lm2:12729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12729) · [event.h:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1469) · [LMX adapter: net.lm2:12729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12729) · [event.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1240)
+Источник: [event.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1441) · [LMX adapter: net.lm2:12728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12728) · [event.h:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1469) · [LMX adapter: net.lm2:12728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12728) · [event.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1240)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8641,7 +8641,7 @@ EVENT2_EXPORT_SYMBOL int event_base_set ( struct event_base * , struct event * )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_base_set`](../net.lm2#L12937):**
+**Форма вызова [`event_base_set`](../net.lm2#L12936):**
 
 ```lm2
 net.event\libevent\base_set(input_arg1 input_arg2)
@@ -8656,7 +8656,7 @@ net.event\libevent\base_set(input_arg1 input_arg2)
 
 **Реализация C:** [event.c:2178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2178)
 
-Источник: [event.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-777) · [LMX adapter: net.lm2:12928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12928) · [event.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-787) · [LMX adapter: net.lm2:12928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12928) · [event.c:2178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2178)
+Источник: [event.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-777) · [LMX adapter: net.lm2:12927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12927) · [event.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-787) · [LMX adapter: net.lm2:12927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12927) · [event.c:2178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2178)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8680,7 +8680,7 @@ EVENT2_EXPORT_SYMBOL int event_base_update_cache_time ( struct event_base * base
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_base_update_cache_time`](../net.lm2#L15284):**
+**Форма вызова [`event_base_update_cache_time`](../net.lm2#L15283):**
 
 ```lm2
 net.event\libevent\base_update_cache_time(input_base)
@@ -8697,7 +8697,7 @@ net.event\libevent\base_update_cache_time(input_base)
 
 **Реализация C:** [event.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-475)
 
-Источник: [event.h:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1636) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15277) · [event.h:1649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1649) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15277)
+Источник: [event.h:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1636) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15276) · [event.h:1649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1649) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15276)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8722,7 +8722,7 @@ EVENT2_EXPORT_SYMBOL int event_config_avoid_method ( struct event_config * cfg ,
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_config_avoid_method`](../net.lm2#L13007):**
+**Форма вызова [`event_config_avoid_method`](../net.lm2#L13006):**
 
 ```lm2
 net.event\libevent\config_avoid_method(input_cfg input_method)
@@ -8737,7 +8737,7 @@ net.event\libevent\config_avoid_method(input_cfg input_method)
 
 **Реализация C:** [event.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1181)
 
-Источник: [event.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-477) · [LMX adapter: net.lm2:12998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12998) · [event.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-490) · [LMX adapter: net.lm2:12998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12998)
+Источник: [event.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-477) · [LMX adapter: net.lm2:12997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12997) · [event.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-490) · [LMX adapter: net.lm2:12997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12997)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8759,7 +8759,7 @@ EVENT2_EXPORT_SYMBOL void event_config_free ( struct event_config * cfg )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_config_free`](../net.lm2#L15352):**
+**Форма вызова [`event_config_free`](../net.lm2#L15351):**
 
 ```lm2
 net.event\libevent\config_free(input_cfg)
@@ -8767,7 +8767,7 @@ net.event\libevent\config_free(input_cfg)
 
 **Реализация C:** [event.c:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1160)
 
-Источник: [event.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-469) · [LMX adapter: net.lm2:15347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15347) · [event.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-475) · [LMX adapter: net.lm2:15347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15347)
+Источник: [event.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-469) · [LMX adapter: net.lm2:15346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15346) · [event.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-475) · [LMX adapter: net.lm2:15346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15346)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8789,7 +8789,7 @@ EVENT2_EXPORT_SYMBOL struct event_config * event_config_new ( void )
 
 **Результат:** object event_config, который можно использовать для хранения конфигурации, или NULL, если возникла ошибка.
 
-**Форма вызова [`event_config_new`](../net.lm2#L14321):**
+**Форма вызова [`event_config_new`](../net.lm2#L14320):**
 
 ```lm2
 net.event\libevent\config_new()
@@ -8806,7 +8806,7 @@ object конфигурации событий можно использоват
 
 **Реализация C:** [event.c:1136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1136)
 
-Источник: [event.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-456) · [LMX adapter: net.lm2:14314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14314) · [event.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-467) · [LMX adapter: net.lm2:14314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14314)
+Источник: [event.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-456) · [LMX adapter: net.lm2:14313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14313) · [event.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-467) · [LMX adapter: net.lm2:14313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14313)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8831,7 +8831,7 @@ EVENT2_EXPORT_SYMBOL int event_config_require_features ( struct event_config * c
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_config_require_features`](../net.lm2#L13036):**
+**Форма вызова [`event_config_require_features`](../net.lm2#L13035):**
 
 ```lm2
 net.event\libevent\config_require_features(input_cfg input_feature)
@@ -8851,7 +8851,7 @@ event_config_require_features(cfg, 0); база = event_base_new_with_config(cfg
 
 **Реализация C:** [event.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1198)
 
-Источник: [event.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-586) · [LMX adapter: net.lm2:13026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13026) · [event.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-609) · [LMX adapter: net.lm2:13026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13026)
+Источник: [event.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-586) · [LMX adapter: net.lm2:13025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13025) · [event.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-609) · [LMX adapter: net.lm2:13025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13025)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8876,7 +8876,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_flag ( struct event_config * cfg , int
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_config_set_flag`](../net.lm2#L13050):**
+**Форма вызова [`event_config_set_flag`](../net.lm2#L13049):**
 
 ```lm2
 net.event\libevent\config_set_flag(input_cfg input_flag)
@@ -8891,7 +8891,7 @@ net.event\libevent\config_set_flag(input_cfg input_flag)
 
 **Реализация C:** [event.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1172)
 
-Источник: [event.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-611) · [LMX adapter: net.lm2:13040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13040) · [event.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-618) · [LMX adapter: net.lm2:13040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13040)
+Источник: [event.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-611) · [LMX adapter: net.lm2:13039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13039) · [event.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-618) · [LMX adapter: net.lm2:13039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13039)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8918,7 +8918,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_max_dispatch_interval ( struct event_c
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_config_set_max_dispatch_interval`](../net.lm2#L13074):**
+**Форма вызова [`event_config_set_max_dispatch_interval`](../net.lm2#L13073):**
 
 ```lm2
 net.event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
@@ -8933,7 +8933,7 @@ net.event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval
 
 **Реализация C:** [event.c:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1217)
 
-Источник: [event.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-632) · [LMX adapter: net.lm2:13055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13055) · [event.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-661) · [LMX adapter: net.lm2:13055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13055)
+Источник: [event.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-632) · [LMX adapter: net.lm2:13054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13054) · [event.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-661) · [LMX adapter: net.lm2:13054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13054)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8958,7 +8958,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_num_cpus_hint ( struct event_config * 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`event_config_set_num_cpus_hint`](../net.lm2#L13022):**
+**Форма вызова [`event_config_set_num_cpus_hint`](../net.lm2#L13021):**
 
 ```lm2
 net.event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
@@ -8966,7 +8966,7 @@ net.event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
 
 **Реализация C:** [event.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1208)
 
-Источник: [event.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-620) · [LMX adapter: net.lm2:13012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13012) · [event.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-630) · [LMX adapter: net.lm2:13012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13012)
+Источник: [event.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-620) · [LMX adapter: net.lm2:13011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13011) · [event.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-630) · [LMX adapter: net.lm2:13011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13011)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -8988,7 +8988,7 @@ EVENT2_EXPORT_SYMBOL void event_debug_unassign ( struct event * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_debug_unassign`](../net.lm2#L15187):**
+**Форма вызова [`event_debug_unassign`](../net.lm2#L15186):**
 
 ```lm2
 net.event\libevent\debug_unassign(input_arg1)
@@ -9005,7 +9005,7 @@ net.event\libevent\debug_unassign(input_arg1)
 
 **Реализация C:** [event.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2251)
 
-Источник: [event.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-324) · [LMX adapter: net.lm2:15181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15181) · [event.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-334) · [LMX adapter: net.lm2:15181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15181) · [event.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2251)
+Источник: [event.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-324) · [LMX adapter: net.lm2:15180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15180) · [event.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-334) · [LMX adapter: net.lm2:15180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15180) · [event.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2251)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9029,7 +9029,7 @@ EVENT2_EXPORT_SYMBOL int event_del ( struct event * )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_del`](../net.lm2#L15177):**
+**Форма вызова [`event_del`](../net.lm2#L15176):**
 
 ```lm2
 net.event\libevent\del(input_arg1)
@@ -9046,7 +9046,7 @@ function event_del() отменит событие в argument ev.  Если с�
 
 **Реализация C:** [event.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2801)
 
-Источник: [event.h:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1247) · [LMX adapter: net.lm2:15170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15170) · [event.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1259) · [LMX adapter: net.lm2:15170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15170) · [event.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2801)
+Источник: [event.h:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1247) · [LMX adapter: net.lm2:15169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15169) · [event.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1259) · [LMX adapter: net.lm2:15169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15169) · [event.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2801)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9070,7 +9070,7 @@ EVENT2_EXPORT_SYMBOL int event_del_block ( struct event * ev )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_del_block`](../net.lm2#L15204):**
+**Форма вызова [`event_del_block`](../net.lm2#L15203):**
 
 ```lm2
 net.event\libevent\del_block(input_ev)
@@ -9078,7 +9078,7 @@ net.event\libevent\del_block(input_ev)
 
 **Реализация C:** [event.c:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2807)
 
-Источник: [event.h:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1268) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15197) · [event.h:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1274) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15197)
+Источник: [event.h:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1268) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15196) · [event.h:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1274) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15196)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9102,7 +9102,7 @@ EVENT2_EXPORT_SYMBOL int event_del_noblock ( struct event * ev )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_del_noblock`](../net.lm2#L15211):**
+**Форма вызова [`event_del_noblock`](../net.lm2#L15210):**
 
 ```lm2
 net.event\libevent\del_noblock(input_ev)
@@ -9110,7 +9110,7 @@ net.event\libevent\del_noblock(input_ev)
 
 **Реализация C:** [event.c:2813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2813)
 
-Источник: [event.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1261) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15197) · [event.h:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1267) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15197)
+Источник: [event.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1261) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15196) · [event.h:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1267) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15196)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9132,7 +9132,7 @@ EVENT2_EXPORT_SYMBOL int event_dispatch ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_dispatch`](../net.lm2#L14205):**
+**Форма вызова [`event_dispatch`](../net.lm2#L14204):**
 
 ```lm2
 net.event\libevent\dispatch()
@@ -9153,7 +9153,7 @@ net.event\libevent\dispatch()
 
 **Реализация C:** [event.c:1823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1823)
 
-Источник: [event.c:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1818) · [event_compat.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-77) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199) · [event_compat.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-89) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199)
+Источник: [event.c:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1818) · [event_compat.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-77) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198) · [event_compat.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-89) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9175,7 +9175,7 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_logging ( ev_uint32_t which )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_enable_debug_logging`](../net.lm2#L10034):**
+**Форма вызова [`event_enable_debug_logging`](../net.lm2#L10033):**
 
 ```lm2
 net.event\libevent\enable_debug_logging(input_which)
@@ -9192,7 +9192,7 @@ net.event\libevent\enable_debug_logging(input_which)
 
 **Реализация C:** [log.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=ru#line-76)
 
-Источник: [event.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-760) · [LMX adapter: net.lm2:10027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10027) · [event.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-775) · [LMX adapter: net.lm2:10027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10027)
+Источник: [event.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-760) · [LMX adapter: net.lm2:10026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10026) · [event.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-775) · [LMX adapter: net.lm2:10026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10026)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9212,7 +9212,7 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_mode ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_enable_debug_mode`](../net.lm2#L14360):**
+**Форма вызова [`event_enable_debug_mode`](../net.lm2#L14359):**
 
 ```lm2
 net.event\libevent\enable_debug_mode()
@@ -9232,7 +9232,7 @@ net.event\libevent\enable_debug_mode()
 
 **Реализация C:** [event.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-570)
 
-Источник: [event.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-301) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353) · [event.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-322) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353)
+Источник: [event.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-301) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352) · [event.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-322) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9256,7 +9256,7 @@ EVENT2_EXPORT_SYMBOL int event_finalize ( unsigned , struct event * , event_fina
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_finalize`](../net.lm2#L14152):**
+**Форма вызова [`event_finalize`](../net.lm2#L14151):**
 
 ```lm2
 net.event\libevent\finalize(input_arg1 input_arg2 input_arg3)
@@ -9264,7 +9264,7 @@ net.event\libevent\finalize(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [event.c:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2291)
 
-Источник: [event.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1179) · [LMX adapter: net.lm2:14143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14143) · [event.c:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2291)
+Источник: [event.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1179) · [LMX adapter: net.lm2:14142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14142) · [event.c:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2291)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9286,7 +9286,7 @@ EVENT2_EXPORT_SYMBOL void event_free ( struct event * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_free`](../net.lm2#L15193):**
+**Форма вызова [`event_free`](../net.lm2#L15192):**
 
 ```lm2
 net.event\libevent\free(input_arg1)
@@ -9301,7 +9301,7 @@ net.event\libevent\free(input_arg1)
 
 **Реализация C:** [event.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2237)
 
-Источник: [event.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1134) · [LMX adapter: net.lm2:15181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15181) · [event.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1141) · [LMX adapter: net.lm2:15181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15181) · [event.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2237)
+Источник: [event.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1134) · [LMX adapter: net.lm2:15180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15180) · [event.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1141) · [LMX adapter: net.lm2:15180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15180) · [event.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2237)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9325,7 +9325,7 @@ EVENT2_EXPORT_SYMBOL int event_free_finalize ( unsigned , struct event * , event
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_free_finalize`](../net.lm2#L14159):**
+**Форма вызова [`event_free_finalize`](../net.lm2#L14158):**
 
 ```lm2
 net.event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
@@ -9333,7 +9333,7 @@ net.event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [event.c:2297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2297)
 
-Источник: [event.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1181) · [LMX adapter: net.lm2:14143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14143) · [event.c:2297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2297)
+Источник: [event.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1181) · [LMX adapter: net.lm2:14142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14142) · [event.c:2297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2297)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9360,7 +9360,7 @@ EVENT2_EXPORT_SYMBOL void event_get_assignment ( const struct event * event , st
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_get_assignment`](../net.lm2#L10767):**
+**Форма вызова [`event_get_assignment`](../net.lm2#L10766):**
 
 ```lm2
 net.event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
@@ -9375,7 +9375,7 @@ net.event\libevent\get_assignment(input_event input_base_out input_fd_out input_
 
 **Реализация C:** [event.c:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2433)
 
-Источник: [event.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1379) · [LMX adapter: net.lm2:10751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10751) · [event.h:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1387) · [LMX adapter: net.lm2:10751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10751)
+Источник: [event.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1379) · [LMX adapter: net.lm2:10750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10750) · [event.h:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1387) · [LMX adapter: net.lm2:10750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10750)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9399,7 +9399,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_get_base ( const struct event * e
 
 **Нативный результат:** `struct event_base *`.
 
-**Форма вызова [`event_get_base`](../net.lm2#L14512):**
+**Форма вызова [`event_get_base`](../net.lm2#L14511):**
 
 ```lm2
 net.event\libevent\get_base(input_ev)
@@ -9407,7 +9407,7 @@ net.event\libevent\get_base(input_ev)
 
 **Реализация C:** [event.c:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2463)
 
-Источник: [event.h:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1348) · [LMX adapter: net.lm2:14506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14506) · [event.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1352) · [LMX adapter: net.lm2:14506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14506)
+Источник: [event.h:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1348) · [LMX adapter: net.lm2:14505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14505) · [event.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1352) · [LMX adapter: net.lm2:14505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14505)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9431,7 +9431,7 @@ EVENT2_EXPORT_SYMBOL event_callback_fn event_get_callback ( const struct event *
 
 **Нативный результат:** `event_callback_fn`.
 
-**Форма вызова [`event_get_callback`](../net.lm2#L14465):**
+**Форма вызова [`event_get_callback`](../net.lm2#L14464):**
 
 ```lm2
 net.event\libevent\get_callback(input_ev)
@@ -9439,7 +9439,7 @@ net.event\libevent\get_callback(input_ev)
 
 **Реализация C:** [event.c:2477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2477)
 
-Источник: [event.h:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1360) · [LMX adapter: net.lm2:14459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14459) · [event.h:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1364) · [LMX adapter: net.lm2:14459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14459)
+Источник: [event.h:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1360) · [LMX adapter: net.lm2:14458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14458) · [event.h:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1364) · [LMX adapter: net.lm2:14458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14458)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9463,7 +9463,7 @@ EVENT2_EXPORT_SYMBOL void * event_get_callback_arg ( const struct event * ev )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`event_get_callback_arg`](../net.lm2#L14502):**
+**Форма вызова [`event_get_callback_arg`](../net.lm2#L14501):**
 
 ```lm2
 net.event\libevent\get_callback_arg(input_ev)
@@ -9471,7 +9471,7 @@ net.event\libevent\get_callback_arg(input_ev)
 
 **Реализация C:** [event.c:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2484)
 
-Источник: [event.h:1366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1366) · [LMX adapter: net.lm2:14496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14496) · [event.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1370) · [LMX adapter: net.lm2:14496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14496)
+Источник: [event.h:1366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1366) · [LMX adapter: net.lm2:14495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14495) · [event.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1370) · [LMX adapter: net.lm2:14495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14495)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9495,7 +9495,7 @@ EVENT2_EXPORT_SYMBOL short event_get_events ( const struct event * ev )
 
 **Нативный результат:** `short`.
 
-**Форма вызова [`event_get_events`](../net.lm2#L14522):**
+**Форма вызова [`event_get_events`](../net.lm2#L14521):**
 
 ```lm2
 net.event\libevent\get_events(input_ev)
@@ -9503,7 +9503,7 @@ net.event\libevent\get_events(input_ev)
 
 **Реализация C:** [event.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2470)
 
-Источник: [event.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1354) · [LMX adapter: net.lm2:14516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14516) · [event.h:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1358) · [LMX adapter: net.lm2:14516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14516)
+Источник: [event.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1354) · [LMX adapter: net.lm2:14515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14515) · [event.h:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1358) · [LMX adapter: net.lm2:14515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14515)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9527,7 +9527,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t event_get_fd ( const struct event * ev )
 
 **Нативный результат:** `evutil_socket_t`.
 
-**Форма вызова [`event_get_fd`](../net.lm2#L14475):**
+**Форма вызова [`event_get_fd`](../net.lm2#L14474):**
 
 ```lm2
 net.event\libevent\get_fd(input_ev)
@@ -9535,7 +9535,7 @@ net.event\libevent\get_fd(input_ev)
 
 **Реализация C:** [event.c:2456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2456)
 
-Источник: [event.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1341) · [LMX adapter: net.lm2:14469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14469) · [event.h:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1346) · [LMX adapter: net.lm2:14469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14469)
+Источник: [event.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1341) · [LMX adapter: net.lm2:14468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14468) · [event.h:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1346) · [LMX adapter: net.lm2:14468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14468)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9557,7 +9557,7 @@ EVENT2_EXPORT_SYMBOL const char * event_get_method ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`event_get_method`](../net.lm2#L14169):**
+**Форма вызова [`event_get_method`](../net.lm2#L14168):**
 
 ```lm2
 net.event\libevent\get_method()
@@ -9576,7 +9576,7 @@ thread-safe интерфейс не требуется — информация 
 
 **Реализация C:** [event.c:3487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3487)
 
-Источник: [event.c:3481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3481) · [event_compat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-151) · [LMX adapter: net.lm2:14163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14163) · [event_compat.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-161) · [LMX adapter: net.lm2:14163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14163)
+Источник: [event.c:3481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3481) · [event_compat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-151) · [LMX adapter: net.lm2:14162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14162) · [event_compat.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-161) · [LMX adapter: net.lm2:14162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14162)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9600,7 +9600,7 @@ EVENT2_EXPORT_SYMBOL int event_get_priority ( const struct event * ev )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_get_priority`](../net.lm2#L14485):**
+**Форма вызова [`event_get_priority`](../net.lm2#L14484):**
 
 ```lm2
 net.event\libevent\get_priority(input_ev)
@@ -9615,7 +9615,7 @@ net.event\libevent\get_priority(input_ev)
 
 **Реализация C:** [event.c:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2491)
 
-Источник: [event.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1372) · [LMX adapter: net.lm2:14479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14479) · [event.h:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1377) · [LMX adapter: net.lm2:14479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14479)
+Источник: [event.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1372) · [LMX adapter: net.lm2:14478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14478) · [event.h:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1377) · [LMX adapter: net.lm2:14478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14478)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9637,7 +9637,7 @@ EVENT2_EXPORT_SYMBOL size_t event_get_struct_event_size ( void )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`event_get_struct_event_size`](../net.lm2#L14350):**
+**Форма вызова [`event_get_struct_event_size`](../net.lm2#L14349):**
 
 ```lm2
 net.event\libevent\get_struct_event_size()
@@ -9655,7 +9655,7 @@ net.event\libevent\get_struct_event_size()
 
 **Реализация C:** [event.c:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2450)
 
-Источник: [event.h:1391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1391) · [LMX adapter: net.lm2:14344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14344) · [event.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1405) · [LMX adapter: net.lm2:14344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14344)
+Источник: [event.h:1391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1391) · [LMX adapter: net.lm2:14343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14343) · [event.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1405) · [LMX adapter: net.lm2:14343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14343)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9678,7 +9678,7 @@ EVENT2_EXPORT_SYMBOL const char * * event_get_supported_methods ( void )
 **Результат:** array с pointer на имена method поддержки.
 Конец array обозначается pointer NULL.  При возникновении ошибки возвращается NULL.
 
-**Форма вызова [`event_get_supported_methods`](../net.lm2#L14187):**
+**Форма вызова [`event_get_supported_methods`](../net.lm2#L14186):**
 
 ```lm2
 net.event\libevent\get_supported_methods()
@@ -9693,7 +9693,7 @@ net.event\libevent\get_supported_methods()
 
 **Реализация C:** [event.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1104)
 
-Источник: [event.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-384) · [LMX adapter: net.lm2:14179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14179) · [event.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-397) · [LMX adapter: net.lm2:14179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14179)
+Источник: [event.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-384) · [LMX adapter: net.lm2:14178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14178) · [event.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-397) · [LMX adapter: net.lm2:14178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14178)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9715,7 +9715,7 @@ EVENT2_EXPORT_SYMBOL const char * event_get_version ( void )
 
 **Результат:** string, содержащая номер версии Libevent
 
-**Форма вызова [`event_get_version`](../net.lm2#L14176):**
+**Форма вызова [`event_get_version`](../net.lm2#L14175):**
 
 ```lm2
 net.event\libevent\get_version()
@@ -9744,7 +9744,7 @@ function для отладки
 
 **Реализация C:** [event.c:3470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3470)
 
-Источник: [event.c:3467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3467) · [event.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1407) · [LMX adapter: net.lm2:14163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14163) · [event.h:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1417) · [LMX adapter: net.lm2:14163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14163)
+Источник: [event.c:3467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3467) · [event.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1407) · [LMX adapter: net.lm2:14162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14162) · [event.h:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1417) · [LMX adapter: net.lm2:14162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14162)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9766,7 +9766,7 @@ EVENT2_EXPORT_SYMBOL ev_uint32_t event_get_version_number ( void )
 
 **Нативный результат:** `ev_uint32_t`.
 
-**Форма вызова [`event_get_version_number`](../net.lm2#L14196):**
+**Форма вызова [`event_get_version_number`](../net.lm2#L14195):**
 
 ```lm2
 net.event\libevent\get_version_number()
@@ -9783,7 +9783,7 @@ net.event\libevent\get_version_number()
 
 **Реализация C:** [event.c:3476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3476)
 
-Источник: [event.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1419) · [LMX adapter: net.lm2:14190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14190) · [event.h:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1431) · [LMX adapter: net.lm2:14190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14190)
+Источник: [event.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1419) · [LMX adapter: net.lm2:14189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14189) · [event.h:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1431) · [LMX adapter: net.lm2:14189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14189)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9808,7 +9808,7 @@ EVENT2_EXPORT_SYMBOL int event_gettime_monotonic ( struct event_base * base , st
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_gettime_monotonic`](../net.lm2#L12950):**
+**Форма вызова [`event_gettime_monotonic`](../net.lm2#L12949):**
 
 ```lm2
 net.event\libevent\gettime_monotonic(input_base input_tp)
@@ -9823,7 +9823,7 @@ net.event\libevent\gettime_monotonic(input_base input_tp)
 
 **Реализация C:** [event.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1090)
 
-Источник: [event.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1088) · [event.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-399) · [LMX adapter: net.lm2:12942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12942) · [event.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-403) · [LMX adapter: net.lm2:12942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12942)
+Источник: [event.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1088) · [event.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-399) · [LMX adapter: net.lm2:12941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12941) · [event.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-403) · [LMX adapter: net.lm2:12941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12941)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9845,7 +9845,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_init ( void )
 
 **Нативный результат:** `struct event_base *`.
 
-**Форма вызова [`event_init`](../net.lm2#L14311):**
+**Форма вызова [`event_init`](../net.lm2#L14310):**
 
 ```lm2
 net.event\libevent\init()
@@ -9865,7 +9865,7 @@ event_base,  и совершенно небезопасна для многоп�
 
 **Реализация C:** [event.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-505)
 
-Источник: [event_compat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-61) · [LMX adapter: net.lm2:14298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14298) · [event_compat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-75) · [LMX adapter: net.lm2:14298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14298)
+Источник: [event_compat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-61) · [LMX adapter: net.lm2:14297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14297) · [event_compat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-75) · [LMX adapter: net.lm2:14297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14297)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9889,7 +9889,7 @@ EVENT2_EXPORT_SYMBOL int event_initialized ( const struct event * ev )
 
 **Результат:** 1, если structure может быть инициализирована, или 0, если она не была инициализирована.
 
-**Форма вызова [`event_initialized`](../net.lm2#L14492):**
+**Форма вызова [`event_initialized`](../net.lm2#L14491):**
 
 ```lm2
 net.event\libevent\initialized(input_ev)
@@ -9906,7 +9906,7 @@ function event_initialized() можно использовать для пров
 
 **Реализация C:** [event.c:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2424)
 
-Источник: [event.h:1318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1318) · [LMX adapter: net.lm2:14479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14479) · [event.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1334) · [LMX adapter: net.lm2:14479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14479)
+Источник: [event.h:1318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1318) · [LMX adapter: net.lm2:14478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14478) · [event.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1334) · [LMX adapter: net.lm2:14478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14478)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9930,7 +9930,7 @@ EVENT2_EXPORT_SYMBOL int event_loop ( int )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_loop`](../net.lm2#L10175):**
+**Форма вызова [`event_loop`](../net.lm2#L10174):**
 
 ```lm2
 net.event\libevent\loop(input_arg1)
@@ -9951,7 +9951,7 @@ net.event\libevent\loop(input_arg1)
 
 **Реализация C:** [event.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1931)
 
-Источник: [event.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1928) · [event_compat.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-91) · [LMX adapter: net.lm2:10169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10169) · [event_compat.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-103) · [LMX adapter: net.lm2:10169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10169) · [event.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1931)
+Источник: [event.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1928) · [event_compat.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-91) · [LMX adapter: net.lm2:10168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10168) · [event_compat.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-103) · [LMX adapter: net.lm2:10168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10168) · [event.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1931)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -9973,7 +9973,7 @@ EVENT2_EXPORT_SYMBOL int event_loopbreak ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_loopbreak`](../net.lm2#L14266):**
+**Форма вызова [`event_loopbreak`](../net.lm2#L14265):**
 
 ```lm2
 net.event\libevent\loopbreak()
@@ -9992,7 +9992,7 @@ net.event\libevent\loopbreak()
 
 **Реализация C:** [event.c:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1865)
 
-Источник: [event_compat.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-122) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199) · [event_compat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-135) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199)
+Источник: [event_compat.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-122) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198) · [event_compat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-135) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10016,7 +10016,7 @@ EVENT2_EXPORT_SYMBOL int event_loopexit ( const struct timeval * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_loopexit`](../net.lm2#L14696):**
+**Форма вызова [`event_loopexit`](../net.lm2#L14695):**
 
 ```lm2
 net.event\libevent\loopexit(input_arg1)
@@ -10035,7 +10035,7 @@ net.event\libevent\loopexit(input_arg1)
 
 **Реализация C:** [event.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1851)
 
-Источник: [event_compat.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-106) · [LMX adapter: net.lm2:14689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14689) · [event_compat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-119) · [LMX adapter: net.lm2:14689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14689) · [event.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1851)
+Источник: [event_compat.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-106) · [LMX adapter: net.lm2:14688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14688) · [event_compat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-119) · [LMX adapter: net.lm2:14688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14688) · [event.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1851)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10063,7 +10063,7 @@ EVENT2_EXPORT_SYMBOL struct event * event_new ( struct event_base * , evutil_soc
 
 **Результат:** вновь выделенное событие структуры, которое позже должно быть освобождено с помощью event_free() или NULL, если произошла ошибка.
 
-**Форма вызова [`event_new`](../net.lm2#L12724):**
+**Форма вызова [`event_new`](../net.lm2#L12723):**
 
 ```lm2
 net.event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -10093,7 +10093,7 @@ EV_READ, EV_WRITE,  или EV_SIGNAL.  Здесь flag EV_TIMEOUT указыва
 
 **Реализация C:** [event.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2222)
 
-Источник: [event.h:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1041) · [LMX adapter: net.lm2:12709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12709) · [event.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1090) · [LMX adapter: net.lm2:12709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12709)
+Источник: [event.h:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1041) · [LMX adapter: net.lm2:12708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12708) · [event.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1090) · [LMX adapter: net.lm2:12708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12708)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10121,7 +10121,7 @@ EVENT2_EXPORT_SYMBOL int event_once ( evutil_socket_t , short , void ( * ) ( evu
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_once`](../net.lm2#L10520):**
+**Форма вызова [`event_once`](../net.lm2#L10519):**
 
 ```lm2
 net.event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -10140,7 +10140,7 @@ net.event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 
 **Реализация C:** [event.c:2056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2056)
 
-Источник: [event.c:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2054) · [event_compat.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-137) · [LMX adapter: net.lm2:10506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10506) · [event_compat.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-147) · [LMX adapter: net.lm2:10506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10506) · [event.c:2056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2056)
+Источник: [event.c:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2054) · [event_compat.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-137) · [LMX adapter: net.lm2:10505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10505) · [event_compat.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-147) · [LMX adapter: net.lm2:10505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10505) · [event.c:2056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2056)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10166,7 +10166,7 @@ EVENT2_EXPORT_SYMBOL int event_pending ( const struct event * ev , short events 
 
 **Результат:** true, если событие ожидает какого-либо события в 'what' (то есть оно было добавлено) или 0, если событие не добавлено.
 
-**Форма вызова [`event_pending`](../net.lm2#L10785):**
+**Форма вызова [`event_pending`](../net.lm2#L10784):**
 
 ```lm2
 net.event\libevent\pending(input_ev input_events input_tv)
@@ -10174,7 +10174,7 @@ net.event\libevent\pending(input_ev input_events input_tv)
 
 **Реализация C:** [event.c:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2389)
 
-Источник: [event.h:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1293) · [LMX adapter: net.lm2:10772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10772) · [event.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1307) · [LMX adapter: net.lm2:10772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10772)
+Источник: [event.h:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1293) · [LMX adapter: net.lm2:10771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10771) · [event.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1307) · [LMX adapter: net.lm2:10771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10771)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10198,7 +10198,7 @@ EVENT2_EXPORT_SYMBOL int event_priority_init ( int )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`event_priority_init`](../net.lm2#L10181):**
+**Форма вызова [`event_priority_init`](../net.lm2#L10180):**
 
 ```lm2
 net.event\libevent\priority_init(input_arg1)
@@ -10215,7 +10215,7 @@ net.event\libevent\priority_init(input_arg1)
 
 **Реализация C:** [event.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1234)
 
-Источник: [event_compat.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-164) · [LMX adapter: net.lm2:10169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10169) · [event_compat.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-174) · [LMX adapter: net.lm2:10169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10169) · [event.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1234)
+Источник: [event_compat.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-164) · [LMX adapter: net.lm2:10168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10168) · [event_compat.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-174) · [LMX adapter: net.lm2:10168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10168) · [event.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1234)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10240,7 +10240,7 @@ EVENT2_EXPORT_SYMBOL int event_priority_set ( struct event * , int )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_priority_set`](../net.lm2#L13106):**
+**Форма вызова [`event_priority_set`](../net.lm2#L13105):**
 
 ```lm2
 net.event\libevent\priority_set(input_arg1 input_arg2)
@@ -10257,7 +10257,7 @@ net.event\libevent\priority_set(input_arg1 input_arg2)
 
 **Реализация C:** [event.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2370)
 
-Источник: [event.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2364) · [event.h:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1481) · [LMX adapter: net.lm2:13097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13097) · [event.h:1490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1490) · [LMX adapter: net.lm2:13097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13097) · [event.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2370)
+Источник: [event.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2364) · [event.h:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1481) · [LMX adapter: net.lm2:13096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13096) · [event.h:1490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1490) · [LMX adapter: net.lm2:13096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13096) · [event.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2370)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10281,7 +10281,7 @@ EVENT2_EXPORT_SYMBOL int event_reinit ( struct event_base * base )
 
 **Результат:** 0 в случае успеха или -1, если некоторые события не удалось добавить повторно.
 
-**Форма вызова [`event_reinit`](../net.lm2#L15298):**
+**Форма вызова [`event_reinit`](../net.lm2#L15297):**
 
 ```lm2
 net.event\libevent\reinit(input_base)
@@ -10300,7 +10300,7 @@ net.event\libevent\reinit(input_base)
 
 **Реализация C:** [event.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-981)
 
-Источник: [event.c:979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-979) · [event.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-346) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15277) · [event.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-357) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15277)
+Источник: [event.c:979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-979) · [event.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-346) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15276) · [event.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-357) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15276)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10324,7 +10324,7 @@ EVENT2_EXPORT_SYMBOL int event_remove_timer ( struct event * ev )
 
 **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-**Форма вызова [`event_remove_timer`](../net.lm2#L15218):**
+**Форма вызова [`event_remove_timer`](../net.lm2#L15217):**
 
 ```lm2
 net.event\libevent\remove_timer(input_ev)
@@ -10350,7 +10350,7 @@ int: status := net.event\libevent\remove_timer(ev), succeeded := status = 0
 
 **Реализация C:** [event.c:2588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2588)
 
-Источник: [event.h:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1235) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15197) · [event.h:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1245) · [LMX adapter: net.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15197)
+Источник: [event.h:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1235) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15196) · [event.h:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1245) · [LMX adapter: net.lm2:15196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15196)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10372,7 +10372,7 @@ EVENT2_EXPORT_SYMBOL void * event_self_cbarg ( void )
 
 **Результат:** значение, которое будет передано в качестве argument callback в event_new() или event_assign().
 
-**Форма вызова [`event_self_cbarg`](../net.lm2#L14276):**
+**Форма вызова [`event_self_cbarg`](../net.lm2#L14275):**
 
 ```lm2
 net.event\libevent\self_cbarg()
@@ -10395,7 +10395,7 @@ struct event *ev = event_new(base, sock,events,callback,%event_self_cbarg());
 
 **Реализация C:** [event.c:2202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2202)
 
-Источник: [event.h:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1016) · [LMX adapter: net.lm2:14269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14269) · [event.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1039) · [LMX adapter: net.lm2:14269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14269)
+Источник: [event.h:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1016) · [LMX adapter: net.lm2:14268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14268) · [event.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1039) · [LMX adapter: net.lm2:14268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14268)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10421,7 +10421,7 @@ EVENT2_EXPORT_SYMBOL void event_set ( struct event * , evutil_socket_t , short ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_set`](../net.lm2#L13092):**
+**Форма вызова [`event_set`](../net.lm2#L13091):**
 
 ```lm2
 net.event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -10437,7 +10437,7 @@ net.event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 
 **Реализация C:** [event.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2193)
 
-Источник: [event_compat.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-176) · [LMX adapter: net.lm2:13079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13079) · [event_compat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-184) · [LMX adapter: net.lm2:13079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13079) · [event.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2193)
+Источник: [event_compat.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-176) · [LMX adapter: net.lm2:13078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13078) · [event_compat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=ru#line-184) · [LMX adapter: net.lm2:13078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13078) · [event.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2193)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10459,7 +10459,7 @@ EVENT2_EXPORT_SYMBOL void event_set_fatal_callback ( event_fatal_cb cb )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_set_fatal_callback`](../net.lm2#L10079):**
+**Форма вызова [`event_set_fatal_callback`](../net.lm2#L10078):**
 
 ```lm2
 net.event\libevent\set_fatal_callback(input_cb)
@@ -10476,7 +10476,7 @@ Libevent (почти) всегда регистрирует сообщение E
 
 **Реализация C:** [log.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=ru#line-84)
 
-Источник: [event.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-742) · [LMX adapter: net.lm2:10074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10074) · [event.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-755) · [LMX adapter: net.lm2:10074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10074)
+Источник: [event.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-742) · [LMX adapter: net.lm2:10073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10073) · [event.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-755) · [LMX adapter: net.lm2:10073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10073)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10498,7 +10498,7 @@ EVENT2_EXPORT_SYMBOL void event_set_log_callback ( event_log_cb cb )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_set_log_callback`](../net.lm2#L10091):**
+**Форма вызова [`event_set_log_callback`](../net.lm2#L10090):**
 
 ```lm2
 net.event\libevent\set_log_callback(input_cb)
@@ -10506,7 +10506,7 @@ net.event\libevent\set_log_callback(input_cb)
 
 **Реализация C:** [log.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=ru#line-213)
 
-Источник: [event.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-722) · [LMX adapter: net.lm2:10084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10084) · [event.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-733) · [LMX adapter: net.lm2:10084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10084)
+Источник: [event.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-722) · [LMX adapter: net.lm2:10083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10083) · [event.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-733) · [LMX adapter: net.lm2:10083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10083)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10530,7 +10530,7 @@ EVENT2_EXPORT_SYMBOL void event_set_mem_functions ( void * ( * malloc_fn ) ( siz
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`event_set_mem_functions`](../net.lm2#L10449):**
+**Форма вызова [`event_set_mem_functions`](../net.lm2#L10448):**
 
 ```lm2
 net.event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
@@ -10550,7 +10550,7 @@ net.event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free
 
 **Реализация C:** [event.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3585)
 
-Источник: [event.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1516) · [LMX adapter: net.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10440) · [event.h:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1539) · [LMX adapter: net.lm2:10440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10440)
+Источник: [event.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1516) · [LMX adapter: net.lm2:10439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10439) · [event.h:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1539) · [LMX adapter: net.lm2:10439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10439)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -10575,7 +10575,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_accept_socket ( struct evhttp * http , evutil_so
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evhttp_accept_socket`](../net.lm2#L13519):**
+**Форма вызова [`evhttp_accept_socket`](../net.lm2#L13518):**
 
 ```lm2
 net.event\libevent\evhttp_accept_socket(input_http input_fd)
@@ -10594,7 +10594,7 @@ net.event\libevent\evhttp_accept_socket(input_http input_fd)
 
 **Реализация C:** [http.c:3750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3750)
 
-Источник: [http.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-117) · [LMX adapter: net.lm2:13510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13510) · [http.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-134) · [LMX adapter: net.lm2:13510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13510)
+Источник: [http.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-117) · [LMX adapter: net.lm2:13509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13509) · [http.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-134) · [LMX adapter: net.lm2:13509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13509)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -10619,7 +10619,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_accept_socket_with_hand
 
 **Результат:** handle socket в случае успеха, NULL в случае неудачи.
 
-**Форма вызова [`evhttp_accept_socket_with_handle`](../net.lm2#L13532):**
+**Форма вызова [`evhttp_accept_socket_with_handle`](../net.lm2#L13531):**
 
 ```lm2
 net.event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
@@ -10636,7 +10636,7 @@ net.event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
 
 **Реализация C:** [http.c:3771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3771)
 
-Источник: [http.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-136) · [LMX adapter: net.lm2:13523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13523) · [http.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-147) · [LMX adapter: net.lm2:13523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13523)
+Источник: [http.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-136) · [LMX adapter: net.lm2:13522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13522) · [http.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-147) · [LMX adapter: net.lm2:13522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13522)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -10662,7 +10662,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_header ( struct evkeyvalq * headers , const 
 
 **Результат:** 0 в случае успеха, -1 в противном случае.
 
-**Форма вызова [`evhttp_add_header`](../net.lm2#L13886):**
+**Форма вызова [`evhttp_add_header`](../net.lm2#L13885):**
 
 ```lm2
 net.event\libevent\evhttp_add_header(input_headers input_key input_value)
@@ -10677,7 +10677,7 @@ net.event\libevent\evhttp_add_header(input_headers input_key input_value)
 
 **Реализация C:** [http.c:2002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2002)
 
-Источник: [http.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-877) · [LMX adapter: net.lm2:13876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13876) · [http.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-887) · [LMX adapter: net.lm2:13876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13876)
+Источник: [http.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-877) · [LMX adapter: net.lm2:13875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13875) · [http.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-887) · [LMX adapter: net.lm2:13875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13875)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -10702,7 +10702,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_server_alias ( struct evhttp * http , const 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_add_server_alias`](../net.lm2#L13355):**
+**Форма вызова [`evhttp_add_server_alias`](../net.lm2#L13354):**
 
 ```lm2
 net.event\libevent\evhttp_add_server_alias(input_http input_alias)
@@ -10717,7 +10717,7 @@ net.event\libevent\evhttp_add_server_alias(input_http input_alias)
 
 **Реализация C:** [http.c:3972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3972)
 
-Источник: [http.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-338) · [LMX adapter: net.lm2:13347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13347) · [http.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-347) · [LMX adapter: net.lm2:13347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13347)
+Источник: [http.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-338) · [LMX adapter: net.lm2:13346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13346) · [http.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-347) · [LMX adapter: net.lm2:13346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13346)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -10743,7 +10743,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_virtual_host ( struct evhttp * http , const 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evhttp_add_virtual_host`](../net.lm2#L13441):**
+**Форма вызова [`evhttp_add_virtual_host`](../net.lm2#L13440):**
 
 ```lm2
 net.event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
@@ -10764,7 +10764,7 @@ net.event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
 
 **Реализация C:** [http.c:3940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3940)
 
-Источник: [http.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-301) · [LMX adapter: net.lm2:13429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13429) · [http.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-324) · [LMX adapter: net.lm2:13429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13429)
+Источник: [http.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-301) · [LMX adapter: net.lm2:13428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13428) · [http.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-324) · [LMX adapter: net.lm2:13428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13428)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -10789,7 +10789,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_listener ( struct 
 
 **Нативный результат:** `struct evhttp_bound_socket *`.
 
-**Форма вызова [`evhttp_bind_listener`](../net.lm2#L13598):**
+**Форма вызова [`evhttp_bind_listener`](../net.lm2#L13597):**
 
 ```lm2
 net.event\libevent\evhttp_bind_listener(input_http input_listener)
@@ -10797,7 +10797,7 @@ net.event\libevent\evhttp_bind_listener(input_http input_listener)
 
 **Реализация C:** [http.c:3794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3794)
 
-Источник: [http.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-149) · [LMX adapter: net.lm2:13589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13589) · [http.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-155) · [LMX adapter: net.lm2:13589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13589)
+Источник: [http.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-149) · [LMX adapter: net.lm2:13588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13588) · [http.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-155) · [LMX adapter: net.lm2:13588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13588)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -10823,7 +10823,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_bind_socket ( struct evhttp * http , const char 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evhttp_bind_socket`](../net.lm2#L13390):**
+**Форма вызова [`evhttp_bind_socket`](../net.lm2#L13389):**
 
 ```lm2
 net.event\libevent\evhttp_bind_socket(input_http input_address input_port)
@@ -10840,7 +10840,7 @@ net.event\libevent\evhttp_bind_socket(input_http input_address input_port)
 
 **Реализация C:** [http.c:3711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3711)
 
-Источник: [http.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-88) · [LMX adapter: net.lm2:13379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13379) · [http.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-101) · [LMX adapter: net.lm2:13379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13379)
+Источник: [http.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-88) · [LMX adapter: net.lm2:13378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13378) · [http.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-101) · [LMX adapter: net.lm2:13378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13378)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -10866,7 +10866,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_socket_with_handle
 
 **Результат:** handle socket в случае успеха, NULL в случае неудачи.
 
-**Форма вызова [`evhttp_bind_socket_with_handle`](../net.lm2#L13405):**
+**Форма вызова [`evhttp_bind_socket_with_handle`](../net.lm2#L13404):**
 
 ```lm2
 net.event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
@@ -10883,7 +10883,7 @@ net.event\libevent\evhttp_bind_socket_with_handle(input_http input_address input
 
 **Реализация C:** [http.c:3721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3721)
 
-Источник: [http.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-103) · [LMX adapter: net.lm2:13394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13394) · [http.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-115) · [LMX adapter: net.lm2:13394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13394)
+Источник: [http.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-103) · [LMX adapter: net.lm2:13393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13393) · [http.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-115) · [LMX adapter: net.lm2:13393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13393)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -10907,7 +10907,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evhttp_bound_socket_get_fd ( struct evhttp_
 
 **Результат:** file descriptor, используемый привязанным socket
 
-**Форма вызова [`evhttp_bound_socket_get_fd`](../net.lm2#L15397):**
+**Форма вызова [`evhttp_bound_socket_get_fd`](../net.lm2#L15396):**
 
 ```lm2
 net.event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
@@ -10922,7 +10922,7 @@ net.event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
 
 **Реализация C:** [http.c:3810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3810)
 
-Источник: [http.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-197) · [LMX adapter: net.lm2:15390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15390) · [http.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-205) · [LMX adapter: net.lm2:15390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15390)
+Источник: [http.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-197) · [LMX adapter: net.lm2:15389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15389) · [http.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-205) · [LMX adapter: net.lm2:15389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15389)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -10946,7 +10946,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evhttp_bound_socket_get_listener ( 
 
 **Нативный результат:** `struct evconnlistener *`.
 
-**Форма вызова [`evhttp_bound_socket_get_listener`](../net.lm2#L15407):**
+**Форма вызова [`evhttp_bound_socket_get_listener`](../net.lm2#L15406):**
 
 ```lm2
 net.event\libevent\evhttp_bound_socket_get_listener(input_bound)
@@ -10954,7 +10954,7 @@ net.event\libevent\evhttp_bound_socket_get_listener(input_bound)
 
 **Реализация C:** [http.c:3816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3816)
 
-Источник: [http.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-157) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15401) · [http.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-161) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15401)
+Источник: [http.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-157) · [LMX adapter: net.lm2:15400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15400) · [http.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-161) · [LMX adapter: net.lm2:15400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15400)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -10976,7 +10976,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_cancel_request ( struct evhttp_request * req )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_cancel_request`](../net.lm2#L15539):**
+**Форма вызова [`evhttp_cancel_request`](../net.lm2#L15538):**
 
 ```lm2
 net.event\libevent\evhttp_cancel_request(input_req)
@@ -10993,7 +10993,7 @@ net.event\libevent\evhttp_cancel_request(input_req)
 
 **Реализация C:** [http.c:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2870)
 
-Источник: [http.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-796) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15534) · [http.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-810) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15534)
+Источник: [http.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-796) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15533) · [http.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-810) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15533)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11015,7 +11015,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_clear_headers ( struct evkeyvalq * headers )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_clear_headers`](../net.lm2#L15577):**
+**Форма вызова [`evhttp_clear_headers`](../net.lm2#L15576):**
 
 ```lm2
 net.event\libevent\evhttp_clear_headers(input_headers)
@@ -11023,7 +11023,7 @@ net.event\libevent\evhttp_clear_headers(input_headers)
 
 **Реализация C:** [http.c:1947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1947)
 
-Источник: [http.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-889) · [LMX adapter: net.lm2:15572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15572) · [http.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-895) · [LMX adapter: net.lm2:15572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15572)
+Источник: [http.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-889) · [LMX adapter: net.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15571) · [http.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-895) · [LMX adapter: net.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15571)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11051,7 +11051,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_buffereve
 
 **Результат:** object evhttp_connection, который можно использовать для выполнения запросов, или NULL в случае ошибки
 
-**Форма вызова [`evhttp_connection_base_bufferevent_new`](../net.lm2#L12923):**
+**Форма вызова [`evhttp_connection_base_bufferevent_new`](../net.lm2#L12922):**
 
 ```lm2
 net.event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
@@ -11059,7 +11059,7 @@ net.event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsba
 
 **Реализация C:** [http.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2545)
 
-Источник: [http.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-507) · [LMX adapter: net.lm2:12904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12904) · [http.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-524) · [LMX adapter: net.lm2:12904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12904)
+Источник: [http.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-507) · [LMX adapter: net.lm2:12903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12903) · [http.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-524) · [LMX adapter: net.lm2:12903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12903)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11086,7 +11086,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_new ( str
 
 **Результат:** object evhttp_connection, который можно использовать для выполнения запросов, или NULL в случае ошибки
 
-**Форма вызова [`evhttp_connection_base_new`](../net.lm2#L12899):**
+**Форма вызова [`evhttp_connection_base_new`](../net.lm2#L12898):**
 
 ```lm2
 net.event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
@@ -11094,7 +11094,7 @@ net.event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_add
 
 **Реализация C:** [http.c:2621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2621)
 
-Источник: [http.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-631) · [LMX adapter: net.lm2:12884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12884) · [http.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-645) · [LMX adapter: net.lm2:12884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12884)
+Источник: [http.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-631) · [LMX adapter: net.lm2:12883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12883) · [http.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-645) · [LMX adapter: net.lm2:12883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12883)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11116,7 +11116,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free ( struct evhttp_connection * ev
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_free`](../net.lm2#L15449):**
+**Форма вызова [`evhttp_connection_free`](../net.lm2#L15448):**
 
 ```lm2
 net.event\libevent\evhttp_connection_free(input_evcon)
@@ -11131,7 +11131,7 @@ net.event\libevent\evhttp_connection_free(input_evcon)
 
 **Реализация C:** [http.c:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1230)
 
-Источник: [http.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1225) · [http.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-712) · [LMX adapter: net.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15444) · [http.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-714) · [LMX adapter: net.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15444)
+Источник: [http.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1225) · [http.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-712) · [LMX adapter: net.lm2:15443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15443) · [http.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-714) · [LMX adapter: net.lm2:15443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15443)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11153,7 +11153,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free_on_completion ( struct evhttp_c
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_free_on_completion`](../net.lm2#L15455):**
+**Форма вызова [`evhttp_connection_free_on_completion`](../net.lm2#L15454):**
 
 ```lm2
 net.event\libevent\evhttp_connection_free_on_completion(input_evcon)
@@ -11168,7 +11168,7 @@ net.event\libevent\evhttp_connection_free_on_completion(input_evcon)
 
 **Реализация C:** [http.c:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1288)
 
-Источник: [http.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-716) · [LMX adapter: net.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15444) · [http.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-722) · [LMX adapter: net.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15444)
+Источник: [http.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-716) · [LMX adapter: net.lm2:15443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15443) · [http.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-722) · [LMX adapter: net.lm2:15443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15443)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11192,7 +11192,7 @@ EVENT2_EXPORT_SYMBOL const struct sockaddr * evhttp_connection_get_addr ( struct
 
 **Результат:** NULL, если getpeername() возвращает неудачный результат или соединение не установлено, в противном случае возвращается pointer на структуру sockaddr_storage.
 
-**Форма вызова [`evhttp_connection_get_addr`](../net.lm2#L15420):**
+**Форма вызова [`evhttp_connection_get_addr`](../net.lm2#L15419):**
 
 ```lm2
 net.event\libevent\evhttp_connection_get_addr(input_evcon)
@@ -11200,7 +11200,7 @@ net.event\libevent\evhttp_connection_get_addr(input_evcon)
 
 **Реализация C:** [http.c:2724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2724)
 
-Источник: [http.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-768) · [LMX adapter: net.lm2:15412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15412) · [http.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-776) · [LMX adapter: net.lm2:15412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15412)
+Источник: [http.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-768) · [LMX adapter: net.lm2:15411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15411) · [http.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-776) · [LMX adapter: net.lm2:15411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15411)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11224,7 +11224,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * evhttp_connection_get_base ( struct evh
 
 **Нативный результат:** `struct event_base *`.
 
-**Форма вызова [`evhttp_connection_get_base`](../net.lm2#L15465):**
+**Форма вызова [`evhttp_connection_get_base`](../net.lm2#L15464):**
 
 ```lm2
 net.event\libevent\evhttp_connection_get_base(input_req)
@@ -11232,7 +11232,7 @@ net.event\libevent\evhttp_connection_get_base(input_req)
 
 **Реализация C:** [http.c:4247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4247)
 
-Источник: [http.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-698) · [LMX adapter: net.lm2:15459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15459) · [http.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-702) · [LMX adapter: net.lm2:15459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15459)
+Источник: [http.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-698) · [LMX adapter: net.lm2:15458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15458) · [http.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-702) · [LMX adapter: net.lm2:15458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15458)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11256,7 +11256,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * evhttp_connection_get_bufferevent ( st
 
 **Нативный результат:** `struct bufferevent *`.
 
-**Форма вызова [`evhttp_connection_get_bufferevent`](../net.lm2#L15430):**
+**Форма вызова [`evhttp_connection_get_bufferevent`](../net.lm2#L15429):**
 
 ```lm2
 net.event\libevent\evhttp_connection_get_bufferevent(input_evcon)
@@ -11264,7 +11264,7 @@ net.event\libevent\evhttp_connection_get_bufferevent(input_evcon)
 
 **Реализация C:** [http.c:2609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2609)
 
-Источник: [http.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-527) · [LMX adapter: net.lm2:15424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15424) · [http.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-531) · [LMX adapter: net.lm2:15424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15424)
+Источник: [http.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-527) · [LMX adapter: net.lm2:15423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15423) · [http.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-531) · [LMX adapter: net.lm2:15423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15423)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11288,7 +11288,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_get_peer`](../net.lm2#L13299):**
+**Форма вызова [`evhttp_connection_get_peer`](../net.lm2#L13298):**
 
 ```lm2
 net.event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
@@ -11296,7 +11296,7 @@ net.event\libevent\evhttp_connection_get_peer(input_evcon input_address input_po
 
 **Реализация C:** [http.c:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2716)
 
-Источник: [http.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-763) · [LMX adapter: net.lm2:13290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13290) · [http.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-765) · [LMX adapter: net.lm2:13290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13290)
+Источник: [http.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-763) · [LMX adapter: net.lm2:13289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13289) · [http.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-765) · [LMX adapter: net.lm2:13289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13289)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11320,7 +11320,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_connection_get_server ( struct evhtt
 
 **Нативный результат:** `struct evhttp *`.
 
-**Форма вызова [`evhttp_connection_get_server`](../net.lm2#L15440):**
+**Форма вызова [`evhttp_connection_get_server`](../net.lm2#L15439):**
 
 ```lm2
 net.event\libevent\evhttp_connection_get_server(input_evcon)
@@ -11328,7 +11328,7 @@ net.event\libevent\evhttp_connection_get_server(input_evcon)
 
 **Реализация C:** [http.c:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2615)
 
-Источник: [http.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-533) · [LMX adapter: net.lm2:15434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15434) · [http.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-537) · [LMX adapter: net.lm2:15434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15434)
+Источник: [http.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-533) · [LMX adapter: net.lm2:15433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15433) · [http.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-537) · [LMX adapter: net.lm2:15433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15433)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11353,7 +11353,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_new ( const ch
 
 **Нативный результат:** `struct evhttp_connection *`.
 
-**Форма вызова [`evhttp_connection_new`](../net.lm2#L10309):**
+**Форма вызова [`evhttp_connection_new`](../net.lm2#L10308):**
 
 ```lm2
 net.event\libevent\evhttp_connection_new(input_address input_port)
@@ -11372,7 +11372,7 @@ net.event\libevent\evhttp_connection_new(input_address input_port)
 
 **Реализация C:** [http.c:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2539)
 
-Источник: [http.c:2528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2528) · [http_compat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-65) · [LMX adapter: net.lm2:10300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10300) · [http_compat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-73) · [LMX adapter: net.lm2:10300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10300)
+Источник: [http.c:2528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2528) · [http_compat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-65) · [LMX adapter: net.lm2:10299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10299) · [http_compat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-73) · [LMX adapter: net.lm2:10299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10299)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11395,7 +11395,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_base ( struct evhttp_connection 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_base`](../net.lm2#L13312):**
+**Форма вызова [`evhttp_connection_set_base`](../net.lm2#L13311):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_base(input_evcon input_base)
@@ -11410,7 +11410,7 @@ net.event\libevent\evhttp_connection_set_base(input_evcon input_base)
 
 **Реализация C:** [http.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2650)
 
-Источник: [http_compat.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-76) · [LMX adapter: net.lm2:13304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13304) · [http_compat.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-83) · [LMX adapter: net.lm2:13304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13304)
+Источник: [http_compat.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-76) · [LMX adapter: net.lm2:13303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13303) · [http_compat.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-83) · [LMX adapter: net.lm2:13303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13303)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11434,7 +11434,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_closecb ( struct evhttp_connecti
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_closecb`](../net.lm2#L13215):**
+**Форма вызова [`evhttp_connection_set_closecb`](../net.lm2#L13214):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
@@ -11442,7 +11442,7 @@ net.event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_ar
 
 **Реализация C:** [http.c:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2708)
 
-Источник: [http.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-758) · [LMX adapter: net.lm2:13206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13206) · [http.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-760) · [LMX adapter: net.lm2:13206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13206) · [http.c:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2708)
+Источник: [http.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-758) · [LMX adapter: net.lm2:13205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13205) · [http.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-760) · [LMX adapter: net.lm2:13205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13205) · [http.c:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2708)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11465,7 +11465,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_family ( struct evhttp_connectio
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_family`](../net.lm2#L13227):**
+**Форма вызова [`evhttp_connection_set_family`](../net.lm2#L13226):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_family(input_evcon input_family)
@@ -11473,7 +11473,7 @@ net.event\libevent\evhttp_connection_set_family(input_evcon input_family)
 
 **Реализация C:** [http.c:2627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2627)
 
-Источник: [http.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-649) · [LMX adapter: net.lm2:13220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13220) · [http.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-653) · [LMX adapter: net.lm2:13220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13220)
+Источник: [http.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-649) · [LMX adapter: net.lm2:13219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13219) · [http.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-653) · [LMX adapter: net.lm2:13219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13219)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11498,7 +11498,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_connection_set_flags ( struct evhttp_connection 
 
 **Результат:** 0 в случае успеха, в противном случае не ноль (например, если flag не поддерживается).
 
-**Форма вызова [`evhttp_connection_set_flags`](../net.lm2#L13240):**
+**Форма вызова [`evhttp_connection_set_flags`](../net.lm2#L13239):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
@@ -11513,7 +11513,7 @@ net.event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
 
 **Реализация C:** [http.c:2633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2633)
 
-Источник: [http.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-666) · [LMX adapter: net.lm2:13231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13231) · [http.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-674) · [LMX adapter: net.lm2:13231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13231)
+Источник: [http.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-666) · [LMX adapter: net.lm2:13230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13230) · [http.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-674) · [LMX adapter: net.lm2:13230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13230)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11536,7 +11536,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_initial_retry_tv`](../net.lm2#L13277):**
+**Форма вызова [`evhttp_connection_set_initial_retry_tv`](../net.lm2#L13276):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
@@ -11544,7 +11544,7 @@ net.event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
 
 **Реализация C:** [http.c:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2689)
 
-Источник: [http.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-745) · [LMX adapter: net.lm2:13267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13267) · [http.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-750) · [LMX adapter: net.lm2:13267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13267)
+Источник: [http.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-745) · [LMX adapter: net.lm2:13266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13266) · [http.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-750) · [LMX adapter: net.lm2:13266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13266)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11567,7 +11567,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_co
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_local_address`](../net.lm2#L13168):**
+**Форма вызова [`evhttp_connection_set_local_address`](../net.lm2#L13167):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
@@ -11575,7 +11575,7 @@ net.event\libevent\evhttp_connection_set_local_address(input_evcon input_address
 
 **Реализация C:** [http.c:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1293)
 
-Источник: [http.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-724) · [LMX adapter: net.lm2:13161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13161) · [http.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-726) · [LMX adapter: net.lm2:13161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13161)
+Источник: [http.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-724) · [LMX adapter: net.lm2:13160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13160) · [http.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-726) · [LMX adapter: net.lm2:13160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13160)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11598,7 +11598,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_port ( struct evhttp_conne
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_local_port`](../net.lm2#L13201):**
+**Форма вызова [`evhttp_connection_set_local_port`](../net.lm2#L13200):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
@@ -11606,7 +11606,7 @@ net.event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
 
 **Реализация C:** [http.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1304)
 
-Источник: [http.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-729) · [LMX adapter: net.lm2:13194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13194) · [http.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-731) · [LMX adapter: net.lm2:13194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13194)
+Источник: [http.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-729) · [LMX adapter: net.lm2:13193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13193) · [http.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-731) · [LMX adapter: net.lm2:13193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13193)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11627,7 +11627,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_body_size ( struct evhttp_co
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_max_body_size`](../net.lm2#L13179):**
+**Форма вызова [`evhttp_connection_set_max_body_size`](../net.lm2#L13178):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
@@ -11635,7 +11635,7 @@ net.event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max
 
 **Реализация C:** [http.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-652)
 
-Источник: [http.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-709) · [LMX adapter: net.lm2:13173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13173)
+Источник: [http.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-709) · [LMX adapter: net.lm2:13172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13172)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11656,7 +11656,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_headers_size ( struct evhttp
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_max_headers_size`](../net.lm2#L13189):**
+**Форма вызова [`evhttp_connection_set_max_headers_size`](../net.lm2#L13188):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
@@ -11664,7 +11664,7 @@ net.event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_
 
 **Реализация C:** [http.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-643)
 
-Источник: [http.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-705) · [LMX adapter: net.lm2:13183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13183)
+Источник: [http.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-705) · [LMX adapter: net.lm2:13182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13182)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11687,7 +11687,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_retries ( struct evhttp_connecti
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_retries`](../net.lm2#L13251):**
+**Форма вызова [`evhttp_connection_set_retries`](../net.lm2#L13250):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
@@ -11695,7 +11695,7 @@ net.event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
 
 **Реализация C:** [http.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2701)
 
-Источник: [http.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-753) · [LMX adapter: net.lm2:13244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13244) · [http.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-755) · [LMX adapter: net.lm2:13244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13244)
+Источник: [http.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-753) · [LMX adapter: net.lm2:13243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13243) · [http.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-755) · [LMX adapter: net.lm2:13243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13243)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11718,7 +11718,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout ( struct evhttp_connecti
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_timeout`](../net.lm2#L13262):**
+**Форма вызова [`evhttp_connection_set_timeout`](../net.lm2#L13261):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
@@ -11726,7 +11726,7 @@ net.event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_se
 
 **Реализация C:** [http.c:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2660)
 
-Источник: [http.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-734) · [LMX adapter: net.lm2:13255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13255) · [http.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-736) · [LMX adapter: net.lm2:13255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13255)
+Источник: [http.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-734) · [LMX adapter: net.lm2:13254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13254) · [http.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-736) · [LMX adapter: net.lm2:13254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13254)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11749,7 +11749,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_conne
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_connection_set_timeout_tv`](../net.lm2#L13285):**
+**Форма вызова [`evhttp_connection_set_timeout_tv`](../net.lm2#L13284):**
 
 ```lm2
 net.event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
@@ -11757,7 +11757,7 @@ net.event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
 
 **Реализация C:** [http.c:2674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2674)
 
-Источник: [http.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-739) · [LMX adapter: net.lm2:13267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13267) · [http.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-742) · [LMX adapter: net.lm2:13267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13267)
+Источник: [http.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-739) · [LMX adapter: net.lm2:13266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13266) · [http.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-742) · [LMX adapter: net.lm2:13266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13266)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11781,7 +11781,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_decode_uri ( const char * uri )
 
 **Результат:** вновь выделенный незакодированный URI или NULL в случае сбоя
 
-**Форма вызова [`evhttp_decode_uri`](../net.lm2#L10012):**
+**Форма вызова [`evhttp_decode_uri`](../net.lm2#L10011):**
 
 ```lm2
 net.event\libevent\evhttp_decode_uri(input_uri)
@@ -11800,7 +11800,7 @@ net.event\libevent\evhttp_decode_uri(input_uri)
 
 **Реализация C:** [http.c:3371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3371)
 
-Источник: [http.c:3369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3369) · [http.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-931) · [LMX adapter: net.lm2:10003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10003) · [http.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-946) · [LMX adapter: net.lm2:10003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10003)
+Источник: [http.c:3369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3369) · [http.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-931) · [LMX adapter: net.lm2:10002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10002) · [http.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-946) · [LMX adapter: net.lm2:10002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10002)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11823,7 +11823,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_del_accept_socket ( struct evhttp * http , stru
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_del_accept_socket`](../net.lm2#L13610):**
+**Форма вызова [`evhttp_del_accept_socket`](../net.lm2#L13609):**
 
 ```lm2
 net.event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
@@ -11845,7 +11845,7 @@ bound_socket является недопустимым pointer после воз
 
 **Реализация C:** [http.c:3822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3822)
 
-Источник: [http.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-177) · [LMX adapter: net.lm2:13603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13603) · [http.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-195) · [LMX adapter: net.lm2:13603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13603)
+Источник: [http.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-177) · [LMX adapter: net.lm2:13602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13602) · [http.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-195) · [LMX adapter: net.lm2:13602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13602)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11870,7 +11870,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_del_cb ( struct evhttp * , const char * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_del_cb`](../net.lm2#L13343):**
+**Форма вызова [`evhttp_del_cb`](../net.lm2#L13342):**
 
 ```lm2
 net.event\libevent\evhttp_del_cb(input_arg1 input_arg2)
@@ -11878,7 +11878,7 @@ net.event\libevent\evhttp_del_cb(input_arg1 input_arg2)
 
 **Реализация C:** [http.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4106)
 
-Источник: [http.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-264) · [LMX adapter: net.lm2:13335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13335) · [http.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-266) · [LMX adapter: net.lm2:13335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13335) · [http.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4106)
+Источник: [http.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-264) · [LMX adapter: net.lm2:13334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13334) · [http.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-266) · [LMX adapter: net.lm2:13334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13334) · [http.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4106)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11902,7 +11902,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_encode_uri ( const char * str )
 
 **Результат:** вновь выделенная string в кодировке URI или NULL в случае сбоя
 
-**Форма вызова [`evhttp_encode_uri`](../net.lm2#L9999):**
+**Форма вызова [`evhttp_encode_uri`](../net.lm2#L9998):**
 
 ```lm2
 net.event\libevent\evhttp_encode_uri(input_str)
@@ -11917,7 +11917,7 @@ net.event\libevent\evhttp_encode_uri(input_str)
 
 **Реализация C:** [http.c:3326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3326)
 
-Источник: [http.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-900) · [LMX adapter: net.lm2:9990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9990) · [http.h:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-912) · [LMX adapter: net.lm2:9990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9990)
+Источник: [http.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-900) · [LMX adapter: net.lm2:9989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9989) · [http.h:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-912) · [LMX adapter: net.lm2:9989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9989)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11942,7 +11942,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_find_header ( const struct evkeyvalq * 
 
 **Результат:** pointer на значение заголовка или NULL, если заголовок не найден.
 
-**Форма вызова [`evhttp_find_header`](../net.lm2#L10799):**
+**Форма вызова [`evhttp_find_header`](../net.lm2#L10798):**
 
 ```lm2
 net.event\libevent\evhttp_find_header(input_headers input_key)
@@ -11957,7 +11957,7 @@ net.event\libevent\evhttp_find_header(input_headers input_key)
 
 **Реализация C:** [http.c:1908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1908)
 
-Источник: [http.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-853) · [LMX adapter: net.lm2:10790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10790) · [http.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-863) · [LMX adapter: net.lm2:10790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10790)
+Источник: [http.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-853) · [LMX adapter: net.lm2:10789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10789) · [http.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-863) · [LMX adapter: net.lm2:10789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10789)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -11981,7 +11981,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_foreach_bound_socket ( struct evhttp * http , e
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_foreach_bound_socket`](../net.lm2#L13584):**
+**Форма вызова [`evhttp_foreach_bound_socket`](../net.lm2#L13583):**
 
 ```lm2
 net.event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
@@ -11989,7 +11989,7 @@ net.event\libevent\evhttp_foreach_bound_socket(input_http input_function input_a
 
 **Реализация C:** [http.c:3760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3760)
 
-Источник: [http.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-164) · [LMX adapter: net.lm2:13574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13574) · [http.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-175) · [LMX adapter: net.lm2:13574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13574)
+Источник: [http.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-164) · [LMX adapter: net.lm2:13573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13573) · [http.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-175) · [LMX adapter: net.lm2:13573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13573)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12011,7 +12011,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_free ( struct evhttp * http )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_free`](../net.lm2#L15362):**
+**Форма вызова [`evhttp_free`](../net.lm2#L15361):**
 
 ```lm2
 net.event\libevent\evhttp_free(input_http)
@@ -12028,7 +12028,7 @@ net.event\libevent\evhttp_free(input_http)
 
 **Реализация C:** [http.c:3893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3893)
 
-Источник: [http.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-207) · [LMX adapter: net.lm2:15357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15357) · [http.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-216) · [LMX adapter: net.lm2:15357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15357)
+Источник: [http.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-207) · [LMX adapter: net.lm2:15356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15356) · [http.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-216) · [LMX adapter: net.lm2:15356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15356)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12052,7 +12052,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_htmlescape ( const char * html )
 
 **Результат:** экранированная string HTML или NULL в случае ошибки
 
-**Форма вызова [`evhttp_htmlescape`](../net.lm2#L9953):**
+**Форма вызова [`evhttp_htmlescape`](../net.lm2#L9952):**
 
 ```lm2
 net.event\libevent\evhttp_htmlescape(input_html)
@@ -12073,7 +12073,7 @@ net.event\libevent\evhttp_htmlescape(input_html)
 
 **Реализация C:** [http.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-270)
 
-Источник: [http.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-262) · [http.h:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1009) · [LMX adapter: net.lm2:9946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9946) · [http.h:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1021) · [LMX adapter: net.lm2:9946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9946)
+Источник: [http.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-262) · [http.h:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1009) · [LMX adapter: net.lm2:9945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9945) · [http.h:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1021) · [LMX adapter: net.lm2:9945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9945)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12100,7 +12100,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_make_request ( struct evhttp_connection * evcon 
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evhttp_make_request`](../net.lm2#L13330):**
+**Форма вызова [`evhttp_make_request`](../net.lm2#L13329):**
 
 ```lm2
 net.event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
@@ -12120,7 +12120,7 @@ net.event\libevent\evhttp_make_request(input_evcon input_req input_type input_ur
 
 **Реализация C:** [http.c:2814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2814)
 
-Источник: [http.c:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2807) · [http.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-778) · [LMX adapter: net.lm2:13317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13317) · [http.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-792) · [LMX adapter: net.lm2:13317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13317)
+Источник: [http.c:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2807) · [http.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-778) · [LMX adapter: net.lm2:13316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13316) · [http.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-792) · [LMX adapter: net.lm2:13316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13316)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12144,7 +12144,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_new ( struct event_base * base )
 
 **Результат:** pointer на вновь инициализированную structure сервера evhttp или NULL в случае ошибки
 
-**Форма вызова [`evhttp_new`](../net.lm2#L15319):**
+**Форма вызова [`evhttp_new`](../net.lm2#L15318):**
 
 ```lm2
 net.event\libevent\evhttp_new(input_base)
@@ -12159,7 +12159,7 @@ net.event\libevent\evhttp_new(input_base)
 
 **Реализация C:** [http.c:3860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3860)
 
-Источник: [http.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-77) · [LMX adapter: net.lm2:15312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15312) · [http.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-86) · [LMX adapter: net.lm2:15312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15312)
+Источник: [http.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-77) · [LMX adapter: net.lm2:15311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15311) · [http.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-86) · [LMX adapter: net.lm2:15311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15311)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12184,7 +12184,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_parse_query ( const char * uri , struct evkeyval
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evhttp_parse_query`](../net.lm2#L10382):**
+**Форма вызова [`evhttp_parse_query`](../net.lm2#L10381):**
 
 ```lm2
 net.event\libevent\evhttp_parse_query(input_uri input_headers)
@@ -12207,7 +12207,7 @@ http://foo.com/?q=test&s=some+thing
 
 **Реализация C:** [http.c:3486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3486)
 
-Источник: [http.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-967) · [LMX adapter: net.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10373) · [http.h:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-987) · [LMX adapter: net.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10373)
+Источник: [http.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-967) · [LMX adapter: net.lm2:10372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10372) · [http.h:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-987) · [LMX adapter: net.lm2:10372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10372)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12232,7 +12232,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_parse_query_str ( const char * uri , struct evke
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evhttp_parse_query_str`](../net.lm2#L10390):**
+**Форма вызова [`evhttp_parse_query_str`](../net.lm2#L10389):**
 
 ```lm2
 net.event\libevent\evhttp_parse_query_str(input_uri input_headers)
@@ -12253,7 +12253,7 @@ q=тест&s=что-то+вещь
 
 **Реализация C:** [http.c:3491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3491)
 
-Источник: [http.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-989) · [LMX adapter: net.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10373) · [http.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1007) · [LMX adapter: net.lm2:10373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10373)
+Источник: [http.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-989) · [LMX adapter: net.lm2:10372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10372) · [http.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1007) · [LMX adapter: net.lm2:10372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10372)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12278,7 +12278,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_header ( struct evkeyvalq * headers , con
 
 **Результат:** 0, если заголовок был удален, -1 в противном случае.
 
-**Форма вызова [`evhttp_remove_header`](../net.lm2#L13871):**
+**Форма вызова [`evhttp_remove_header`](../net.lm2#L13870):**
 
 ```lm2
 net.event\libevent\evhttp_remove_header(input_headers input_key)
@@ -12296,7 +12296,7 @@ net.event\libevent\evhttp_remove_header(input_headers input_key)
 
 **Реализация C:** [http.c:1967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1967)
 
-Источник: [http.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1961) · [http.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-866) · [LMX adapter: net.lm2:13862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13862) · [http.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-875) · [LMX adapter: net.lm2:13862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13862)
+Источник: [http.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1961) · [http.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-866) · [LMX adapter: net.lm2:13861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13861) · [http.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-875) · [LMX adapter: net.lm2:13861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13861)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12321,7 +12321,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_server_alias ( struct evhttp * http , con
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_remove_server_alias`](../net.lm2#L13362):**
+**Форма вызова [`evhttp_remove_server_alias`](../net.lm2#L13361):**
 
 ```lm2
 net.event\libevent\evhttp_remove_server_alias(input_http input_alias)
@@ -12336,7 +12336,7 @@ net.event\libevent\evhttp_remove_server_alias(input_http input_alias)
 
 **Реализация C:** [http.c:3992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3992)
 
-Источник: [http.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-349) · [LMX adapter: net.lm2:13347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13347) · [http.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-357) · [LMX adapter: net.lm2:13347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13347)
+Источник: [http.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-349) · [LMX adapter: net.lm2:13346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13346) · [http.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-357) · [LMX adapter: net.lm2:13346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13346)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12361,7 +12361,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_virtual_host ( struct evhttp * http , str
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evhttp_remove_virtual_host`](../net.lm2#L15374):**
+**Форма вызова [`evhttp_remove_virtual_host`](../net.lm2#L15373):**
 
 ```lm2
 net.event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
@@ -12376,7 +12376,7 @@ net.event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
 
 **Реализация C:** [http.c:3958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3958)
 
-Источник: [http.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-327) · [LMX adapter: net.lm2:15366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15366) · [http.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-336) · [LMX adapter: net.lm2:15366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15366)
+Источник: [http.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-327) · [LMX adapter: net.lm2:15365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15365) · [http.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-336) · [LMX adapter: net.lm2:15365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15365)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12398,7 +12398,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_free ( struct evhttp_request * req )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_free`](../net.lm2#L15545):**
+**Форма вызова [`evhttp_request_free`](../net.lm2#L15544):**
 
 ```lm2
 net.event\libevent\evhttp_request_free(input_req)
@@ -12406,7 +12406,7 @@ net.event\libevent\evhttp_request_free(input_req)
 
 **Реализация C:** [http.c:4195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4195)
 
-Источник: [http.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-627) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15534) · [http.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-629) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15534)
+Источник: [http.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-627) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15533) · [http.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-629) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15533)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12430,7 +12430,7 @@ EVENT2_EXPORT_SYMBOL enum evhttp_cmd_type evhttp_request_get_command ( const str
 
 **Нативный результат:** `enum evhttp_cmd_type`.
 
-**Форма вызова [`evhttp_request_get_command`](../net.lm2#L14585):**
+**Форма вызова [`evhttp_request_get_command`](../net.lm2#L14584):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_command(input_req)
@@ -12438,7 +12438,7 @@ net.event\libevent\evhttp_request_get_command(input_req)
 
 **Реализация C:** [http.c:4339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4339)
 
-Источник: [http.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-823) · [LMX adapter: net.lm2:14579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14579) · [http.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-825) · [LMX adapter: net.lm2:14579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14579)
+Источник: [http.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-823) · [LMX adapter: net.lm2:14578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14578) · [http.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-825) · [LMX adapter: net.lm2:14578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14578)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12462,7 +12462,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_request_get_connection ( 
 
 **Нативный результат:** `struct evhttp_connection *`.
 
-**Форма вызова [`evhttp_request_get_connection`](../net.lm2#L15514):**
+**Форма вызова [`evhttp_request_get_connection`](../net.lm2#L15513):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_connection(input_req)
@@ -12477,7 +12477,7 @@ net.event\libevent\evhttp_request_get_connection(input_req)
 
 **Реализация C:** [http.c:4241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4241)
 
-Источник: [http.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-689) · [LMX adapter: net.lm2:15508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15508) · [http.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-696) · [LMX adapter: net.lm2:15508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15508)
+Источник: [http.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-689) · [LMX adapter: net.lm2:15507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15507) · [http.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-696) · [LMX adapter: net.lm2:15507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15507)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12501,7 +12501,7 @@ EVENT2_EXPORT_SYMBOL const struct evhttp_uri * evhttp_request_get_evhttp_uri ( c
 
 **Нативный результат:** `const struct evhttp_uri *`.
 
-**Форма вызова [`evhttp_request_get_evhttp_uri`](../net.lm2#L14604):**
+**Форма вызова [`evhttp_request_get_evhttp_uri`](../net.lm2#L14603):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_evhttp_uri(input_req)
@@ -12509,7 +12509,7 @@ net.event\libevent\evhttp_request_get_evhttp_uri(input_req)
 
 **Реализация C:** [http.c:4293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4293)
 
-Источник: [http.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-820) · [LMX adapter: net.lm2:14598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14598) · [http.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-822) · [LMX adapter: net.lm2:14598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14598)
+Источник: [http.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-820) · [LMX adapter: net.lm2:14597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14597) · [http.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-822) · [LMX adapter: net.lm2:14597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14597)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12533,7 +12533,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_host ( struct evhttp_reques
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_request_get_host`](../net.lm2#L15478):**
+**Форма вызова [`evhttp_request_get_host`](../net.lm2#L15477):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_host(input_req)
@@ -12541,7 +12541,7 @@ net.event\libevent\evhttp_request_get_host(input_req)
 
 **Реализация C:** [http.c:4301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4301)
 
-Источник: [http.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-844) · [LMX adapter: net.lm2:15470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15470) · [http.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-849) · [LMX adapter: net.lm2:15470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15470)
+Источник: [http.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-844) · [LMX adapter: net.lm2:15469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15469) · [http.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-849) · [LMX adapter: net.lm2:15469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15469)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12565,7 +12565,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_input_buffer ( struct 
 
 **Нативный результат:** `struct evbuffer *`.
 
-**Форма вызова [`evhttp_request_get_input_buffer`](../net.lm2#L15498):**
+**Форма вызова [`evhttp_request_get_input_buffer`](../net.lm2#L15497):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_input_buffer(input_req)
@@ -12573,7 +12573,7 @@ net.event\libevent\evhttp_request_get_input_buffer(input_req)
 
 **Реализация C:** [http.c:4368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4368)
 
-Источник: [http.c:4367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4367) · [http.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-838) · [LMX adapter: net.lm2:15492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15492) · [http.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-840) · [LMX adapter: net.lm2:15492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15492)
+Источник: [http.c:4367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4367) · [http.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-838) · [LMX adapter: net.lm2:15491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15491) · [http.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-840) · [LMX adapter: net.lm2:15491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15491)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12597,7 +12597,7 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_input_headers ( struc
 
 **Нативный результат:** `struct evkeyvalq *`.
 
-**Форма вызова [`evhttp_request_get_input_headers`](../net.lm2#L15524):**
+**Форма вызова [`evhttp_request_get_input_headers`](../net.lm2#L15523):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_input_headers(input_req)
@@ -12605,7 +12605,7 @@ net.event\libevent\evhttp_request_get_input_headers(input_req)
 
 **Реализация C:** [http.c:4356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4356)
 
-Источник: [http.c:4355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4355) · [http.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-832) · [LMX adapter: net.lm2:15518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15518) · [http.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-834) · [LMX adapter: net.lm2:15518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15518)
+Источник: [http.c:4355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4355) · [http.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-832) · [LMX adapter: net.lm2:15517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15517) · [http.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-834) · [LMX adapter: net.lm2:15517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15517)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12629,7 +12629,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_output_buffer ( struct
 
 **Нативный результат:** `struct evbuffer *`.
 
-**Форма вызова [`evhttp_request_get_output_buffer`](../net.lm2#L15504):**
+**Форма вызова [`evhttp_request_get_output_buffer`](../net.lm2#L15503):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_output_buffer(input_req)
@@ -12637,7 +12637,7 @@ net.event\libevent\evhttp_request_get_output_buffer(input_req)
 
 **Реализация C:** [http.c:4374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4374)
 
-Источник: [http.c:4373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4373) · [http.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-841) · [LMX adapter: net.lm2:15492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15492) · [http.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-843) · [LMX adapter: net.lm2:15492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15492)
+Источник: [http.c:4373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4373) · [http.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-841) · [LMX adapter: net.lm2:15491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15491) · [http.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-843) · [LMX adapter: net.lm2:15491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15491)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12661,7 +12661,7 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_output_headers ( stru
 
 **Нативный результат:** `struct evkeyvalq *`.
 
-**Форма вызова [`evhttp_request_get_output_headers`](../net.lm2#L15530):**
+**Форма вызова [`evhttp_request_get_output_headers`](../net.lm2#L15529):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_output_headers(input_req)
@@ -12669,7 +12669,7 @@ net.event\libevent\evhttp_request_get_output_headers(input_req)
 
 **Реализация C:** [http.c:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4362)
 
-Источник: [http.c:4361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4361) · [http.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-835) · [LMX adapter: net.lm2:15518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15518) · [http.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-837) · [LMX adapter: net.lm2:15518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15518)
+Источник: [http.c:4361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4361) · [http.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-835) · [LMX adapter: net.lm2:15517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15517) · [http.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-837) · [LMX adapter: net.lm2:15517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15517)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12691,7 +12691,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_get_response_code ( const struct evhttp_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_request_get_response_code`](../net.lm2#L14594):**
+**Форма вызова [`evhttp_request_get_response_code`](../net.lm2#L14593):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_response_code(input_req)
@@ -12699,7 +12699,7 @@ net.event\libevent\evhttp_request_get_response_code(input_req)
 
 **Реализация C:** [http.c:4344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4344)
 
-Источник: [http.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-828) · [LMX adapter: net.lm2:14589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14589)
+Источник: [http.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-828) · [LMX adapter: net.lm2:14588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14588)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12721,7 +12721,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_response_code_line ( const 
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_request_get_response_code_line`](../net.lm2#L14569):**
+**Форма вызова [`evhttp_request_get_response_code_line`](../net.lm2#L14568):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_response_code_line(input_req)
@@ -12729,7 +12729,7 @@ net.event\libevent\evhttp_request_get_response_code_line(input_req)
 
 **Реализация C:** [http.c:4350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4350)
 
-Источник: [http.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-830) · [LMX adapter: net.lm2:14564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14564)
+Источник: [http.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-830) · [LMX adapter: net.lm2:14563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14563)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12753,7 +12753,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_uri ( const struct evhttp_r
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_request_get_uri`](../net.lm2#L14575):**
+**Форма вызова [`evhttp_request_get_uri`](../net.lm2#L14574):**
 
 ```lm2
 net.event\libevent\evhttp_request_get_uri(input_req)
@@ -12768,7 +12768,7 @@ net.event\libevent\evhttp_request_get_uri(input_req)
 
 **Реализация C:** [http.c:4286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4286)
 
-Источник: [http.c:4281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4281) · [http.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-817) · [LMX adapter: net.lm2:14564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14564) · [http.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-819) · [LMX adapter: net.lm2:14564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14564)
+Источник: [http.c:4281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4281) · [http.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-817) · [LMX adapter: net.lm2:14563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14563) · [http.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-819) · [LMX adapter: net.lm2:14563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14563)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12792,7 +12792,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_is_owned ( struct evhttp_request * req )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_request_is_owned`](../net.lm2#L15488):**
+**Форма вызова [`evhttp_request_is_owned`](../net.lm2#L15487):**
 
 ```lm2
 net.event\libevent\evhttp_request_is_owned(input_req)
@@ -12813,7 +12813,7 @@ if: flag
 
 **Реализация C:** [http.c:4235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4235)
 
-Источник: [http.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-685) · [LMX adapter: net.lm2:15482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15482) · [http.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-687) · [LMX adapter: net.lm2:15482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15482)
+Источник: [http.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-685) · [LMX adapter: net.lm2:15481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15481) · [http.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-687) · [LMX adapter: net.lm2:15481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15481)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12838,7 +12838,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_request * evhttp_request_new ( void ( * cb ) 
 
 **Нативный результат:** `struct evhttp_request *`.
 
-**Форма вызова [`evhttp_request_new`](../net.lm2#L10463):**
+**Форма вызова [`evhttp_request_new`](../net.lm2#L10462):**
 
 ```lm2
 net.event\libevent\evhttp_request_new(input_cb input_arg)
@@ -12853,7 +12853,7 @@ net.event\libevent\evhttp_request_new(input_cb input_arg)
 
 **Реализация C:** [http.c:4145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4145)
 
-Источник: [http.c:4140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4140) · [http.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-539) · [LMX adapter: net.lm2:10454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10454) · [http.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-545) · [LMX adapter: net.lm2:10454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10454)
+Источник: [http.c:4140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4140) · [http.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-539) · [LMX adapter: net.lm2:10453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10453) · [http.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-545) · [LMX adapter: net.lm2:10453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10453)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12875,7 +12875,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_own ( struct evhttp_request * req )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_own`](../net.lm2#L15551):**
+**Форма вызова [`evhttp_request_own`](../net.lm2#L15550):**
 
 ```lm2
 net.event\libevent\evhttp_request_own(input_req)
@@ -12890,7 +12890,7 @@ net.event\libevent\evhttp_request_own(input_req)
 
 **Реализация C:** [http.c:4229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4229)
 
-Источник: [http.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-677) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15534) · [http.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-683) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15534)
+Источник: [http.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-677) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15533) · [http.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-683) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15533)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12913,7 +12913,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_chunked_cb ( struct evhttp_request 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_set_chunked_cb`](../net.lm2#L13624):**
+**Форма вызова [`evhttp_request_set_chunked_cb`](../net.lm2#L13623):**
 
 ```lm2
 net.event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
@@ -12921,7 +12921,7 @@ net.event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
 
 **Реализация C:** [http.c:4253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4253)
 
-Источник: [http.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-548) · [LMX adapter: net.lm2:13615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13615) · [http.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-556) · [LMX adapter: net.lm2:13615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13615) · [http.c:4253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4253)
+Источник: [http.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-548) · [LMX adapter: net.lm2:13614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13614) · [http.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-556) · [LMX adapter: net.lm2:13614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13614) · [http.c:4253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4253)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12944,7 +12944,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_error_cb ( struct evhttp_request * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_set_error_cb`](../net.lm2#L13636):**
+**Форма вызова [`evhttp_request_set_error_cb`](../net.lm2#L13635):**
 
 ```lm2
 net.event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
@@ -12961,7 +12961,7 @@ type ошибок см. в evhttp_request_error.
 
 **Реализация C:** [http.c:4267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4267)
 
-Источник: [http.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-600) · [LMX adapter: net.lm2:13629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13629) · [http.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-608) · [LMX adapter: net.lm2:13629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13629) · [http.c:4267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4267)
+Источник: [http.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-600) · [LMX adapter: net.lm2:13628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13628) · [http.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-608) · [LMX adapter: net.lm2:13628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13628) · [http.c:4267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4267)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -12984,7 +12984,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_header_cb ( struct evhttp_request *
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_set_header_cb`](../net.lm2#L13649):**
+**Форма вызова [`evhttp_request_set_header_cb`](../net.lm2#L13648):**
 
 ```lm2
 net.event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
@@ -12992,7 +12992,7 @@ net.event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
 
 **Реализация C:** [http.c:4260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4260)
 
-Источник: [http.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-559) · [LMX adapter: net.lm2:13641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13641) · [http.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-566) · [LMX adapter: net.lm2:13641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13641) · [http.c:4260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4260)
+Источник: [http.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-559) · [LMX adapter: net.lm2:13640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13640) · [http.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-566) · [LMX adapter: net.lm2:13640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13640) · [http.c:4260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4260)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13016,7 +13016,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_on_complete_cb ( struct evhttp_requ
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_request_set_on_complete_cb`](../net.lm2#L13664):**
+**Форма вызова [`evhttp_request_set_on_complete_cb`](../net.lm2#L13663):**
 
 ```lm2
 net.event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
@@ -13031,7 +13031,7 @@ callback будет вызвана по завершении запроса по
 
 **Реализация C:** [http.c:4274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4274)
 
-Источник: [http.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-611) · [LMX adapter: net.lm2:13654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13654) · [http.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-624) · [LMX adapter: net.lm2:13654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13654)
+Источник: [http.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-611) · [LMX adapter: net.lm2:13653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13653) · [http.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-624) · [LMX adapter: net.lm2:13653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13653)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13055,7 +13055,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_error ( struct evhttp_request * req , int 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_error`](../net.lm2#L13692):**
+**Форма вызова [`evhttp_send_error`](../net.lm2#L13691):**
 
 ```lm2
 net.event\libevent\evhttp_send_error(input_req input_error input_reason)
@@ -13070,7 +13070,7 @@ net.event\libevent\evhttp_send_error(input_req input_error input_reason)
 
 **Реализация C:** [http.c:2967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2967)
 
-Источник: [http.c:2962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2962) · [http.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-392) · [LMX adapter: net.lm2:13682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13682) · [http.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-401) · [LMX adapter: net.lm2:13682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13682)
+Источник: [http.c:2962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2962) · [http.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-392) · [LMX adapter: net.lm2:13681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13681) · [http.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-401) · [LMX adapter: net.lm2:13681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13681)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13095,7 +13095,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply ( struct evhttp_request * req , int 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_reply`](../net.lm2#L13708):**
+**Форма вызова [`evhttp_send_reply`](../net.lm2#L13707):**
 
 ```lm2
 net.event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
@@ -13110,7 +13110,7 @@ net.event\libevent\evhttp_send_reply(input_req input_code input_reason input_dat
 
 **Реализация C:** [http.c:3024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3024)
 
-Источник: [http.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-404) · [LMX adapter: net.lm2:13697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13697) · [http.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-418) · [LMX adapter: net.lm2:13697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13697)
+Источник: [http.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-404) · [LMX adapter: net.lm2:13696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13696) · [http.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-418) · [LMX adapter: net.lm2:13696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13696)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13133,7 +13133,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk ( struct evhttp_request * req 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_reply_chunk`](../net.lm2#L13720):**
+**Форма вызова [`evhttp_send_reply_chunk`](../net.lm2#L13719):**
 
 ```lm2
 net.event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
@@ -13148,7 +13148,7 @@ net.event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
 
 **Реализация C:** [http.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3087)
 
-Источник: [http.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-441) · [LMX adapter: net.lm2:13713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13713) · [http.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-453) · [LMX adapter: net.lm2:13713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13713)
+Источник: [http.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-441) · [LMX adapter: net.lm2:13712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13712) · [http.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-453) · [LMX adapter: net.lm2:13712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13712)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13173,7 +13173,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk_with_cb ( struct evhttp_reques
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L13736):**
+**Форма вызова [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L13735):**
 
 ```lm2
 net.event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
@@ -13188,7 +13188,7 @@ net.event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_c
 
 **Реализация C:** [http.c:3060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3060)
 
-Источник: [http.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-456) · [LMX adapter: net.lm2:13725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13725) · [http.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-470) · [LMX adapter: net.lm2:13725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13725) · [http.c:3060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3060)
+Источник: [http.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-456) · [LMX adapter: net.lm2:13724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13724) · [http.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-470) · [LMX adapter: net.lm2:13724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13724) · [http.c:3060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3060)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13210,7 +13210,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_end ( struct evhttp_request * req )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_reply_end`](../net.lm2#L15557):**
+**Форма вызова [`evhttp_send_reply_end`](../net.lm2#L15556):**
 
 ```lm2
 net.event\libevent\evhttp_send_reply_end(input_req)
@@ -13218,7 +13218,7 @@ net.event\libevent\evhttp_send_reply_end(input_req)
 
 **Реализация C:** [http.c:3092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3092)
 
-Источник: [http.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-473) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15534) · [http.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-479) · [LMX adapter: net.lm2:15534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15534)
+Источник: [http.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-473) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15533) · [http.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-479) · [LMX adapter: net.lm2:15533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15533)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13242,7 +13242,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_start ( struct evhttp_request * req 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_send_reply_start`](../net.lm2#L13678):**
+**Форма вызова [`evhttp_send_reply_start`](../net.lm2#L13677):**
 
 ```lm2
 net.event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
@@ -13259,7 +13259,7 @@ net.event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
 
 **Реализация C:** [http.c:3033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3033)
 
-Источник: [http.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-423) · [LMX adapter: net.lm2:13669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13669) · [http.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-438) · [LMX adapter: net.lm2:13669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13669)
+Источник: [http.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-423) · [LMX adapter: net.lm2:13668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13668) · [http.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-438) · [LMX adapter: net.lm2:13668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13668)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13282,7 +13282,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_allowed_methods ( struct evhttp * http , ev
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_allowed_methods`](../net.lm2#L13476):**
+**Форма вызова [`evhttp_set_allowed_methods`](../net.lm2#L13475):**
 
 ```lm2
 net.event\libevent\evhttp_set_allowed_methods(input_http input_methods)
@@ -13299,7 +13299,7 @@ net.event\libevent\evhttp_set_allowed_methods(input_http input_methods)
 
 **Реализация C:** [http.c:4070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4070)
 
-Источник: [http.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-237) · [LMX adapter: net.lm2:13469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13469) · [http.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-249) · [LMX adapter: net.lm2:13469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13469)
+Источник: [http.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-237) · [LMX adapter: net.lm2:13468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13468) · [http.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-249) · [LMX adapter: net.lm2:13468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13468)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13323,7 +13323,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_bevcb ( struct evhttp * http , struct buffe
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_bevcb`](../net.lm2#L13491):**
+**Форма вызова [`evhttp_set_bevcb`](../net.lm2#L13490):**
 
 ```lm2
 net.event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
@@ -13340,7 +13340,7 @@ net.event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
 
 **Реализация C:** [http.c:4133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4133)
 
-Источник: [http.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-283) · [LMX adapter: net.lm2:13481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13481) · [http.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-298) · [LMX adapter: net.lm2:13481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13481)
+Источник: [http.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-283) · [LMX adapter: net.lm2:13480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13480) · [http.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-298) · [LMX adapter: net.lm2:13480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13480)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13367,7 +13367,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_cb ( struct evhttp * http , const char * pat
 
 **Результат:** 0 в случае успеха, -1, если callback уже существовал, -2 в случае сбоя.
 
-**Форма вызова [`evhttp_set_cb`](../net.lm2#L13424):**
+**Форма вызова [`evhttp_set_cb`](../net.lm2#L13423):**
 
 ```lm2
 net.event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
@@ -13375,7 +13375,7 @@ net.event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
 
 **Реализация C:** [http.c:4076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4076)
 
-Источник: [http.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-251) · [LMX adapter: net.lm2:13410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13410) · [http.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-261) · [LMX adapter: net.lm2:13410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13410)
+Источник: [http.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-251) · [LMX adapter: net.lm2:13409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13409) · [http.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-261) · [LMX adapter: net.lm2:13409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13409)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13398,7 +13398,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_default_content_type ( struct evhttp * http
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_default_content_type`](../net.lm2#L13374):**
+**Форма вызова [`evhttp_set_default_content_type`](../net.lm2#L13373):**
 
 ```lm2
 net.event\libevent\evhttp_set_default_content_type(input_http input_content_type)
@@ -13406,7 +13406,7 @@ net.event\libevent\evhttp_set_default_content_type(input_http input_content_type
 
 **Реализация C:** [http.c:4064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4064)
 
-Источник: [http.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-225) · [LMX adapter: net.lm2:13366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13366) · [http.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-234) · [LMX adapter: net.lm2:13366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13366)
+Источник: [http.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-225) · [LMX adapter: net.lm2:13365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13365) · [http.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-234) · [LMX adapter: net.lm2:13365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13365)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13431,7 +13431,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_flags ( struct evhttp * http , int flags )
 
 **Результат:** 0 в случае успеха, в противном случае не ноль (например, если flag не поддерживается).
 
-**Форма вызова [`evhttp_set_flags`](../net.lm2#L13546):**
+**Форма вызова [`evhttp_set_flags`](../net.lm2#L13545):**
 
 ```lm2
 net.event\libevent\evhttp_set_flags(input_http input_flags)
@@ -13446,7 +13446,7 @@ net.event\libevent\evhttp_set_flags(input_http input_flags)
 
 **Реализация C:** [http.c:4031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4031)
 
-Источник: [http.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-380) · [LMX adapter: net.lm2:13537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13537) · [http.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-388) · [LMX adapter: net.lm2:13537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13537)
+Источник: [http.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-380) · [LMX adapter: net.lm2:13536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13536) · [http.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-388) · [LMX adapter: net.lm2:13536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13536)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13470,7 +13470,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_gencb ( struct evhttp * http , void ( * cb 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_gencb`](../net.lm2#L13505):**
+**Форма вызова [`evhttp_set_gencb`](../net.lm2#L13504):**
 
 ```lm2
 net.event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
@@ -13485,7 +13485,7 @@ net.event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
 
 **Реализация C:** [http.c:4125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4125)
 
-Источник: [http.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-268) · [LMX adapter: net.lm2:13496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13496) · [http.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-280) · [LMX adapter: net.lm2:13496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13496)
+Источник: [http.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-268) · [LMX adapter: net.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13495) · [http.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-280) · [LMX adapter: net.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13495)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13508,7 +13508,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_s
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_max_body_size`](../net.lm2#L13453):**
+**Форма вызова [`evhttp_set_max_body_size`](../net.lm2#L13452):**
 
 ```lm2
 net.event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
@@ -13529,7 +13529,7 @@ if: settingsChanged
 
 **Реализация C:** [http.c:4055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4055)
 
-Источник: [http.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-221) · [LMX adapter: net.lm2:13446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13446) · [http.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-223) · [LMX adapter: net.lm2:13446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13446)
+Источник: [http.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-221) · [LMX adapter: net.lm2:13445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13445) · [http.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-223) · [LMX adapter: net.lm2:13445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13445)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13552,7 +13552,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , e
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_max_headers_size`](../net.lm2#L13464):**
+**Форма вызова [`evhttp_set_max_headers_size`](../net.lm2#L13463):**
 
 ```lm2
 net.event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
@@ -13573,7 +13573,7 @@ if: settingsChanged
 
 **Реализация C:** [http.c:4046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4046)
 
-Источник: [http.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-218) · [LMX adapter: net.lm2:13457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13457) · [http.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-220) · [LMX adapter: net.lm2:13457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13457)
+Источник: [http.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-218) · [LMX adapter: net.lm2:13456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13456) · [http.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-220) · [LMX adapter: net.lm2:13456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13456)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13596,7 +13596,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout ( struct evhttp * http , int timeou
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_timeout`](../net.lm2#L13557):**
+**Форма вызова [`evhttp_set_timeout`](../net.lm2#L13556):**
 
 ```lm2
 net.event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
@@ -13604,7 +13604,7 @@ net.event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
 
 **Реализация C:** [http.c:4009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4009)
 
-Источник: [http.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-359) · [LMX adapter: net.lm2:13550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13550) · [http.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-366) · [LMX adapter: net.lm2:13550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13550)
+Источник: [http.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-359) · [LMX adapter: net.lm2:13549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13549) · [http.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-366) · [LMX adapter: net.lm2:13549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13549)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13627,7 +13627,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout_tv ( struct evhttp * http , const s
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_set_timeout_tv`](../net.lm2#L13569):**
+**Форма вызова [`evhttp_set_timeout_tv`](../net.lm2#L13568):**
 
 ```lm2
 net.event\libevent\evhttp_set_timeout_tv(input_http input_tv)
@@ -13635,7 +13635,7 @@ net.event\libevent\evhttp_set_timeout_tv(input_http input_tv)
 
 **Реализация C:** [http.c:4022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4022)
 
-Источник: [http.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-368) · [LMX adapter: net.lm2:13562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13562) · [http.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-375) · [LMX adapter: net.lm2:13562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13562)
+Источник: [http.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-368) · [LMX adapter: net.lm2:13561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13561) · [http.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-375) · [LMX adapter: net.lm2:13561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13561)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13660,7 +13660,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_start ( const char * address , ev_ui
 
 **Результат:** pointer на вновь инициализированную structure сервера evhttp или NULL в случае ошибки
 
-**Форма вызова [`evhttp_start`](../net.lm2#L10296):**
+**Форма вызова [`evhttp_start`](../net.lm2#L10295):**
 
 ```lm2
 net.event\libevent\evhttp_start(input_address input_port)
@@ -13677,7 +13677,7 @@ net.event\libevent\evhttp_start(input_address input_port)
 
 **Реализация C:** [http.c:3877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3877)
 
-Источник: [http.c:3872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3872) · [http_compat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-52) · [LMX adapter: net.lm2:10287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10287) · [http_compat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-63) · [LMX adapter: net.lm2:10287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10287)
+Источник: [http.c:3872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3872) · [http_compat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-52) · [LMX adapter: net.lm2:10286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10286) · [http_compat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=ru#line-63) · [LMX adapter: net.lm2:10286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10286)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13699,7 +13699,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_free ( struct evhttp_uri * uri )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_uri_free`](../net.lm2#L15567):**
+**Форма вызова [`evhttp_uri_free`](../net.lm2#L15566):**
 
 ```lm2
 net.event\libevent\evhttp_uri_free(input_uri)
@@ -13714,7 +13714,7 @@ net.event\libevent\evhttp_uri_free(input_uri)
 
 **Реализация C:** [http.c:5093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5093)
 
-Источник: [http.h:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1162) · [LMX adapter: net.lm2:15562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15562) · [http.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1170) · [LMX adapter: net.lm2:15562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15562)
+Источник: [http.h:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1162) · [LMX adapter: net.lm2:15561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15561) · [http.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1170) · [LMX adapter: net.lm2:15561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15561)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13738,7 +13738,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_fragment ( const struct evhttp_
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_fragment`](../net.lm2#L14615):**
+**Форма вызова [`evhttp_uri_get_fragment`](../net.lm2#L14614):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_fragment(input_uri)
@@ -13746,7 +13746,7 @@ net.event\libevent\evhttp_uri_get_fragment(input_uri)
 
 **Реализация C:** [http.c:5206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5206)
 
-Источник: [http.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1070) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609) · [http.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1073) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609)
+Источник: [http.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1070) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608) · [http.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1073) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13770,7 +13770,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_host ( const struct evhttp_uri 
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_host`](../net.lm2#L14623):**
+**Форма вызова [`evhttp_uri_get_host`](../net.lm2#L14622):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_host(input_uri)
@@ -13785,7 +13785,7 @@ net.event\libevent\evhttp_uri_get_host(input_uri)
 
 **Реализация C:** [http.c:5186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5186)
 
-Источник: [http.h:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1046) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609) · [http.h:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1059) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609)
+Источник: [http.h:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1046) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608) · [http.h:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1059) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13809,7 +13809,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_path ( const struct evhttp_uri 
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_path`](../net.lm2#L14629):**
+**Форма вызова [`evhttp_uri_get_path`](../net.lm2#L14628):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_path(input_uri)
@@ -13817,7 +13817,7 @@ net.event\libevent\evhttp_uri_get_path(input_uri)
 
 **Реализация C:** [http.c:5196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5196)
 
-Источник: [http.h:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1063) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609) · [http.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1065) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609)
+Источник: [http.h:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1063) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608) · [http.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1065) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13841,7 +13841,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_get_port ( const struct evhttp_uri * uri )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_get_port`](../net.lm2#L14658):**
+**Форма вызова [`evhttp_uri_get_port`](../net.lm2#L14657):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_port(input_uri)
@@ -13849,7 +13849,7 @@ net.event\libevent\evhttp_uri_get_port(input_uri)
 
 **Реализация C:** [http.c:5191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5191)
 
-Источник: [http.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1060) · [LMX adapter: net.lm2:14652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14652) · [http.h:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1062) · [LMX adapter: net.lm2:14652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14652)
+Источник: [http.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1060) · [LMX adapter: net.lm2:14651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14651) · [http.h:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1062) · [LMX adapter: net.lm2:14651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14651)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13873,7 +13873,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_query ( const struct evhttp_uri
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_query`](../net.lm2#L14635):**
+**Форма вызова [`evhttp_uri_get_query`](../net.lm2#L14634):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_query(input_uri)
@@ -13881,7 +13881,7 @@ net.event\libevent\evhttp_uri_get_query(input_uri)
 
 **Реализация C:** [http.c:5201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5201)
 
-Источник: [http.h:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1066) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609) · [http.h:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1069) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609)
+Источник: [http.h:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1066) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608) · [http.h:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1069) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13905,7 +13905,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_scheme ( const struct evhttp_ur
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_scheme`](../net.lm2#L14642):**
+**Форма вызова [`evhttp_uri_get_scheme`](../net.lm2#L14641):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_scheme(input_uri)
@@ -13913,7 +13913,7 @@ net.event\libevent\evhttp_uri_get_scheme(input_uri)
 
 **Реализация C:** [http.c:5176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5176)
 
-Источник: [http.h:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1036) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609) · [http.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1039) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609)
+Источник: [http.h:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1036) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608) · [http.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1039) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13937,7 +13937,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_userinfo ( const struct evhttp_
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evhttp_uri_get_userinfo`](../net.lm2#L14648):**
+**Форма вызова [`evhttp_uri_get_userinfo`](../net.lm2#L14647):**
 
 ```lm2
 net.event\libevent\evhttp_uri_get_userinfo(input_uri)
@@ -13945,7 +13945,7 @@ net.event\libevent\evhttp_uri_get_userinfo(input_uri)
 
 **Реализация C:** [http.c:5181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5181)
 
-Источник: [http.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1040) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609) · [http.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1045) · [LMX adapter: net.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14609)
+Источник: [http.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1040) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608) · [http.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1045) · [LMX adapter: net.lm2:14608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14608)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -13971,7 +13971,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uri_join ( struct evhttp_uri * uri , char * b
 
 **Результат:** объединенный uri в виде string или NULL в случае ошибки
 
-**Форма вызова [`evhttp_uri_join`](../net.lm2#L13845):**
+**Форма вызова [`evhttp_uri_join`](../net.lm2#L13844):**
 
 ```lm2
 net.event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
@@ -13988,7 +13988,7 @@ net.event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
 
 **Реализация C:** [http.c:5112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5112)
 
-Источник: [http.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1172) · [LMX adapter: net.lm2:13834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13834) · [http.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1186) · [LMX adapter: net.lm2:13834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13834)
+Источник: [http.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1172) · [LMX adapter: net.lm2:13833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13833) · [http.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1186) · [LMX adapter: net.lm2:13833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13833)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14010,7 +14010,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_new ( void )
 
 **Нативный результат:** `struct evhttp_uri *`.
 
-**Форма вызова [`evhttp_uri_new`](../net.lm2#L14330):**
+**Форма вызова [`evhttp_uri_new`](../net.lm2#L14329):**
 
 ```lm2
 net.event\libevent\evhttp_uri_new()
@@ -14018,7 +14018,7 @@ net.event\libevent\evhttp_uri_new()
 
 **Реализация C:** [http.c:4656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4656)
 
-Источник: [http.h:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1023) · [LMX adapter: net.lm2:14324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14324) · [http.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1027) · [LMX adapter: net.lm2:14324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14324)
+Источник: [http.h:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1023) · [LMX adapter: net.lm2:14323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14323) · [http.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1027) · [LMX adapter: net.lm2:14323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14323)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14042,7 +14042,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse ( const char * source_
 
 **Нативный результат:** `struct evhttp_uri *`.
 
-**Форма вызова [`evhttp_uri_parse`](../net.lm2#L9974):**
+**Форма вызова [`evhttp_uri_parse`](../net.lm2#L9973):**
 
 ```lm2
 net.event\libevent\evhttp_uri_parse(input_source_uri)
@@ -14050,7 +14050,7 @@ net.event\libevent\evhttp_uri_parse(input_source_uri)
 
 **Реализация C:** [http.c:4929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4929)
 
-Источник: [http.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1158) · [LMX adapter: net.lm2:9968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9968) · [http.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1160) · [LMX adapter: net.lm2:9968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9968)
+Источник: [http.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1158) · [LMX adapter: net.lm2:9967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9967) · [http.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1160) · [LMX adapter: net.lm2:9967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9967)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14075,7 +14075,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse_with_flags ( const cha
 
 **Результат:** контейнер uri для хранения проанализированных данных или NULL, если есть ошибка
 
-**Форма вызова [`evhttp_uri_parse_with_flags`](../net.lm2#L10435):**
+**Форма вызова [`evhttp_uri_parse_with_flags`](../net.lm2#L10434):**
 
 ```lm2
 net.event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
@@ -14107,7 +14107,7 @@ URL,  и ftp:username@example.com не является приемлемым FTP
 
 **Реализация C:** [http.c:4935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4935)
 
-Источник: [http.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1106) · [LMX adapter: net.lm2:10426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10426) · [http.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1141) · [LMX adapter: net.lm2:10426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10426)
+Источник: [http.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1106) · [LMX adapter: net.lm2:10425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10425) · [http.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1141) · [LMX adapter: net.lm2:10425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10425)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14130,7 +14130,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsig
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evhttp_uri_set_flags`](../net.lm2#L13857):**
+**Форма вызова [`evhttp_uri_set_flags`](../net.lm2#L13856):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_flags(input_uri input_flags)
@@ -14138,7 +14138,7 @@ net.event\libevent\evhttp_uri_set_flags(input_uri input_flags)
 
 **Реализация C:** [http.c:4665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4665)
 
-Источник: [http.h:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1029) · [LMX adapter: net.lm2:13850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13850) · [http.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1034) · [LMX adapter: net.lm2:13850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13850)
+Источник: [http.h:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1029) · [LMX adapter: net.lm2:13849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13849) · [http.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1034) · [LMX adapter: net.lm2:13849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13849)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14163,7 +14163,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_fragment ( struct evhttp_uri * uri , con
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_fragment`](../net.lm2#L13750):**
+**Форма вызова [`evhttp_uri_set_fragment`](../net.lm2#L13749):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
@@ -14171,7 +14171,7 @@ net.event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
 
 **Реализация C:** [http.c:5286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5286)
 
-Источник: [http.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1100) · [LMX adapter: net.lm2:13741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13741) · [http.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1104) · [LMX adapter: net.lm2:13741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13741)
+Источник: [http.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1100) · [LMX adapter: net.lm2:13740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13740) · [http.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1104) · [LMX adapter: net.lm2:13740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13740)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14196,7 +14196,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_host ( struct evhttp_uri * uri , const c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_host`](../net.lm2#L13763):**
+**Форма вызова [`evhttp_uri_set_host`](../net.lm2#L13762):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_host(input_uri input_host)
@@ -14204,7 +14204,7 @@ net.event\libevent\evhttp_uri_set_host(input_uri input_host)
 
 **Реализация C:** [http.c:5242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5242)
 
-Источник: [http.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1083) · [LMX adapter: net.lm2:13754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13754) · [http.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1086) · [LMX adapter: net.lm2:13754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13754)
+Источник: [http.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1083) · [LMX adapter: net.lm2:13753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13753) · [http.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1086) · [LMX adapter: net.lm2:13753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13753)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14229,7 +14229,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_path ( struct evhttp_uri * uri , const c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_path`](../net.lm2#L13776):**
+**Форма вызова [`evhttp_uri_set_path`](../net.lm2#L13775):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_path(input_uri input_path)
@@ -14237,7 +14237,7 @@ net.event\libevent\evhttp_uri_set_path(input_uri input_path)
 
 **Реализация C:** [http.c:5269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5269)
 
-Источник: [http.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1091) · [LMX adapter: net.lm2:13767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13767) · [http.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1094) · [LMX adapter: net.lm2:13767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13767)
+Источник: [http.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1091) · [LMX adapter: net.lm2:13766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13766) · [http.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1094) · [LMX adapter: net.lm2:13766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13766)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14262,7 +14262,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_port ( struct evhttp_uri * uri , int por
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_port`](../net.lm2#L13829):**
+**Форма вызова [`evhttp_uri_set_port`](../net.lm2#L13828):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_port(input_uri input_port)
@@ -14270,7 +14270,7 @@ net.event\libevent\evhttp_uri_set_port(input_uri input_port)
 
 **Реализация C:** [http.c:5258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5258)
 
-Источник: [http.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1087) · [LMX adapter: net.lm2:13820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13820) · [http.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1090) · [LMX adapter: net.lm2:13820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13820)
+Источник: [http.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1087) · [LMX adapter: net.lm2:13819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13819) · [http.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1090) · [LMX adapter: net.lm2:13819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13819)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14295,7 +14295,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_query ( struct evhttp_uri * uri , const 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_query`](../net.lm2#L13789):**
+**Форма вызова [`evhttp_uri_set_query`](../net.lm2#L13788):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_query(input_uri input_query)
@@ -14303,7 +14303,7 @@ net.event\libevent\evhttp_uri_set_query(input_uri input_query)
 
 **Реализация C:** [http.c:5278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5278)
 
-Источник: [http.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1095) · [LMX adapter: net.lm2:13780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13780) · [http.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1099) · [LMX adapter: net.lm2:13780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13780)
+Источник: [http.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1095) · [LMX adapter: net.lm2:13779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13779) · [http.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1099) · [LMX adapter: net.lm2:13779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13779)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14328,7 +14328,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_scheme ( struct evhttp_uri * uri , const
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_scheme`](../net.lm2#L13802):**
+**Форма вызова [`evhttp_uri_set_scheme`](../net.lm2#L13801):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
@@ -14336,7 +14336,7 @@ net.event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
 
 **Реализация C:** [http.c:5225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5225)
 
-Источник: [http.h:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1075) · [LMX adapter: net.lm2:13793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13793) · [http.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1078) · [LMX adapter: net.lm2:13793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13793)
+Источник: [http.h:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1075) · [LMX adapter: net.lm2:13792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13792) · [http.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1078) · [LMX adapter: net.lm2:13792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13792)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14361,7 +14361,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_userinfo ( struct evhttp_uri * uri , con
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evhttp_uri_set_userinfo`](../net.lm2#L13815):**
+**Форма вызова [`evhttp_uri_set_userinfo`](../net.lm2#L13814):**
 
 ```lm2
 net.event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
@@ -14369,7 +14369,7 @@ net.event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
 
 **Реализация C:** [http.c:5234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5234)
 
-Источник: [http.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1079) · [LMX adapter: net.lm2:13806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13806) · [http.h:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1082) · [LMX adapter: net.lm2:13806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13806)
+Источник: [http.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1079) · [LMX adapter: net.lm2:13805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13805) · [http.h:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-1082) · [LMX adapter: net.lm2:13805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13805)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14395,7 +14395,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uridecode ( const char * uri , int decode_plu
 
 **Результат:** вновь выделенный незакодированный URI или NULL в случае сбоя
 
-**Форма вызова [`evhttp_uridecode`](../net.lm2#L10353):**
+**Форма вызова [`evhttp_uridecode`](../net.lm2#L10352):**
 
 ```lm2
 net.event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
@@ -14412,7 +14412,7 @@ net.event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
 
 **Реализация C:** [http.c:3388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3388)
 
-Источник: [http.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-948) · [LMX adapter: net.lm2:10342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10342) · [http.h:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-964) · [LMX adapter: net.lm2:10342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10342)
+Источник: [http.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-948) · [LMX adapter: net.lm2:10341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10341) · [http.h:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-964) · [LMX adapter: net.lm2:10341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10341)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14438,7 +14438,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uriencode ( const char * str , ev_ssize_t siz
 
 **Результат:** вновь выделяемая string в кодировке URI или NULL в случае сбоя.
 
-**Форма вызова [`evhttp_uriencode`](../net.lm2#L10282):**
+**Форма вызова [`evhttp_uriencode`](../net.lm2#L10281):**
 
 ```lm2
 net.event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
@@ -14456,7 +14456,7 @@ net.event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
 
 **Реализация C:** [http.c:3276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3276)
 
-Источник: [http.c:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3271) · [http.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-914) · [LMX adapter: net.lm2:10270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10270) · [http.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-929) · [LMX adapter: net.lm2:10270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10270)
+Источник: [http.c:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3271) · [http.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-914) · [LMX adapter: net.lm2:10269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10269) · [http.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=ru#line-929) · [LMX adapter: net.lm2:10269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10269)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -14483,7 +14483,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_add_hook ( void * vbase , enum EVRPC_HOOK_TYPE
 
 **Результат:** ручка к крючку, чтобы его можно было снять позже
 
-**Форма вызова [`evrpc_add_hook`](../net.lm2#L10669):**
+**Форма вызова [`evrpc_add_hook`](../net.lm2#L10668):**
 
 ```lm2
 net.event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
@@ -14502,7 +14502,7 @@ function добавления возвращают handle, которые мож
 
 **Реализация C:** [evrpc.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-120)
 
-Источник: [rpc.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-496) · [LMX adapter: net.lm2:10655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10655) · [rpc.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-513) · [LMX adapter: net.lm2:10655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10655)
+Источник: [rpc.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-496) · [LMX adapter: net.lm2:10654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10654) · [rpc.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-513) · [LMX adapter: net.lm2:10654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10654)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14524,7 +14524,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_free ( struct evrpc_base * base )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_free`](../net.lm2#L15587):**
+**Форма вызова [`evrpc_free`](../net.lm2#L15586):**
 
 ```lm2
 net.event\libevent\evrpc_free(input_base)
@@ -14554,7 +14554,7 @@ if: releasePending
 
 **Реализация C:** [evrpc.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-93)
 
-Источник: [rpc.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-303) · [LMX adapter: net.lm2:15582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15582) · [rpc.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-312) · [LMX adapter: net.lm2:15582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15582)
+Источник: [rpc.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-303) · [LMX adapter: net.lm2:15581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15581) · [rpc.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-312) · [LMX adapter: net.lm2:15581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15581)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14576,7 +14576,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_reply ( struct evrpc_req_generic * req )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`evrpc_get_reply`](../net.lm2#L15607):**
+**Форма вызова [`evrpc_get_reply`](../net.lm2#L15606):**
 
 ```lm2
 net.event\libevent\evrpc_get_reply(input_req)
@@ -14584,7 +14584,7 @@ net.event\libevent\evrpc_get_reply(input_req)
 
 **Реализация C:** [evrpc.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-468)
 
-Источник: [rpc.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-273) · [LMX adapter: net.lm2:15602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15602)
+Источник: [rpc.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-273) · [LMX adapter: net.lm2:15601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15601)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14608,7 +14608,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_request ( struct evrpc_req_generic * req )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`evrpc_get_request`](../net.lm2#L15613):**
+**Форма вызова [`evrpc_get_request`](../net.lm2#L15612):**
 
 ```lm2
 net.event\libevent\evrpc_get_request(input_req)
@@ -14616,7 +14616,7 @@ net.event\libevent\evrpc_get_request(input_req)
 
 **Реализация C:** [evrpc.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-462)
 
-Источник: [rpc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-269) · [LMX adapter: net.lm2:15602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15602) · [rpc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-271) · [LMX adapter: net.lm2:15602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15602)
+Источник: [rpc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-269) · [LMX adapter: net.lm2:15601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15601) · [rpc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-271) · [LMX adapter: net.lm2:15601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15601)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14641,7 +14641,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_hook_add_meta ( void * ctx , const char * key , 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_hook_add_meta`](../net.lm2#L10632):**
+**Форма вызова [`evrpc_hook_add_meta`](../net.lm2#L10631):**
 
 ```lm2
 net.event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
@@ -14658,7 +14658,7 @@ evrpc_hook_add_meta() позволяет перехватчикам добавл
 
 **Реализация C:** [evrpc.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1029)
 
-Источник: [evrpc.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1027) · [rpc.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-539) · [LMX adapter: net.lm2:10621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10621) · [rpc.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-551) · [LMX adapter: net.lm2:10621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10621)
+Источник: [evrpc.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1027) · [rpc.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-539) · [LMX adapter: net.lm2:10620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10620) · [rpc.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-551) · [LMX adapter: net.lm2:10620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10620)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14685,7 +14685,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_hook_find_meta ( void * ctx , const char * key , 
 
 **Результат:** 0 в случае успеха или -1 в случае неудачи.
 
-**Форма вызова [`evrpc_hook_find_meta`](../net.lm2#L10650):**
+**Форма вызова [`evrpc_hook_find_meta`](../net.lm2#L10649):**
 
 ```lm2
 net.event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
@@ -14700,7 +14700,7 @@ evrpc_hook_find_meta() можно использовать для получен
 
 **Реализация C:** [evrpc.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1052)
 
-Источник: [rpc.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-554) · [LMX adapter: net.lm2:10637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10637) · [rpc.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-565) · [LMX adapter: net.lm2:10637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10637)
+Источник: [rpc.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-554) · [LMX adapter: net.lm2:10636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10636) · [rpc.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-565) · [LMX adapter: net.lm2:10636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10636)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14724,7 +14724,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evrpc_hook_get_connection ( void
 
 **Результат:** pointer на object evhttp_connection или NULL, если произошла ошибка
 
-**Форма вызова [`evrpc_hook_get_connection`](../net.lm2#L14404):**
+**Форма вызова [`evrpc_hook_get_connection`](../net.lm2#L14403):**
 
 ```lm2
 net.event\libevent\evrpc_hook_get_connection(input_ctx)
@@ -14744,7 +14744,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [evrpc.c:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1072)
 
-Источник: [rpc.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-568) · [LMX adapter: net.lm2:14397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14397) · [rpc.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-576) · [LMX adapter: net.lm2:14397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14397)
+Источник: [rpc.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-568) · [LMX adapter: net.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14396) · [rpc.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-576) · [LMX adapter: net.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14396)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14768,7 +14768,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_base * evrpc_init ( struct evhttp * server )
 
 **Результат:** вновь выделенная структура evrpc_base или NULL, если произошла ошибка
 
-**Форма вызова [`evrpc_init`](../net.lm2#L15385):**
+**Форма вызова [`evrpc_init`](../net.lm2#L15384):**
 
 ```lm2
 net.event\libevent\evrpc_init(input_server)
@@ -14795,7 +14795,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [evrpc.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-72)
 
-Источник: [rpc.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-294) · [LMX adapter: net.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15378) · [rpc.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-301) · [LMX adapter: net.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15378)
+Источник: [rpc.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-294) · [LMX adapter: net.lm2:15377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15377) · [rpc.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-301) · [LMX adapter: net.lm2:15377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15377)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14819,7 +14819,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_make_request ( struct evrpc_request_wrapper * ctx
 
 **Результат:** 0 в случае успеха, -1 в противном случае.
 
-**Форма вызова [`evrpc_make_request`](../net.lm2#L15634):**
+**Форма вызова [`evrpc_make_request`](../net.lm2#L15633):**
 
 ```lm2
 net.event\libevent\evrpc_make_request(input_ctx)
@@ -14847,7 +14847,7 @@ int: status := net.event\libevent\evrpc_make_request(ctx), succeeded := status =
 
 **Реализация C:** [evrpc.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-800)
 
-Источник: [rpc.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-390) · [LMX adapter: net.lm2:15627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15627) · [rpc.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-402) · [LMX adapter: net.lm2:15627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15627)
+Источник: [rpc.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-390) · [LMX adapter: net.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15626) · [rpc.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-402) · [LMX adapter: net.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15626)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14879,7 +14879,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_request_wrapper * evrpc_make_request_ctx ( str
 
 **Нативный результат:** `struct evrpc_request_wrapper *`.
 
-**Форма вызова [`evrpc_make_request_ctx`](../net.lm2#L14002):**
+**Форма вызова [`evrpc_make_request_ctx`](../net.lm2#L14001):**
 
 ```lm2
 net.event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
@@ -14887,7 +14887,7 @@ net.event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply i
 
 **Реализация C:** [evrpc.c:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-823)
 
-Источник: [rpc.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-194) · [LMX adapter: net.lm2:13978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13978) · [rpc.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-196) · [LMX adapter: net.lm2:13978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13978)
+Источник: [rpc.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-194) · [LMX adapter: net.lm2:13977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13977) · [rpc.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-196) · [LMX adapter: net.lm2:13977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13977)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14910,7 +14910,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_add_connection ( struct evrpc_pool * pool ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_pool_add_connection`](../net.lm2#L14043):**
+**Форма вызова [`evrpc_pool_add_connection`](../net.lm2#L14042):**
 
 ```lm2
 net.event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
@@ -14927,7 +14927,7 @@ object соединения должен быть создан заново.
 
 **Реализация C:** [evrpc.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-580)
 
-Источник: [evrpc.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-574) · [rpc.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-425) · [LMX adapter: net.lm2:14036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14036) · [rpc.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-434) · [LMX adapter: net.lm2:14036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14036)
+Источник: [evrpc.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-574) · [rpc.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-425) · [LMX adapter: net.lm2:14035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14035) · [rpc.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-434) · [LMX adapter: net.lm2:14035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14035)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14949,7 +14949,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_free ( struct evrpc_pool * pool )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_pool_free`](../net.lm2#L15597):**
+**Форма вызова [`evrpc_pool_free`](../net.lm2#L15596):**
 
 ```lm2
 net.event\libevent\evrpc_pool_free(input_pool)
@@ -14964,7 +14964,7 @@ net.event\libevent\evrpc_pool_free(input_pool)
 
 **Реализация C:** [evrpc.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-538)
 
-Источник: [rpc.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-417) · [LMX adapter: net.lm2:15592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15592) · [rpc.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-423) · [LMX adapter: net.lm2:15592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15592)
+Источник: [rpc.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-417) · [LMX adapter: net.lm2:15591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15591) · [rpc.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-423) · [LMX adapter: net.lm2:15591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15591)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -14988,7 +14988,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_pool_new ( struct event_base * ba
 
 **Результат:** вновь выделенный object структуры evrpc_pool или NULL, если произошла ошибка
 
-**Форма вызова [`evrpc_pool_new`](../net.lm2#L15331):**
+**Форма вызова [`evrpc_pool_new`](../net.lm2#L15330):**
 
 ```lm2
 net.event\libevent\evrpc_pool_new(input_base)
@@ -15006,7 +15006,7 @@ net.event\libevent\evrpc_pool_new(input_base)
 
 **Реализация C:** [evrpc.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-508)
 
-Источник: [rpc.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-404) · [LMX adapter: net.lm2:15323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15323) · [rpc.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-416) · [LMX adapter: net.lm2:15323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15323)
+Источник: [rpc.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-404) · [LMX adapter: net.lm2:15322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15322) · [rpc.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-416) · [LMX adapter: net.lm2:15322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15322)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15029,7 +15029,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_remove_connection ( struct evrpc_pool * poo
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_pool_remove_connection`](../net.lm2#L14050):**
+**Форма вызова [`evrpc_pool_remove_connection`](../net.lm2#L14049):**
 
 ```lm2
 net.event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
@@ -15044,7 +15044,7 @@ object соединения должен быть создан заново.
 
 **Реализация C:** [evrpc.c:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-613)
 
-Источник: [rpc.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-437) · [LMX adapter: net.lm2:14036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14036) · [rpc.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-446) · [LMX adapter: net.lm2:14036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14036)
+Источник: [rpc.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-437) · [LMX adapter: net.lm2:14035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14035) · [rpc.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-446) · [LMX adapter: net.lm2:14035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14035)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15067,7 +15067,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_set_timeout ( struct evrpc_pool * pool , in
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_pool_set_timeout`](../net.lm2#L13973):**
+**Форма вызова [`evrpc_pool_set_timeout`](../net.lm2#L13972):**
 
 ```lm2
 net.event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
@@ -15095,7 +15095,7 @@ if: settingsChanged
 
 **Реализация C:** [evrpc.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-620)
 
-Источник: [rpc.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-449) · [LMX adapter: net.lm2:13963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13963) · [rpc.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-465) · [LMX adapter: net.lm2:13963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13963)
+Источник: [rpc.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-449) · [LMX adapter: net.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13962) · [rpc.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-465) · [LMX adapter: net.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13962)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15131,7 +15131,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_register_generic ( struct evrpc_base * base , con
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evrpc_register_generic`](../net.lm2#L13939):**
+**Форма вызова [`evrpc_register_generic`](../net.lm2#L13938):**
 
 ```lm2
 net.event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
@@ -15148,7 +15148,7 @@ net.event\libevent\evrpc_register_generic(input_base input_name input_callback i
 
 **Реализация C:** [evrpc.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1132)
 
-Источник: [rpc.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-595) · [LMX adapter: net.lm2:13905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13905) · [rpc.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-603) · [LMX adapter: net.lm2:13905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13905)
+Источник: [rpc.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-595) · [LMX adapter: net.lm2:13904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13904) · [rpc.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-603) · [LMX adapter: net.lm2:13904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13904)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15175,7 +15175,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_register_rpc ( struct evrpc_base * , struct evrpc
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evrpc_register_rpc`](../net.lm2#L13958):**
+**Форма вызова [`evrpc_register_rpc`](../net.lm2#L13957):**
 
 ```lm2
 net.event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -15192,7 +15192,7 @@ net.event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [evrpc.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-228)
 
-Источник: [rpc.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-341) · [LMX adapter: net.lm2:13944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13944) · [rpc.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-349) · [LMX adapter: net.lm2:13944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13944) · [evrpc.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-228)
+Источник: [rpc.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-341) · [LMX adapter: net.lm2:13943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13943) · [rpc.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-349) · [LMX adapter: net.lm2:13943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13943) · [evrpc.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-228)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15218,7 +15218,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_remove_hook ( void * vbase , enum EVRPC_HOOK_TYPE
 
 **Результат:** 1 в случае успеха или 0 в случае неудачи.
 
-**Форма вызова [`evrpc_remove_hook`](../net.lm2#L10685):**
+**Форма вызова [`evrpc_remove_hook`](../net.lm2#L10684):**
 
 ```lm2
 net.event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
@@ -15235,7 +15235,7 @@ net.event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
 
 **Реализация C:** [evrpc.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-169)
 
-Источник: [evrpc.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-164) · [rpc.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-518) · [LMX adapter: net.lm2:10674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10674) · [rpc.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-527) · [LMX adapter: net.lm2:10674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10674)
+Источник: [evrpc.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-164) · [rpc.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-518) · [LMX adapter: net.lm2:10673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10673) · [rpc.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-527) · [LMX adapter: net.lm2:10673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10673)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15257,7 +15257,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_request_done`](../net.lm2#L15622):**
+**Форма вызова [`evrpc_request_done`](../net.lm2#L15621):**
 
 ```lm2
 net.event\libevent\evrpc_request_done(input_req)
@@ -15265,7 +15265,7 @@ net.event\libevent\evrpc_request_done(input_req)
 
 **Реализация C:** [evrpc.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-404)
 
-Источник: [rpc.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-265) · [LMX adapter: net.lm2:15617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15617) · [rpc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-267) · [LMX adapter: net.lm2:15617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15617)
+Источник: [rpc.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-265) · [LMX adapter: net.lm2:15616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15616) · [rpc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-267) · [LMX adapter: net.lm2:15616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15616)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15289,7 +15289,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_request_get_pool ( struct evrpc_r
 
 **Нативный результат:** `struct evrpc_pool *`.
 
-**Форма вызова [`evrpc_request_get_pool`](../net.lm2#L15645):**
+**Форма вызова [`evrpc_request_get_pool`](../net.lm2#L15644):**
 
 ```lm2
 net.event\libevent\evrpc_request_get_pool(input_ctx)
@@ -15297,7 +15297,7 @@ net.event\libevent\evrpc_request_get_pool(input_ctx)
 
 **Реализация C:** [evrpc.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1152)
 
-Источник: [evrpc.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1150) · [rpc.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-611) · [LMX adapter: net.lm2:15638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15638) · [rpc.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-613) · [LMX adapter: net.lm2:15638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15638)
+Источник: [evrpc.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1150) · [rpc.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-611) · [LMX adapter: net.lm2:15637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15637) · [rpc.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-613) · [LMX adapter: net.lm2:15637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15637)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15319,7 +15319,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_set_cb ( struct evrpc_request_wrapper * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_request_set_cb`](../net.lm2#L14065):**
+**Форма вызова [`evrpc_request_set_cb`](../net.lm2#L14064):**
 
 ```lm2
 net.event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
@@ -15327,7 +15327,7 @@ net.event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
 
 **Реализация C:** [evrpc.c:1165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1165)
 
-Источник: [rpc.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-618) · [LMX adapter: net.lm2:14055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14055)
+Источник: [rpc.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-618) · [LMX adapter: net.lm2:14054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14054)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15348,7 +15348,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_set_pool ( struct evrpc_request_wrapper 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evrpc_request_set_pool`](../net.lm2#L14077):**
+**Форма вызова [`evrpc_request_set_pool`](../net.lm2#L14076):**
 
 ```lm2
 net.event\libevent\evrpc_request_set_pool(input_ctx input_pool)
@@ -15356,7 +15356,7 @@ net.event\libevent\evrpc_request_set_pool(input_ctx input_pool)
 
 **Реализация C:** [evrpc.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1158)
 
-Источник: [rpc.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-615) · [LMX adapter: net.lm2:14070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14070)
+Источник: [rpc.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-615) · [LMX adapter: net.lm2:14069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14069)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15382,7 +15382,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_resume_request ( void * vbase , void * ctx , enum
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evrpc_resume_request`](../net.lm2#L10699):**
+**Форма вызова [`evrpc_resume_request`](../net.lm2#L10698):**
 
 ```lm2
 net.event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
@@ -15390,7 +15390,7 @@ net.event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
 
 **Реализация C:** [evrpc.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-779)
 
-Источник: [rpc.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-531) · [LMX adapter: net.lm2:10690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10690) · [rpc.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-537) · [LMX adapter: net.lm2:10690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10690)
+Источник: [rpc.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-531) · [LMX adapter: net.lm2:10689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10689) · [rpc.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-537) · [LMX adapter: net.lm2:10689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10689)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15422,7 +15422,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_send_request_generic ( struct evrpc_pool * pool ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evrpc_send_request_generic`](../net.lm2#L14031):**
+**Форма вызова [`evrpc_send_request_generic`](../net.lm2#L14030):**
 
 ```lm2
 net.event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
@@ -15439,7 +15439,7 @@ net.event\libevent\evrpc_send_request_generic(input_pool input_request input_rep
 
 **Реализация C:** [evrpc.c:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1079)
 
-Источник: [rpc.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-578) · [LMX adapter: net.lm2:14007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14007) · [rpc.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-586) · [LMX adapter: net.lm2:14007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14007)
+Источник: [rpc.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-578) · [LMX adapter: net.lm2:14006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14006) · [rpc.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-586) · [LMX adapter: net.lm2:14006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14006)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15464,7 +15464,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_unregister_rpc ( struct evrpc_base * base , const
 
 **Результат:** -1 в случае ошибки или 0 в случае успеха.
 
-**Форма вызова [`evrpc_unregister_rpc`](../net.lm2#L13900):**
+**Форма вызова [`evrpc_unregister_rpc`](../net.lm2#L13899):**
 
 ```lm2
 net.event\libevent\evrpc_unregister_rpc(input_base input_name)
@@ -15479,7 +15479,7 @@ net.event\libevent\evrpc_unregister_rpc(input_base input_name)
 
 **Реализация C:** [evrpc.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-250)
 
-Источник: [rpc.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-352) · [LMX adapter: net.lm2:13891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13891) · [rpc.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-363) · [LMX adapter: net.lm2:13891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13891)
+Источник: [rpc.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-352) · [LMX adapter: net.lm2:13890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13890) · [rpc.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=ru#line-363) · [LMX adapter: net.lm2:13890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-13890)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15501,7 +15501,7 @@ EVENT2_EXPORT_SYMBOL int evtag_consume ( struct evbuffer * evbuf )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evtag_consume`](../net.lm2#L15003):**
+**Форма вызова [`evtag_consume`](../net.lm2#L15002):**
 
 ```lm2
 net.event\libevent\evtag_consume(input_evbuf)
@@ -15509,7 +15509,7 @@ net.event\libevent\evtag_consume(input_evbuf)
 
 **Реализация C:** [event_tagging.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-459)
 
-Источник: [tag.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-123) · [LMX adapter: net.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14998)
+Источник: [tag.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-123) · [LMX adapter: net.lm2:14997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14997)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15532,7 +15532,7 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int ( struct evbuffer * evbuf , ev_uint32
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evtag_encode_int`](../net.lm2#L11494):**
+**Форма вызова [`evtag_encode_int`](../net.lm2#L11493):**
 
 ```lm2
 net.event\libevent\evtag_encode_int(input_evbuf input_number)
@@ -15547,7 +15547,7 @@ net.event\libevent\evtag_encode_int(input_evbuf input_number)
 
 **Реализация C:** [event_tagging.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-157)
 
-Источник: [tag.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-83) · [LMX adapter: net.lm2:11487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11487) · [tag.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-94) · [LMX adapter: net.lm2:11487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11487)
+Источник: [tag.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-83) · [LMX adapter: net.lm2:11486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11486) · [tag.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-94) · [LMX adapter: net.lm2:11486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11486)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15568,7 +15568,7 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int64 ( struct evbuffer * evbuf , ev_uint
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evtag_encode_int64`](../net.lm2#L11680):**
+**Форма вызова [`evtag_encode_int64`](../net.lm2#L11679):**
 
 ```lm2
 net.event\libevent\evtag_encode_int64(input_evbuf input_number)
@@ -15576,7 +15576,7 @@ net.event\libevent\evtag_encode_int64(input_evbuf input_number)
 
 **Реализация C:** [event_tagging.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-165)
 
-Источник: [tag.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-96) · [LMX adapter: net.lm2:11674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11674)
+Источник: [tag.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-96) · [LMX adapter: net.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11673)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15596,7 +15596,7 @@ EVENT2_EXPORT_SYMBOL void evtag_init ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evtag_init`](../net.lm2#L14373):**
+**Форма вызова [`evtag_init`](../net.lm2#L14372):**
 
 ```lm2
 net.event\libevent\evtag_init()
@@ -15604,7 +15604,7 @@ net.event\libevent\evtag_init()
 
 **Реализация C:** [event_tagging.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-106)
 
-Источник: [tag.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-55) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353) · [tag.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-62) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353)
+Источник: [tag.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-55) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352) · [tag.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-62) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15629,7 +15629,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal`](../net.lm2#L11523):**
+**Форма вызова [`evtag_marshal`](../net.lm2#L11522):**
 
 ```lm2
 net.event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
@@ -15644,7 +15644,7 @@ net.event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
 
 **Реализация C:** [event_tagging.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-262)
 
-Источник: [event_tagging.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-255) · [tag.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-77) · [LMX adapter: net.lm2:11512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11512)
+Источник: [event_tagging.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-255) · [tag.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-77) · [LMX adapter: net.lm2:11511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11511)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15666,7 +15666,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_buffer ( struct evbuffer * evbuf , ev_ui
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal_buffer`](../net.lm2#L11622):**
+**Форма вызова [`evtag_marshal_buffer`](../net.lm2#L11621):**
 
 ```lm2
 net.event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
@@ -15674,7 +15674,7 @@ net.event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
 
 **Реализация C:** [event_tagging.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-271)
 
-Источник: [tag.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-80) · [LMX adapter: net.lm2:11614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11614)
+Источник: [tag.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-80) · [LMX adapter: net.lm2:11613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11613)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15698,7 +15698,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint3
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal_int`](../net.lm2#L11536):**
+**Форма вызова [`evtag_marshal_int`](../net.lm2#L11535):**
 
 ```lm2
 net.event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
@@ -15706,7 +15706,7 @@ net.event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
 
 **Реализация C:** [event_tagging.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-282)
 
-Источник: [event_tagging.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-280) · [tag.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-99) · [LMX adapter: net.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11528)
+Источник: [event_tagging.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-280) · [tag.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-99) · [LMX adapter: net.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11527)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15728,7 +15728,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int64 ( struct evbuffer * evbuf , ev_uin
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal_int64`](../net.lm2#L11549):**
+**Форма вызова [`evtag_marshal_int64`](../net.lm2#L11548):**
 
 ```lm2
 net.event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
@@ -15736,7 +15736,7 @@ net.event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
 
 **Реализация C:** [event_tagging.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-293)
 
-Источник: [tag.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-102) · [LMX adapter: net.lm2:11541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11541)
+Источник: [tag.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-102) · [LMX adapter: net.lm2:11540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11540)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15758,7 +15758,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_string ( struct evbuffer * buf , ev_uint
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal_string`](../net.lm2#L11507):**
+**Форма вызова [`evtag_marshal_string`](../net.lm2#L11506):**
 
 ```lm2
 net.event\libevent\evtag_marshal_string(input_buf input_tag input_string)
@@ -15766,7 +15766,7 @@ net.event\libevent\evtag_marshal_string(input_buf input_tag input_string)
 
 **Реализация C:** [event_tagging.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-305)
 
-Источник: [tag.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-106) · [LMX adapter: net.lm2:11499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11499)
+Источник: [tag.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-106) · [LMX adapter: net.lm2:11498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11498)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15788,7 +15788,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_timeval ( struct evbuffer * evbuf , ev_u
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evtag_marshal_timeval`](../net.lm2#L11648):**
+**Форма вызова [`evtag_marshal_timeval`](../net.lm2#L11647):**
 
 ```lm2
 net.event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
@@ -15796,7 +15796,7 @@ net.event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
 
 **Реализация C:** [event_tagging.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-312)
 
-Источник: [tag.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-110) · [LMX adapter: net.lm2:11640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11640)
+Источник: [tag.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-110) · [LMX adapter: net.lm2:11639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11639)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15819,7 +15819,7 @@ EVENT2_EXPORT_SYMBOL int evtag_payload_length ( struct evbuffer * evbuf , ev_uin
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evtag_payload_length`](../net.lm2#L11907):**
+**Форма вызова [`evtag_payload_length`](../net.lm2#L11906):**
 
 ```lm2
 net.event\libevent\evtag_payload_length(input_evbuf input_plength)
@@ -15827,7 +15827,7 @@ net.event\libevent\evtag_payload_length(input_evbuf input_plength)
 
 **Реализация C:** [event_tagging.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-425)
 
-Источник: [tag.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-121) · [LMX adapter: net.lm2:11900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11900)
+Источник: [tag.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-121) · [LMX adapter: net.lm2:11899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11899)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15850,7 +15850,7 @@ EVENT2_EXPORT_SYMBOL int evtag_peek ( struct evbuffer * evbuf , ev_uint32_t * pt
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evtag_peek`](../net.lm2#L11924):**
+**Форма вызова [`evtag_peek`](../net.lm2#L11923):**
 
 ```lm2
 net.event\libevent\evtag_peek(input_evbuf input_ptag)
@@ -15858,7 +15858,7 @@ net.event\libevent\evtag_peek(input_evbuf input_ptag)
 
 **Реализация C:** [event_tagging.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-401)
 
-Источник: [tag.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-117) · [LMX adapter: net.lm2:11917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11917)
+Источник: [tag.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-117) · [LMX adapter: net.lm2:11916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11916)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15881,7 +15881,7 @@ EVENT2_EXPORT_SYMBOL int evtag_peek_length ( struct evbuffer * evbuf , ev_uint32
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evtag_peek_length`](../net.lm2#L11913):**
+**Форма вызова [`evtag_peek_length`](../net.lm2#L11912):**
 
 ```lm2
 net.event\libevent\evtag_peek_length(input_evbuf input_plength)
@@ -15889,7 +15889,7 @@ net.event\libevent\evtag_peek_length(input_evbuf input_plength)
 
 **Реализация C:** [event_tagging.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-407)
 
-Источник: [tag.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-119) · [LMX adapter: net.lm2:11900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11900)
+Источник: [tag.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-119) · [LMX adapter: net.lm2:11899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11899)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15915,7 +15915,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal ( struct evbuffer * src , ev_uint32_t *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal`](../net.lm2#L11947):**
+**Форма вызова [`evtag_unmarshal`](../net.lm2#L11946):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
@@ -15923,7 +15923,7 @@ net.event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
 
 **Реализация C:** [event_tagging.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-472)
 
-Источник: [event_tagging.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-469) · [tag.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-114) · [LMX adapter: net.lm2:11937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11937)
+Источник: [event_tagging.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-469) · [tag.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-114) · [LMX adapter: net.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11936)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15950,7 +15950,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_fixed ( struct evbuffer * src , ev_uint
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal_fixed`](../net.lm2#L11566):**
+**Форма вызова [`evtag_unmarshal_fixed`](../net.lm2#L11565):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
@@ -15958,7 +15958,7 @@ net.event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data inp
 
 **Реализация C:** [event_tagging.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-544)
 
-Источник: [event_tagging.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-541) · [tag.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-133) · [LMX adapter: net.lm2:11554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11554)
+Источник: [event_tagging.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-541) · [tag.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-133) · [LMX adapter: net.lm2:11553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11553)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -15983,7 +15983,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_header ( struct evbuffer * evbuf , ev_u
 
 **Результат:** -1 в случае сбоя или количество byte в оставшейся payload.
 
-**Форма вызова [`evtag_unmarshal_header`](../net.lm2#L11932):**
+**Форма вызова [`evtag_unmarshal_header`](../net.lm2#L11931):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
@@ -16000,7 +16000,7 @@ net.event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
 
 **Реализация C:** [event_tagging.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-443)
 
-Источник: [event_tagging.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-440) · [tag.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-64) · [LMX adapter: net.lm2:11917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11917) · [tag.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-74) · [LMX adapter: net.lm2:11917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11917)
+Источник: [event_tagging.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-440) · [tag.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-64) · [LMX adapter: net.lm2:11916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11916) · [tag.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-74) · [LMX adapter: net.lm2:11916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11916)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16026,7 +16026,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int ( struct evbuffer * evbuf , ev_uint
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal_int`](../net.lm2#L11581):**
+**Форма вызова [`evtag_unmarshal_int`](../net.lm2#L11580):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
@@ -16034,7 +16034,7 @@ net.event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger
 
 **Реализация C:** [event_tagging.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-490)
 
-Источник: [event_tagging.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-487) · [tag.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-126) · [LMX adapter: net.lm2:11571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11571)
+Источник: [event_tagging.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-487) · [tag.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-126) · [LMX adapter: net.lm2:11570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11570)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16058,7 +16058,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int64 ( struct evbuffer * evbuf , ev_ui
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal_int64`](../net.lm2#L11595):**
+**Форма вызова [`evtag_unmarshal_int64`](../net.lm2#L11594):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
@@ -16066,7 +16066,7 @@ net.event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteg
 
 **Реализация C:** [event_tagging.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-516)
 
-Источник: [tag.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-129) · [LMX adapter: net.lm2:11586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11586)
+Источник: [tag.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-129) · [LMX adapter: net.lm2:11585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11585)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16090,7 +16090,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_string ( struct evbuffer * evbuf , ev_u
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal_string`](../net.lm2#L11609):**
+**Форма вызова [`evtag_unmarshal_string`](../net.lm2#L11608):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
@@ -16098,7 +16098,7 @@ net.event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstri
 
 **Реализация C:** [event_tagging.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-563)
 
-Источник: [tag.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-137) · [LMX adapter: net.lm2:11600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11600)
+Источник: [tag.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-137) · [LMX adapter: net.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11599)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16122,7 +16122,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_timeval ( struct evbuffer * evbuf , ev_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evtag_unmarshal_timeval`](../net.lm2#L11636):**
+**Форма вызова [`evtag_unmarshal_timeval`](../net.lm2#L11635):**
 
 ```lm2
 net.event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
@@ -16130,7 +16130,7 @@ net.event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
 
 **Реализация C:** [event_tagging.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-585)
 
-Источник: [tag.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-141) · [LMX adapter: net.lm2:11627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11627)
+Источник: [tag.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=ru#line-141) · [LMX adapter: net.lm2:11626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-11626)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16150,7 +16150,7 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debugging ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evthread_enable_lock_debugging`](../net.lm2#L14380):**
+**Форма вызова [`evthread_enable_lock_debugging`](../net.lm2#L14379):**
 
 ```lm2
 net.event\libevent\evthread_enable_lock_debugging()
@@ -16165,7 +16165,7 @@ net.event\libevent\evthread_enable_lock_debugging()
 
 **Реализация C:** [evthread.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-318)
 
-Источник: [thread.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-221) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353) · [thread.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-228) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353)
+Источник: [thread.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-221) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352) · [thread.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-228) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16185,7 +16185,7 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debuging ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evthread_enable_lock_debuging`](../net.lm2#L14386):**
+**Форма вызова [`evthread_enable_lock_debuging`](../net.lm2#L14385):**
 
 ```lm2
 net.event\libevent\evthread_enable_lock_debuging()
@@ -16200,7 +16200,7 @@ net.event\libevent\evthread_enable_lock_debuging()
 
 **Реализация C:** [evthread.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-312)
 
-Источник: [evthread.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-310) · [thread.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-230) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353) · [thread.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-233) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353)
+Источник: [evthread.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-310) · [thread.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-230) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352) · [thread.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-233) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16224,7 +16224,7 @@ EVENT2_EXPORT_SYMBOL int evthread_make_base_notifiable ( struct event_base * bas
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evthread_make_base_notifiable`](../net.lm2#L15291):**
+**Форма вызова [`evthread_make_base_notifiable`](../net.lm2#L15290):**
 
 ```lm2
 net.event\libevent\evthread_make_base_notifiable(input_base)
@@ -16252,7 +16252,7 @@ int:
 
 **Реализация C:** [event.c:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3632)
 
-Источник: [thread.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-238) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15277) · [thread.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-247) · [LMX adapter: net.lm2:15277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15277)
+Источник: [thread.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-238) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15276) · [thread.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-247) · [LMX adapter: net.lm2:15276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15276)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16276,7 +16276,7 @@ EVENT2_EXPORT_SYMBOL int evthread_set_condition_callbacks ( const struct evthrea
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evthread_set_condition_callbacks`](../net.lm2#L14671):**
+**Форма вызова [`evthread_set_condition_callbacks`](../net.lm2#L14670):**
 
 ```lm2
 net.event\libevent\evthread_set_condition_callbacks(input_arg1)
@@ -16291,7 +16291,7 @@ net.event\libevent\evthread_set_condition_callbacks(input_arg1)
 
 **Реализация C:** [evthread.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-136)
 
-Источник: [thread.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-172) · [LMX adapter: net.lm2:14663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14663) · [thread.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-181) · [LMX adapter: net.lm2:14663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14663) · [evthread.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-136)
+Источник: [thread.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-172) · [LMX adapter: net.lm2:14662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14662) · [thread.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-181) · [LMX adapter: net.lm2:14662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14662) · [evthread.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-136)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16313,7 +16313,7 @@ EVENT2_EXPORT_SYMBOL void evthread_set_id_callback ( unsigned long ( * id_fn ) (
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evthread_set_id_callback`](../net.lm2#L10102):**
+**Форма вызова [`evthread_set_id_callback`](../net.lm2#L10101):**
 
 ```lm2
 net.event\libevent\evthread_set_id_callback(input_id_fn)
@@ -16321,7 +16321,7 @@ net.event\libevent\evthread_set_id_callback(input_id_fn)
 
 **Реализация C:** [evthread.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-72)
 
-Источник: [thread.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-184) · [LMX adapter: net.lm2:10096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10096) · [thread.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-192) · [LMX adapter: net.lm2:10096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10096)
+Источник: [thread.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-184) · [LMX adapter: net.lm2:10095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10095) · [thread.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-192) · [LMX adapter: net.lm2:10095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10095)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16345,7 +16345,7 @@ EVENT2_EXPORT_SYMBOL int evthread_set_lock_callbacks ( const struct evthread_loc
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evthread_set_lock_callbacks`](../net.lm2#L14684):**
+**Форма вызова [`evthread_set_lock_callbacks`](../net.lm2#L14683):**
 
 ```lm2
 net.event\libevent\evthread_set_lock_callbacks(input_arg1)
@@ -16360,7 +16360,7 @@ net.event\libevent\evthread_set_lock_callbacks(input_arg1)
 
 **Реализация C:** [evthread.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-93)
 
-Источник: [thread.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-121) · [LMX adapter: net.lm2:14676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14676) · [thread.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-130) · [LMX adapter: net.lm2:14676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14676) · [evthread.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-93)
+Источник: [thread.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-121) · [LMX adapter: net.lm2:14675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14675) · [thread.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-130) · [LMX adapter: net.lm2:14675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14675) · [evthread.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-93)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16382,7 +16382,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_pthreads ( void )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evthread_use_pthreads`](../net.lm2#L14246):**
+**Форма вызова [`evthread_use_pthreads`](../net.lm2#L14245):**
 
 ```lm2
 net.event\libevent\evthread_use_pthreads()
@@ -16390,7 +16390,7 @@ net.event\libevent\evthread_use_pthreads()
 
 **Реализация C:** [evthread_pthread.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_pthread.c&lang=ru#line-164)
 
-Источник: [thread.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-209) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199) · [thread.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-215) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199)
+Источник: [thread.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-209) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198) · [thread.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-215) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16412,7 +16412,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_windows_threads ( void )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evthread_use_windows_threads`](../net.lm2#L14254):**
+**Форма вызова [`evthread_use_windows_threads`](../net.lm2#L14253):**
 
 ```lm2
 net.event\libevent\evthread_use_windows_threads()
@@ -16420,7 +16420,7 @@ net.event\libevent\evthread_use_windows_threads()
 
 **Реализация C:** [evthread_win32.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_win32.c&lang=ru#line-300)
 
-Источник: [thread.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-196) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199) · [thread.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-201) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199)
+Источник: [thread.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-196) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198) · [thread.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=ru#line-201) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16445,7 +16445,7 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strcasecmp ( const char * str1 , const cha
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_ascii_strcasecmp`](../net.lm2#L9986):**
+**Форма вызова [`evutil_ascii_strcasecmp`](../net.lm2#L9985):**
 
 ```lm2
 net.event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
@@ -16453,7 +16453,7 @@ net.event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
 
 **Реализация C:** [evutil.c:2394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2394)
 
-Источник: [util.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-658) · [LMX adapter: net.lm2:9978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9978) · [util.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-662) · [LMX adapter: net.lm2:9978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9978)
+Источник: [util.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-658) · [LMX adapter: net.lm2:9977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9977) · [util.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-662) · [LMX adapter: net.lm2:9977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9977)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16479,7 +16479,7 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strncasecmp ( const char * str1 , const ch
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_ascii_strncasecmp`](../net.lm2#L10265):**
+**Форма вызова [`evutil_ascii_strncasecmp`](../net.lm2#L10264):**
 
 ```lm2
 net.event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
@@ -16487,7 +16487,7 @@ net.event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
 
 **Реализация C:** [evutil.c:2408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2408)
 
-Источник: [util.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-663) · [LMX adapter: net.lm2:10255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10255) · [util.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-667) · [LMX adapter: net.lm2:10255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10255)
+Источник: [util.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-663) · [LMX adapter: net.lm2:10254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10254) · [util.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-667) · [LMX adapter: net.lm2:10254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10254)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16511,7 +16511,7 @@ EVENT2_EXPORT_SYMBOL int evutil_closesocket ( evutil_socket_t sock )
 
 **Результат:** 0 в случае успеха (независимо от того, поддерживается операция или нет), -1 в случае сбоя
 
-**Форма вызова [`evutil_closesocket`](../net.lm2#L10114):**
+**Форма вызова [`evutil_closesocket`](../net.lm2#L10113):**
 
 ```lm2
 net.event\libevent\evutil_closesocket(input_sock)
@@ -16530,7 +16530,7 @@ int: status := net.event\libevent\evutil_closesocket(sock), succeeded := status 
 
 **Реализация C:** [evutil.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-455)
 
-Источник: [util.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-447) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-455) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+Источник: [util.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-447) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-455) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -16555,7 +16555,7 @@ EVENT2_EXPORT_SYMBOL int evutil_configure_monotonic_time ( struct evutil_monoton
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_configure_monotonic_time`](../net.lm2#L14091):**
+**Форма вызова [`evutil_configure_monotonic_time`](../net.lm2#L14090):**
 
 ```lm2
 net.event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
@@ -16583,7 +16583,7 @@ int:
 
 **Реализация C:** [evutil_time.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-279)
 
-Источник: [evutil_time.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-275) · [util.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-357) · [LMX adapter: net.lm2:14082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14082) · [util.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-361) · [LMX adapter: net.lm2:14082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14082)
+Источник: [evutil_time.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-275) · [util.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-357) · [LMX adapter: net.lm2:14081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14081) · [util.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-361) · [LMX adapter: net.lm2:14081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14081)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16609,7 +16609,7 @@ EVENT2_EXPORT_SYMBOL int evutil_date_rfc1123 ( char * date , const size_t datele
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_date_rfc1123`](../net.lm2#L10728):**
+**Форма вызова [`evutil_date_rfc1123`](../net.lm2#L10727):**
 
 ```lm2
 net.event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
@@ -16617,7 +16617,7 @@ net.event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
 
 **Реализация C:** [evutil_time.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-184)
 
-Источник: [util.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-334) · [LMX adapter: net.lm2:10716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10716) · [util.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-341) · [LMX adapter: net.lm2:10716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10716)
+Источник: [util.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-334) · [LMX adapter: net.lm2:10715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10715) · [util.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-341) · [LMX adapter: net.lm2:10715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10715)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16639,7 +16639,7 @@ EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evutil_freeaddrinfo`](../net.lm2#L15655):**
+**Форма вызова [`evutil_freeaddrinfo`](../net.lm2#L15654):**
 
 ```lm2
 net.event\libevent\evutil_freeaddrinfo(input_ai)
@@ -16647,7 +16647,7 @@ net.event\libevent\evutil_freeaddrinfo(input_ai)
 
 **Реализация C:** [evutil.c:1577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1577)
 
-Источник: [util.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-811) · [LMX adapter: net.lm2:15650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15650) · [util.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-813) · [LMX adapter: net.lm2:15650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15650)
+Источник: [util.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-811) · [LMX adapter: net.lm2:15649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15649) · [util.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-813) · [LMX adapter: net.lm2:15649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15649)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -16669,7 +16669,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_gai_strerror ( int err )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evutil_gai_strerror`](../net.lm2#L10197):**
+**Форма вызова [`evutil_gai_strerror`](../net.lm2#L10196):**
 
 ```lm2
 net.event\libevent\evutil_gai_strerror(input_err)
@@ -16677,7 +16677,7 @@ net.event\libevent\evutil_gai_strerror(input_err)
 
 **Реализация C:** [evutil.c:1640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1640)
 
-Источник: [util.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-816) · [LMX adapter: net.lm2:10185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10185)
+Источник: [util.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-816) · [LMX adapter: net.lm2:10184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10184)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16704,7 +16704,7 @@ EVENT2_EXPORT_SYMBOL int evutil_getaddrinfo ( const char * nodename , const char
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_getaddrinfo`](../net.lm2#L10250):**
+**Форма вызова [`evutil_getaddrinfo`](../net.lm2#L10249):**
 
 ```lm2
 net.event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
@@ -16723,7 +16723,7 @@ net.event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_
 
 **Реализация C:** [evutil.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1386)
 
-Источник: [util.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-796) · [LMX adapter: net.lm2:10237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10237) · [util.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-808) · [LMX adapter: net.lm2:10237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10237)
+Источник: [util.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-796) · [LMX adapter: net.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10236) · [util.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-808) · [LMX adapter: net.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10236)
 
 [По теме: Как DNS и mDNS связывают имена, addresses и services](../../../../html/read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
@@ -16748,7 +16748,7 @@ EVENT2_EXPORT_SYMBOL int evutil_gettime_monotonic ( struct evutil_monotonic_time
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_gettime_monotonic`](../net.lm2#L14108):**
+**Форма вызова [`evutil_gettime_monotonic`](../net.lm2#L14107):**
 
 ```lm2
 net.event\libevent\evutil_gettime_monotonic(input_timer input_tp)
@@ -16765,7 +16765,7 @@ net.event\libevent\evutil_gettime_monotonic(input_timer input_tp)
 
 **Реализация C:** [evutil_time.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-289)
 
-Источник: [evutil_time.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-285) · [util.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-364) · [LMX adapter: net.lm2:14096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14096) · [util.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-375) · [LMX adapter: net.lm2:14096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14096)
+Источник: [evutil_time.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-285) · [util.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-364) · [LMX adapter: net.lm2:14095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14095) · [util.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-375) · [LMX adapter: net.lm2:14095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14095)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16788,7 +16788,7 @@ EVENT2_EXPORT_SYMBOL int evutil_gettimeofday ( struct timeval * tv , struct time
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_gettimeofday`](../net.lm2#L14120):**
+**Форма вызова [`evutil_gettimeofday`](../net.lm2#L14119):**
 
 ```lm2
 net.event\libevent\evutil_gettimeofday(input_tv input_tz)
@@ -16796,7 +16796,7 @@ net.event\libevent\evutil_gettimeofday(input_tv input_tz)
 
 **Реализация C:** [evutil_time.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-72)
 
-Источник: [util.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-590) · [LMX adapter: net.lm2:14113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14113)
+Источник: [util.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-590) · [LMX adapter: net.lm2:14112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14112)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16823,7 +16823,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_inet_ntop ( int af , const void * src ,
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evutil_inet_ntop`](../net.lm2#L10583):**
+**Форма вызова [`evutil_inet_ntop`](../net.lm2#L10582):**
 
 ```lm2
 net.event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
@@ -16831,7 +16831,7 @@ net.event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
 
 **Реализация C:** [evutil.c:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1897)
 
-Источник: [util.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-612) · [LMX adapter: net.lm2:10571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10571) · [util.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-614) · [LMX adapter: net.lm2:10571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10571)
+Источник: [util.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-612) · [LMX adapter: net.lm2:10570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10570) · [util.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-614) · [LMX adapter: net.lm2:10570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10570)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16857,7 +16857,7 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton ( int af , const char * src , void * d
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_inet_pton`](../net.lm2#L10549):**
+**Форма вызова [`evutil_inet_pton`](../net.lm2#L10548):**
 
 ```lm2
 net.event\libevent\evutil_inet_pton(input_af input_src input_dst)
@@ -16865,7 +16865,7 @@ net.event\libevent\evutil_inet_pton(input_af input_src input_dst)
 
 **Реализация C:** [evutil.c:2029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2029)
 
-Источник: [util.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-621) · [LMX adapter: net.lm2:10539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10539) · [util.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-623) · [LMX adapter: net.lm2:10539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10539)
+Источник: [util.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-621) · [LMX adapter: net.lm2:10538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10538) · [util.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-623) · [LMX adapter: net.lm2:10538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10538)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16892,7 +16892,7 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton_scope ( int af , const char * src , vo
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_inet_pton_scope`](../net.lm2#L10566):**
+**Форма вызова [`evutil_inet_pton_scope`](../net.lm2#L10565):**
 
 ```lm2
 net.event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
@@ -16900,7 +16900,7 @@ net.event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_ind
 
 **Реализация C:** [evutil.c:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1993)
 
-Источник: [util.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-615) · [LMX adapter: net.lm2:10554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10554) · [util.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-619) · [LMX adapter: net.lm2:10554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10554)
+Источник: [util.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-615) · [LMX adapter: net.lm2:10553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10553) · [util.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-619) · [LMX adapter: net.lm2:10553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10553)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -16924,7 +16924,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_ipv6only ( evutil_socket_t so
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evutil_make_listen_socket_ipv6only`](../net.lm2#L10121):**
+**Форма вызова [`evutil_make_listen_socket_ipv6only`](../net.lm2#L10120):**
 
 ```lm2
 net.event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
@@ -16939,7 +16939,7 @@ net.event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
 
 **Реализация C:** [evutil.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-395)
 
-Источник: [util.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-426) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-436) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+Источник: [util.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-426) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-436) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -16963,7 +16963,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable ( evutil_socket_t s
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evutil_make_listen_socket_reuseable`](../net.lm2#L10128):**
+**Форма вызова [`evutil_make_listen_socket_reuseable`](../net.lm2#L10127):**
 
 ```lm2
 net.event\libevent\evutil_make_listen_socket_reuseable(input_sock)
@@ -16980,7 +16980,7 @@ net.event\libevent\evutil_make_listen_socket_reuseable(input_sock)
 
 **Реализация C:** [evutil.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-366)
 
-Источник: [util.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-399) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-411) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+Источник: [util.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-399) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-411) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -17004,7 +17004,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable_port ( evutil_socke
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L10135):**
+**Форма вызова [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L10134):**
 
 ```lm2
 net.event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
@@ -17021,7 +17021,7 @@ net.event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
 
 **Реализация C:** [evutil.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-381)
 
-Источник: [util.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-413) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-424) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+Источник: [util.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-413) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-424) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -17045,7 +17045,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_closeonexec ( evutil_socket_t sock )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evutil_make_socket_closeonexec`](../net.lm2#L10143):**
+**Форма вызова [`evutil_make_socket_closeonexec`](../net.lm2#L10142):**
 
 ```lm2
 net.event\libevent\evutil_make_socket_closeonexec(input_sock)
@@ -17053,7 +17053,7 @@ net.event\libevent\evutil_make_socket_closeonexec(input_sock)
 
 **Реализация C:** [evutil.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-420)
 
-Источник: [util.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-438) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-445) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+Источник: [util.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-438) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-445) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -17077,7 +17077,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_nonblocking ( evutil_socket_t sock )
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-**Форма вызова [`evutil_make_socket_nonblocking`](../net.lm2#L10150):**
+**Форма вызова [`evutil_make_socket_nonblocking`](../net.lm2#L10149):**
 
 ```lm2
 net.event\libevent\evutil_make_socket_nonblocking(input_sock)
@@ -17098,7 +17098,7 @@ int:
 
 **Реализация C:** [evutil.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-319)
 
-Источник: [util.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-391) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-397) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+Источник: [util.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-391) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-397) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -17122,7 +17122,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_tcp_listen_socket_deferred ( evutil_socket_
 
 **Результат:** 0 в случае успеха (независимо от того, поддерживается операция или нет), -1 в случае сбоя
 
-**Форма вызова [`evutil_make_tcp_listen_socket_deferred`](../net.lm2#L10158):**
+**Форма вызова [`evutil_make_tcp_listen_socket_deferred`](../net.lm2#L10157):**
 
 ```lm2
 net.event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
@@ -17137,7 +17137,7 @@ net.event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
 
 **Реализация C:** [evutil.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-406)
 
-Источник: [util.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-458) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-470) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+Источник: [util.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-458) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-470) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -17159,7 +17159,7 @@ EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evutil_monotonic_timer_free`](../net.lm2#L15666):**
+**Форма вызова [`evutil_monotonic_timer_free`](../net.lm2#L15665):**
 
 ```lm2
 net.event\libevent\evutil_monotonic_timer_free(input_timer)
@@ -17174,7 +17174,7 @@ net.event\libevent\evutil_monotonic_timer_free(input_timer)
 
 **Реализация C:** [evutil_time.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-268)
 
-Источник: [evutil_time.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-264) · [util.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-351) · [LMX adapter: net.lm2:15660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15660) · [util.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-355) · [LMX adapter: net.lm2:15660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15660)
+Источник: [evutil_time.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-264) · [util.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-351) · [LMX adapter: net.lm2:15659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15659) · [util.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-355) · [LMX adapter: net.lm2:15659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-15659)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -17196,7 +17196,7 @@ EVENT2_EXPORT_SYMBOL struct evutil_monotonic_timer * evutil_monotonic_timer_new 
 
 **Нативный результат:** `struct evutil_monotonic_timer *`.
 
-**Форма вызова [`evutil_monotonic_timer_new`](../net.lm2#L14341):**
+**Форма вызова [`evutil_monotonic_timer_new`](../net.lm2#L14340):**
 
 ```lm2
 net.event\libevent\evutil_monotonic_timer_new()
@@ -17211,7 +17211,7 @@ net.event\libevent\evutil_monotonic_timer_new()
 
 **Реализация C:** [evutil_time.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-251)
 
-Источник: [evutil_time.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-247) · [util.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-343) · [LMX adapter: net.lm2:14333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14333) · [util.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-349) · [LMX adapter: net.lm2:14333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14333)
+Источник: [evutil_time.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-247) · [util.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-343) · [LMX adapter: net.lm2:14332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14332) · [util.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-349) · [LMX adapter: net.lm2:14332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14332)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -17237,7 +17237,7 @@ EVENT2_EXPORT_SYMBOL int evutil_parse_sockaddr_port ( const char * str , struct 
 
 **Результат:** -1, если адрес сформирован неправильно, если порт находится вне диапазона или если out недостаточно велик для хранения результата.  В противном случае в случае успеха возвращается 0.
 
-**Форма вызова [`evutil_parse_sockaddr_port`](../net.lm2#L10409):**
+**Форма вызова [`evutil_parse_sockaddr_port`](../net.lm2#L10408):**
 
 ```lm2
 net.event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
@@ -17272,7 +17272,7 @@ int:
 
 **Реализация C:** [evutil.c:2141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2141)
 
-Источник: [util.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-626) · [LMX adapter: net.lm2:10395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10395) · [util.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-647) · [LMX adapter: net.lm2:10395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10395)
+Источник: [util.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-626) · [LMX adapter: net.lm2:10394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10394) · [util.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-647) · [LMX adapter: net.lm2:10394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10394)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -17295,7 +17295,7 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_add_bytes ( const char * dat , size_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evutil_secure_rng_add_bytes`](../net.lm2#L10421):**
+**Форма вызова [`evutil_secure_rng_add_bytes`](../net.lm2#L10420):**
 
 ```lm2
 net.event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
@@ -17312,7 +17312,7 @@ net.event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
 
 **Реализация C:** [evutil_rand.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=ru#line-195)
 
-Источник: [util.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-866) · [LMX adapter: net.lm2:10414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10414) · [util.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-881) · [LMX adapter: net.lm2:10414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10414)
+Источник: [util.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-866) · [LMX adapter: net.lm2:10413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10413) · [util.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-881) · [LMX adapter: net.lm2:10413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10413)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -17335,7 +17335,7 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_get_bytes ( void * buf , size_t n )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`evutil_secure_rng_get_bytes`](../net.lm2#L10711):**
+**Форма вызова [`evutil_secure_rng_get_bytes`](../net.lm2#L10710):**
 
 ```lm2
 net.event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
@@ -17363,7 +17363,7 @@ if: hasItem
 
 **Реализация C:** [evutil_rand.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=ru#line-188)
 
-Источник: [util.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-818) · [LMX adapter: net.lm2:10704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10704) · [util.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-828) · [LMX adapter: net.lm2:10704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10704)
+Источник: [util.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-818) · [LMX adapter: net.lm2:10703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10703) · [util.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-828) · [LMX adapter: net.lm2:10703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10703)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -17385,7 +17385,7 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_init ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_secure_rng_init`](../net.lm2#L14260):**
+**Форма вызова [`evutil_secure_rng_init`](../net.lm2#L14259):**
 
 ```lm2
 net.event\libevent\evutil_secure_rng_init()
@@ -17402,7 +17402,7 @@ net.event\libevent\evutil_secure_rng_init()
 
 **Реализация C — варианты исходников:** [evutil_rand.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=ru#line-53) · [evutil_rand.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=ru#line-169)
 
-Источник: [util.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-830) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199) · [util.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-847) · [LMX adapter: net.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14199)
+Источник: [util.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-830) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198) · [util.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-847) · [LMX adapter: net.lm2:14198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14198)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -17426,7 +17426,7 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_set_urandom_device_file ( char * fnam
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L14415):**
+**Форма вызова [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L14414):**
 
 ```lm2
 net.event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
@@ -17447,7 +17447,7 @@ net.event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
 
 **Реализация C — варианты исходников:** [evutil_rand.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=ru#line-47) · [evutil_rand.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=ru#line-158)
 
-Источник: [evutil_rand.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=ru#line-27) · [util.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-849) · [LMX adapter: net.lm2:14409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14409) · [util.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-863) · [LMX adapter: net.lm2:14409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14409)
+Источник: [evutil_rand.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=ru#line-27) · [util.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-849) · [LMX adapter: net.lm2:14408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14408) · [util.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-863) · [LMX adapter: net.lm2:14408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14408)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -17506,7 +17506,7 @@ EVENT2_EXPORT_SYMBOL int evutil_sockaddr_cmp ( const struct sockaddr * sa1 , con
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_sockaddr_cmp`](../net.lm2#L10851):**
+**Форма вызова [`evutil_sockaddr_cmp`](../net.lm2#L10850):**
 
 ```lm2
 net.event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
@@ -17514,7 +17514,7 @@ net.event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
 
 **Реализация C:** [evutil.c:2277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2277)
 
-Источник: [util.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-649) · [LMX adapter: net.lm2:10840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10840) · [util.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-655) · [LMX adapter: net.lm2:10840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10840)
+Источник: [util.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-649) · [LMX adapter: net.lm2:10839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10839) · [util.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-655) · [LMX adapter: net.lm2:10839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10839)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -17538,7 +17538,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_socket_error_to_string ( int errcode )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`evutil_socket_error_to_string`](../net.lm2#L10207):**
+**Форма вызова [`evutil_socket_error_to_string`](../net.lm2#L10206):**
 
 ```lm2
 net.event\libevent\evutil_socket_error_to_string(input_errcode)
@@ -17553,7 +17553,7 @@ net.event\libevent\evutil_socket_error_to_string(input_errcode)
 
 **Реализация C:** [evutil.c:1758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1758)
 
-Источник: [evutil.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1756) · [util.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-481) · [LMX adapter: net.lm2:10201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10201) · [util.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-483) · [LMX adapter: net.lm2:10201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10201)
+Источник: [evutil.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1756) · [util.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-481) · [LMX adapter: net.lm2:10200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10200) · [util.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-483) · [LMX adapter: net.lm2:10200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10200)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -17577,7 +17577,7 @@ EVENT2_EXPORT_SYMBOL int evutil_socket_geterror ( evutil_socket_t sock )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_socket_geterror`](../net.lm2#L10164):**
+**Форма вызова [`evutil_socket_geterror`](../net.lm2#L10163):**
 
 ```lm2
 net.event\libevent\evutil_socket_geterror(input_sock)
@@ -17598,7 +17598,7 @@ int:
 
 **Реализация C:** [evutil.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-526)
 
-Источник: [util.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-478) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107) · [util.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-480) · [LMX adapter: net.lm2:10107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10107)
+Источник: [util.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-478) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106) · [util.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-480) · [LMX adapter: net.lm2:10106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10106)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -17625,7 +17625,7 @@ EVENT2_EXPORT_SYMBOL int evutil_socketpair ( int d , int type , int protocol , e
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_socketpair`](../net.lm2#L10616):**
+**Форма вызова [`evutil_socketpair`](../net.lm2#L10615):**
 
 ```lm2
 net.event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
@@ -17644,7 +17644,7 @@ parameter и return value такие же, как для сокетной пар
 
 **Реализация C:** [evutil.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-203)
 
-Источник: [util.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-378) · [LMX adapter: net.lm2:10606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10606) · [util.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-390) · [LMX adapter: net.lm2:10606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10606)
+Источник: [util.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-378) · [LMX adapter: net.lm2:10605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10605) · [util.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-390) · [LMX adapter: net.lm2:10605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10605)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -17670,7 +17670,7 @@ EVENT2_EXPORT_SYMBOL ev_int64_t evutil_strtoll ( const char * s , char * * endpt
 
 **Нативный результат:** `ev_int64_t`.
 
-**Форма вызова [`evutil_strtoll`](../net.lm2#L10368):**
+**Форма вызова [`evutil_strtoll`](../net.lm2#L10367):**
 
 ```lm2
 net.event\libevent\evutil_strtoll(input_s input_endptr input_base)
@@ -17678,7 +17678,7 @@ net.event\libevent\evutil_strtoll(input_s input_endptr input_base)
 
 **Реализация C:** [evutil.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-465)
 
-Источник: [util.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-580) · [LMX adapter: net.lm2:10358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10358) · [util.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-582) · [LMX adapter: net.lm2:10358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10358)
+Источник: [util.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-580) · [LMX adapter: net.lm2:10357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10357) · [util.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-582) · [LMX adapter: net.lm2:10357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10357)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -17705,7 +17705,7 @@ EVENT2_EXPORT_SYMBOL int evutil_vsnprintf ( char * buf , size_t buflen , const c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`evutil_vsnprintf`](../net.lm2#L10746):**
+**Форма вызова [`evutil_vsnprintf`](../net.lm2#L10745):**
 
 ```lm2
 net.event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
@@ -17713,7 +17713,7 @@ net.event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap
 
 **Реализация C:** [evutil.c:1870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1870)
 
-Источник: [util.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-602) · [LMX adapter: net.lm2:10733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10733) · [util.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-606) · [LMX adapter: net.lm2:10733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10733)
+Источник: [util.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-602) · [LMX adapter: net.lm2:10732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10732) · [util.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=ru#line-606) · [LMX adapter: net.lm2:10732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10732)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -17733,7 +17733,7 @@ EVENT2_EXPORT_SYMBOL void libevent_global_shutdown ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`libevent_global_shutdown`](../net.lm2#L14392):**
+**Форма вызова [`libevent_global_shutdown`](../net.lm2#L14391):**
 
 ```lm2
 net.event\libevent\libevent_global_shutdown()
@@ -17752,6 +17752,6 @@ net.event\libevent\libevent_global_shutdown()
 
 **Реализация C:** [event.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3946)
 
-Источник: [event.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1651) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353) · [event.h:1666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1666) · [LMX adapter: net.lm2:14353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14353)
+Источник: [event.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1651) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352) · [event.h:1666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=ru#line-1666) · [LMX adapter: net.lm2:14352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14352)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)

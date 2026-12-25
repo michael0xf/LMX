@@ -53,7 +53,7 @@ double activation_function ( double x , ActivationFunction func )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`activation_function`](../ml.lm2#L72):**
+**Форма вызова [`activation_function`](../ml.lm2#L71):**
 
 ```lm2
 ml.afan_neural_network\activation_function(input_x input_func)
@@ -61,7 +61,7 @@ ml.afan_neural_network\activation_function(input_x input_func)
 
 **Реализация C:** [neural_network.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-65)
 
-Источник: [neural_network.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-52) · [LMX adapter: ml.lm2:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-65)
+Источник: [neural_network.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-52) · [LMX adapter: ml.lm2:64](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-64)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -84,7 +84,7 @@ double activation_function_derivative ( double x , ActivationFunction func )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`activation_function_derivative`](../ml.lm2#L78):**
+**Форма вызова [`activation_function_derivative`](../ml.lm2#L77):**
 
 ```lm2
 ml.afan_neural_network\activation_function_derivative(input_x input_func)
@@ -92,7 +92,7 @@ ml.afan_neural_network\activation_function_derivative(input_x input_func)
 
 **Реализация C:** [neural_network.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-82)
 
-Источник: [neural_network.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-53) · [LMX adapter: ml.lm2:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-65)
+Источник: [neural_network.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-53) · [LMX adapter: ml.lm2:64](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-64)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -114,7 +114,7 @@ void backward_propagation ( NeuralNetwork * network , double * expected_output ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`backward_propagation`](../ml.lm2#L160):**
+**Форма вызова [`backward_propagation`](../ml.lm2#L159):**
 
 ```lm2
 ml.afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
@@ -122,7 +122,7 @@ ml.afan_neural_network\backward_propagation(input_network input_expected_output 
 
 **Реализация C:** [neural_network.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-160)
 
-Источник: [neural_network.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-51) · [LMX adapter: ml.lm2:151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-151)
+Источник: [neural_network.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-51) · [LMX adapter: ml.lm2:150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-150)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -153,7 +153,7 @@ ml.afan_neural_network\compute_error(3.0 1.0)
 
 Ожидаемый результат — `2.0`.
 
-**Форма вызова [`compute_error`](../ml.lm2#L60):**
+**Форма вызова [`compute_error`](../ml.lm2#L59):**
 
 ```lm2
 ml.afan_neural_network\compute_error(input_output input_expected_output)
@@ -161,7 +161,7 @@ ml.afan_neural_network\compute_error(input_output input_expected_output)
 
 **Реализация C:** [neural_network.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-141)
 
-Источник: [neural_network.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-56) · [LMX adapter: ml.lm2:54](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-54)
+Источник: [neural_network.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-56) · [LMX adapter: ml.lm2:53](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-53)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -186,7 +186,7 @@ double compute_loss ( double * output , double * expected_output , int length , 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`compute_loss`](../ml.lm2#L175):**
+**Форма вызова [`compute_loss`](../ml.lm2#L174):**
 
 ```lm2
 ml.afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
@@ -194,7 +194,7 @@ ml.afan_neural_network\compute_loss(input_output input_expected_output input_len
 
 **Реализация C:** [neural_network.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
 
-Источник: [neural_network.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-54) · [LMX adapter: ml.lm2:165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-165) · [neural_network.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
+Источник: [neural_network.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-54) · [LMX adapter: ml.lm2:164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-164) · [neural_network.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -218,7 +218,7 @@ double compute_loss_derivative ( double output , double expected_output , LossFu
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`compute_loss_derivative`](../ml.lm2#L91):**
+**Форма вызова [`compute_loss_derivative`](../ml.lm2#L90):**
 
 ```lm2
 ml.afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
@@ -239,7 +239,7 @@ double:
 
 **Реализация C:** [neural_network.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-127)
 
-Источник: [neural_network.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-55) · [LMX adapter: ml.lm2:83](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-83)
+Источник: [neural_network.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-55) · [LMX adapter: ml.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-82)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -266,7 +266,7 @@ NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer 
 
 **Нативный результат:** `NeuralNetwork *`.
 
-**Форма вызова [`create_network`](../ml.lm2#L108):**
+**Форма вызова [`create_network`](../ml.lm2#L107):**
 
 ```lm2
 ml.afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
@@ -274,7 +274,7 @@ ml.afan_neural_network\create_network(input_num_layers input_neurons_per_layer i
 
 **Реализация C:** [neural_network.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-7)
 
-Источник: [neural_network.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-1) · [neural_network.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-47) · [LMX adapter: ml.lm2:96](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-96)
+Источник: [neural_network.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-1) · [neural_network.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-47) · [LMX adapter: ml.lm2:95](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-95)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -295,7 +295,7 @@ void forward_propagation ( NeuralNetwork * network , const double * input )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`forward_propagation`](../ml.lm2#L132):**
+**Форма вызова [`forward_propagation`](../ml.lm2#L131):**
 
 ```lm2
 ml.afan_neural_network\forward_propagation(input_network input_input)
@@ -303,7 +303,7 @@ ml.afan_neural_network\forward_propagation(input_network input_input)
 
 **Реализация C:** [neural_network.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-145)
 
-Источник: [neural_network.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-50) · [LMX adapter: ml.lm2:125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-125)
+Источник: [neural_network.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-50) · [LMX adapter: ml.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-124)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -321,14 +321,14 @@ LinearNeuron:
     run:
         sizes :[2]int [1, 1]
         input :[1]double [3]
-        net :@ml.afan_neural_network\NeuralNetwork ml.create_network(2 @sizes[0] AfanNeuralNetworkNative.linearActivation() AfanNeuralNetworkNative.meanSquaredError())
-        Standard\assert(net != 0)
+        net :@ml.afan_neural_network\NeuralNetwork ml.create_network(2 @sizes[0] micro_mlp_afan_neural_network.linearActivation() micro_mlp_afan_neural_network.meanSquaredError())
+        standard.assert(net != 0)
         net\layers[1]\neurons[0]\weights[0] := 2
         net\layers[1]\neurons[0]\bias := 1
         ml.forward_propagation(net @input[0])
-        Standard\assert(net\layers[1]\neurons[0]\output = 7)
+        standard.assert(net\layers[1]\neurons[0]\output = 7)
         ml.free_network(net)
-        Standard\puts("linear neuron: 2 * 3 + 1 = 7")
+        standard.puts("linear neuron: 2 * 3 + 1 = 7")
         return: 0
 ```
 
@@ -352,7 +352,7 @@ void free_network ( NeuralNetwork * network )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`free_network`](../ml.lm2#L185):**
+**Форма вызова [`free_network`](../ml.lm2#L184):**
 
 ```lm2
 ml.afan_neural_network\free_network(input_network)
@@ -360,7 +360,7 @@ ml.afan_neural_network\free_network(input_network)
 
 **Реализация C:** [neural_network.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-188)
 
-Источник: [neural_network.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-48) · [LMX adapter: ml.lm2:180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-180)
+Источник: [neural_network.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-48) · [LMX adapter: ml.lm2:179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-179)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -382,7 +382,7 @@ void initialize_weights ( NeuralNetwork * network , double min , double max )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`initialize_weights`](../ml.lm2#L146):**
+**Форма вызова [`initialize_weights`](../ml.lm2#L145):**
 
 ```lm2
 ml.afan_neural_network\initialize_weights(input_network input_min input_max)
@@ -390,7 +390,7 @@ ml.afan_neural_network\initialize_weights(input_network input_min input_max)
 
 **Реализация C:** [neural_network.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
 
-Источник: [neural_network.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-49) · [LMX adapter: ml.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-137) · [neural_network.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
+Источник: [neural_network.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-49) · [LMX adapter: ml.lm2:136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-136) · [neural_network.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -412,7 +412,7 @@ NeuralNetwork * load_network ( const char * filename )
 
 **Нативный результат:** `NeuralNetwork *`.
 
-**Форма вызова [`load_network`](../ml.lm2#L49):**
+**Форма вызова [`load_network`](../ml.lm2#L48):**
 
 ```lm2
 ml.afan_neural_network\load_network(input_filename)
@@ -432,7 +432,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [neural_network.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-231)
 
-Источник: [neural_network.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-58) · [LMX adapter: ml.lm2:44](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-44)
+Источник: [neural_network.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-58) · [LMX adapter: ml.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-43)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -453,7 +453,7 @@ void save_network ( NeuralNetwork * network , const char * filename )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`save_network`](../ml.lm2#L120):**
+**Форма вызова [`save_network`](../ml.lm2#L119):**
 
 ```lm2
 ml.afan_neural_network\save_network(input_network input_filename)
@@ -461,6 +461,6 @@ ml.afan_neural_network\save_network(input_network input_filename)
 
 **Реализация C:** [neural_network.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-201)
 
-Источник: [neural_network.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-57) · [LMX adapter: ml.lm2:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-113)
+Источник: [neural_network.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-57) · [LMX adapter: ml.lm2:112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-112)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)

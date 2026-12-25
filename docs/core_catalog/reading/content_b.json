@@ -1492,7 +1492,7 @@
             "ru": "Три RGBA pixels образуют ряд 3 × 1. QOI descriptor, запись параметров изображения, сообщает эти размеры и число channels: четыре.",
             "en": "Three RGBA pixels form a 3 × 1 row. The QOI descriptor, the image-parameter record, supplies those dimensions and the four-channel count."
           },
-          "code": "encoded :@ image.qoi\\qoi_encode(@pixels[0] @format @size)\nStandard\\assert(encoded != 0 && size > 0)\ndecoded :@ image.qoi\\qoi_decode(encoded size @restored 4)\nStandard\\assert(decoded != 0 && restored\\width = 3 && restored\\height = 1 && restored\\channels = 4)\nStandard\\assert(Standard\\memcmp(decoded @pixels[0] 12) = 0)",
+          "code": "encoded :@ image.qoi\\qoi_encode(@pixels[0] @format @size)\nstandard.assert(encoded != 0 && size > 0)\ndecoded :@ image.qoi\\qoi_decode(encoded size @restored 4)\nstandard.assert(decoded != 0 && restored\\width = 3 && restored\\height = 1 && restored\\channels = 4)\nstandard.assert(standard.memcmp(decoded @pixels[0] 12) = 0)",
           "explanation": {
             "ru": "Round trip сравнивает все двенадцать bytes, включая RGB полностью прозрачного pixel: отсутствие видимого вклада не удаляет сохранённые компоненты.",
             "en": "The round trip compares all twelve bytes, including a fully transparent pixel’s RGB: contributing nothing visibly does not erase stored components."
@@ -1508,12 +1508,12 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.qoi\\qoi_encode",
-              "line": 70639
+              "line": 70638
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.qoi\\qoi_decode",
-              "line": 70624
+              "line": 70623
             }
           ]
         },
@@ -1527,7 +1527,7 @@
             "ru": "В png и size уже находятся данные PNG и их размер. Изображение содержит gray [0, 85, 170, 255]; переменные для возвращаемых адресов и размеров объявлены заранее.",
             "en": "png and size already contain the PNG data and its size. The image holds gray values [0, 85, 170, 255]; variables for returned addresses and dimensions are declared beforehand."
           },
-          "code": "error := image.lodepng_decode32(@rgba @width @height png size)\nStandard\\free(png)\nif: error != 0\n    Standard\\free(rgba)\n    return: 1",
+          "code": "error := image.lodepng_decode32(@rgba @width @height png size)\nstandard.free(png)\nif: error != 0\n    standard.free(rgba)\n    return: 1",
           "explanation": {
             "ru": "После успешного decoding каждый gray становится R = G = B, alpha = 255.",
             "en": "Successful decoding repeats gray across RGB and sets alpha to 255."
@@ -1543,7 +1543,7 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.lodepng_decode32",
-              "line": 69383
+              "line": 69382
             }
           ]
         },
@@ -1573,17 +1573,17 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.olive\\olivec_canvas",
-              "line": 70495
+              "line": 70494
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.olive\\olivec_fill",
-              "line": 70439
+              "line": 70438
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.olive\\olivec_rect",
-              "line": 70413
+              "line": 70412
             }
           ]
         },
@@ -2588,7 +2588,7 @@
             "ru": "svgSource описывает rectangle с началом (1, 2), шириной 10 и высотой 20 внутри SVG 100 × 50. Сейчас извлекается описание формы для дальнейшего рисования.",
             "en": "svgSource describes a rectangle at (1, 2), ten units wide and twenty high, inside a 100 × 50 SVG. This step extracts the shape description for later drawing."
           },
-          "code": "diagram :@image.svg\\libsvgtiny\\struct_svgtiny_diagram image.svg\\svgtiny_create()\nStandard\\assert(diagram != 0)\nStandard\\assert(image.svg\\svgtiny_parse(diagram, @svgSource[0], Standard\\strlen(@svgSource[0]), \"file:///rectangle.svg\", 100, 50) = SvgtinyNative.svgtiny_OK())\nStandard\\assert(diagram\\width = 100 && diagram\\height = 50 && diagram\\shape_count = 1)\nStandard\\assert(diagram\\shape[0]\\fill = SvgtinyNative.rgb(255, 0, 0))\nStandard\\assert(diagram\\shape[0]\\path_length > 0 && diagram\\shape[0]\\path[0] = SvgtinyNative.svgtiny_PATH_MOVE())",
+          "code": "diagram :@image.svg\\libsvgtiny\\struct_svgtiny_diagram image.svg\\svgtiny_create()\nstandard.assert(diagram != 0)\nstandard.assert(image.svg\\svgtiny_parse(diagram, @svgSource[0], standard.strlen(@svgSource[0]), \"file:///rectangle.svg\", 100, 50) = netsurf_extra_libsvgtiny.svgtiny_OK())\nstandard.assert(diagram\\width = 100 && diagram\\height = 50 && diagram\\shape_count = 1)\nstandard.assert(diagram\\shape[0]\\fill = netsurf_extra_libsvgtiny.rgb(255, 0, 0))\nstandard.assert(diagram\\shape[0]\\path_length > 0 && diagram\\shape[0]\\path[0] = netsurf_extra_libsvgtiny.svgtiny_PATH_MOVE())",
           "explanation": {
             "ru": "Parser возвращает geometry и fill; screen pixels здесь ещё не рисуются.",
             "en": "The parser returns geometry and fill; no screen pixels are drawn yet."
@@ -2604,12 +2604,12 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.svg\\svgtiny_create",
-              "line": 76906
+              "line": 76905
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.svg\\svgtiny_parse",
-              "line": 76896
+              "line": 76895
             }
           ]
         },
@@ -2639,17 +2639,17 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.olive\\olivec_canvas",
-              "line": 70495
+              "line": 70494
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.olive\\olivec_fill",
-              "line": 70439
+              "line": 70438
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.olive\\olivec_rect",
-              "line": 70413
+              "line": 70412
             }
           ]
         },
@@ -2663,7 +2663,7 @@
             "ru": "Contour, замкнутый контур, перечисляет четыре угла квадрата 2 × 2. Его нужно представить простыми triangles без изменения общей области.",
             "en": "The contour, a closed outline, lists the four corners of a 2 × 2 square. It is to be represented by simple triangles without changing the covered region."
           },
-          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo.tessellation\\libtess2\\TESStesselator geo.tessellation\\tessNewTess(0)\nStandard\\assert(tess != 0)\ngeo.tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nStandard\\assert(geo.tessellation\\tessTesselate(tess LibTess2Native.oddWinding() LibTess2Native.polygonElements() 3 2 0))\ncount :int geo.tessellation\\tessGetElementCount(tess)\nStandard\\assert(count = 2)",
+          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo.tessellation\\libtess2\\TESStesselator geo.tessellation\\tessNewTess(0)\nstandard.assert(tess != 0)\ngeo.tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nstandard.assert(geo.tessellation\\tessTesselate(tess text_hash_extra_libtess2.oddWinding() text_hash_extra_libtess2.polygonElements() 3 2 0))\ncount :int geo.tessellation\\tessGetElementCount(tess)\nstandard.assert(count = 2)",
           "explanation": {
             "ru": "Tessellator возвращает две triangles; полная программа также проверяет суммарную площадь 4.",
             "en": "The tessellator returns two triangles; the full example also checks total area 4."
@@ -2679,22 +2679,22 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.tessellation\\tessNewTess",
-              "line": 5403
+              "line": 5402
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.tessellation\\tessAddContour",
-              "line": 5354
+              "line": 5353
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.tessellation\\tessTesselate",
-              "line": 5391
+              "line": 5390
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.tessellation\\tessGetElementCount",
-              "line": 5428
+              "line": 5427
             }
           ]
         },
@@ -3804,7 +3804,7 @@
             "ru": "Файл triangle.obj уже содержит vertices (0,0,0), (2,0,0), (0,3,0). Чтение связывает их в одну грань по сохранённым indices.",
             "en": "triangle.obj already contains vertices (0,0,0), (2,0,0), (0,3,0). Reading connects them into one face using stored indices."
           },
-          "code": "mesh :@image.scene\\fast_obj\\fastObjMesh image.scene\\fast_obj_read(\"triangle.obj\")\nStandard\\assert(mesh != 0 && mesh\\face_count = 1 && mesh\\face_vertices[0] = 3)\nStandard\\assert(mesh\\indices[0]\\p = 1 && mesh\\indices[1]\\p = 2 && mesh\\indices[2]\\p = 3)\nStandard\\assert(mesh\\positions[6] = 2 && mesh\\positions[10] = 3)\nimage.scene\\fast_obj_destroy(mesh)",
+          "code": "mesh :@image.scene\\fast_obj\\fastObjMesh image.scene\\fast_obj_read(\"triangle.obj\")\nstandard.assert(mesh != 0 && mesh\\face_count = 1 && mesh\\face_vertices[0] = 3)\nstandard.assert(mesh\\indices[0]\\p = 1 && mesh\\indices[1]\\p = 2 && mesh\\indices[2]\\p = 3)\nstandard.assert(mesh\\positions[6] = 2 && mesh\\positions[10] = 3)\nimage.scene\\fast_obj_destroy(mesh)",
           "explanation": {
             "ru": "Три indices выбирают существующие vertices; texture и shader не создаются.",
             "en": "Three indices select stored vertices; this does not create a texture or shader."
@@ -3820,12 +3820,12 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.scene\\fast_obj_read",
-              "line": 71575
+              "line": 71574
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.scene\\fast_obj_destroy",
-              "line": 71599
+              "line": 71598
             }
           ]
         },
@@ -3839,7 +3839,7 @@
             "ru": "JSON, текстовое описание данных, задаёт один node с translation [2, 3, 4]. Options предварительно обнулены, память для итоговой matrix выделена.",
             "en": "JSON, a textual data description, supplies one node with translation [2, 3, 4]. Options are zeroed beforehand and storage for the resulting matrix is allocated."
           },
-          "code": "Standard\\assert(image.scene\\cgltf_parse(@options, @json[0], Standard\\strlen(@json[0]), @data) = CgltfNative.cgltf_result_success())\nStandard\\assert(image.scene\\cgltf_validate(data) = CgltfNative.cgltf_result_success() && data\\nodes_count = 1)\nimage.scene\\cgltf_node_transform_world(@(data\\nodes[0]), @matrix[0])\nStandard\\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)\nStandard\\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)\nimage.scene\\cgltf_free(data)",
+          "code": "standard.assert(image.scene\\cgltf_parse(@options, @json[0], standard.strlen(@json[0]), @data) = documents_cgltf.cgltf_result_success())\nstandard.assert(image.scene\\cgltf_validate(data) = documents_cgltf.cgltf_result_success() && data\\nodes_count = 1)\nimage.scene\\cgltf_node_transform_world(@(data\\nodes[0]), @matrix[0])\nstandard.assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)\nstandard.assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)\nimage.scene\\cgltf_free(data)",
           "explanation": {
             "ru": "World matrix содержит translation в элементах 12, 13 и 14.",
             "en": "The world matrix stores translation in elements 12, 13 and 14."
@@ -3855,22 +3855,22 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.scene\\cgltf_parse",
-              "line": 71097
+              "line": 71096
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.scene\\cgltf_validate",
-              "line": 71157
+              "line": 71156
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.scene\\cgltf_node_transform_world",
-              "line": 71032
+              "line": 71031
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.scene\\cgltf_free",
-              "line": 71166
+              "line": 71165
             }
           ]
         },
@@ -3884,7 +3884,7 @@
             "ru": "Точка local записана homogeneous coordinates (1, 2, 3, 1). Matrices и output vectors, принимающие результаты, уже объявлены.",
             "en": "The local point uses homogeneous coordinates (1, 2, 3, 1). Matrices and output vectors receiving results are already declared."
           },
-          "code": "math.linear\\mat4x4_translate(transform, 10.0, -2.0, 5.0)\nmath.linear\\mat4x4_mul_vec4(world transform local)\nmath.linear\\mat4x4_invert(inverse transform)\nmath.linear\\mat4x4_mul_vec4(restored inverse world)\nStandard\\assert(world[0] = 11.0)\nStandard\\assert(world[1] = 0.0)\nStandard\\assert(world[2] = 8.0)",
+          "code": "math.linear\\mat4x4_translate(transform, 10.0, -2.0, 5.0)\nmath.linear\\mat4x4_mul_vec4(world transform local)\nmath.linear\\mat4x4_invert(inverse transform)\nmath.linear\\mat4x4_mul_vec4(restored inverse world)\nstandard.assert(world[0] = 11.0)\nstandard.assert(world[1] = 0.0)\nstandard.assert(world[2] = 8.0)",
           "explanation": {
             "ru": "Translation (10, −2, 5) даёт world (11, 0, 8); inverse восстанавливает local.",
             "en": "Translation (10, −2, 5) gives world (11, 0, 8); its inverse restores local."
@@ -3900,17 +3900,17 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\mat4x4_translate",
-              "line": 33116
+              "line": 33115
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\mat4x4_mul_vec4",
-              "line": 33601
+              "line": 33600
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\mat4x4_invert",
-              "line": 33195
+              "line": 33194
             }
           ]
         }
@@ -5074,7 +5074,7 @@
             "ru": "start = (1,2,3) и target = (4,6,3) задают концы перемещения. Для разности, направления и шага уже объявлены output vectors.",
             "en": "start = (1,2,3) and target = (4,6,3) are the displacement endpoints. Output vectors for the difference, direction and step are already declared."
           },
-          "code": "math.linear\\linmath\\vec3_sub(difference target start)\ndistance :float math.linear\\vec3_len(difference)\nStandard\\assert(distance > 0.0)\nmath.linear\\linmath\\vec3_norm(direction difference)\nmath.linear\\linmath\\vec3_scale(step direction 2.0)",
+          "code": "math.linear\\linmath\\vec3_sub(difference target start)\ndistance :float math.linear\\vec3_len(difference)\nstandard.assert(distance > 0.0)\nmath.linear\\linmath\\vec3_norm(direction difference)\nmath.linear\\linmath\\vec3_scale(step direction 2.0)",
           "explanation": {
             "ru": "Расстояние равно 5, unit direction — (0.6,0.8,0). Умножение направления на длину шага 2 даёт step (1.2,1.6,0).",
             "en": "The distance is five and the unit direction is (0.6,0.8,0). Multiplying that direction by step length two gives step (1.2,1.6,0)."
@@ -5090,22 +5090,22 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_sub",
-              "line": 33557
+              "line": 33556
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\vec3_len",
-              "line": 33735
+              "line": 33734
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_norm",
-              "line": 33504
+              "line": 33503
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_scale",
-              "line": 33517
+              "line": 33516
             }
           ]
         },
@@ -5119,7 +5119,7 @@
             "ru": "Vertices a = (0,0,0), b = (3,0,0), c = (0,4,0) задают triangle. Выходные vectors подготовлены для вычисления его normal и площади.",
             "en": "Vertices a = (0,0,0), b = (3,0,0), c = (0,4,0) define a triangle. Output vectors are prepared to calculate its normal and area."
           },
-          "code": "math.linear\\linmath\\vec3_sub(ab b a)\nmath.linear\\linmath\\vec3_sub(ac c a)\nmath.linear\\vec3_mul_cross(cross ab ac)\narea :float (0.5 * math.linear\\vec3_len(cross))\nStandard\\assert(area > 0.0)\nmath.linear\\linmath\\vec3_norm(normal cross)\nStandard\\assert(area = 6.0)",
+          "code": "math.linear\\linmath\\vec3_sub(ab b a)\nmath.linear\\linmath\\vec3_sub(ac c a)\nmath.linear\\vec3_mul_cross(cross ab ac)\narea :float (0.5 * math.linear\\vec3_len(cross))\nstandard.assert(area > 0.0)\nmath.linear\\linmath\\vec3_norm(normal cross)\nstandard.assert(area = 6.0)",
           "explanation": {
             "ru": "Cross product имеет длину 12; половина этой длины даёт площадь 6.",
             "en": "The cross product has length 12; half that length gives area 6."
@@ -5135,22 +5135,22 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_sub",
-              "line": 33557
+              "line": 33556
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\vec3_mul_cross",
-              "line": 33550
+              "line": 33549
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\vec3_len",
-              "line": 33735
+              "line": 33734
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_norm",
-              "line": 33504
+              "line": 33503
             }
           ]
         },
@@ -5164,7 +5164,7 @@
             "ru": "axis = (0,0,1) выбирает ось z, direction = (1,0,0) — исходное направление. Объявленный turned примет результат поворота.",
             "en": "axis = (0,0,1) selects the z axis, and direction = (1,0,0) is the initial direction. The declared turned vector receives the rotation result."
           },
-          "code": "rotation :math.linear\\linmath\\quat [0.0, 0.0, 0.0, 1.0]\nmath.linear\\linmath\\quat_rotate(rotation 1.5707963267948966 axis)\nmath.linear\\quat_mul_vec3(turned rotation direction)\nStandard\\assert(math.fabs(turned[0]) < 1e-6)\nStandard\\assert(math.fabs(turned[1] - 1.0) < 1e-6)\nStandard\\assert(math.fabs(turned[2]) < 1e-6)",
+          "code": "rotation :math.linear\\linmath\\quat [0.0, 0.0, 0.0, 1.0]\nmath.linear\\linmath\\quat_rotate(rotation 1.5707963267948966 axis)\nmath.linear\\quat_mul_vec3(turned rotation direction)\nstandard.assert(math.fabs(turned[0]) < 1e-6)\nstandard.assert(math.fabs(turned[1] - 1.0) < 1e-6)\nstandard.assert(math.fabs(turned[2]) < 1e-6)",
           "explanation": {
             "ru": "Angle задан в radians; результат (0,1,0) сохраняет длину направления.",
             "en": "The angle is in radians; result (0,1,0) preserves direction length."
@@ -5180,17 +5180,17 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\quat_rotate",
-              "line": 33369
+              "line": 33368
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\quat_mul_vec3",
-              "line": 33483
+              "line": 33482
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         },
@@ -6332,7 +6332,7 @@
             "ru": "У circles radius = 1 и centres (0,0), (1.5,0). Contact уже объявлен и примет описание найденного соприкосновения.",
             "en": "The circles have radius one and centres (0,0), (1.5,0). Contact is already declared to receive the detected contact description."
           },
-          "code": "Standard\\assert(geo.collision\\cute_c2\\c2CircletoCircle(a b))\ngeo.collision\\cute_c2\\c2CircletoCircleManifold(a b @contact)\nStandard\\assert(contact\\count = 1 && contact\\depths[0] > 0.49999 && contact\\depths[0] < 0.50001)\nStandard\\assert(contact\\n\\x > 0.99999 && contact\\n\\x < 1.00001 && contact\\n\\y = 0)\nb\\p\\x := 3\nStandard\\assert(geo.collision\\cute_c2\\c2CircletoCircle(a b) = 0)",
+          "code": "standard.assert(geo.collision\\cute_c2\\c2CircletoCircle(a b))\ngeo.collision\\cute_c2\\c2CircletoCircleManifold(a b @contact)\nstandard.assert(contact\\count = 1 && contact\\depths[0] > 0.49999 && contact\\depths[0] < 0.50001)\nstandard.assert(contact\\n\\x > 0.99999 && contact\\n\\x < 1.00001 && contact\\n\\y = 0)\nb\\p\\x := 3\nstandard.assert(geo.collision\\cute_c2\\c2CircletoCircle(a b) = 0)",
           "explanation": {
             "ru": "Сначала penetration равен 0.5; после x = 3 пересечения нет.",
             "en": "Penetration is initially 0.5; after moving x to 3 there is no overlap."
@@ -6348,12 +6348,12 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\cute_c2\\c2CircletoCircle",
-              "line": 198
+              "line": 197
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\cute_c2\\c2CircletoCircleManifold",
-              "line": 612
+              "line": 611
             }
           ]
         },
@@ -6367,7 +6367,7 @@
             "ru": "a, b, point и nearest уже объявлены как ccd_vec3_t. Первые два задают segment, а nearest предназначен для найденной ближайшей точки.",
             "en": "a, b, point and nearest are already declared as ccd_vec3_t. The first two define the segment, and nearest will hold the closest point."
           },
-          "code": "geo.collision\\ccdVec3Set(@a 0 0 0)\ngeo.collision\\ccdVec3Set(@b 4 0 0)\ngeo.collision\\ccdVec3Set(@point 2 3 0)\nsquared :double geo.collision\\ccdVec3PointSegmentDist2(@point @a @b @nearest)\nStandard\\assert(math.fabs(squared - 9) < 1e-12)\nStandard\\assert(math.fabs(geo.collision\\ccdVec3X(@nearest) - 2) < 1e-12)\nStandard\\assert(geo.collision\\ccdVec3Y(@nearest) = 0 && geo.collision\\ccdVec3Z(@nearest) = 0)",
+          "code": "geo.collision\\ccdVec3Set(@a 0 0 0)\ngeo.collision\\ccdVec3Set(@b 4 0 0)\ngeo.collision\\ccdVec3Set(@point 2 3 0)\nsquared :double geo.collision\\ccdVec3PointSegmentDist2(@point @a @b @nearest)\nstandard.assert(math.fabs(squared - 9) < 1e-12)\nstandard.assert(math.fabs(geo.collision\\ccdVec3X(@nearest) - 2) < 1e-12)\nstandard.assert(geo.collision\\ccdVec3Y(@nearest) = 0 && geo.collision\\ccdVec3Z(@nearest) = 0)",
           "explanation": {
             "ru": "Nearest = (2,0,0); API возвращает squared distance 9.",
             "en": "The nearest point is (2,0,0); the API returns squared distance 9."
@@ -6383,32 +6383,32 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\ccdVec3Set",
-              "line": 1537
+              "line": 1536
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\ccdVec3PointSegmentDist2",
-              "line": 1639
+              "line": 1638
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\ccdVec3X",
-              "line": 1735
+              "line": 1734
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\ccdVec3Y",
-              "line": 1740
+              "line": 1739
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\ccdVec3Z",
-              "line": 1745
+              "line": 1744
             }
           ]
         },
@@ -6422,7 +6422,7 @@
             "ru": "Четыре угла описывают квадрат площадью 4. Здесь готовится его разбиение, не рассчитывается движение тела.",
             "en": "Four corners describe a square of area four. This prepares its subdivision rather than calculating body motion."
           },
-          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo.tessellation\\libtess2\\TESStesselator geo.tessellation\\tessNewTess(0)\nStandard\\assert(tess != 0)\ngeo.tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nStandard\\assert(geo.tessellation\\tessTesselate(tess LibTess2Native.oddWinding() LibTess2Native.polygonElements() 3 2 0))\ncount :int geo.tessellation\\tessGetElementCount(tess)\nStandard\\assert(count = 2)",
+          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo.tessellation\\libtess2\\TESStesselator geo.tessellation\\tessNewTess(0)\nstandard.assert(tess != 0)\ngeo.tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nstandard.assert(geo.tessellation\\tessTesselate(tess text_hash_extra_libtess2.oddWinding() text_hash_extra_libtess2.polygonElements() 3 2 0))\ncount :int geo.tessellation\\tessGetElementCount(tess)\nstandard.assert(count = 2)",
           "explanation": {
             "ru": "Две triangles описывают ту же область, без расчёта движения.",
             "en": "Two triangles describe the same region, without simulating motion."
@@ -6438,22 +6438,22 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.tessellation\\tessNewTess",
-              "line": 5403
+              "line": 5402
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.tessellation\\tessAddContour",
-              "line": 5354
+              "line": 5353
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.tessellation\\tessTesselate",
-              "line": 5391
+              "line": 5390
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.tessellation\\tessGetElementCount",
-              "line": 5428
+              "line": 5427
             }
           ]
         },
@@ -7454,7 +7454,7 @@
             "ru": "Batch, группа рисуемых элементов, и callbacks уже настроены. Sprite выбирает общую картинку image_id 7 и размер 2 × 2.",
             "en": "The batch, a group of drawing items, and callbacks are already configured. The sprite selects shared image_id seven and size 2 × 2."
           },
-          "code": "i :int 0\nwhile: i < 3\n    image.sprite\\cute_spritebatch\\spritebatch_push(@batch sprite)\n    i += 1\nimage.sprite\\cute_spritebatch\\spritebatch_flush(@batch)\nStandard\\assert(state\\submitted = 3 && state\\created = 1)\nimage.sprite\\cute_spritebatch\\spritebatch_term(@batch)\nStandard\\assert(state\\freed = 1)",
+          "code": "i :int 0\nwhile: i < 3\n    image.sprite\\cute_spritebatch\\spritebatch_push(@batch sprite)\n    i += 1\nimage.sprite\\cute_spritebatch\\spritebatch_flush(@batch)\nstandard.assert(state\\submitted = 3 && state\\created = 1)\nimage.sprite\\cute_spritebatch\\spritebatch_term(@batch)\nstandard.assert(state\\freed = 1)",
           "explanation": {
             "ru": "Counters подтверждают три submissions и одну созданную texture.",
             "en": "The counters check three submissions and one created texture."
@@ -7470,17 +7470,17 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.sprite\\cute_spritebatch\\spritebatch_push",
-              "line": 73582
+              "line": 73581
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.sprite\\cute_spritebatch\\spritebatch_flush",
-              "line": 73617
+              "line": 73616
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.sprite\\cute_spritebatch\\spritebatch_term",
-              "line": 73634
+              "line": 73633
             }
           ]
         },
@@ -7510,12 +7510,12 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.stbrp_init_target",
-              "line": 75496
+              "line": 75495
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.stbrp_pack_rects",
-              "line": 75511
+              "line": 75510
             }
           ]
         },
@@ -7529,7 +7529,7 @@
             "ru": "SystemsFixtures предоставляет маленький Aseprite fixture с одним frame. Из него извлекаются длительность и значения pixel.",
             "en": "SystemsFixtures provides a small Aseprite fixture containing one frame. The example extracts its duration and pixel values."
           },
-          "code": "sprite :@image.sprite\\cute_aseprite\\ase_t image.sprite\\cute_aseprite\\cute_aseprite_load_from_memory(@(SystemsFixtures\\aseprite[0]) length(SystemsFixtures\\aseprite) 0)\nStandard\\assert(sprite != 0 && sprite\\w = 1 && sprite\\h = 1)\nStandard\\assert(sprite\\frame_count = 1 && sprite\\layer_count = 1)\nStandard\\assert(sprite\\frames[0]\\duration_milliseconds = 100)\nStandard\\assert(sprite\\frames[0]\\pixels[0]\\r = 23 && sprite\\frames[0]\\pixels[0]\\g = 67)\nStandard\\assert(sprite\\frames[0]\\pixels[0]\\b = 101 && sprite\\frames[0]\\pixels[0]\\a = 255)\nimage.sprite\\cute_aseprite\\cute_aseprite_free(sprite)",
+          "code": "sprite :@image.sprite\\cute_aseprite\\ase_t image.sprite\\cute_aseprite\\cute_aseprite_load_from_memory(@(more_systems_media.SystemsFixtures\\aseprite[0]) length(more_systems_media.SystemsFixtures\\aseprite) 0)\nstandard.assert(sprite != 0 && sprite\\w = 1 && sprite\\h = 1)\nstandard.assert(sprite\\frame_count = 1 && sprite\\layer_count = 1)\nstandard.assert(sprite\\frames[0]\\duration_milliseconds = 100)\nstandard.assert(sprite\\frames[0]\\pixels[0]\\r = 23 && sprite\\frames[0]\\pixels[0]\\g = 67)\nstandard.assert(sprite\\frames[0]\\pixels[0]\\b = 101 && sprite\\frames[0]\\pixels[0]\\a = 255)\nimage.sprite\\cute_aseprite\\cute_aseprite_free(sprite)",
           "explanation": {
             "ru": "Один frame длится 100 ms и содержит pixel RGBA (23,67,101,255).",
             "en": "One frame lasts 100 ms and contains RGBA pixel (23,67,101,255)."
@@ -7545,12 +7545,12 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.sprite\\cute_aseprite\\cute_aseprite_load_from_memory",
-              "line": 73425
+              "line": 73424
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.sprite\\cute_aseprite\\cute_aseprite_free",
-              "line": 73434
+              "line": 73433
             }
           ]
         },
@@ -8795,7 +8795,7 @@
             "ru": "JSON задаёт карту 2 × 1 с layer [1,2] и клетками 16 × 16 pixels. Tilesets здесь пуст: пример позволяет увидеть структуру независимо от загрузки изображений.",
             "en": "The JSON defines a 2 × 1 map with layer [1,2] and 16 × 16 pixel cells. Tilesets is empty, exposing structure independently of image loading."
           },
-          "code": "map :@document.map\\cute_tiled\\cute_tiled_map_t document.map\\cute_tiled\\cute_tiled_load_map_from_memory(@json[0] Standard\\strlen(@json[0]) 0)\nStandard\\assert(map != 0 && map\\width = 2 && map\\height = 1)\nStandard\\assert(map\\tilewidth = 16 && map\\tileheight = 16)\nStandard\\assert(map\\layers != 0 && map\\layers\\data_count = 2)\nStandard\\assert(map\\layers\\data[0] = 1 && map\\layers\\data[1] = 2)\ndocument.map\\cute_tiled\\cute_tiled_free_map(map)",
+          "code": "map :@document.map\\cute_tiled\\cute_tiled_map_t document.map\\cute_tiled\\cute_tiled_load_map_from_memory(@json[0] standard.strlen(@json[0]) 0)\nstandard.assert(map != 0 && map\\width = 2 && map\\height = 1)\nstandard.assert(map\\tilewidth = 16 && map\\tileheight = 16)\nstandard.assert(map\\layers != 0 && map\\layers\\data_count = 2)\nstandard.assert(map\\layers\\data[0] = 1 && map\\layers\\data[1] = 2)\ndocument.map\\cute_tiled\\cute_tiled_free_map(map)",
           "explanation": {
             "ru": "Проверяется структура map; без tileset эти IDs ещё не дают изображения.",
             "en": "This checks map structure; without a tileset, IDs do not yet provide images."
@@ -8811,12 +8811,12 @@
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document.map\\cute_tiled\\cute_tiled_load_map_from_memory",
-              "line": 66071
+              "line": 66070
             },
             {
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document.map\\cute_tiled\\cute_tiled_free_map",
-              "line": 66111
+              "line": 66110
             }
           ]
         },
@@ -8846,12 +8846,12 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.stbrp_init_target",
-              "line": 75496
+              "line": 75495
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.stbrp_pack_rects",
-              "line": 75511
+              "line": 75510
             }
           ]
         },
@@ -8865,7 +8865,7 @@
             "ru": "first = (0,0,10,8) и second = (6,3,10,10) задают два rectangles. Объявленный overlap примет их общую область.",
             "en": "first = (0,0,10,8) and second = (6,3,10,10) define two rectangles. The declared overlap receives their shared region."
           },
-          "code": "Standard\\assert(image.sdl\\GetRectIntersection(@first @second @overlap))\nStandard\\assert(overlap\\x = 6 && overlap\\y = 3 && overlap\\w = 4 && overlap\\h = 5)\nsecond\\x := 20\nStandard\\assert(image.sdl\\HasRectIntersection(@first @second) = 0)\nStandard\\assert(image.sdl\\GetRectIntersection(@first @second @overlap) = 0)",
+          "code": "standard.assert(image.sdl\\GetRectIntersection(@first @second @overlap))\nstandard.assert(overlap\\x = 6 && overlap\\y = 3 && overlap\\w = 4 && overlap\\h = 5)\nsecond\\x := 20\nstandard.assert(image.sdl\\HasRectIntersection(@first @second) = 0)\nstandard.assert(image.sdl\\GetRectIntersection(@first @second @overlap) = 0)",
           "explanation": {
             "ru": "Rectangle intersection полезен для viewport clipping карты.",
             "en": "Rectangle intersection helps clip a map to its viewport."
@@ -8881,12 +8881,12 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.sdl\\GetRectIntersection",
-              "line": 72990
+              "line": 72989
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.sdl\\HasRectIntersection",
-              "line": 73193
+              "line": 73192
             }
           ]
         },
@@ -9991,7 +9991,7 @@
             "ru": "Сначала создаётся MicroUI context, в котором будут собраны текст и состояния клавиш из примера.",
             "en": "A MicroUI context is first created to collect the example’s text and key states."
           },
-          "code": "context :ui.microui\\mu_Context\nui.microui\\mu_init(@context)\nui.microui\\mu_input_text(@context \"hel\")\nui.microui\\mu_input_text(@context \"lo\")\nui.microui\\mu_input_keydown(@context MicrouiNative.MU_KEY_SHIFT())\nui.microui\\mu_input_keydown(@context MicrouiNative.MU_KEY_CTRL())\nui.microui\\mu_input_keyup(@context MicrouiNative.MU_KEY_SHIFT())",
+          "code": "context :ui.microui\\mu_Context\nui.microui\\mu_init(@context)\nui.microui\\mu_input_text(@context \"hel\")\nui.microui\\mu_input_text(@context \"lo\")\nui.microui\\mu_input_keydown(@context graphics_microui.MU_KEY_SHIFT())\nui.microui\\mu_input_keydown(@context graphics_microui.MU_KEY_CTRL())\nui.microui\\mu_input_keyup(@context graphics_microui.MU_KEY_SHIFT())",
           "explanation": {
             "ru": "Text становится hello; Ctrl остаётся held, а Shift отпущен.",
             "en": "The text becomes hello; Ctrl remains held and Shift is released."
@@ -10007,22 +10007,22 @@
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.microui\\mu_init",
-              "line": 671
+              "line": 670
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.microui\\mu_input_text",
-              "line": 86
+              "line": 85
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.microui\\mu_input_keydown",
-              "line": 239
+              "line": 238
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.microui\\mu_input_keyup",
-              "line": 245
+              "line": 244
             }
           ]
         },
@@ -10036,7 +10036,7 @@
             "ru": "Nuklear string получает buffer, область памяти на 32 bytes. В ней достаточно места для текста и операций примера.",
             "en": "The Nuklear string receives a buffer, a 32-byte memory region, with room for the text and the example’s operations."
           },
-          "code": "memory :[32]char\ntext :ui.nuklear\\struct_nk_str\nui.nuklear\\nk_str_init_fixed(@text @memory[0] 32)\nStandard\\assert(ui.nuklear\\nk_str_append_text_utf8(@text \"AéB\" 3) = 3)\nStandard\\assert(ui.nuklear\\nk_str_len(@text) = 3 && ui.nuklear\\nk_str_len_char(@text) = 4)\nui.nuklear\\nk_str_delete_runes(@text 1 1)\nStandard\\assert(ui.nuklear\\nk_str_len(@text) = 2 && ui.nuklear\\nk_str_len_char(@text) = 2)\nStandard\\assert(Standard\\memcmp(ui.nuklear\\nk_str_get_const(@text) \"AB\" 2) = 0)",
+          "code": "memory :[32]char\ntext :ui.nuklear\\struct_nk_str\nui.nuklear\\nk_str_init_fixed(@text @memory[0] 32)\nstandard.assert(ui.nuklear\\nk_str_append_text_utf8(@text \"AéB\" 3) = 3)\nstandard.assert(ui.nuklear\\nk_str_len(@text) = 3 && ui.nuklear\\nk_str_len_char(@text) = 4)\nui.nuklear\\nk_str_delete_runes(@text 1 1)\nstandard.assert(ui.nuklear\\nk_str_len(@text) = 2 && ui.nuklear\\nk_str_len_char(@text) = 2)\nstandard.assert(standard.memcmp(ui.nuklear\\nk_str_get_const(@text) \"AB\" 2) = 0)",
           "explanation": {
             "ru": "AéB занимает 4 bytes и 3 code points; после удаления получается AB.",
             "en": "AéB occupies four bytes and three code points; deleting é leaves AB."
@@ -10052,32 +10052,32 @@
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.nuklear\\nk_str_init_fixed",
-              "line": 7301
+              "line": 7300
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.nuklear\\nk_str_append_text_utf8",
-              "line": 7115
+              "line": 7114
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.nuklear\\nk_str_len",
-              "line": 7851
+              "line": 7850
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.nuklear\\nk_str_len_char",
-              "line": 7857
+              "line": 7856
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.nuklear\\nk_str_delete_runes",
-              "line": 7238
+              "line": 7237
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.nuklear\\nk_str_get_const",
-              "line": 7841
+              "line": 7840
             }
           ]
         },
@@ -10091,7 +10091,7 @@
             "ru": "Фрагмент временно меняет настройку tinyfiledialogs. Само окно выбора здесь не открывается: проверяется сохранение и восстановление предпочтения.",
             "en": "This fragment temporarily changes a tinyfiledialogs setting. It opens no selection window; it checks saving and restoring the preference."
           },
-          "code": "original :int ui.tinyfiledialogs\\tinyfd_getGlobalInt(\"tinyfd_forceConsole\")\nStandard\\assert(original >= 0)\nStandard\\assert(ui.tinyfiledialogs\\tinyfd_setGlobalInt(\"tinyfd_forceConsole\" 1) = 1)\nStandard\\assert(ui.tinyfiledialogs\\tinyfd_getGlobalInt(\"tinyfd_forceConsole\") = 1)\nStandard\\assert(ui.tinyfiledialogs\\tinyfd_setGlobalInt(\"unknown_setting\" 1) = -1)\nStandard\\assert(ui.tinyfiledialogs\\tinyfd_setGlobalInt(\"tinyfd_forceConsole\" original) = original)",
+          "code": "original :int ui.tinyfiledialogs\\tinyfd_getGlobalInt(\"tinyfd_forceConsole\")\nstandard.assert(original >= 0)\nstandard.assert(ui.tinyfiledialogs\\tinyfd_setGlobalInt(\"tinyfd_forceConsole\" 1) = 1)\nstandard.assert(ui.tinyfiledialogs\\tinyfd_getGlobalInt(\"tinyfd_forceConsole\") = 1)\nstandard.assert(ui.tinyfiledialogs\\tinyfd_setGlobalInt(\"unknown_setting\" 1) = -1)\nstandard.assert(ui.tinyfiledialogs\\tinyfd_setGlobalInt(\"tinyfd_forceConsole\" original) = original)",
           "explanation": {
             "ru": "Исходное значение сохраняется и возвращается после проверки.",
             "en": "The original setting is saved and restored after checking it."
@@ -10107,12 +10107,12 @@
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.tinyfiledialogs\\tinyfd_getGlobalInt",
-              "line": 13415
+              "line": 13414
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.tinyfiledialogs\\tinyfd_setGlobalInt",
-              "line": 13644
+              "line": 13643
             }
           ]
         },
@@ -11084,14 +11084,14 @@
           "sources": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
-              "line": 2312
+              "line": 2311
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text.font\\stbtt_GetFontVMetrics",
-              "line": 2312
+              "line": 2311
             }
           ]
         },
@@ -11114,14 +11114,14 @@
           "sources": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
-              "line": 1823
+              "line": 1822
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text.font\\stbtt_ScaleForPixelHeight",
-              "line": 1823
+              "line": 1822
             }
           ]
         },
@@ -11144,14 +11144,14 @@
           "sources": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
-              "line": 2159
+              "line": 2158
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
               "symbol": "text.font\\stbtt_GetCodepointHMetrics",
-              "line": 2159
+              "line": 2158
             }
           ]
         },
@@ -12110,7 +12110,7 @@
             "ru": "Создаётся terminal с двумя строками и восемью колонками. На таком маленьком экране легко проверить и буквы, и положение cursor.",
             "en": "A terminal with two rows and eight columns is created. Such a small screen makes both characters and cursor position easy to check."
           },
-          "code": "terminal :@ui.terminal\\libvterm\\VTerm ui.terminal\\libvterm\\vterm_new(2 8)\nStandard\\assert(terminal != 0)\nscreen :@ui.terminal\\libvterm\\VTermScreen ui.terminal\\libvterm\\vterm_obtain_screen(terminal)\nui.terminal\\libvterm\\vterm_screen_reset(screen 1)\nStandard\\assert(ui.terminal\\libvterm\\vterm_input_write(terminal \"abc\\rX\" 5) = 5)",
+          "code": "terminal :@ui.terminal\\libvterm\\VTerm ui.terminal\\libvterm\\vterm_new(2 8)\nstandard.assert(terminal != 0)\nscreen :@ui.terminal\\libvterm\\VTermScreen ui.terminal\\libvterm\\vterm_obtain_screen(terminal)\nui.terminal\\libvterm\\vterm_screen_reset(screen 1)\nstandard.assert(ui.terminal\\libvterm\\vterm_input_write(terminal \"abc\\rX\" 5) = 5)",
           "explanation": {
             "ru": "abc, carriage return и X оставляют на первой строке Xbc.",
             "en": "abc, carriage return and X leave Xbc on the first row."
@@ -12126,22 +12126,22 @@
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.terminal\\libvterm\\vterm_new",
-              "line": 12277
+              "line": 12276
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.terminal\\libvterm\\vterm_obtain_screen",
-              "line": 12930
+              "line": 12929
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.terminal\\libvterm\\vterm_screen_reset",
-              "line": 12413
+              "line": 12412
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.terminal\\libvterm\\vterm_input_write",
-              "line": 12611
+              "line": 12610
             }
           ]
         },
@@ -12155,7 +12155,7 @@
             "ru": "Используется состояние terminal после предыдущей записи `abc\\rX`. Теперь проверяется место, с которого продолжится вывод.",
             "en": "This uses the terminal state after the previous `abc\\rX` write. It now checks where subsequent output will begin."
           },
-          "code": "cursor :ui.terminal\\libvterm\\VTermPos\nui.terminal\\libvterm\\vterm_state_get_cursorpos(ui.terminal\\libvterm\\vterm_obtain_state(terminal) @cursor)\nStandard\\assert(cursor\\row = 0 && cursor\\col = 1)\nui.terminal\\libvterm\\vterm_free(terminal)",
+          "code": "cursor :ui.terminal\\libvterm\\VTermPos\nui.terminal\\libvterm\\vterm_state_get_cursorpos(ui.terminal\\libvterm\\vterm_obtain_state(terminal) @cursor)\nstandard.assert(cursor\\row = 0 && cursor\\col = 1)\nui.terminal\\libvterm\\vterm_free(terminal)",
           "explanation": {
             "ru": "Cursor находится в row 0, column 1; это позиция следующей записи.",
             "en": "The cursor is at row zero, column one, where the next write begins."
@@ -12171,17 +12171,17 @@
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.terminal\\libvterm\\vterm_state_get_cursorpos",
-              "line": 12899
+              "line": 12898
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.terminal\\libvterm\\vterm_obtain_state",
-              "line": 12939
+              "line": 12938
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.terminal\\libvterm\\vterm_free",
-              "line": 12947
+              "line": 12946
             }
           ]
         },
@@ -12195,7 +12195,7 @@
             "ru": "Строка содержит A, é и 猫: три code points с разной длиной записи в UTF-8.",
             "en": "The string contains A, é and 猫: three code points with different UTF-8 byte lengths."
           },
-          "code": "text :[]char \"Aé猫\"\nStandard\\assert(ui.terminal\\isocline\\ic_next_char(@text[0] 0) = 1)\nStandard\\assert(ui.terminal\\isocline\\ic_next_char(@text[0] 1) = 3)\nStandard\\assert(ui.terminal\\isocline\\ic_next_char(@text[0] 3) = 6)\nStandard\\assert(ui.terminal\\isocline\\ic_next_char(@text[0] 6) = -1)",
+          "code": "text :[]char \"Aé猫\"\nstandard.assert(ui.terminal\\isocline\\ic_next_char(@text[0] 0) = 1)\nstandard.assert(ui.terminal\\isocline\\ic_next_char(@text[0] 1) = 3)\nstandard.assert(ui.terminal\\isocline\\ic_next_char(@text[0] 3) = 6)\nstandard.assert(ui.terminal\\isocline\\ic_next_char(@text[0] 6) = -1)",
           "explanation": {
             "ru": "Offsets 0 → 1 → 3 → 6 учитывают разную длину code points.",
             "en": "Offsets 0 → 1 → 3 → 6 account for different code-point byte lengths."
@@ -12211,7 +12211,7 @@
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
               "symbol": "ui.terminal\\isocline\\ic_next_char",
-              "line": 11188
+              "line": 11187
             }
           ]
         },
@@ -13696,7 +13696,7 @@
             "ru": "payload содержит текст. Два buffers, области памяти work и code, выделены по qrcodegen_BUFFER_LEN_MAX: один нужен для работы, другой для результата.",
             "en": "payload contains text. Two buffers, the work and code memory regions, use qrcodegen_BUFFER_LEN_MAX capacity: one is working storage and the other holds the result."
           },
-          "code": "if: image.code\\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0\n    return: 1\nsize :int image.code\\qrcodegen_getSize(@code[0])\nif: size != 21 || image.code\\qrcodegen_getModule(@code[0] 0 0) = 0\n    return: 1\nif: image.code\\qrcodegen_getModule(@code[0] 1 1) != 0 || image.code\\qrcodegen_getModule(@code[0] 3 3) = 0\n    return: 1",
+          "code": "if: image.code\\qrcodegen_encodeText(@payload[0] @work[0] @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 1 qrcodegen.qrcodegen_Mask_0() 0) = 0\n    return: 1\nsize :int image.code\\qrcodegen_getSize(@code[0])\nif: size != 21 || image.code\\qrcodegen_getModule(@code[0] 0 0) = 0\n    return: 1\nif: image.code\\qrcodegen_getModule(@code[0] 1 1) != 0 || image.code\\qrcodegen_getModule(@code[0] 3 3) = 0\n    return: 1",
           "explanation": {
             "ru": "Проверяются размер и несколько modules finder pattern.",
             "en": "The checks inspect size and several finder-pattern modules."
@@ -13712,17 +13712,17 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.code\\qrcodegen_encodeText",
-              "line": 1825
+              "line": 1824
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.code\\qrcodegen_getSize",
-              "line": 1775
+              "line": 1774
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.code\\qrcodegen_getModule",
-              "line": 1886
+              "line": 1885
             }
           ]
         },
@@ -13736,7 +13736,7 @@
             "ru": "data и code — разные buffers ёмкостью qrcodegen_BUFFER_LEN_MAX. Только первые 40 bytes data являются сообщением; оставшаяся ёмкость нужна операции encoding.",
             "en": "data and code are separate qrcodegen_BUFFER_LEN_MAX-capacity buffers. Only the first forty data bytes are the message; the remaining capacity is required by encoding."
           },
-          "code": "if: image.code\\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative.qrcodegen_Mask_1() 0) = 0\n    return: 1\nif: image.code\\qrcodegen_getSize(@code[0]) != 29\n    return: 1",
+          "code": "if: image.code\\qrcodegen_encodeBinary(@data[0] 40 @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 4 qrcodegen.qrcodegen_Mask_1() 0) = 0\n    return: 1\nif: image.code\\qrcodegen_getSize(@code[0]) != 29\n    return: 1",
           "explanation": {
             "ru": "Encoder выбирает 29 × 29 modules; data используется как scratch и изменяется во время вызова.",
             "en": "The encoder selects 29 × 29 modules; data is writable scratch and changes during the call."
@@ -13752,12 +13752,12 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.code\\qrcodegen_encodeBinary",
-              "line": 1958
+              "line": 1957
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.code\\qrcodegen_getSize",
-              "line": 1775
+              "line": 1774
             }
           ]
         },
@@ -13771,7 +13771,7 @@
             "ru": "input содержит шесть bytes строки `box-42`. Этот payload теперь записывается по правилам Data Matrix.",
             "en": "input contains the six bytes of `box-42`. This payload is now encoded using Data Matrix rules."
           },
-          "code": "encoder :@image.barcode\\libdmtx\\DmtxEncode image.barcode\\dmtxEncodeCreate()\nStandard\\assert(encoder != 0)\nStandard\\assert(image.barcode\\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative.DmtxFalse()) = DmtxNative.DmtxPass())\ndecoder :@image.barcode\\libdmtx\\DmtxDecode image.barcode\\dmtxDecodeCreate(encoder\\image, 1)\nStandard\\assert(decoder != 0)",
+          "code": "encoder :@image.barcode\\libdmtx\\DmtxEncode image.barcode\\dmtxEncodeCreate()\nstandard.assert(encoder != 0)\nstandard.assert(image.barcode\\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), knowledge_extra_libdmtx.DmtxFalse()) = knowledge_extra_libdmtx.DmtxPass())\ndecoder :@image.barcode\\libdmtx\\DmtxDecode image.barcode\\dmtxDecodeCreate(encoder\\image, 1)\nstandard.assert(decoder != 0)",
           "explanation": {
             "ru": "Data Matrix создаёт собственный symbol; полный пример читает его обратно.",
             "en": "Data Matrix creates its own symbol; the full example decodes it back."
@@ -13787,17 +13787,17 @@
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.barcode\\dmtxEncodeCreate",
-              "line": 1057
+              "line": 1056
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.barcode\\dmtxEncodeDataMatrix",
-              "line": 729
+              "line": 728
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
               "symbol": "image.barcode\\dmtxDecodeCreate",
-              "line": 771
+              "line": 770
             }
           ]
         }
@@ -14876,7 +14876,7 @@
             "ru": "WAV writer настроен на mono PCM16 и sample rate 8000 Hz. Четыре значения [−1000,0,1000,2000] уже подготовлены для записи.",
             "en": "The WAV writer is configured for mono PCM16 at an 8000 Hz sample rate. Four values [−1000,0,1000,2000] are ready to write."
           },
-          "code": "Standard\\assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio.dr_wav\\drwav_uninit(@writer) = DrWavNative.DRWAV_SUCCESS())\nStandard\\assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
+          "code": "standard.assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nstandard.assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nstandard.assert(audio.dr_wav\\drwav_uninit(@writer) = media_dr_wav.DRWAV_SUCCESS())\nstandard.assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nstandard.assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nstandard.assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nstandard.assert(standard.memcmp(@samples[0] @restored[0] 8) = 0)",
           "explanation": {
             "ru": "Четыре кадра при 8000 кадрах в секунду займут `4 / 8000 = 0,0005` секунды, то есть половину миллисекунды. В каждом кадре один 16-битный отсчёт. Поэтому последнее сравнение охватывает `4 × 2 = 8` байтов. Заголовок [файла WAV](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content) туда не входит.",
             "en": "At 8000 frames per second, four frames last `4 / 8000 = 0.0005` seconds, or half a millisecond. Each frame holds one 16-bit sample. That is why the last comparison covers `4 × 2 = 8` bytes. The [WAV file](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content) header lies outside that comparison."
@@ -14892,27 +14892,27 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_wav\\drwav_init_memory_write",
-              "line": 4126
+              "line": 4125
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_wav\\drwav_write_pcm_frames",
-              "line": 3610
+              "line": 3609
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_wav\\drwav_uninit",
-              "line": 4334
+              "line": 4333
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_wav\\drwav_init_memory",
-              "line": 3384
+              "line": 3383
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_wav\\drwav_read_pcm_frames_s16",
-              "line": 3680
+              "line": 3679
             }
           ]
         },
@@ -14926,7 +14926,7 @@
             "ru": "Память output рассчитана на шесть mono frames. Источник содержит четыре значения и разрешает возвращаться к началу.",
             "en": "Output storage holds six mono frames. The source contains four values and allows reading to return to the beginning."
           },
-          "code": "samples :[]short [10 20 30 40]\noutput :[6]short\nbuffer :audio.miniaudio\\ma_audio_buffer_ref\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_init(MiniaudioNative.ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative.MA_SUCCESS())\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative.MA_TRUE()) = 6)",
+          "code": "samples :[]short [10 20 30 40]\noutput :[6]short\nbuffer :audio.miniaudio\\ma_audio_buffer_ref\nstandard.assert(audio.miniaudio\\ma_audio_buffer_ref_init(media_miniaudio.ma_format_s16() 1 @samples[0] 4 @buffer) = media_miniaudio.MA_SUCCESS())\nstandard.assert(audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 media_miniaudio.MA_TRUE()) = 6)",
           "explanation": {
             "ru": "Loop даёт 10, 20, 30, 40, 10, 20.",
             "en": "Looping produces 10, 20, 30, 40, 10, 20."
@@ -14942,12 +14942,12 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.miniaudio\\ma_audio_buffer_ref_init",
-              "line": 40131
+              "line": 40130
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames",
-              "line": 43963
+              "line": 43962
             }
           ]
         },
@@ -14961,7 +14961,7 @@
             "ru": "Пять входных amplitudes лежат от −1 до +1. Пример показывает, как этот диапазон помещается в signed PCM16.",
             "en": "Five input amplitudes lie between −1 and +1. The example shows how this range maps into signed PCM16."
           },
-          "code": "samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]\npcm :[5]short\naudio.dr_mp3\\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)\nStandard\\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)\nStandard\\assert(pcm[3] = 16384 && pcm[4] = 32767)",
+          "code": "samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]\npcm :[5]short\naudio.dr_mp3\\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)\nstandard.assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)\nstandard.assert(pcm[3] = 16384 && pcm[4] = 32767)",
           "explanation": {
             "ru": "Крайние outputs равны −32768 и 32767, а не симметричным integers.",
             "en": "The endpoints are −32768 and 32767, not symmetric integers."
@@ -14977,7 +14977,7 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_mp3\\drmp3dec_f32_to_s16",
-              "line": 2279
+              "line": 2278
             }
           ]
         },
@@ -16311,7 +16311,7 @@
             "ru": "Подготовлены четыре mono PCM16 samples [−1000,0,1000,2000] при sample rate 8 kHz. Они служат исходной точкой для записи и обратного чтения.",
             "en": "Four mono PCM16 samples [−1000,0,1000,2000] at 8 kHz are prepared as the starting point for writing and reading back."
           },
-          "code": "Standard\\assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio.dr_wav\\drwav_uninit(@writer) = DrWavNative.DRWAV_SUCCESS())\nStandard\\assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
+          "code": "standard.assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nstandard.assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nstandard.assert(audio.dr_wav\\drwav_uninit(@writer) = media_dr_wav.DRWAV_SUCCESS())\nstandard.assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nstandard.assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nstandard.assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nstandard.assert(standard.memcmp(@samples[0] @restored[0] 8) = 0)",
           "explanation": {
             "ru": "Writer и reader сохраняют все восемь bytes исходного PCM.",
             "en": "The writer and reader preserve all eight original PCM bytes."
@@ -16327,27 +16327,27 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_wav\\drwav_init_memory_write",
-              "line": 4126
+              "line": 4125
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_wav\\drwav_write_pcm_frames",
-              "line": 3610
+              "line": 3609
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_wav\\drwav_uninit",
-              "line": 4334
+              "line": 4333
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_wav\\drwav_init_memory",
-              "line": 3384
+              "line": 3383
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_wav\\drwav_read_pcm_frames_s16",
-              "line": 3680
+              "line": 3679
             }
           ]
         },
@@ -16361,7 +16361,7 @@
             "ru": "SystemsFixtures предоставляет маленький FLAC с теми же samples. Результат его чтения можно сравнить с предыдущим WAV round trip.",
             "en": "SystemsFixtures provides a small FLAC with the same samples. Its decoded result can be compared with the preceding WAV round trip."
           },
-          "code": "decoder :@audio.dr_flac\\drflac audio.dr_flac\\drflac_open_memory(@(SystemsFixtures\\flac[0]) length(SystemsFixtures\\flac) 0)\nStandard\\assert(decoder != 0 && decoder\\channels = 1 && decoder\\sampleRate = 8000)\npcm :[4]short\nStandard\\assert(audio.dr_flac\\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)\nStandard\\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)\nStandard\\assert(audio.dr_flac\\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)\naudio.dr_flac\\drflac_close(decoder)",
+          "code": "decoder :@audio.dr_flac\\drflac audio.dr_flac\\drflac_open_memory(@(more_systems_media.SystemsFixtures\\flac[0]) length(more_systems_media.SystemsFixtures\\flac) 0)\nstandard.assert(decoder != 0 && decoder\\channels = 1 && decoder\\sampleRate = 8000)\npcm :[4]short\nstandard.assert(audio.dr_flac\\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)\nstandard.assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)\nstandard.assert(audio.dr_flac\\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)\naudio.dr_flac\\drflac_close(decoder)",
           "explanation": {
             "ru": "После четырёх frames следующий read возвращает 0: данные закончились.",
             "en": "After four frames the next read returns zero: no frames remain."
@@ -16377,17 +16377,17 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_flac\\drflac_open_memory",
-              "line": 1596
+              "line": 1595
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_flac\\drflac_read_pcm_frames_s16",
-              "line": 1926
+              "line": 1925
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_flac\\drflac_close",
-              "line": 2007
+              "line": 2006
             }
           ]
         },
@@ -16401,7 +16401,7 @@
             "ru": "Фрагмент отдельно переводит уже имеющиеся float samples в PCM16. Полный MP3 decoder здесь не запускается.",
             "en": "This fragment separately converts existing float samples to PCM16. It does not run a complete MP3 decoder."
           },
-          "code": "samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]\npcm :[5]short\naudio.dr_mp3\\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)\nStandard\\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)\nStandard\\assert(pcm[3] = 16384 && pcm[4] = 32767)",
+          "code": "samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]\npcm :[5]short\naudio.dr_mp3\\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)\nstandard.assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)\nstandard.assert(pcm[3] = 16384 && pcm[4] = 32767)",
           "explanation": {
             "ru": "Обратите внимание на крайние точки. Для PCM16 в этом вызове `−1` переходит в `−32768`, а `+1` — в `32767`. Для положительного числа `32768` места уже нет. Между тем половинные значения здесь дают точно противоположные результаты `−16384` и `16384`.\n\nТак можно проверить [представление отсчётов](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) отдельно от чтения файла.",
             "en": "Look at the endpoints. In this PCM16 conversion `−1` becomes `−32768` and `+1` becomes `32767`. The positive value `32768` lies just outside the range. The half-scale inputs here give exact opposites, `−16384` and `16384`.\n\nThis lets us check the [sample representation](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) independently of reading a file."
@@ -16417,7 +16417,7 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dr_mp3\\drmp3dec_f32_to_s16",
-              "line": 2279
+              "line": 2278
             }
           ]
         },
@@ -17158,7 +17158,7 @@
             "ru": "SystemsFixtures предоставляет MIDI с одной нотой. Сначала читаются события её начала и отпускания.",
             "en": "SystemsFixtures provides MIDI containing one note. Its onset and release events are read first."
           },
-          "code": "first :@audio.TinySoundFont\\tml_message audio.TinySoundFont\\tml_load_memory(@(SystemsFixtures\\midi[0]) length(SystemsFixtures\\midi))\nStandard\\assert(first != 0 && first\\type = TinySoundFontNative.TML_NOTE_ON() && first\\time = 0)\nStandard\\assert(first\\data\\bytes\\first\\key = 60 && first\\data\\bytes\\second\\velocity = 100)\nStandard\\assert(first\\next != 0 && first\\next\\type = TinySoundFontNative.TML_NOTE_OFF() && first\\next\\time = 500)\nStandard\\assert(first\\next\\data\\bytes\\first\\key = 60 && first\\next\\next = 0)",
+          "code": "first :@audio.TinySoundFont\\tml_message audio.TinySoundFont\\tml_load_memory(@(more_systems_media.SystemsFixtures\\midi[0]) length(more_systems_media.SystemsFixtures\\midi))\nstandard.assert(first != 0 && first\\type = media_tinysoundfont.TML_NOTE_ON() && first\\time = 0)\nstandard.assert(first\\data\\bytes\\first\\key = 60 && first\\data\\bytes\\second\\velocity = 100)\nstandard.assert(first\\next != 0 && first\\next\\type = media_tinysoundfont.TML_NOTE_OFF() && first\\next\\time = 500)\nstandard.assert(first\\next\\data\\bytes\\first\\key = 60 && first\\next\\next = 0)",
           "explanation": {
             "ru": "Для key 60 начало приходится на 0, отпускание — на 500 ms. Waveform здесь не хранится; длительность затухания задаёт выбранный инструмент.",
             "en": "Key sixty starts at zero and is released at 500 ms. No waveform is stored here; the selected instrument determines the release tail."
@@ -17174,7 +17174,7 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.TinySoundFont\\tml_load_memory",
-              "line": 127
+              "line": 126
             }
           ]
         },
@@ -17188,7 +17188,7 @@
             "ru": "first указывает на загруженный MIDI list, последовательность событий. Counters и переменные времени уже объявлены для подсчёта её свойств.",
             "en": "first points to a loaded MIDI list, an event sequence. Counters and time variables are already declared to inspect its properties."
           },
-          "code": "Standard\\assert(audio.TinySoundFont\\tml_get_info(first @channels @programs @notes @start @duration) = 1)\nStandard\\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)\naudio.TinySoundFont\\tml_free(first)",
+          "code": "standard.assert(audio.TinySoundFont\\tml_get_info(first @channels @programs @notes @start @duration) = 1)\nstandard.assert(channels = 1 && notes = 1 && start = 0 && duration = 500)\naudio.TinySoundFont\\tml_free(first)",
           "explanation": {
             "ru": "Проверяются сведения о событиях. В списке один канал, одна нота, начало в момент 0 и длительность 500 миллисекунд. Тот же промежуток при частоте 48 000 [кадров в секунду](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) занял бы 24 000 кадров. Чтобы узнать это число, пришлось отдельно выбрать частоту.",
             "en": "The checks concern events. The list has one channel and one note, starting at time 0 with a duration of 500 milliseconds. That interval at 48,000 [frames per second](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) would occupy 24,000 frames. To obtain that count we had to choose a sample rate separately."
@@ -17204,12 +17204,12 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.TinySoundFont\\tml_get_info",
-              "line": 199
+              "line": 198
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.TinySoundFont\\tml_free",
-              "line": 652
+              "line": 651
             }
           ]
         },
@@ -17232,19 +17232,19 @@
           "sources": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "line": 486
+              "line": 485
             }
           ],
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.tsf_note_on",
-              "line": 486
+              "line": 485
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.tsf_render_short",
-              "line": 597
+              "line": 596
             }
           ]
         }
@@ -18758,7 +18758,7 @@
             "ru": "input содержит [1,0,−1,0,1,0,−1,0]. Для real FFT заранее выделен spectrum на пять complex bins.",
             "en": "input contains [1,0,−1,0,1,0,−1,0]. The real FFT has a preallocated spectrum of five complex bins."
           },
-          "code": "math.transform\\kissfft\\kiss_fftr_cfg:\n    forward := math.transform\\kiss_fftr_alloc(8 0 0 0)\n    inverse := math.transform\\kiss_fftr_alloc(8 1 0 0)\nStandard\\assert(forward != 0)\nStandard\\assert(inverse != 0)\nmath.transform\\kiss_fftr(forward @input[0] @spectrum[0])",
+          "code": "math.transform\\kissfft\\kiss_fftr_cfg:\n    forward := math.transform\\kiss_fftr_alloc(8 0 0 0)\n    inverse := math.transform\\kiss_fftr_alloc(8 1 0 0)\nstandard.assert(forward != 0)\nstandard.assert(inverse != 0)\nmath.transform\\kiss_fftr(forward @input[0] @spectrum[0])",
           "explanation": {
             "ru": "Четвёрка `[1,0,−1,0]` повторяется дважды. Отсюда номер ячейки спектра — 2. При [частоте отсчётов](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content) 8000 Гц шаг между ячейками равен `8000 / 8 = 1000` Гц, и вторая по номеру ячейка (`k = 2`) отвечает за 2000 Гц.\n\nВ этом [преобразовании](../read.html?doc=html/operators/math-transform.ru.md&lang=ru#purpose-fft) вещественная часть коэффициента в ней равна 4. Номер ячейки, частота и значение коэффициента — три разных числа.",
             "en": "The group `[1,0,−1,0]` occurs twice. That gives us spectral bin 2. With a [sample rate](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) of 8000 Hz the spacing between bins is `8000 / 8 = 1000` Hz, so bin `k = 2` corresponds to 2000 Hz.\n\nIn this [transform](../read.html?doc=html/operators/math-transform.en.md&lang=en#purpose-fft) the real part of the coefficient there is 4. The bin index, frequency and coefficient value are three different numbers."
@@ -18774,12 +18774,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.transform\\kiss_fftr_alloc",
-              "line": 39071
+              "line": 39070
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.transform\\kiss_fftr",
-              "line": 39201
+              "line": 39200
             }
           ]
         },
@@ -18793,7 +18793,7 @@
             "ru": "inverse — готовый plan, а spectrum получен из восьми исходных samples. Теперь проверяется обратное восстановление с учётом масштаба.",
             "en": "inverse is a prepared plan, and spectrum came from eight original samples. Reconstruction is now checked with the scale factor accounted for."
           },
-          "code": "math.transform\\kiss_fftri(inverse @spectrum[0] @restored[0])\ni :int 0\nwhile: i < 8\n    Standard\\assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)\n    i := i + 1",
+          "code": "math.transform\\kiss_fftri(inverse @spectrum[0] @restored[0])\ni :int 0\nwhile: i < 8\n    standard.assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)\n    i := i + 1",
           "explanation": {
             "ru": "Деление на 8 компенсирует scaling этого KissFFT round trip.",
             "en": "Dividing by eight compensates for this KissFFT round-trip scaling."
@@ -18809,12 +18809,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.transform\\kiss_fftri",
-              "line": 39186
+              "line": 39185
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         },
@@ -18828,7 +18828,7 @@
             "ru": "input содержит [1,2,3,4,5,6,7,8]. Output располагает памятью для восьми double, чисел с плавающей точкой выбранной точности.",
             "en": "input contains [1,2,3,4,5,6,7,8]. Output has room for eight doubles, floating-point numbers of the selected precision."
           },
-          "code": "wave :math.transform\\wavelib\\wave_object math.transform\\wave_init(\"haar\")\nStandard\\assert(wave != 0)\ntransform :math.transform\\wavelib\\wt_object math.transform\\wt_init(wave \"dwt\" 8 1)\nStandard\\assert(transform != 0)\nmath.transform\\dwt(transform @input[0])\nmath.transform\\idwt(transform @output[0])",
+          "code": "wave :math.transform\\wavelib\\wave_object math.transform\\wave_init(\"haar\")\nstandard.assert(wave != 0)\ntransform :math.transform\\wavelib\\wt_object math.transform\\wt_init(wave \"dwt\" 8 1)\nstandard.assert(transform != 0)\nmath.transform\\dwt(transform @input[0])\nmath.transform\\idwt(transform @output[0])",
           "explanation": {
             "ru": "Один level Haar decomposition допускает обратное восстановление.",
             "en": "One level of Haar decomposition permits reconstruction."
@@ -18844,22 +18844,22 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.transform\\wave_init",
-              "line": 40039
+              "line": 40038
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.transform\\wt_init",
-              "line": 40217
+              "line": 40216
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.transform\\dwt",
-              "line": 40469
+              "line": 40468
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.transform\\idwt",
-              "line": 40495
+              "line": 40494
             }
           ]
         },
@@ -19981,7 +19981,7 @@
             "ru": "Ниже вычисляется один dot product для одного положения sliding window. Перемещение окна вдоль всего потока остаётся следующим шагом.",
             "en": "The fragment computes one dot product at one sliding-window position. Moving the window along the stream is a subsequent step."
           },
-          "code": "[3]float:\n    weights := [0.25, 0.5, 0.25]\n    samples := [2, 4, 6]\nresult :float\nfilter :audio.dsp\\liquid_dsp\\dotprod_rrrf audio.dsp\\dotprod_rrrf_create(@weights[0] 3)\nStandard\\assert(filter != 0)\nStandard\\assert(audio.dsp\\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative.okay())\nStandard\\assert(result = 4)\nStandard\\assert(audio.dsp\\dotprod_rrrf_destroy(filter) = LiquidDspNative.okay())",
+          "code": "[3]float:\n    weights := [0.25, 0.5, 0.25]\n    samples := [2, 4, 6]\nresult :float\nfilter :audio.dsp\\liquid_dsp\\dotprod_rrrf audio.dsp\\dotprod_rrrf_create(@weights[0] 3)\nstandard.assert(filter != 0)\nstandard.assert(audio.dsp\\dotprod_rrrf_execute(filter @samples[0] @result) = acoustic_liquid_dsp.okay())\nstandard.assert(result = 4)\nstandard.assert(audio.dsp\\dotprod_rrrf_destroy(filter) = acoustic_liquid_dsp.okay())",
           "explanation": {
             "ru": "Взвешенная сумма для `[2,4,6]` равна `0,5 + 2 + 1,5 = 4`. Попробуем мысленно поставить во все три позиции одно и то же число 7. Результат тоже будет 7, потому что веса в сумме дают единицу. Так легко проверить, сохранит ли [фильтр](../read.html?doc=html/operators/math-filter.ru.md&lang=ru#purpose-processing) постоянный уровень сигнала вдали от краёв.",
             "en": "The weighted sum for `[2,4,6]` is `0.5 + 2 + 1.5 = 4`. Imagine putting 7 in all three positions. The output would also be 7 because the weights add up to one. This gives us a quick check that the [filter](../read.html?doc=html/operators/math-filter.en.md&lang=en#purpose-processing) preserves a constant signal away from the edges."
@@ -19997,17 +19997,17 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dsp\\dotprod_rrrf_create",
-              "line": 19372
+              "line": 19371
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dsp\\dotprod_rrrf_execute",
-              "line": 11138
+              "line": 11137
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.dsp\\dotprod_rrrf_destroy",
-              "line": 6245
+              "line": 6244
             }
           ]
         },
@@ -20021,7 +20021,7 @@
             "ru": "input [1,2,3,0] и filter [1,−1,0,0] уже дополнены нулями; imaginary части равны нулю. forward и inverse — готовые FFT plans, а a, b, product и output вмещают по четыре complex значения.",
             "en": "input [1,2,3,0] and filter [1,−1,0,0] are already zero-padded, with zero imaginary parts. forward and inverse are prepared FFT plans; a, b, product and output each hold four complex values."
           },
-          "code": "expected :[4]float [1.0, 1.0, 1.0, -3.0]\nmath.transform\\kiss_fft(forward @input[0] @a[0])\nmath.transform\\kiss_fft(forward @filter[0] @b[0])\ni :int 0\nwhile: i < 4\n    product[i]\\r := a[i]\\r * b[i]\\r - a[i]\\i * b[i]\\i\n    product[i]\\i := a[i]\\r * b[i]\\i + a[i]\\i * b[i]\\r\n    i := i + 1\nmath.transform\\kiss_fft(inverse @product[0] @output[0])\ni := 0\nwhile: i < 4\n    Standard\\assert(math.fabs(output[i]\\r / 4.0 - expected[i]) < 1e-5)\n    Standard\\assert(math.fabs(output[i]\\i) < 1e-5)\n    i := i + 1",
+          "code": "expected :[4]float [1.0, 1.0, 1.0, -3.0]\nmath.transform\\kiss_fft(forward @input[0] @a[0])\nmath.transform\\kiss_fft(forward @filter[0] @b[0])\ni :int 0\nwhile: i < 4\n    product[i]\\r := a[i]\\r * b[i]\\r - a[i]\\i * b[i]\\i\n    product[i]\\i := a[i]\\r * b[i]\\i + a[i]\\i * b[i]\\r\n    i := i + 1\nmath.transform\\kiss_fft(inverse @product[0] @output[0])\ni := 0\nwhile: i < 4\n    standard.assert(math.fabs(output[i]\\r / 4.0 - expected[i]) < 1e-5)\n    standard.assert(math.fabs(output[i]\\i) < 1e-5)\n    i := i + 1",
           "explanation": {
             "ru": "После умножения спектров обратное преобразование и деление на четыре дают [1,1,1,−3]. Проверяется каждый элемент и близость мнимой части к нулю.",
             "en": "After multiplying spectra, the inverse transform and division by four give [1,1,1,−3]. Every element and the near-zero imaginary parts are checked."
@@ -20037,7 +20037,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.transform\\kiss_fft",
-              "line": 39108
+              "line": 39107
             }
           ]
         },
@@ -20051,7 +20051,7 @@
             "ru": "Buffer содержит четыре mono samples [10,20,30,40]. Чтение начинается у конца, чтобы проверить фактически доступное количество.",
             "en": "The buffer contains four mono samples [10,20,30,40]. Reading begins near the end to check the number actually available."
           },
-          "code": "Standard\\assert(audio.miniaudio\\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative.MA_SUCCESS())\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative.MA_FALSE()) = 1 && output[0] = 40)\naudio.miniaudio\\ma_audio_buffer_ref_uninit(@buffer)",
+          "code": "standard.assert(audio.miniaudio\\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = media_miniaudio.MA_SUCCESS())\nstandard.assert(audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 media_miniaudio.MA_FALSE()) = 1 && output[0] = 40)\naudio.miniaudio\\ma_audio_buffer_ref_uninit(@buffer)",
           "explanation": {
             "ru": "Read без loop после позиции 3 получает один frame, хотя запрошено два.",
             "en": "A nonlooping read at position three gets one frame, although two were requested."
@@ -20067,17 +20067,17 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.miniaudio\\ma_audio_buffer_ref_seek_to_pcm_frame",
-              "line": 43944
+              "line": 43943
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames",
-              "line": 43963
+              "line": 43962
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.miniaudio\\ma_audio_buffer_ref_uninit",
-              "line": 50945
+              "line": 50944
             }
           ]
         },
@@ -20940,7 +20940,7 @@
             "ru": "eo и decoder_options получены из одного audible profile, согласованных настроек передачи через слышимый звук. Это связывает параметры encoder и decoder.",
             "en": "eo and decoder_options come from the same audible profile, shared settings for transmission through audible sound. This aligns encoder and decoder parameters."
           },
-          "code": "encoder :@audio.modem\\quiet\\quiet_encoder audio.modem\\quiet_encoder_create(eo 44100)\ndecoder :@audio.modem\\quiet\\quiet_decoder audio.modem\\quiet_decoder_create(decoder_options 44100)\nStandard\\assert(encoder != 0 && decoder != 0)\naudio.modem\\quiet_decoder_set_nonblocking(decoder)\nStandard\\assert(audio.modem\\quiet_encoder_send(encoder \"LMX\" 3) = 3)\naudio.modem\\quiet_encoder_close(encoder)",
+          "code": "encoder :@audio.modem\\quiet\\quiet_encoder audio.modem\\quiet_encoder_create(eo 44100)\ndecoder :@audio.modem\\quiet\\quiet_decoder audio.modem\\quiet_decoder_create(decoder_options 44100)\nstandard.assert(encoder != 0 && decoder != 0)\naudio.modem\\quiet_decoder_set_nonblocking(decoder)\nstandard.assert(audio.modem\\quiet_encoder_send(encoder \"LMX\" 3) = 3)\naudio.modem\\quiet_encoder_close(encoder)",
           "explanation": {
             "ru": "Encoder и decoder согласованы по sample rate 44 100 Hz.",
             "en": "Encoder and decoder agree on a 44,100 Hz sample rate."
@@ -20956,27 +20956,27 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.modem\\quiet_encoder_create",
-              "line": 56118
+              "line": 56117
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.modem\\quiet_decoder_create",
-              "line": 56102
+              "line": 56101
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.modem\\quiet_decoder_set_nonblocking",
-              "line": 56767
+              "line": 56766
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.modem\\quiet_encoder_send",
-              "line": 56338
+              "line": 56337
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.modem\\quiet_encoder_close",
-              "line": 56785
+              "line": 56784
             }
           ]
         },
@@ -20990,7 +20990,7 @@
             "ru": "PCM blocks и завершающая тишина уже переданы decoder. Теперь можно проверить восстановленное сообщение независимо от устройства воспроизведения.",
             "en": "PCM blocks and trailing silence have already reached the decoder. The recovered message can now be checked independently of playback hardware."
           },
-          "code": "audio.modem\\quiet_decoder_flush(decoder)\nmessage :[16]uint8_t\nStandard\\assert(audio.modem\\quiet_decoder_recv(decoder @message[0] 16) = 3)\nStandard\\assert(Standard\\memcmp(@message[0] \"LMX\" 3) = 0)\naudio.modem\\quiet_decoder_destroy(decoder)\naudio.modem\\quiet_encoder_destroy(encoder)",
+          "code": "audio.modem\\quiet_decoder_flush(decoder)\nmessage :[16]uint8_t\nstandard.assert(audio.modem\\quiet_decoder_recv(decoder @message[0] 16) = 3)\nstandard.assert(standard.memcmp(@message[0] \"LMX\" 3) = 0)\naudio.modem\\quiet_decoder_destroy(decoder)\naudio.modem\\quiet_encoder_destroy(encoder)",
           "explanation": {
             "ru": "Полученные три bytes сравниваются с LMX; устройств ввода-вывода нет.",
             "en": "The three received bytes are compared with LMX; no audio devices are used."
@@ -21006,22 +21006,22 @@
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.modem\\quiet_decoder_flush",
-              "line": 56759
+              "line": 56758
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.modem\\quiet_decoder_recv",
-              "line": 56286
+              "line": 56285
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.modem\\quiet_decoder_destroy",
-              "line": 56734
+              "line": 56733
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
               "symbol": "audio.modem\\quiet_encoder_destroy",
-              "line": 56793
+              "line": 56792
             }
           ]
         },
@@ -21035,7 +21035,7 @@
             "ru": "Codec настроен на 247 data bytes и 8 parity bytes. Buffers уже выделены для исходного и закодированного блока.",
             "en": "The codec is configured for 247 data bytes and eight parity bytes. Buffers for the original and encoded blocks are already allocated."
           },
-          "code": "Standard\\assert(code.channel\\libcorrect\\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)\nencoded[1] := encoded[1] ^ 0x55\nencoded[249] := encoded[249] ^ 0xa3\nStandard\\assert(code.channel\\libcorrect\\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)\nStandard\\assert(Standard\\memcmp(@message[0] @restored[0] 247) = 0)\ncode.channel\\libcorrect\\correct_reed_solomon_destroy(codec)",
+          "code": "standard.assert(code.channel\\libcorrect\\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)\nencoded[1] := encoded[1] ^ 0x55\nencoded[249] := encoded[249] ^ 0xa3\nstandard.assert(code.channel\\libcorrect\\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)\nstandard.assert(standard.memcmp(@message[0] @restored[0] 247) = 0)\ncode.channel\\libcorrect\\correct_reed_solomon_destroy(codec)",
           "explanation": {
             "ru": "К 247 байтам добавлено восемь проверочных. В полном блоке `247 + 8 = 255` байтов. Между записью и [восстановлением](../read.html?doc=html/operators/code-channel.ru.md&lang=ru#purpose-decoding) изменены две позиции, 1 и 249.\n\nЗачем нужны две последние проверки? Первая подтверждает длину восстановленного сообщения. Вторая сравнивает все 247 байтов с исходными. Даже при правильной длине содержимое нужно проверить.",
             "en": "Eight check bytes accompany 247 data bytes, giving a block of `247 + 8 = 255` bytes. Two positions, 1 and 249, change between encoding and [decoding](../read.html?doc=html/operators/code-channel.en.md&lang=en#purpose-decoding).\n\nWhy keep both final checks? The first confirms the recovered length. The second compares all 247 bytes with the original input. A message of the right length still needs a content check."
@@ -21051,17 +21051,17 @@
             {
               "path": "docs/core_catalog/bindings/code.lm2",
               "symbol": "code.channel\\libcorrect\\correct_reed_solomon_encode",
-              "line": 404
+              "line": 403
             },
             {
               "path": "docs/core_catalog/bindings/code.lm2",
               "symbol": "code.channel\\libcorrect\\correct_reed_solomon_decode",
-              "line": 385
+              "line": 384
             },
             {
               "path": "docs/core_catalog/bindings/code.lm2",
               "symbol": "code.channel\\libcorrect\\correct_reed_solomon_destroy",
-              "line": 520
+              "line": 519
             }
           ]
         }
@@ -21784,7 +21784,7 @@
             "ru": "SoftFloat выполняет floating-point операции программно. Пример сохраняет настройки округления, очищает признаки предыдущих операций и выбирает ties-to-even.",
             "en": "SoftFloat implements floating-point operations in software. The example saves the rounding settings, clears earlier status flags and selects ties-to-even."
           },
-          "code": "a\\v := 0x3ff0000000000000\nb\\v := 0x3ca0000000000000\nsum := number.float\\f64_add(a b)\nStandard\\assert(sum\\v = a\\v && SoftFloatNative.exceptionFlags() = SoftFloatNative.inexactFlag())\nSoftFloatNative.setRoundingMode(old_mode)\nSoftFloatNative.setExceptionFlags(old_flags)",
+          "code": "a\\v := 0x3ff0000000000000\nb\\v := 0x3ca0000000000000\nsum := number.float\\f64_add(a b)\nstandard.assert(sum\\v = a\\v && numeric_extra_softfloat.exceptionFlags() = numeric_extra_softfloat.inexactFlag())\nnumeric_extra_softfloat.setRoundingMode(old_mode)\nnumeric_extra_softfloat.setExceptionFlags(old_flags)",
           "explanation": {
             "ru": "Прибавка в половину ULP округляется к 1; Inexact позволяет отличить округлённый ответ от точно представимого.",
             "en": "The half-ULP addition rounds to one; Inexact distinguishes a rounded result from an exactly represented result."
@@ -21800,7 +21800,7 @@
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.float\\f64_add",
-              "line": 13581
+              "line": 13580
             }
           ]
         },
@@ -21814,7 +21814,7 @@
             "ru": "Библиотека fp16 переводит значение из binary32 в binary16 и обратно.",
             "en": "The fp16 library converts a value from binary32 to binary16 and back."
           },
-          "code": "stored :uint16_t number.float\\fp16_ieee_from_fp32_value(1.5)\nrestored :float number.float\\fp16_ieee_to_fp32_value(stored)\nStandard\\assert(stored = 0x3E00)\nStandard\\assert(restored = 1.5)",
+          "code": "stored :uint16_t number.float\\fp16_ieee_from_fp32_value(1.5)\nrestored :float number.float\\fp16_ieee_to_fp32_value(stored)\nstandard.assert(stored = 0x3E00)\nstandard.assert(restored = 1.5)",
           "explanation": {
             "ru": "Для 1.5 обе операции точны. Другие входные значения могут округлиться или выйти за диапазон binary16.",
             "en": "Both conversions are exact for 1.5. Other inputs may round or exceed the binary16 range."
@@ -21830,12 +21830,12 @@
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.float\\fp16_ieee_from_fp32_value",
-              "line": 12929
+              "line": 12928
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.float\\fp16_ieee_to_fp32_value",
-              "line": 12977
+              "line": 12976
             }
           ]
         },
@@ -21849,7 +21849,7 @@
             "ru": "Настройки ctx и значения decDouble a, b, total подготовлены; text — buffer, область для 25 bytes выходного текста.",
             "en": "The ctx settings and decDouble values a, b and total are prepared; text is a buffer with room for 25 bytes of output text."
           },
-          "code": "number.decimal\\decContextDefault(@ctx DecNumberNative.decimal64Context())\nnumber.decimal\\decDoubleFromString(@a \"0.10\" @ctx)\nnumber.decimal\\decDoubleFromString(@b \"0.20\" @ctx)\nnumber.decimal\\decDoubleAdd(@total @a @b @ctx)\nnumber.decimal\\decDoubleToString(@total @text[0])\nStandard\\assert(Standard\\strcmp(@text[0] \"0.30\") = 0)\nStandard\\assert(ctx\\status = 0)",
+          "code": "number.decimal\\decContextDefault(@ctx base_decnumber.decimal64Context())\nnumber.decimal\\decDoubleFromString(@a \"0.10\" @ctx)\nnumber.decimal\\decDoubleFromString(@b \"0.20\" @ctx)\nnumber.decimal\\decDoubleAdd(@total @a @b @ctx)\nnumber.decimal\\decDoubleToString(@total @text[0])\nstandard.assert(standard.strcmp(@text[0] \"0.30\") = 0)\nstandard.assert(ctx\\status = 0)",
           "explanation": {
             "ru": "В выбранном decimal context сумма выводится как 0.30; текстовая запись и внутреннее число выполняют разные роли.",
             "en": "Under the chosen decimal context the sum is printed as 0.30; the text and the internal number serve different purposes."
@@ -21865,22 +21865,22 @@
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.decimal\\decContextDefault",
-              "line": 4200
+              "line": 4199
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.decimal\\decDoubleFromString",
-              "line": 4278
+              "line": 4277
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.decimal\\decDoubleAdd",
-              "line": 4443
+              "line": 4442
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.decimal\\decDoubleToString",
-              "line": 3690
+              "line": 3689
             }
           ]
         }
@@ -22642,7 +22642,7 @@
             "ru": "Фрагмент инициализирует mp_int, объект большого целого, и выделяет buffer для его десятичной записи.",
             "en": "The excerpt initializes mp_int, a big-integer object, and allocates a buffer for its decimal representation."
           },
-          "code": "value :number.bigint\\libtommath\\mp_int\ntext :[32]char\nStandard\\assert(number.bigint\\init(@value) = LibTomMathNative.okay())\nStandard\\assert(number.bigint\\op_2expt(@value 100) = LibTomMathNative.okay())\nStandard\\assert(number.bigint\\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1267650600228229401496703205376\") = 0)",
+          "code": "value :number.bigint\\libtommath\\mp_int\ntext :[32]char\nstandard.assert(number.bigint\\init(@value) = base_libtommath.okay())\nstandard.assert(number.bigint\\op_2expt(@value 100) = base_libtommath.okay())\nstandard.assert(number.bigint\\to_radix(@value @text[0] 32 0 10) = base_libtommath.okay())\nstandard.assert(standard.strcmp(@text[0] \"1267650600228229401496703205376\") = 0)",
           "explanation": {
             "ru": "Получается 1267650600228229401496703205376: 31 цифра и отдельный нулевой byte в конце строки.",
             "en": "The result is 1267650600228229401496703205376: 31 digits followed by a separate zero byte terminating the string."
@@ -22658,17 +22658,17 @@
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.bigint\\init",
-              "line": 3041
+              "line": 3040
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.bigint\\op_2expt",
-              "line": 2510
+              "line": 2509
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.bigint\\to_radix",
-              "line": 1991
+              "line": 1990
             }
           ]
         },
@@ -22682,7 +22682,7 @@
             "ru": "a, b и sum созданы через mp_rat_alloc как объекты точных дробей. Для текста отведены 32 bytes.",
             "en": "a, b and sum are exact-fraction objects created with mp_rat_alloc. The text buffer has 32 bytes."
           },
-          "code": "Standard\\assert(number.bigint\\mp_rat_set_value(a 1 6) = ImathNative.okay())\nStandard\\assert(number.bigint\\mp_rat_set_value(b 1 3) = ImathNative.okay())\nStandard\\assert(number.bigint\\mp_rat_add(a b sum) = ImathNative.okay())\nStandard\\assert(number.bigint\\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative.okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1/2\") = 0)",
+          "code": "standard.assert(number.bigint\\mp_rat_set_value(a 1 6) = numeric_extra_imath.okay())\nstandard.assert(number.bigint\\mp_rat_set_value(b 1 3) = numeric_extra_imath.okay())\nstandard.assert(number.bigint\\mp_rat_add(a b sum) = numeric_extra_imath.okay())\nstandard.assert(number.bigint\\mp_rat_to_string(sum 10 @text[0] 32) = numeric_extra_imath.okay())\nstandard.assert(standard.strcmp(@text[0] \"1/2\") = 0)",
           "explanation": {
             "ru": "После сложения дробь сокращается до 1/2. Здесь точность обеспечивается парой целых, а не количеством десятичных знаков.",
             "en": "The sum is reduced to 1/2. Exactness comes from the integer pair rather than a chosen number of decimal places."
@@ -22698,17 +22698,17 @@
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.bigint\\mp_rat_set_value",
-              "line": 700
+              "line": 699
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.bigint\\mp_rat_add",
-              "line": 1247
+              "line": 1246
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.bigint\\mp_rat_to_string",
-              "line": 670
+              "line": 669
             }
           ]
         },
@@ -22722,7 +22722,7 @@
             "ru": "value уже инициализирован; text вмещает 32 bytes и получает отдельную текстовую запись.",
             "en": "value is initialized; text holds 32 bytes and receives a separate textual representation."
           },
-          "code": "Standard\\assert(number.bigint\\op_2expt(@value 100) = LibTomMathNative.okay())\nStandard\\assert(number.bigint\\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1267650600228229401496703205376\") = 0)\nnumber.bigint\\clear(@value)",
+          "code": "standard.assert(number.bigint\\op_2expt(@value 100) = base_libtommath.okay())\nstandard.assert(number.bigint\\to_radix(@value @text[0] 32 0 10) = base_libtommath.okay())\nstandard.assert(standard.strcmp(@text[0] \"1267650600228229401496703205376\") = 0)\nnumber.bigint\\clear(@value)",
           "explanation": {
             "ru": "to_radix выбирает основание 10. После clear внутреннее storage value освобождено, поэтому дальнейшие действия с этим объектом требуют нового корректного жизненного цикла.",
             "en": "to_radix selects base ten. After clear releases value’s internal storage, further use requires a new, valid initialization lifecycle."
@@ -22738,17 +22738,17 @@
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.bigint\\op_2expt",
-              "line": 2510
+              "line": 2509
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.bigint\\to_radix",
-              "line": 1991
+              "line": 1990
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.bigint\\clear",
-              "line": 3062
+              "line": 3061
             }
           ]
         }
@@ -23678,7 +23678,7 @@
             "ru": "relativeChange равен 10⁻¹². Все значения имеют тип double, обычный 64-bit floating-point формат.",
             "en": "relativeChange is 10⁻¹². All values use double, the usual 64-bit floating-point format."
           },
-          "code": "double:\n    relativeChange := 1e-12\n    logarithmicChange := math.log1p(relativeChange)\n    recovered := math.expm1(logarithmicChange)\nStandard\\assert(logarithmicChange > 0.0)\nStandard\\assert(math.fabs(recovered - relativeChange) < 1e-27)",
+          "code": "double:\n    relativeChange := 1e-12\n    logarithmicChange := math.log1p(relativeChange)\n    recovered := math.expm1(logarithmicChange)\nstandard.assert(logarithmicChange > 0.0)\nstandard.assert(math.fabs(recovered - relativeChange) < 1e-27)",
           "explanation": {
             "ru": "Обратная пара log1p/expm1 сохраняет малое изменение с указанной погрешностью; сравнение проверяет именно восстановленную прибавку.",
             "en": "The inverse pair log1p/expm1 preserves the small change within the stated tolerance; the comparison checks the recovered increment itself."
@@ -23694,17 +23694,17 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.log1p",
-              "line": 406
+              "line": 405
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.expm1",
-              "line": 321
+              "line": 320
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         },
@@ -23718,7 +23718,7 @@
             "ru": "Массив [2, −3, 5] задаёт 2x² − 3x + 5 в порядке от старшей степени.",
             "en": "The array [2, −3, 5] represents 2x² − 3x + 5 in descending degree order."
           },
-          "code": "coefficients :[3]double [2.0, -3.0, 5.0]\nmeasurement :double math.polevl(3.0 @coefficients[0] 2)\nStandard\\assert(measurement = 14.0)",
+          "code": "coefficients :[3]double [2.0, -3.0, 5.0]\nmeasurement :double math.polevl(3.0 @coefficients[0] 2)\nstandard.assert(measurement = 14.0)",
           "explanation": {
             "ru": "При x = 3 получаем 18 − 9 + 5 = 14. Простое значение позволяет проверить и порядок коэффициентов.",
             "en": "At x = 3 the result is 18 − 9 + 5 = 14. This simple input also checks the coefficient order."
@@ -23734,7 +23734,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.polevl",
-              "line": 656
+              "line": 655
             }
           ]
         },
@@ -23748,7 +23748,7 @@
             "ru": "axis = (0, 0, 1), direction = (1, 0, 0); turned заранее выделен для результата поворота.",
             "en": "axis = (0, 0, 1), direction = (1, 0, 0); turned is allocated to hold the rotated direction."
           },
-          "code": "rotation :math.linear\\linmath\\quat [0.0, 0.0, 0.0, 1.0]\nmath.linear\\linmath\\quat_rotate(rotation 1.5707963267948966 axis)\nmath.linear\\quat_mul_vec3(turned rotation direction)\nStandard\\assert(math.fabs(turned[0]) < 1e-6)\nStandard\\assert(math.fabs(turned[1] - 1.0) < 1e-6)\nStandard\\assert(math.fabs(turned[2]) < 1e-6)",
+          "code": "rotation :math.linear\\linmath\\quat [0.0, 0.0, 0.0, 1.0]\nmath.linear\\linmath\\quat_rotate(rotation 1.5707963267948966 axis)\nmath.linear\\quat_mul_vec3(turned rotation direction)\nstandard.assert(math.fabs(turned[0]) < 1e-6)\nstandard.assert(math.fabs(turned[1] - 1.0) < 1e-6)\nstandard.assert(math.fabs(turned[2]) < 1e-6)",
           "explanation": {
             "ru": "Число 1.570796… задаёт π/2 radians, или 90°. Три проверки вместе подтверждают ожидаемое направление (0, 1, 0).",
             "en": "The value 1.570796… specifies π/2 radians, or 90°. Together the three checks establish the expected direction (0, 1, 0)."
@@ -23764,17 +23764,17 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\quat_rotate",
-              "line": 33369
+              "line": 33368
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\quat_mul_vec3",
-              "line": 33483
+              "line": 33482
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         }
@@ -25366,7 +25366,7 @@
             "ru": "Проверим gamma на целом и дробном аргументах; тип double позволяет сохранить приближённое значение √π.",
             "en": "Check gamma at an integer and a fractional input; double can represent an approximation to √π."
           },
-          "code": "double:\n    orders := math.gamma(6.0)\n    half := math.gamma(0.5)\nStandard\\assert(orders = 120.0)\nStandard\\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)",
+          "code": "double:\n    orders := math.gamma(6.0)\n    half := math.gamma(0.5)\nstandard.assert(orders = 120.0)\nstandard.assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)",
           "explanation": {
             "ru": "При положительном целом аргументе `Γ(n) = (n − 1)!`. Отсюда `Γ(6) = 5 × 4 × 3 × 2 × 1 = 120`. Сдвиг на единицу легко упустить.\n\nДля `Γ(1/2)` сравниваются два [приближённых числа](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content). Условие `< 1e-12` требует, чтобы модуль разности с вычисленным значением `√π` был меньше одной триллионной.",
             "en": "For a positive integer argument `Γ(n) = (n − 1)!`. So `Γ(6) = 5 × 4 × 3 × 2 × 1 = 120`. That shift by one is easy to miss.\n\nFor `Γ(1/2)` the test compares two [approximate values](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-content). The condition `< 1e-12` requires the absolute difference from the computed `√π` to be smaller than one trillionth."
@@ -25382,17 +25382,17 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.gamma",
-              "line": 336
+              "line": 335
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.sqrt",
-              "line": 36753
+              "line": 36752
             }
           ]
         },
@@ -25406,7 +25406,7 @@
             "ru": "Сначала ndtri находит quantile стандартного normal distribution с mean 0 и standard deviation 1. Затем результат переносится в шкалу 100 + 15z.",
             "en": "First ndtri finds the quantile of the standard normal distribution, with mean zero and standard deviation one. The result is then converted to the scale 100 + 15z."
           },
-          "code": "double:\n    z := math.ndtri(0.95)\n    cutoff := 100.0 + 15.0 * z\nStandard\\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)\nStandard\\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)",
+          "code": "double:\n    z := math.ndtri(0.95)\n    cutoff := 100.0 + 15.0 * z\nstandard.assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)\nstandard.assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)",
           "explanation": {
             "ru": "ndtr возвращает вероятность для найденного z. Обе проверки относятся к выбранной normal model.",
             "en": "ndtr returns the probability at the computed z. Both checks concern the selected normal model."
@@ -25422,17 +25422,17 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.ndtri",
-              "line": 528
+              "line": 527
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.ndtr",
-              "line": 36
+              "line": 35
             }
           ]
         },
@@ -25446,7 +25446,7 @@
             "ru": "J₀ описывает зависимость от радиального расстояния в ряде моделей колебаний; node хранит известное приближение к её первому положительному нулю.",
             "en": "J₀ describes radial dependence in several oscillation models; node stores a known approximation to its first positive zero."
           },
-          "code": "node :double 2.4048255576957728\nStandard\\assert(math.j0(0.0) = 1.0)\nStandard\\assert(math.fabs(math.j0(node)) < 1e-12)\nStandard\\assert(math.j0(2.0) > 0.0)\nStandard\\assert(math.j0(3.0) < 0.0)",
+          "code": "node :double 2.4048255576957728\nstandard.assert(math.j0(0.0) = 1.0)\nstandard.assert(math.fabs(math.j0(node)) < 1e-12)\nstandard.assert(math.j0(2.0) > 0.0)\nstandard.assert(math.j0(3.0) < 0.0)",
           "explanation": {
             "ru": "Значение около node почти нулевое, при 2 положительное, при 3 отрицательное. Это связывает численную проверку с поведением кривой.",
             "en": "The value is nearly zero at node, positive at two and negative at three. This connects the numerical check to the curve’s behaviour."
@@ -25462,12 +25462,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.j0",
-              "line": 361
+              "line": 360
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         }
@@ -27040,7 +27040,7 @@
             "ru": "Control array хранит координаты двух двумерных точек подряд: x₀, y₀, x₁, y₁.",
             "en": "The control array stores two two-dimensional points consecutively: x₀, y₀, x₁, y₁."
           },
-          "code": "spline :math.spline\\tinyspline\\tsBSpline math.spline\\ts_bspline_init()\nnet :math.spline\\tinyspline\\tsDeBoorNet math.spline\\ts_deboornet_init()\ncontrol :[4]double [0, 0, 4, 8]\nStandard\\assert(math.spline\\ts_bspline_new(2 2 1 TinySplineNative.clampedSpline() @spline 0) = TinySplineNative.success())\nStandard\\assert(math.spline\\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative.success())",
+          "code": "spline :math.spline\\tinyspline\\tsBSpline math.spline\\ts_bspline_init()\nnet :math.spline\\tinyspline\\tsDeBoorNet math.spline\\ts_deboornet_init()\ncontrol :[4]double [0, 0, 4, 8]\nstandard.assert(math.spline\\ts_bspline_new(2 2 1 base_tinyspline.clampedSpline() @spline 0) = base_tinyspline.success())\nstandard.assert(math.spline\\ts_bspline_set_control_points(@spline @control[0] 0) = base_tinyspline.success())",
           "explanation": {
             "ru": "Degree 1 и закреплённые концы дают отрезок от (0, 0) до (4, 8). Здесь подготовлена форма; точку на ней вычислит следующий фрагмент.",
             "en": "Degree one and clamped endpoints produce the segment from (0, 0) to (4, 8). This prepares the shape; the next excerpt evaluates a point on it."
@@ -27056,22 +27056,22 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.spline\\ts_bspline_init",
-              "line": 38283
+              "line": 38282
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.spline\\ts_deboornet_init",
-              "line": 38293
+              "line": 38292
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.spline\\ts_bspline_new",
-              "line": 38272
+              "line": 38271
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.spline\\ts_bspline_set_control_points",
-              "line": 38104
+              "line": 38103
             }
           ]
         },
@@ -27085,7 +27085,7 @@
             "ru": "Используется spline из предыдущего фрагмента; net уже инициализирован для результата вычисления.",
             "en": "This uses the spline from the preceding excerpt; net is initialized to receive the evaluation result."
           },
-          "code": "Standard\\assert(math.spline\\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative.success())\nconst: point :@double math.spline\\ts_deboornet_result_ptr(@net)\nStandard\\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)\nmath.spline\\ts_deboornet_free(@net)\nmath.spline\\ts_bspline_free(@spline)",
+          "code": "standard.assert(math.spline\\ts_bspline_eval(@spline 0.25 @net 0) = base_tinyspline.success())\nconst: point :@double math.spline\\ts_deboornet_result_ptr(@net)\nstandard.assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)\nmath.spline\\ts_deboornet_free(@net)\nmath.spline\\ts_bspline_free(@spline)",
           "explanation": {
             "ru": "Получается (1, 2). После проверок освобождаются результат и сам spline.",
             "en": "The result is (1, 2). After checking it, the result object and the spline are released."
@@ -27101,27 +27101,27 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.spline\\ts_bspline_eval",
-              "line": 37708
+              "line": 37707
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.spline\\ts_deboornet_result_ptr",
-              "line": 38405
+              "line": 38404
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.spline\\ts_deboornet_free",
-              "line": 38525
+              "line": 38524
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.spline\\ts_bspline_free",
-              "line": 38503
+              "line": 38502
             }
           ]
         },
@@ -27135,7 +27135,7 @@
             "ru": "elapsed = 1 и duration = 4 задают четверть времени; smoothstep превращает её в долю пути.",
             "en": "elapsed = 1 and duration = 4 specify a quarter of the time; smoothstep converts it into a fraction of the path."
           },
-          "code": "float:\n    elapsed := 1.0\n    duration := 4.0\n    fraction := math.linear\\smoothstep(0.0 1.0 elapsed / duration)\n    position := math.linear\\lerp(10.0 30.0 fraction)\nStandard\\assert(fraction = 0.15625)\nStandard\\assert(position = 13.125)",
+          "code": "float:\n    elapsed := 1.0\n    duration := 4.0\n    fraction := math.linear\\smoothstep(0.0 1.0 elapsed / duration)\n    position := math.linear\\lerp(10.0 30.0 fraction)\nstandard.assert(fraction = 0.15625)\nstandard.assert(position = 13.125)",
           "explanation": {
             "ru": "Lerp переносит долю 0.15625 на отрезок от 10 до 30 и получает 13.125.",
             "en": "Lerp maps the fraction 0.15625 onto the segment from ten to thirty, giving 13.125."
@@ -27151,12 +27151,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\smoothstep",
-              "line": 9004
+              "line": 9003
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\lerp",
-              "line": 9102
+              "line": 9101
             }
           ]
         }
@@ -28756,7 +28756,7 @@
             "ru": "x содержит три nodes, w — соответствующие weights; накопители value и mass начинаются с нуля.",
             "en": "x stores three nodes and w their weights; the accumulators value and mass start at zero."
           },
-          "code": "math.integrate\\lmx_sparse_gqu(3 @x[0] @w[0])\ni :int 0\nwhile: i < 3\n    value := value + w[i] * x[i] * x[i] * x[i] * x[i]\n    mass := mass + w[i]\n    i := i + 1\nStandard\\assert(math.fabs(mass - 1.0) < 1e-14)\nStandard\\assert(math.fabs(value - 0.2) < 1e-14)",
+          "code": "math.integrate\\lmx_sparse_gqu(3 @x[0] @w[0])\ni :int 0\nwhile: i < 3\n    value := value + w[i] * x[i] * x[i] * x[i] * x[i]\n    mass := mass + w[i]\n    i := i + 1\nstandard.assert(math.fabs(mass - 1.0) < 1e-14)\nstandard.assert(math.fabs(value - 0.2) < 1e-14)",
           "explanation": {
             "ru": "value приближает integral x⁴, а mass отдельно проверяет длину области. Здесь ожидаются 1/5 и 1.",
             "en": "value approximates the integral of x⁴, while mass independently checks the region’s length. The expected values are 1/5 and one."
@@ -28772,12 +28772,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.integrate\\lmx_sparse_gqu",
-              "line": 3912
+              "line": 3911
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         },
@@ -28791,7 +28791,7 @@
             "ru": "nodes содержит координаты четырёх двумерных точек, weights — их веса. integral и mass изначально равны нулю.",
             "en": "nodes holds the coordinates of four two-dimensional points, and weights holds their weights. integral and mass start at zero."
           },
-          "code": "Standard\\assert(math.integrate\\lmx_stroud_cn_leg_03_1_size(2) = 4)\nmath.integrate\\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])\ni :int 0\nwhile: i < 4\n    double:\n        x := nodes[2 * i]\n        y := nodes[2 * i + 1]\n    integral := integral + weights[i] * (x * x + y * y)\n    mass := mass + weights[i]\n    i := i + 1\nStandard\\assert(math.fabs(mass - 4) < 1e-12)\nStandard\\assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)",
+          "code": "standard.assert(math.integrate\\lmx_stroud_cn_leg_03_1_size(2) = 4)\nmath.integrate\\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])\ni :int 0\nwhile: i < 4\n    double:\n        x := nodes[2 * i]\n        y := nodes[2 * i + 1]\n    integral := integral + weights[i] * (x * x + y * y)\n    mass := mass + weights[i]\n    i := i + 1\nstandard.assert(math.fabs(mass - 4) < 1e-12)\nstandard.assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)",
           "explanation": {
             "ru": "Проверки получают площадь 4 и integral 8/3. Координаты и веса должны относиться к одному и тому же правилу.",
             "en": "The checks obtain area four and integral 8/3. Coordinates and weights must belong to the same quadrature rule."
@@ -28807,12 +28807,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.integrate\\lmx_stroud_cn_leg_03_1_size",
-              "line": 4873
+              "line": 4872
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.integrate\\lmx_stroud_cn_leg_03_1",
-              "line": 6279
+              "line": 6278
             }
           ]
         },
@@ -28826,7 +28826,7 @@
             "ru": "Callback exponentialIntegrand возвращает exp(−x); границы задают область от 0 до +∞.",
             "en": "The exponentialIntegrand callback returns exp(−x); the bounds specify zero through +∞."
           },
-          "code": "error :double\nint: evaluations status\nintegral :double math.integrate\\lmx_quadpack_dqagi(QuadpackNative.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nStandard\\assert(status = 0 && evaluations > 0)\nStandard\\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)",
+          "code": "error :double\nint: evaluations status\nintegral :double math.integrate\\lmx_quadpack_dqagi(base_cquadpack.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nstandard.assert(status = 0 && evaluations > 0)\nstandard.assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)",
           "explanation": {
             "ru": "Конечный ответ 1 согласуется с известной площадью под кривой; status и error estimate проверены отдельно.",
             "en": "The finite answer one agrees with the known area under the curve; status and error estimate are checked separately."
@@ -28842,12 +28842,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.integrate\\lmx_quadpack_dqagi",
-              "line": 3530
+              "line": 3529
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         },
@@ -29929,7 +29929,7 @@
             "ru": "x создан через lbfgs_malloc(2) и начинается с (0, 0). Callback — вызываемая solver функция — сообщает objective (x₀−3)²+(x₁+2)² и его gradient.",
             "en": "x is created with lbfgs_malloc(2) and starts at (0, 0). The callback, a function invoked by the solver, supplies the objective (x₀−3)²+(x₁+2)² and its gradient."
           },
-          "code": "parameters :math.optimize\\liblbfgs\\lbfgs_parameter_t\nmath.optimize\\lbfgs_parameter_init(@parameters)\nstatus :int math.optimize\\lbfgs(2 x @value LbfgsNative.quadraticObjective() 0 0 @parameters)\nStandard\\assert(status = LbfgsNative.success())\nStandard\\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)\nStandard\\assert(value < 1e-12)\nmath.optimize\\lbfgs_free(x)",
+          "code": "parameters :math.optimize\\liblbfgs\\lbfgs_parameter_t\nmath.optimize\\lbfgs_parameter_init(@parameters)\nstatus :int math.optimize\\lbfgs(2 x @value knowledge_extra_liblbfgs.quadraticObjective() 0 0 @parameters)\nstandard.assert(status = knowledge_extra_liblbfgs.success())\nstandard.assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)\nstandard.assert(value < 1e-12)\nmath.optimize\\lbfgs_free(x)",
           "explanation": {
             "ru": "Проверки получают (3, −2), где оба квадрата обращаются в ноль. Малый objective подтверждается отдельно от status.",
             "en": "The checks obtain (3, −2), where both squared terms vanish. A small objective is checked independently of status."
@@ -29945,22 +29945,22 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.optimize\\lbfgs_parameter_init",
-              "line": 36557
+              "line": 36556
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.optimize\\lbfgs",
-              "line": 36547
+              "line": 36546
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.optimize\\lbfgs_free",
-              "line": 36567
+              "line": 36566
             }
           ]
         },
@@ -29974,7 +29974,7 @@
             "ru": "calibrationResidual вычисляет четыре отклонения для наблюдений из полной программы; параметры начинаются с [0, 0].",
             "en": "calibrationResidual computes four discrepancies for the full program’s observations; the parameters start at [0, 0]."
           },
-          "code": "parameters :[2]double [0, 0]\nresult :math.fit\\cmpfit\\mp_result\nStandard\\memset(@result 0 sizeof(result))\nstatus :int math.fit\\mpfit(CmpfitNative.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)\nStandard\\assert(status >= CmpfitNative.chiConverged() && status <= CmpfitNative.directionConverged())\nStandard\\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)\nStandard\\assert(result\\bestnorm < 1e-18)",
+          "code": "parameters :[2]double [0, 0]\nresult :math.fit\\cmpfit\\mp_result\nstandard.memset(@result 0 sizeof(result))\nstatus :int math.fit\\mpfit(base_cmpfit.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)\nstandard.assert(status >= base_cmpfit.chiConverged() && status <= base_cmpfit.directionConverged())\nstandard.assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)\nstandard.assert(result\\bestnorm < 1e-18)",
           "explanation": {
             "ru": "Результат [1, 2] означает y = 1 + 2x. bestnorm дополнительно проверяет оставшуюся сумму квадратов.",
             "en": "The result [1, 2] means y = 1 + 2x. bestnorm also checks the remaining sum of squares."
@@ -29990,12 +29990,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fit\\mpfit",
-              "line": 2784
+              "line": 2783
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ],
           "local_roots": [
@@ -30012,7 +30012,7 @@
             "ru": "Callback squareRootResidual задаёт x² − 2; начальное предположение x = 1 выбирает положительную сторону.",
             "en": "The squareRootResidual callback supplies x² − 2; starting at x = 1 selects the positive side."
           },
-          "code": "[1]double:\n    x := [1]\n    residual\nwork :[8]double\nstatus :int math.fit\\hybrd1(CminpackNative.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)\nStandard\\assert(status = 1)\nStandard\\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)\nStandard\\assert(math.fabs(residual[0]) < 1e-12)",
+          "code": "[1]double:\n    x := [1]\n    residual\nwork :[8]double\nstatus :int math.fit\\hybrd1(numeric_extra_cminpack.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)\nstandard.assert(status = 1)\nstandard.assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)\nstandard.assert(math.fabs(residual[0]) < 1e-12)",
           "explanation": {
             "ru": "Ответ сравнивается с √2, а почти нулевой residual подтверждает выполнение исходного уравнения.",
             "en": "The answer is compared with √2, and the nearly zero residual checks the original equation."
@@ -30028,17 +30028,17 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fit\\hybrd1",
-              "line": 2178
+              "line": 2177
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.sqrt",
-              "line": 36753
+              "line": 36752
             }
           ]
         }
@@ -31225,7 +31225,7 @@
             "ru": "context и options обнулены. Начальное state=[1] задано при time=0; rtol=[10⁻⁹] и atol=[10⁻¹¹] задают относительный и абсолютный допуски.",
             "en": "context and options are zeroed. Initial state=[1] is supplied at time=0; rtol=[10⁻⁹] and atol=[10⁻¹¹] set relative and absolute tolerances."
           },
-          "code": "context\\function := LsodaNative.decayDerivative()\ncontext\\neq := 1\ncontext\\state := 1\noptions\\itask := 1\noptions\\rtol := @rtol[0]\noptions\\atol := @atol[0]\nStandard\\assert(math.ode\\lsoda_prepare(@context @options))",
+          "code": "context\\function := science_extra_liblsoda.decayDerivative()\ncontext\\neq := 1\ncontext\\state := 1\noptions\\itask := 1\noptions\\rtol := @rtol[0]\noptions\\atol := @atol[0]\nstandard.assert(math.ode\\lsoda_prepare(@context @options))",
           "explanation": {
             "ru": "Функция `decayDerivative` задаёт правило `y′ = −y`. При начальном `y = 1` наклон равен `−1`. Когда значение уменьшится до `0,5`, наклон станет `−0,5`. Так можно заранее предсказать, что убывание замедлится.\n\nПока выполнена только [подготовка](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#purpose-setup). Чтобы узнать значение в заданный момент времени, нужен следующий шаг — [интегрирование](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#purpose-integration).",
             "en": "The function `decayDerivative` supplies the rule `y′ = −y`. At the initial `y = 1` the slope is `−1`. When the value falls to `0.5` the slope will be `−0.5`. We can already predict that the decay will slow down.\n\nSo far we have completed [setup](../read.html?doc=html/operators/math-ode.en.md&lang=en#purpose-setup). Finding the value at a specified time takes the next step, [integration](../read.html?doc=html/operators/math-ode.en.md&lang=en#purpose-integration)."
@@ -31241,7 +31241,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.ode\\lsoda_prepare",
-              "line": 36424
+              "line": 36423
             }
           ]
         },
@@ -31255,7 +31255,7 @@
             "ru": "Продолжим подготовленную задачу от y(0)=1 до момента t=2.",
             "en": "Advance the prepared problem from y(0)=1 to t=2."
           },
-          "code": "Standard\\assert(math.ode\\lsoda(@context @state[0] @time 2) = 2)\nStandard\\assert(context\\state = 2 && time = 2)\nStandard\\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)\nmath.ode\\lsoda_free(@context)",
+          "code": "standard.assert(math.ode\\lsoda(@context @state[0] @time 2) = 2)\nstandard.assert(context\\state = 2 && time = 2)\nstandard.assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)\nmath.ode\\lsoda_free(@context)",
           "explanation": {
             "ru": "Проверяются успешное завершение, достигнутое время и близость к exp(−2). Затем освобождается память solver.",
             "en": "The checks establish successful completion, the requested time and agreement with exp(−2). Solver storage is then released."
@@ -31271,22 +31271,22 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.ode\\lsoda",
-              "line": 36409
+              "line": 36408
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.exp",
-              "line": 36704
+              "line": 36703
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.ode\\lsoda_free",
-              "line": 36436
+              "line": 36435
             }
           ]
         },
@@ -31300,7 +31300,7 @@
             "ru": "Callback exponentialIntegrand вычисляет ту же exp(−t), но теперь нужны все её вклады от 0 до +∞.",
             "en": "The exponentialIntegrand callback evaluates the same exp(−t), but now all contributions from zero to +∞ are needed."
           },
-          "code": "error :double\nint: evaluations status\nintegral :double math.integrate\\lmx_quadpack_dqagi(QuadpackNative.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nStandard\\assert(status = 0 && evaluations > 0)\nStandard\\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)",
+          "code": "error :double\nint: evaluations status\nintegral :double math.integrate\\lmx_quadpack_dqagi(base_cquadpack.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nstandard.assert(status = 0 && evaluations > 0)\nstandard.assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)",
           "explanation": {
             "ru": "Полученная площадь сравнивается с 1. Это проверка другого вопроса к той же функции, а не повтор вычисления y(2).",
             "en": "The computed area is checked against one. This asks a different question of the same function rather than repeating the calculation of y(2)."
@@ -31316,12 +31316,12 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.integrate\\lmx_quadpack_dqagi",
-              "line": 3530
+              "line": 3529
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         }
@@ -32327,7 +32327,7 @@
             "ru": "generator подготовлен; ожидаемые результаты [4, 4, 3, 2, 2, 5] относятся именно к seed 42 и параметру stream 54.",
             "en": "generator is prepared; the expected results [4, 4, 3, 2, 2, 5] belong to seed 42 and stream parameter 54."
           },
-          "code": "random.pcg_setseq_64_srandom_r(@generator 42 54)\ni :int 0\nwhile: i < 6\n    face :uint32_t (1 + random.pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))\n    Standard\\assert(face >= 1)\n    Standard\\assert(face <= 6)\n    Standard\\assert(face = expected[i])\n    i := i + 1",
+          "code": "random.pcg_setseq_64_srandom_r(@generator 42 54)\ni :int 0\nwhile: i < 6\n    face :uint32_t (1 + random.pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))\n    standard.assert(face >= 1)\n    standard.assert(face <= 6)\n    standard.assert(face = expected[i])\n    i := i + 1",
           "explanation": {
             "ru": "Проверяется допустимый диапазон каждой грани и воспроизведение всей последовательности.",
             "en": "The checks cover each face’s allowed range and reproduction of the complete sequence."
@@ -32343,12 +32343,12 @@
             {
               "path": "docs/core_catalog/bindings/random.lm2",
               "symbol": "random.pcg_setseq_64_srandom_r",
-              "line": 1638
+              "line": 1637
             },
             {
               "path": "docs/core_catalog/bindings/random.lm2",
               "symbol": "random.pcg_setseq_64_xsh_rr_32_boundedrand_r",
-              "line": 1586
+              "line": 1585
             }
           ]
         },
@@ -32362,7 +32362,7 @@
             "ru": "first и second — отдельные состояния с одинаковыми настройками. sequence сохраняет шесть результатов первого.",
             "en": "first and second are separate states with matching settings. sequence retains six results from the first."
           },
-          "code": "random.pcg_setseq_64_srandom_r(@first 42 54)\nrandom.pcg_setseq_64_srandom_r(@second 42 54)\ni :int 0\nwhile: i < 6\n    sequence[i] := random.pcg_setseq_64_xsh_rr_32_random_r(@first)\n    Standard\\assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))\n    i := i + 1",
+          "code": "random.pcg_setseq_64_srandom_r(@first 42 54)\nrandom.pcg_setseq_64_srandom_r(@second 42 54)\ni :int 0\nwhile: i < 6\n    sequence[i] := random.pcg_setseq_64_xsh_rr_32_random_r(@first)\n    standard.assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))\n    i := i + 1",
           "explanation": {
             "ru": "Каждое из двух состояний [генератора PCG](../read.html?doc=html/operators/random.ru.md&lang=ru#scenario-pcg-repeatable-sequence) продвигается на один шаг за оборот цикла. После шести оборотов программа получила 12 чисел и сравнила их попарно.\n\nЕсли до цикла взять одно число только у `second`, уже в первой паре окажутся разные позиции последовательности. Сравнение тогда будет отвечать на другой вопрос.",
             "en": "Each [PCG generator](../read.html?doc=html/operators/random.en.md&lang=en#scenario-pcg-repeatable-sequence) state advances once per loop iteration. After six iterations the program has obtained 12 numbers and compared them in pairs.\n\nDraw one number from `second` alone before the loop and the first pair will already refer to different positions in the sequence. We would then be testing a different question."
@@ -32378,12 +32378,12 @@
             {
               "path": "docs/core_catalog/bindings/random.lm2",
               "symbol": "random.pcg_setseq_64_srandom_r",
-              "line": 1638
+              "line": 1637
             },
             {
               "path": "docs/core_catalog/bindings/random.lm2",
               "symbol": "random.pcg_setseq_64_xsh_rr_32_random_r",
-              "line": 2357
+              "line": 2356
             }
           ]
         },
@@ -32397,7 +32397,7 @@
             "ru": "У этого Sobol-интерфейса seed начинается с 0 и служит текущей позицией последовательности. point хранит две координаты; expected — четыре ожидаемые пары.",
             "en": "In this Sobol interface, seed starts at zero and acts as the current sequence position. point stores two coordinates; expected stores four expected pairs."
           },
-          "code": "i :int 0\nwhile: i < 4\n    random.lmx_sobol_i4_sobol(2 @seed @point[0])\n    Standard\\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])\n    i := i + 1\nStandard\\assert(seed = 4)",
+          "code": "i :int 0\nwhile: i < 4\n    random.lmx_sobol_i4_sobol(2 @seed @point[0])\n    standard.assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])\n    i := i + 1\nstandard.assert(seed = 4)",
           "explanation": {
             "ru": "Получаются (0, 0), (0.5, 0.5), (0.75, 0.25), (0.25, 0.75). После четырёх шагов позиция равна 4.",
             "en": "The points are (0, 0), (0.5, 0.5), (0.75, 0.25), (0.25, 0.75). After four steps the position is four."
@@ -32413,7 +32413,7 @@
             {
               "path": "docs/core_catalog/bindings/random.lm2",
               "symbol": "random.lmx_sobol_i4_sobol",
-              "line": 3328
+              "line": 3327
             }
           ]
         },
@@ -33240,7 +33240,7 @@
             "ru": "earth получает радиус экватора и flattening, меру сплюснутости WGS84 ellipsoid. Выходные double переменные заранее объявлены; координаты заданы в degrees.",
             "en": "earth receives the equatorial radius and flattening, the measure of WGS84 ellipsoid flattening. Output double variables are declared; coordinates use degrees."
           },
-          "code": "geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)\ngeo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)\nStandard\\assert(math.fabs(distance - 111319.49079327357) < 1e-6)\nStandard\\assert(math.fabs(bearing - 90.0) < 1e-12)",
+          "code": "geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)\ngeo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)\nstandard.assert(math.fabs(distance - 111319.49079327357) < 1e-6)\nstandard.assert(math.fabs(bearing - 90.0) < 1e-12)",
           "explanation": {
             "ru": "Вдоль экватора результат можно проверить по окружности. Умножим радиус 6 378 137 метров на `2π` и разделим на 360. Получатся те же 111 319,491 метра с округлением до миллиметра. Направление 90° соответствует востоку.\n\nДля другой широты этот расчёт уже не годится. При работе с [геоданными](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-content) важно знать, на какой параллели поставлены точки.",
             "en": "On the equator we can check the result using the circumference. Multiply the radius of 6,378,137 metres by `2π` and divide by 360. We get the same 111,319.491 metres rounded to the nearest millimetre. The bearing of 90° means east.\n\nAt another latitude this calculation no longer applies. When working with [geographic data](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content) we need to know which parallel the points lie on."
@@ -33256,17 +33256,17 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.geod_init",
-              "line": 2297
+              "line": 2296
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.geod_inverse",
-              "line": 2059
+              "line": 2058
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         },
@@ -33280,7 +33280,7 @@
             "ru": "Берём distance и bearing, найденные предыдущим inverse calculation, и ту же модель earth.",
             "en": "Use distance and bearing from the preceding inverse calculation and the same earth model."
           },
-          "code": "geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)\nStandard\\assert(math.fabs(latitude) < 1e-12)\nStandard\\assert(math.fabs(longitude - 1.0) < 1e-12)",
+          "code": "geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)\nstandard.assert(math.fabs(latitude) < 1e-12)\nstandard.assert(math.fabs(longitude - 1.0) < 1e-12)",
           "explanation": {
             "ru": "Возвращаются latitude 0° и longitude 1°. Это проверяет согласованность двух взаимных постановок.",
             "en": "The endpoint returns to latitude 0° and longitude 1°, checking consistency between the two reciprocal problems."
@@ -33296,12 +33296,12 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.geod_direct",
-              "line": 2040
+              "line": 2039
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         },
@@ -33315,7 +33315,7 @@
             "ru": "sentence содержит подготовленное RMC-сообщение со временем 12:35:19 и признаком valid fix.",
             "en": "sentence contains a prepared RMC message with time 12:35:19 and a valid-fix indicator."
           },
-          "code": "fix :geo.minmea\\struct_minmea_sentence_rmc\nStandard\\assert(geo.minmea_check(sentence 1))\nStandard\\assert(geo.minmea_parse_rmc(@fix sentence) && fix\\valid)\nStandard\\assert(math.fabs(geo.minmea_tocoord(@(fix\\latitude)) - 48.1173) < 1e-5)\nStandard\\assert(math.fabs(geo.minmea_tocoord(@(fix\\longitude)) - 11.5166666667) < 1e-5)\nStandard\\assert(fix\\time\\hours = 12 && fix\\time\\minutes = 35 && fix\\time\\seconds = 19)",
+          "code": "fix :geo.minmea\\struct_minmea_sentence_rmc\nstandard.assert(geo.minmea_check(sentence 1))\nstandard.assert(geo.minmea_parse_rmc(@fix sentence) && fix\\valid)\nstandard.assert(math.fabs(geo.minmea_tocoord(@(fix\\latitude)) - 48.1173) < 1e-5)\nstandard.assert(math.fabs(geo.minmea_tocoord(@(fix\\longitude)) - 11.5166666667) < 1e-5)\nstandard.assert(fix\\time\\hours = 12 && fix\\time\\minutes = 35 && fix\\time\\seconds = 19)",
           "explanation": {
             "ru": "tocoord переводит degrees/minutes в decimal degrees; время и обе координаты проверяются отдельно.",
             "en": "tocoord converts degrees/minutes to decimal degrees; the time and both coordinates are checked separately."
@@ -33331,22 +33331,22 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.minmea_check",
-              "line": 3714
+              "line": 3713
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.minmea_parse_rmc",
-              "line": 3827
+              "line": 3826
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.minmea_tocoord",
-              "line": 3897
+              "line": 3896
             }
           ]
         }
@@ -34195,7 +34195,7 @@
             "ru": "tree уже создан. Callback, вызываемая поиском функция, собирает ID совпавших объектов; result хранит число совпадений и найденные ID.",
             "en": "tree is created. The callback, a function called by the search, collects matching object IDs; result stores the count and returned IDs."
           },
-          "code": "Standard\\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))\nStandard\\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))\nStandard\\assert(geo.rtree_count(tree) = 2)\ngeo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative.collectMatchedIds() @result[0])\nStandard\\assert(result[0] = 1 && result[1] = 7)\ngeo.rtree_free(tree)",
+          "code": "standard.assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))\nstandard.assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))\nstandard.assert(geo.rtree_count(tree) = 2)\ngeo.rtree_search(tree @qmin[0] @qmax[0] geospatial_rtree.collectMatchedIds() @result[0])\nstandard.assert(result[0] = 1 && result[1] = 7)\ngeo.rtree_free(tree)",
           "explanation": {
             "ru": "В дереве два объекта, запрос нашёл один. В `result[0]` записано число совпадений, а в `result[1]` — номер найденного объекта, 7. Если бы поиск ничего не нашёл, достаточно было бы прочитать счётчик. Номер объекта в этом случае брать неоткуда.\n\nПосле проверки дерево освобождают. Сами [условия пересечения прямоугольников](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content) можно проверить и без дерева.",
             "en": "There are two objects in the tree and one match. The count is in `result[0]` and the matching object’s ID, 7, is in `result[1]`. An empty result would require reading only the count. There would be no matching ID to read.\n\nThe tree is released after the check. We can also test [rectangle intersection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content) independently of the tree."
@@ -34211,22 +34211,22 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.rtree_insert",
-              "line": 4172
+              "line": 4171
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.rtree_count",
-              "line": 4236
+              "line": 4235
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.rtree_search",
-              "line": 4106
+              "line": 4105
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.rtree_free",
-              "line": 4256
+              "line": 4255
             }
           ]
         },
@@ -34240,7 +34240,7 @@
             "ru": "cell и parent заранее объявлены; text — buffer для текстовой записи H3 index.",
             "en": "cell and parent are declared; text is a buffer for the H3 index’s text representation."
           },
-          "code": "Standard\\assert(geo.stringToH3(\"8928308280fffff\" @cell) = H3Native.success())\nStandard\\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)\nStandard\\assert(geo.cellToParent(cell 7 @parent) = H3Native.success())\nStandard\\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)\nStandard\\assert(geo.h3ToString(parent @text[0] 17) = H3Native.success())\nStandard\\assert(Standard\\strcmp(@text[0] \"872830828ffffff\") = 0)",
+          "code": "standard.assert(geo.stringToH3(\"8928308280fffff\" @cell) = geospatial_h3.success())\nstandard.assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)\nstandard.assert(geo.cellToParent(cell 7 @parent) = geospatial_h3.success())\nstandard.assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)\nstandard.assert(geo.h3ToString(parent @text[0] 17) = geospatial_h3.success())\nstandard.assert(standard.strcmp(@text[0] \"872830828ffffff\") = 0)",
           "explanation": {
             "ru": "Код проверяет уровни 9 и 7 и конкретный parent. Проверяется связь hierarchy, а не точное вложение географических границ.",
             "en": "The code checks resolutions nine and seven and the specific parent. This checks a hierarchy relation rather than exact geographic containment."
@@ -34256,27 +34256,27 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.stringToH3",
-              "line": 3178
+              "line": 3177
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.isValidCell",
-              "line": 2683
+              "line": 2682
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.getResolution",
-              "line": 2668
+              "line": 2667
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.cellToParent",
-              "line": 2834
+              "line": 2833
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.h3ToString",
-              "line": 3085
+              "line": 3084
             }
           ]
         },
@@ -34290,7 +34290,7 @@
             "ru": "a и b задают отрезок от (0, 0, 0) до (4, 0, 0). point = (2, 3, 0), nearest выделен для ближайшей точки.",
             "en": "a and b define a segment from (0, 0, 0) to (4, 0, 0). point = (2, 3, 0), and nearest is allocated for the closest point."
           },
-          "code": "geo.collision\\ccdVec3Set(@a 0 0 0)\ngeo.collision\\ccdVec3Set(@b 4 0 0)\ngeo.collision\\ccdVec3Set(@point 2 3 0)\nsquared :double geo.collision\\ccdVec3PointSegmentDist2(@point @a @b @nearest)\nStandard\\assert(math.fabs(squared - 9) < 1e-12)\nStandard\\assert(math.fabs(geo.collision\\ccdVec3X(@nearest) - 2) < 1e-12)\nStandard\\assert(geo.collision\\ccdVec3Y(@nearest) = 0 && geo.collision\\ccdVec3Z(@nearest) = 0)",
+          "code": "geo.collision\\ccdVec3Set(@a 0 0 0)\ngeo.collision\\ccdVec3Set(@b 4 0 0)\ngeo.collision\\ccdVec3Set(@point 2 3 0)\nsquared :double geo.collision\\ccdVec3PointSegmentDist2(@point @a @b @nearest)\nstandard.assert(math.fabs(squared - 9) < 1e-12)\nstandard.assert(math.fabs(geo.collision\\ccdVec3X(@nearest) - 2) < 1e-12)\nstandard.assert(geo.collision\\ccdVec3Y(@nearest) = 0 && geo.collision\\ccdVec3Z(@nearest) = 0)",
           "explanation": {
             "ru": "Ближайшая точка — (2, 0, 0), расстояние равно 3, а возвращаемый квадрат расстояния — 9.",
             "en": "The nearest point is (2, 0, 0), the distance is three and the returned squared distance is nine."
@@ -34306,32 +34306,32 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\ccdVec3Set",
-              "line": 1537
+              "line": 1536
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\ccdVec3PointSegmentDist2",
-              "line": 1639
+              "line": 1638
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\ccdVec3X",
-              "line": 1735
+              "line": 1734
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\ccdVec3Y",
-              "line": 1740
+              "line": 1739
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.collision\\ccdVec3Z",
-              "line": 1745
+              "line": 1744
             }
           ]
         }
@@ -35105,7 +35105,7 @@
             "ru": "Создаётся отдельный временный attributes.dbf. HEIGHT имеет width 10 и precision 2, что позволяет записать 31.25.",
             "en": "A separate temporary attributes.dbf is created. HEIGHT has width ten and precision two, allowing 31.25 to be stored."
           },
-          "code": "table :geo.shapelib\\DBFHandle geo.DBFCreate(\"attributes.dbf\")\nStandard\\assert(table != 0)\nStandard\\assert(geo.DBFAddField(table \"HEIGHT\" ShapelibNative.doubleField() 10 2) = 0)\nStandard\\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))\ngeo.DBFClose(table)",
+          "code": "table :geo.shapelib\\DBFHandle geo.DBFCreate(\"attributes.dbf\")\nstandard.assert(table != 0)\nstandard.assert(geo.DBFAddField(table \"HEIGHT\" geospatial_shapelib.doubleField() 10 2) = 0)\nstandard.assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))\ngeo.DBFClose(table)",
           "explanation": {
             "ru": "Значение записывается в первую строку первого field, после чего файл закрывается. Geometry в этом примере не создаётся.",
             "en": "The value is written to the first row’s first field and the file is closed. This example does not create geometry."
@@ -35121,22 +35121,22 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.DBFCreate",
-              "line": 4542
+              "line": 4541
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.DBFAddField",
-              "line": 4570
+              "line": 4569
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.DBFWriteDoubleAttribute",
-              "line": 4770
+              "line": 4769
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.DBFClose",
-              "line": 4459
+              "line": 4458
             }
           ]
         },
@@ -35150,7 +35150,7 @@
             "ru": "Откроем созданный файл заново, чтобы проверка читала сохранённые данные.",
             "en": "Reopen the created file so the check reads the saved data."
           },
-          "code": "table := geo.DBFOpen(\"attributes.dbf\" \"rb\")\nStandard\\assert(table != 0)\nStandard\\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)\nStandard\\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)\ngeo.DBFClose(table)\nStandard\\assert(Standard\\remove(\"attributes.dbf\") = 0)",
+          "code": "table := geo.DBFOpen(\"attributes.dbf\" \"rb\")\nstandard.assert(table != 0)\nstandard.assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)\nstandard.assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)\ngeo.DBFClose(table)\nstandard.assert(standard.remove(\"attributes.dbf\") = 0)",
           "explanation": {
             "ru": "В файле одна запись с одним полем. Вот откуда два нуля в вызове чтения. Первый выбирает запись, второй — поле `HEIGHT`. Повторное открытие файла позволяет сравнить сохранённое значение 31,25 с исходным.\n\nТолько после этой проверки таблицу закрывают и удаляют временный файл. Так же можно проверять [ячейки электронной таблицы](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-content).",
             "en": "The file contains one record with one field. That explains the two zeros in the read call. The first selects the record, the second the `HEIGHT` field. Reopening the file lets us compare the stored value of 31.25 with the original.\n\nOnly after this check do we close the table and remove the temporary file. A similar test works for [spreadsheet cells](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content)."
@@ -35166,27 +35166,27 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.DBFOpen",
-              "line": 4523
+              "line": 4522
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.DBFGetRecordCount",
-              "line": 4511
+              "line": 4510
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.DBFGetFieldCount",
-              "line": 4506
+              "line": 4505
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.DBFReadDoubleAttribute",
-              "line": 4679
+              "line": 4678
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.DBFClose",
-              "line": 4459
+              "line": 4458
             }
           ]
         },
@@ -35200,7 +35200,7 @@
             "ru": "earth и выходные переменные объявлены; первая строка задаёт параметры WGS84 ellipsoid, входные координаты указаны в degrees.",
             "en": "earth and the output variables are declared; the first line specifies WGS84 ellipsoid parameters and the input coordinates use degrees."
           },
-          "code": "geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)\ngeo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)\nStandard\\assert(math.fabs(distance - 111319.49079327357) < 1e-6)\nStandard\\assert(math.fabs(bearing - 90.0) < 1e-12)",
+          "code": "geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)\ngeo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)\nstandard.assert(math.fabs(distance - 111319.49079327357) < 1e-6)\nstandard.assert(math.fabs(bearing - 90.0) < 1e-12)",
           "explanation": {
             "ru": "Расстояние вычисляется на поверхности. Bearing, направление от севера, здесь равно 90° — на восток.",
             "en": "The distance is calculated on the surface. The bearing, a direction measured from north, is 90°, pointing east."
@@ -35216,17 +35216,17 @@
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.geod_init",
-              "line": 2297
+              "line": 2296
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
               "symbol": "geo.geod_inverse",
-              "line": 2059
+              "line": 2058
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         }
@@ -36069,7 +36069,7 @@
             "ru": "Преобразуется календарная дата 2000-01-01. Здесь не выбирается физическая time scale.",
             "en": "The calendar date 2000-01-01 is converted. No physical time scale is selected here."
           },
-          "code": "double: base day fraction\nint: year month date\nStandard\\assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)\nStandard\\assert(base + day = 2451544.5)",
+          "code": "double: base day fraction\nint: year month date\nstandard.assert(astro.eraCal2jd(2000 1 1 @base @day) = 0)\nstandard.assert(base + day = 2451544.5)",
           "explanation": {
             "ru": "У [юлианской даты](../read.html?doc=html/operators/astro.ru.md&lang=ru#purpose-time) целое число приходится на полдень. Поэтому сумма `2451544,5` соответствует полуночи 1 января 2000 года. Прибавьте половину суток и получите `2451545,0`. Если в обратной проверке вместо полуночи вышел полдень, прежде всего проверьте эту половину.",
             "en": "A [Julian date](../read.html?doc=html/operators/astro.en.md&lang=en#purpose-time) reaches a whole number at noon. The sum `2451544.5` therefore corresponds to midnight at the start of 1 January 2000. Add half a day to get `2451545.0`. If a reverse conversion yields noon when you expected midnight, check that half-day first."
@@ -36085,7 +36085,7 @@
             {
               "path": "docs/core_catalog/bindings/astro.lm2",
               "symbol": "astro.eraCal2jd",
-              "line": 3133
+              "line": 3132
             }
           ]
         },
@@ -36099,7 +36099,7 @@
             "ru": "base и day содержат две части предыдущего результата; переменные для календарных полей объявлены.",
             "en": "base and day contain the two parts of the preceding result; calendar output variables are declared."
           },
-          "code": "Standard\\assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)\nStandard\\assert(year = 2000 && month = 1 && date = 1 && fraction = 0)",
+          "code": "standard.assert(astro.eraJd2cal(base day @year @month @date @fraction) = 0)\nstandard.assert(year = 2000 && month = 1 && date = 1 && fraction = 0)",
           "explanation": {
             "ru": "Возвращаются 2000-01-01 и нулевая доля суток. Это проверка обратимости календарного преобразования.",
             "en": "The result is 2000-01-01 with zero fraction of a day, checking the calendar conversion’s reversibility."
@@ -36115,7 +36115,7 @@
             {
               "path": "docs/core_catalog/bindings/astro.lm2",
               "symbol": "astro.eraJd2cal",
-              "line": 2961
+              "line": 2960
             }
           ]
         },
@@ -36129,7 +36129,7 @@
             "ru": "line1 и line2 содержат TLE 2000 года; tle, position и velocity выделены заранее.",
             "en": "line1 and line2 contain a year-2000 TLE; tle, position and velocity are allocated."
           },
-          "code": "orbit.parseLines(@tle @line1[0] @line2[0])\norbit.getRV(@tle 0 @position[0] @velocity[0])\nStandard\\assert(tle\\sgp4Error = 0)",
+          "code": "orbit.parseLines(@tle @line1[0] @line2[0])\norbit.getRV(@tle 0 @position[0] @velocity[0])\nstandard.assert(tle\\sgp4Error = 0)",
           "explanation": {
             "ru": "Модель вычисляется в исходный epoch; sgp4Error проверяет завершение именно этого расчёта.",
             "en": "The model is evaluated at its initial epoch; sgp4Error checks completion of this particular calculation."
@@ -36145,12 +36145,12 @@
             {
               "path": "docs/core_catalog/bindings/orbit.lm2",
               "symbol": "orbit.parseLines",
-              "line": 256
+              "line": 255
             },
             {
               "path": "docs/core_catalog/bindings/orbit.lm2",
               "symbol": "orbit.getRV",
-              "line": 229
+              "line": 228
             }
           ]
         }
@@ -37026,7 +37026,7 @@
             "ru": "В Q16.16 заданы x=10 и P=4 — прогноз и его variance; z=14 и R=4 — измерение и его variance. H=1 связывает измерение с той же величиной состояния.",
             "en": "In Q16.16, x=10 and P=4 are the prediction and its variance; z=14 and R=4 are the measurement and its variance. H=1 maps the measurement directly to the same state quantity."
           },
-          "code": "math.filter\\kalman_correct(@filter @observation)\nStandard\\assert(filter\\x\\errors = 0 && filter\\P\\errors = 0)\nStandard\\assert(math.fabs(number.fixed\\fix16_to_dbl(filter\\x\\data[0][0]) - 12) < 0.001)\nStandard\\assert(math.fabs(number.fixed\\fix16_to_dbl(filter\\P\\data[0][0]) - 2) < 0.001)",
+          "code": "math.filter\\kalman_correct(@filter @observation)\nstandard.assert(filter\\x\\errors = 0 && filter\\P\\errors = 0)\nstandard.assert(math.fabs(number.fixed\\fix16_to_dbl(filter\\x\\data[0][0]) - 12) < 0.001)\nstandard.assert(math.fabs(number.fixed\\fix16_to_dbl(filter\\P\\data[0][0]) - 2) < 0.001)",
           "explanation": {
             "ru": "Измерение выше прогноза на `14 − 10 = 4`. В этой модели вес поправки равен `4 / (4 + 4) = 1/2`. Прибавим к прогнозу половину расхождения и получим `10 + 2 = 12`. Дисперсия после поправки тоже вычисляется через этот вес, `(1 − 1/2) × 4 = 2`.\n\nЕсли увеличить дисперсию измерения, [фильтр](../read.html?doc=html/operators/sensor.ru.md&lang=ru#purpose-fusion) даст ему меньший вес и результат окажется ближе к прогнозу.",
             "en": "The measurement exceeds the prediction by `14 − 10 = 4`. In this model the correction weight is `4 / (4 + 4) = 1/2`. Add half the discrepancy to the prediction to get `10 + 2 = 12`. The updated variance uses the same weight, `(1 − 1/2) × 4 = 2`.\n\nGive the measurement a larger variance and the [filter](../read.html?doc=html/operators/sensor.en.md&lang=en#purpose-fusion) will assign it less weight, moving the result closer to the prediction."
@@ -37042,17 +37042,17 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.filter\\kalman_correct",
-              "line": 1658
+              "line": 1657
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
               "symbol": "number.fixed\\fix16_to_dbl",
-              "line": 12359
+              "line": 12358
             }
           ]
         },
@@ -37066,7 +37066,7 @@
             "ru": "q уже содержит quaternion (w, x, y, z) = (√0.5, 0, 0, √0.5). Проверим представление того же поворота в Euler angles.",
             "en": "q holds quaternion (w, x, y, z) = (√0.5, 0, 0, √0.5). Check the same rotation represented as Euler angles."
           },
-          "code": "angles :sensor.fusion\\FusionEuler sensor.FusionQuaternionToEuler(q)\nStandard\\assert(math.fabsf(angles\\angle\\roll) < 0.001)\nStandard\\assert(math.fabsf(angles\\angle\\pitch) < 0.001)\nStandard\\assert(math.fabsf(angles\\angle\\yaw - 90.0) < 0.001)",
+          "code": "angles :sensor.fusion\\FusionEuler sensor.FusionQuaternionToEuler(q)\nstandard.assert(math.fabsf(angles\\angle\\roll) < 0.001)\nstandard.assert(math.fabsf(angles\\angle\\pitch) < 0.001)\nstandard.assert(math.fabsf(angles\\angle\\yaw - 90.0) < 0.001)",
           "explanation": {
             "ru": "Три проверки вместе подтверждают поворот на 90° вокруг z в соглашении этой библиотеки.",
             "en": "Together the three checks confirm a 90° rotation around z under this library’s convention."
@@ -37082,12 +37082,12 @@
             {
               "path": "docs/core_catalog/bindings/sensor.lm2",
               "symbol": "sensor.FusionQuaternionToEuler",
-              "line": 280
+              "line": 279
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabsf",
-              "line": 36891
+              "line": 36890
             }
           ]
         },
@@ -37101,7 +37101,7 @@
             "ru": "a = diag(2, 3) и b = (4, 5) подготовлены в Q16.16; out обнулён.",
             "en": "a = diag(2, 3) and b = (4, 5) are prepared in Q16.16; out is zeroed."
           },
-          "code": "math.linear\\mf16_mul(@out @a @b)\nStandard\\assert(out\\rows = 2 && out\\columns = 1 && out\\errors = 0)\nStandard\\assert(out\\data[0][0] = 8 * LibFixMathNative.one() && out\\data[1][0] = 15 * LibFixMathNative.one())",
+          "code": "math.linear\\mf16_mul(@out @a @b)\nstandard.assert(out\\rows = 2 && out\\columns = 1 && out\\errors = 0)\nstandard.assert(out\\data[0][0] = 8 * numeric_extra_libfixmath.one() && out\\data[1][0] = 15 * numeric_extra_libfixmath.one())",
           "explanation": {
             "ru": "Проверяются размер результата, отсутствие ошибок и значения (8, 15). Это отдельное преобразование координат.",
             "en": "The checks cover the result’s dimensions, absence of errors and values (8, 15). This is a separate coordinate transformation."
@@ -37117,7 +37117,7 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\mf16_mul",
-              "line": 32525
+              "line": 32524
             }
           ]
         }
@@ -38161,7 +38161,7 @@
             {
               "path": "docs/core_catalog/bindings/control.lm2",
               "symbol": "control.PIDController_Init",
-              "line": 37
+              "line": 36
             }
           ]
         },
@@ -38175,7 +38175,7 @@
             "ru": "Подготовленный controller получает цель 25 и измерение 20.",
             "en": "The prepared controller receives target 25 and measurement 20."
           },
-          "code": "Standard\\assert(control.PIDController_Update(@pid 25 20) = 8)",
+          "code": "standard.assert(control.PIDController_Update(@pid 25 20) = 8)",
           "explanation": {
             "ru": "Расчёт даёт `2 × (25 − 20) = 10`, на выходе получаем предельные 8. Теперь мысленно заменим измерение 20 на 21 при тех же начальных условиях. Запрос станет равен 8, и на выходе снова будут 8.\n\nОдно и то же показание на выходе получилось при двух разных отклонениях. Поэтому для разбора работы регулятора полезно сохранить и [входное измерение](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content).",
             "en": "The calculation gives `2 × (25 − 20) = 10` and the output reaches its limit of 8. Now replace the measurement 20 with 21 under the same initial conditions. The requested value becomes 8 and the output is again 8.\n\nTwo different errors produced the same output. To understand the controller’s behaviour, it helps to record the [input measurement](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content) too."
@@ -38191,7 +38191,7 @@
             {
               "path": "docs/core_catalog/bindings/control.lm2",
               "symbol": "control.PIDController_Update",
-              "line": 27
+              "line": 26
             }
           ]
         },
@@ -38205,7 +38205,7 @@
             "ru": "Цель остаётся 25; новое измерение 24 ближе к ней.",
             "en": "The target remains 25; the new measurement 24 is closer to it."
           },
-          "code": "Standard\\assert(control.PIDController_Update(@pid 25 24) = 2)",
+          "code": "standard.assert(control.PIDController_Update(@pid 25 24) = 2)",
           "explanation": {
             "ru": "Команда 2 × (25 − 24) = 2 уже не достигает предела, поэтому clipping её не меняет.",
             "en": "Command 2 × (25 − 24) = 2 is within the limit, so clipping leaves it unchanged."
@@ -38221,7 +38221,7 @@
             {
               "path": "docs/core_catalog/bindings/control.lm2",
               "symbol": "control.PIDController_Update",
-              "line": 27
+              "line": 26
             }
           ]
         },
@@ -39266,7 +39266,7 @@
             "ru": "net создан с linear activation, input=[3]. Weight и bias назначаются явно, чтобы увидеть каждое действие.",
             "en": "net uses linear activation and input=[3]. The weight and bias are assigned explicitly so every operation is visible."
           },
-          "code": "net\\layers[1]\\neurons[0]\\weights[0] := 2\nnet\\layers[1]\\neurons[0]\\bias := 1\nml.forward_propagation(net @input[0])\nStandard\\assert(net\\layers[1]\\neurons[0]\\output = 7)\nml.free_network(net)",
+          "code": "net\\layers[1]\\neurons[0]\\weights[0] := 2\nnet\\layers[1]\\neurons[0]\\bias := 1\nml.forward_propagation(net @input[0])\nstandard.assert(net\\layers[1]\\neurons[0]\\output = 7)\nml.free_network(net)",
           "explanation": {
             "ru": "Прямой проход даёт `2 × 3 + 1 = 7`. Как отдельно проверить смещение (bias)? При нулевом входе от произведения ничего не останется и выход должен быть равен 1. Это следует из выбранной здесь [линейной активации](../read.html?doc=html/operators/ml.ru.md&lang=ru#purpose-activation). После проверок память сети освобождают.",
             "en": "The forward pass gives `2 × 3 + 1 = 7`. How can we check the bias on its own? With zero input the product vanishes and the output should be 1. This follows from the [linear activation](../read.html?doc=html/operators/ml.en.md&lang=en#purpose-activation) chosen here. The network’s memory is released after the checks."
@@ -39282,12 +39282,12 @@
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
               "symbol": "ml.forward_propagation",
-              "line": 132
+              "line": 131
             },
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
               "symbol": "ml.free_network",
-              "line": 185
+              "line": 184
             }
           ],
           "local_roots": [
@@ -39304,7 +39304,7 @@
             "ru": "У network один input, один linear output и нет hidden layers. Начальные weights равны нулю; desired=[4] задаёт цель для input=[2].",
             "en": "network has one input, one linear output and no hidden layers. Initial weights are zero; desired=[4] specifies the target for input=[2]."
           },
-          "code": "prediction :@double ml.genann_run(network @input[0])\nbefore :double prediction[0]\nml.genann_train(network @input[0] @desired[0] 0.1)\nprediction := ml.genann_run(network @input[0])\nafter :double prediction[0]\nStandard\\assert(before = 0.0)\nStandard\\assert(math.fabs(after - 2.0) < 1e-12)\nStandard\\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))",
+          "code": "prediction :@double ml.genann_run(network @input[0])\nbefore :double prediction[0]\nml.genann_train(network @input[0] @desired[0] 0.1)\nprediction := ml.genann_run(network @input[0])\nafter :double prediction[0]\nstandard.assert(before = 0.0)\nstandard.assert(math.fabs(after - 2.0) < 1e-12)\nstandard.assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))",
           "explanation": {
             "ru": "genann_train выполняет одно обновление. Новый ответ 2 ближе к 4, но этот единственный опыт не оценивает обобщение на другие входы.",
             "en": "genann_train performs one update. The new answer two is closer to four, but this single experiment does not assess generalization to other inputs."
@@ -39320,17 +39320,17 @@
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
               "symbol": "ml.genann_run",
-              "line": 341
+              "line": 340
             },
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
               "symbol": "ml.genann_train",
-              "line": 356
+              "line": 355
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabs",
-              "line": 36711
+              "line": 36710
             }
           ]
         },
@@ -39344,7 +39344,7 @@
             "ru": "operation связывает входной float tensor [-2, 0, 3, -0.5] и выход с shape [4], то есть четырьмя элементами.",
             "en": "operation connects input float tensor [-2, 0, 3, -0.5] to an output with shape [4], meaning four elements."
           },
-          "code": "Standard\\assert(ml.nnabla\\allocate_relu_local_context(@operation) = NnablaNative.success())\nStandard\\assert(ml.nnabla\\exec_relu(@operation) = NnablaNative.success())\ni :int 0\nwhile: i < 4\n    Standard\\assert(result[i] = expected[i])\n    i := i + 1\nStandard\\assert(ml.nnabla\\free_relu_local_context(@operation) = NnablaNative.success())",
+          "code": "standard.assert(ml.nnabla\\allocate_relu_local_context(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())\nstandard.assert(ml.nnabla\\exec_relu(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())\ni :int 0\nwhile: i < 4\n    standard.assert(result[i] = expected[i])\n    i := i + 1\nstandard.assert(ml.nnabla\\free_relu_local_context(@operation) = nnabla_c_runtime_nnabla_c_runtime.success())",
           "explanation": {
             "ru": "Проверка проходит все четыре ожидаемые значения [0, 0, 3, 0], затем освобождает рабочие данные ReLU.",
             "en": "The check visits all four expected values [0, 0, 3, 0], then releases the ReLU working data."
@@ -39360,17 +39360,17 @@
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
               "symbol": "ml.nnabla\\allocate_relu_local_context",
-              "line": 2474
+              "line": 2473
             },
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
               "symbol": "ml.nnabla\\exec_relu",
-              "line": 2846
+              "line": 2845
             },
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
               "symbol": "ml.nnabla\\free_relu_local_context",
-              "line": 3218
+              "line": 3217
             }
           ]
         }
@@ -40224,7 +40224,7 @@
             "ru": "table содержит два vectors (3, 0) и (0, 3), ids=[0, 1] выбирает оба. Dimension равна 2, включено усреднение с normalization.",
             "en": "table contains vectors (3, 0) and (0, 3); ids=[0, 1] selects both. Dimension is two, with averaging and normalization enabled."
           },
-          "code": "out :[2]float\nStandard\\assert(ml.embedding\\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative.okay())\nStandard\\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)\nStandard\\assert(math.fabsf(out[1] - out[0]) < 1e-6)\nStandard\\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)",
+          "code": "out :[2]float\nstandard.assert(ml.embedding\\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = embeddings_static_embeddings.okay())\nstandard.assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)\nstandard.assert(math.fabsf(out[1] - out[0]) < 1e-6)\nstandard.assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)",
           "explanation": {
             "ru": "Две координаты совпадают и близки к 1/√2; сумма их квадратов подтверждает единичную длину.",
             "en": "The two coordinates match and are close to 1/√2; the sum of their squares checks unit length."
@@ -40240,12 +40240,12 @@
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
               "symbol": "ml.embedding\\lmx_static_embeddings_encode_ids",
-              "line": 244
+              "line": 243
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.fabsf",
-              "line": 36891
+              "line": 36890
             }
           ]
         },
@@ -40259,7 +40259,7 @@
             "ru": "Создаётся SQLite database в памяти, к ней подключается sqlite-vec. Query запрашивает L2 distance для двух заданных vectors.",
             "en": "An in-memory SQLite database is created and sqlite-vec is loaded into it. The query requests L2 distance for two specified vectors."
           },
-          "code": "Standard\\assert(db.sql\\open(\":memory:\", @database) = SqliteNative.SQLITE_OK())\nStandard\\assert(db.sql\\vector\\sqlite3_vec_init(database, 0, 0) = SqliteNative.SQLITE_OK())\nStandard\\assert(db.sql\\prepare_v2(database, \"SELECT vec_distance_L2('[1,2]', '[4,6]')\", -1, @query, 0) = SqliteNative.SQLITE_OK())\nStandard\\assert(db.sql\\step(query) = SqliteNative.SQLITE_ROW() && db.sql\\column_double(query, 0) = 5.0)\nStandard\\assert(db.sql\\step(query) = SqliteNative.SQLITE_DONE())\nStandard\\assert(db.sql\\finalize(query) = SqliteNative.SQLITE_OK() && db.sql\\close(database) = SqliteNative.SQLITE_OK())",
+          "code": "standard.assert(db.sql\\open(\":memory:\", @database) = sqlite3.SQLITE_OK())\nstandard.assert(db.sql\\vector\\sqlite3_vec_init(database, 0, 0) = sqlite3.SQLITE_OK())\nstandard.assert(db.sql\\prepare_v2(database, \"SELECT vec_distance_L2('[1,2]', '[4,6]')\", -1, @query, 0) = sqlite3.SQLITE_OK())\nstandard.assert(db.sql\\step(query) = sqlite3.SQLITE_ROW() && db.sql\\column_double(query, 0) = 5.0)\nstandard.assert(db.sql\\step(query) = sqlite3.SQLITE_DONE())\nstandard.assert(db.sql\\finalize(query) = sqlite3.SQLITE_OK() && db.sql\\close(database) = sqlite3.SQLITE_OK())",
           "explanation": {
             "ru": "Результат равен 5. После чтения строки проверяется завершение запроса и закрывается database.",
             "en": "The result is five. After reading the row, the query’s completion is checked and the database is closed."
@@ -40275,37 +40275,37 @@
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db.sql\\open",
-              "line": 24497
+              "line": 24496
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db.sql\\vector\\sqlite3_vec_init",
-              "line": 31117
+              "line": 31116
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db.sql\\prepare_v2",
-              "line": 25593
+              "line": 25592
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db.sql\\step",
-              "line": 28921
+              "line": 28920
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db.sql\\column_double",
-              "line": 27460
+              "line": 27459
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db.sql\\finalize",
-              "line": 29011
+              "line": 29010
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
               "symbol": "db.sql\\close",
-              "line": 28372
+              "line": 28371
             }
           ]
         },
@@ -40319,7 +40319,7 @@
             "ru": "start=(1, 2, 3), target=(4, 6, 3). difference, direction и step выделены для последовательных результатов.",
             "en": "start=(1, 2, 3), target=(4, 6, 3). difference, direction and step are allocated for successive results."
           },
-          "code": "math.linear\\linmath\\vec3_sub(difference target start)\ndistance :float math.linear\\vec3_len(difference)\nStandard\\assert(distance > 0.0)\nmath.linear\\linmath\\vec3_norm(direction difference)\nmath.linear\\linmath\\vec3_scale(step direction 2.0)",
+          "code": "math.linear\\linmath\\vec3_sub(difference target start)\ndistance :float math.linear\\vec3_len(difference)\nstandard.assert(distance > 0.0)\nmath.linear\\linmath\\vec3_norm(direction difference)\nmath.linear\\linmath\\vec3_scale(step direction 2.0)",
           "explanation": {
             "ru": "Вычитаем координаты и получаем `(3, 4, 0)`. Длина [вектора](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-content) равна 5. После деления на 5 и умножения на 2 шаг будет `(6/5, 8/5, 0)`. Проверьте его длину по квадратам координат. Их сумма равна `(36 + 64) / 25 = 4`, значит длина равна 2.\n\nЕсли начало и цель совпадают, длина разности равна нулю. Именно здесь нужна проверка перед делением.",
             "en": "Subtract the coordinates to get `(3, 4, 0)`. The [vector](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content) has length 5. Divide by 5 and multiply by 2 to obtain a step of `(6/5, 8/5, 0)`. Check the length by squaring the components. Their sum is `(36 + 64) / 25 = 4`, giving length 2.\n\nIf start and target coincide, the difference has zero length. This is where the check before division matters."
@@ -40335,22 +40335,22 @@
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_sub",
-              "line": 33557
+              "line": 33556
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\vec3_len",
-              "line": 33735
+              "line": 33734
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_norm",
-              "line": 33504
+              "line": 33503
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
               "symbol": "math.linear\\linmath\\vec3_scale",
-              "line": 33517
+              "line": 33516
             }
           ]
         }

@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| CMPFIT | [Справка](../../docs/core_catalog/bindings/base_cmpfit.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_cmpfit.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2757) | Подгонка по Левенбергу — Марквардту с ограничениями параметров и диагностикой. |
-| CMinpack | [Справка](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1965) | Нелинейный метод наименьших квадратов и поиск корней из MINPACK. |
+| CMPFIT | [Справка](../../docs/core_catalog/bindings/base_cmpfit.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_cmpfit.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2756) | Подгонка по Левенбергу — Марквардту с ограничениями параметров и диагностикой. |
+| CMinpack | [Справка](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1964) | Нелинейный метод наименьших квадратов и поиск корней из MINPACK. |
 
 ## Содержание
 
@@ -33,15 +33,15 @@
 | `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Рабочие массивы, их доступная длина и результаты факторизации; вместимость определяется выбранным solver и n/m. |
 | `nfev`, `njev`, `nprint` | Выходные счётчики функций/Jacobian и период диагностического callback. |
 
-- [`math.fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2358)
+- [`math.fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2357)
 
-  **Форма вызова [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2358):**
+  **Форма вызова [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2357):**
 
   ```lm2
   math.fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
-  Источник: [cminpack.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-294) · [LMX adapter: math.lm2:2333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2333)
+  Источник: [cminpack.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-294) · [LMX adapter: math.lm2:2332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2332)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_0bc0c6425b59a728).
 
@@ -49,15 +49,15 @@
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2404)
+- [`math.fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2403)
 
-  **Форма вызова [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2404):**
+  **Форма вызова [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2403):**
 
   ```lm2
   math.fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Источник: [cminpack.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-302) · [LMX adapter: math.lm2:2363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2363)
+  Источник: [cminpack.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-302) · [LMX adapter: math.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_b23100bb9a977a8d).
 
@@ -65,15 +65,15 @@
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2281)
+- [`math.fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2280)
 
-  **Форма вызова [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2281):**
+  **Форма вызова [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2280):**
 
   ```lm2
   math.fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
   ```
 
-  Источник: [cminpack.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-233) · [LMX adapter: math.lm2:2259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2259)
+  Источник: [cminpack.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-233) · [LMX adapter: math.lm2:2258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2258)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_7369ca7ac0515fd8).
 
@@ -81,15 +81,15 @@
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2328)
+- [`math.fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2327)
 
-  **Форма вызова [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2328):**
+  **Форма вызова [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2327):**
 
   ```lm2
   math.fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Источник: [cminpack.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-241) · [LMX adapter: math.lm2:2286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2286)
+  Источник: [cminpack.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-241) · [LMX adapter: math.lm2:2285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_8171e2837f370054).
 
@@ -97,9 +97,9 @@
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2178)
+- [`math.fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2177)
 
-  **Форма вызова [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2178):**
+  **Форма вызова [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2177):**
 
   ```lm2
   math.fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
@@ -118,7 +118,7 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-  Источник: [cminpack.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-215) · [LMX adapter: math.lm2:2160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2160)
+  Источник: [cminpack.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-215) · [LMX adapter: math.lm2:2159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_2ba09feffb6cabc4).
 
@@ -142,11 +142,11 @@
               x := [1]
               residual
           work :[8]double
-          status :int math.fit\hybrd1(CminpackNative.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
-          Standard\assert(status = 1)
-          Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
-          Standard\assert(math.fabs(residual[0]) < 1e-12)
-          Standard\puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
+          status :int math.fit\hybrd1(numeric_extra_cminpack.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+          standard.assert(status = 1)
+          standard.assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
+          standard.assert(math.fabs(residual[0]) < 1e-12)
+          standard.puts("root of x^2 - 2 = sqrt(2); residual < 1e-12")
           return: 0
   ```
 
@@ -154,15 +154,15 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=ru&ref=main#line-1)
 
-- [`math.fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2155)
+- [`math.fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2154)
 
-  **Форма вызова [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2155):**
+  **Форма вызова [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2154):**
 
   ```lm2
   math.fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Источник: [cminpack.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-223) · [LMX adapter: math.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2110)
+  Источник: [cminpack.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-223) · [LMX adapter: math.lm2:2109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_ac25b6f8d8f3096c).
 
@@ -170,15 +170,15 @@
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2254)
+- [`math.fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2253)
 
-  **Форма вызова [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2254):**
+  **Форма вызова [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2253):**
 
   ```lm2
   math.fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Источник: [cminpack.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-282) · [LMX adapter: math.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2213)
+  Источник: [cminpack.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-282) · [LMX adapter: math.lm2:2212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2212)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_145d7be088dce97c).
 
@@ -186,15 +186,15 @@
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2208)
+- [`math.fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2207)
 
-  **Форма вызова [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2208):**
+  **Форма вызова [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2207):**
 
   ```lm2
   math.fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
   ```
 
-  Источник: [cminpack.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-273) · [LMX adapter: math.lm2:2183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2183)
+  Источник: [cminpack.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-273) · [LMX adapter: math.lm2:2182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_426e4f1dc54bb345).
 
@@ -202,15 +202,15 @@
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2050)
+- [`math.fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2049)
 
-  **Форма вызова [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L2050):**
+  **Форма вызова [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L2049):**
 
   ```lm2
   math.fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
   ```
 
-  Источник: [cminpack.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-261) · [LMX adapter: math.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2007)
+  Источник: [cminpack.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-261) · [LMX adapter: math.lm2:2006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2006)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_ebba22cf594ca118).
 
@@ -218,15 +218,15 @@
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2076)
+- [`math.fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2075)
 
-  **Форма вызова [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2076):**
+  **Форма вызова [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2075):**
 
   ```lm2
   math.fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
   ```
 
-  Источник: [cminpack.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-252) · [LMX adapter: math.lm2:2055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2055)
+  Источник: [cminpack.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-252) · [LMX adapter: math.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_cedcb3f6954005a6).
 
@@ -234,11 +234,11 @@
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2784)
+- [`math.fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2783)
 
   Объявления прототипов внешних function
 
-  **Форма вызова [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2784):**
+  **Форма вызова [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2783):**
 
   ```lm2
   math.fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
@@ -364,7 +364,7 @@
 
   **Реализация C:** [mpfit.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-272)
 
-  Источник: [mpfit.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-62) · [mpfit.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=ru#line-171) · [LMX adapter: math.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2761)
+  Источник: [mpfit.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-62) · [mpfit.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=ru#line-171) · [LMX adapter: math.lm2:2760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2760)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cmpfit.ru.md#method-capi_093ab4309a828439).
 
@@ -386,12 +386,12 @@
       run:
           parameters :[2]double [0, 0]
           result :math.fit\cmpfit\mp_result
-          Standard\memset(@result 0 sizeof(result))
-          status :int math.fit\mpfit(CmpfitNative.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
-          Standard\assert(status >= CmpfitNative.chiConverged() && status <= CmpfitNative.directionConverged())
-          Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
-          Standard\assert(result\bestnorm < 1e-18)
-          Standard\puts("fitted calibration: y = 1 + 2*x")
+          standard.memset(@result 0 sizeof(result))
+          status :int math.fit\mpfit(base_cmpfit.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+          standard.assert(status >= base_cmpfit.chiConverged() && status <= base_cmpfit.directionConverged())
+          standard.assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
+          standard.assert(result\bestnorm < 1e-18)
+          standard.puts("fitted calibration: y = 1 + 2*x")
           return: 0
   ```
 
@@ -439,9 +439,9 @@ MissingResidualFunction:
 | `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Рабочие буферы, диагональ/преобразованный правый вектор и перестановка столбцов. |
 | `tol`, `epsfcn`, `p` | Допуск, оценка относительной ошибки функции и данные callback. |
 
-- [`math.fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2464)
+- [`math.fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2463)
 
-  **Форма вызова [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2464):**
+  **Форма вызова [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2463):**
 
   ```lm2
   math.fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
@@ -449,7 +449,7 @@ MissingResidualFunction:
 
   **Реализация C:** [chkder.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fchkder.c&lang=ru#line-11)
 
-  Источник: [cminpack.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-311) · [LMX adapter: math.lm2:2443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2443)
+  Источник: [cminpack.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-311) · [LMX adapter: math.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2442)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_7774c65c31c0e1dd).
 
@@ -457,9 +457,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2654)
+- [`math.fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2653)
 
-  **Форма вызова [`covar`](../../docs/core_catalog/bindings/math.lm2#L2654):**
+  **Форма вызова [`covar`](../../docs/core_catalog/bindings/math.lm2#L2653):**
 
   ```lm2
   math.fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
@@ -467,7 +467,7 @@ MissingResidualFunction:
 
   **Реализация C:** [covar.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar.c&lang=ru#line-6)
 
-  Источник: [cminpack.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-343) · [LMX adapter: math.lm2:2640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2640)
+  Источник: [cminpack.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-343) · [LMX adapter: math.lm2:2639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2639)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_124d7695c502971c).
 
@@ -475,9 +475,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2487)
+- [`math.fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2486)
 
-  **Форма вызова [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2487):**
+  **Форма вызова [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2486):**
 
   ```lm2
   math.fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
@@ -485,7 +485,7 @@ MissingResidualFunction:
 
   **Реализация C:** [covar1.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar1.c&lang=ru#line-12)
 
-  Источник: [cminpack.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-354) · [LMX adapter: math.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2469)
+  Источник: [cminpack.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-354) · [LMX adapter: math.lm2:2468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2468)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_87fc9bbdeb00a280).
 
@@ -493,9 +493,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2438)
+- [`math.fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2437)
 
-  **Форма вызова [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2438):**
+  **Форма вызова [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2437):**
 
   ```lm2
   math.fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
@@ -503,7 +503,7 @@ MissingResidualFunction:
 
   **Реализация C:** [dogleg.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdogleg.c&lang=ru#line-13)
 
-  Источник: [cminpack.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-359) · [LMX adapter: math.lm2:2421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2421)
+  Источник: [cminpack.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-359) · [LMX adapter: math.lm2:2420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2420)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_cdfb1223f9c4875b).
 
@@ -511,9 +511,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1975)
+- [`math.fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1974)
 
-  **Форма вызова [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1975):**
+  **Форма вызова [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1974):**
 
   ```lm2
   math.fit\cminpack\dpmpar(input_i)
@@ -533,7 +533,7 @@ MissingResidualFunction:
 
   **Реализация C:** [dpmpar.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdpmpar.c&lang=ru#line-9)
 
-  Источник: [cminpack.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-316) · [LMX adapter: math.lm2:1969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1969)
+  Источник: [cminpack.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-316) · [LMX adapter: math.lm2:1968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1968)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_aa549ecdc1e6355d).
 
@@ -541,9 +541,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2416)
+- [`math.fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2415)
 
-  **Форма вызова [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2416):**
+  **Форма вызова [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2415):**
 
   ```lm2
   math.fit\cminpack\enorm(input_n input_x)
@@ -551,7 +551,7 @@ MissingResidualFunction:
 
   **Реализация C:** [enorm.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=ru#line-98)
 
-  Источник: [cminpack.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-319) · [LMX adapter: math.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2409)
+  Источник: [cminpack.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-319) · [LMX adapter: math.lm2:2408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2408)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_a3b86c2a6774e584).
 
@@ -559,15 +559,15 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2105)
+- [`math.fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2104)
 
-  **Форма вызова [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2105):**
+  **Форма вызова [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2104):**
 
   ```lm2
   math.fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
   ```
 
-  Источник: [cminpack.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-334) · [LMX adapter: math.lm2:2081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2081)
+  Источник: [cminpack.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-334) · [LMX adapter: math.lm2:2080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2080)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_0938c6c6897a4a61).
 
@@ -575,15 +575,15 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2002)
+- [`math.fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2001)
 
-  **Форма вызова [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2002):**
+  **Форма вызова [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2001):**
 
   ```lm2
   math.fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
   ```
 
-  Источник: [cminpack.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-325) · [LMX adapter: math.lm2:1980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1980)
+  Источник: [cminpack.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-325) · [LMX adapter: math.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_6597ddabd45c6292).
 
@@ -591,9 +591,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2612)
+- [`math.fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2611)
 
-  **Форма вызова [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2612):**
+  **Форма вызова [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2611):**
 
   ```lm2
   math.fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
@@ -601,7 +601,7 @@ MissingResidualFunction:
 
   **Реализация C:** [lmpar.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Flmpar.c&lang=ru#line-11)
 
-  Источник: [cminpack.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-380) · [LMX adapter: math.lm2:2589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2589)
+  Источник: [cminpack.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-380) · [LMX adapter: math.lm2:2588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2588)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_18d5e629fc8b1c52).
 
@@ -609,9 +609,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2564)
+- [`math.fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2563)
 
-  **Форма вызова [`qform`](../../docs/core_catalog/bindings/math.lm2#L2564):**
+  **Форма вызова [`qform`](../../docs/core_catalog/bindings/math.lm2#L2563):**
 
   ```lm2
   math.fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
@@ -619,7 +619,7 @@ MissingResidualFunction:
 
   **Реализация C:** [qform.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqform.c&lang=ru#line-10)
 
-  Источник: [cminpack.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-371) · [LMX adapter: math.lm2:2553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2553)
+  Источник: [cminpack.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-371) · [LMX adapter: math.lm2:2552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2552)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_c2c36b97ffc4f9f5).
 
@@ -627,9 +627,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2548)
+- [`math.fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2547)
 
-  **Форма вызова [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2548):**
+  **Форма вызова [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2547):**
 
   ```lm2
   math.fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
@@ -637,7 +637,7 @@ MissingResidualFunction:
 
   **Реализация C:** [qrfac.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrfac.c&lang=ru#line-12)
 
-  Источник: [cminpack.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-363) · [LMX adapter: math.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2530)
+  Источник: [cminpack.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-363) · [LMX adapter: math.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2529)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_a50d792843e5bdbb).
 
@@ -645,9 +645,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2635)
+- [`math.fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2634)
 
-  **Форма вызова [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2635):**
+  **Форма вызова [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2634):**
 
   ```lm2
   math.fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
@@ -655,7 +655,7 @@ MissingResidualFunction:
 
   **Реализация C:** [qrsolv.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrsolv.c&lang=ru#line-6)
 
-  Источник: [cminpack.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-367) · [LMX adapter: math.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2617)
+  Источник: [cminpack.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-367) · [LMX adapter: math.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_1c4b0c1a60bf29d9).
 
@@ -663,9 +663,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2504)
+- [`math.fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2503)
 
-  **Форма вызова [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2504):**
+  **Форма вызова [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2503):**
 
   ```lm2
   math.fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
@@ -673,7 +673,7 @@ MissingResidualFunction:
 
   **Реализация C:** [r1mpyq.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1mpyq.c&lang=ru#line-11)
 
-  Источник: [cminpack.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-377) · [LMX adapter: math.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2492)
+  Источник: [cminpack.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-377) · [LMX adapter: math.lm2:2491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_51818d7d8ba22d95).
 
@@ -681,9 +681,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2525)
+- [`math.fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2524)
 
-  **Форма вызова [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2525):**
+  **Форма вызова [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2524):**
 
   ```lm2
   math.fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
@@ -691,7 +691,7 @@ MissingResidualFunction:
 
   **Реализация C:** [r1updt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1updt.c&lang=ru#line-11)
 
-  Источник: [cminpack.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-374) · [LMX adapter: math.lm2:2509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2509)
+  Источник: [cminpack.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-374) · [LMX adapter: math.lm2:2508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2508)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_714df8fa0032c0f6).
 
@@ -699,9 +699,9 @@ MissingResidualFunction:
 
   [По теме: Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
-- [`math.fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2584)
+- [`math.fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2583)
 
-  **Форма вызова [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2584):**
+  **Форма вызова [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2583):**
 
   ```lm2
   math.fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
@@ -709,7 +709,7 @@ MissingResidualFunction:
 
   **Реализация C:** [rwupdt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Frwupdt.c&lang=ru#line-11)
 
-  Источник: [cminpack.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-385) · [LMX adapter: math.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2569)
+  Источник: [cminpack.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-385) · [LMX adapter: math.lm2:2568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2568)
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_0ae54311ed6ae7be).
 

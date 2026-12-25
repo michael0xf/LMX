@@ -53,7 +53,7 @@ Tinn xtbuild ( int nips , int nhid , int nops )
 
 **Native result:** `Tinn`.
 
-**Call shape [`xtbuild`](../ml.lm2#L7496):**
+**Call shape [`xtbuild`](../ml.lm2#L7495):**
 
 ```lm2
 ml.tinn\xtbuild(input_nips input_nhid input_nops)
@@ -61,7 +61,7 @@ ml.tinn\xtbuild(input_nips input_nhid input_nops)
 
 **C implementation:** [Tinn.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-112)
 
-Source: [Tinn.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-32) · [LMX adapter: ml.lm2:7489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7489)
+Source: [Tinn.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-32) · [LMX adapter: ml.lm2:7488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7488)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -81,7 +81,7 @@ void xtfree ( Tinn )
 
 **Native result:** `void`.
 
-**Call shape [`xtfree`](../ml.lm2#L7474):**
+**Call shape [`xtfree`](../ml.lm2#L7473):**
 
 ```lm2
 ml.tinn\xtfree(input_arg1)
@@ -89,7 +89,7 @@ ml.tinn\xtfree(input_arg1)
 
 **C implementation:** [Tinn.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-161)
 
-Source: [Tinn.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-38) · [LMX adapter: ml.lm2:7470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7470)
+Source: [Tinn.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-38) · [LMX adapter: ml.lm2:7469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7469)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -111,7 +111,7 @@ Tinn xtload ( const char * path )
 
 **Native result:** `Tinn`.
 
-**Call shape [`xtload`](../ml.lm2#L7484):**
+**Call shape [`xtload`](../ml.lm2#L7483):**
 
 ```lm2
 ml.tinn\xtload(input_path)
@@ -119,7 +119,7 @@ ml.tinn\xtload(input_path)
 
 **C implementation:** [Tinn.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-143)
 
-Source: [Tinn.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-36) · [LMX adapter: ml.lm2:7479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7479)
+Source: [Tinn.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-36) · [LMX adapter: ml.lm2:7478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7478)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -142,7 +142,7 @@ float * xtpredict ( Tinn , const float * in )
 
 **Native result:** `float *`.
 
-**Call shape [`xtpredict`](../ml.lm2#L7519):**
+**Call shape [`xtpredict`](../ml.lm2#L7518):**
 
 ```lm2
 ml.tinn\xtpredict(input_arg1 input_in)
@@ -150,7 +150,7 @@ ml.tinn\xtpredict(input_arg1 input_in)
 
 **C implementation:** [Tinn.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-97)
 
-Source: [Tinn.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-28) · [LMX adapter: ml.lm2:7512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7512)
+Source: [Tinn.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-28) · [LMX adapter: ml.lm2:7511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7511)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -168,7 +168,7 @@ TwoStageSigmoid:
     return: int
     run:
         net :ml.tinn\Tinn ml.xtbuild(1 1 1)
-        Standard\assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
+        standard.assert(net\w != 0 && net\b != 0 && net\h != 0 && net\o != 0)
         net\w[0] := 0.5
         net\x[0] := 2
         net\b[0] := 0
@@ -178,10 +178,10 @@ TwoStageSigmoid:
         double:
             hidden := 1 / (1 + math.exp(-1.0))
             expected := 1 / (1 + math.exp(-(2 * hidden - 1)))
-        Standard\assert(math.fabs(net\h[0] - hidden) < 1e-6)
-        Standard\assert(math.fabs(out[0] - expected) < 1e-6)
+        standard.assert(math.fabs(net\h[0] - hidden) < 1e-6)
+        standard.assert(math.fabs(out[0] - expected) < 1e-6)
         ml.xtfree(net)
-        Standard\puts("hidden = 0.731059; output = 0.613516")
+        standard.puts("hidden = 0.731059; output = 0.613516")
         return: 0
 ```
 
@@ -208,7 +208,7 @@ void xtprint ( const float * arr , const int size )
 
 **Native result:** `void`.
 
-**Call shape [`xtprint`](../ml.lm2#L7546):**
+**Call shape [`xtprint`](../ml.lm2#L7545):**
 
 ```lm2
 ml.tinn\xtprint(input_arr input_size)
@@ -216,7 +216,7 @@ ml.tinn\xtprint(input_arr input_size)
 
 **C implementation:** [Tinn.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-170)
 
-Source: [Tinn.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-169) · [Tinn.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-40) · [LMX adapter: ml.lm2:7539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7539)
+Source: [Tinn.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-169) · [Tinn.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-40) · [LMX adapter: ml.lm2:7538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7538)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -237,7 +237,7 @@ void xtsave ( Tinn , const char * path )
 
 **Native result:** `void`.
 
-**Call shape [`xtsave`](../ml.lm2#L7507):**
+**Call shape [`xtsave`](../ml.lm2#L7506):**
 
 ```lm2
 ml.tinn\xtsave(input_arg1 input_path)
@@ -245,7 +245,7 @@ ml.tinn\xtsave(input_arg1 input_path)
 
 **C implementation:** [Tinn.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-131)
 
-Source: [Tinn.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-34) · [LMX adapter: ml.lm2:7501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7501)
+Source: [Tinn.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-34) · [LMX adapter: ml.lm2:7500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7500)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
@@ -270,7 +270,7 @@ float xttrain ( Tinn , const float * in , const float * tg , float rate )
 
 **Native result:** `float`.
 
-**Call shape [`xttrain`](../ml.lm2#L7534):**
+**Call shape [`xttrain`](../ml.lm2#L7533):**
 
 ```lm2
 ml.tinn\xttrain(input_arg1 input_in input_tg input_rate)
@@ -278,6 +278,6 @@ ml.tinn\xttrain(input_arg1 input_in input_tg input_rate)
 
 **C implementation:** [Tinn.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-104)
 
-Source: [Tinn.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-30) · [LMX adapter: ml.lm2:7524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7524)
+Source: [Tinn.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-30) · [LMX adapter: ml.lm2:7523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7523)
 
 [Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)

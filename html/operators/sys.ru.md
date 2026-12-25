@@ -103,7 +103,7 @@ CounterValue:
         return: present ? count : 42
 ```
 
-Вызовы `CounterValue.read(1 0)` и `CounterValue.read(1 7)` возвращают 0 и 7. При `CounterValue.read(0 0)` метод возвращает 42. Последний ноль просто занимает место аргумента. В [Maybe](maybe.ru.md#operator-absence) признак присутствия и число хранятся вместе.
+Вызовы `CounterValue\read(1 0)` и `CounterValue\read(1 7)` возвращают 0 и 7. При `CounterValue\read(0 0)` метод возвращает 42. Последний ноль просто занимает место аргумента. В [Maybe](maybe.ru.md#operator-absence) признак присутствия и число хранятся вместе.
 
 ![Если count найден, сохраняется его значение, в том числе нуль. Только при отсутствии поля берётся 42.](../figures/sys-read.ru.svg)
 

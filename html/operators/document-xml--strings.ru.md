@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104661) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104977) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104660) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104976) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-strings"></a>
 ## Текст, кодировки и URI
@@ -25,13 +25,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 | `cur`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `len`, `utf`, `str`, `str1`, `str2`, `cur`, `add`, `start` | Строки xmlChar/UTF-8, добавляемый текст и предел длины. UTF8-варианты выбирают кодовые точки; обычные байтовые варианты считают байты. |
 
-- [`document.xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L115207)
+- [`document.xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L115206)
 
   Проверьте, равны ли обе string или имеют ли они одинаковое содержимое. Должно быть немного читабельнее и быстрее, чем #xmlStrcmp.
 
   **Результат:** 1, если они равны, 0, если они разные.
 
-  **Форма вызова [`xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L115207):**
+  **Форма вызова [`xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L115206):**
 
   ```lm2
   document.xml\libxml2\xmlStrEqual(input_str1 input_str2)
@@ -39,7 +39,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-157)
 
-  Источник: [xmlstring.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-147) · [xmlstring.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-77) · [LMX adapter: document.lm2:115199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115199)
+  Источник: [xmlstring.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-147) · [xmlstring.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-77) · [LMX adapter: document.lm2:115198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa13314a3fb6dc9b).
 
@@ -61,13 +61,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L115138)
+- [`document.xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L115137)
 
   Проверьте, равно ли QName заданной string
 
   **Результат:** 1, если они равны, 0, если они разные.
 
-  **Форма вызова [`xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L115138):**
+  **Форма вызова [`xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L115137):**
 
   ```lm2
   document.xml\libxml2\xmlStrQEqual(input_pref input_name input_str)
@@ -75,7 +75,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-181)
 
-  Источник: [xmlstring.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-171) · [xmlstring.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-80) · [LMX adapter: document.lm2:115129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115129)
+  Источник: [xmlstring.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-171) · [xmlstring.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-80) · [LMX adapter: document.lm2:115128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36f5904b5323596d).
 
@@ -83,13 +83,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L108853)
+- [`document.xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L108852)
 
   Форматирует `msg` и помещает результат в `buf`.
 
   **Результат:** количество символов, записываемых в `buf` или -1 в случае возникновения ошибки.
 
-  **Форма вызова [`xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L108853):**
+  **Форма вызова [`xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L108852):**
 
   ```lm2
   document.xml\libxml2\xmlStrVPrintf(input_buf input_len input_msg input_ap)
@@ -97,7 +97,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-549)
 
-  Источник: [xmlstring.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-539) · [xmlstring.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-102) · [LMX adapter: document.lm2:108840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108840)
+  Источник: [xmlstring.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-539) · [xmlstring.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-102) · [LMX adapter: document.lm2:108839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108839)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_be335a153c1b4179).
 
@@ -105,13 +105,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L115215)
+- [`document.xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L115214)
 
   strcasecmp для xmlChar
 
   **Результат:** integer результат сравнения
 
-  **Форма вызова [`xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L115215):**
+  **Форма вызова [`xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L115214):**
 
   ```lm2
   document.xml\libxml2\xmlStrcasecmp(input_str1 input_str2)
@@ -119,7 +119,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-266)
 
-  Источник: [xmlstring.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-257) · [xmlstring.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-70) · [LMX adapter: document.lm2:115199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115199)
+  Источник: [xmlstring.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-257) · [xmlstring.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-70) · [LMX adapter: document.lm2:115198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d0387037c39814e8).
 
@@ -127,13 +127,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L115271)
+- [`document.xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L115270)
 
   строка без учета регистра для xmlChar
 
   **Результат:** xmlChar * для первого появления или NULL.
 
-  **Форма вызова [`xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L115271):**
+  **Форма вызова [`xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L115270):**
 
   ```lm2
   document.xml\libxml2\xmlStrcasestr(input_str input_val)
@@ -141,7 +141,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-356)
 
-  Источник: [xmlstring.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-347) · [xmlstring.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-60) · [LMX adapter: document.lm2:115263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115263)
+  Источник: [xmlstring.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-347) · [xmlstring.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-60) · [LMX adapter: document.lm2:115262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ac0152d1a6c3b40b).
 
@@ -149,13 +149,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L108869)
+- [`document.xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L108868)
 
   strcat для array xmlChar. Поскольку они должны быть закодированы в UTF-8  или кодировке с 8-битными символами, мы предполагаем знак завершения '0'.
 
   **Результат:** новый xmlChar *, содержащий объединенную string. Исходный `cur` перераспределен и не должен освобождаться.
 
-  **Форма вызова [`xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L108869):**
+  **Форма вызова [`xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L108868):**
 
   ```lm2
   document.xml\libxml2\xmlStrcat(input_cur input_add)
@@ -163,7 +163,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-502)
 
-  Источник: [xmlstring.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-491) · [xmlstring.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-86) · [LMX adapter: document.lm2:108858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108858)
+  Источник: [xmlstring.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-491) · [xmlstring.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-86) · [LMX adapter: document.lm2:108857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108857)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_086e88b7261d380d).
 
@@ -171,13 +171,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L107735)
+- [`document.xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L107734)
 
   strchr для xmlChar
 
   **Результат:** xmlChar * для первого появления или NULL.
 
-  **Форма вызова [`xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L107735):**
+  **Форма вызова [`xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L107734):**
 
   ```lm2
   document.xml\libxml2\xmlStrchr(input_str input_val)
@@ -185,7 +185,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-312)
 
-  Источник: [xmlstring.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-303) · [xmlstring.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-54) · [LMX adapter: document.lm2:107726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107726)
+  Источник: [xmlstring.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-303) · [xmlstring.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-54) · [LMX adapter: document.lm2:107725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107725)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c2415519d978b070).
 
@@ -193,13 +193,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L115223)
+- [`document.xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L115222)
 
   strcmp для xmlChar
 
   **Результат:** integer результат сравнения
 
-  **Форма вызова [`xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L115223):**
+  **Форма вызова [`xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L115222):**
 
   ```lm2
   document.xml\libxml2\xmlStrcmp(input_str1 input_str2)
@@ -207,7 +207,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-132)
 
-  Источник: [xmlstring.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-123) · [xmlstring.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-63) · [LMX adapter: document.lm2:115199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115199)
+  Источник: [xmlstring.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-123) · [xmlstring.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-63) · [LMX adapter: document.lm2:115198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_80c56e302c2271be).
 
@@ -215,13 +215,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L115028)
+- [`document.xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L115027)
 
   xmlChar обработка
 
   **Результат:** новый xmlChar * или NULL
 
-  **Форма вызова [`xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L115028):**
+  **Форма вызова [`xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L115027):**
 
   ```lm2
   document.xml\libxml2\xmlStrdup(input_cur)
@@ -236,7 +236,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-72)
 
-  Источник: [xmlstring.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-63) · [xmlstring.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-36) · [LMX adapter: document.lm2:115021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115021)
+  Источник: [xmlstring.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-63) · [xmlstring.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-36) · [LMX adapter: document.lm2:115020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115020)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_73fc332b7e49213b).
 
@@ -244,13 +244,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107814)
+- [`document.xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107813)
 
   Проанализируйте значение атрибута и создайте список узлов с текстовыми узлами и узлами ссылок на сущности. Полученные узлы будут связаны с документом, если он предусмотрен. Документ также используется для поиска сущностей.
 
   **Результат:** pointer на первого дочернего элемента или NULL, если значение пустое или memory allocation не удалось.
 
-  **Форма вызова [`xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107814):**
+  **Форма вызова [`xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107813):**
 
   ```lm2
   document.xml\libxml2\xmlStringGetNodeList(input_doc input_value)
@@ -267,7 +267,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [tree.c:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1283)
 
-  Источник: [tree.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1265) · [tree.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=ru#line-1237) · [LMX adapter: document.lm2:107804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107804)
+  Источник: [tree.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1265) · [tree.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=ru#line-1237) · [LMX adapter: document.lm2:107803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107803)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b22947def191a7fe).
 
@@ -275,13 +275,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107830)
+- [`document.xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107829)
 
   См. #xmlStringGetNodeList.
 
   **Результат:** pointer на первого дочернего элемента или NULL, если значение пустое или memory allocation не удалось.
 
-  **Форма вызова [`xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107830):**
+  **Форма вызова [`xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L107829):**
 
   ```lm2
   document.xml\libxml2\xmlStringLenGetNodeList(input_doc input_value input_len)
@@ -296,7 +296,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [tree.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1257)
 
-  Источник: [tree.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1245) · [tree.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=ru#line-1240) · [LMX adapter: document.lm2:107819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107819)
+  Источник: [tree.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1245) · [tree.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=ru#line-1240) · [LMX adapter: document.lm2:107818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107818)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b4ed4bb22c3674c5).
 
@@ -304,13 +304,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L115247)
+- [`document.xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L115246)
 
   длина string xmlChar
 
   **Результат:** число xmlChar, содержащееся в ARRAY.
 
-  **Форма вызова [`xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L115247):**
+  **Форма вызова [`xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L115246):**
 
   ```lm2
   document.xml\libxml2\xmlStrlen(input_str)
@@ -318,7 +318,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-405)
 
-  Источник: [xmlstring.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-397) · [xmlstring.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-84) · [LMX adapter: document.lm2:115240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115240)
+  Источник: [xmlstring.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-397) · [xmlstring.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-84) · [LMX adapter: document.lm2:115239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115239)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de52a96810e94fae).
 
@@ -326,13 +326,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L107572)
+- [`document.xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L107571)
 
   strncasecmp для xmlChar
 
   **Результат:** integer результат сравнения
 
-  **Форма вызова [`xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L107572):**
+  **Форма вызова [`xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L107571):**
 
   ```lm2
   document.xml\libxml2\xmlStrncasecmp(input_str1 input_str2 input_len)
@@ -340,7 +340,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-289)
 
-  Источник: [xmlstring.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-279) · [xmlstring.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-73) · [LMX adapter: document.lm2:107562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107562)
+  Источник: [xmlstring.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-279) · [xmlstring.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-73) · [LMX adapter: document.lm2:107561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107561)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c5679d1cb3eac491).
 
@@ -348,13 +348,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L108886)
+- [`document.xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L108885)
 
   strncat для array xmlChar, он расширит `cur` длиной первых byte `add`. Обратите внимание, что если `len` < 0 , то это ошибка API и будет возвращен NULL.
 
   **Результат:** новый xmlChar *, исходный `cur` перераспределен и не должен освобождаться.
 
-  **Форма вызова [`xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L108886):**
+  **Форма вызова [`xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L108885):**
 
   ```lm2
   document.xml\libxml2\xmlStrncat(input_cur input_add input_len)
@@ -362,7 +362,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-423)
 
-  Источник: [xmlstring.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-410) · [xmlstring.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-89) · [LMX adapter: document.lm2:108874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108874)
+  Источник: [xmlstring.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-410) · [xmlstring.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-89) · [LMX adapter: document.lm2:108873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_44eeb0202e74805a).
 
@@ -370,13 +370,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L107596)
+- [`document.xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L107595)
 
   то же, что #xmlStrncat, но создает новую string. Исходные две string не освобождаются. Если `len` < 0, длина будет рассчитана автоматически.
 
   **Результат:** новый xmlChar * или NULL
 
-  **Форма вызова [`xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L107596):**
+  **Форма вызова [`xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L107595):**
 
   ```lm2
   document.xml\libxml2\xmlStrncatNew(input_str1 input_str2 input_len)
@@ -384,7 +384,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-465)
 
-  Источник: [xmlstring.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-454) · [xmlstring.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-93) · [LMX adapter: document.lm2:107585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107585)
+  Источник: [xmlstring.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-454) · [xmlstring.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-93) · [LMX adapter: document.lm2:107584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107584)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_905bee83e9a3a61d).
 
@@ -392,13 +392,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L107581)
+- [`document.xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L107580)
 
   strncmp для xmlChar
 
   **Результат:** integer результат сравнения
 
-  **Форма вызова [`xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L107581):**
+  **Форма вызова [`xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L107580):**
 
   ```lm2
   document.xml\libxml2\xmlStrncmp(input_str1 input_str2 input_len)
@@ -406,7 +406,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-206)
 
-  Источник: [xmlstring.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-196) · [xmlstring.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-66) · [LMX adapter: document.lm2:107562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107562)
+  Источник: [xmlstring.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-196) · [xmlstring.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-66) · [LMX adapter: document.lm2:107561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107561)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f5c8ebd314b52f4).
 
@@ -414,13 +414,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L107451)
+- [`document.xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L107450)
 
   строка для array xmlChar
 
   **Результат:** новый xmlChar * или NULL
 
-  **Форма вызова [`xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L107451):**
+  **Форма вызова [`xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L107450):**
 
   ```lm2
   document.xml\libxml2\xmlStrndup(input_cur input_len)
@@ -428,7 +428,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-50)
 
-  Источник: [xmlstring.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-42) · [xmlstring.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-42) · [LMX adapter: document.lm2:107442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107442)
+  Источник: [xmlstring.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-42) · [xmlstring.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-42) · [LMX adapter: document.lm2:107441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7aebfb4fd836c669).
 
@@ -436,13 +436,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L115279)
+- [`document.xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L115278)
 
   strstr для xmlChar
 
   **Результат:** xmlChar * для первого появления или NULL.
 
-  **Форма вызова [`xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L115279):**
+  **Форма вызова [`xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L115278):**
 
   ```lm2
   document.xml\libxml2\xmlStrstr(input_str input_val)
@@ -450,7 +450,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-330)
 
-  Источник: [xmlstring.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-321) · [xmlstring.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-57) · [LMX adapter: document.lm2:115263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115263)
+  Источник: [xmlstring.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-321) · [xmlstring.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-57) · [LMX adapter: document.lm2:115262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_082919557b8527b8).
 
@@ -458,13 +458,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L107542)
+- [`document.xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L107541)
 
   Извлечь подстроку заданной string
 
   **Результат:** xmlChar * для первого появления или NULL.
 
-  **Форма вызова [`xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L107542):**
+  **Форма вызова [`xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L107541):**
 
   ```lm2
   document.xml\libxml2\xmlStrsub(input_str input_start input_len)
@@ -472,7 +472,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-382)
 
-  Источник: [xmlstring.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-372) · [xmlstring.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-50) · [LMX adapter: document.lm2:107532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107532)
+  Источник: [xmlstring.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-372) · [xmlstring.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-50) · [LMX adapter: document.lm2:107531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107531)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_50eabf3aea988cd2).
 
@@ -480,13 +480,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L115339)
+- [`document.xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L115338)
 
   сравнивает два значения UCS4
 
   **Результат:** результат сравнения как с #xmlStrncmp
 
-  **Форма вызова [`xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L115339):**
+  **Форма вызова [`xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L115338):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Charcmp(input_utf1 input_utf2)
@@ -494,7 +494,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-752)
 
-  Источник: [xmlstring.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-744) · [xmlstring.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-133) · [LMX adapter: document.lm2:115331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115331)
+  Источник: [xmlstring.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-744) · [xmlstring.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-133) · [LMX adapter: document.lm2:115330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_20ea24761e460def).
 
@@ -502,13 +502,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L115350)
+- [`document.xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L115349)
 
   вычисляет внутренний размер символа UTF8
 
   **Результат:** количество byte в символе, -1 при ошибке format
 
-  **Форма вызова [`xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L115350):**
+  **Форма вызова [`xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L115349):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Size(input_utf)
@@ -527,7 +527,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-723)
 
-  Источник: [xmlstring.c:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-716) · [xmlstring.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-131) · [LMX adapter: document.lm2:115343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115343)
+  Источник: [xmlstring.c:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-716) · [xmlstring.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-131) · [LMX adapter: document.lm2:115342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_18d0684aa9520dc0).
 
@@ -535,13 +535,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L115357)
+- [`document.xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L115356)
 
   вычисляет длину string UTF8, он не выполняет полную проверку UTF8 содержимого string.
 
   **Результат:** количество символов в string или -1 в случае ошибки
 
-  **Форма вызова [`xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L115357):**
+  **Форма вызова [`xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L115356):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strlen(input_utf)
@@ -549,7 +549,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-770)
 
-  Источник: [xmlstring.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-762) · [xmlstring.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-129) · [LMX adapter: document.lm2:115343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115343)
+  Источник: [xmlstring.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-762) · [xmlstring.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-129) · [LMX adapter: document.lm2:115342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b16970308d927675).
 
@@ -557,13 +557,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L115369)
+- [`document.xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L115368)
 
   function, обеспечивающая относительное расположение UTF8 char
 
   **Результат:** относительная позиция символа желаемого char или -1, если не найдена
 
-  **Форма вызова [`xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L115369):**
+  **Форма вызова [`xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L115368):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strloc(input_utf input_utfchar)
@@ -571,7 +571,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:1023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-1023)
 
-  Источник: [xmlstring.c:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-1014) · [xmlstring.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-122) · [LMX adapter: document.lm2:115361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115361)
+  Источник: [xmlstring.c:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-1014) · [xmlstring.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-122) · [LMX adapter: document.lm2:115360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115360)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0609ab043ebf7d5e).
 
@@ -579,13 +579,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L107477)
+- [`document.xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L107476)
 
   строка для array UTF8
 
   **Результат:** новый UTF8 * или NULL
 
-  **Форма вызова [`xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L107477):**
+  **Форма вызова [`xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L107476):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strndup(input_utf input_len)
@@ -593,7 +593,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-967)
 
-  Источник: [xmlstring.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-959) · [xmlstring.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-116) · [LMX adapter: document.lm2:107468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107468)
+  Источник: [xmlstring.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-959) · [xmlstring.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-116) · [LMX adapter: document.lm2:107467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107467)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2bdef006426d5e21).
 
@@ -601,13 +601,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L107490)
+- [`document.xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L107489)
 
   function, обеспечивающая эквивалент извлечения символа из array string
 
   **Результат:** pointer на символ UTF8 или NULL
 
-  **Форма вызова [`xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L107490):**
+  **Форма вызова [`xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L107489):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strpos(input_utf input_pos)
@@ -615,7 +615,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-991)
 
-  Источник: [xmlstring.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-982) · [xmlstring.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-119) · [LMX adapter: document.lm2:107481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107481)
+  Источник: [xmlstring.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-982) · [xmlstring.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-119) · [LMX adapter: document.lm2:107480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107480)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e44131584af129e1).
 
@@ -623,13 +623,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L107464)
+- [`document.xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L107463)
 
   размер storage string UTF8, поведение не гарантируется, если входная string не UTF-8
 
   **Результат:** размер storage первых символов 'len' ARRAY
 
-  **Форма вызова [`xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L107464):**
+  **Форма вызова [`xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L107463):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strsize(input_utf input_len)
@@ -637,7 +637,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-933)
 
-  Источник: [xmlstring.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-922) · [xmlstring.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-113) · [LMX adapter: document.lm2:107455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107455)
+  Источник: [xmlstring.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-922) · [xmlstring.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-113) · [LMX adapter: document.lm2:107454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107454)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed7f98e57e0be874).
 
@@ -645,14 +645,14 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L107557)
+- [`document.xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L107556)
 
   Создать подстроку из заданной string UTF-8 .
 
   **Результат:** pointer на вновь созданную string или NULL, если начальный index выходит за пределы или не удалось выделить memory.
   Если len слишком велик, результат усекается.
 
-  **Форма вызова [`xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L107557):**
+  **Форма вызова [`xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L107556):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8Strsub(input_utf input_start input_len)
@@ -669,7 +669,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [xmlstring.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-1060)
 
-  Источник: [xmlstring.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-1047) · [xmlstring.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-125) · [LMX adapter: document.lm2:107546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107546)
+  Источник: [xmlstring.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-1047) · [xmlstring.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-125) · [LMX adapter: document.lm2:107545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107545)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d2923cdce4889d9e).
 
@@ -677,13 +677,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L108076)
+- [`document.xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L108075)
 
   Экспортируйте несколько полезных function
 
   **Результат:** количество записанных byte или код xmlCharEncError.
 
-  **Форма вызова [`xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L108076):**
+  **Форма вызова [`xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L108075):**
 
   ```lm2
   document.xml\libxml2\xmlUTF8ToIsolat1(input_out input_outlen input_in input_inlen)
@@ -701,7 +701,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
   **Реализация C:** [encoding.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2478)
 
-  Источник: [encoding.c:2464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2464) · [encoding.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-321) · [LMX adapter: document.lm2:108053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108053)
+  Источник: [encoding.c:2464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2464) · [encoding.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-321) · [LMX adapter: document.lm2:108052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108052)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_af0f43f420a74ae5).
 
@@ -736,13 +736,13 @@ Utf8ByteCount:
 | --- | --- |
 | `out`, `name`, `in`, `handler`, `output`, `enc`, `alias`, `input` | Вход/выход преобразования кодировки с доступными длинами; inlen/outlen после вызова сообщают использованный/записанный объём. Handler и его контексты сохраняют состояние конвертера. |
 
-- [`document.xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105567)
+- [`document.xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105566)
 
   Интерфейсы для кодирования имен и псевдонимов.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105567):**
+  **Форма вызова [`xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105566):**
 
   ```lm2
   document.xml\libxml2\xmlAddEncodingAlias(input_name input_alias)
@@ -759,7 +759,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-512)
 
-  Источник: [encoding.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-500) · [encoding.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-275) · [LMX adapter: document.lm2:105559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105559)
+  Источник: [encoding.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-500) · [encoding.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-275) · [LMX adapter: document.lm2:105558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105558)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f06e9e4523197d9a).
 
@@ -767,13 +767,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L115775)
+- [`document.xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L115774)
 
   Выпускает xmlCharEncodingHandler. Должен быть вызван после того, как обработчик больше не используется.
 
   **Результат:** 0.
 
-  **Форма вызова [`xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L115775):**
+  **Форма вызова [`xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L115774):**
 
   ```lm2
   document.xml\libxml2\xmlCharEncCloseFunc(input_handler)
@@ -781,7 +781,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:2192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2192)
 
-  Источник: [encoding.c:2184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2184) · [encoding.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-319) · [LMX adapter: document.lm2:115768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115768)
+  Источник: [encoding.c:2184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2184) · [encoding.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-319) · [LMX adapter: document.lm2:115767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115767)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0b6961b7f19fcd01).
 
@@ -789,13 +789,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L108798)
+- [`document.xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L108797)
 
   DEPERECATED: Не использовать.
 
   **Результат:** количество записанных byte или код xmlCharEncError.
 
-  **Форма вызова [`xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L108798):**
+  **Форма вызова [`xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L108797):**
 
   ```lm2
   document.xml\libxml2\xmlCharEncFirstLine(input_handler input_out input_in)
@@ -803,7 +803,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1777)
 
-  Источник: [encoding.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1768) · [encoding.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-315) · [LMX adapter: document.lm2:108788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108788)
+  Источник: [encoding.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1768) · [encoding.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-315) · [LMX adapter: document.lm2:108787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dc45835bec64314b).
 
@@ -811,13 +811,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L108812)
+- [`document.xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L108811)
 
   Общий интерфейс для преобразования входной кодировки.
 
   **Результат:** количество записанных byte или код xmlCharEncError.
 
-  **Форма вызова [`xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L108812):**
+  **Форма вызова [`xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L108811):**
 
   ```lm2
   document.xml\libxml2\xmlCharEncInFunc(input_handler input_out input_in)
@@ -825,7 +825,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1893)
 
-  Источник: [encoding.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1884) · [encoding.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-310) · [LMX adapter: document.lm2:108802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108802)
+  Источник: [encoding.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1884) · [encoding.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-310) · [LMX adapter: document.lm2:108801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_69021894180b661d).
 
@@ -833,13 +833,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L106395)
+- [`document.xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L106394)
 
   Создайте собственный xmlCharEncodingHandler.
 
   **Результат:** код xmlParserErrors.
 
-  **Форма вызова [`xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L106395):**
+  **Форма вызова [`xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L106394):**
 
   ```lm2
   document.xml\libxml2\xmlCharEncNewCustomHandler(input_name input_input input_output input_ctxtDtor input_inputCtxt input_outputCtxt input_out)
@@ -847,7 +847,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-766)
 
-  Источник: [encoding.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-753) · [encoding.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-267) · [LMX adapter: document.lm2:106378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106378)
+  Источник: [encoding.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-753) · [encoding.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-267) · [LMX adapter: document.lm2:106377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_936f6865494221b9).
 
@@ -855,13 +855,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L108821)
+- [`document.xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L108820)
 
   Общий интерфейс для преобразования выходной кодировки.
 
   **Результат:** количество записанных byte или код xmlCharEncError.
 
-  **Форма вызова [`xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L108821):**
+  **Форма вызова [`xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L108820):**
 
   ```lm2
   document.xml\libxml2\xmlCharEncOutFunc(input_handler input_out input_in)
@@ -878,7 +878,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2100)
 
-  Источник: [encoding.c:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2085) · [encoding.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-305) · [LMX adapter: document.lm2:108802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108802)
+  Источник: [encoding.c:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2085) · [encoding.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-305) · [LMX adapter: document.lm2:108801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_002495ed92ab664a).
 
@@ -886,13 +886,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L105659)
+- [`document.xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L105658)
 
   Проверяет `utf` на действительность. UTF-8. `utf`  считается завершающимся нулем. Эта function не является сверхстрогой, поскольку она допускает более длинные последовательности UTF-8 , чем необходимо. Обратите внимание, что Java способна создавать эти последовательности, если ее спровоцировать. Также обратите внимание, что эта процедура проверяет максимальный размер byte 4, но не проверяет максимальное значение 0x10ffff.
 
   **Результат:** значение: true, если `utf` действителен.
 
-  **Форма вызова [`xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L105659):**
+  **Форма вызова [`xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L105658):**
 
   ```lm2
   document.xml\libxml2\xmlCheckUTF8(input_utf)
@@ -900,7 +900,7 @@ Utf8ByteCount:
 
   **Реализация C:** [xmlstring.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-881)
 
-  Источник: [xmlstring.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-869) · [xmlstring.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-111) · [LMX adapter: document.lm2:105649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105649)
+  Источник: [xmlstring.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-869) · [xmlstring.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-111) · [LMX adapter: document.lm2:105648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105648)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e06489fb5decf4d).
 
@@ -908,11 +908,11 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114338)
+- [`document.xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114337)
 
   Очистите memory, выделенную для поддержки кодировки char, отмените регистрацию всех обработчиков кодировки и псевдонимов.
 
-  **Форма вызова [`xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114338):**
+  **Форма вызова [`xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114337):**
 
   ```lm2
   document.xml\libxml2\xmlCleanupCharEncodingHandlers()
@@ -927,7 +927,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-840)
 
-  Источник: [encoding.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-829) · [encoding.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-240) · [LMX adapter: document.lm2:114331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114331)
+  Источник: [encoding.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-829) · [encoding.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-240) · [LMX adapter: document.lm2:114330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d68206ca6f8d9f83).
 
@@ -935,11 +935,11 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L114344)
+- [`document.xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L114343)
 
   Отменяет регистрацию всех псевдонимов.
 
-  **Форма вызова [`xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L114344):**
+  **Форма вызова [`xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L114343):**
 
   ```lm2
   document.xml\libxml2\xmlCleanupEncodingAliases()
@@ -954,7 +954,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-446)
 
-  Источник: [encoding.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-438) · [encoding.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-290) · [LMX adapter: document.lm2:114331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114331)
+  Источник: [encoding.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-438) · [encoding.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-290) · [LMX adapter: document.lm2:114330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d62ee66691fe2a93).
 
@@ -962,13 +962,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106415)
+- [`document.xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106414)
 
   Найдите или создайте обработчик, соответствующий кодировке. Следующие конвертеры просматриваются по порядку:
 
   **Результат:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING  или другой error code xmlParserErrors.
 
-  **Форма вызова [`xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106415):**
+  **Форма вызова [`xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106414):**
 
   ```lm2
   document.xml\libxml2\xmlCreateCharEncodingHandler(input_name input_flags input_impl input_implCtxt input_out)
@@ -995,7 +995,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1064)
 
-  Источник: [encoding.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1036) · [encoding.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-252) · [LMX adapter: document.lm2:106400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106400)
+  Источник: [encoding.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1036) · [encoding.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-252) · [LMX adapter: document.lm2:106399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106399)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_253dc1cb247ac728).
 
@@ -1003,13 +1003,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105409)
+- [`document.xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105408)
 
   Отменяет регистрацию псевдонима кодировки.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105409):**
+  **Форма вызова [`xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105408):**
 
   ```lm2
   document.xml\libxml2\xmlDelEncodingAlias(input_alias)
@@ -1024,7 +1024,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-584)
 
-  Источник: [encoding.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-574) · [encoding.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-284) · [LMX adapter: document.lm2:105402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105402)
+  Источник: [encoding.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-574) · [encoding.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-284) · [LMX adapter: document.lm2:105401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105401)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_927097622dc2e555).
 
@@ -1032,13 +1032,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L106496)
+- [`document.xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L106495)
 
   Интерфейсы, непосредственно используемые parser.
 
   **Результат:** значение xmlCharEncoding.
 
-  **Форма вызова [`xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L106496):**
+  **Форма вызова [`xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L106495):**
 
   ```lm2
   document.xml\libxml2\xmlDetectCharEncoding(input_in input_len)
@@ -1053,7 +1053,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-390)
 
-  Источник: [encoding.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-380) · [encoding.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-296) · [LMX adapter: document.lm2:106486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106486)
+  Источник: [encoding.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-380) · [encoding.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-296) · [LMX adapter: document.lm2:106485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36a19c89355d149d).
 
@@ -1061,13 +1061,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L105578)
+- [`document.xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L105577)
 
   Если кодировка UTF-8, , это вернет неактивный обработчик, который не следует использовать.
 
   **Результат:** обработчик или NULL, если обработчик не найден или произошла ошибка.
 
-  **Форма вызова [`xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L105578):**
+  **Форма вызова [`xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L105577):**
 
   ```lm2
   document.xml\libxml2\xmlFindCharEncodingHandler(input_name)
@@ -1082,7 +1082,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1187)
 
-  Источник: [encoding.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1175) · [encoding.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-260) · [LMX adapter: document.lm2:105571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105571)
+  Источник: [encoding.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1175) · [encoding.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-260) · [LMX adapter: document.lm2:105570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105570)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4016865a9b578093).
 
@@ -1090,11 +1090,11 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L117934)
+- [`document.xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L117933)
 
   **Результат:** обработчик или NULL, если обработчик не найден или произошла ошибка.
 
-  **Форма вызова [`xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L117934):**
+  **Форма вызова [`xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L117933):**
 
   ```lm2
   document.xml\libxml2\xmlGetCharEncodingHandler(input_enc)
@@ -1109,7 +1109,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1029)
 
-  Источник: [encoding.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1020) · [encoding.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-258) · [LMX adapter: document.lm2:117928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117928)
+  Источник: [encoding.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1020) · [encoding.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-258) · [LMX adapter: document.lm2:117927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e480ab7da54cbb15).
 
@@ -1117,13 +1117,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L117924)
+- [`document.xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L117923)
 
   Имя "canonical" для кодировки XML. Ср. http://www.w3.org/TR/REC-xml#charencoding Раздел 4.3.3 Кодировка символов в сущностях
 
   **Результат:** каноническое имя для данной кодировки.
 
-  **Форма вызова [`xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L117924):**
+  **Форма вызова [`xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L117923):**
 
   ```lm2
   document.xml\libxml2\xmlGetCharEncodingName(input_enc)
@@ -1131,7 +1131,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-663)
 
-  Источник: [encoding.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-654) · [encoding.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-294) · [LMX adapter: document.lm2:117916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117916)
+  Источник: [encoding.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-654) · [encoding.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-294) · [LMX adapter: document.lm2:117915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117915)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_26caef7bc44d6688).
 
@@ -1139,13 +1139,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105420)
+- [`document.xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105419)
 
   Найдите имя кодировки для данного псевдонима.
 
   **Результат:** NULL, если не найден, в противном случае исходное имя.
 
-  **Форма вызова [`xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105420):**
+  **Форма вызова [`xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L105419):**
 
   ```lm2
   document.xml\libxml2\xmlGetEncodingAlias(input_alias)
@@ -1172,7 +1172,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-473)
 
-  Источник: [encoding.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-464) · [encoding.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-287) · [LMX adapter: document.lm2:105413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105413)
+  Источник: [encoding.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-464) · [encoding.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-287) · [LMX adapter: document.lm2:105412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9761a43d5524b898).
 
@@ -1180,13 +1180,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L106512)
+- [`document.xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L106511)
 
   Прочитайте первый символ UTF8 из `utf`.
 
   **Результат:** значение char или -1 в случае ошибки и устанавливает *len в фактическое количество использованных byte (0 в случае ошибки)
 
-  **Форма вызова [`xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L106512):**
+  **Форма вызова [`xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L106511):**
 
   ```lm2
   document.xml\libxml2\xmlGetUTF8Char(input_utf input_len)
@@ -1194,7 +1194,7 @@ Utf8ByteCount:
 
   **Реализация C:** [xmlstring.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-812)
 
-  Источник: [xmlstring.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-801) · [xmlstring.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-108) · [LMX adapter: document.lm2:106501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106501)
+  Источник: [xmlstring.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-801) · [xmlstring.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-108) · [LMX adapter: document.lm2:106500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1c8fad6736efc1cc).
 
@@ -1202,11 +1202,11 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114378)
+- [`document.xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114377)
 
   Интерфейсы для обработчиков кодирования.
 
-  **Форма вызова [`xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114378):**
+  **Форма вызова [`xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L114377):**
 
   ```lm2
   document.xml\libxml2\xmlInitCharEncodingHandlers()
@@ -1221,7 +1221,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-813)
 
-  Источник: [encoding.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-809) · [encoding.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-232) · [LMX adapter: document.lm2:114331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114331)
+  Источник: [encoding.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-809) · [encoding.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-232) · [LMX adapter: document.lm2:114330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e212ace04a05b805).
 
@@ -1229,13 +1229,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L108066)
+- [`document.xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L108065)
 
   Возьмите блок латинских символов ISO 1 и попытайтесь преобразовать его в блок исходящих символов UTF-8 .
 
   **Результат:** количество записанных byte или код xmlCharEncError.
 
-  **Форма вызова [`xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L108066):**
+  **Форма вызова [`xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L108065):**
 
   ```lm2
   document.xml\libxml2\xmlIsolat1ToUTF8(input_out input_outlen input_in input_inlen)
@@ -1251,7 +1251,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2375)
 
-  Источник: [encoding.c:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2361) · [encoding.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-332) · [LMX adapter: document.lm2:108053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108053)
+  Источник: [encoding.c:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2361) · [encoding.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-332) · [LMX adapter: document.lm2:108052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-108052)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c6ded24621516cbe).
 
@@ -1259,13 +1259,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114108)
+- [`document.xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114107)
 
   Найдите или создайте обработчик, соответствующий кодировке. Следующие конвертеры просматриваются по порядку:
 
   **Результат:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING  или другой error code xmlParserErrors.
 
-  **Форма вызова [`xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114108):**
+  **Форма вызова [`xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114107):**
 
   ```lm2
   document.xml\libxml2\xmlLookupCharEncodingHandler(input_enc input_out)
@@ -1289,7 +1289,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-985)
 
-  Источник: [encoding.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-963) · [encoding.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-245) · [LMX adapter: document.lm2:114099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114099)
+  Источник: [encoding.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-963) · [encoding.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-245) · [LMX adapter: document.lm2:114098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114098)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7721ce9572e7041a).
 
@@ -1297,13 +1297,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106447)
+- [`document.xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106446)
 
   Создайте и зарегистрируйте xmlCharEncodingHandler.
 
   **Результат:** созданный xmlCharEncodingHandler (или NULL в случае ошибки).
 
-  **Форма вызова [`xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106447):**
+  **Форма вызова [`xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106446):**
 
   ```lm2
   document.xml\libxml2\xmlNewCharEncodingHandler(input_name input_input input_output)
@@ -1318,7 +1318,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-701)
 
-  Источник: [encoding.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-689) · [encoding.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-263) · [LMX adapter: document.lm2:106436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106436)
+  Источник: [encoding.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-689) · [encoding.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-263) · [LMX adapter: document.lm2:106435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106435)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_88fec74312352efe).
 
@@ -1326,13 +1326,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106209)
+- [`document.xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106208)
 
   Найдите или создайте обработчик, соответствующий кодировке. Следующие конвертеры просматриваются по порядку:
 
   **Результат:** XML_ERR_OK, XML_ERR_UNSUPPORTED_ENCODING  или другой error code xmlParserErrors.
 
-  **Форма вызова [`xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106209):**
+  **Форма вызова [`xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L106208):**
 
   ```lm2
   document.xml\libxml2\xmlOpenCharEncodingHandler(input_name input_output input_out)
@@ -1356,7 +1356,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1168)
 
-  Источник: [encoding.c:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1145) · [encoding.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-248) · [LMX adapter: document.lm2:106198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106198)
+  Источник: [encoding.c:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1145) · [encoding.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-248) · [LMX adapter: document.lm2:106197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106197)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0f194dafd062a650).
 
@@ -1364,11 +1364,11 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L115764)
+- [`document.xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L115763)
 
   Зарегистрируйте обработчик кодировки char.
 
-  **Форма вызова [`xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L115764):**
+  **Форма вызова [`xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L115763):**
 
   ```lm2
   document.xml\libxml2\xmlRegisterCharEncodingHandler(input_handler)
@@ -1383,7 +1383,7 @@ Utf8ByteCount:
 
   **Реализация C:** [encoding.c:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-870)
 
-  Источник: [encoding.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-861) · [encoding.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-243) · [LMX adapter: document.lm2:115758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115758)
+  Источник: [encoding.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-861) · [encoding.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fencoding.h&lang=ru#line-243) · [LMX adapter: document.lm2:115757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_225bbcc8f281df57).
 
@@ -1398,11 +1398,11 @@ Utf8ByteCount:
 | `cur`, `elem` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `URI`, `base`, `uri`, `path`, `str`, `target`, `text`, `quotes` | URI/путь и базовый URI для разрешения ссылки либо текст для представления с кавычками. Pbuf/psize получают сформированную строку и её размер. |
 
-- [`document.xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L104804)
+- [`document.xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L104803)
 
   Добавить фрагмент текста в конец списка
 
-  **Форма вызова [`apr_text_append`](../../docs/core_catalog/bindings/document.lm2#L104804):**
+  **Форма вызова [`apr_text_append`](../../docs/core_catalog/bindings/document.lm2#L104803):**
 
   ```lm2
   document.xml\apr_util\text_append(input_p input_hdr input_text)
@@ -1410,7 +1410,7 @@ Utf8ByteCount:
 
   **Реализация C:** [apr_xml.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-572)
 
-  Источник: [apr_xml.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-71) · [LMX adapter: document.lm2:104795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104795) · [apr_xml.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-77) · [LMX adapter: document.lm2:104795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104795)
+  Источник: [apr_xml.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-71) · [LMX adapter: document.lm2:104794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104794) · [apr_xml.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-77) · [LMX adapter: document.lm2:104794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104794)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_19c7d87691b5cabe).
 
@@ -1418,13 +1418,13 @@ Utf8ByteCount:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document.xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L104774)
+- [`document.xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L104773)
 
   верните index URI (существующий) или вставьте его и верните новый index
 
   **Результат:** int index uri
 
-  **Форма вызова [`apr_xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L104774):**
+  **Форма вызова [`apr_xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L104773):**
 
   ```lm2
   document.xml\apr_util\xml_insert_uri(input_uri_array input_uri)
@@ -1432,7 +1432,7 @@ Utf8ByteCount:
 
   **Реализация C:** [apr_xml.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-991)
 
-  Источник: [apr_xml.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-329) · [LMX adapter: document.lm2:104765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104765) · [apr_xml.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-335) · [LMX adapter: document.lm2:104765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104765)
+  Источник: [apr_xml.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-329) · [LMX adapter: document.lm2:104764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104764) · [apr_xml.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-335) · [LMX adapter: document.lm2:104764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104764)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6d7106be78076d98).
 
@@ -1440,11 +1440,11 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L104832)
+- [`document.xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L104831)
 
   Цитировать элемент XML
 
-  **Форма вызова [`apr_xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L104832):**
+  **Форма вызова [`apr_xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L104831):**
 
   ```lm2
   document.xml\apr_util\xml_quote_elem(input_p input_elem)
@@ -1452,7 +1452,7 @@ Utf8ByteCount:
 
   **Реализация C:** [apr_xml.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-925)
 
-  Источник: [apr_xml.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-320) · [LMX adapter: document.lm2:104825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104825) · [apr_xml.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-325) · [LMX adapter: document.lm2:104825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104825)
+  Источник: [apr_xml.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-320) · [LMX adapter: document.lm2:104824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104824) · [apr_xml.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-325) · [LMX adapter: document.lm2:104824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104824)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c30dc69229a2cc40).
 
@@ -1460,13 +1460,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L104790)
+- [`document.xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L104789)
 
   цитата string XML. Замените '\<', '\>', and '\&' на '\<', '\>',  и '\&'.
 
   **Результат:** string в кавычках
 
-  **Форма вызова [`apr_xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L104790):**
+  **Форма вызова [`apr_xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L104789):**
 
   ```lm2
   document.xml\apr_util\xml_quote_string(input_p input_s input_quotes)
@@ -1481,7 +1481,7 @@ Utf8ByteCount:
 
   **Реализация C:** [apr_xml.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-606)
 
-  Источник: [apr_xml.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-307) · [LMX adapter: document.lm2:104779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104779) · [apr_xml.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-317) · [LMX adapter: document.lm2:104779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104779)
+  Источник: [apr_xml.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-307) · [LMX adapter: document.lm2:104778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104778) · [apr_xml.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-317) · [LMX adapter: document.lm2:104778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104778)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_029c5d43f01e7863).
 
@@ -1489,11 +1489,11 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L104870)
+- [`document.xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L104869)
 
   Преобразует дерево элементов XML в плоский текст.
 
-  **Форма вызова [`apr_xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L104870):**
+  **Форма вызова [`apr_xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L104869):**
 
   ```lm2
   document.xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
@@ -1501,7 +1501,7 @@ Utf8ByteCount:
 
   **Реализация C:** [apr_xml.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-959)
 
-  Источник: [apr_xml.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-269) · [LMX adapter: document.lm2:104851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104851) · [apr_xml.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-286) · [LMX adapter: document.lm2:104851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104851)
+  Источник: [apr_xml.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-269) · [LMX adapter: document.lm2:104850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104850) · [apr_xml.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-286) · [LMX adapter: document.lm2:104850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104850)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0c835d7d0cd1f2cf).
 
@@ -1509,13 +1509,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L114954)
+- [`document.xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L114953)
 
   См. #xmlBuildRelativeURISafe.
 
   **Результат:** новая string URI (которая должна быть освобождена вызывающей стороной) или NULL в случае ошибки.
 
-  **Форма вызова [`xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L114954):**
+  **Форма вызова [`xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L114953):**
 
   ```lm2
   document.xml\libxml2\xmlBuildRelativeURI(input_URI input_base)
@@ -1523,7 +1523,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2720)
 
-  Источник: [uri.c:2711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2711) · [uri.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-66) · [LMX adapter: document.lm2:114946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114946)
+  Источник: [uri.c:2711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2711) · [uri.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-66) · [LMX adapter: document.lm2:114945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_72ab821f655ecfad).
 
@@ -1531,13 +1531,13 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L107611)
+- [`document.xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L107610)
 
   Выражает URI ссылки относительно основания. Некоторые примеры этой операции включают в себя:
 
   **Результат:** 0 в случае успеха, -1, если memory allocation не удалось, или error code, если URI или база недействительны.
 
-  **Форма вызова [`xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L107611):**
+  **Форма вызова [`xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L107610):**
 
   ```lm2
   document.xml\libxml2\xmlBuildRelativeURISafe(input_URI input_base input_out)
@@ -1558,7 +1558,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:2491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2491)
 
-  Источник: [uri.c:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2466) · [uri.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-62) · [LMX adapter: document.lm2:107601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107601)
+  Источник: [uri.c:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2466) · [uri.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-62) · [LMX adapter: document.lm2:107600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_016952d38ed81dfa).
 
@@ -1566,13 +1566,13 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L114963)
+- [`document.xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L114962)
 
   Вычисляет окончательный URI ссылки, проверяя корректность данного URI и создавая окончательный URI с использованием базы URI. Это обрабатывается в соответствии с разделом 5.2 документа RFC 2396.
 
   **Результат:** новая string URI (которая должна быть освобождена вызывающей стороной) или NULL в случае ошибки.
 
-  **Форма вызова [`xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L114963):**
+  **Форма вызова [`xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L114962):**
 
   ```lm2
   document.xml\libxml2\xmlBuildURI(input_URI input_base)
@@ -1587,7 +1587,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:2336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2336)
 
-  Источник: [uri.c:2322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2322) · [uri.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-59) · [LMX adapter: document.lm2:114946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114946)
+  Источник: [uri.c:2322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2322) · [uri.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-59) · [LMX adapter: document.lm2:114945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12c77ceb64ec9e5d).
 
@@ -1595,13 +1595,13 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L107621)
+- [`document.xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L107620)
 
   Вычисляет окончательный URI ссылки, проверяя корректность данного URI и создавая окончательный URI с использованием базы URI. Это обрабатывается в соответствии с разделом 5.2 документа RFC 2396.
 
   **Результат:** 0 в случае успеха, -1, если memory allocation не удалось, или error code, если URI или база недействительны.
 
-  **Форма вызова [`xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L107621):**
+  **Форма вызова [`xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L107620):**
 
   ```lm2
   document.xml\libxml2\xmlBuildURISafe(input_URI input_base input_out)
@@ -1618,7 +1618,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:1972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1972)
 
-  Источник: [uri.c:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1955) · [uri.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-55) · [LMX adapter: document.lm2:107601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107601)
+  Источник: [uri.c:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1955) · [uri.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-55) · [LMX adapter: document.lm2:107600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c5a614fdf0418b2).
 
@@ -1626,13 +1626,13 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L115116)
+- [`document.xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L115115)
 
   Готовит путь.
 
   **Результат:** сбежавший путь.
 
-  **Форма вызова [`xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L115116):**
+  **Форма вызова [`xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L115115):**
 
   ```lm2
   document.xml\libxml2\xmlCanonicPath(input_path)
@@ -1651,7 +1651,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2746)
 
-  Источник: [uri.c:2728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2728) · [uri.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-98) · [LMX adapter: document.lm2:115109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115109)
+  Источник: [uri.c:2728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2728) · [uri.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-98) · [LMX adapter: document.lm2:115108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0231e9645092f7a4).
 
@@ -1659,13 +1659,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L105431)
+- [`document.xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L105430)
 
   strdup для char на xmlChar
 
   **Результат:** новый xmlChar * или NULL
 
-  **Форма вызова [`xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L105431):**
+  **Форма вызова [`xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L105430):**
 
   ```lm2
   document.xml\libxml2\xmlCharStrdup(input_cur)
@@ -1685,7 +1685,7 @@ Utf8ByteCount:
 
   **Реализация C:** [xmlstring.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-115)
 
-  Источник: [xmlstring.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-107) · [xmlstring.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-48) · [LMX adapter: document.lm2:105424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105424)
+  Источник: [xmlstring.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-107) · [xmlstring.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-48) · [LMX adapter: document.lm2:105423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-105423)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6308e3c5fe1dee6c).
 
@@ -1693,13 +1693,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L106073)
+- [`document.xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L106072)
 
   строка для char на xmlChar
 
   **Результат:** новый xmlChar * или NULL
 
-  **Форма вызова [`xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L106073):**
+  **Форма вызова [`xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L106072):**
 
   ```lm2
   document.xml\libxml2\xmlCharStrndup(input_cur input_len)
@@ -1707,7 +1707,7 @@ Utf8ByteCount:
 
   **Реализация C:** [xmlstring.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-89)
 
-  Источник: [xmlstring.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-80) · [xmlstring.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-45) · [LMX adapter: document.lm2:106064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106064)
+  Источник: [xmlstring.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-80) · [xmlstring.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlstring.h&lang=ru#line-45) · [LMX adapter: document.lm2:106063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106063)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6326a010e1d69ee).
 
@@ -1715,13 +1715,13 @@ Utf8ByteCount:
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document.xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L114579)
+- [`document.xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L114578)
 
   Просто создает пустой xmlURI.
 
   **Результат:** новая structure или NULL в случае ошибки
 
-  **Форма вызова [`xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L114579):**
+  **Форма вызова [`xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L114578):**
 
   ```lm2
   document.xml\libxml2\xmlCreateURI()
@@ -1729,7 +1729,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1058)
 
-  Источник: [uri.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1052) · [uri.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-53) · [LMX adapter: document.lm2:114572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114572)
+  Источник: [uri.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1052) · [uri.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-53) · [LMX adapter: document.lm2:114571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114571)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0842d5ce2fd8a4b5).
 
@@ -1737,11 +1737,11 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L117760)
+- [`document.xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L117759)
 
   Освободите структуру xmlURI.
 
-  **Форма вызова [`xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L117760):**
+  **Форма вызова [`xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L117759):**
 
   ```lm2
   document.xml\libxml2\xmlFreeURI(input_uri)
@@ -1749,7 +1749,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1412)
 
-  Источник: [uri.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1406) · [uri.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-96) · [LMX adapter: document.lm2:117755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117755)
+  Источник: [uri.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1406) · [uri.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-96) · [LMX adapter: document.lm2:117754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-117754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4f3525e4a6a0580f).
 
@@ -1757,13 +1757,13 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L114905)
+- [`document.xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L114904)
 
   Применяет шаги нормализации 5 к string пути, то есть RFC 2396 Section 5.2, шаги от 6.c до 6.g.
 
   **Результат:** 0 или error code
 
-  **Форма вызова [`xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L114905):**
+  **Форма вызова [`xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L114904):**
 
   ```lm2
   document.xml\libxml2\xmlNormalizeURIPath(input_path)
@@ -1778,7 +1778,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1555)
 
-  Источник: [uri.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1545) · [uri.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-92) · [LMX adapter: document.lm2:114898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114898)
+  Источник: [uri.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1545) · [uri.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-92) · [LMX adapter: document.lm2:114897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-114897)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_592642c3c720b5cc).
 
@@ -1786,13 +1786,13 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L115125)
+- [`document.xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L115124)
 
   Создает URI, выражающий существующий путь.
 
   **Результат:** новый URI или дубликат parameter пути, если построение не удалось. Вызывающая сторона отвечает за освобождение memory, занятой возвращаемой string. Если недостаточно доступной memory или argument равен NULL, function возвращает NULL.
 
-  **Форма вызова [`xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L115125):**
+  **Форма вызова [`xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L115124):**
 
   ```lm2
   document.xml\libxml2\xmlPathToURI(input_path)
@@ -1800,7 +1800,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2780)
 
-  Источник: [uri.c:2770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2770) · [uri.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-100) · [LMX adapter: document.lm2:115109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115109)
+  Источник: [uri.c:2770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2770) · [uri.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-100) · [LMX adapter: document.lm2:115108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ea9167fab546dc19).
 
@@ -1808,11 +1808,11 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L106854)
+- [`document.xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L106853)
 
   Печатает URI в stream `stream`.
 
-  **Форма вызова [`xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L106854):**
+  **Форма вызова [`xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L106853):**
 
   ```lm2
   document.xml\libxml2\xmlPrintURI(input_stream input_uri)
@@ -1820,7 +1820,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1367)
 
-  Источник: [uri.c:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1360) · [uri.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-82) · [LMX adapter: document.lm2:106847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106847)
+  Источник: [uri.c:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1360) · [uri.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-82) · [LMX adapter: document.lm2:106846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106846)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b33e88d009e323fc).
 
@@ -1828,13 +1828,13 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L115259)
+- [`document.xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L115258)
 
   Экранирование подпрограммы, проверка достоверности не выполняется! Он попытается избежать символов, требующих этого, но это основано на эвристике, и в этом невозможно быть уверенным.
 
   **Результат:** копия string, но экранированная
 
-  **Форма вызова [`xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L115259):**
+  **Форма вызова [`xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L115258):**
 
   ```lm2
   document.xml\libxml2\xmlURIEscape(input_str)
@@ -1850,7 +1850,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1713)
 
-  Источник: [uri.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1700) · [uri.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-94) · [LMX adapter: document.lm2:115251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115251)
+  Источник: [uri.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1700) · [uri.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-94) · [LMX adapter: document.lm2:115250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7d42dae1074369c5).
 
@@ -1858,13 +1858,13 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L115236)
+- [`document.xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L115235)
 
   Эта процедура преобразует string в шестнадцатеричный формат, игнорируя незарезервированные символы a-z, A-Z, 0-9, "-._~", , несколько дополнительных разделителей "!*'()", ген-разделитель "@" (почему?) и символы в списке исключений.
 
   **Результат:** новая экранированная string или NULL в случае ошибки.
 
-  **Форма вызова [`xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L115236):**
+  **Форма вызова [`xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L115235):**
 
   ```lm2
   document.xml\libxml2\xmlURIEscapeStr(input_str input_list)
@@ -1872,7 +1872,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:1637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1637)
 
-  Источник: [uri.c:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1627) · [uri.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-85) · [LMX adapter: document.lm2:115227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115227)
+  Источник: [uri.c:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1627) · [uri.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-85) · [LMX adapter: document.lm2:115226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-115226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cb2c6f4fcae52494).
 
@@ -1880,13 +1880,13 @@ Utf8ByteCount:
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document.xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L106193)
+- [`document.xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L106192)
 
   Процедура отмены экранирования, но не проверяет, является ли string URI. Выходные данные представляют собой прямой unsigned перевод значений %char XX (без кодирования). Обратите внимание, что длина результата может быть только меньше или того же размера, что и входная string.
 
   **Результат:** копия string, но не экранированная, вернет NULL только в случае ошибки
 
-  **Форма вызова [`xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L106193):**
+  **Форма вызова [`xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L106192):**
 
   ```lm2
   document.xml\libxml2\xmlURIUnescapeString(input_str input_len input_target)
@@ -1894,7 +1894,7 @@ Utf8ByteCount:
 
   **Реализация C:** [uri.c:1580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1580)
 
-  Источник: [uri.c:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1567) · [uri.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-88) · [LMX adapter: document.lm2:106180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106180)
+  Источник: [uri.c:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1567) · [uri.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=ru#line-88) · [LMX adapter: document.lm2:106179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-106179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c5137affe8ae9254).
 

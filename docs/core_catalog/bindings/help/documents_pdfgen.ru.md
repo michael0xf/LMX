@@ -61,7 +61,7 @@ int pdf_add_barcode ( struct pdf_doc * pdf , struct pdf_object * page , int code
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_add_barcode`](../document.lm2#L97632):**
+**Форма вызова [`pdf_add_barcode`](../document.lm2#L97631):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
@@ -69,7 +69,7 @@ document.pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x inpu
 
 **Реализация C:** [pdfgen.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-2237)
 
-Источник: [pdfgen.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-507) · [LMX adapter: document.lm2:97612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97612) · [pdfgen.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-520) · [LMX adapter: document.lm2:97612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97612)
+Источник: [pdfgen.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-507) · [LMX adapter: document.lm2:97611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97611) · [pdfgen.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-520) · [LMX adapter: document.lm2:97611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97611)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -96,7 +96,7 @@ int pdf_add_bookmark ( struct pdf_doc * pdf , struct pdf_object * page , int par
 
 **Результат:** < 0 в случае неудачи, новый идентификатор закладки в случае успеха
 
-**Форма вызова [`pdf_add_bookmark`](../document.lm2#L97607):**
+**Форма вызова [`pdf_add_bookmark`](../document.lm2#L97606):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
@@ -117,7 +117,7 @@ int:
 
 **Реализация C:** [pdfgen.c:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1179)
 
-Источник: [pdfgen.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-486) · [LMX adapter: document.lm2:97593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97593) · [pdfgen.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-496) · [LMX adapter: document.lm2:97593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97593)
+Источник: [pdfgen.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-486) · [LMX adapter: document.lm2:97592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97592) · [pdfgen.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-496) · [LMX adapter: document.lm2:97592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97592)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -148,7 +148,7 @@ int pdf_add_circle ( struct pdf_doc * pdf , struct pdf_object * page , float x ,
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_circle`](../document.lm2#L97588):**
+**Форма вызова [`pdf_add_circle`](../document.lm2#L97587):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
@@ -156,7 +156,7 @@ document.pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_ra
 
 **Реализация C:** [pdfgen.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1948)
 
-Источник: [pdfgen.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-408) · [LMX adapter: document.lm2:97571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97571) · [pdfgen.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-420) · [LMX adapter: document.lm2:97571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97571)
+Источник: [pdfgen.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-408) · [LMX adapter: document.lm2:97570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97570) · [pdfgen.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-420) · [LMX adapter: document.lm2:97570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97570)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -191,7 +191,7 @@ int pdf_add_cubic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , flo
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_cubic_bezier`](../document.lm2#L97394):**
+**Форма вызова [`pdf_add_cubic_bezier`](../document.lm2#L97393):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
@@ -199,7 +199,7 @@ document.pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 
 
 **Реализация C:** [pdfgen.c:1805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1805)
 
-Источник: [pdfgen.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-335) · [LMX adapter: document.lm2:97373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97373) · [pdfgen.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-351) · [LMX adapter: document.lm2:97373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97373)
+Источник: [pdfgen.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-335) · [LMX adapter: document.lm2:97372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97372) · [pdfgen.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-351) · [LMX adapter: document.lm2:97372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97372)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -229,7 +229,7 @@ int pdf_add_custom_path ( struct pdf_doc * pdf , struct pdf_object * page , stru
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_custom_path`](../document.lm2#L97655):**
+**Форма вызова [`pdf_add_custom_path`](../document.lm2#L97654):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
@@ -237,7 +237,7 @@ document.pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations in
 
 **Реализация C:** [pdfgen.c:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1840)
 
-Источник: [pdfgen.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-375) · [LMX adapter: document.lm2:97637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97637) · [pdfgen.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-386) · [LMX adapter: document.lm2:97637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97637)
+Источник: [pdfgen.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-375) · [LMX adapter: document.lm2:97636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97636) · [pdfgen.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-386) · [LMX adapter: document.lm2:97636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97636)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -269,7 +269,7 @@ int pdf_add_ellipse ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_ellipse`](../document.lm2#L97440):**
+**Форма вызова [`pdf_add_ellipse`](../document.lm2#L97439):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
@@ -277,7 +277,7 @@ document.pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_x
 
 **Реализация C:** [pdfgen.c:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1899)
 
-Источник: [pdfgen.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-391) · [LMX adapter: document.lm2:97422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97422) · [pdfgen.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-404) · [LMX adapter: document.lm2:97422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97422)
+Источник: [pdfgen.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-391) · [LMX adapter: document.lm2:97421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97421) · [pdfgen.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-404) · [LMX adapter: document.lm2:97421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97421)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -307,7 +307,7 @@ int pdf_add_filled_polygon ( struct pdf_doc * pdf , struct pdf_object * page , f
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_filled_polygon`](../document.lm2#L97338):**
+**Форма вызова [`pdf_add_filled_polygon`](../document.lm2#L97337):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -315,7 +315,7 @@ document.pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y 
 
 **Реализация C:** [pdfgen.c:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-2013)
 
-Источник: [pdfgen.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-471) · [LMX adapter: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97320) · [pdfgen.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-482) · [LMX adapter: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97320)
+Источник: [pdfgen.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-471) · [LMX adapter: document.lm2:97319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97319) · [pdfgen.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-482) · [LMX adapter: document.lm2:97319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97319)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -346,7 +346,7 @@ int pdf_add_filled_rectangle ( struct pdf_doc * pdf , struct pdf_object * page ,
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_filled_rectangle`](../document.lm2#L97552):**
+**Форма вызова [`pdf_add_filled_rectangle`](../document.lm2#L97551):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -354,7 +354,7 @@ document.pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_
 
 **Реализация C:** [pdfgen.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1974)
 
-Источник: [pdfgen.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-440) · [LMX adapter: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97535) · [pdfgen.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-452) · [LMX adapter: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97535)
+Источник: [pdfgen.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-440) · [LMX adapter: document.lm2:97534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97534) · [pdfgen.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-452) · [LMX adapter: document.lm2:97534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97534)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -385,7 +385,7 @@ int pdf_add_image_data ( struct pdf_doc * pdf , struct pdf_object * page , float
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_add_image_data`](../document.lm2#L97417):**
+**Форма вызова [`pdf_add_image_data`](../document.lm2#L97416):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
@@ -393,7 +393,7 @@ document.pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y inpu
 
 **Реализация C:** [pdfgen.c:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-2803)
 
-Источник: [pdfgen.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-524) · [LMX adapter: document.lm2:97399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97399) · [pdfgen.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-537) · [LMX adapter: document.lm2:97399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97399)
+Источник: [pdfgen.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-524) · [LMX adapter: document.lm2:97398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97398) · [pdfgen.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-537) · [LMX adapter: document.lm2:97398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97398)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -423,7 +423,7 @@ int pdf_add_image_file ( struct pdf_doc * pdf , struct pdf_object * page , float
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_add_image_file`](../document.lm2#L97509):**
+**Форма вызова [`pdf_add_image_file`](../document.lm2#L97508):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
@@ -431,7 +431,7 @@ document.pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y inpu
 
 **Реализация C:** [pdfgen.c:2829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-2829)
 
-Источник: [pdfgen.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-558) · [LMX adapter: document.lm2:97493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97493) · [pdfgen.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-570) · [LMX adapter: document.lm2:97493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97493)
+Источник: [pdfgen.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-558) · [LMX adapter: document.lm2:97492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97492) · [pdfgen.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-570) · [LMX adapter: document.lm2:97492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97492)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -462,7 +462,7 @@ int pdf_add_line ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_line`](../document.lm2#L97531):**
+**Форма вызова [`pdf_add_line`](../document.lm2#L97530):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
@@ -476,14 +476,14 @@ document.pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2
 ```lm2
 pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
 page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdfgen\pdf_append_page(pdf)
-document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())
+document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 documents_pdfgen.PDF_BLACK())
 ```
 
 Получается горизонтальный отрезок длиной 100 points и толщиной 2 points. Оба конца имеют одинаковый y = 40.
 
 **Реализация C:** [pdfgen.c:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1786)
 
-Источник: [pdfgen.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-320) · [LMX adapter: document.lm2:97514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97514) · [pdfgen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-332) · [LMX adapter: document.lm2:97514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97514)
+Источник: [pdfgen.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-320) · [LMX adapter: document.lm2:97513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97513) · [pdfgen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-332) · [LMX adapter: document.lm2:97513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97513)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -513,7 +513,7 @@ int pdf_add_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_polygon`](../document.lm2#L97351):**
+**Форма вызова [`pdf_add_polygon`](../document.lm2#L97350):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -521,7 +521,7 @@ document.pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_c
 
 **Реализация C:** [pdfgen.c:1992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1992)
 
-Источник: [pdfgen.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-456) · [LMX adapter: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97320) · [pdfgen.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-467) · [LMX adapter: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97320)
+Источник: [pdfgen.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-456) · [LMX adapter: document.lm2:97319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97319) · [pdfgen.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-467) · [LMX adapter: document.lm2:97319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97319)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -554,7 +554,7 @@ int pdf_add_quadratic_bezier ( struct pdf_doc * pdf , struct pdf_object * page ,
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_quadratic_bezier`](../document.lm2#L97464):**
+**Форма вызова [`pdf_add_quadratic_bezier`](../document.lm2#L97463):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
@@ -562,7 +562,7 @@ document.pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input
 
 **Реализация C:** [pdfgen.c:1827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1827)
 
-Источник: [pdfgen.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-356) · [LMX adapter: document.lm2:97445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97445) · [pdfgen.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-370) · [LMX adapter: document.lm2:97445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97445)
+Источник: [pdfgen.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-356) · [LMX adapter: document.lm2:97444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97444) · [pdfgen.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-370) · [LMX adapter: document.lm2:97444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97444)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -593,7 +593,7 @@ int pdf_add_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_rectangle`](../document.lm2#L97566):**
+**Форма вызова [`pdf_add_rectangle`](../document.lm2#L97565):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -601,7 +601,7 @@ document.pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input
 
 **Реализация C:** [pdfgen.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1956)
 
-Источник: [pdfgen.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-424) · [LMX adapter: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97535) · [pdfgen.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-436) · [LMX adapter: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97535)
+Источник: [pdfgen.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-424) · [LMX adapter: document.lm2:97534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97534) · [pdfgen.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-436) · [LMX adapter: document.lm2:97534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97534)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -633,7 +633,7 @@ int pdf_add_rgb24 ( struct pdf_doc * pdf , struct pdf_object * page , float x , 
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_add_rgb24`](../document.lm2#L97488):**
+**Форма вызова [`pdf_add_rgb24`](../document.lm2#L97487):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
@@ -641,7 +641,7 @@ document.pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_dis
 
 **Реализация C:** [pdfgen.c:2502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-2502)
 
-Источник: [pdfgen.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-541) · [LMX adapter: document.lm2:97469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97469) · [pdfgen.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-554) · [LMX adapter: document.lm2:97469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97469)
+Источник: [pdfgen.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-541) · [LMX adapter: document.lm2:97468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97468) · [pdfgen.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-554) · [LMX adapter: document.lm2:97468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97468)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -671,7 +671,7 @@ int pdf_add_text ( struct pdf_doc * pdf , struct pdf_object * page , const char 
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`pdf_add_text`](../document.lm2#L97315):**
+**Форма вызова [`pdf_add_text`](../document.lm2#L97314):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
@@ -679,7 +679,7 @@ document.pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size inpu
 
 **Реализация C:** [pdfgen.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1338)
 
-Источник: [pdfgen.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-285) · [LMX adapter: document.lm2:97298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97298) · [pdfgen.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-296) · [LMX adapter: document.lm2:97298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97298)
+Источник: [pdfgen.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-285) · [LMX adapter: document.lm2:97297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97297) · [pdfgen.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-296) · [LMX adapter: document.lm2:97297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97297)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -712,7 +712,7 @@ int pdf_add_text_wrap ( struct pdf_doc * pdf , struct pdf_object * page , const 
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_add_text_wrap`](../document.lm2#L97293):**
+**Форма вызова [`pdf_add_text_wrap`](../document.lm2#L97292):**
 
 ```lm2
 document.pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
@@ -720,7 +720,7 @@ document.pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size
 
 **Реализация C:** [pdfgen.c:1675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1675)
 
-Источник: [pdfgen.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-300) · [LMX adapter: document.lm2:97270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97270) · [pdfgen.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-315) · [LMX adapter: document.lm2:97270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97270)
+Источник: [pdfgen.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-300) · [LMX adapter: document.lm2:97269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97269) · [pdfgen.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-315) · [LMX adapter: document.lm2:97269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97269)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -744,7 +744,7 @@ struct pdf_object * pdf_append_page ( struct pdf_doc * pdf )
 
 **Результат:** новый object страницы
 
-**Форма вызова [`pdf_append_page`](../document.lm2#L97686):**
+**Форма вызова [`pdf_append_page`](../document.lm2#L97685):**
 
 ```lm2
 document.pdf\pdfgen\pdf_append_page(input_pdf)
@@ -752,7 +752,7 @@ document.pdf\pdfgen\pdf_append_page(input_pdf)
 
 **Реализация C:** [pdfgen.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-816)
 
-Источник: [pdfgen.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-251) · [LMX adapter: document.lm2:97679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97679) · [pdfgen.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-256) · [LMX adapter: document.lm2:97679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97679)
+Источник: [pdfgen.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-251) · [LMX adapter: document.lm2:97678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97678) · [pdfgen.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-256) · [LMX adapter: document.lm2:97678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97678)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -774,7 +774,7 @@ void pdf_clear_err ( struct pdf_doc * pdf )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`pdf_clear_err`](../document.lm2#L97695):**
+**Форма вызова [`pdf_clear_err`](../document.lm2#L97694):**
 
 ```lm2
 document.pdf\pdfgen\pdf_clear_err(input_pdf)
@@ -782,7 +782,7 @@ document.pdf\pdfgen\pdf_clear_err(input_pdf)
 
 **Реализация C:** [pdfgen.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-574)
 
-Источник: [pdfgen.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-199) · [LMX adapter: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97690) · [pdfgen.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-203) · [LMX adapter: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97690)
+Источник: [pdfgen.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-199) · [LMX adapter: document.lm2:97689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97689) · [pdfgen.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-203) · [LMX adapter: document.lm2:97689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97689)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -808,7 +808,7 @@ struct pdf_doc * pdf_create ( float width , float height , const struct pdf_info
 
 **Результат:** object документа PDF или NULL в случае сбоя.
 
-**Форма вызова [`pdf_create`](../document.lm2#L97186):**
+**Форма вызова [`pdf_create`](../document.lm2#L97185):**
 
 ```lm2
 document.pdf\pdfgen\pdf_create(input_width input_height input_info)
@@ -816,7 +816,7 @@ document.pdf\pdfgen\pdf_create(input_width input_height input_info)
 
 **Реализация C:** [pdfgen.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-686)
 
-Источник: [pdfgen.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-174) · [LMX adapter: document.lm2:97176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97176) · [pdfgen.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-182) · [LMX adapter: document.lm2:97176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97176)
+Источник: [pdfgen.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-174) · [LMX adapter: document.lm2:97175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97175) · [pdfgen.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-182) · [LMX adapter: document.lm2:97175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97175)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -836,19 +836,19 @@ PdfgenPage:
         pdfDocument :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdf_create(200, 100, 0)
         width :float
         signature :[5]char
-        file :@Standard\File Standard\tmpfile()
-        Standard\assert(pdfDocument != 0 && file != 0)
-        Standard\assert(document.pdf\pdf_set_font(pdfDocument, "Courier") = 0)
+        file :@standard.File standard.tmpfile()
+        standard.assert(pdfDocument != 0 && file != 0)
+        standard.assert(document.pdf\pdf_set_font(pdfDocument, "Courier") = 0)
         page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdfDocument)
-        Standard\assert(page != 0)
-        Standard\assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative.PDF_BLACK()) = 0)
-        Standard\assert(document.pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
-        Standard\assert(document.pdf\pdf_save_file(pdfDocument, file) = 0)
-        Standard\rewind(file)
-        Standard\assert(Standard\fread(@signature[0], 1, 5, file) = 5 && Standard\memcmp(@signature[0], "%PDF-", 5) = 0)
-        Standard\assert(Standard\fclose(file) = 0)
+        standard.assert(page != 0)
+        standard.assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, documents_pdfgen.PDF_BLACK()) = 0)
+        standard.assert(document.pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
+        standard.assert(document.pdf\pdf_save_file(pdfDocument, file) = 0)
+        standard.rewind(file)
+        standard.assert(standard.fread(@signature[0], 1, 5, file) = 5 && standard.memcmp(@signature[0], "%PDF-", 5) = 0)
+        standard.assert(standard.fclose(file) = 0)
         document.pdf\pdf_destroy(pdfDocument)
-        Standard\puts("PDF page: 200 x 100; text width: 29.96")
+        standard.puts("PDF page: 200 x 100; text width: 29.96")
         return: 0
 ```
 
@@ -874,7 +874,7 @@ void pdf_destroy ( struct pdf_doc * pdf )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`pdf_destroy`](../document.lm2#L97701):**
+**Форма вызова [`pdf_destroy`](../document.lm2#L97700):**
 
 ```lm2
 document.pdf\pdfgen\pdf_destroy(input_pdf)
@@ -882,7 +882,7 @@ document.pdf\pdfgen\pdf_destroy(input_pdf)
 
 **Реализация C:** [pdfgen.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-763)
 
-Источник: [pdfgen.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-185) · [LMX adapter: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97690) · [pdfgen.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-189) · [LMX adapter: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97690)
+Источник: [pdfgen.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-185) · [LMX adapter: document.lm2:97689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97689) · [pdfgen.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-189) · [LMX adapter: document.lm2:97689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97689)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -907,7 +907,7 @@ const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
 
 **Результат:** NULL, если нет сообщения об ошибке, в противном случае строковое описание ошибки.
 
-**Форма вызова [`pdf_get_err`](../document.lm2#L97200):**
+**Форма вызова [`pdf_get_err`](../document.lm2#L97199):**
 
 ```lm2
 document.pdf\pdfgen\pdf_get_err(input_pdf input_errval)
@@ -915,7 +915,7 @@ document.pdf\pdfgen\pdf_get_err(input_pdf input_errval)
 
 **Реализация C:** [pdfgen.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-563)
 
-Источник: [pdfgen.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-191) · [LMX adapter: document.lm2:97191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97191) · [pdfgen.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-197) · [LMX adapter: document.lm2:97191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97191)
+Источник: [pdfgen.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-191) · [LMX adapter: document.lm2:97190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97190) · [pdfgen.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-197) · [LMX adapter: document.lm2:97190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97190)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -943,7 +943,7 @@ int pdf_get_font_text_width ( struct pdf_doc * pdf , const char * font_name , co
 
 **Результат:** < 0 в случае неудачи, 0 в случае успеха.
 
-**Форма вызова [`pdf_get_font_text_width`](../document.lm2#L97251):**
+**Форма вызова [`pdf_get_font_text_width`](../document.lm2#L97250):**
 
 ```lm2
 document.pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
@@ -951,7 +951,7 @@ document.pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text
 
 **Реализация C:** [pdfgen.c:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1654)
 
-Источник: [pdfgen.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-220) · [LMX adapter: document.lm2:97235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97235) · [pdfgen.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-234) · [LMX adapter: document.lm2:97235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97235)
+Источник: [pdfgen.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-220) · [LMX adapter: document.lm2:97234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97234) · [pdfgen.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-234) · [LMX adapter: document.lm2:97234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97234)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -975,7 +975,7 @@ float pdf_height ( const struct pdf_doc * pdf )
 
 **Результат:** высота документа PDF (в пунктах)
 
-**Форма вызова [`pdf_height`](../document.lm2#L97667):**
+**Форма вызова [`pdf_height`](../document.lm2#L97666):**
 
 ```lm2
 document.pdf\pdfgen\pdf_height(input_pdf)
@@ -994,7 +994,7 @@ float: observed := document.pdf\pdfgen\pdf_height(pdf), difference := observed -
 
 **Реализация C:** [pdfgen.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-758)
 
-Источник: [pdfgen.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-237) · [LMX adapter: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97660) · [pdfgen.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-242) · [LMX adapter: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97660)
+Источник: [pdfgen.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-237) · [LMX adapter: document.lm2:97659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97659) · [pdfgen.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-242) · [LMX adapter: document.lm2:97659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97659)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -1021,7 +1021,7 @@ int pdf_page_set_size ( struct pdf_doc * pdf , struct pdf_object * page , float 
 
 **Результат:** < 0 в случае неудачи, 0 в случае успеха.
 
-**Форма вызова [`pdf_page_set_size`](../document.lm2#L97368):**
+**Форма вызова [`pdf_page_set_size`](../document.lm2#L97367):**
 
 ```lm2
 document.pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
@@ -1029,7 +1029,7 @@ document.pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_hei
 
 **Реализация C:** [pdfgen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-831)
 
-Источник: [pdfgen.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-258) · [LMX adapter: document.lm2:97356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97356) · [pdfgen.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-266) · [LMX adapter: document.lm2:97356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97356)
+Источник: [pdfgen.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-258) · [LMX adapter: document.lm2:97355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97355) · [pdfgen.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-266) · [LMX adapter: document.lm2:97355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97355)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -1054,7 +1054,7 @@ int pdf_save ( struct pdf_doc * pdf , const char * filename )
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_save`](../document.lm2#L97214):**
+**Форма вызова [`pdf_save`](../document.lm2#L97213):**
 
 ```lm2
 document.pdf\pdfgen\pdf_save(input_pdf input_filename)
@@ -1075,7 +1075,7 @@ document.pdf\pdfgen\pdf_save(pdf @filename[0])
 
 **Реализация C:** [pdfgen.c:1130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1130)
 
-Источник: [pdfgen.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-269) · [LMX adapter: document.lm2:97205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97205) · [pdfgen.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-275) · [LMX adapter: document.lm2:97205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97205)
+Источник: [pdfgen.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-269) · [LMX adapter: document.lm2:97204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97204) · [pdfgen.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-275) · [LMX adapter: document.lm2:97204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97204)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -1100,7 +1100,7 @@ int pdf_save_file ( struct pdf_doc * pdf , FILE * fp )
 
 **Результат:** < 0 в случае неудачи, >= 0 в случае успеха.
 
-**Форма вызова [`pdf_save_file`](../document.lm2#L97265):**
+**Форма вызова [`pdf_save_file`](../document.lm2#L97264):**
 
 ```lm2
 document.pdf\pdfgen\pdf_save_file(input_pdf input_fp)
@@ -1108,7 +1108,7 @@ document.pdf\pdfgen\pdf_save_file(input_pdf input_fp)
 
 **Реализация C:** [pdfgen.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1080)
 
-Источник: [pdfgen.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-277) · [LMX adapter: document.lm2:97256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97256) · [pdfgen.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-283) · [LMX adapter: document.lm2:97256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97256)
+Источник: [pdfgen.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-277) · [LMX adapter: document.lm2:97255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97255) · [pdfgen.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-283) · [LMX adapter: document.lm2:97255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97255)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
@@ -1133,7 +1133,7 @@ int pdf_set_font ( struct pdf_doc * pdf , const char * font )
 
 **Результат:** < 0 в случае неудачи, 0 в случае успеха.
 
-**Форма вызова [`pdf_set_font`](../document.lm2#L97230):**
+**Форма вызова [`pdf_set_font`](../document.lm2#L97229):**
 
 ```lm2
 document.pdf\pdfgen\pdf_set_font(input_pdf input_font)
@@ -1141,7 +1141,7 @@ document.pdf\pdfgen\pdf_set_font(input_pdf input_font)
 
 **Реализация C:** [pdfgen.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-789)
 
-Источник: [pdfgen.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-205) · [LMX adapter: document.lm2:97218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97218) · [pdfgen.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-218) · [LMX adapter: document.lm2:97218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97218)
+Источник: [pdfgen.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-205) · [LMX adapter: document.lm2:97217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97217) · [pdfgen.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-218) · [LMX adapter: document.lm2:97217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97217)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -1165,7 +1165,7 @@ float pdf_width ( const struct pdf_doc * pdf )
 
 **Результат:** ширина документа PDF (в пунктах)
 
-**Форма вызова [`pdf_width`](../document.lm2#L97674):**
+**Форма вызова [`pdf_width`](../document.lm2#L97673):**
 
 ```lm2
 document.pdf\pdfgen\pdf_width(input_pdf)
@@ -1173,6 +1173,6 @@ document.pdf\pdfgen\pdf_width(input_pdf)
 
 **Реализация C:** [pdfgen.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-753)
 
-Источник: [pdfgen.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-244) · [LMX adapter: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97660) · [pdfgen.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-249) · [LMX adapter: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97660)
+Источник: [pdfgen.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-244) · [LMX adapter: document.lm2:97659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97659) · [pdfgen.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-249) · [LMX adapter: document.lm2:97659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97659)
 
 [По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)

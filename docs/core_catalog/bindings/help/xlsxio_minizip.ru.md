@@ -60,7 +60,7 @@ voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * fi
 
 **Нативный результат:** `voidpf`.
 
-**Форма вызова [`call_zopen64`](../archive.lm2#L10836):**
+**Форма вызова [`call_zopen64`](../archive.lm2#L10835):**
 
 ```lm2
 archive.minizip\call_zopen64(input_pfilefunc input_filename input_mode)
@@ -75,7 +75,7 @@ archive.minizip\call_zopen64(input_pfilefunc input_filename input_mode)
 
 **Реализация C:** [ioapi.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-31)
 
-Источник: [ioapi.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-18) · [ioapi.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-165) · [LMX adapter: archive.lm2:10823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10823) · [ioapi.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-169) · [LMX adapter: archive.lm2:10823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10823)
+Источник: [ioapi.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-18) · [ioapi.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-165) · [LMX adapter: archive.lm2:10822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10822) · [ioapi.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-169) · [LMX adapter: archive.lm2:10822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10822)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -100,7 +100,7 @@ long call_zseek64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream
 
 **Нативный результат:** `long`.
 
-**Форма вызова [`call_zseek64`](../archive.lm2#L10866):**
+**Форма вызова [`call_zseek64`](../archive.lm2#L10865):**
 
 ```lm2
 archive.minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
@@ -108,7 +108,7 @@ archive.minizip\call_zseek64(input_pfilefunc input_filestream input_offset input
 
 **Реализация C:** [ioapi.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-40)
 
-Источник: [ioapi.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-170) · [LMX adapter: archive.lm2:10854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10854)
+Источник: [ioapi.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-170) · [LMX adapter: archive.lm2:10853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10853)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -131,7 +131,7 @@ ZPOS64_T call_ztell64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filest
 
 **Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`call_ztell64`](../archive.lm2#L10849):**
+**Форма вызова [`call_ztell64`](../archive.lm2#L10848):**
 
 ```lm2
 archive.minizip\call_ztell64(input_pfilefunc input_filestream)
@@ -139,7 +139,7 @@ archive.minizip\call_ztell64(input_pfilefunc input_filestream)
 
 **Реализация C:** [ioapi.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-53)
 
-Источник: [ioapi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-171) · [LMX adapter: archive.lm2:10841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10841)
+Источник: [ioapi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-171) · [LMX adapter: archive.lm2:10840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10840)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -159,7 +159,7 @@ void fill_fopen64_filefunc ( zlib_filefunc64_def * pzlib_filefunc_def )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`fill_fopen64_filefunc`](../archive.lm2#L11499):**
+**Форма вызова [`fill_fopen64_filefunc`](../archive.lm2#L11498):**
 
 ```lm2
 archive.minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
@@ -167,7 +167,7 @@ archive.minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
 
 **Реализация C:** [ioapi.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-222)
 
-Источник: [ioapi.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-149) · [LMX adapter: archive.lm2:11494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11494)
+Источник: [ioapi.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-149) · [LMX adapter: archive.lm2:11493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11493)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -187,7 +187,7 @@ void fill_fopen_filefunc ( zlib_filefunc_def * pzlib_filefunc_def )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`fill_fopen_filefunc`](../archive.lm2#L11509):**
+**Форма вызова [`fill_fopen_filefunc`](../archive.lm2#L11508):**
 
 ```lm2
 archive.minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
@@ -195,7 +195,7 @@ archive.minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
 
 **Реализация C:** [ioapi.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-211)
 
-Источник: [ioapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-150) · [LMX adapter: archive.lm2:11504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11504)
+Источник: [ioapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-150) · [LMX adapter: archive.lm2:11503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11503)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -216,7 +216,7 @@ void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_fi
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`fill_zlib_filefunc64_32_def_from_filefunc32`](../archive.lm2#L10878):**
+**Форма вызова [`fill_zlib_filefunc64_32_def_from_filefunc32`](../archive.lm2#L10877):**
 
 ```lm2
 archive.minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
@@ -224,7 +224,7 @@ archive.minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_3
 
 **Реализация C:** [ioapi.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-66)
 
-Источник: [ioapi.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-173) · [LMX adapter: archive.lm2:10871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10871)
+Источник: [ioapi.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-173) · [LMX adapter: archive.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10870)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -248,7 +248,7 @@ extern int ZEXPORT unzClose ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzClose`](../archive.lm2#L11542):**
+**Форма вызова [`unzClose`](../archive.lm2#L11541):**
 
 ```lm2
 archive.minizip\unzClose(input_file)
@@ -276,7 +276,7 @@ int: observed := archive.minizip\unzClose(file), matches := observed = expected
 
 **Реализация C:** [unzip.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-668)
 
-Источник: [unzip.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-663) · [unzip.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-194) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535) · [unzip.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-199) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535)
+Источник: [unzip.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-663) · [unzip.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-194) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534) · [unzip.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-199) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -300,7 +300,7 @@ extern int ZEXPORT unzCloseCurrentFile ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzCloseCurrentFile`](../archive.lm2#L11550):**
+**Форма вызова [`unzCloseCurrentFile`](../archive.lm2#L11549):**
 
 ```lm2
 archive.minizip\unzCloseCurrentFile(input_file)
@@ -319,7 +319,7 @@ archive.minizip\unzCloseCurrentFile(input_file)
 
 **Реализация C:** [unzip.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1867)
 
-Источник: [unzip.c:1863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1863) · [unzip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-369) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535) · [unzip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-379) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535)
+Источник: [unzip.c:1863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1863) · [unzip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-369) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534) · [unzip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-379) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -348,7 +348,7 @@ extern int ZEXPORT unzGetCurrentFileInfo ( unzFile file , unz_file_info * pfile_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetCurrentFileInfo`](../archive.lm2#L11055):**
+**Форма вызова [`unzGetCurrentFileInfo`](../archive.lm2#L11054):**
 
 ```lm2
 archive.minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -356,7 +356,7 @@ archive.minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileNa
 
 **Реализация C:** [unzip.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1019)
 
-Источник: [unzip.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-298) · [LMX adapter: archive.lm2:11035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11035)
+Источник: [unzip.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-298) · [LMX adapter: archive.lm2:11034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11034)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -387,7 +387,7 @@ extern int ZEXPORT unzGetCurrentFileInfo64 ( unzFile file , unz_file_info64 * pf
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetCurrentFileInfo64`](../archive.lm2#L11030):**
+**Форма вызова [`unzGetCurrentFileInfo64`](../archive.lm2#L11029):**
 
 ```lm2
 archive.minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -395,7 +395,7 @@ archive.minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFile
 
 **Реализация C:** [unzip.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1008)
 
-Источник: [unzip.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1003) · [unzip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-289) · [LMX adapter: archive.lm2:11008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11008)
+Источник: [unzip.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1003) · [unzip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-289) · [LMX adapter: archive.lm2:11007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11007)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -419,7 +419,7 @@ extern ZPOS64_T ZEXPORT unzGetCurrentFileZStreamPos64 ( unzFile file )
 
 **Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`unzGetCurrentFileZStreamPos64`](../archive.lm2#L11520):**
+**Форма вызова [`unzGetCurrentFileZStreamPos64`](../archive.lm2#L11519):**
 
 ```lm2
 archive.minizip\unzGetCurrentFileZStreamPos64(input_file)
@@ -427,7 +427,7 @@ archive.minizip\unzGetCurrentFileZStreamPos64(input_file)
 
 **Реализация C:** [unzip.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1524)
 
-Источник: [unzip.c:1522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1522) · [unzip.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-325) · [LMX adapter: archive.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11514) · [unzip.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-327) · [LMX adapter: archive.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11514)
+Источник: [unzip.c:1522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1522) · [unzip.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-325) · [LMX adapter: archive.lm2:11513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11513) · [unzip.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-327) · [LMX adapter: archive.lm2:11513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11513)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -450,7 +450,7 @@ extern int ZEXPORT unzGetFilePos ( unzFile file , unz_file_pos * file_pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetFilePos`](../archive.lm2#L11068):**
+**Форма вызова [`unzGetFilePos`](../archive.lm2#L11067):**
 
 ```lm2
 archive.minizip\unzGetFilePos(input_file input_file_pos)
@@ -458,7 +458,7 @@ archive.minizip\unzGetFilePos(input_file input_file_pos)
 
 **Реализация C:** [unzip.c:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1201)
 
-Источник: [unzip.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-265) · [LMX adapter: archive.lm2:11060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11060)
+Источник: [unzip.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-265) · [LMX adapter: archive.lm2:11059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11059)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -483,7 +483,7 @@ extern int ZEXPORT unzGetFilePos64 ( unzFile file , unz64_file_pos * file_pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetFilePos64`](../archive.lm2#L11003):**
+**Форма вызова [`unzGetFilePos64`](../archive.lm2#L11002):**
 
 ```lm2
 archive.minizip\unzGetFilePos64(input_file input_file_pos)
@@ -491,7 +491,7 @@ archive.minizip\unzGetFilePos64(input_file input_file_pos)
 
 **Реализация C:** [unzip.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1186)
 
-Источник: [unzip.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1178) · [unzip.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-279) · [LMX adapter: archive.lm2:10993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10993)
+Источник: [unzip.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1178) · [unzip.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-279) · [LMX adapter: archive.lm2:10992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10992)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -517,7 +517,7 @@ extern int ZEXPORT unzGetGlobalComment ( unzFile file , char * szComment , uLong
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetGlobalComment`](../archive.lm2#L10939):**
+**Форма вызова [`unzGetGlobalComment`](../archive.lm2#L10938):**
 
 ```lm2
 archive.minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
@@ -534,7 +534,7 @@ uSizeBuf — размер buffer szComment.
 
 **Реализация C:** [unzip.c:1913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1913)
 
-Источник: [unzip.c:1908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1908) · [unzip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-211) · [LMX adapter: archive.lm2:10928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10928) · [unzip.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-217) · [LMX adapter: archive.lm2:10928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10928)
+Источник: [unzip.c:1908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1908) · [unzip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-211) · [LMX adapter: archive.lm2:10927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10927) · [unzip.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-217) · [LMX adapter: archive.lm2:10927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10927)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -559,7 +559,7 @@ extern int ZEXPORT unzGetGlobalInfo ( unzFile file , unz_global_info * pglobal_i
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetGlobalInfo`](../archive.lm2#L11089):**
+**Форма вызова [`unzGetGlobalInfo`](../archive.lm2#L11088):**
 
 ```lm2
 archive.minizip\unzGetGlobalInfo(input_file input_pglobal_info)
@@ -567,7 +567,7 @@ archive.minizip\unzGetGlobalInfo(input_file input_pglobal_info)
 
 **Реализация C:** [unzip.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-696)
 
-Источник: [unzip.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-200) · [LMX adapter: archive.lm2:11079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11079) · [unzip.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-206) · [LMX adapter: archive.lm2:11079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11079)
+Источник: [unzip.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-200) · [LMX adapter: archive.lm2:11078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11078) · [unzip.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-206) · [LMX adapter: archive.lm2:11078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11078)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -592,7 +592,7 @@ extern int ZEXPORT unzGetGlobalInfo64 ( unzFile file , unz_global_info64 * pglob
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetGlobalInfo64`](../archive.lm2#L11103):**
+**Форма вызова [`unzGetGlobalInfo64`](../archive.lm2#L11102):**
 
 ```lm2
 archive.minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
@@ -600,7 +600,7 @@ archive.minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
 
 **Реализация C:** [unzip.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-687)
 
-Источник: [unzip.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-683) · [unzip.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-209) · [LMX adapter: archive.lm2:11094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11094)
+Источник: [unzip.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-683) · [unzip.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-209) · [LMX adapter: archive.lm2:11093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11093)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -626,7 +626,7 @@ extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned l
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetLocalExtrafield`](../archive.lm2#L11130):**
+**Форма вызова [`unzGetLocalExtrafield`](../archive.lm2#L11129):**
 
 ```lm2
 archive.minizip\unzGetLocalExtrafield(input_file input_buf input_len)
@@ -646,7 +646,7 @@ return value — это количество byte, скопированных в
 
 **Реализация C:** [unzip.c:1820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1820)
 
-Источник: [unzip.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1808) · [unzip.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-407) · [LMX adapter: archive.lm2:11120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11120) · [unzip.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-411) · [LMX adapter: archive.lm2:11120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11120)
+Источник: [unzip.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1808) · [unzip.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-407) · [LMX adapter: archive.lm2:11119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11119) · [unzip.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-411) · [LMX adapter: archive.lm2:11119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11119)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -668,7 +668,7 @@ extern uLong ZEXPORT unzGetOffset ( unzFile file )
 
 **Нативный результат:** `uLong`.
 
-**Форма вызова [`unzGetOffset`](../archive.lm2#L11584):**
+**Форма вызова [`unzGetOffset`](../archive.lm2#L11583):**
 
 ```lm2
 archive.minizip\unzGetOffset(input_file)
@@ -676,7 +676,7 @@ archive.minizip\unzGetOffset(input_file)
 
 **Реализация C:** [unzip.c:1954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1954)
 
-Источник: [unzip.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-431) · [LMX adapter: archive.lm2:11579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11579)
+Источник: [unzip.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-431) · [LMX adapter: archive.lm2:11578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11578)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -700,7 +700,7 @@ extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )
 
 **Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`unzGetOffset64`](../archive.lm2#L11526):**
+**Форма вызова [`unzGetOffset64`](../archive.lm2#L11525):**
 
 ```lm2
 archive.minizip\unzGetOffset64(input_file)
@@ -715,7 +715,7 @@ archive.minizip\unzGetOffset64(input_file)
 
 **Реализация C:** [unzip.c:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1940)
 
-Источник: [unzip.c:1939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1939) · [unzip.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-429) · [LMX adapter: archive.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11514) · [unzip.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-430) · [LMX adapter: archive.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11514)
+Источник: [unzip.c:1939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1939) · [unzip.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-429) · [LMX adapter: archive.lm2:11513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11513) · [unzip.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-430) · [LMX adapter: archive.lm2:11513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11513)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -738,7 +738,7 @@ extern int ZEXPORT unzGoToFilePos ( unzFile file , unz_file_pos * file_pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToFilePos`](../archive.lm2#L11074):**
+**Форма вызова [`unzGoToFilePos`](../archive.lm2#L11073):**
 
 ```lm2
 archive.minizip\unzGoToFilePos(input_file input_file_pos)
@@ -746,7 +746,7 @@ archive.minizip\unzGoToFilePos(input_file input_file_pos)
 
 **Реализация C:** [unzip.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1233)
 
-Источник: [unzip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-269) · [LMX adapter: archive.lm2:11060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11060)
+Источник: [unzip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-269) · [LMX adapter: archive.lm2:11059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11059)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -769,7 +769,7 @@ extern int ZEXPORT unzGoToFilePos64 ( unzFile file , const unz64_file_pos * file
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToFilePos64`](../archive.lm2#L10951):**
+**Форма вызова [`unzGoToFilePos64`](../archive.lm2#L10950):**
 
 ```lm2
 archive.minizip\unzGoToFilePos64(input_file input_file_pos)
@@ -777,7 +777,7 @@ archive.minizip\unzGoToFilePos64(input_file input_file_pos)
 
 **Реализация C:** [unzip.c:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1212)
 
-Источник: [unzip.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-283) · [LMX adapter: archive.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10944)
+Источник: [unzip.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-283) · [LMX adapter: archive.lm2:10943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10943)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -801,7 +801,7 @@ extern int ZEXPORT unzGoToFirstFile ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToFirstFile`](../archive.lm2#L11556):**
+**Форма вызова [`unzGoToFirstFile`](../archive.lm2#L11555):**
 
 ```lm2
 archive.minizip\unzGoToFirstFile(input_file)
@@ -817,7 +817,7 @@ archive.minizip\unzGoToFirstFile(input_file)
 
 **Реализация C:** [unzip.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1060)
 
-Источник: [unzip.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1056) · [unzip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-228) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535) · [unzip.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-230) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535)
+Источник: [unzip.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1056) · [unzip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-228) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534) · [unzip.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-230) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -841,7 +841,7 @@ extern int ZEXPORT unzGoToNextFile ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToNextFile`](../archive.lm2#L11562):**
+**Форма вызова [`unzGoToNextFile`](../archive.lm2#L11561):**
 
 ```lm2
 archive.minizip\unzGoToNextFile(input_file)
@@ -857,7 +857,7 @@ archive.minizip\unzGoToNextFile(input_file)
 
 **Реализация C:** [unzip.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1080)
 
-Источник: [unzip.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1075) · [unzip.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-231) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535) · [unzip.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-236) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535)
+Источник: [unzip.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1075) · [unzip.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-231) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534) · [unzip.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-236) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -884,7 +884,7 @@ extern int ZEXPORT unzLocateFile ( unzFile file , const char * szFileName , int 
 **Результат:** UNZ_OK, если файл найден. Он становится текущим файлом.
 UNZ_END_OF_LIST_OF_FILE, если файл не найден
 
-**Форма вызова [`unzLocateFile`](../archive.lm2#L10923):**
+**Форма вызова [`unzLocateFile`](../archive.lm2#L10922):**
 
 ```lm2
 archive.minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
@@ -900,7 +900,7 @@ archive.minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity
 
 **Реализация C:** [unzip.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1112)
 
-Источник: [unzip.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1104) · [unzip.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-237) · [LMX adapter: archive.lm2:10909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10909) · [unzip.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-243) · [LMX adapter: archive.lm2:10909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10909)
+Источник: [unzip.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1104) · [unzip.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-237) · [LMX adapter: archive.lm2:10908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10908) · [unzip.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-243) · [LMX adapter: archive.lm2:10908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10908)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -924,7 +924,7 @@ extern unzFile ZEXPORT unzOpen ( const char * path )
 
 **Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen`](../archive.lm2#L10641):**
+**Форма вызова [`unzOpen`](../archive.lm2#L10640):**
 
 ```lm2
 archive.minizip\unzOpen(input_path)
@@ -932,7 +932,7 @@ archive.minizip\unzOpen(input_path)
 
 **Реализация C:** [unzip.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-655)
 
-Источник: [unzip.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-157) · [LMX adapter: archive.lm2:10633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10633) · [unzip.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-167) · [LMX adapter: archive.lm2:10633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10633)
+Источник: [unzip.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-157) · [LMX adapter: archive.lm2:10632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10632) · [unzip.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-167) · [LMX adapter: archive.lm2:10632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10632)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -957,7 +957,7 @@ extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_
 
 **Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen2`](../archive.lm2#L10734):**
+**Форма вызова [`unzOpen2`](../archive.lm2#L10733):**
 
 ```lm2
 archive.minizip\unzOpen2(input_path input_pzlib_filefunc_def)
@@ -972,7 +972,7 @@ archive.minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 
 **Реализация C:** [unzip.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-628)
 
-Источник: [unzip.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-169) · [LMX adapter: archive.lm2:10724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10724) · [unzip.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-185) · [LMX adapter: archive.lm2:10724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10724)
+Источник: [unzip.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-169) · [LMX adapter: archive.lm2:10723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10723) · [unzip.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-185) · [LMX adapter: archive.lm2:10723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10723)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -997,7 +997,7 @@ extern unzFile ZEXPORT unzOpen2_64 ( const void * path , zlib_filefunc64_def * p
 
 **Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen2_64`](../archive.lm2#L10803):**
+**Форма вызова [`unzOpen2_64`](../archive.lm2#L10802):**
 
 ```lm2
 archive.minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
@@ -1005,7 +1005,7 @@ archive.minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
 
 **Реализация C:** [unzip.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-640)
 
-Источник: [unzip.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-187) · [LMX adapter: archive.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10793) · [unzip.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-192) · [LMX adapter: archive.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10793)
+Источник: [unzip.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-187) · [LMX adapter: archive.lm2:10792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10792) · [unzip.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-192) · [LMX adapter: archive.lm2:10792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10792)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1027,7 +1027,7 @@ extern unzFile ZEXPORT unzOpen64 ( const void * path )
 
 **Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen64`](../archive.lm2#L10652):**
+**Форма вызова [`unzOpen64`](../archive.lm2#L10651):**
 
 ```lm2
 archive.minizip\unzOpen64(input_path)
@@ -1035,7 +1035,7 @@ archive.minizip\unzOpen64(input_path)
 
 **Реализация C:** [unzip.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-659)
 
-Источник: [unzip.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-168) · [LMX adapter: archive.lm2:10646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10646)
+Источник: [unzip.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-168) · [LMX adapter: archive.lm2:10645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10645)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1059,7 +1059,7 @@ extern int ZEXPORT unzOpenCurrentFile ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFile`](../archive.lm2#L11569):**
+**Форма вызова [`unzOpenCurrentFile`](../archive.lm2#L11568):**
 
 ```lm2
 archive.minizip\unzOpenCurrentFile(input_file)
@@ -1067,7 +1067,7 @@ archive.minizip\unzOpenCurrentFile(input_file)
 
 **Реализация C:** [unzip.c:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1510)
 
-Источник: [unzip.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-333) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535) · [unzip.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-337) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535)
+Источник: [unzip.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-333) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534) · [unzip.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-337) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1094,7 +1094,7 @@ extern int ZEXPORT unzOpenCurrentFile2 ( unzFile file , int * method , int * lev
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFile2`](../archive.lm2#L10968):**
+**Форма вызова [`unzOpenCurrentFile2`](../archive.lm2#L10967):**
 
 ```lm2
 archive.minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
@@ -1102,7 +1102,7 @@ archive.minizip\unzOpenCurrentFile2(input_file input_method input_level input_ra
 
 **Реализация C:** [unzip.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1518)
 
-Источник: [unzip.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-345) · [LMX adapter: archive.lm2:10956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10956) · [unzip.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-351) · [LMX adapter: archive.lm2:10956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10956)
+Источник: [unzip.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-345) · [LMX adapter: archive.lm2:10955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10955) · [unzip.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-351) · [LMX adapter: archive.lm2:10955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10955)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1130,7 +1130,7 @@ extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * lev
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFile3`](../archive.lm2#L10988):**
+**Форма вызова [`unzOpenCurrentFile3`](../archive.lm2#L10987):**
 
 ```lm2
 archive.minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
@@ -1150,7 +1150,7 @@ archive.minizip\unzOpenCurrentFile3(input_file input_method input_level input_ra
 
 **Реализация C:** [unzip.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1340)
 
-Источник: [unzip.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1336) · [unzip.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-355) · [LMX adapter: archive.lm2:10973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10973) · [unzip.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-364) · [LMX adapter: archive.lm2:10973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10973)
+Источник: [unzip.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1336) · [unzip.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-355) · [LMX adapter: archive.lm2:10972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10972) · [unzip.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-364) · [LMX adapter: archive.lm2:10972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10972)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1175,7 +1175,7 @@ extern int ZEXPORT unzOpenCurrentFilePassword ( unzFile file , const char * pass
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFilePassword`](../archive.lm2#L10904):**
+**Форма вызова [`unzOpenCurrentFilePassword`](../archive.lm2#L10903):**
 
 ```lm2
 archive.minizip\unzOpenCurrentFilePassword(input_file input_password)
@@ -1183,7 +1183,7 @@ archive.minizip\unzOpenCurrentFilePassword(input_file input_password)
 
 **Реализация C:** [unzip.c:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1514)
 
-Источник: [unzip.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-338) · [LMX adapter: archive.lm2:10896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10896) · [unzip.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-343) · [LMX adapter: archive.lm2:10896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10896)
+Источник: [unzip.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-338) · [LMX adapter: archive.lm2:10895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10895) · [unzip.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-343) · [LMX adapter: archive.lm2:10895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10895)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1209,7 +1209,7 @@ extern int ZEXPORT unzReadCurrentFile ( unzFile file , voidp buf , unsigned len 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzReadCurrentFile`](../archive.lm2#L11139):**
+**Форма вызова [`unzReadCurrentFile`](../archive.lm2#L11138):**
 
 ```lm2
 archive.minizip\unzReadCurrentFile(input_file input_buf input_len)
@@ -1227,7 +1227,7 @@ buf содержит buffer, в который должны быть скопи�
 
 **Реализация C:** [unzip.c:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1549)
 
-Источник: [unzip.c:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1539) · [unzip.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-380) · [LMX adapter: archive.lm2:11120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11120) · [unzip.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-385) · [LMX adapter: archive.lm2:11120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11120)
+Источник: [unzip.c:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1539) · [unzip.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-380) · [LMX adapter: archive.lm2:11119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11119) · [unzip.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-385) · [LMX adapter: archive.lm2:11119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11119)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1255,7 +1255,7 @@ extern int ZEXPORT unzRepair ( const char * file , const char * fileOut , const 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzRepair`](../archive.lm2#L10668):**
+**Форма вызова [`unzRepair`](../archive.lm2#L10667):**
 
 ```lm2
 archive.minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
@@ -1263,7 +1263,7 @@ archive.minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecov
 
 **Реализация C:** [mztools.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.c&lang=ru#line-33)
 
-Источник: [mztools.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.h&lang=ru#line-20) · [LMX adapter: archive.lm2:10657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10657) · [mztools.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.h&lang=ru#line-25) · [LMX adapter: archive.lm2:10657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10657)
+Источник: [mztools.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.h&lang=ru#line-20) · [LMX adapter: archive.lm2:10656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10656) · [mztools.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.h&lang=ru#line-25) · [LMX adapter: archive.lm2:10656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10656)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1286,7 +1286,7 @@ extern int ZEXPORT unzSetOffset ( unzFile file , uLong pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzSetOffset`](../archive.lm2#L11115):**
+**Форма вызова [`unzSetOffset`](../archive.lm2#L11114):**
 
 ```lm2
 archive.minizip\unzSetOffset(input_file input_pos)
@@ -1294,7 +1294,7 @@ archive.minizip\unzSetOffset(input_file input_pos)
 
 **Реализация C:** [unzip.c:1980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1980)
 
-Источник: [unzip.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-435) · [LMX adapter: archive.lm2:11108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11108)
+Источник: [unzip.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-435) · [LMX adapter: archive.lm2:11107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11107)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1319,7 +1319,7 @@ extern int ZEXPORT unzSetOffset64 ( unzFile file , ZPOS64_T pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzSetOffset64`](../archive.lm2#L10891):**
+**Форма вызова [`unzSetOffset64`](../archive.lm2#L10890):**
 
 ```lm2
 archive.minizip\unzSetOffset64(input_file input_pos)
@@ -1327,7 +1327,7 @@ archive.minizip\unzSetOffset64(input_file input_pos)
 
 **Реализация C:** [unzip.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1963)
 
-Источник: [unzip.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-433) · [LMX adapter: archive.lm2:10883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10883) · [unzip.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-434) · [LMX adapter: archive.lm2:10883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10883)
+Источник: [unzip.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-433) · [LMX adapter: archive.lm2:10882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10882) · [unzip.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-434) · [LMX adapter: archive.lm2:10882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10882)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1353,7 +1353,7 @@ extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const cha
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzStringFileNameCompare`](../archive.lm2#L10685):**
+**Форма вызова [`unzStringFileNameCompare`](../archive.lm2#L10684):**
 
 ```lm2
 archive.minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
@@ -1361,7 +1361,7 @@ archive.minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_i
 
 **Реализация C:** [unzip.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-301)
 
-Источник: [unzip.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-292) · [unzip.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-154) · [LMX adapter: archive.lm2:10673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10673)
+Источник: [unzip.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-292) · [unzip.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-154) · [LMX adapter: archive.lm2:10672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10672)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1385,7 +1385,7 @@ extern int ZEXPORT unzeof ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzeof`](../archive.lm2#L11575):**
+**Форма вызова [`unzeof`](../archive.lm2#L11574):**
 
 ```lm2
 archive.minizip\unzeof(input_file)
@@ -1400,7 +1400,7 @@ archive.minizip\unzeof(input_file)
 
 **Реализация C:** [unzip.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1789)
 
-Источник: [unzip.c:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1786) · [unzip.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-402) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535) · [unzip.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-406) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11535)
+Источник: [unzip.c:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1786) · [unzip.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-402) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534) · [unzip.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-406) · [LMX adapter: archive.lm2:11534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11534)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1424,7 +1424,7 @@ extern z_off_t ZEXPORT unztell ( unzFile file )
 
 **Нативный результат:** `z_off_t`.
 
-**Форма вызова [`unztell`](../archive.lm2#L11595):**
+**Форма вызова [`unztell`](../archive.lm2#L11594):**
 
 ```lm2
 archive.minizip\unztell(input_file)
@@ -1441,7 +1441,7 @@ archive.minizip\unztell(input_file)
 
 **Реализация C:** [unzip.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1756)
 
-Источник: [unzip.c:1753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1753) · [unzip.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-388) · [LMX adapter: archive.lm2:11588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11588) · [unzip.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-399) · [LMX adapter: archive.lm2:11588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11588)
+Источник: [unzip.c:1753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1753) · [unzip.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-388) · [LMX adapter: archive.lm2:11587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11587) · [unzip.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-399) · [LMX adapter: archive.lm2:11587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11587)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1463,7 +1463,7 @@ extern ZPOS64_T ZEXPORT unztell64 ( unzFile file )
 
 **Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`unztell64`](../archive.lm2#L11531):**
+**Форма вызова [`unztell64`](../archive.lm2#L11530):**
 
 ```lm2
 archive.minizip\unztell64(input_file)
@@ -1471,7 +1471,7 @@ archive.minizip\unztell64(input_file)
 
 **Реализация C:** [unzip.c:1770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1770)
 
-Источник: [unzip.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-401) · [LMX adapter: archive.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11514)
+Источник: [unzip.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-401) · [LMX adapter: archive.lm2:11513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11513)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1496,7 +1496,7 @@ extern int ZEXPORT zipAlreadyThere ( zipFile file , char const * name )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipAlreadyThere`](../archive.lm2#L11181):**
+**Форма вызова [`zipAlreadyThere`](../archive.lm2#L11180):**
 
 ```lm2
 archive.minizip\zipAlreadyThere(input_file input_name)
@@ -1504,7 +1504,7 @@ archive.minizip\zipAlreadyThere(input_file input_name)
 
 **Реализация C:** [zip.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-470)
 
-Источник: [zip.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-467) · [zip.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-335) · [LMX adapter: archive.lm2:11172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11172)
+Источник: [zip.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-467) · [zip.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-335) · [LMX adapter: archive.lm2:11171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11171)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1529,7 +1529,7 @@ extern int ZEXPORT zipClose ( zipFile file , const char * global_comment )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipClose`](../archive.lm2#L11168):**
+**Форма вызова [`zipClose`](../archive.lm2#L11167):**
 
 ```lm2
 archive.minizip\zipClose(input_file input_global_comment)
@@ -1537,7 +1537,7 @@ archive.minizip\zipClose(input_file input_global_comment)
 
 **Реализация C:** [zip.c:2107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-2107)
 
-Источник: [zip.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-341) · [LMX adapter: archive.lm2:11159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11159) · [zip.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-347) · [LMX adapter: archive.lm2:11159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11159)
+Источник: [zip.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-341) · [LMX adapter: archive.lm2:11158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11158) · [zip.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-347) · [LMX adapter: archive.lm2:11158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11158)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1561,7 +1561,7 @@ extern int ZEXPORT zipCloseFileInZip ( zipFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipCloseFileInZip`](../archive.lm2#L11606):**
+**Форма вызова [`zipCloseFileInZip`](../archive.lm2#L11605):**
 
 ```lm2
 archive.minizip\zipCloseFileInZip(input_file)
@@ -1569,7 +1569,7 @@ archive.minizip\zipCloseFileInZip(input_file)
 
 **Реализация C:** [zip.c:1979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1979)
 
-Источник: [zip.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-318) · [LMX adapter: archive.lm2:11600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11600) · [zip.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-322) · [LMX adapter: archive.lm2:11600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11600)
+Источник: [zip.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-318) · [LMX adapter: archive.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11599) · [zip.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-322) · [LMX adapter: archive.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11599)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1595,7 +1595,7 @@ extern int ZEXPORT zipCloseFileInZipRaw ( zipFile file , uLong uncompressed_size
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipCloseFileInZipRaw`](../archive.lm2#L11489):**
+**Форма вызова [`zipCloseFileInZipRaw`](../archive.lm2#L11488):**
 
 ```lm2
 archive.minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
@@ -1603,7 +1603,7 @@ archive.minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_cr
 
 **Реализация C:** [zip.c:1729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1729)
 
-Источник: [zip.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-323) · [LMX adapter: archive.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11480) · [zip.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-327) · [LMX adapter: archive.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11480)
+Источник: [zip.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-323) · [LMX adapter: archive.lm2:11479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11479) · [zip.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-327) · [LMX adapter: archive.lm2:11479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11479)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1627,7 +1627,7 @@ extern int ZEXPORT zipCloseFileInZipRaw64 ( zipFile file , ZPOS64_T uncompressed
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipCloseFileInZipRaw64`](../archive.lm2#L11154):**
+**Форма вызова [`zipCloseFileInZipRaw64`](../archive.lm2#L11153):**
 
 ```lm2
 archive.minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
@@ -1635,7 +1635,7 @@ archive.minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_
 
 **Реализация C:** [zip.c:1733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1733)
 
-Источник: [zip.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-331) · [LMX adapter: archive.lm2:11144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11144)
+Источник: [zip.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-331) · [LMX adapter: archive.lm2:11143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11143)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1658,7 +1658,7 @@ extern zipFile ZEXPORT zipOpen ( const char * pathname , int append )
 
 **Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen`](../archive.lm2#L10698):**
+**Форма вызова [`zipOpen`](../archive.lm2#L10697):**
 
 ```lm2
 archive.minizip\zipOpen(input_pathname input_append)
@@ -1666,7 +1666,7 @@ archive.minizip\zipOpen(input_pathname input_append)
 
 **Реализация C:** [zip.c:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1131)
 
-Источник: [zip.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-117) · [LMX adapter: archive.lm2:10690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10690)
+Источник: [zip.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-117) · [LMX adapter: archive.lm2:10689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10689)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1693,7 +1693,7 @@ extern zipFile ZEXPORT zipOpen2 ( const char * pathname , int append , zipcharpc
 
 **Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen2`](../archive.lm2#L10719):**
+**Форма вызова [`zipOpen2`](../archive.lm2#L10718):**
 
 ```lm2
 archive.minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -1701,7 +1701,7 @@ archive.minizip\zipOpen2(input_pathname input_append input_globalcomment input_p
 
 **Реализация C:** [zip.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1104)
 
-Источник: [zip.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-133) · [LMX adapter: archive.lm2:10703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10703) · [zip.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-138) · [LMX adapter: archive.lm2:10703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10703)
+Источник: [zip.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-133) · [LMX adapter: archive.lm2:10702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10702) · [zip.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-138) · [LMX adapter: archive.lm2:10702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10702)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1726,7 +1726,7 @@ extern zipFile ZEXPORT zipOpen2_64 ( const void * pathname , int append , zipcha
 
 **Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen2_64`](../archive.lm2#L10788):**
+**Форма вызова [`zipOpen2_64`](../archive.lm2#L10787):**
 
 ```lm2
 archive.minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -1734,7 +1734,7 @@ archive.minizip\zipOpen2_64(input_pathname input_append input_globalcomment inpu
 
 **Реализация C:** [zip.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1115)
 
-Источник: [zip.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-143) · [LMX adapter: archive.lm2:10773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10773)
+Источник: [zip.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-143) · [LMX adapter: archive.lm2:10772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10772)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1759,7 +1759,7 @@ extern zipFile ZEXPORT zipOpen3 ( const void * pathname , int append , zipcharpc
 
 **Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen3`](../archive.lm2#L10768):**
+**Форма вызова [`zipOpen3`](../archive.lm2#L10767):**
 
 ```lm2
 archive.minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
@@ -1767,7 +1767,7 @@ archive.minizip\zipOpen3(input_pathname input_append input_globalcomment input_p
 
 **Реализация C:** [zip.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1030)
 
-Источник: [zip.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-148) · [LMX adapter: archive.lm2:10753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10753)
+Источник: [zip.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-148) · [LMX adapter: archive.lm2:10752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10752)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1790,7 +1790,7 @@ extern zipFile ZEXPORT zipOpen64 ( const void * pathname , int append )
 
 **Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen64`](../archive.lm2#L10748):**
+**Форма вызова [`zipOpen64`](../archive.lm2#L10747):**
 
 ```lm2
 archive.minizip\zipOpen64(input_pathname input_append)
@@ -1798,7 +1798,7 @@ archive.minizip\zipOpen64(input_pathname input_append)
 
 **Реализация C:** [zip.c:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1135)
 
-Источник: [zip.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-118) · [LMX adapter: archive.lm2:10739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10739)
+Источник: [zip.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-118) · [LMX adapter: archive.lm2:10738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10738)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1829,7 +1829,7 @@ extern int ZEXPORT zipOpenNewFileInZip ( zipFile file , const char * filename , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip`](../archive.lm2#L11419):**
+**Форма вызова [`zipOpenNewFileInZip`](../archive.lm2#L11418):**
 
 ```lm2
 archive.minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
@@ -1837,7 +1837,7 @@ archive.minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_
 
 **Реализация C:** [zip.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1578)
 
-Источник: [zip.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-153) · [LMX adapter: archive.lm2:11397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11397)
+Источник: [zip.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-153) · [LMX adapter: archive.lm2:11396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11396)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1854,21 +1854,21 @@ include: "../bindings/extensions/xlsxio_minizip.lm2"
 MinizipEntry:
     return: int
     run:
-        writer :archive.minizip\zipFile archive.zipOpen("value.zip", MinizipNative.APPEND_STATUS_CREATE())
+        writer :archive.minizip\zipFile archive.zipOpen("value.zip", xlsxio_minizip.APPEND_STATUS_CREATE())
         text :[3]char
-        Standard\memset(@text[0], 0, 3)
-        Standard\assert(writer != 0)
-        Standard\assert(archive.zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative.Z_DEFLATED(), 6) = MinizipNative.ZIP_OK())
-        Standard\assert(archive.zipWriteInFileInZip(writer, "42", 2) = MinizipNative.ZIP_OK())
-        Standard\assert(archive.zipCloseFileInZip(writer) = MinizipNative.ZIP_OK() && archive.zipClose(writer, 0) = MinizipNative.ZIP_OK())
+        standard.memset(@text[0], 0, 3)
+        standard.assert(writer != 0)
+        standard.assert(archive.zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, xlsxio_minizip.Z_DEFLATED(), 6) = xlsxio_minizip.ZIP_OK())
+        standard.assert(archive.zipWriteInFileInZip(writer, "42", 2) = xlsxio_minizip.ZIP_OK())
+        standard.assert(archive.zipCloseFileInZip(writer) = xlsxio_minizip.ZIP_OK() && archive.zipClose(writer, 0) = xlsxio_minizip.ZIP_OK())
         reader :archive.minizip\unzFile archive.unzOpen("value.zip")
-        Standard\assert(reader != 0)
-        Standard\assert(archive.unzLocateFile(reader, "value.txt", 1) = MinizipNative.UNZ_OK() && archive.unzOpenCurrentFile(reader) = MinizipNative.UNZ_OK())
-        Standard\assert(archive.unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
-        Standard\assert(archive.unzReadCurrentFile(reader, @text[2], 1) = 0)
-        Standard\assert(archive.unzCloseCurrentFile(reader) = MinizipNative.UNZ_OK() && archive.unzClose(reader) = MinizipNative.UNZ_OK())
-        Standard\assert(Standard\remove("value.zip") = 0)
-        Standard\puts("MiniZip value.txt: 42; checksum valid")
+        standard.assert(reader != 0)
+        standard.assert(archive.unzLocateFile(reader, "value.txt", 1) = xlsxio_minizip.UNZ_OK() && archive.unzOpenCurrentFile(reader) = xlsxio_minizip.UNZ_OK())
+        standard.assert(archive.unzReadCurrentFile(reader, @text[0], 2) = 2 && standard.strcmp(@text[0], "42") = 0)
+        standard.assert(archive.unzReadCurrentFile(reader, @text[2], 1) = 0)
+        standard.assert(archive.unzCloseCurrentFile(reader) = xlsxio_minizip.UNZ_OK() && archive.unzClose(reader) = xlsxio_minizip.UNZ_OK())
+        standard.assert(standard.remove("value.zip") = 0)
+        standard.puts("MiniZip value.txt: 42; checksum valid")
         return: 0
 ```
 
@@ -1906,7 +1906,7 @@ extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip2`](../archive.lm2#L11320):**
+**Форма вызова [`zipOpenNewFileInZip2`](../archive.lm2#L11319):**
 
 ```lm2
 archive.minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
@@ -1923,7 +1923,7 @@ archive.minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input
 
 **Реализация C:** [zip.c:1542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1542)
 
-Источник: [zip.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-176) · [LMX adapter: archive.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11293) · [zip.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-198) · [LMX adapter: archive.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11293)
+Источник: [zip.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-176) · [LMX adapter: archive.lm2:11292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11292) · [zip.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-198) · [LMX adapter: archive.lm2:11292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11292)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -1956,7 +1956,7 @@ extern int ZEXPORT zipOpenNewFileInZip2_64 ( zipFile file , const char * filenam
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip2_64`](../archive.lm2#L11288):**
+**Форма вызова [`zipOpenNewFileInZip2_64`](../archive.lm2#L11287):**
 
 ```lm2
 archive.minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
@@ -1964,7 +1964,7 @@ archive.minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi in
 
 **Реализация C:** [zip.c:1554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1554)
 
-Источник: [zip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-211) · [LMX adapter: archive.lm2:11263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11263)
+Источник: [zip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-211) · [LMX adapter: archive.lm2:11262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11262)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -2003,7 +2003,7 @@ extern int ZEXPORT zipOpenNewFileInZip3 ( zipFile file , const char * filename ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip3`](../archive.lm2#L11219):**
+**Форма вызова [`zipOpenNewFileInZip3`](../archive.lm2#L11218):**
 
 ```lm2
 archive.minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
@@ -2011,7 +2011,7 @@ archive.minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input
 
 **Реализация C:** [zip.c:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1514)
 
-Источник: [zip.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-223) · [LMX adapter: archive.lm2:11186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11186) · [zip.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-227) · [LMX adapter: archive.lm2:11186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11186)
+Источник: [zip.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-223) · [LMX adapter: archive.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11185) · [zip.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-227) · [LMX adapter: archive.lm2:11185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11185)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -2049,7 +2049,7 @@ extern int ZEXPORT zipOpenNewFileInZip3_64 ( zipFile file , const char * filenam
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip3_64`](../archive.lm2#L11459):**
+**Форма вызова [`zipOpenNewFileInZip3_64`](../archive.lm2#L11458):**
 
 ```lm2
 archive.minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
@@ -2057,7 +2057,7 @@ archive.minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi in
 
 **Реализация C:** [zip.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1528)
 
-Источник: [zip.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-244) · [LMX adapter: archive.lm2:11424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11424)
+Источник: [zip.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-244) · [LMX adapter: archive.lm2:11423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11423)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -2098,7 +2098,7 @@ extern int ZEXPORT zipOpenNewFileInZip4 ( zipFile file , const char * filename ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip4`](../archive.lm2#L11258):**
+**Форма вызова [`zipOpenNewFileInZip4`](../archive.lm2#L11257):**
 
 ```lm2
 archive.minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
@@ -2106,7 +2106,7 @@ archive.minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input
 
 **Реализация C:** [zip.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1499)
 
-Источник: [zip.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-262) · [LMX adapter: archive.lm2:11224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11224) · [zip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-269) · [LMX adapter: archive.lm2:11224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11224)
+Источник: [zip.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-262) · [LMX adapter: archive.lm2:11223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11223) · [zip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-269) · [LMX adapter: archive.lm2:11223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11223)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -2148,7 +2148,7 @@ extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filenam
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip4_64`](../archive.lm2#L11392):**
+**Форма вызова [`zipOpenNewFileInZip4_64`](../archive.lm2#L11391):**
 
 ```lm2
 archive.minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
@@ -2163,7 +2163,7 @@ archive.minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi in
 
 **Реализация C:** [zip.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1275)
 
-Источник: [zip.c:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1267) · [zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-289) · [LMX adapter: archive.lm2:11353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11353)
+Источник: [zip.c:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1267) · [zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-289) · [LMX adapter: archive.lm2:11352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11352)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -2195,7 +2195,7 @@ extern int ZEXPORT zipOpenNewFileInZip64 ( zipFile file , const char * filename 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip64`](../archive.lm2#L11348):**
+**Форма вызова [`zipOpenNewFileInZip64`](../archive.lm2#L11347):**
 
 ```lm2
 archive.minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
@@ -2203,7 +2203,7 @@ archive.minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi inpu
 
 **Реализация C:** [zip.c:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1566)
 
-Источник: [zip.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-164) · [LMX adapter: archive.lm2:11324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11324)
+Источник: [zip.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-164) · [LMX adapter: archive.lm2:11323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11323)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -2229,7 +2229,7 @@ extern int ZEXPORT zipRemoveExtraInfoBlock ( char * pData , int * dataLen , shor
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipRemoveExtraInfoBlock`](../archive.lm2#L10818):**
+**Форма вызова [`zipRemoveExtraInfoBlock`](../archive.lm2#L10817):**
 
 ```lm2
 archive.minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
@@ -2237,7 +2237,7 @@ archive.minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
 
 **Реализация C:** [zip.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-2177)
 
-Источник: [zip.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-349) · [LMX adapter: archive.lm2:10808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10808) · [zip.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-354) · [LMX adapter: archive.lm2:10808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10808)
+Источник: [zip.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-349) · [LMX adapter: archive.lm2:10807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10807) · [zip.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-354) · [LMX adapter: archive.lm2:10807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10807)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)
 
@@ -2263,7 +2263,7 @@ extern int ZEXPORT zipWriteInFileInZip ( zipFile file , const void * buf , unsig
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipWriteInFileInZip`](../archive.lm2#L11475):**
+**Форма вызова [`zipWriteInFileInZip`](../archive.lm2#L11474):**
 
 ```lm2
 archive.minizip\zipWriteInFileInZip(input_file input_buf input_len)
@@ -2271,6 +2271,6 @@ archive.minizip\zipWriteInFileInZip(input_file input_buf input_len)
 
 **Реализация C:** [zip.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1628)
 
-Источник: [zip.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-308) · [LMX adapter: archive.lm2:11464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11464) · [zip.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-315) · [LMX adapter: archive.lm2:11464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11464)
+Источник: [zip.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-308) · [LMX adapter: archive.lm2:11463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11463) · [zip.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-315) · [LMX adapter: archive.lm2:11463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11463)
 
 [По теме: Как archive объединяет файлы и возвращает их при extraction](../../../../html/read.html?doc=html/reading/archives.ru.md&lang=ru)

@@ -59,7 +59,7 @@ int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout
 
 **Native result:** `int`.
 
-**Call shape [`lsoda`](../math.lm2#L36409):**
+**Call shape [`lsoda`](../math.lm2#L36408):**
 
 ```lm2
 math.ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
@@ -79,7 +79,7 @@ Check the status before reading the updated value. Status 2 makes the next sampl
 
 **C implementation:** [lsoda.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-493)
 
-Source: [lsoda.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-490) · [lsoda.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-39) · [LMX adapter: math.lm2:36396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36396)
+Source: [lsoda.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-490) · [lsoda.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-39) · [LMX adapter: math.lm2:36395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36395)
 
 [Explore: How numerical solvers follow a system from its rate of change](../../../../html/read.html?doc=html/reading/differential-equations.en.md&lang=en)
 
@@ -97,25 +97,25 @@ ExponentialDecay:
     run:
         context :math.ode\liblsoda\struct_lsoda_context_t
         options :math.ode\liblsoda\struct_lsoda_opt_t
-        Standard\memset(@context 0 sizeof(context))
-        Standard\memset(@options 0 sizeof(options))
+        standard.memset(@context 0 sizeof(context))
+        standard.memset(@options 0 sizeof(options))
         [1]double:
             rtol := [1e-9]
             atol := [1e-11]
             state := [1]
         time :double 0
-        context\function := LsodaNative.decayDerivative()
+        context\function := science_extra_liblsoda.decayDerivative()
         context\neq := 1
         context\state := 1
         options\itask := 1
         options\rtol := @rtol[0]
         options\atol := @atol[0]
-        Standard\assert(math.ode\lsoda_prepare(@context @options))
-        Standard\assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
-        Standard\assert(context\state = 2 && time = 2)
-        Standard\assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
+        standard.assert(math.ode\lsoda_prepare(@context @options))
+        standard.assert(math.ode\lsoda(@context @state[0] @time 2) = 2)
+        standard.assert(context\state = 2 && time = 2)
+        standard.assert(math.fabs(state[0] - math.exp(-2.0)) < 2e-9)
         math.ode\lsoda_free(@context)
-        Standard\puts("y(2) = exp(-2) within 2e-9")
+        standard.puts("y(2) = exp(-2) within 2e-9")
         return: 0
 ```
 
@@ -189,7 +189,7 @@ void lsoda_free ( struct lsoda_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`lsoda_free`](../math.lm2#L36436):**
+**Call shape [`lsoda_free`](../math.lm2#L36435):**
 
 ```lm2
 math.ode\liblsoda\lsoda_free(input_ctx)
@@ -210,7 +210,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [lsoda.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-467)
 
-Source: [lsoda.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-463) · [lsoda.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-40) · [LMX adapter: math.lm2:36429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36429)
+Source: [lsoda.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-463) · [lsoda.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-40) · [LMX adapter: math.lm2:36428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36428)
 
 [Explore: How numerical solvers follow a system from its rate of change](../../../../html/read.html?doc=html/reading/differential-equations.en.md&lang=en)
 
@@ -230,7 +230,7 @@ void lsoda_free_opt ( struct lsoda_opt_t * opt )
 
 **Native result:** `void`.
 
-**Call shape [`lsoda_free_opt`](../math.lm2#L36453):**
+**Call shape [`lsoda_free_opt`](../math.lm2#L36452):**
 
 ```lm2
 math.ode\liblsoda\lsoda_free_opt(input_opt)
@@ -238,7 +238,7 @@ math.ode\liblsoda\lsoda_free_opt(input_opt)
 
 **C implementation:** [lsoda.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-895)
 
-Source: [lsoda.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-41) · [LMX adapter: math.lm2:36448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36448)
+Source: [lsoda.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-41) · [LMX adapter: math.lm2:36447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36447)
 
 [Explore: How numerical solvers follow a system from its rate of change](../../../../html/read.html?doc=html/reading/differential-equations.en.md&lang=en)
 
@@ -263,7 +263,7 @@ int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
 
 **Native result:** `int`.
 
-**Call shape [`lsoda_prepare`](../math.lm2#L36424):**
+**Call shape [`lsoda_prepare`](../math.lm2#L36423):**
 
 ```lm2
 math.ode\liblsoda\lsoda_prepare(input_ctx input_opt)
@@ -291,7 +291,7 @@ with lsoda.
 
 **C implementation:** [lsoda.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-436)
 
-Source: [lsoda.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-427) · [lsoda.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-37) · [LMX adapter: math.lm2:36414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36414)
+Source: [lsoda.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-427) · [lsoda.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-37) · [LMX adapter: math.lm2:36413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36413)
 
 [Explore: How numerical solvers follow a system from its rate of change](../../../../html/read.html?doc=html/reading/differential-equations.en.md&lang=en)
 
@@ -313,7 +313,7 @@ void lsoda_reset ( struct lsoda_context_t * ctx )
 
 **Native result:** `void`.
 
-**Call shape [`lsoda_reset`](../math.lm2#L36443):**
+**Call shape [`lsoda_reset`](../math.lm2#L36442):**
 
 ```lm2
 math.ode\liblsoda\lsoda_reset(input_ctx)
@@ -329,6 +329,6 @@ this function merely resets all internal variables to their default value.
 
 **C implementation:** [lsoda.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-457)
 
-Source: [lsoda.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-450) · [lsoda.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-38) · [LMX adapter: math.lm2:36429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36429)
+Source: [lsoda.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-450) · [lsoda.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-38) · [LMX adapter: math.lm2:36428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36428)
 
 [Explore: How numerical solvers follow a system from its rate of change](../../../../html/read.html?doc=html/reading/differential-equations.en.md&lang=en)

@@ -1,7 +1,7 @@
 # nnabla_c_runtime:nnabla_c_runtime — NNabla C Runtime
 
 [Исходная опись](../bindings/source/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
-[LMX-тела](../bindings/ml.lm2#L1944) ·
+[LMX-тела](../bindings/ml.lm2#L1943) ·
 [Нативные объявления](../bindings/native/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
 [Справка методов](../bindings/help/nnabla_c_runtime_nnabla_c_runtime.md) ·
 [Планы генерации](../bindings/source/plans/nnabla_c_runtime_nnabla_c_runtime.lmx)
@@ -17,7 +17,7 @@ level **45**, а включённые в тот же commit generated headers о
 регенерации и проверки соответствующего native API. Лицензия — Apache-2.0;
 upstream LICENSE и NOTICE сохранены рядом с исходниками.
 
-CMake-target **`LMX::nnabla_c_runtime`**, смысловой пакет **`ml\nnabla`**.
+CMake-target **`LMX::nnabla_c_runtime`**, смысловой пакет **`ml.nnabla`**.
 Публичные заголовки — `nnablart/runtime.h`, `nnablart/functions.h`,
 `nnablart/network.h`, `nnablart/config.h` и `lmx_nnabla_nnb.h`.
 Исходные заголовки сохраняют upstream-декларации; generated build view
@@ -53,13 +53,13 @@ CMake-target **`LMX::nnabla_c_runtime`**, смысловой пакет **`ml\nn
 
 Для каждого допущенного API сохраняются точная C-сигнатура, все аргументы,
 возвращаемый тип, исходная позиция и выбранное ABI-имя. Группированные методы
-в `ml\nnabla\nnabla_c_runtime` используют общий DATA одинаковых полных
+в `ml.nnabla\nnabla_c_runtime` используют общий DATA одинаковых полных
 объявлений. Их CODE передаёт нативные значения непосредственно конкретным
 `c.*`. Например, `rt_nnb_version` вызывает `c.lmx_nnabla_rt_nnb_version`;
 у этой операции нет аргументов. В CODE её вызов записывается так:
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+ml.nnabla\nnabla_c_runtime\rt_nnb_version()
 ```
 
 Нативные объявления и необходимые заголовки находятся в `bindings/native/`.
@@ -124,7 +124,7 @@ LMX и сохранность прежних компонентных файло
 она не обещает изоляцию исполнения произвольной недоверенной модели.
 Операторные shapes и параметры остаются обязанностью производителя модели
 и конкретного адаптера. Договор находится в самом
-[lmx_nnabla_nnb.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Finclude%2Flmx_nnabla_nnb.h&lang=ru&ref=main#line-26) ([Адаптер LMX: ml.lm2:1988](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru&ref=main#line-1988)).
+[lmx_nnabla_nnb.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Finclude%2Flmx_nnabla_nnb.h&lang=ru&ref=main#line-26) ([Адаптер LMX: ml.lm2:1987](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru&ref=main#line-1987)).
 
 Прикладные обёртки могут использовать общие модели `Buffer`, `Tensor`,
 `Resource` и `Callback`. [NNablaData](../types/nnabla_models.lmx) содержит

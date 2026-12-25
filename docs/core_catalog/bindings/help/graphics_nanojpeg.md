@@ -55,7 +55,7 @@ nj_result_t njDecode ( const void * jpeg , const int size )
 
 **Result:** The error code in case of failure, or NJ_OK (zero) on success.
 
-**Call shape [`njDecode`](../image.lm2#L70026):**
+**Call shape [`njDecode`](../image.lm2#L70025):**
 
 ```lm2
 image.nanojpeg\njDecode(input_jpeg input_size)
@@ -83,7 +83,7 @@ void njDone ( void )
 
 **Native result:** `void`.
 
-**Call shape [`njDone`](../image.lm2#L70079):**
+**Call shape [`njDone`](../image.lm2#L70078):**
 
 ```lm2
 image.nanojpeg\njDone()
@@ -113,7 +113,7 @@ int njGetHeight ( void )
 
 **Native result:** `int`.
 
-**Call shape [`njGetHeight`](../image.lm2#L70037):**
+**Call shape [`njGetHeight`](../image.lm2#L70036):**
 
 ```lm2
 image.nanojpeg\njGetHeight()
@@ -154,7 +154,7 @@ unsigned char * njGetImage ( void )
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`njGetImage`](../image.lm2#L70070):**
+**Call shape [`njGetImage`](../image.lm2#L70069):**
 
 ```lm2
 image.nanojpeg\njGetImage()
@@ -184,7 +184,7 @@ int njGetImageSize ( void )
 
 **Native result:** `int`.
 
-**Call shape [`njGetImageSize`](../image.lm2#L70044):**
+**Call shape [`njGetImageSize`](../image.lm2#L70043):**
 
 ```lm2
 image.nanojpeg\njGetImageSize()
@@ -214,7 +214,7 @@ int njGetWidth ( void )
 
 **Native result:** `int`.
 
-**Call shape [`njGetWidth`](../image.lm2#L70051):**
+**Call shape [`njGetWidth`](../image.lm2#L70050):**
 
 ```lm2
 image.nanojpeg\njGetWidth()
@@ -242,7 +242,7 @@ void njInit ( void )
 
 **Native result:** `void`.
 
-**Call shape [`njInit`](../image.lm2#L70086):**
+**Call shape [`njInit`](../image.lm2#L70085):**
 
 ```lm2
 image.nanojpeg\njInit()
@@ -269,17 +269,17 @@ MoreSystemsJpegGray:
     return: int
     run:
         image.nanojpeg\njInit()
-        Standard\assert(image.nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative.NJ_OK())
-        Standard\assert(image.nanojpeg\njGetWidth() = 8 && image.nanojpeg\njGetHeight() = 8 && image.nanojpeg\njIsColor() = 0)
-        Standard\assert(image.nanojpeg\njGetImageSize() = 64)
+        standard.assert(image.nanojpeg\njDecode(@(more_systems_media.SystemsFixtures\jpeg[0]) length(more_systems_media.SystemsFixtures\jpeg)) = graphics_nanojpeg.NJ_OK())
+        standard.assert(image.nanojpeg\njGetWidth() = 8 && image.nanojpeg\njGetHeight() = 8 && image.nanojpeg\njIsColor() = 0)
+        standard.assert(image.nanojpeg\njGetImageSize() = 64)
         pixels :@uchar image.nanojpeg\njGetImage()
-        Standard\assert(pixels != 0)
+        standard.assert(pixels != 0)
         i :int 0
         while: i < 64
-            Standard\assert(pixels[i] = 128)
+            standard.assert(pixels[i] = 128)
             i += 1
         image.nanojpeg\njDone()
-        Standard\puts("JPEG: 8x8 grey, all pixels = 128")
+        standard.puts("JPEG: 8x8 grey, all pixels = 128")
         return: 0
 ```
 
@@ -305,7 +305,7 @@ int njIsColor ( void )
 
 **Native result:** `int`.
 
-**Call shape [`njIsColor`](../image.lm2#L70058):**
+**Call shape [`njIsColor`](../image.lm2#L70057):**
 
 ```lm2
 image.nanojpeg\njIsColor()

@@ -10,8 +10,8 @@ Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_sokol.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L54036) | Application windows, input, graphics and resource loading. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2585) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_sokol.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L54035) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2584) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-buffers"></a>
 ## Buffers and data transfer
@@ -39,14 +39,14 @@ Triangle:
 | `offset`, `length`, `size` | Buffer offset and range length in bytes. offsets/sizes arrays specify one range per bound buffer. |
 | `access`, `address`, `index`, `pname`, `n`, `user_data` | Access mode, address/binding index, selected property or object count. user_data is forwarded to the allocator. |
 
-- [`image.gpu\CreateGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L44116)
+- [`image.gpu\CreateGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L44115)
 
   Creates a buffer object to be used in graphics or compute workflows.
 
   **Result:** a buffer object on success, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L44116):**
+  **Call shape [`SDL_CreateGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L44115):**
 
   ```lm2
   image.gpu\sdl\CreateGPUBuffer(input_device input_createinfo)
@@ -107,7 +107,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1378)
 
-  Source: [SDL_gpu.h:2854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-2854) · [LMX adapter: image.lm2:44107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44107) · [SDL_gpu.h:2898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-2898) · [LMX adapter: image.lm2:44107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44107)
+  Source: [SDL_gpu.h:2854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-2854) · [LMX adapter: image.lm2:44106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44106) · [SDL_gpu.h:2898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-2898) · [LMX adapter: image.lm2:44106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_77f84acf5b8ac998).
 
@@ -115,14 +115,14 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\CreateGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L44203)
+- [`image.gpu\CreateGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L44202)
 
   Creates a transfer buffer to be used when uploading to or downloading from graphics resources.
 
   **Result:** a transfer buffer on success, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L44203):**
+  **Call shape [`SDL_CreateGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L44202):**
 
   ```lm2
   image.gpu\sdl\CreateGPUTransferBuffer(input_device input_createinfo)
@@ -152,7 +152,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1404)
 
-  Source: [SDL_gpu.h:2904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-2904) · [LMX adapter: image.lm2:44193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44193) · [SDL_gpu.h:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-2931) · [LMX adapter: image.lm2:44193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44193)
+  Source: [SDL_gpu.h:2904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-2904) · [LMX adapter: image.lm2:44192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44192) · [SDL_gpu.h:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-2931) · [LMX adapter: image.lm2:44192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44192)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7524ffa2678a9fe6).
 
@@ -160,11 +160,11 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\ReleaseGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43844)
+- [`image.gpu\ReleaseGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43843)
 
   Frees the given buffer as soon as it is safe to do so.
 
-  **Call shape [`SDL_ReleaseGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43844):**
+  **Call shape [`SDL_ReleaseGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43843):**
 
   ```lm2
   image.gpu\sdl\ReleaseGPUBuffer(input_device input_buffer)
@@ -181,7 +181,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1567)
 
-  Source: [SDL_gpu.h:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3081) · [LMX adapter: image.lm2:43837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43837) · [SDL_gpu.h:3091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3091) · [LMX adapter: image.lm2:43837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43837)
+  Source: [SDL_gpu.h:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3081) · [LMX adapter: image.lm2:43836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43836) · [SDL_gpu.h:3091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3091) · [LMX adapter: image.lm2:43836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43836)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_441c7d3d762a7fae).
 
@@ -189,11 +189,11 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\ReleaseGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43969)
+- [`image.gpu\ReleaseGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43968)
 
   Frees the given transfer buffer as soon as it is safe to do so.
 
-  **Call shape [`SDL_ReleaseGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43969):**
+  **Call shape [`SDL_ReleaseGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43968):**
 
   ```lm2
   image.gpu\sdl\ReleaseGPUTransferBuffer(input_device input_transfer_buffer)
@@ -210,7 +210,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1582)
 
-  Source: [SDL_gpu.h:3095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3095) · [LMX adapter: image.lm2:43962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43962) · [SDL_gpu.h:3105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3105) · [LMX adapter: image.lm2:43962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43962)
+  Source: [SDL_gpu.h:3095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3095) · [LMX adapter: image.lm2:43961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43961) · [SDL_gpu.h:3105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3105) · [LMX adapter: image.lm2:43961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e55c8bd157e88948).
 
@@ -218,15 +218,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBufferRangeNV`](../../docs/core_catalog/bindings/image.lm2#L23455)
+- [`image.gpu\glBindBufferRangeNV`](../../docs/core_catalog/bindings/image.lm2#L23454)
 
-  **Call shape [`glBindBufferRangeNV`](../../docs/core_catalog/bindings/image.lm2#L23455):**
+  **Call shape [`glBindBufferRangeNV`](../../docs/core_catalog/bindings/image.lm2#L23454):**
 
   ```lm2
   image.gpu\sdl\glBindBufferRangeNV(input_target input_index input_buffer input_offset input_size)
   ```
 
-  Source: [SDL_opengl_glext.h:11731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11731) · [LMX adapter: image.lm2:23419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23419) · [glBindBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferRange.xml)
+  Source: [SDL_opengl_glext.h:11731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11731) · [LMX adapter: image.lm2:23418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23418) · [glBindBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferRange.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b853f83725136947).
 
@@ -234,15 +234,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferAddressRangeNV`](../../docs/core_catalog/bindings/image.lm2#L23374)
+- [`image.gpu\glBufferAddressRangeNV`](../../docs/core_catalog/bindings/image.lm2#L23373)
 
-  **Call shape [`glBufferAddressRangeNV`](../../docs/core_catalog/bindings/image.lm2#L23374):**
+  **Call shape [`glBufferAddressRangeNV`](../../docs/core_catalog/bindings/image.lm2#L23373):**
 
   ```lm2
   image.gpu\sdl\glBufferAddressRangeNV(input_pname input_index input_address input_length)
   ```
 
-  Source: [SDL_opengl_glext.h:11917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11917) · [LMX adapter: image.lm2:23363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23363) · [gl.xml:8292](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8292)
+  Source: [SDL_opengl_glext.h:11917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11917) · [LMX adapter: image.lm2:23362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23362) · [gl.xml:8292](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8292)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e0951551e1db50a).
 
@@ -250,15 +250,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glCreateBuffers`](../../docs/core_catalog/bindings/image.lm2#L28853)
+- [`image.gpu\glCreateBuffers`](../../docs/core_catalog/bindings/image.lm2#L28852)
 
-  **Call shape [`glCreateBuffers`](../../docs/core_catalog/bindings/image.lm2#L28853):**
+  **Call shape [`glCreateBuffers`](../../docs/core_catalog/bindings/image.lm2#L28852):**
 
   ```lm2
   image.gpu\sdl\glCreateBuffers(input_n input_buffers)
   ```
 
-  Source: [SDL_opengl_glext.h:3024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3024) · [LMX adapter: image.lm2:28846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28846) · [glCreateBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateBuffers.xml)
+  Source: [SDL_opengl_glext.h:3024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3024) · [LMX adapter: image.lm2:28845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28845) · [glCreateBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateBuffers.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36ab071606b6ef69).
 
@@ -266,15 +266,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glCreateMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L28979)
+- [`image.gpu\glCreateMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L28978)
 
-  **Call shape [`glCreateMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L28979):**
+  **Call shape [`glCreateMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L28978):**
 
   ```lm2
   image.gpu\sdl\glCreateMemoryObjectsEXT(input_n input_memoryObjects)
   ```
 
-  Source: [SDL_opengl_glext.h:8078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8078) · [LMX adapter: image.lm2:28972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28972) · [gl.xml:10450](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10450)
+  Source: [SDL_opengl_glext.h:8078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8078) · [LMX adapter: image.lm2:28971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28971) · [gl.xml:10450](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10450)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_952bb512db8b7c97).
 
@@ -282,15 +282,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glDeleteBuffers`](../../docs/core_catalog/bindings/image.lm2#L29321)
+- [`image.gpu\glDeleteBuffers`](../../docs/core_catalog/bindings/image.lm2#L29320)
 
-  **Call shape [`glDeleteBuffers`](../../docs/core_catalog/bindings/image.lm2#L29321):**
+  **Call shape [`glDeleteBuffers`](../../docs/core_catalog/bindings/image.lm2#L29320):**
 
   ```lm2
   image.gpu\sdl\glDeleteBuffers(input_n input_buffers)
   ```
 
-  Source: [SDL_opengl_glext.h:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-846) · [LMX adapter: image.lm2:29314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29314) · [glDeleteBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteBuffers.xml)
+  Source: [SDL_opengl_glext.h:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-846) · [LMX adapter: image.lm2:29313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29313) · [glDeleteBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteBuffers.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cfd063f17ffe8780).
 
@@ -298,15 +298,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glDeleteBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L29327)
+- [`image.gpu\glDeleteBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L29326)
 
-  **Call shape [`glDeleteBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L29327):**
+  **Call shape [`glDeleteBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L29326):**
 
   ```lm2
   image.gpu\sdl\glDeleteBuffersARB(input_n input_buffers)
   ```
 
-  Source: [SDL_opengl_glext.h:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5041) · [LMX adapter: image.lm2:29314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29314) · [glDeleteBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteBuffers.xml)
+  Source: [SDL_opengl_glext.h:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5041) · [LMX adapter: image.lm2:29313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29313) · [glDeleteBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteBuffers.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d5d87dc15c1abff).
 
@@ -314,15 +314,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glDeleteMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L29429)
+- [`image.gpu\glDeleteMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L29428)
 
-  **Call shape [`glDeleteMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L29429):**
+  **Call shape [`glDeleteMemoryObjectsEXT`](../../docs/core_catalog/bindings/image.lm2#L29428):**
 
   ```lm2
   image.gpu\sdl\glDeleteMemoryObjectsEXT(input_n input_memoryObjects)
   ```
 
-  Source: [SDL_opengl_glext.h:8076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8076) · [LMX adapter: image.lm2:29422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29422) · [gl.xml:10770](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10770)
+  Source: [SDL_opengl_glext.h:8076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8076) · [LMX adapter: image.lm2:29421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29421) · [gl.xml:10770](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10770)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f870c951cb9b3fa5).
 
@@ -330,15 +330,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGenBuffers`](../../docs/core_catalog/bindings/image.lm2#L28859)
+- [`image.gpu\glGenBuffers`](../../docs/core_catalog/bindings/image.lm2#L28858)
 
-  **Call shape [`glGenBuffers`](../../docs/core_catalog/bindings/image.lm2#L28859):**
+  **Call shape [`glGenBuffers`](../../docs/core_catalog/bindings/image.lm2#L28858):**
 
   ```lm2
   image.gpu\sdl\glGenBuffers(input_n input_buffers)
   ```
 
-  Source: [SDL_opengl_glext.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-847) · [LMX adapter: image.lm2:28846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28846) · [glGenBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenBuffers.xml)
+  Source: [SDL_opengl_glext.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-847) · [LMX adapter: image.lm2:28845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28845) · [glGenBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenBuffers.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0f83c21b55219e16).
 
@@ -346,15 +346,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGenBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L28865)
+- [`image.gpu\glGenBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L28864)
 
-  **Call shape [`glGenBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L28865):**
+  **Call shape [`glGenBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L28864):**
 
   ```lm2
   image.gpu\sdl\glGenBuffersARB(input_n input_buffers)
   ```
 
-  Source: [SDL_opengl_glext.h:5042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5042) · [LMX adapter: image.lm2:28846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28846) · [glGenBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenBuffers.xml)
+  Source: [SDL_opengl_glext.h:5042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5042) · [LMX adapter: image.lm2:28845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28845) · [glGenBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenBuffers.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1dac2d27ef04b511).
 
@@ -362,15 +362,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMakeBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6243)
+- [`image.gpu\glMakeBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6242)
 
-  **Call shape [`glMakeBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6243):**
+  **Call shape [`glMakeBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6242):**
 
   ```lm2
   image.gpu\sdl\glMakeBufferNonResidentNV(input_target)
   ```
 
-  Source: [SDL_opengl_glext.h:11393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11393) · [LMX adapter: image.lm2:6202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6202)
+  Source: [SDL_opengl_glext.h:11393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11393) · [LMX adapter: image.lm2:6201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17827773d5770bbe).
 
@@ -378,15 +378,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMakeBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6088)
+- [`image.gpu\glMakeBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6087)
 
-  **Call shape [`glMakeBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6088):**
+  **Call shape [`glMakeBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6087):**
 
   ```lm2
   image.gpu\sdl\glMakeBufferResidentNV(input_target input_access)
   ```
 
-  Source: [SDL_opengl_glext.h:11392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11392) · [LMX adapter: image.lm2:6082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6082) · [gl.xml:17419](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17419)
+  Source: [SDL_opengl_glext.h:11392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11392) · [LMX adapter: image.lm2:6081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6081) · [gl.xml:17419](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8922f18610d19ab0).
 
@@ -394,15 +394,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMakeNamedBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8768)
+- [`image.gpu\glMakeNamedBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8767)
 
-  **Call shape [`glMakeNamedBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8768):**
+  **Call shape [`glMakeNamedBufferNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8767):**
 
   ```lm2
   image.gpu\sdl\glMakeNamedBufferNonResidentNV(input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:11396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11396) · [LMX adapter: image.lm2:8753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8753) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:11396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11396) · [LMX adapter: image.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8752) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe47f3f47089a124).
 
@@ -410,15 +410,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMakeNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L30442)
+- [`image.gpu\glMakeNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L30441)
 
-  **Call shape [`glMakeNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L30442):**
+  **Call shape [`glMakeNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L30441):**
 
   ```lm2
   image.gpu\sdl\glMakeNamedBufferResidentNV(input_buffer input_access)
   ```
 
-  Source: [SDL_opengl_glext.h:11395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11395) · [LMX adapter: image.lm2:30435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30435) · [gl.xml:17446](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17446)
+  Source: [SDL_opengl_glext.h:11395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11395) · [LMX adapter: image.lm2:30434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30434) · [gl.xml:17446](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17446)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a18e5c6a159a947).
 
@@ -426,19 +426,19 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_alloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L56043)
+- [`image.gpu\sg_alloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L56042)
 
   separate resource allocation and initialization (for async setup)
 
-  **Call shape [`sg_alloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L56043):**
+  **Call shape [`sg_alloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L56042):**
 
   ```lm2
   image.gpu\sokol\sg_alloc_buffer()
   ```
 
-  **Implementation in header:** [sokol_gfx.h:28915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28915) · [LMX adapter: image.lm2:56037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56037)
+  **Implementation in header:** [sokol_gfx.h:28915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28915) · [LMX adapter: image.lm2:56036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56036)
 
-  Source: [sokol_gfx.h:6390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6390) · [LMX adapter: image.lm2:56037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56037) · [sokol_gfx.h:6391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6391) · [LMX adapter: image.lm2:56037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56037)
+  Source: [sokol_gfx.h:6390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6390) · [LMX adapter: image.lm2:56036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56036) · [sokol_gfx.h:6391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6391) · [LMX adapter: image.lm2:56036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56036)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_09738acafa7e4d1a).
 
@@ -446,17 +446,17 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_dealloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L57148)
+- [`image.gpu\sg_dealloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L57147)
 
-  **Call shape [`sg_dealloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L57148):**
+  **Call shape [`sg_dealloc_buffer`](../../docs/core_catalog/bindings/image.lm2#L57147):**
 
   ```lm2
   image.gpu\sokol\sg_dealloc_buffer(input_buf)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:28957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28957) · [LMX adapter: image.lm2:57144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
+  **Implementation in header:** [sokol_gfx.h:28957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28957) · [LMX adapter: image.lm2:57143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57143)
 
-  Source: [sokol_gfx.h:6397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6397) · [LMX adapter: image.lm2:57144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
+  Source: [sokol_gfx.h:6397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6397) · [LMX adapter: image.lm2:57143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6b449d0d4ab9a9de).
 
@@ -464,17 +464,17 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_destroy_buffer`](../../docs/core_catalog/bindings/image.lm2#L57153)
+- [`image.gpu\sg_destroy_buffer`](../../docs/core_catalog/bindings/image.lm2#L57152)
 
-  **Call shape [`sg_destroy_buffer`](../../docs/core_catalog/bindings/image.lm2#L57153):**
+  **Call shape [`sg_destroy_buffer`](../../docs/core_catalog/bindings/image.lm2#L57152):**
 
   ```lm2
   image.gpu\sokol\sg_destroy_buffer(input_buf)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29425) · [LMX adapter: image.lm2:57144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
+  **Implementation in header:** [sokol_gfx.h:29425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29425) · [LMX adapter: image.lm2:57143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57143)
 
-  Source: [sokol_gfx.h:6303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6303) · [LMX adapter: image.lm2:57144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
+  Source: [sokol_gfx.h:6303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6303) · [LMX adapter: image.lm2:57143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9bd7737b5156b35f).
 
@@ -482,17 +482,17 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_fail_buffer`](../../docs/core_catalog/bindings/image.lm2#L57158)
+- [`image.gpu\sg_fail_buffer`](../../docs/core_catalog/bindings/image.lm2#L57157)
 
-  **Call shape [`sg_fail_buffer`](../../docs/core_catalog/bindings/image.lm2#L57158):**
+  **Call shape [`sg_fail_buffer`](../../docs/core_catalog/bindings/image.lm2#L57157):**
 
   ```lm2
   image.gpu\sokol\sg_fail_buffer(input_buf)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29215) · [LMX adapter: image.lm2:57144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
+  **Implementation in header:** [sokol_gfx.h:29215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29215) · [LMX adapter: image.lm2:57143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57143)
 
-  Source: [sokol_gfx.h:6415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6415) · [LMX adapter: image.lm2:57144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
+  Source: [sokol_gfx.h:6415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6415) · [LMX adapter: image.lm2:57143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d956ef303da6b892).
 
@@ -500,17 +500,17 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_init_buffer`](../../docs/core_catalog/bindings/image.lm2#L55371)
+- [`image.gpu\sg_init_buffer`](../../docs/core_catalog/bindings/image.lm2#L55370)
 
-  **Call shape [`sg_init_buffer`](../../docs/core_catalog/bindings/image.lm2#L55371):**
+  **Call shape [`sg_init_buffer`](../../docs/core_catalog/bindings/image.lm2#L55370):**
 
   ```lm2
   image.gpu\sokol\sg_init_buffer(input_buf input_desc)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29035) · [LMX adapter: image.lm2:55365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55365)
+  **Implementation in header:** [sokol_gfx.h:29035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29035) · [LMX adapter: image.lm2:55364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55364)
 
-  Source: [sokol_gfx.h:6403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6403) · [LMX adapter: image.lm2:55365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55365)
+  Source: [sokol_gfx.h:6403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6403) · [LMX adapter: image.lm2:55364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_7d6d9d0b4b33f8b5).
 
@@ -518,19 +518,19 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_make_buffer`](../../docs/core_catalog/bindings/image.lm2#L56575)
+- [`image.gpu\sg_make_buffer`](../../docs/core_catalog/bindings/image.lm2#L56574)
 
   resource creation and destruction
 
-  **Call shape [`sg_make_buffer`](../../docs/core_catalog/bindings/image.lm2#L56575):**
+  **Call shape [`sg_make_buffer`](../../docs/core_catalog/bindings/image.lm2#L56574):**
 
   ```lm2
   image.gpu\sokol\sg_make_buffer(input_desc)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29335) · [LMX adapter: image.lm2:56569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56569)
+  **Implementation in header:** [sokol_gfx.h:29335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29335) · [LMX adapter: image.lm2:56568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56568)
 
-  Source: [sokol_gfx.h:6296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6296) · [LMX adapter: image.lm2:56569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56569) · [sokol_gfx.h:6297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6297) · [LMX adapter: image.lm2:56569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56569)
+  Source: [sokol_gfx.h:6296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6296) · [LMX adapter: image.lm2:56568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56568) · [sokol_gfx.h:6297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6297) · [LMX adapter: image.lm2:56568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_0c6947c205901ea5).
 
@@ -538,17 +538,17 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_uninit_buffer`](../../docs/core_catalog/bindings/image.lm2#L57168)
+- [`image.gpu\sg_uninit_buffer`](../../docs/core_catalog/bindings/image.lm2#L57167)
 
-  **Call shape [`sg_uninit_buffer`](../../docs/core_catalog/bindings/image.lm2#L57168):**
+  **Call shape [`sg_uninit_buffer`](../../docs/core_catalog/bindings/image.lm2#L57167):**
 
   ```lm2
   image.gpu\sokol\sg_uninit_buffer(input_buf)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29131) · [LMX adapter: image.lm2:57144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
+  **Implementation in header:** [sokol_gfx.h:29131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29131) · [LMX adapter: image.lm2:57143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57143)
 
-  Source: [sokol_gfx.h:6409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6409) · [LMX adapter: image.lm2:57144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
+  Source: [sokol_gfx.h:6409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6409) · [LMX adapter: image.lm2:57143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3242ef4eec8c6ece).
 
@@ -556,17 +556,17 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\smemtrack_alloc`](../../docs/core_catalog/bindings/image.lm2#L55499)
+- [`image.gpu\smemtrack_alloc`](../../docs/core_catalog/bindings/image.lm2#L55498)
 
-  **Call shape [`smemtrack_alloc`](../../docs/core_catalog/bindings/image.lm2#L55499):**
+  **Call shape [`smemtrack_alloc`](../../docs/core_catalog/bindings/image.lm2#L55498):**
 
   ```lm2
   image.gpu\sokol\smemtrack_alloc(input_size input_user_data)
   ```
 
-  **Implementation in header:** [sokol_memtrack.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-136) · [LMX adapter: image.lm2:55492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55492)
+  **Implementation in header:** [sokol_memtrack.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-136) · [LMX adapter: image.lm2:55491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55491)
 
-  Source: [sokol_memtrack.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-99) · [LMX adapter: image.lm2:55492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55492) · [sokol_memtrack.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-99) · [LMX adapter: image.lm2:55492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55492)
+  Source: [sokol_memtrack.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-99) · [LMX adapter: image.lm2:55491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55491) · [sokol_memtrack.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-99) · [LMX adapter: image.lm2:55491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f062eb4c8d5d54b8).
 
@@ -587,14 +587,14 @@ Triangle:
 | `access` | Read/write and mapping-behavior flags. |
 | `cycle` | Permission for SDL to use fresh backing storage if the current storage is still in use by the GPU. |
 
-- [`image.gpu\MapGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43993)
+- [`image.gpu\MapGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43992)
 
   Maps a transfer buffer into application address space.
 
   **Result:** the address of the mapped transfer buffer memory, or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_MapGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43993):**
+  **Call shape [`SDL_MapGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43992):**
 
   ```lm2
   image.gpu\sdl\MapGPUTransferBuffer(input_device input_transfer_buffer input_cycle)
@@ -615,7 +615,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2764)
 
-  Source: [SDL_gpu.c:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2762) · [SDL_gpu.h:3865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3865) · [LMX adapter: image.lm2:43981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43981)
+  Source: [SDL_gpu.c:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2762) · [SDL_gpu.h:3865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3865) · [LMX adapter: image.lm2:43980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43980)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80ed6ac73fcca6ba).
 
@@ -623,11 +623,11 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\UnmapGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43976)
+- [`image.gpu\UnmapGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43975)
 
   Unmaps a previously mapped transfer buffer.
 
-  **Call shape [`SDL_UnmapGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43976):**
+  **Call shape [`SDL_UnmapGPUTransferBuffer`](../../docs/core_catalog/bindings/image.lm2#L43975):**
 
   ```lm2
   image.gpu\sdl\UnmapGPUTransferBuffer(input_device input_transfer_buffer)
@@ -642,7 +642,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:2782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2782)
 
-  Source: [SDL_gpu.h:3885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3885) · [LMX adapter: image.lm2:43962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43962) · [SDL_gpu.h:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3893) · [LMX adapter: image.lm2:43962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43962)
+  Source: [SDL_gpu.h:3885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3885) · [LMX adapter: image.lm2:43961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43961) · [SDL_gpu.h:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3893) · [LMX adapter: image.lm2:43961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa2d55653ef2a3d1).
 
@@ -650,15 +650,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMapBuffer`](../../docs/core_catalog/bindings/image.lm2#L6101)
+- [`image.gpu\glMapBuffer`](../../docs/core_catalog/bindings/image.lm2#L6100)
 
-  **Call shape [`glMapBuffer`](../../docs/core_catalog/bindings/image.lm2#L6101):**
+  **Call shape [`glMapBuffer`](../../docs/core_catalog/bindings/image.lm2#L6100):**
 
   ```lm2
   image.gpu\sdl\glMapBuffer(input_target input_access)
   ```
 
-  Source: [SDL_opengl_glext.h:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-852) · [LMX adapter: image.lm2:6092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6092) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
+  Source: [SDL_opengl_glext.h:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-852) · [LMX adapter: image.lm2:6091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6091) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9bd732a8d901f618).
 
@@ -666,15 +666,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L6110)
+- [`image.gpu\glMapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L6109)
 
-  **Call shape [`glMapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L6110):**
+  **Call shape [`glMapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L6109):**
 
   ```lm2
   image.gpu\sdl\glMapBufferARB(input_target input_access)
   ```
 
-  Source: [SDL_opengl_glext.h:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5047) · [LMX adapter: image.lm2:6092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6092) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
+  Source: [SDL_opengl_glext.h:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5047) · [LMX adapter: image.lm2:6091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6091) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_051b25fea48ed328).
 
@@ -682,15 +682,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L6123)
+- [`image.gpu\glMapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L6122)
 
-  **Call shape [`glMapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L6123):**
+  **Call shape [`glMapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L6122):**
 
   ```lm2
   image.gpu\sdl\glMapBufferOES(input_target input_access)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-427) · [LMX adapter: image.lm2:6114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6114) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
+  Source: [SDL_opengles2_gl2ext.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-427) · [LMX adapter: image.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6113) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fedefc6d5a340c9c).
 
@@ -698,15 +698,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMapBufferRange`](../../docs/core_catalog/bindings/image.lm2#L20385)
+- [`image.gpu\glMapBufferRange`](../../docs/core_catalog/bindings/image.lm2#L20384)
 
-  **Call shape [`glMapBufferRange`](../../docs/core_catalog/bindings/image.lm2#L20385):**
+  **Call shape [`glMapBufferRange`](../../docs/core_catalog/bindings/image.lm2#L20384):**
 
   ```lm2
   image.gpu\sdl\glMapBufferRange(input_target input_offset input_length input_access)
   ```
 
-  Source: [SDL_opengl_glext.h:1580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1580) · [LMX adapter: image.lm2:20372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20372) · [glMapBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBufferRange.xml)
+  Source: [SDL_opengl_glext.h:1580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1580) · [LMX adapter: image.lm2:20371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20371) · [glMapBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBufferRange.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79923a5ab2f8fd8d).
 
@@ -714,15 +714,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMapBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L20402)
+- [`image.gpu\glMapBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L20401)
 
-  **Call shape [`glMapBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L20402):**
+  **Call shape [`glMapBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L20401):**
 
   ```lm2
   image.gpu\sdl\glMapBufferRangeEXT(input_target input_offset input_length input_access)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1531) · [LMX adapter: image.lm2:20389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20389) · [glMapBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBufferRange.xml)
+  Source: [SDL_opengles2_gl2ext.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1531) · [LMX adapter: image.lm2:20388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20388) · [glMapBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBufferRange.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c81b22cf7879f218).
 
@@ -730,15 +730,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L30455)
+- [`image.gpu\glMapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L30454)
 
-  **Call shape [`glMapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L30455):**
+  **Call shape [`glMapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L30454):**
 
   ```lm2
   image.gpu\sdl\glMapNamedBuffer(input_buffer input_access)
   ```
 
-  Source: [SDL_opengl_glext.h:3031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3031) · [LMX adapter: image.lm2:30446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30446) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
+  Source: [SDL_opengl_glext.h:3031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3031) · [LMX adapter: image.lm2:30445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30445) · [glMapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_866cdbb133286881).
 
@@ -746,15 +746,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L30461)
+- [`image.gpu\glMapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L30460)
 
-  **Call shape [`glMapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L30461):**
+  **Call shape [`glMapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L30460):**
 
   ```lm2
   image.gpu\sdl\glMapNamedBufferEXT(input_buffer input_access)
   ```
 
-  Source: [SDL_opengl_glext.h:7459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7459) · [LMX adapter: image.lm2:30446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30446) · [gl.xml:17635](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17635)
+  Source: [SDL_opengl_glext.h:7459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7459) · [LMX adapter: image.lm2:30445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30445) · [gl.xml:17635](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17635)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_84c8ac1de33ff440).
 
@@ -762,15 +762,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMapNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L38452)
+- [`image.gpu\glMapNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L38451)
 
-  **Call shape [`glMapNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L38452):**
+  **Call shape [`glMapNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L38451):**
 
   ```lm2
   image.gpu\sdl\glMapNamedBufferRange(input_buffer input_offset input_length input_access)
   ```
 
-  Source: [SDL_opengl_glext.h:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3032) · [LMX adapter: image.lm2:38440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38440) · [glMapBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBufferRange.xml)
+  Source: [SDL_opengl_glext.h:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3032) · [LMX adapter: image.lm2:38439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38439) · [glMapBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMapBufferRange.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e340f5e3d925bd3f).
 
@@ -778,15 +778,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMapNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L38460)
+- [`image.gpu\glMapNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L38459)
 
-  **Call shape [`glMapNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L38460):**
+  **Call shape [`glMapNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L38459):**
 
   ```lm2
   image.gpu\sdl\glMapNamedBufferRangeEXT(input_buffer input_offset input_length input_access)
   ```
 
-  Source: [SDL_opengl_glext.h:7571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7571) · [LMX adapter: image.lm2:38440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38440) · [gl.xml:17647](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17647)
+  Source: [SDL_opengl_glext.h:7571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7571) · [LMX adapter: image.lm2:38439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38439) · [gl.xml:17647](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17647)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8560dd68f8abb96e).
 
@@ -794,15 +794,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8782)
+- [`image.gpu\glMapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8781)
 
-  **Call shape [`glMapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8782):**
+  **Call shape [`glMapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8781):**
 
   ```lm2
   image.gpu\sdl\glMapObjectBufferATI(input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:6526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6526) · [LMX adapter: image.lm2:8777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8777) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:6526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6526) · [LMX adapter: image.lm2:8776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8776) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5afcda43dc99678).
 
@@ -810,9 +810,9 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUnmapBuffer`](../../docs/core_catalog/bindings/image.lm2#L6176)
+- [`image.gpu\glUnmapBuffer`](../../docs/core_catalog/bindings/image.lm2#L6175)
 
-  **Call shape [`glUnmapBuffer`](../../docs/core_catalog/bindings/image.lm2#L6176):**
+  **Call shape [`glUnmapBuffer`](../../docs/core_catalog/bindings/image.lm2#L6175):**
 
   ```lm2
   image.gpu\sdl\glUnmapBuffer(input_target)
@@ -833,7 +833,7 @@ Triangle:
 
   Calling `run` yields a `GLAPI_GLboolean_APIENTRY` value that another method of the same input type can receive.
 
-  Source: [SDL_opengl_glext.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-853) · [LMX adapter: image.lm2:6165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6165) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
+  Source: [SDL_opengl_glext.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-853) · [LMX adapter: image.lm2:6164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6164) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81367d1708aa3aee).
 
@@ -841,15 +841,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUnmapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L6182)
+- [`image.gpu\glUnmapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L6181)
 
-  **Call shape [`glUnmapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L6182):**
+  **Call shape [`glUnmapBufferARB`](../../docs/core_catalog/bindings/image.lm2#L6181):**
 
   ```lm2
   image.gpu\sdl\glUnmapBufferARB(input_target)
   ```
 
-  Source: [SDL_opengl_glext.h:5048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5048) · [LMX adapter: image.lm2:6165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6165) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
+  Source: [SDL_opengl_glext.h:5048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5048) · [LMX adapter: image.lm2:6164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6164) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51a21921a34b5501).
 
@@ -857,15 +857,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUnmapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L6277)
+- [`image.gpu\glUnmapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L6276)
 
-  **Call shape [`glUnmapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L6277):**
+  **Call shape [`glUnmapBufferOES`](../../docs/core_catalog/bindings/image.lm2#L6276):**
 
   ```lm2
   image.gpu\sdl\glUnmapBufferOES(input_target)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-428) · [LMX adapter: image.lm2:6271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6271) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
+  Source: [SDL_opengles2_gl2ext.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-428) · [LMX adapter: image.lm2:6270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6270) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b54b683b01700182).
 
@@ -873,15 +873,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUnmapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L8744)
+- [`image.gpu\glUnmapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L8743)
 
-  **Call shape [`glUnmapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L8744):**
+  **Call shape [`glUnmapNamedBuffer`](../../docs/core_catalog/bindings/image.lm2#L8743):**
 
   ```lm2
   image.gpu\sdl\glUnmapNamedBuffer(input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3033) · [LMX adapter: image.lm2:8719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8719) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
+  Source: [SDL_opengl_glext.h:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3033) · [LMX adapter: image.lm2:8718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8718) · [glUnmapBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUnmapBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d481ea84a5375a08).
 
@@ -889,15 +889,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUnmapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L8749)
+- [`image.gpu\glUnmapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L8748)
 
-  **Call shape [`glUnmapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L8749):**
+  **Call shape [`glUnmapNamedBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L8748):**
 
   ```lm2
   image.gpu\sdl\glUnmapNamedBufferEXT(input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:7460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7460) · [LMX adapter: image.lm2:8719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8719) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7460) · [LMX adapter: image.lm2:8718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8718) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37ae7820f4a8b2a9).
 
@@ -905,15 +905,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUnmapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8773)
+- [`image.gpu\glUnmapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8772)
 
-  **Call shape [`glUnmapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8773):**
+  **Call shape [`glUnmapObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8772):**
 
   ```lm2
   image.gpu\sdl\glUnmapObjectBufferATI(input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:6527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6527) · [LMX adapter: image.lm2:8753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8753) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:6527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6527) · [LMX adapter: image.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8752) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d564c4528c65dc86).
 
@@ -936,11 +936,11 @@ Triangle:
 | `drawbuffer`, `depth`, `stencil`, `mask`, `preserve` | Clear destination, depth/stencil values and masks of cleared/preserved components. |
 | `cycle`, `gpuMask`, `readGpu`, `writeGpuMask` | Permission to cycle busy SDL storage, or source GPU and destination GPU mask. |
 
-- [`image.gpu\CopyGPUBufferToBuffer`](../../docs/core_catalog/bindings/image.lm2#L43685)
+- [`image.gpu\CopyGPUBufferToBuffer`](../../docs/core_catalog/bindings/image.lm2#L43684)
 
   Performs a buffer-to-buffer copy.
 
-  **Call shape [`SDL_CopyGPUBufferToBuffer`](../../docs/core_catalog/bindings/image.lm2#L43685):**
+  **Call shape [`SDL_CopyGPUBufferToBuffer`](../../docs/core_catalog/bindings/image.lm2#L43684):**
 
   ```lm2
   image.gpu\sdl\CopyGPUBufferToBuffer(input_copy_pass input_source input_destination input_size input_cycle)
@@ -958,7 +958,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:2954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2954)
 
-  Source: [SDL_gpu.h:3989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3989) · [LMX adapter: image.lm2:43673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43673) · [SDL_gpu.h:4004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-4004) · [LMX adapter: image.lm2:43673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43673)
+  Source: [SDL_gpu.h:3989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3989) · [LMX adapter: image.lm2:43672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43672) · [SDL_gpu.h:4004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-4004) · [LMX adapter: image.lm2:43672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43672)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_692e1bf4183d0aef).
 
@@ -966,11 +966,11 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\DownloadFromGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43699)
+- [`image.gpu\DownloadFromGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43698)
 
   Copies data from a buffer to a transfer buffer on the GPU timeline.
 
-  **Call shape [`SDL_DownloadFromGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43699):**
+  **Call shape [`SDL_DownloadFromGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43698):**
 
   ```lm2
   image.gpu\sdl\DownloadFromGPUBuffer(input_copy_pass input_source input_destination)
@@ -988,7 +988,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:3030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3030)
 
-  Source: [SDL_gpu.h:4029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-4029) · [LMX adapter: image.lm2:43690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43690) · [SDL_gpu.h:4041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-4041) · [LMX adapter: image.lm2:43690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43690)
+  Source: [SDL_gpu.h:4029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-4029) · [LMX adapter: image.lm2:43689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43689) · [SDL_gpu.h:4041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-4041) · [LMX adapter: image.lm2:43689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_82568af5b8b5044e).
 
@@ -996,11 +996,11 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\UploadToGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43766)
+- [`image.gpu\UploadToGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43765)
 
   Uploads data from a transfer buffer to a buffer.
 
-  **Call shape [`SDL_UploadToGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43766):**
+  **Call shape [`SDL_UploadToGPUBuffer`](../../docs/core_catalog/bindings/image.lm2#L43765):**
 
   ```lm2
   image.gpu\sdl\UploadToGPUBuffer(input_copy_pass input_source input_destination input_cycle)
@@ -1018,7 +1018,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:2865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2865)
 
-  Source: [SDL_gpu.h:3939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3939) · [LMX adapter: image.lm2:43755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43755) · [SDL_gpu.h:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3953) · [LMX adapter: image.lm2:43755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43755)
+  Source: [SDL_gpu.h:3939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3939) · [LMX adapter: image.lm2:43754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43754) · [SDL_gpu.h:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3953) · [LMX adapter: image.lm2:43754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0caa4e3b8fbb68cc).
 
@@ -1026,15 +1026,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferData`](../../docs/core_catalog/bindings/image.lm2#L22145)
+- [`image.gpu\glBufferData`](../../docs/core_catalog/bindings/image.lm2#L22144)
 
-  **Call shape [`glBufferData`](../../docs/core_catalog/bindings/image.lm2#L22145):**
+  **Call shape [`glBufferData`](../../docs/core_catalog/bindings/image.lm2#L22144):**
 
   ```lm2
   image.gpu\sdl\glBufferData(input_target input_size input_data input_usage)
   ```
 
-  Source: [SDL_opengl_glext.h:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-849) · [LMX adapter: image.lm2:22130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22130) · [glBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferData.xml)
+  Source: [SDL_opengl_glext.h:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-849) · [LMX adapter: image.lm2:22129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22129) · [glBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f74f8594e7c0757).
 
@@ -1042,15 +1042,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferDataARB`](../../docs/core_catalog/bindings/image.lm2#L22070)
+- [`image.gpu\glBufferDataARB`](../../docs/core_catalog/bindings/image.lm2#L22069)
 
-  **Call shape [`glBufferDataARB`](../../docs/core_catalog/bindings/image.lm2#L22070):**
+  **Call shape [`glBufferDataARB`](../../docs/core_catalog/bindings/image.lm2#L22069):**
 
   ```lm2
   image.gpu\sdl\glBufferDataARB(input_target input_size input_data input_usage)
   ```
 
-  Source: [SDL_opengl_glext.h:5044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5044) · [LMX adapter: image.lm2:22056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22056) · [glBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferData.xml)
+  Source: [SDL_opengl_glext.h:5044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5044) · [LMX adapter: image.lm2:22055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22055) · [glBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a2317734e7ab310e).
 
@@ -1058,15 +1058,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L20474)
+- [`image.gpu\glBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L20473)
 
-  **Call shape [`glBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L20474):**
+  **Call shape [`glBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L20473):**
 
   ```lm2
   image.gpu\sdl\glBufferSubData(input_target input_offset input_size input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-850) · [LMX adapter: image.lm2:20461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20461) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-850) · [LMX adapter: image.lm2:20460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20460) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e15c070c16c72699).
 
@@ -1074,15 +1074,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L20293)
+- [`image.gpu\glBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L20292)
 
-  **Call shape [`glBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L20293):**
+  **Call shape [`glBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L20292):**
 
   ```lm2
   image.gpu\sdl\glBufferSubDataARB(input_target input_offset input_size input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:5045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5045) · [LMX adapter: image.lm2:20281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20281) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:5045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5045) · [LMX adapter: image.lm2:20280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20280) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db53cb9411dfd9a1).
 
@@ -1090,15 +1090,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glClearBufferData`](../../docs/core_catalog/bindings/image.lm2#L12889)
+- [`image.gpu\glClearBufferData`](../../docs/core_catalog/bindings/image.lm2#L12888)
 
-  **Call shape [`glClearBufferData`](../../docs/core_catalog/bindings/image.lm2#L12889):**
+  **Call shape [`glClearBufferData`](../../docs/core_catalog/bindings/image.lm2#L12888):**
 
   ```lm2
   image.gpu\sdl\glClearBufferData(input_target input_internalformat input_format input_type input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2769) · [LMX adapter: image.lm2:12877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12877) · [glClearBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferData.xml)
+  Source: [SDL_opengl_glext.h:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2769) · [LMX adapter: image.lm2:12876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12876) · [glClearBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91f284104b4d8c25).
 
@@ -1106,15 +1106,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glClearBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L14861)
+- [`image.gpu\glClearBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L14860)
 
-  **Call shape [`glClearBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L14861):**
+  **Call shape [`glClearBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L14860):**
 
   ```lm2
   image.gpu\sdl\glClearBufferSubData(input_target input_internalformat input_offset input_size input_format input_type input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:2770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2770) · [LMX adapter: image.lm2:14843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14843) · [glClearBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:2770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2770) · [LMX adapter: image.lm2:14842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14842) · [glClearBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7cfe358bbd6e206b).
 
@@ -1122,15 +1122,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glClearBufferfi`](../../docs/core_catalog/bindings/image.lm2#L18905)
+- [`image.gpu\glClearBufferfi`](../../docs/core_catalog/bindings/image.lm2#L18904)
 
-  **Call shape [`glClearBufferfi`](../../docs/core_catalog/bindings/image.lm2#L18905):**
+  **Call shape [`glClearBufferfi`](../../docs/core_catalog/bindings/image.lm2#L18904):**
 
   ```lm2
   image.gpu\sdl\glClearBufferfi(input_buffer input_drawbuffer input_depth input_stencil)
   ```
 
-  Source: [SDL_opengl_glext.h:1558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1558) · [LMX adapter: image.lm2:18894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18894) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
+  Source: [SDL_opengl_glext.h:1558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1558) · [LMX adapter: image.lm2:18893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18893) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90decbff6b338cc3).
 
@@ -1138,15 +1138,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glClearBufferfv`](../../docs/core_catalog/bindings/image.lm2#L20248)
+- [`image.gpu\glClearBufferfv`](../../docs/core_catalog/bindings/image.lm2#L20247)
 
-  **Call shape [`glClearBufferfv`](../../docs/core_catalog/bindings/image.lm2#L20248):**
+  **Call shape [`glClearBufferfv`](../../docs/core_catalog/bindings/image.lm2#L20247):**
 
   ```lm2
   image.gpu\sdl\glClearBufferfv(input_buffer input_drawbuffer input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1557) · [LMX adapter: image.lm2:20239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20239) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
+  Source: [SDL_opengl_glext.h:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1557) · [LMX adapter: image.lm2:20238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20238) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_253d9869fd77013d).
 
@@ -1154,15 +1154,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glClearBufferiv`](../../docs/core_catalog/bindings/image.lm2#L20262)
+- [`image.gpu\glClearBufferiv`](../../docs/core_catalog/bindings/image.lm2#L20261)
 
-  **Call shape [`glClearBufferiv`](../../docs/core_catalog/bindings/image.lm2#L20262):**
+  **Call shape [`glClearBufferiv`](../../docs/core_catalog/bindings/image.lm2#L20261):**
 
   ```lm2
   image.gpu\sdl\glClearBufferiv(input_buffer input_drawbuffer input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1555) · [LMX adapter: image.lm2:20253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20253) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
+  Source: [SDL_opengl_glext.h:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1555) · [LMX adapter: image.lm2:20252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20252) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea194af113bfaa7f).
 
@@ -1170,15 +1170,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glClearBufferuiv`](../../docs/core_catalog/bindings/image.lm2#L20276)
+- [`image.gpu\glClearBufferuiv`](../../docs/core_catalog/bindings/image.lm2#L20275)
 
-  **Call shape [`glClearBufferuiv`](../../docs/core_catalog/bindings/image.lm2#L20276):**
+  **Call shape [`glClearBufferuiv`](../../docs/core_catalog/bindings/image.lm2#L20275):**
 
   ```lm2
   image.gpu\sdl\glClearBufferuiv(input_buffer input_drawbuffer input_value)
   ```
 
-  Source: [SDL_opengl_glext.h:1556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1556) · [LMX adapter: image.lm2:20267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20267) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
+  Source: [SDL_opengl_glext.h:1556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1556) · [LMX adapter: image.lm2:20266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20266) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f648def852e0a5d1).
 
@@ -1186,15 +1186,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glClearNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L31034)
+- [`image.gpu\glClearNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L31033)
 
-  **Call shape [`glClearNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L31034):**
+  **Call shape [`glClearNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L31033):**
 
   ```lm2
   image.gpu\sdl\glClearNamedBufferData(input_buffer input_internalformat input_format input_type input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:3029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3029) · [LMX adapter: image.lm2:31022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31022) · [glClearBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferData.xml)
+  Source: [SDL_opengl_glext.h:3029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3029) · [LMX adapter: image.lm2:31021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31021) · [glClearBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c9a4513bf588ab0).
 
@@ -1202,15 +1202,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glClearNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L31043)
+- [`image.gpu\glClearNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L31042)
 
-  **Call shape [`glClearNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L31043):**
+  **Call shape [`glClearNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L31042):**
 
   ```lm2
   image.gpu\sdl\glClearNamedBufferDataEXT(input_buffer input_internalformat input_format input_type input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:7574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7574) · [LMX adapter: image.lm2:31022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31022) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7574) · [LMX adapter: image.lm2:31021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31021) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5676be4bfaa478c).
 
@@ -1218,15 +1218,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glClearNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L32302)
+- [`image.gpu\glClearNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L32301)
 
-  **Call shape [`glClearNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L32302):**
+  **Call shape [`glClearNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L32301):**
 
   ```lm2
   image.gpu\sdl\glClearNamedBufferSubData(input_buffer input_internalformat input_offset input_size input_format input_type input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:3030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3030) · [LMX adapter: image.lm2:32284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32284) · [glClearBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:3030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3030) · [LMX adapter: image.lm2:32283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32283) · [glClearBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76d93ee571d7d437).
 
@@ -1234,15 +1234,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glClearNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L32590)
+- [`image.gpu\glClearNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L32589)
 
-  **Call shape [`glClearNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L32590):**
+  **Call shape [`glClearNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L32589):**
 
   ```lm2
   image.gpu\sdl\glClearNamedBufferSubDataEXT(input_buffer input_internalformat input_offset input_size input_format input_type input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:7575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7575) · [LMX adapter: image.lm2:32575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32575) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7575) · [LMX adapter: image.lm2:32574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32574) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2165ad84eaea964d).
 
@@ -1250,15 +1250,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glCopyBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L14819)
+- [`image.gpu\glCopyBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L14818)
 
-  **Call shape [`glCopyBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L14819):**
+  **Call shape [`glCopyBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L14818):**
 
   ```lm2
   image.gpu\sdl\glCopyBufferSubData(input_readTarget input_writeTarget input_readOffset input_writeOffset input_size)
   ```
 
-  Source: [SDL_opengl_glext.h:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1669) · [LMX adapter: image.lm2:14804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14804) · [glCopyBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCopyBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1669) · [LMX adapter: image.lm2:14803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14803) · [glCopyBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCopyBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f3907b19e8179781).
 
@@ -1266,15 +1266,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L14838)
+- [`image.gpu\glCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L14837)
 
-  **Call shape [`glCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L14838):**
+  **Call shape [`glCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L14837):**
 
   ```lm2
   image.gpu\sdl\glCopyBufferSubDataNV(input_readTarget input_writeTarget input_readOffset input_writeOffset input_size)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:2729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2729) · [LMX adapter: image.lm2:14823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14823) · [glCopyBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCopyBufferSubData.xml)
+  Source: [SDL_opengles2_gl2ext.h:2729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2729) · [LMX adapter: image.lm2:14822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14822) · [glCopyBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCopyBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0a3d97bc458d491e).
 
@@ -1282,15 +1282,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glCopyNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L41178)
+- [`image.gpu\glCopyNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L41177)
 
-  **Call shape [`glCopyNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L41178):**
+  **Call shape [`glCopyNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L41177):**
 
   ```lm2
   image.gpu\sdl\glCopyNamedBufferSubData(input_readBuffer input_writeBuffer input_readOffset input_writeOffset input_size)
   ```
 
-  Source: [SDL_opengl_glext.h:3028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3028) · [LMX adapter: image.lm2:41164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41164) · [glCopyBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCopyBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:3028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3028) · [LMX adapter: image.lm2:41163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41163) · [glCopyBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCopyBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f66dcbac21cf5af).
 
@@ -1298,15 +1298,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L20492)
+- [`image.gpu\glGetBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L20491)
 
-  **Call shape [`glGetBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L20492):**
+  **Call shape [`glGetBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L20491):**
 
   ```lm2
   image.gpu\sdl\glGetBufferSubData(input_target input_offset input_size input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-851) · [LMX adapter: image.lm2:20479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20479) · [glGetBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-851) · [LMX adapter: image.lm2:20478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20478) · [glGetBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5085c5e49c6a3cae).
 
@@ -1314,15 +1314,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L20310)
+- [`image.gpu\glGetBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L20309)
 
-  **Call shape [`glGetBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L20310):**
+  **Call shape [`glGetBufferSubDataARB`](../../docs/core_catalog/bindings/image.lm2#L20309):**
 
   ```lm2
   image.gpu\sdl\glGetBufferSubDataARB(input_target input_offset input_size input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:5046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5046) · [LMX adapter: image.lm2:20298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20298) · [glGetBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:5046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5046) · [LMX adapter: image.lm2:20297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20297) · [glGetBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d210299b166ccc0).
 
@@ -1330,15 +1330,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38565)
+- [`image.gpu\glGetNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38564)
 
-  **Call shape [`glGetNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38565):**
+  **Call shape [`glGetNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38564):**
 
   ```lm2
   image.gpu\sdl\glGetNamedBufferSubData(input_buffer input_offset input_size input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:3038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3038) · [LMX adapter: image.lm2:38553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38553) · [glGetBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:3038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3038) · [LMX adapter: image.lm2:38552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38552) · [glGetBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fc22438e668962c).
 
@@ -1346,15 +1346,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L38573)
+- [`image.gpu\glGetNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L38572)
 
-  **Call shape [`glGetNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L38573):**
+  **Call shape [`glGetNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L38572):**
 
   ```lm2
   image.gpu\sdl\glGetNamedBufferSubDataEXT(input_buffer input_offset input_size input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:7463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7463) · [LMX adapter: image.lm2:38553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38553) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7463) · [LMX adapter: image.lm2:38552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38552) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd69fbba12534719).
 
@@ -1362,9 +1362,9 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glInvalidateBufferData`](../../docs/core_catalog/bindings/image.lm2#L8763)
+- [`image.gpu\glInvalidateBufferData`](../../docs/core_catalog/bindings/image.lm2#L8762)
 
-  **Call shape [`glInvalidateBufferData`](../../docs/core_catalog/bindings/image.lm2#L8763):**
+  **Call shape [`glInvalidateBufferData`](../../docs/core_catalog/bindings/image.lm2#L8762):**
 
   ```lm2
   image.gpu\sdl\glInvalidateBufferData(input_buffer)
@@ -1383,7 +1383,7 @@ Triangle:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2780) · [LMX adapter: image.lm2:8753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8753) · [glInvalidateBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glInvalidateBufferData.xml)
+  Source: [SDL_opengl_glext.h:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2780) · [LMX adapter: image.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8752) · [glInvalidateBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glInvalidateBufferData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10695ceda5970bbf).
 
@@ -1391,15 +1391,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glInvalidateBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38435)
+- [`image.gpu\glInvalidateBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38434)
 
-  **Call shape [`glInvalidateBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38435):**
+  **Call shape [`glInvalidateBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38434):**
 
   ```lm2
   image.gpu\sdl\glInvalidateBufferSubData(input_buffer input_offset input_length)
   ```
 
-  Source: [SDL_opengl_glext.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2779) · [LMX adapter: image.lm2:38412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38412) · [glInvalidateBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glInvalidateBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2779) · [LMX adapter: image.lm2:38411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38411) · [glInvalidateBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glInvalidateBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_591c453eae93e322).
 
@@ -1407,15 +1407,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glLGPUNamedBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L12103)
+- [`image.gpu\glLGPUNamedBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L12102)
 
-  **Call shape [`glLGPUNamedBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L12103):**
+  **Call shape [`glLGPUNamedBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L12102):**
 
   ```lm2
   image.gpu\sdl\glLGPUNamedBufferSubDataNVX(input_gpuMask input_buffer input_offset input_size input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:9830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9830) · [LMX adapter: image.lm2:12090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12090) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:9830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9830) · [LMX adapter: image.lm2:12089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12089) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afe623c07eb405b6).
 
@@ -1423,15 +1423,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMulticastBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L12112)
+- [`image.gpu\glMulticastBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L12111)
 
-  **Call shape [`glMulticastBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L12112):**
+  **Call shape [`glMulticastBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L12111):**
 
   ```lm2
   image.gpu\sdl\glMulticastBufferSubDataNV(input_gpuMask input_buffer input_offset input_size input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:10448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10448) · [LMX adapter: image.lm2:12090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12090) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:10448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10448) · [LMX adapter: image.lm2:12089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12089) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_390f5eea369c2daf).
 
@@ -1439,15 +1439,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMulticastCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L30080)
+- [`image.gpu\glMulticastCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L30079)
 
-  **Call shape [`glMulticastCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L30080):**
+  **Call shape [`glMulticastCopyBufferSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L30079):**
 
   ```lm2
   image.gpu\sdl\glMulticastCopyBufferSubDataNV(input_readGpu input_writeGpuMask input_readBuffer input_writeBuffer input_readOffset input_writeOffset input_size)
   ```
 
-  Source: [SDL_opengl_glext.h:10449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10449) · [LMX adapter: image.lm2:30065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30065) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:10449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10449) · [LMX adapter: image.lm2:30064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30064) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad89aab5f967cc66).
 
@@ -1455,15 +1455,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L40079)
+- [`image.gpu\glNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L40078)
 
-  **Call shape [`glNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L40079):**
+  **Call shape [`glNamedBufferData`](../../docs/core_catalog/bindings/image.lm2#L40078):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferData(input_buffer input_size input_data input_usage)
   ```
 
-  Source: [SDL_opengl_glext.h:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3026) · [LMX adapter: image.lm2:40065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40065) · [glBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferData.xml)
+  Source: [SDL_opengl_glext.h:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3026) · [LMX adapter: image.lm2:40064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40064) · [glBufferData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7b7a18e929145aa9).
 
@@ -1471,15 +1471,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L40087)
+- [`image.gpu\glNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L40086)
 
-  **Call shape [`glNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L40087):**
+  **Call shape [`glNamedBufferDataEXT`](../../docs/core_catalog/bindings/image.lm2#L40086):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferDataEXT(input_buffer input_size input_data input_usage)
   ```
 
-  Source: [SDL_opengl_glext.h:7457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7457) · [LMX adapter: image.lm2:40065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40065) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7457) · [LMX adapter: image.lm2:40064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40064) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4601663eb41a3839).
 
@@ -1487,15 +1487,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38539)
+- [`image.gpu\glNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38538)
 
-  **Call shape [`glNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38539):**
+  **Call shape [`glNamedBufferSubData`](../../docs/core_catalog/bindings/image.lm2#L38538):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferSubData(input_buffer input_offset input_size input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:3027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3027) · [LMX adapter: image.lm2:38527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38527) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:3027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3027) · [LMX adapter: image.lm2:38526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38526) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1fd1d16fc0016fc1).
 
@@ -1503,15 +1503,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L38548)
+- [`image.gpu\glNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L38547)
 
-  **Call shape [`glNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L38548):**
+  **Call shape [`glNamedBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L38547):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferSubDataEXT(input_buffer input_offset input_size input_data)
   ```
 
-  Source: [SDL_opengl_glext.h:7458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7458) · [LMX adapter: image.lm2:38527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38527) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
+  Source: [SDL_opengl_glext.h:7458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7458) · [LMX adapter: image.lm2:38526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38526) · [glBufferSubData.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferSubData.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b2e141feff18d01).
 
@@ -1519,15 +1519,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedCopyBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L41187)
+- [`image.gpu\glNamedCopyBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L41186)
 
-  **Call shape [`glNamedCopyBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L41187):**
+  **Call shape [`glNamedCopyBufferSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L41186):**
 
   ```lm2
   image.gpu\sdl\glNamedCopyBufferSubDataEXT(input_readBuffer input_writeBuffer input_readOffset input_writeOffset input_size)
   ```
 
-  Source: [SDL_opengl_glext.h:7546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7546) · [LMX adapter: image.lm2:41164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41164) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7546) · [LMX adapter: image.lm2:41163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a19c1b060315806).
 
@@ -1535,15 +1535,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUpdateObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L41234)
+- [`image.gpu\glUpdateObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L41233)
 
-  **Call shape [`glUpdateObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L41234):**
+  **Call shape [`glUpdateObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L41233):**
 
   ```lm2
   image.gpu\sdl\glUpdateObjectBufferATI(input_buffer input_offset input_size input_pointer input_preserve)
   ```
 
-  Source: [SDL_opengl_glext.h:6636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6636) · [LMX adapter: image.lm2:41222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41222) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:6636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6636) · [LMX adapter: image.lm2:41221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41221) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7390f686c32ecfdc).
 
@@ -1551,15 +1551,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glUploadGpuMaskNVX`](../../docs/core_catalog/bindings/image.lm2#L4740)
+- [`image.gpu\glUploadGpuMaskNVX`](../../docs/core_catalog/bindings/image.lm2#L4739)
 
-  **Call shape [`glUploadGpuMaskNVX`](../../docs/core_catalog/bindings/image.lm2#L4740):**
+  **Call shape [`glUploadGpuMaskNVX`](../../docs/core_catalog/bindings/image.lm2#L4739):**
 
   ```lm2
   image.gpu\sdl\glUploadGpuMaskNVX(input_mask)
   ```
 
-  Source: [SDL_opengl_glext.h:9813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9813) · [LMX adapter: image.lm2:4710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4710) · [gl.xml:26657](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26657)
+  Source: [SDL_opengl_glext.h:9813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9813) · [LMX adapter: image.lm2:4709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4709) · [gl.xml:26657](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26657)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_233ec741161c253f).
 
@@ -1567,17 +1567,17 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_copy_buffer_to_buffer`](../../docs/core_catalog/bindings/image.lm2#L56595)
+- [`image.gpu\sg_copy_buffer_to_buffer`](../../docs/core_catalog/bindings/image.lm2#L56594)
 
-  **Call shape [`sg_copy_buffer_to_buffer`](../../docs/core_catalog/bindings/image.lm2#L56595):**
+  **Call shape [`sg_copy_buffer_to_buffer`](../../docs/core_catalog/bindings/image.lm2#L56594):**
 
   ```lm2
   image.gpu\sokol\sg_copy_buffer_to_buffer(input_desc)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:30002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30002) · [LMX adapter: image.lm2:56590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56590)
+  **Implementation in header:** [sokol_gfx.h:30002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30002) · [LMX adapter: image.lm2:56589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56589)
 
-  Source: [sokol_gfx.h:6334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6334) · [LMX adapter: image.lm2:56590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56590)
+  Source: [sokol_gfx.h:6334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6334) · [LMX adapter: image.lm2:56589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d8914ac9086374e8).
 
@@ -1599,11 +1599,11 @@ Triangle:
 | `storage_buffers` | Storage-buffer array to bind. |
 | `stride`, `strides`, `index_element_size` | Vertex-record stride in bytes; index_element_size selects index width for indexed drawing. |
 
-- [`image.gpu\BindGPUComputeStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L43610)
+- [`image.gpu\BindGPUComputeStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L43609)
 
   Binds storage buffers as readonly for use on the compute pipeline.
 
-  **Call shape [`SDL_BindGPUComputeStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L43610):**
+  **Call shape [`SDL_BindGPUComputeStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L43609):**
 
   ```lm2
   image.gpu\sdl\BindGPUComputeStorageBuffers(input_compute_pass input_first_slot input_storage_buffers input_num_bindings)
@@ -1626,7 +1626,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:2653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2653)
 
-  Source: [SDL_gpu.h:3777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3777) · [LMX adapter: image.lm2:43599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43599) · [SDL_gpu.h:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3795) · [LMX adapter: image.lm2:43599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43599)
+  Source: [SDL_gpu.h:3777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3777) · [LMX adapter: image.lm2:43598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43598) · [SDL_gpu.h:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3795) · [LMX adapter: image.lm2:43598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a415fb31dbba7f01).
 
@@ -1634,11 +1634,11 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\BindGPUFragmentStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L44264)
+- [`image.gpu\BindGPUFragmentStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L44263)
 
   Binds storage buffers for use on the fragment shader.
 
-  **Call shape [`SDL_BindGPUFragmentStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L44264):**
+  **Call shape [`SDL_BindGPUFragmentStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L44263):**
 
   ```lm2
   image.gpu\sdl\BindGPUFragmentStorageBuffers(input_render_pass input_first_slot input_storage_buffers input_num_bindings)
@@ -1661,7 +1661,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2289)
 
-  Source: [SDL_gpu.h:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3523) · [LMX adapter: image.lm2:44253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44253) · [SDL_gpu.h:3541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3541) · [LMX adapter: image.lm2:44253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44253)
+  Source: [SDL_gpu.h:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3523) · [LMX adapter: image.lm2:44252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44252) · [SDL_gpu.h:3541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3541) · [LMX adapter: image.lm2:44252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2e9009618ccdc9b4).
 
@@ -1669,11 +1669,11 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\BindGPUIndexBuffer`](../../docs/core_catalog/bindings/image.lm2#L44402)
+- [`image.gpu\BindGPUIndexBuffer`](../../docs/core_catalog/bindings/image.lm2#L44401)
 
   Binds an index buffer on a command buffer for use with subsequent draw calls.
 
-  **Call shape [`SDL_BindGPUIndexBuffer`](../../docs/core_catalog/bindings/image.lm2#L44402):**
+  **Call shape [`SDL_BindGPUIndexBuffer`](../../docs/core_catalog/bindings/image.lm2#L44401):**
 
   ```lm2
   image.gpu\sdl\BindGPUIndexBuffer(input_render_pass input_binding input_index_element_size)
@@ -1688,7 +1688,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2060)
 
-  Source: [SDL_gpu.h:3373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3373) · [LMX adapter: image.lm2:44393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44393) · [SDL_gpu.h:3384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3384) · [LMX adapter: image.lm2:44393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44393)
+  Source: [SDL_gpu.h:3373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3373) · [LMX adapter: image.lm2:44392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44392) · [SDL_gpu.h:3384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3384) · [LMX adapter: image.lm2:44392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69a60db64f81fcd7).
 
@@ -1696,11 +1696,11 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\BindGPUVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L44315)
+- [`image.gpu\BindGPUVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L44314)
 
   Binds vertex buffers on a command buffer for use with subsequent draw calls.
 
-  **Call shape [`SDL_BindGPUVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L44315):**
+  **Call shape [`SDL_BindGPUVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L44314):**
 
   ```lm2
   image.gpu\sdl\BindGPUVertexBuffers(input_render_pass input_first_slot input_bindings input_num_bindings)
@@ -1715,7 +1715,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2030)
 
-  Source: [SDL_gpu.h:3355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3355) · [LMX adapter: image.lm2:44303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44303) · [SDL_gpu.h:3367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3367) · [LMX adapter: image.lm2:44303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44303)
+  Source: [SDL_gpu.h:3355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3355) · [LMX adapter: image.lm2:44302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44302) · [SDL_gpu.h:3367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3367) · [LMX adapter: image.lm2:44302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad303fe6e29a667d).
 
@@ -1723,11 +1723,11 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\BindGPUVertexStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L44273)
+- [`image.gpu\BindGPUVertexStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L44272)
 
   Binds storage buffers for use on the vertex shader.
 
-  **Call shape [`SDL_BindGPUVertexStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L44273):**
+  **Call shape [`SDL_BindGPUVertexStorageBuffers`](../../docs/core_catalog/bindings/image.lm2#L44272):**
 
   ```lm2
   image.gpu\sdl\BindGPUVertexStorageBuffers(input_render_pass input_first_slot input_storage_buffers input_num_bindings)
@@ -1750,7 +1750,7 @@ Triangle:
 
   **C implementation:** [SDL_gpu.c:2170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2170)
 
-  Source: [SDL_gpu.h:3444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3444) · [LMX adapter: image.lm2:44253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44253) · [SDL_gpu.h:3462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3462) · [LMX adapter: image.lm2:44253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44253)
+  Source: [SDL_gpu.h:3444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3444) · [LMX adapter: image.lm2:44252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44252) · [SDL_gpu.h:3462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gpu.h&lang=en#line-3462) · [LMX adapter: image.lm2:44252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-44252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c17fbe15241a012).
 
@@ -1758,9 +1758,9 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBuffer`](../../docs/core_catalog/bindings/image.lm2#L22279)
+- [`image.gpu\glBindBuffer`](../../docs/core_catalog/bindings/image.lm2#L22278)
 
-  **Call shape [`glBindBuffer`](../../docs/core_catalog/bindings/image.lm2#L22279):**
+  **Call shape [`glBindBuffer`](../../docs/core_catalog/bindings/image.lm2#L22278):**
 
   ```lm2
   image.gpu\sdl\glBindBuffer(input_target input_buffer)
@@ -1779,7 +1779,7 @@ Triangle:
 
   The next pass skips the call. Set the flag again when the settings change.
 
-  Source: [SDL_opengl_glext.h:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-845) · [LMX adapter: image.lm2:22271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22271) · [glBindBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBuffer.xml)
+  Source: [SDL_opengl_glext.h:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-845) · [LMX adapter: image.lm2:22270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22270) · [glBindBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ddaf448ccc0c107a).
 
@@ -1787,15 +1787,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBufferARB`](../../docs/core_catalog/bindings/image.lm2#L22286)
+- [`image.gpu\glBindBufferARB`](../../docs/core_catalog/bindings/image.lm2#L22285)
 
-  **Call shape [`glBindBufferARB`](../../docs/core_catalog/bindings/image.lm2#L22286):**
+  **Call shape [`glBindBufferARB`](../../docs/core_catalog/bindings/image.lm2#L22285):**
 
   ```lm2
   image.gpu\sdl\glBindBufferARB(input_target input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:5040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5040) · [LMX adapter: image.lm2:22271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22271) · [glBindBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBuffer.xml)
+  Source: [SDL_opengl_glext.h:5040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5040) · [LMX adapter: image.lm2:22270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22270) · [glBindBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3cc5f8141b2277f1).
 
@@ -1803,15 +1803,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBufferBase`](../../docs/core_catalog/bindings/image.lm2#L23309)
+- [`image.gpu\glBindBufferBase`](../../docs/core_catalog/bindings/image.lm2#L23308)
 
-  **Call shape [`glBindBufferBase`](../../docs/core_catalog/bindings/image.lm2#L23309):**
+  **Call shape [`glBindBufferBase`](../../docs/core_catalog/bindings/image.lm2#L23308):**
 
   ```lm2
   image.gpu\sdl\glBindBufferBase(input_target input_index input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:1511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1511) · [LMX adapter: image.lm2:23300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23300) · [glBindBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferBase.xml)
+  Source: [SDL_opengl_glext.h:1511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1511) · [LMX adapter: image.lm2:23299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23299) · [glBindBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferBase.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c67f01f31b05aaca).
 
@@ -1819,15 +1819,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBufferBaseEXT`](../../docs/core_catalog/bindings/image.lm2#L23317)
+- [`image.gpu\glBindBufferBaseEXT`](../../docs/core_catalog/bindings/image.lm2#L23316)
 
-  **Call shape [`glBindBufferBaseEXT`](../../docs/core_catalog/bindings/image.lm2#L23317):**
+  **Call shape [`glBindBufferBaseEXT`](../../docs/core_catalog/bindings/image.lm2#L23316):**
 
   ```lm2
   image.gpu\sdl\glBindBufferBaseEXT(input_target input_index input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:9026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9026) · [LMX adapter: image.lm2:23300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23300) · [glBindBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferBase.xml)
+  Source: [SDL_opengl_glext.h:9026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9026) · [LMX adapter: image.lm2:23299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23299) · [glBindBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferBase.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49e01d0591f93cb8).
 
@@ -1835,15 +1835,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBufferBaseNV`](../../docs/core_catalog/bindings/image.lm2#L23325)
+- [`image.gpu\glBindBufferBaseNV`](../../docs/core_catalog/bindings/image.lm2#L23324)
 
-  **Call shape [`glBindBufferBaseNV`](../../docs/core_catalog/bindings/image.lm2#L23325):**
+  **Call shape [`glBindBufferBaseNV`](../../docs/core_catalog/bindings/image.lm2#L23324):**
 
   ```lm2
   image.gpu\sdl\glBindBufferBaseNV(input_target input_index input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:11733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11733) · [LMX adapter: image.lm2:23300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23300) · [glBindBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferBase.xml)
+  Source: [SDL_opengl_glext.h:11733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11733) · [LMX adapter: image.lm2:23299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23299) · [glBindBufferBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferBase.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bcf05fc75ffe1877).
 
@@ -1851,15 +1851,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBufferOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L23406)
+- [`image.gpu\glBindBufferOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L23405)
 
-  **Call shape [`glBindBufferOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L23406):**
+  **Call shape [`glBindBufferOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L23405):**
 
   ```lm2
   image.gpu\sdl\glBindBufferOffsetEXT(input_target input_index input_buffer input_offset)
   ```
 
-  Source: [SDL_opengl_glext.h:9025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9025) · [LMX adapter: image.lm2:23396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23396) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:9025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9025) · [LMX adapter: image.lm2:23395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23395) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a1060788f0972c9).
 
@@ -1867,15 +1867,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBufferOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L23414)
+- [`image.gpu\glBindBufferOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L23413)
 
-  **Call shape [`glBindBufferOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L23414):**
+  **Call shape [`glBindBufferOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L23413):**
 
   ```lm2
   image.gpu\sdl\glBindBufferOffsetNV(input_target input_index input_buffer input_offset)
   ```
 
-  Source: [SDL_opengl_glext.h:11732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11732) · [LMX adapter: image.lm2:23396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23396) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:11732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11732) · [LMX adapter: image.lm2:23395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23395) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fbfccaae41c008d0).
 
@@ -1883,15 +1883,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBufferRange`](../../docs/core_catalog/bindings/image.lm2#L23433)
+- [`image.gpu\glBindBufferRange`](../../docs/core_catalog/bindings/image.lm2#L23432)
 
-  **Call shape [`glBindBufferRange`](../../docs/core_catalog/bindings/image.lm2#L23433):**
+  **Call shape [`glBindBufferRange`](../../docs/core_catalog/bindings/image.lm2#L23432):**
 
   ```lm2
   image.gpu\sdl\glBindBufferRange(input_target input_index input_buffer input_offset input_size)
   ```
 
-  Source: [SDL_opengl_glext.h:1510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1510) · [LMX adapter: image.lm2:23419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23419) · [glBindBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferRange.xml)
+  Source: [SDL_opengl_glext.h:1510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1510) · [LMX adapter: image.lm2:23418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23418) · [glBindBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferRange.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a154775c17e71c5d).
 
@@ -1899,15 +1899,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L23444)
+- [`image.gpu\glBindBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L23443)
 
-  **Call shape [`glBindBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L23444):**
+  **Call shape [`glBindBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L23443):**
 
   ```lm2
   image.gpu\sdl\glBindBufferRangeEXT(input_target input_index input_buffer input_offset input_size)
   ```
 
-  Source: [SDL_opengl_glext.h:9024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9024) · [LMX adapter: image.lm2:23419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23419) · [glBindBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferRange.xml)
+  Source: [SDL_opengl_glext.h:9024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9024) · [LMX adapter: image.lm2:23418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23418) · [glBindBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBufferRange.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8d15d68077a92bc).
 
@@ -1915,15 +1915,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBuffersBase`](../../docs/core_catalog/bindings/image.lm2#L23225)
+- [`image.gpu\glBindBuffersBase`](../../docs/core_catalog/bindings/image.lm2#L23224)
 
-  **Call shape [`glBindBuffersBase`](../../docs/core_catalog/bindings/image.lm2#L23225):**
+  **Call shape [`glBindBuffersBase`](../../docs/core_catalog/bindings/image.lm2#L23224):**
 
   ```lm2
   image.gpu\sdl\glBindBuffersBase(input_target input_first input_count input_buffers)
   ```
 
-  Source: [SDL_opengl_glext.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2849) · [LMX adapter: image.lm2:23212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23212) · [glBindBuffersBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBuffersBase.xml)
+  Source: [SDL_opengl_glext.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2849) · [LMX adapter: image.lm2:23211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23211) · [glBindBuffersBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindBuffersBase.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ffe7af7d94b56abf).
 
@@ -1931,15 +1931,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindBuffersRange`](../../docs/core_catalog/bindings/image.lm2#L23268)
+- [`image.gpu\glBindBuffersRange`](../../docs/core_catalog/bindings/image.lm2#L23267)
 
-  **Call shape [`glBindBuffersRange`](../../docs/core_catalog/bindings/image.lm2#L23268):**
+  **Call shape [`glBindBuffersRange`](../../docs/core_catalog/bindings/image.lm2#L23267):**
 
   ```lm2
   image.gpu\sdl\glBindBuffersRange(input_target input_first input_count input_buffers input_offsets input_sizes)
   ```
 
-  Source: [SDL_opengl_glext.h:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2850) · [LMX adapter: image.lm2:23253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23253) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2850) · [LMX adapter: image.lm2:23252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23252) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f7ecb04a885c489).
 
@@ -1947,15 +1947,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L41202)
+- [`image.gpu\glBindVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L41201)
 
-  **Call shape [`glBindVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L41202):**
+  **Call shape [`glBindVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L41201):**
 
   ```lm2
   image.gpu\sdl\glBindVertexBuffer(input_bindingindex input_buffer input_offset input_stride)
   ```
 
-  Source: [SDL_opengl_glext.h:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2796) · [LMX adapter: image.lm2:41192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41192) · [glBindVertexBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffer.xml)
+  Source: [SDL_opengl_glext.h:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2796) · [LMX adapter: image.lm2:41191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41191) · [glBindVertexBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_540ebc6faecd7b93).
 
@@ -1963,15 +1963,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBindVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L39983)
+- [`image.gpu\glBindVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L39982)
 
-  **Call shape [`glBindVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L39983):**
+  **Call shape [`glBindVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L39982):**
 
   ```lm2
   image.gpu\sdl\glBindVertexBuffers(input_first input_count input_buffers input_offsets input_strides)
   ```
 
-  Source: [SDL_opengl_glext.h:2854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2854) · [LMX adapter: image.lm2:39970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39970) · [glBindVertexBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffers.xml)
+  Source: [SDL_opengl_glext.h:2854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2854) · [LMX adapter: image.lm2:39969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39969) · [glBindVertexBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffers.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cfcb1aebec44a4b1).
 
@@ -1979,15 +1979,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVertexArrayBindVertexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L41625)
+- [`image.gpu\glVertexArrayBindVertexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L41624)
 
-  **Call shape [`glVertexArrayBindVertexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L41625):**
+  **Call shape [`glVertexArrayBindVertexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L41624):**
 
   ```lm2
   image.gpu\sdl\glVertexArrayBindVertexBufferEXT(input_vaobj input_bindingindex input_buffer input_offset input_stride)
   ```
 
-  Source: [SDL_opengl_glext.h:7601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7601) · [LMX adapter: image.lm2:41614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41614) · [gl.xml:27088](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L27088)
+  Source: [SDL_opengl_glext.h:7601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7601) · [LMX adapter: image.lm2:41613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41613) · [gl.xml:27088](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L27088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dad9ba31cc4c1a3f).
 
@@ -2006,15 +2006,15 @@ Triangle:
 | `pname`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 | `program`, `bufferIndex`, `first`, `count`, `maxBuffers`, `numBuffers` | Program/binding index or query range. maxBuffers bounds the output array; numBuffers receives the buffer count. |
 
-- [`image.gpu\glExtGetBufferPointervQCOM`](../../docs/core_catalog/bindings/image.lm2#L26047)
+- [`image.gpu\glExtGetBufferPointervQCOM`](../../docs/core_catalog/bindings/image.lm2#L26046)
 
-  **Call shape [`glExtGetBufferPointervQCOM`](../../docs/core_catalog/bindings/image.lm2#L26047):**
+  **Call shape [`glExtGetBufferPointervQCOM`](../../docs/core_catalog/bindings/image.lm2#L26046):**
 
   ```lm2
   image.gpu\sdl\glExtGetBufferPointervQCOM(input_target input_params)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:3865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3865) · [LMX adapter: image.lm2:26040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26040)
+  Source: [SDL_opengles2_gl2ext.h:3865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3865) · [LMX adapter: image.lm2:26039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26039)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c79a8b75c0bdd1d9).
 
@@ -2022,15 +2022,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glExtGetBuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43362)
+- [`image.gpu\glExtGetBuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43361)
 
-  **Call shape [`glExtGetBuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43362):**
+  **Call shape [`glExtGetBuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43361):**
 
   ```lm2
   image.gpu\sdl\glExtGetBuffersQCOM(input_buffers input_maxBuffers input_numBuffers)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:3859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3859) · [LMX adapter: image.lm2:43353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43353) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengles2_gl2ext.h:3859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3859) · [LMX adapter: image.lm2:43352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43352) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83f842c2a21bf5da).
 
@@ -2038,9 +2038,9 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetActiveAtomicCounterBufferiv`](../../docs/core_catalog/bindings/image.lm2#L40634)
+- [`image.gpu\glGetActiveAtomicCounterBufferiv`](../../docs/core_catalog/bindings/image.lm2#L40633)
 
-  **Call shape [`glGetActiveAtomicCounterBufferiv`](../../docs/core_catalog/bindings/image.lm2#L40634):**
+  **Call shape [`glGetActiveAtomicCounterBufferiv`](../../docs/core_catalog/bindings/image.lm2#L40633):**
 
   ```lm2
   image.gpu\sdl\glGetActiveAtomicCounterBufferiv(input_program input_bufferIndex input_pname input_params)
@@ -2059,7 +2059,7 @@ Triangle:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2452) · [LMX adapter: image.lm2:40624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40624) · [glGetActiveAtomicCounterBufferiv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveAtomicCounterBufferiv.xml)
+  Source: [SDL_opengl_glext.h:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2452) · [LMX adapter: image.lm2:40623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40623) · [glGetActiveAtomicCounterBufferiv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveAtomicCounterBufferiv.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69ab219cf0b05cf3).
 
@@ -2067,15 +2067,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L16731)
+- [`image.gpu\glGetBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L16730)
 
-  **Call shape [`glGetBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L16731):**
+  **Call shape [`glGetBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L16730):**
 
   ```lm2
   image.gpu\sdl\glGetBufferParameteri64v(input_target input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:1782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1782) · [LMX adapter: image.lm2:16722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16722) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
+  Source: [SDL_opengl_glext.h:1782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1782) · [LMX adapter: image.lm2:16721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16721) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4d2ee86d85fb7847).
 
@@ -2083,15 +2083,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16410)
+- [`image.gpu\glGetBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16409)
 
-  **Call shape [`glGetBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16410):**
+  **Call shape [`glGetBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16409):**
 
   ```lm2
   image.gpu\sdl\glGetBufferParameteriv(input_target input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-854) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16401) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
+  Source: [SDL_opengl_glext.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-854) · [LMX adapter: image.lm2:16400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16400) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca110b8f409163a2).
 
@@ -2099,15 +2099,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetBufferParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L16418)
+- [`image.gpu\glGetBufferParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L16417)
 
-  **Call shape [`glGetBufferParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L16418):**
+  **Call shape [`glGetBufferParameterivARB`](../../docs/core_catalog/bindings/image.lm2#L16417):**
 
   ```lm2
   image.gpu\sdl\glGetBufferParameterivARB(input_target input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:5049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5049) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16401) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
+  Source: [SDL_opengl_glext.h:5049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5049) · [LMX adapter: image.lm2:16400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16400) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b51374221903472).
 
@@ -2115,15 +2115,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L16826)
+- [`image.gpu\glGetBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L16825)
 
-  **Call shape [`glGetBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L16826):**
+  **Call shape [`glGetBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L16825):**
 
   ```lm2
   image.gpu\sdl\glGetBufferParameterui64vNV(input_target input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:11398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11398) · [LMX adapter: image.lm2:16818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16818) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:11398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11398) · [LMX adapter: image.lm2:16817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16817) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32aac3ed4f6a59d3).
 
@@ -2131,15 +2131,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L17413)
+- [`image.gpu\glGetBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L17412)
 
-  **Call shape [`glGetBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L17413):**
+  **Call shape [`glGetBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L17412):**
 
   ```lm2
   image.gpu\sdl\glGetBufferPointerv(input_target input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-855) · [LMX adapter: image.lm2:17404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17404) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
+  Source: [SDL_opengl_glext.h:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-855) · [LMX adapter: image.lm2:17403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17403) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_504daf0a730fb2b6).
 
@@ -2147,15 +2147,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetBufferPointervARB`](../../docs/core_catalog/bindings/image.lm2#L17421)
+- [`image.gpu\glGetBufferPointervARB`](../../docs/core_catalog/bindings/image.lm2#L17420)
 
-  **Call shape [`glGetBufferPointervARB`](../../docs/core_catalog/bindings/image.lm2#L17421):**
+  **Call shape [`glGetBufferPointervARB`](../../docs/core_catalog/bindings/image.lm2#L17420):**
 
   ```lm2
   image.gpu\sdl\glGetBufferPointervARB(input_target input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:5050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5050) · [LMX adapter: image.lm2:17404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17404) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
+  Source: [SDL_opengl_glext.h:5050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5050) · [LMX adapter: image.lm2:17403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17403) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98f03bc1417cf333).
 
@@ -2163,15 +2163,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetBufferPointervOES`](../../docs/core_catalog/bindings/image.lm2#L17441)
+- [`image.gpu\glGetBufferPointervOES`](../../docs/core_catalog/bindings/image.lm2#L17440)
 
-  **Call shape [`glGetBufferPointervOES`](../../docs/core_catalog/bindings/image.lm2#L17441):**
+  **Call shape [`glGetBufferPointervOES`](../../docs/core_catalog/bindings/image.lm2#L17440):**
 
   ```lm2
   image.gpu\sdl\glGetBufferPointervOES(input_target input_pname input_params)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-429) · [LMX adapter: image.lm2:17432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17432) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
+  Source: [SDL_opengles2_gl2ext.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-429) · [LMX adapter: image.lm2:17431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17431) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bbd25fcc5aef139d).
 
@@ -2179,15 +2179,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetMemoryObjectDetachedResourcesuivNV`](../../docs/core_catalog/bindings/image.lm2#L32215)
+- [`image.gpu\glGetMemoryObjectDetachedResourcesuivNV`](../../docs/core_catalog/bindings/image.lm2#L32214)
 
-  **Call shape [`glGetMemoryObjectDetachedResourcesuivNV`](../../docs/core_catalog/bindings/image.lm2#L32215):**
+  **Call shape [`glGetMemoryObjectDetachedResourcesuivNV`](../../docs/core_catalog/bindings/image.lm2#L32214):**
 
   ```lm2
   image.gpu\sdl\glGetMemoryObjectDetachedResourcesuivNV(input_memory input_pname input_first input_count input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:10671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10671) · [LMX adapter: image.lm2:32202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32202) · [gl.xml:14171](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14171)
+  Source: [SDL_opengl_glext.h:10671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10671) · [LMX adapter: image.lm2:32201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32201) · [gl.xml:14171](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14171)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7289a171b3ff6af6).
 
@@ -2195,15 +2195,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33954)
+- [`image.gpu\glGetMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33953)
 
-  **Call shape [`glGetMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33954):**
+  **Call shape [`glGetMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33953):**
 
   ```lm2
   image.gpu\sdl\glGetMemoryObjectParameterivEXT(input_memoryObject input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:8080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8080) · [LMX adapter: image.lm2:33945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33945) · [gl.xml:14179](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14179)
+  Source: [SDL_opengl_glext.h:8080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8080) · [LMX adapter: image.lm2:33944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33944) · [gl.xml:14179](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b3fb5ca1b0f524d).
 
@@ -2211,15 +2211,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetNamedBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L34225)
+- [`image.gpu\glGetNamedBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L34224)
 
-  **Call shape [`glGetNamedBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L34225):**
+  **Call shape [`glGetNamedBufferParameteri64v`](../../docs/core_catalog/bindings/image.lm2#L34224):**
 
   ```lm2
   image.gpu\sdl\glGetNamedBufferParameteri64v(input_buffer input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:3036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3036) · [LMX adapter: image.lm2:34215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34215) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
+  Source: [SDL_opengl_glext.h:3036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3036) · [LMX adapter: image.lm2:34214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34214) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d965dee6b740a5ba).
 
@@ -2227,15 +2227,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetNamedBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L33707)
+- [`image.gpu\glGetNamedBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L33706)
 
-  **Call shape [`glGetNamedBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L33707):**
+  **Call shape [`glGetNamedBufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L33706):**
 
   ```lm2
   image.gpu\sdl\glGetNamedBufferParameteriv(input_buffer input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:3035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3035) · [LMX adapter: image.lm2:33697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33697) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
+  Source: [SDL_opengl_glext.h:3035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3035) · [LMX adapter: image.lm2:33696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33696) · [glGetBufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferParameter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_68a040ce8bcb154d).
 
@@ -2243,15 +2243,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetNamedBufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33714)
+- [`image.gpu\glGetNamedBufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33713)
 
-  **Call shape [`glGetNamedBufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33714):**
+  **Call shape [`glGetNamedBufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33713):**
 
   ```lm2
   image.gpu\sdl\glGetNamedBufferParameterivEXT(input_buffer input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:7461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7461) · [LMX adapter: image.lm2:33697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33697) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7461) · [LMX adapter: image.lm2:33696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33696) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b54591344193989c).
 
@@ -2259,15 +2259,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetNamedBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L34503)
+- [`image.gpu\glGetNamedBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L34502)
 
-  **Call shape [`glGetNamedBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L34503):**
+  **Call shape [`glGetNamedBufferParameterui64vNV`](../../docs/core_catalog/bindings/image.lm2#L34502):**
 
   ```lm2
   image.gpu\sdl\glGetNamedBufferParameterui64vNV(input_buffer input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:11399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11399) · [LMX adapter: image.lm2:34494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34494) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:11399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11399) · [LMX adapter: image.lm2:34493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34493) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_15554ab9d4e1ff26).
 
@@ -2275,15 +2275,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetNamedBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L34912)
+- [`image.gpu\glGetNamedBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L34911)
 
-  **Call shape [`glGetNamedBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L34912):**
+  **Call shape [`glGetNamedBufferPointerv`](../../docs/core_catalog/bindings/image.lm2#L34911):**
 
   ```lm2
   image.gpu\sdl\glGetNamedBufferPointerv(input_buffer input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3037) · [LMX adapter: image.lm2:34903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34903) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
+  Source: [SDL_opengl_glext.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3037) · [LMX adapter: image.lm2:34902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34902) · [glGetBufferPointerv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetBufferPointerv.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_be751e8050dca264).
 
@@ -2291,15 +2291,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetNamedBufferPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L34919)
+- [`image.gpu\glGetNamedBufferPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L34918)
 
-  **Call shape [`glGetNamedBufferPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L34919):**
+  **Call shape [`glGetNamedBufferPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L34918):**
 
   ```lm2
   image.gpu\sdl\glGetNamedBufferPointervEXT(input_buffer input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:7462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7462) · [LMX adapter: image.lm2:34903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34903) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7462) · [LMX adapter: image.lm2:34902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34902) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_18555ed12f4fe944).
 
@@ -2307,15 +2307,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetObjectBufferfvATI`](../../docs/core_catalog/bindings/image.lm2#L33543)
+- [`image.gpu\glGetObjectBufferfvATI`](../../docs/core_catalog/bindings/image.lm2#L33542)
 
-  **Call shape [`glGetObjectBufferfvATI`](../../docs/core_catalog/bindings/image.lm2#L33543):**
+  **Call shape [`glGetObjectBufferfvATI`](../../docs/core_catalog/bindings/image.lm2#L33542):**
 
   ```lm2
   image.gpu\sdl\glGetObjectBufferfvATI(input_buffer input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:6637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6637) · [LMX adapter: image.lm2:33534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33534) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:6637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6637) · [LMX adapter: image.lm2:33533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33533) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78811d5012497540).
 
@@ -2323,15 +2323,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glGetObjectBufferivATI`](../../docs/core_catalog/bindings/image.lm2#L33721)
+- [`image.gpu\glGetObjectBufferivATI`](../../docs/core_catalog/bindings/image.lm2#L33720)
 
-  **Call shape [`glGetObjectBufferivATI`](../../docs/core_catalog/bindings/image.lm2#L33721):**
+  **Call shape [`glGetObjectBufferivATI`](../../docs/core_catalog/bindings/image.lm2#L33720):**
 
   ```lm2
   image.gpu\sdl\glGetObjectBufferivATI(input_buffer input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:6638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6638) · [LMX adapter: image.lm2:33697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33697) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:6638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6638) · [LMX adapter: image.lm2:33696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33696) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5bc4bcc134490c9).
 
@@ -2339,15 +2339,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glIsBuffer`](../../docs/core_catalog/bindings/image.lm2#L8724)
+- [`image.gpu\glIsBuffer`](../../docs/core_catalog/bindings/image.lm2#L8723)
 
-  **Call shape [`glIsBuffer`](../../docs/core_catalog/bindings/image.lm2#L8724):**
+  **Call shape [`glIsBuffer`](../../docs/core_catalog/bindings/image.lm2#L8723):**
 
   ```lm2
   image.gpu\sdl\glIsBuffer(input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-848) · [LMX adapter: image.lm2:8719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8719) · [glIsBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsBuffer.xml)
+  Source: [SDL_opengl_glext.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-848) · [LMX adapter: image.lm2:8718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8718) · [glIsBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17ab04e3a648eaf0).
 
@@ -2355,15 +2355,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glIsBufferARB`](../../docs/core_catalog/bindings/image.lm2#L8729)
+- [`image.gpu\glIsBufferARB`](../../docs/core_catalog/bindings/image.lm2#L8728)
 
-  **Call shape [`glIsBufferARB`](../../docs/core_catalog/bindings/image.lm2#L8729):**
+  **Call shape [`glIsBufferARB`](../../docs/core_catalog/bindings/image.lm2#L8728):**
 
   ```lm2
   image.gpu\sdl\glIsBufferARB(input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:5043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5043) · [LMX adapter: image.lm2:8719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8719) · [glIsBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsBuffer.xml)
+  Source: [SDL_opengl_glext.h:5043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5043) · [LMX adapter: image.lm2:8718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8718) · [glIsBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a805e1db69d5a48).
 
@@ -2371,15 +2371,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glIsBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6170)
+- [`image.gpu\glIsBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6169)
 
-  **Call shape [`glIsBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6170):**
+  **Call shape [`glIsBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L6169):**
 
   ```lm2
   image.gpu\sdl\glIsBufferResidentNV(input_target)
   ```
 
-  Source: [SDL_opengl_glext.h:11394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11394) · [LMX adapter: image.lm2:6165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6165)
+  Source: [SDL_opengl_glext.h:11394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11394) · [LMX adapter: image.lm2:6164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6164)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dec92744940f86a8).
 
@@ -2387,15 +2387,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glIsMemoryObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L9248)
+- [`image.gpu\glIsMemoryObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L9247)
 
-  **Call shape [`glIsMemoryObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L9248):**
+  **Call shape [`glIsMemoryObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L9247):**
 
   ```lm2
   image.gpu\sdl\glIsMemoryObjectEXT(input_memoryObject)
   ```
 
-  Source: [SDL_opengl_glext.h:8077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8077) · [LMX adapter: image.lm2:9243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9243) · [gl.xml:16956](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16956)
+  Source: [SDL_opengl_glext.h:8077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8077) · [LMX adapter: image.lm2:9242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9242) · [gl.xml:16956](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16956)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7abde394804cbb78).
 
@@ -2403,15 +2403,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glIsNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8734)
+- [`image.gpu\glIsNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8733)
 
-  **Call shape [`glIsNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8734):**
+  **Call shape [`glIsNamedBufferResidentNV`](../../docs/core_catalog/bindings/image.lm2#L8733):**
 
   ```lm2
   image.gpu\sdl\glIsNamedBufferResidentNV(input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:11397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11397) · [LMX adapter: image.lm2:8719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8719) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:11397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11397) · [LMX adapter: image.lm2:8718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8718) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b58f6c9935b13a34).
 
@@ -2419,15 +2419,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glIsObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8739)
+- [`image.gpu\glIsObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8738)
 
-  **Call shape [`glIsObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8739):**
+  **Call shape [`glIsObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8738):**
 
   ```lm2
   image.gpu\sdl\glIsObjectBufferATI(input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:6635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6635) · [LMX adapter: image.lm2:8719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8719) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:6635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6635) · [LMX adapter: image.lm2:8718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8718) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e4078162d5d09a0a).
 
@@ -2448,15 +2448,15 @@ Triangle:
 | `flags`, `usage`, `commit` | Storage flags, expected usage and commitment/decommitment of sparse-buffer pages. |
 | `pname`, `param`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 
-- [`image.gpu\glBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L23351)
+- [`image.gpu\glBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L23350)
 
-  **Call shape [`glBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L23351):**
+  **Call shape [`glBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L23350):**
 
   ```lm2
   image.gpu\sdl\glBufferAttachMemoryNV(input_target input_memory input_offset)
   ```
 
-  Source: [SDL_opengl_glext.h:10674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10674) · [LMX adapter: image.lm2:23342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23342) · [gl.xml:8299](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8299)
+  Source: [SDL_opengl_glext.h:10674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10674) · [LMX adapter: image.lm2:23341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23341) · [gl.xml:8299](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f71d3739c203645).
 
@@ -2464,15 +2464,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L20418)
+- [`image.gpu\glBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L20417)
 
-  **Call shape [`glBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L20418):**
+  **Call shape [`glBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L20417):**
 
   ```lm2
   image.gpu\sdl\glBufferPageCommitmentARB(input_target input_offset input_size input_commit)
   ```
 
-  Source: [SDL_opengl_glext.h:4574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4574) · [LMX adapter: image.lm2:20407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20407) · [gl.xml:8320](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8320)
+  Source: [SDL_opengl_glext.h:4574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4574) · [LMX adapter: image.lm2:20406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20406) · [gl.xml:8320](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e5da2ec5d47c09d).
 
@@ -2480,15 +2480,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L20456)
+- [`image.gpu\glBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L20455)
 
-  **Call shape [`glBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L20456):**
+  **Call shape [`glBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L20455):**
 
   ```lm2
   image.gpu\sdl\glBufferPageCommitmentMemNV(input_target input_offset input_size input_memory input_memOffset input_commit)
   ```
 
-  Source: [SDL_opengl_glext.h:10687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10687) · [LMX adapter: image.lm2:20441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20441) · [gl.xml:8327](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8327)
+  Source: [SDL_opengl_glext.h:10687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10687) · [LMX adapter: image.lm2:20440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20440) · [gl.xml:8327](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca70ec0fa4ea4b07).
 
@@ -2496,15 +2496,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferParameteriAPPLE`](../../docs/core_catalog/bindings/image.lm2#L14063)
+- [`image.gpu\glBufferParameteriAPPLE`](../../docs/core_catalog/bindings/image.lm2#L14062)
 
-  **Call shape [`glBufferParameteriAPPLE`](../../docs/core_catalog/bindings/image.lm2#L14063):**
+  **Call shape [`glBufferParameteriAPPLE`](../../docs/core_catalog/bindings/image.lm2#L14062):**
 
   ```lm2
   image.gpu\sdl\glBufferParameteriAPPLE(input_target input_pname input_param)
   ```
 
-  Source: [SDL_opengl_glext.h:6191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6191) · [LMX adapter: image.lm2:14055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14055)
+  Source: [SDL_opengl_glext.h:6191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6191) · [LMX adapter: image.lm2:14054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b2d8878ccbb086f5).
 
@@ -2512,15 +2512,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L22106)
+- [`image.gpu\glBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L22105)
 
-  **Call shape [`glBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L22106):**
+  **Call shape [`glBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L22105):**
 
   ```lm2
   image.gpu\sdl\glBufferStorage(input_target input_size input_data input_flags)
   ```
 
-  Source: [SDL_opengl_glext.h:2846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2846) · [LMX adapter: image.lm2:22091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22091) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
+  Source: [SDL_opengl_glext.h:2846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2846) · [LMX adapter: image.lm2:22090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22090) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7204accda1fe547).
 
@@ -2528,15 +2528,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L22125)
+- [`image.gpu\glBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L22124)
 
-  **Call shape [`glBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L22125):**
+  **Call shape [`glBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L22124):**
 
   ```lm2
   image.gpu\sdl\glBufferStorageEXT(input_target input_size input_data input_flags)
   ```
 
-  Source: [SDL_opengles2_gl2ext.h:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1160) · [LMX adapter: image.lm2:22110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22110) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
+  Source: [SDL_opengles2_gl2ext.h:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1160) · [LMX adapter: image.lm2:22109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22109) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_31b74bcb2d29d6ba).
 
@@ -2544,15 +2544,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L20436)
+- [`image.gpu\glBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L20435)
 
-  **Call shape [`glBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L20436):**
+  **Call shape [`glBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L20435):**
 
   ```lm2
   image.gpu\sdl\glBufferStorageExternalEXT(input_target input_offset input_size input_clientBuffer input_flags)
   ```
 
-  Source: [SDL_opengl_glext.h:7647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7647) · [LMX adapter: image.lm2:20423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20423) · [gl.xml:8357](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8357)
+  Source: [SDL_opengl_glext.h:7647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7647) · [LMX adapter: image.lm2:20422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20422) · [gl.xml:8357](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0c6003e489426c1).
 
@@ -2560,15 +2560,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L22086)
+- [`image.gpu\glBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L22085)
 
-  **Call shape [`glBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L22086):**
+  **Call shape [`glBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L22085):**
 
   ```lm2
   image.gpu\sdl\glBufferStorageMemEXT(input_target input_size input_memory input_offset)
   ```
 
-  Source: [SDL_opengl_glext.h:8085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8085) · [LMX adapter: image.lm2:22075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22075) · [gl.xml:8365](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8365)
+  Source: [SDL_opengl_glext.h:8085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8085) · [LMX adapter: image.lm2:22074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22074) · [gl.xml:8365](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8365)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3b74cdebc8b330f).
 
@@ -2576,15 +2576,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glFreeObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8758)
+- [`image.gpu\glFreeObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8757)
 
-  **Call shape [`glFreeObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8758):**
+  **Call shape [`glFreeObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L8757):**
 
   ```lm2
   image.gpu\sdl\glFreeObjectBufferATI(input_buffer)
   ```
 
-  Source: [SDL_opengl_glext.h:6639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6639) · [LMX adapter: image.lm2:8753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8753) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:6639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6639) · [LMX adapter: image.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8752) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_185ba8078af2a550).
 
@@ -2592,15 +2592,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L34702)
+- [`image.gpu\glMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L34701)
 
-  **Call shape [`glMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L34702):**
+  **Call shape [`glMemoryObjectParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L34701):**
 
   ```lm2
   image.gpu\sdl\glMemoryObjectParameterivEXT(input_memoryObject input_pname input_params)
   ```
 
-  Source: [SDL_opengl_glext.h:8079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8079) · [LMX adapter: image.lm2:34693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34693) · [gl.xml:17987](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17987)
+  Source: [SDL_opengl_glext.h:8079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8079) · [LMX adapter: image.lm2:34692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34692) · [gl.xml:17987](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a17804be308b9ffd).
 
@@ -2608,15 +2608,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L41482)
+- [`image.gpu\glNamedBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L41481)
 
-  **Call shape [`glNamedBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L41482):**
+  **Call shape [`glNamedBufferAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L41481):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferAttachMemoryNV(input_buffer input_memory input_offset)
   ```
 
-  Source: [SDL_opengl_glext.h:10676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10676) · [LMX adapter: image.lm2:41474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41474) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:10676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10676) · [LMX adapter: image.lm2:41473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41473) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81d9c475902aecdf).
 
@@ -2624,15 +2624,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L38476)
+- [`image.gpu\glNamedBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L38475)
 
-  **Call shape [`glNamedBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L38476):**
+  **Call shape [`glNamedBufferPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L38475):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferPageCommitmentARB(input_buffer input_offset input_size input_commit)
   ```
 
-  Source: [SDL_opengl_glext.h:4576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4576) · [LMX adapter: image.lm2:38465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38465) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:4576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4576) · [LMX adapter: image.lm2:38464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38464) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_927ebdb477124ee9).
 
@@ -2640,15 +2640,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L38484)
+- [`image.gpu\glNamedBufferPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L38483)
 
-  **Call shape [`glNamedBufferPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L38484):**
+  **Call shape [`glNamedBufferPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L38483):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferPageCommitmentEXT(input_buffer input_offset input_size input_commit)
   ```
 
-  Source: [SDL_opengl_glext.h:4575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4575) · [LMX adapter: image.lm2:38465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38465) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:4575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4575) · [LMX adapter: image.lm2:38464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38464) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f534f6b9f58c04a3).
 
@@ -2656,15 +2656,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L38522)
+- [`image.gpu\glNamedBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L38521)
 
-  **Call shape [`glNamedBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L38522):**
+  **Call shape [`glNamedBufferPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L38521):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferPageCommitmentMemNV(input_buffer input_offset input_size input_memory input_memOffset input_commit)
   ```
 
-  Source: [SDL_opengl_glext.h:10689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10689) · [LMX adapter: image.lm2:38507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38507) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:10689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10689) · [LMX adapter: image.lm2:38506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38506) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0596264ec7ae28a).
 
@@ -2672,15 +2672,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L40049)
+- [`image.gpu\glNamedBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L40048)
 
-  **Call shape [`glNamedBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L40049):**
+  **Call shape [`glNamedBufferStorage`](../../docs/core_catalog/bindings/image.lm2#L40048):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferStorage(input_buffer input_size input_data input_flags)
   ```
 
-  Source: [SDL_opengl_glext.h:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3025) · [LMX adapter: image.lm2:40035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40035) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
+  Source: [SDL_opengl_glext.h:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3025) · [LMX adapter: image.lm2:40034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40034) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e300570f0f532c5).
 
@@ -2688,15 +2688,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L40060)
+- [`image.gpu\glNamedBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L40059)
 
-  **Call shape [`glNamedBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L40060):**
+  **Call shape [`glNamedBufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L40059):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferStorageEXT(input_buffer input_size input_data input_flags)
   ```
 
-  Source: [SDL_opengl_glext.h:7573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7573) · [LMX adapter: image.lm2:40035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40035) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
+  Source: [SDL_opengl_glext.h:7573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7573) · [LMX adapter: image.lm2:40034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40034) · [glBufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBufferStorage.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_208fa1791920ae2c).
 
@@ -2704,15 +2704,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L38502)
+- [`image.gpu\glNamedBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L38501)
 
-  **Call shape [`glNamedBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L38502):**
+  **Call shape [`glNamedBufferStorageExternalEXT`](../../docs/core_catalog/bindings/image.lm2#L38501):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferStorageExternalEXT(input_buffer input_offset input_size input_clientBuffer input_flags)
   ```
 
-  Source: [SDL_opengl_glext.h:7648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7648) · [LMX adapter: image.lm2:38489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38489) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:7648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7648) · [LMX adapter: image.lm2:38488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38488) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76741f08b7d70fef).
 
@@ -2720,15 +2720,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNamedBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L40030)
+- [`image.gpu\glNamedBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L40029)
 
-  **Call shape [`glNamedBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L40030):**
+  **Call shape [`glNamedBufferStorageMemEXT`](../../docs/core_catalog/bindings/image.lm2#L40029):**
 
   ```lm2
   image.gpu\sdl\glNamedBufferStorageMemEXT(input_buffer input_size input_memory input_offset)
   ```
 
-  Source: [SDL_opengl_glext.h:8090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8090) · [LMX adapter: image.lm2:40019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40019) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:8090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8090) · [LMX adapter: image.lm2:40018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40018) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_40c8da846a6d59a9).
 
@@ -2736,15 +2736,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glNewObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L28725)
+- [`image.gpu\glNewObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L28724)
 
-  **Call shape [`glNewObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L28725):**
+  **Call shape [`glNewObjectBufferATI`](../../docs/core_catalog/bindings/image.lm2#L28724):**
 
   ```lm2
   image.gpu\sdl\glNewObjectBufferATI(input_size input_pointer input_usage)
   ```
 
-  Source: [SDL_opengl_glext.h:6634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6634) · [LMX adapter: image.lm2:28716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28716) · [gl.xml:19692](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19692)
+  Source: [SDL_opengl_glext.h:6634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6634) · [LMX adapter: image.lm2:28715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28715) · [gl.xml:19692](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19692)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19c4295462a78604).
 
@@ -2752,15 +2752,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glResetMemoryObjectParameterNV`](../../docs/core_catalog/bindings/image.lm2#L30635)
+- [`image.gpu\glResetMemoryObjectParameterNV`](../../docs/core_catalog/bindings/image.lm2#L30634)
 
-  **Call shape [`glResetMemoryObjectParameterNV`](../../docs/core_catalog/bindings/image.lm2#L30635):**
+  **Call shape [`glResetMemoryObjectParameterNV`](../../docs/core_catalog/bindings/image.lm2#L30634):**
 
   ```lm2
   image.gpu\sdl\glResetMemoryObjectParameterNV(input_memory input_pname)
   ```
 
-  Source: [SDL_opengl_glext.h:10672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10672) · [LMX adapter: image.lm2:30628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30628)
+  Source: [SDL_opengl_glext.h:10672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10672) · [LMX adapter: image.lm2:30627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30627)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_73729ad5734748f7).
 
@@ -2768,9 +2768,9 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glResizeBuffersMESA`](../../docs/core_catalog/bindings/image.lm2#L46142)
+- [`image.gpu\glResizeBuffersMESA`](../../docs/core_catalog/bindings/image.lm2#L46141)
 
-  **Call shape [`glResizeBuffersMESA`](../../docs/core_catalog/bindings/image.lm2#L46142):**
+  **Call shape [`glResizeBuffersMESA`](../../docs/core_catalog/bindings/image.lm2#L46141):**
 
   ```lm2
   image.gpu\sdl\glResizeBuffersMESA()
@@ -2789,7 +2789,7 @@ Triangle:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:9704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9704) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
+  Source: [SDL_opengl_glext.h:9704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9704) · [LMX adapter: image.lm2:45996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_313f0733519e88fd).
 
@@ -2808,9 +2808,9 @@ Triangle:
 | `size` | Imported memory size in bytes. |
 | `fd`, `handle`, `name`, `handleType` | External-memory descriptor, handle or name and its handle type. |
 
-- [`image.gpu\glImportMemoryFdEXT`](../../docs/core_catalog/bindings/image.lm2#L40285)
+- [`image.gpu\glImportMemoryFdEXT`](../../docs/core_catalog/bindings/image.lm2#L40284)
 
-  **Call shape [`glImportMemoryFdEXT`](../../docs/core_catalog/bindings/image.lm2#L40285):**
+  **Call shape [`glImportMemoryFdEXT`](../../docs/core_catalog/bindings/image.lm2#L40284):**
 
   ```lm2
   image.gpu\sdl\glImportMemoryFdEXT(input_memory input_size input_handleType input_fd)
@@ -2829,7 +2829,7 @@ Triangle:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:8101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8101) · [LMX adapter: image.lm2:40274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40274) · [gl.xml:16628](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16628)
+  Source: [SDL_opengl_glext.h:8101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8101) · [LMX adapter: image.lm2:40273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40273) · [gl.xml:16628](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6bbc38e2bdf5f70).
 
@@ -2837,15 +2837,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glImportMemoryWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L40317)
+- [`image.gpu\glImportMemoryWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L40316)
 
-  **Call shape [`glImportMemoryWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L40317):**
+  **Call shape [`glImportMemoryWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L40316):**
 
   ```lm2
   image.gpu\sdl\glImportMemoryWin32HandleEXT(input_memory input_size input_handleType input_handle)
   ```
 
-  Source: [SDL_opengl_glext.h:8119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8119) · [LMX adapter: image.lm2:40306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40306) · [gl.xml:16635](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16635)
+  Source: [SDL_opengl_glext.h:8119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8119) · [LMX adapter: image.lm2:40305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40305) · [gl.xml:16635](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16635)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef8646942b7ed78f).
 
@@ -2853,15 +2853,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glImportMemoryWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L40301)
+- [`image.gpu\glImportMemoryWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L40300)
 
-  **Call shape [`glImportMemoryWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L40301):**
+  **Call shape [`glImportMemoryWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L40300):**
 
   ```lm2
   image.gpu\sdl\glImportMemoryWin32NameEXT(input_memory input_size input_handleType input_name)
   ```
 
-  Source: [SDL_opengl_glext.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8120) · [LMX adapter: image.lm2:40290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40290) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
+  Source: [SDL_opengl_glext.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8120) · [LMX adapter: image.lm2:40289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40289) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5000af7d7dc42b0d).
 
@@ -2880,9 +2880,9 @@ Triangle:
 | `buffer`, `buffers` | Vertex buffer or buffer array. |
 | `offset`, `offsets`, `stride`, `strides` | Starting offsets and record strides in bytes, one per buffer. |
 
-- [`image.gpu\glVertexArrayElementBuffer`](../../docs/core_catalog/bindings/image.lm2#L9832)
+- [`image.gpu\glVertexArrayElementBuffer`](../../docs/core_catalog/bindings/image.lm2#L9831)
 
-  **Call shape [`glVertexArrayElementBuffer`](../../docs/core_catalog/bindings/image.lm2#L9832):**
+  **Call shape [`glVertexArrayElementBuffer`](../../docs/core_catalog/bindings/image.lm2#L9831):**
 
   ```lm2
   image.gpu\sdl\glVertexArrayElementBuffer(input_vaobj input_buffer)
@@ -2901,7 +2901,7 @@ Triangle:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:3097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3097) · [LMX adapter: image.lm2:9826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9826) · [glVertexArrayElementBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexArrayElementBuffer.xml)
+  Source: [SDL_opengl_glext.h:3097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3097) · [LMX adapter: image.lm2:9825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9825) · [glVertexArrayElementBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexArrayElementBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad1edb9a7f4e1b83).
 
@@ -2909,15 +2909,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVertexArrayVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L41635)
+- [`image.gpu\glVertexArrayVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L41634)
 
-  **Call shape [`glVertexArrayVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L41635):**
+  **Call shape [`glVertexArrayVertexBuffer`](../../docs/core_catalog/bindings/image.lm2#L41634):**
 
   ```lm2
   image.gpu\sdl\glVertexArrayVertexBuffer(input_vaobj input_bindingindex input_buffer input_offset input_stride)
   ```
 
-  Source: [SDL_opengl_glext.h:3098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3098) · [LMX adapter: image.lm2:41614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41614) · [glBindVertexBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffer.xml)
+  Source: [SDL_opengl_glext.h:3098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3098) · [LMX adapter: image.lm2:41613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41613) · [glBindVertexBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49b9beb17ef6f1c1).
 
@@ -2925,15 +2925,15 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glVertexArrayVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L41469)
+- [`image.gpu\glVertexArrayVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L41468)
 
-  **Call shape [`glVertexArrayVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L41469):**
+  **Call shape [`glVertexArrayVertexBuffers`](../../docs/core_catalog/bindings/image.lm2#L41468):**
 
   ```lm2
   image.gpu\sdl\glVertexArrayVertexBuffers(input_vaobj input_first input_count input_buffers input_offsets input_strides)
   ```
 
-  Source: [SDL_opengl_glext.h:3099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3099) · [LMX adapter: image.lm2:41455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41455) · [glBindVertexBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffers.xml)
+  Source: [SDL_opengl_glext.h:3099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3099) · [LMX adapter: image.lm2:41454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41454) · [glBindVertexBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindVertexBuffers.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19176e838e8c2e8c).
 
@@ -2950,15 +2950,15 @@ Triangle:
 | --- | --- |
 | `mask` | Allowed multisample mask applied to each fragment’s sample mask. glTagSampleBufferSGIX tags the current sample buffer without arguments. |
 
-- [`image.gpu\glTagSampleBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L46167)
+- [`image.gpu\glTagSampleBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L46166)
 
-  **Call shape [`glTagSampleBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L46167):**
+  **Call shape [`glTagSampleBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L46166):**
 
   ```lm2
   image.gpu\sdl\glTagSampleBufferSGIX()
   ```
 
-  Source: [SDL_opengl_glext.h:12906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12906) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
+  Source: [SDL_opengl_glext.h:12906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12906) · [LMX adapter: image.lm2:45996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f55e6b09d90295d).
 
@@ -2966,9 +2966,9 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\glTbufferMask3DFX`](../../docs/core_catalog/bindings/image.lm2#L9223)
+- [`image.gpu\glTbufferMask3DFX`](../../docs/core_catalog/bindings/image.lm2#L9222)
 
-  **Call shape [`glTbufferMask3DFX`](../../docs/core_catalog/bindings/image.lm2#L9223):**
+  **Call shape [`glTbufferMask3DFX`](../../docs/core_catalog/bindings/image.lm2#L9222):**
 
   ```lm2
   image.gpu\sdl\glTbufferMask3DFX(input_mask)
@@ -2987,7 +2987,7 @@ Triangle:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  Source: [SDL_opengl_glext.h:5675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5675) · [LMX adapter: image.lm2:9218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9218) · [gl.xml:23833](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23833)
+  Source: [SDL_opengl_glext.h:5675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5675) · [LMX adapter: image.lm2:9217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9217) · [gl.xml:23833](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23833)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a8626ee44122aa6).
 
@@ -3007,9 +3007,9 @@ Triangle:
 | `firstGlyphIndex`, `numGlyphs`, `firstPathName` | First glyph, glyph count and first generated path ID. |
 | `pathParameterTemplate`, `emScale` | Template path providing parameters and em-unit scale. |
 
-- [`image.gpu\glPathMemoryGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L32616)
+- [`image.gpu\glPathMemoryGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L32615)
 
-  **Call shape [`glPathMemoryGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L32616):**
+  **Call shape [`glPathMemoryGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L32615):**
 
   ```lm2
   image.gpu\sdl\glPathMemoryGlyphIndexArrayNV(input_firstPathName input_fontTarget input_fontSize input_fontData input_faceIndex input_firstGlyphIndex input_numGlyphs input_pathParameterTemplate input_emScale)
@@ -3038,7 +3038,7 @@ Triangle:
 
   Calling `run` yields a `GLAPI_GLenum_APIENTRY` value that another method of the same input type can receive.
 
-  Source: [SDL_opengl_glext.h:11100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11100) · [LMX adapter: image.lm2:32595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32595) · [gl.xml:20116](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20116)
+  Source: [SDL_opengl_glext.h:11100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11100) · [LMX adapter: image.lm2:32594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32594) · [gl.xml:20116](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fadece8f771edd10).
 
@@ -3055,17 +3055,17 @@ Triangle:
 | --- | --- |
 | `buf`, `desc` | Buffer and description of the data/range to record. |
 
-- [`image.gpu\sg_seal_buffer`](../../docs/core_catalog/bindings/image.lm2#L57163)
+- [`image.gpu\sg_seal_buffer`](../../docs/core_catalog/bindings/image.lm2#L57162)
 
-  **Call shape [`sg_seal_buffer`](../../docs/core_catalog/bindings/image.lm2#L57163):**
+  **Call shape [`sg_seal_buffer`](../../docs/core_catalog/bindings/image.lm2#L57162):**
 
   ```lm2
   image.gpu\sokol\sg_seal_buffer(input_buf)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29972) · [LMX adapter: image.lm2:57144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
+  **Implementation in header:** [sokol_gfx.h:29972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29972) · [LMX adapter: image.lm2:57143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57143)
 
-  Source: [sokol_gfx.h:6332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6332) · [LMX adapter: image.lm2:57144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
+  Source: [sokol_gfx.h:6332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6332) · [LMX adapter: image.lm2:57143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3e52d683cafc4b20).
 
@@ -3073,11 +3073,11 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_write_buffer_transient`](../../docs/core_catalog/bindings/image.lm2#L56762)
+- [`image.gpu\sg_write_buffer_transient`](../../docs/core_catalog/bindings/image.lm2#L56761)
 
   resource update functions (wip new resource update api)
 
-  **Call shape [`sg_write_buffer_transient`](../../docs/core_catalog/bindings/image.lm2#L56762):**
+  **Call shape [`sg_write_buffer_transient`](../../docs/core_catalog/bindings/image.lm2#L56761):**
 
   ```lm2
   image.gpu\sokol\sg_write_buffer_transient(input_desc)
@@ -3096,9 +3096,9 @@ Triangle:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  **Implementation in header:** [sokol_gfx.h:29874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29874) · [LMX adapter: image.lm2:56756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56756)
+  **Implementation in header:** [sokol_gfx.h:29874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29874) · [LMX adapter: image.lm2:56755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56755)
 
-  Source: [sokol_gfx.h:6327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6327) · [LMX adapter: image.lm2:56756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56756) · [sokol_gfx.h:6328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6328) · [LMX adapter: image.lm2:56756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56756)
+  Source: [sokol_gfx.h:6327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6327) · [LMX adapter: image.lm2:56755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56755) · [sokol_gfx.h:6328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6328) · [LMX adapter: image.lm2:56755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56755)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e4308525245de0b6).
 
@@ -3106,17 +3106,17 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\sg_write_buffer_unsealed`](../../docs/core_catalog/bindings/image.lm2#L56768)
+- [`image.gpu\sg_write_buffer_unsealed`](../../docs/core_catalog/bindings/image.lm2#L56767)
 
-  **Call shape [`sg_write_buffer_unsealed`](../../docs/core_catalog/bindings/image.lm2#L56768):**
+  **Call shape [`sg_write_buffer_unsealed`](../../docs/core_catalog/bindings/image.lm2#L56767):**
 
   ```lm2
   image.gpu\sokol\sg_write_buffer_unsealed(input_desc)
   ```
 
-  **Implementation in header:** [sokol_gfx.h:29932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29932) · [LMX adapter: image.lm2:56756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56756)
+  **Implementation in header:** [sokol_gfx.h:29932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29932) · [LMX adapter: image.lm2:56755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56755)
 
-  Source: [sokol_gfx.h:6330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6330) · [LMX adapter: image.lm2:56756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56756)
+  Source: [sokol_gfx.h:6330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6330) · [LMX adapter: image.lm2:56755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56755)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_912dd8f212ea1ae3).
 
@@ -3133,17 +3133,17 @@ Triangle:
 | --- | --- |
 | `ptr`, `user_data` | Address to release and configured allocator user data. |
 
-- [`image.gpu\smemtrack_free`](../../docs/core_catalog/bindings/image.lm2#L56428)
+- [`image.gpu\smemtrack_free`](../../docs/core_catalog/bindings/image.lm2#L56427)
 
-  **Call shape [`smemtrack_free`](../../docs/core_catalog/bindings/image.lm2#L56428):**
+  **Call shape [`smemtrack_free`](../../docs/core_catalog/bindings/image.lm2#L56427):**
 
   ```lm2
   image.gpu\sokol\smemtrack_free(input_ptr input_user_data)
   ```
 
-  **Implementation in header:** [sokol_memtrack.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-152) · [LMX adapter: image.lm2:56423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56423)
+  **Implementation in header:** [sokol_memtrack.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-152) · [LMX adapter: image.lm2:56422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56422)
 
-  Source: [sokol_memtrack.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-100) · [LMX adapter: image.lm2:56423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56423) · [sokol_memtrack.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-100) · [LMX adapter: image.lm2:56423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56423)
+  Source: [sokol_memtrack.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-100) · [LMX adapter: image.lm2:56422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56422) · [sokol_memtrack.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-100) · [LMX adapter: image.lm2:56422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_bd3f3e121ed5bef6).
 
@@ -3151,9 +3151,9 @@ Triangle:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image.gpu\smemtrack_info`](../../docs/core_catalog/bindings/image.lm2#L56169)
+- [`image.gpu\smemtrack_info`](../../docs/core_catalog/bindings/image.lm2#L56168)
 
-  **Call shape [`smemtrack_info`](../../docs/core_catalog/bindings/image.lm2#L56169):**
+  **Call shape [`smemtrack_info`](../../docs/core_catalog/bindings/image.lm2#L56168):**
 
   ```lm2
   image.gpu\sokol\smemtrack_info()
@@ -3173,9 +3173,9 @@ Triangle:
 
   Calling `run` yields a `smemtrack_info_t` value that another method of the same input type can receive.
 
-  **Implementation in header:** [sokol_memtrack.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-163) · [LMX adapter: image.lm2:56164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56164)
+  **Implementation in header:** [sokol_memtrack.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-163) · [LMX adapter: image.lm2:56163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56163)
 
-  Source: [sokol_memtrack.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-98) · [LMX adapter: image.lm2:56164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56164)
+  Source: [sokol_memtrack.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-98) · [LMX adapter: image.lm2:56163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_10e912279224607b).
 

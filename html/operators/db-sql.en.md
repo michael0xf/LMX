@@ -10,9 +10,9 @@ Group: `db.sql`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sqlite3.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24209) | Embedded SQL databases, statements, transactions and extension APIs. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L20878) | Additional APR services: encoding, containers, XML and data access. |
-| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Example](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21515) | PostgreSQL connections, SQL queries and result access. |
+| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sqlite3.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24208) | Embedded SQL databases, statements, transactions and extension APIs. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L20877) | Additional APR services: encoding, containers, XML and data access. |
+| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Example](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21514) | PostgreSQL connections, SQL queries and result access. |
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
@@ -54,11 +54,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 | `nargs`, `args`, `nrows`, `res` | Query arguments and result storage: affected-row count, result object or a flat SQLite table with its dimensions. |
 | `prepFlags`, `callback`, `errmsg`, `pContext`, `xDestructor`, `label`, `random` | Prepare flags, row callback and its state; errmsg receives error text. Label names an APR prepared query, and random selects result-row access mode. |
 
-- [`db.sql\PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23378)
+- [`db.sql\PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23377)
 
   PQcancelReset
 
-  **Call shape [`PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23378):**
+  **Call shape [`PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23377):**
 
   ```lm2
   db.sql\postgresql_libpq\PQcancelReset(input_cancelConn)
@@ -74,7 +74,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-cancel.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-337)
 
-  Source: [fe-cancel.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-330) · [libpq-fe.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-382) · [LMX adapter: db.lm2:23367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23367)
+  Source: [fe-cancel.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-330) · [libpq-fe.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-382) · [LMX adapter: db.lm2:23366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_607ebb38b6676160).
 
@@ -82,11 +82,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22355)
+- [`db.sql\PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22354)
 
   Close prepared statements and portals
 
-  **Call shape [`PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22355):**
+  **Call shape [`PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22354):**
 
   ```lm2
   db.sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
@@ -109,7 +109,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-exec.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2538)
 
-  Source: [fe-exec.c:2526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2526) · [libpq-fe.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-616) · [LMX adapter: db.lm2:22347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22347)
+  Source: [fe-exec.c:2526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2526) · [libpq-fe.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-616) · [LMX adapter: db.lm2:22346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22346)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7fb238ddd3fa4ec1).
 
@@ -117,11 +117,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22362)
+- [`db.sql\PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22361)
 
   Describe prepared statements and portals
 
-  **Call shape [`PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22362):**
+  **Call shape [`PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22361):**
 
   ```lm2
   db.sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
@@ -146,7 +146,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-exec.c:2472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2472)
 
-  Source: [fe-exec.c:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2458) · [libpq-fe.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-610) · [LMX adapter: db.lm2:22347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22347)
+  Source: [fe-exec.c:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2458) · [libpq-fe.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-610) · [LMX adapter: db.lm2:22346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22346)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3017c31eab3c2758).
 
@@ -154,7 +154,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQexec`](../../docs/core_catalog/bindings/db.lm2#L22322)
+- [`db.sql\PQexec`](../../docs/core_catalog/bindings/db.lm2#L22321)
 
   Simple synchronous query
 
@@ -178,7 +178,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQexec`](../../docs/core_catalog/bindings/db.lm2#L22322):**
+  **Call shape [`PQexec`](../../docs/core_catalog/bindings/db.lm2#L22321):**
 
   ```lm2
   db.sql\postgresql_libpq\PQexec(input_conn input_query)
@@ -201,7 +201,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-exec.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2279)
 
-  Source: [fe-exec.c:2267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2267) · [libpq-fe.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-485) · [LMX adapter: db.lm2:22314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22314)
+  Source: [fe-exec.c:2267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2267) · [libpq-fe.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-485) · [LMX adapter: db.lm2:22313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d8646e2ff435cf8c).
 
@@ -209,11 +209,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22539)
+- [`db.sql\PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22538)
 
   PQexecPrepared Like PQexec, but execute a previously prepared statement, using extended query protocol so we can pass parameters
 
-  **Call shape [`PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22539):**
+  **Call shape [`PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22538):**
 
   ```lm2
   db.sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -221,7 +221,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-exec.c:2340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2340)
 
-  Source: [fe-exec.c:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2334) · [libpq-fe.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-498) · [LMX adapter: db.lm2:22519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22519)
+  Source: [fe-exec.c:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2334) · [libpq-fe.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-498) · [LMX adapter: db.lm2:22518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22518)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_bb1789318fb9f97d).
 
@@ -229,11 +229,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22467)
+- [`db.sql\PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22466)
 
   PQprepare Creates a prepared statement by issuing a Parse message.
 
-  **Call shape [`PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22467):**
+  **Call shape [`PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22466):**
 
   ```lm2
   db.sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -253,7 +253,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-exec.c:2323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2323)
 
-  Source: [fe-exec.c:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2311) · [libpq-fe.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-495) · [LMX adapter: db.lm2:22453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22453)
+  Source: [fe-exec.c:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2311) · [libpq-fe.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-495) · [LMX adapter: db.lm2:22452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22452)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_bc7928d0325a346f).
 
@@ -261,14 +261,14 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22335)
+- [`db.sql\PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22334)
 
   PQsendClosePrepared Submit a Close Statement command, but don't wait for it to finish
 
   **Result:** 1 if successfully submitted
   0 if error (conn->errorMessage is set)
 
-  **Call shape [`PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22335):**
+  **Call shape [`PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22334):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
@@ -276,7 +276,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-exec.c:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2573)
 
-  Source: [fe-exec.c:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2565) · [libpq-fe.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-619) · [LMX adapter: db.lm2:22326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22326)
+  Source: [fe-exec.c:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2565) · [libpq-fe.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-619) · [LMX adapter: db.lm2:22325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_18d98ab5b962c8d6).
 
@@ -284,14 +284,14 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22343)
+- [`db.sql\PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22342)
 
   PQsendDescribePrepared Submit a Describe Statement command, but don't wait for it to finish
 
   **Result:** 1 if successfully submitted
   0 if error (conn->errorMessage is set)
 
-  **Call shape [`PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22343):**
+  **Call shape [`PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22342):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
@@ -299,7 +299,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-exec.c:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2508)
 
-  Source: [fe-exec.c:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2500) · [libpq-fe.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-613) · [LMX adapter: db.lm2:22326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22326)
+  Source: [fe-exec.c:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2500) · [libpq-fe.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-613) · [LMX adapter: db.lm2:22325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_45aaef07403f834e).
 
@@ -307,14 +307,14 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22449)
+- [`db.sql\PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22448)
 
   PQsendPrepare Submit a Parse message, but don't wait for it to finish
 
   **Result:** 1 if successfully submitted
   0 if error (conn->errorMessage is set)
 
-  **Call shape [`PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22449):**
+  **Call shape [`PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22448):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -322,7 +322,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-exec.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1553)
 
-  Source: [fe-exec.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1545) · [libpq-fe.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-518) · [LMX adapter: db.lm2:22434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22434)
+  Source: [fe-exec.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1545) · [libpq-fe.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-518) · [LMX adapter: db.lm2:22433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f7b62e287666405b).
 
@@ -330,7 +330,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22310)
+- [`db.sql\PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22309)
 
   Interface for multiple-result or asynchronous queries
 
@@ -340,7 +340,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
   PQsendQueryContinue is a non-exported version that behaves identically
   except that it doesn't reset conn->errorMessage.
 
-  **Call shape [`PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22310):**
+  **Call shape [`PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22309):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendQuery(input_conn input_query)
@@ -369,7 +369,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-exec.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1433)
 
-  Source: [fe-exec.c:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1422) · [libpq-fe.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-506) · [LMX adapter: db.lm2:22300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22300)
+  Source: [fe-exec.c:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1422) · [libpq-fe.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-506) · [LMX adapter: db.lm2:22299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_21d3c3e6b8fb80da).
 
@@ -377,11 +377,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22515)
+- [`db.sql\PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22514)
 
   PQsendQueryPrepared Like PQsendQuery, but execute a previously prepared statement, using extended query protocol so we can pass parameters
 
-  **Call shape [`PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22515):**
+  **Call shape [`PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22514):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -389,7 +389,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [fe-exec.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1650)
 
-  Source: [fe-exec.c:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1644) · [libpq-fe.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-521) · [LMX adapter: db.lm2:22495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22495)
+  Source: [fe-exec.c:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1644) · [libpq-fe.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-521) · [LMX adapter: db.lm2:22494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22494)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_58f09a7b71f4a2ea).
 
@@ -397,13 +397,13 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21306)
+- [`db.sql\dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21305)
 
   apr_dbd_pquery: query using a prepared statement + args
 
   **Result:** 0 for success or error code
 
-  **Call shape [`apr_dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21306):**
+  **Call shape [`apr_dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21305):**
 
   ```lm2
   db.sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows input_statement input_nargs input_args)
@@ -411,7 +411,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [apr_dbd.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-478)
 
-  Source: [apr_dbd.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-401) · [LMX adapter: db.lm2:21287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21287) · [apr_dbd.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-412) · [LMX adapter: db.lm2:21287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21287)
+  Source: [apr_dbd.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-401) · [LMX adapter: db.lm2:21286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21286) · [apr_dbd.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-412) · [LMX adapter: db.lm2:21286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21286)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4306b2ba5257e0f7).
 
@@ -419,13 +419,13 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.sql\dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21282)
+- [`db.sql\dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21281)
 
   apr_dbd_prepare: prepare a statement
 
   **Result:** 0 for success or error code
 
-  **Call shape [`apr_dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21282):**
+  **Call shape [`apr_dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21281):**
 
   ```lm2
   db.sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
@@ -458,7 +458,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [apr_dbd.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-367)
 
-  Source: [apr_dbd.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-367) · [LMX adapter: db.lm2:21265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21265) · [apr_dbd.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-395) · [LMX adapter: db.lm2:21265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21265)
+  Source: [apr_dbd.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-367) · [LMX adapter: db.lm2:21264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21264) · [apr_dbd.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-395) · [LMX adapter: db.lm2:21264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ca87bd9112208903).
 
@@ -466,13 +466,13 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.sql\dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21418)
+- [`db.sql\dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21417)
 
   apr_dbd_pselect: select using a prepared statement + args
 
   **Result:** 0 for success or error code
 
-  **Call shape [`apr_dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21418):**
+  **Call shape [`apr_dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21417):**
 
   ```lm2
   db.sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input_statement input_random input_nargs input_args)
@@ -480,7 +480,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [apr_dbd.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-487)
 
-  Source: [apr_dbd.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-417) · [LMX adapter: db.lm2:21398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21398) · [apr_dbd.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-429) · [LMX adapter: db.lm2:21398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21398)
+  Source: [apr_dbd.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-417) · [LMX adapter: db.lm2:21397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21397) · [apr_dbd.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-429) · [LMX adapter: db.lm2:21397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_301b14438ea34b9d).
 
@@ -488,13 +488,13 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.sql\dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21120)
+- [`db.sql\dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21119)
 
   apr_dbd_query: execute an SQL query that doesn't return a result set
 
   **Result:** 0 for success or error code
 
-  **Call shape [`apr_dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21120):**
+  **Call shape [`apr_dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21119):**
 
   ```lm2
   db.sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
@@ -502,7 +502,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [apr_dbd.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-307)
 
-  Source: [apr_dbd.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-263) · [LMX adapter: db.lm2:21107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21107) · [apr_dbd.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-271) · [LMX adapter: db.lm2:21107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21107)
+  Source: [apr_dbd.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-263) · [LMX adapter: db.lm2:21106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21106) · [apr_dbd.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-271) · [LMX adapter: db.lm2:21106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2dfcaea9b96b059f).
 
@@ -510,11 +510,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.sql\exec`](../../docs/core_catalog/bindings/db.lm2#L25844)
+- [`db.sql\exec`](../../docs/core_catalog/bindings/db.lm2#L25843)
 
   One-Step Query Execution Interface
 
-  **Call shape [`sqlite3_exec`](../../docs/core_catalog/bindings/db.lm2#L25844):**
+  **Call shape [`sqlite3_exec`](../../docs/core_catalog/bindings/db.lm2#L25843):**
 
   ```lm2
   db.sql\sqlite3\exec(input_arg1 input_sql input_callback input_arg4 input_errmsg)
@@ -548,7 +548,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:142838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-142838)
 
-  Source: [sqlite3.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-366) · [LMX adapter: db.lm2:25827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25827) · [sqlite3.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-430) · [LMX adapter: db.lm2:25827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25827)
+  Source: [sqlite3.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-366) · [LMX adapter: db.lm2:25826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25826) · [sqlite3.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-430) · [LMX adapter: db.lm2:25826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25826)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d4598a6a337d4a98).
 
@@ -556,11 +556,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\finalize`](../../docs/core_catalog/bindings/db.lm2#L29011)
+- [`db.sql\finalize`](../../docs/core_catalog/bindings/db.lm2#L29010)
 
   Destroy A Prepared Statement Object
 
-  **Call shape [`sqlite3_finalize`](../../docs/core_catalog/bindings/db.lm2#L29011):**
+  **Call shape [`sqlite3_finalize`](../../docs/core_catalog/bindings/db.lm2#L29010):**
 
   ```lm2
   db.sql\sqlite3\finalize(input_pStmt)
@@ -591,7 +591,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:93349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93349)
 
-  Source: [sqlite3.c:93340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93340) · [sqlite3.h:5640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5640) · [LMX adapter: db.lm2:28982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28982)
+  Source: [sqlite3.c:93340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93340) · [sqlite3.h:5640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5640) · [LMX adapter: db.lm2:28981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8067b64f25a36e2b).
 
@@ -599,11 +599,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26800)
+- [`db.sql\next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26799)
 
   Find the next prepared statement
 
-  **Call shape [`sqlite3_next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26800):**
+  **Call shape [`sqlite3_next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26799):**
 
   ```lm2
   db.sql\sqlite3\next_stmt(input_pDb input_pStmt)
@@ -627,7 +627,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:95438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95438)
 
-  Source: [sqlite3.c:95432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95432) · [sqlite3.h:7148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7148) · [LMX adapter: db.lm2:26787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26787)
+  Source: [sqlite3.c:95432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95432) · [sqlite3.h:7148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7148) · [LMX adapter: db.lm2:26786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26786)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c7cbab6993113a77).
 
@@ -635,11 +635,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\prepare`](../../docs/core_catalog/bindings/db.lm2#L25584)
+- [`db.sql\prepare`](../../docs/core_catalog/bindings/db.lm2#L25583)
 
   Compiling An SQL Statement
 
-  **Call shape [`sqlite3_prepare`](../../docs/core_catalog/bindings/db.lm2#L25584):**
+  **Call shape [`sqlite3_prepare`](../../docs/core_catalog/bindings/db.lm2#L25583):**
 
   ```lm2
   db.sql\sqlite3\prepare(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -686,7 +686,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:149376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-149376)
 
-  Source: [sqlite3.h:4537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4537) · [LMX adapter: db.lm2:25567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25567) · [sqlite3.h:4644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4644) · [LMX adapter: db.lm2:25567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25567)
+  Source: [sqlite3.h:4537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4537) · [LMX adapter: db.lm2:25566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25566) · [sqlite3.h:4644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4644) · [LMX adapter: db.lm2:25566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c53574f474aa4a74).
 
@@ -694,9 +694,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\prepare16`](../../docs/core_catalog/bindings/db.lm2#L25951)
+- [`db.sql\prepare16`](../../docs/core_catalog/bindings/db.lm2#L25950)
 
-  **Call shape [`sqlite3_prepare16`](../../docs/core_catalog/bindings/db.lm2#L25951):**
+  **Call shape [`sqlite3_prepare16`](../../docs/core_catalog/bindings/db.lm2#L25950):**
 
   ```lm2
   db.sql\sqlite3\prepare16(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -704,7 +704,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:149504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-149504)
 
-  Source: [sqlite3.h:4666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4666) · [LMX adapter: db.lm2:25938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25938) · [sqlite3.c:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-4988)
+  Source: [sqlite3.h:4666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4666) · [LMX adapter: db.lm2:25937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25937) · [sqlite3.c:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-4988)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_82c2148ebd0bdb9f).
 
@@ -712,9 +712,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L25960)
+- [`db.sql\prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L25959)
 
-  **Call shape [`sqlite3_prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L25960):**
+  **Call shape [`sqlite3_prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L25959):**
 
   ```lm2
   db.sql\sqlite3\prepare16_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -722,7 +722,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:149516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-149516)
 
-  Source: [sqlite3.h:4673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4673) · [LMX adapter: db.lm2:25938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25938) · [sqlite3.c:4995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-4995)
+  Source: [sqlite3.h:4673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4673) · [LMX adapter: db.lm2:25937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25937) · [sqlite3.c:4995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-4995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a0f38d1799dc3709).
 
@@ -730,9 +730,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L25980)
+- [`db.sql\prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L25979)
 
-  **Call shape [`sqlite3_prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L25980):**
+  **Call shape [`sqlite3_prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L25979):**
 
   ```lm2
   db.sql\sqlite3\prepare16_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
@@ -740,7 +740,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:149528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-149528)
 
-  Source: [sqlite3.h:4680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4680) · [LMX adapter: db.lm2:25965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25965) · [sqlite3.c:5002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-5002)
+  Source: [sqlite3.h:4680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4680) · [LMX adapter: db.lm2:25964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25964) · [sqlite3.c:5002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-5002)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_504403d036672ca8).
 
@@ -748,9 +748,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25593)
+- [`db.sql\prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25592)
 
-  **Call shape [`sqlite3_prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25593):**
+  **Call shape [`sqlite3_prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25592):**
 
   ```lm2
   db.sql\sqlite3\prepare_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -758,7 +758,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:149388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-149388)
 
-  Source: [sqlite3.h:4651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4651) · [LMX adapter: db.lm2:25567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25567) · [sqlite3.c:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-4973)
+  Source: [sqlite3.h:4651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4651) · [LMX adapter: db.lm2:25566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25566) · [sqlite3.c:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-4973)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_21c8419b9f214b37).
 
@@ -766,9 +766,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25613)
+- [`db.sql\prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25612)
 
-  **Call shape [`sqlite3_prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25613):**
+  **Call shape [`sqlite3_prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25612):**
 
   ```lm2
   db.sql\sqlite3\prepare_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
@@ -776,7 +776,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:149406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-149406)
 
-  Source: [sqlite3.h:4658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4658) · [LMX adapter: db.lm2:25598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25598) · [sqlite3.c:4980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-4980)
+  Source: [sqlite3.h:4658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4658) · [LMX adapter: db.lm2:25597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25597) · [sqlite3.c:4980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-4980)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807b9b2c6ae18481).
 
@@ -784,11 +784,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\reset`](../../docs/core_catalog/bindings/db.lm2#L29021)
+- [`db.sql\reset`](../../docs/core_catalog/bindings/db.lm2#L29020)
 
   Reset A Prepared Statement Object
 
-  **Call shape [`sqlite3_reset`](../../docs/core_catalog/bindings/db.lm2#L29021):**
+  **Call shape [`sqlite3_reset`](../../docs/core_catalog/bindings/db.lm2#L29020):**
 
   ```lm2
   db.sql\sqlite3\reset(input_pStmt)
@@ -822,7 +822,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:93378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93378)
 
-  Source: [sqlite3.c:93370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93370) · [sqlite3.h:5668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5668) · [LMX adapter: db.lm2:28982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28982)
+  Source: [sqlite3.c:93370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93370) · [sqlite3.h:5668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5668) · [LMX adapter: db.lm2:28981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6a126a5f3df0195c).
 
@@ -830,11 +830,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L25884)
+- [`db.sql\rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L25883)
 
   * Register a 2nd-generation geometry callback named zScore that can be * used as part of an R-Tree geometry query as follows: * * SELECT ... FROM <rtree> WHERE <rtree col> MATCH $zQueryFunc(... params ...)
 
-  **Call shape [`sqlite3_rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L25884):**
+  **Call shape [`sqlite3_rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L25883):**
 
   ```lm2
   db.sql\sqlite3\rtree_query_callback(input_db input_zQueryFunc input_xQueryFunc input_pContext input_xDestructor)
@@ -842,7 +842,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:226051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-226051)
 
-  Source: [sqlite3.h:11529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11529) · [LMX adapter: db.lm2:25869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25869) · [sqlite3.h:11535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11535) · [LMX adapter: db.lm2:25869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25869)
+  Source: [sqlite3.h:11529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11529) · [LMX adapter: db.lm2:25868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25868) · [sqlite3.h:11535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11535) · [LMX adapter: db.lm2:25868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25868)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_89cd9c108036fa3e).
 
@@ -850,11 +850,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\step`](../../docs/core_catalog/bindings/db.lm2#L28921)
+- [`db.sql\step`](../../docs/core_catalog/bindings/db.lm2#L28920)
 
   Evaluate An SQL Statement
 
-  **Call shape [`sqlite3_step`](../../docs/core_catalog/bindings/db.lm2#L28921):**
+  **Call shape [`sqlite3_step`](../../docs/core_catalog/bindings/db.lm2#L28920):**
 
   ```lm2
   db.sql\sqlite3\step(input_arg1)
@@ -897,7 +897,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:94224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94224)
 
-  Source: [sqlite3.c:94219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94219) · [sqlite3.h:5279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5279) · [LMX adapter: db.lm2:28882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28882)
+  Source: [sqlite3.c:94219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94219) · [sqlite3.h:5279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5279) · [LMX adapter: db.lm2:28881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a529e58f3c6fcc32).
 
@@ -905,11 +905,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L28931)
+- [`db.sql\stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L28930)
 
   Determine If A Prepared Statement Has Been Reset
 
-  **Call shape [`sqlite3_stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L28931):**
+  **Call shape [`sqlite3_stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L28930):**
 
   ```lm2
   db.sql\sqlite3\stmt_busy(input_arg1)
@@ -930,7 +930,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:95427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95427)
 
-  Source: [sqlite3.c:95424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95424) · [sqlite3.h:4832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4832) · [LMX adapter: db.lm2:28882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28882)
+  Source: [sqlite3.c:95424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95424) · [sqlite3.h:4832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4832) · [LMX adapter: db.lm2:28881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5dff6ca0edcdafbe).
 
@@ -938,11 +938,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27533)
+- [`db.sql\stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27532)
 
   Change The EXPLAIN Setting For A Prepared Statement
 
-  **Call shape [`sqlite3_stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27533):**
+  **Call shape [`sqlite3_stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27532):**
 
   ```lm2
   db.sql\sqlite3\stmt_explain(input_pStmt input_eMode)
@@ -969,7 +969,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:95391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95391)
 
-  Source: [sqlite3.c:95388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95388) · [sqlite3.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4797) · [LMX adapter: db.lm2:27521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27521)
+  Source: [sqlite3.c:95388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95388) · [sqlite3.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4797) · [LMX adapter: db.lm2:27520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27520)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_51056f5c6cb36146).
 
@@ -977,11 +977,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29031)
+- [`db.sql\stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29030)
 
   Query The EXPLAIN Setting For A Prepared Statement
 
-  **Call shape [`sqlite3_stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29031):**
+  **Call shape [`sqlite3_stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29030):**
 
   ```lm2
   db.sql\sqlite3\stmt_isexplain(input_pStmt)
@@ -1001,7 +1001,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:95384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95384)
 
-  Source: [sqlite3.c:95380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95380) · [sqlite3.h:4785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4785) · [LMX adapter: db.lm2:28982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28982)
+  Source: [sqlite3.c:95380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95380) · [sqlite3.h:4785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4785) · [LMX adapter: db.lm2:28981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e478cab2baf1cc8c).
 
@@ -1009,11 +1009,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29041)
+- [`db.sql\stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29040)
 
   Determine If An SQL Statement Writes The Database
 
-  **Call shape [`sqlite3_stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29041):**
+  **Call shape [`sqlite3_stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29040):**
 
   ```lm2
   db.sql\sqlite3\stmt_readonly(input_pStmt)
@@ -1047,7 +1047,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:95376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95376)
 
-  Source: [sqlite3.c:95372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95372) · [sqlite3.h:4736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4736) · [LMX adapter: db.lm2:28982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28982)
+  Source: [sqlite3.c:95372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95372) · [sqlite3.h:4736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4736) · [LMX adapter: db.lm2:28981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c1ea8e4fa8c2fa9e).
 
@@ -1055,11 +1055,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27733)
+- [`db.sql\stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27732)
 
   Prepared Statement Scan Status
 
-  **Call shape [`sqlite3_stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27733):**
+  **Call shape [`sqlite3_stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27732):**
 
   ```lm2
   db.sql\sqlite3\stmt_scanstatus(input_pStmt input_idx input_iScanStatusOp input_pOut)
@@ -1086,7 +1086,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:95969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95969)
 
-  Source: [sqlite3.h:10788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10788) · [LMX adapter: db.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27719) · [sqlite3.h:10826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10826) · [LMX adapter: db.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27719)
+  Source: [sqlite3.h:10788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10788) · [LMX adapter: db.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27718) · [sqlite3.h:10826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10826) · [LMX adapter: db.lm2:27718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c112a505449d3779).
 
@@ -1094,11 +1094,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L28957)
+- [`db.sql\stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L28956)
 
   Zero Scan-Status Counters
 
-  **Call shape [`sqlite3_stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L28957):**
+  **Call shape [`sqlite3_stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L28956):**
 
   ```lm2
   db.sql\sqlite3\stmt_scanstatus_reset(input_arg1)
@@ -1119,7 +1119,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:95981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95981)
 
-  Source: [sqlite3.c:95978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95978) · [sqlite3.h:10846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10846) · [LMX adapter: db.lm2:28949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28949)
+  Source: [sqlite3.c:95978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95978) · [sqlite3.h:10846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10846) · [LMX adapter: db.lm2:28948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28948)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_be9efe1182b5deca).
 
@@ -1127,9 +1127,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27714)
+- [`db.sql\stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27713)
 
-  **Call shape [`sqlite3_stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27714):**
+  **Call shape [`sqlite3_stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27713):**
 
   ```lm2
   db.sql\sqlite3\stmt_scanstatus_v2(input_pStmt input_idx input_iScanStatusOp input_flags input_pOut)
@@ -1137,7 +1137,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:95815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95815)
 
-  Source: [sqlite3.h:10832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10832) · [LMX adapter: db.lm2:27703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27703) · [sqlite3.c:11157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-11157)
+  Source: [sqlite3.h:10832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10832) · [LMX adapter: db.lm2:27702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27702) · [sqlite3.c:11157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-11157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_13d40be35b8d9e79).
 
@@ -1145,11 +1145,11 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27698)
+- [`db.sql\stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27697)
 
   Prepared Statement Status
 
-  **Call shape [`sqlite3_stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27698):**
+  **Call shape [`sqlite3_stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27697):**
 
   ```lm2
   db.sql\sqlite3\stmt_status(input_arg1 input_op input_resetFlg)
@@ -1172,7 +1172,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:95459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95459)
 
-  Source: [sqlite3.c:95456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95456) · [sqlite3.h:9300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9300) · [LMX adapter: db.lm2:27685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27685)
+  Source: [sqlite3.c:95456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95456) · [sqlite3.h:9300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9300) · [LMX adapter: db.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27684)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_07fee3bab546c83b).
 
@@ -1180,9 +1180,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\str_reset`](../../docs/core_catalog/bindings/db.lm2#L29107)
+- [`db.sql\str_reset`](../../docs/core_catalog/bindings/db.lm2#L29106)
 
-  **Call shape [`sqlite3_str_reset`](../../docs/core_catalog/bindings/db.lm2#L29107):**
+  **Call shape [`sqlite3_str_reset`](../../docs/core_catalog/bindings/db.lm2#L29106):**
 
   ```lm2
   db.sql\sqlite3\str_reset(input_arg1)
@@ -1190,7 +1190,7 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   **C implementation:** [sqlite3.c:34134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34134)
 
-  Source: [sqlite3.h:8971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8971) · [LMX adapter: db.lm2:29097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29097)
+  Source: [sqlite3.h:8971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8971) · [LMX adapter: db.lm2:29096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29096)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cde1da168cb4febf).
 
@@ -1212,11 +1212,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 | `pStmt`, `i`, `aData`, `nData`, `mFlags`, `xDel`, `paramName`, `param_num` | A name or index selects the bound parameter; aData/nData supplies data and size, and a cleanup callback determines the lifetime of supplied memory. |
 | `from`, `from_length`, `to`, `to_length`, `str`, `len`, `string`, `retbuflen` | Input text and length for escaping, an output buffer or allocated output with its length. Error reports escaping failure. |
 
-- [`db.sql\PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L21930)
+- [`db.sql\PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L21929)
 
   PQconnectStartParams
 
-  **Call shape [`PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L21930):**
+  **Call shape [`PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L21929):**
 
   ```lm2
   db.sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_expand_dbname)
@@ -1245,7 +1245,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-connect.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-867)
 
-  Source: [fe-connect.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-847) · [libpq-fe.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-326) · [LMX adapter: db.lm2:21921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21921)
+  Source: [fe-connect.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-847) · [libpq-fe.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-326) · [LMX adapter: db.lm2:21920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21920)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4b1e62b8ab47b6d0).
 
@@ -1253,11 +1253,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L21938)
+- [`db.sql\PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L21937)
 
   PQconnectdbParams
 
-  **Call shape [`PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L21938):**
+  **Call shape [`PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L21937):**
 
   ```lm2
   db.sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expand_dbname)
@@ -1289,7 +1289,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-connect.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-765)
 
-  Source: [fe-connect.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-742) · [libpq-fe.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-332) · [LMX adapter: db.lm2:21921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21921)
+  Source: [fe-connect.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-742) · [libpq-fe.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-332) · [LMX adapter: db.lm2:21920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21920)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c898e74dc9435a92).
 
@@ -1297,9 +1297,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22008)
+- [`db.sql\PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22007)
 
-  **Call shape [`PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22008):**
+  **Call shape [`PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22007):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_length)
@@ -1307,7 +1307,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4606)
 
-  Source: [libpq-fe.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-657) · [LMX adapter: db.lm2:21999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21999)
+  Source: [libpq-fe.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-657) · [LMX adapter: db.lm2:21998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21998)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4801a5bb6dee5f76).
 
@@ -1315,9 +1315,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22629)
+- [`db.sql\PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22628)
 
-  **Call shape [`PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22629):**
+  **Call shape [`PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22628):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_length input_to_length)
@@ -1325,7 +1325,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:4590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4590)
 
-  Source: [libpq-fe.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-649) · [LMX adapter: db.lm2:22618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22618)
+  Source: [libpq-fe.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-649) · [LMX adapter: db.lm2:22617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2dcf6f0593c42d6d).
 
@@ -1333,9 +1333,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22606)
+- [`db.sql\PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22605)
 
-  **Call shape [`PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22606):**
+  **Call shape [`PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22605):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
@@ -1343,7 +1343,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:4419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4419)
 
-  Source: [libpq-fe.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-648) · [LMX adapter: db.lm2:22597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22597)
+  Source: [libpq-fe.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-648) · [LMX adapter: db.lm2:22596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22596)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fb072368b8ed0801).
 
@@ -1351,9 +1351,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22613)
+- [`db.sql\PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22612)
 
-  **Call shape [`PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22613):**
+  **Call shape [`PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22612):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
@@ -1361,7 +1361,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:4413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4413)
 
-  Source: [libpq-fe.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-647) · [LMX adapter: db.lm2:22597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22597)
+  Source: [libpq-fe.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-647) · [LMX adapter: db.lm2:22596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22596)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_755f7e79098d9688).
 
@@ -1369,11 +1369,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23003)
+- [`db.sql\PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23002)
 
   These forms are deprecated!
 
-  **Call shape [`PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23003):**
+  **Call shape [`PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23002):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
@@ -1381,7 +1381,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:4230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4230)
 
-  Source: [libpq-fe.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-655) · [LMX adapter: db.lm2:22993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22993) · [libpq-fe.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-656) · [LMX adapter: db.lm2:22993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22993)
+  Source: [libpq-fe.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-655) · [LMX adapter: db.lm2:22992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22992) · [libpq-fe.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-656) · [LMX adapter: db.lm2:22992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22992)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_cb809d9831100d05).
 
@@ -1389,11 +1389,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L22872)
+- [`db.sql\PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L22871)
 
   Quoting strings before inclusion in queries.
 
-  **Call shape [`PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L22872):**
+  **Call shape [`PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L22871):**
 
   ```lm2
   db.sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_length input_error)
@@ -1401,7 +1401,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:4208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4208)
 
-  Source: [libpq-fe.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-643) · [LMX adapter: db.lm2:22858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22858) · [libpq-fe.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-644) · [LMX adapter: db.lm2:22858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22858)
+  Source: [libpq-fe.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-643) · [LMX adapter: db.lm2:22857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22857) · [libpq-fe.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-644) · [LMX adapter: db.lm2:22857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22857)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7a104d6b4d9c65ba).
 
@@ -1409,7 +1409,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22592)
+- [`db.sql\PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22591)
 
   PQexecParams Like PQexec, but use extended query protocol so we can pass parameters
 
@@ -1433,7 +1433,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   Run the accompanying `testlibpq3.sql` in a separate PostgreSQL example database first. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22592):**
+  **Call shape [`PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22591):**
 
   ```lm2
   db.sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -1441,7 +1441,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2293)
 
-  Source: [fe-exec.c:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2288) · [libpq-fe.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-487) · [LMX adapter: db.lm2:22570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22570)
+  Source: [fe-exec.c:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2288) · [libpq-fe.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-487) · [LMX adapter: db.lm2:22569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22569)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7cca44c86807a073).
 
@@ -1449,11 +1449,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23829)
+- [`db.sql\PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23828)
 
   PQnparams: returns the number of input parameters of a prepared statement.
 
-  **Call shape [`PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23829):**
+  **Call shape [`PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23828):**
 
   ```lm2
   db.sql\postgresql_libpq\PQnparams(input_res)
@@ -1461,7 +1461,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:3946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3946)
 
-  Source: [fe-exec.c:3942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3942) · [libpq-fe.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-607) · [LMX adapter: db.lm2:23813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23813)
+  Source: [fe-exec.c:3942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3942) · [libpq-fe.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-607) · [LMX adapter: db.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23812)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a14ba45879f8d0ca).
 
@@ -1469,9 +1469,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23044)
+- [`db.sql\PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23043)
 
-  **Call shape [`PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23044):**
+  **Call shape [`PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23043):**
 
   ```lm2
   db.sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
@@ -1479,7 +1479,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-connect.c:7599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7599)
 
-  Source: [libpq-fe.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-409) · [LMX adapter: db.lm2:23037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23037)
+  Source: [libpq-fe.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-409) · [LMX adapter: db.lm2:23036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23036)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6a20c39eea6ac8ad).
 
@@ -1487,11 +1487,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23166)
+- [`db.sql\PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23165)
 
   PQparamtype: returns type Oid of the specified statement parameter.
 
-  **Call shape [`PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23166):**
+  **Call shape [`PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23165):**
 
   ```lm2
   db.sql\postgresql_libpq\PQparamtype(input_res input_param_num)
@@ -1499,7 +1499,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:3957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3957)
 
-  Source: [fe-exec.c:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3953) · [libpq-fe.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-608) · [LMX adapter: db.lm2:23158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23158)
+  Source: [fe-exec.c:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3953) · [libpq-fe.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-608) · [LMX adapter: db.lm2:23157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8b8b260757aca338).
 
@@ -1507,11 +1507,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L21917)
+- [`db.sql\PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L21916)
 
   PQpingParams
 
-  **Call shape [`PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L21917):**
+  **Call shape [`PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L21916):**
 
   ```lm2
   db.sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_dbname)
@@ -1526,7 +1526,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-connect.c:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-783)
 
-  Source: [fe-connect.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-777) · [libpq-fe.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-563) · [LMX adapter: db.lm2:21908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21908)
+  Source: [fe-connect.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-777) · [libpq-fe.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-563) · [LMX adapter: db.lm2:21907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f7efc3a945203fa4).
 
@@ -1534,11 +1534,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22566)
+- [`db.sql\PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22565)
 
   PQsendQueryParams Like PQsendQuery, but use extended query protocol so we can pass parameters
 
-  **Call shape [`PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22566):**
+  **Call shape [`PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22565):**
 
   ```lm2
   db.sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -1546,7 +1546,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1509)
 
-  Source: [fe-exec.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1504) · [libpq-fe.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-510) · [LMX adapter: db.lm2:22544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22544)
+  Source: [fe-exec.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1504) · [libpq-fe.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-510) · [LMX adapter: db.lm2:22543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22543)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f666e02076d960fb).
 
@@ -1554,11 +1554,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L21994)
+- [`db.sql\PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L21993)
 
   PQunescapeBytea - converts the null terminated string representation of a bytea, strtext, into binary, filling a buffer. It returns a pointer to the buffer (or NULL on error), and the size of the buffer in retbuflen. The pointer may subsequently be used as an argument to the function PQfreemem.
 
-  **Call shape [`PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L21994):**
+  **Call shape [`PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L21993):**
 
   ```lm2
   db.sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
@@ -1576,7 +1576,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [fe-exec.c:4631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4631)
 
-  Source: [fe-exec.c:4618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4618) · [libpq-fe.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-652) · [LMX adapter: db.lm2:21984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21984)
+  Source: [fe-exec.c:4618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4618) · [libpq-fe.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-652) · [LMX adapter: db.lm2:21983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6336daac7f012c89).
 
@@ -1584,13 +1584,13 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21168)
+- [`db.sql\dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21167)
 
   apr_dbd_escape: escape a string so it is safe for use in query/select
 
   **Result:** the escaped, safe string
 
-  **Call shape [`apr_dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21168):**
+  **Call shape [`apr_dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21167):**
 
   ```lm2
   db.sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
@@ -1598,7 +1598,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [apr_dbd.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-360)
 
-  Source: [apr_dbd.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-355) · [LMX adapter: db.lm2:21155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21155) · [apr_dbd.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-363) · [LMX adapter: db.lm2:21155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21155)
+  Source: [apr_dbd.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-355) · [LMX adapter: db.lm2:21154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21154) · [apr_dbd.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-363) · [LMX adapter: db.lm2:21154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_accc3489094b6d87).
 
@@ -1606,11 +1606,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db.sql\bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27598)
+- [`db.sql\bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27597)
 
   Binding Values To Prepared Statements
 
-  **Call shape [`sqlite3_bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27598):**
+  **Call shape [`sqlite3_bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27597):**
 
   ```lm2
   db.sql\sqlite3\bind_blob(input_arg1 input_arg2 input_arg3 input_n input_arg5)
@@ -1673,7 +1673,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95071)
 
-  Source: [sqlite3.c:95068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95068) · [sqlite3.h:4911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4911) · [LMX adapter: db.lm2:27580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27580)
+  Source: [sqlite3.c:95068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95068) · [sqlite3.h:4911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4911) · [LMX adapter: db.lm2:27579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27579)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4b88e6185656bda2).
 
@@ -1681,9 +1681,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27638)
+- [`db.sql\bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27637)
 
-  **Call shape [`sqlite3_bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27638):**
+  **Call shape [`sqlite3_bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27637):**
 
   ```lm2
   db.sql\sqlite3\bind_blob64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1691,7 +1691,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95083)
 
-  Source: [sqlite3.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5059) · [LMX adapter: db.lm2:27623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27623) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27623)
+  Source: [sqlite3.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5059) · [LMX adapter: db.lm2:27622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27622) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27622)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2a6bd9ac6654fef6).
 
@@ -1699,9 +1699,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_double`](../../docs/core_catalog/bindings/db.lm2#L27653)
+- [`db.sql\bind_double`](../../docs/core_catalog/bindings/db.lm2#L27652)
 
-  **Call shape [`sqlite3_bind_double`](../../docs/core_catalog/bindings/db.lm2#L27653):**
+  **Call shape [`sqlite3_bind_double`](../../docs/core_catalog/bindings/db.lm2#L27652):**
 
   ```lm2
   db.sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
@@ -1709,7 +1709,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95093)
 
-  Source: [sqlite3.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5061) · [LMX adapter: db.lm2:27643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27643) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27643)
+  Source: [sqlite3.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5061) · [LMX adapter: db.lm2:27642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27642) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5fceffb6a8c90c8d).
 
@@ -1717,9 +1717,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_int`](../../docs/core_catalog/bindings/db.lm2#L27667)
+- [`db.sql\bind_int`](../../docs/core_catalog/bindings/db.lm2#L27666)
 
-  **Call shape [`sqlite3_bind_int`](../../docs/core_catalog/bindings/db.lm2#L27667):**
+  **Call shape [`sqlite3_bind_int`](../../docs/core_catalog/bindings/db.lm2#L27666):**
 
   ```lm2
   db.sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
@@ -1727,7 +1727,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95104)
 
-  Source: [sqlite3.h:5062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5062) · [LMX adapter: db.lm2:27658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27658) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27658)
+  Source: [sqlite3.h:5062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5062) · [LMX adapter: db.lm2:27657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27657) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27657)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_de6428445d4f8c48).
 
@@ -1755,27 +1755,27 @@ Pass parameters separately from SQL text. Escaping functions help construct text
               selectTotalSql := "SELECT sum(quantity * price) FROM item\0"
           connection :@db.sql\sqlite3\sqlite3 0
           statement :@db.sql\sqlite3\sqlite3_stmt 0
-          Standard\assert(db.sql\open(@databasePath[0], @connection) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\exec(connection, @createItemsSql[0], 0, 0, 0) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\bind_int(statement, 1, 3) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\bind_int(statement, 2, 8) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\step(statement) = SqliteNative.SQLITE_DONE())
-          Standard\assert(db.sql\reset(statement) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\bind_int(statement, 1, 2) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\bind_int(statement, 2, 9) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\step(statement) = SqliteNative.SQLITE_DONE())
-          Standard\assert(db.sql\finalize(statement) = SqliteNative.SQLITE_OK())
+          standard.assert(db.sql\open(@databasePath[0], @connection) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\exec(connection, @createItemsSql[0], 0, 0, 0) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\bind_int(statement, 1, 3) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\bind_int(statement, 2, 8) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\step(statement) = sqlite3.SQLITE_DONE())
+          standard.assert(db.sql\reset(statement) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\bind_int(statement, 1, 2) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\bind_int(statement, 2, 9) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\step(statement) = sqlite3.SQLITE_DONE())
+          standard.assert(db.sql\finalize(statement) = sqlite3.SQLITE_OK())
           statement := 0
-          Standard\assert(db.sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\step(statement) = SqliteNative.SQLITE_ROW())
+          standard.assert(db.sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\step(statement) = sqlite3.SQLITE_ROW())
           total :int db.sql\column_int(statement, 0)
-          Standard\assert(total = 42)
-          Standard\assert(db.sql\step(statement) = SqliteNative.SQLITE_DONE())
-          Standard\assert(db.sql\finalize(statement) = SqliteNative.SQLITE_OK())
-          Standard\assert(db.sql\close(connection) = SqliteNative.SQLITE_OK())
-          Standard\assert(total = 42)
-          Standard\puts("invoice total: 42")
+          standard.assert(total = 42)
+          standard.assert(db.sql\step(statement) = sqlite3.SQLITE_DONE())
+          standard.assert(db.sql\finalize(statement) = sqlite3.SQLITE_OK())
+          standard.assert(db.sql\close(connection) = sqlite3.SQLITE_OK())
+          standard.assert(total = 42)
+          standard.puts("invoice total: 42")
           return: 0
   ```
 
@@ -1783,9 +1783,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.lm3&lang=en&ref=main#line-1)
 
-- [`db.sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L27830)
+- [`db.sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L27829)
 
-  **Call shape [`sqlite3_bind_int64`](../../docs/core_catalog/bindings/db.lm2#L27830):**
+  **Call shape [`sqlite3_bind_int64`](../../docs/core_catalog/bindings/db.lm2#L27829):**
 
   ```lm2
   db.sql\sqlite3\bind_int64(input_arg1 input_arg2 input_arg3)
@@ -1793,7 +1793,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95107)
 
-  Source: [sqlite3.h:5063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5063) · [LMX adapter: db.lm2:27820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27820) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27820)
+  Source: [sqlite3.h:5063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5063) · [LMX adapter: db.lm2:27819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27819) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27819)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3dd3e1520f137066).
 
@@ -1801,9 +1801,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_null`](../../docs/core_catalog/bindings/db.lm2#L27414)
+- [`db.sql\bind_null`](../../docs/core_catalog/bindings/db.lm2#L27413)
 
-  **Call shape [`sqlite3_bind_null`](../../docs/core_catalog/bindings/db.lm2#L27414):**
+  **Call shape [`sqlite3_bind_null`](../../docs/core_catalog/bindings/db.lm2#L27413):**
 
   ```lm2
   db.sql\sqlite3\bind_null(input_arg1 input_arg2)
@@ -1811,7 +1811,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95149)
 
-  Source: [sqlite3.h:5064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5064) · [LMX adapter: db.lm2:27406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27406) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27406)
+  Source: [sqlite3.h:5064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5064) · [LMX adapter: db.lm2:27405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27405) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa82b371cd451190).
 
@@ -1819,11 +1819,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L28892)
+- [`db.sql\bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L28891)
 
   Number Of SQL Parameters
 
-  **Call shape [`sqlite3_bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L28892):**
+  **Call shape [`sqlite3_bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L28891):**
 
   ```lm2
   db.sql\sqlite3\bind_parameter_count(input_arg1)
@@ -1860,7 +1860,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95284)
 
-  Source: [sqlite3.c:95280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95280) · [sqlite3.h:5074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5074) · [LMX adapter: db.lm2:28882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28882)
+  Source: [sqlite3.c:95280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95280) · [sqlite3.h:5074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5074) · [LMX adapter: db.lm2:28881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_579dfd6c2576c7ba).
 
@@ -1868,11 +1868,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27285)
+- [`db.sql\bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27284)
 
   Index Of A Parameter With A Given Name
 
-  **Call shape [`sqlite3_bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27285):**
+  **Call shape [`sqlite3_bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27284):**
 
   ```lm2
   db.sql\sqlite3\bind_parameter_index(input_arg1 input_zName)
@@ -1891,7 +1891,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95310)
 
-  Source: [sqlite3.h:5123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5123) · [LMX adapter: db.lm2:27273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27273) · [sqlite3.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5139) · [LMX adapter: db.lm2:27273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27273)
+  Source: [sqlite3.h:5123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5123) · [LMX adapter: db.lm2:27272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27272) · [sqlite3.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5139) · [LMX adapter: db.lm2:27272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_23a68b4083209536).
 
@@ -1899,11 +1899,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27329)
+- [`db.sql\bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27328)
 
   Name Of A Host Parameter
 
-  **Call shape [`sqlite3_bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27329):**
+  **Call shape [`sqlite3_bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27328):**
 
   ```lm2
   db.sql\sqlite3\bind_parameter_name(input_arg1 input_arg2)
@@ -1931,7 +1931,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95295)
 
-  Source: [sqlite3.c:95289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95289) · [sqlite3.h:5095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5095) · [LMX adapter: db.lm2:27318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27318)
+  Source: [sqlite3.c:95289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95289) · [sqlite3.h:5095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5095) · [LMX adapter: db.lm2:27317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ed30168210232fa0).
 
@@ -1939,9 +1939,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27753)
+- [`db.sql\bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27752)
 
-  **Call shape [`sqlite3_bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27753):**
+  **Call shape [`sqlite3_bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27752):**
 
   ```lm2
   db.sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1949,7 +1949,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95159)
 
-  Source: [sqlite3.h:5070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5070) · [LMX adapter: db.lm2:27738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27738) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27738)
+  Source: [sqlite3.h:5070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5070) · [LMX adapter: db.lm2:27737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27737) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5ef09556ab33e07e).
 
@@ -1957,9 +1957,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_text`](../../docs/core_catalog/bindings/db.lm2#L27553)
+- [`db.sql\bind_text`](../../docs/core_catalog/bindings/db.lm2#L27552)
 
-  **Call shape [`sqlite3_bind_text`](../../docs/core_catalog/bindings/db.lm2#L27553):**
+  **Call shape [`sqlite3_bind_text`](../../docs/core_catalog/bindings/db.lm2#L27552):**
 
   ```lm2
   db.sql\sqlite3\bind_text(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1967,7 +1967,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95178)
 
-  Source: [sqlite3.h:5065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5065) · [LMX adapter: db.lm2:27538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27538) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27538)
+  Source: [sqlite3.h:5065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5065) · [LMX adapter: db.lm2:27537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27537) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27537)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_adf86a231048feef).
 
@@ -1975,9 +1975,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27618)
+- [`db.sql\bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27617)
 
-  **Call shape [`sqlite3_bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27618):**
+  **Call shape [`sqlite3_bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27617):**
 
   ```lm2
   db.sql\sqlite3\bind_text16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1985,7 +1985,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95203)
 
-  Source: [sqlite3.h:5066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5066) · [LMX adapter: db.lm2:27603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27603) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27603)
+  Source: [sqlite3.h:5066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5066) · [LMX adapter: db.lm2:27602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27602) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_269f6b394356755f).
 
@@ -1993,9 +1993,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27575)
+- [`db.sql\bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27574)
 
-  **Call shape [`sqlite3_bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27575):**
+  **Call shape [`sqlite3_bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27574):**
 
   ```lm2
   db.sql\sqlite3\bind_text64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_encoding)
@@ -2003,7 +2003,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95187)
 
-  Source: [sqlite3.h:5067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5067) · [LMX adapter: db.lm2:27558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27558) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27558)
+  Source: [sqlite3.h:5067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5067) · [LMX adapter: db.lm2:27557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27557) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_957927c1345f2728).
 
@@ -2011,9 +2011,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_value`](../../docs/core_catalog/bindings/db.lm2#L27815)
+- [`db.sql\bind_value`](../../docs/core_catalog/bindings/db.lm2#L27814)
 
-  **Call shape [`sqlite3_bind_value`](../../docs/core_catalog/bindings/db.lm2#L27815):**
+  **Call shape [`sqlite3_bind_value`](../../docs/core_catalog/bindings/db.lm2#L27814):**
 
   ```lm2
   db.sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
@@ -2021,7 +2021,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95213)
 
-  Source: [sqlite3.h:5069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5069) · [LMX adapter: db.lm2:27804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27804) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27804)
+  Source: [sqlite3.h:5069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5069) · [LMX adapter: db.lm2:27803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27803) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_959cec1556151451).
 
@@ -2029,9 +2029,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27681)
+- [`db.sql\bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27680)
 
-  **Call shape [`sqlite3_bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27681):**
+  **Call shape [`sqlite3_bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27680):**
 
   ```lm2
   db.sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
@@ -2039,7 +2039,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95247)
 
-  Source: [sqlite3.h:5071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5071) · [LMX adapter: db.lm2:27671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27671) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27671)
+  Source: [sqlite3.h:5071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5071) · [LMX adapter: db.lm2:27670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27670) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_69d4ddcff1e0cbd0).
 
@@ -2047,9 +2047,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L27846)
+- [`db.sql\bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L27845)
 
-  **Call shape [`sqlite3_bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L27846):**
+  **Call shape [`sqlite3_bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L27845):**
 
   ```lm2
   db.sql\sqlite3\bind_zeroblob64(input_arg1 input_arg2 input_arg3)
@@ -2057,7 +2057,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95262)
 
-  Source: [sqlite3.h:5072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5072) · [LMX adapter: db.lm2:27835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27835) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27835)
+  Source: [sqlite3.h:5072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5072) · [LMX adapter: db.lm2:27834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27834) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4317) · [LMX adapter: db.lm2:27834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27834)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3efae8bf0a97287c).
 
@@ -2065,11 +2065,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27799)
+- [`db.sql\carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27798)
 
   * Invoke this interface in order to bind to the single-argument * version of CARRAY(). Same as sqlite3_carray_bind_v2() with the * pDestroy parameter set to NULL.
 
-  **Call shape [`sqlite3_carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27799):**
+  **Call shape [`sqlite3_carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27798):**
 
   ```lm2
   db.sql\sqlite3\carray_bind(input_pStmt input_i input_aData input_nData input_mFlags input_xDel)
@@ -2077,7 +2077,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:235033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-235033)
 
-  Source: [sqlite3.c:235028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-235028) · [sqlite3.h:11413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11413) · [LMX adapter: db.lm2:27783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27783)
+  Source: [sqlite3.c:235028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-235028) · [sqlite3.h:11413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11413) · [LMX adapter: db.lm2:27782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_02e74ddf4bf8b466).
 
@@ -2085,11 +2085,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27778)
+- [`db.sql\carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27777)
 
   Bind array values to the CARRAY table-valued function
 
-  **Call shape [`sqlite3_carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27778):**
+  **Call shape [`sqlite3_carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27777):**
 
   ```lm2
   db.sql\sqlite3\carray_bind_v2(input_pStmt input_i input_aData input_nData input_mFlags input_xDel input_pDel)
@@ -2124,7 +2124,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:234928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-234928)
 
-  Source: [sqlite3.c:234913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-234913) · [sqlite3.h:11374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11374) · [LMX adapter: db.lm2:27758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27758)
+  Source: [sqlite3.c:234913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-234913) · [sqlite3.h:11374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11374) · [LMX adapter: db.lm2:27757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27757)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2e2b77e247af4594).
 
@@ -2132,11 +2132,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L28901)
+- [`db.sql\clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L28900)
 
   Reset All Bindings On A Prepared Statement
 
-  **Call shape [`sqlite3_clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L28901):**
+  **Call shape [`sqlite3_clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L28900):**
 
   ```lm2
   db.sql\sqlite3\clear_bindings(input_arg1)
@@ -2155,7 +2155,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:93399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93399)
 
-  Source: [sqlite3.c:93396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93396) · [sqlite3.h:5141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5141) · [LMX adapter: db.lm2:28882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28882)
+  Source: [sqlite3.c:93396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93396) · [sqlite3.h:5141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5141) · [LMX adapter: db.lm2:28881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_128f9e8b5fcf0c29).
 
@@ -2163,11 +2163,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L28878)
+- [`db.sql\transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L28877)
 
   * Deprecated external interface. Internal/core SQLite code * should call sqlite3TransferBindings. * * It is misuse to call this routine with statements from different * database connections. But as this is a deprecated interface, we * will not bother to check for that condition. * * If the two statements contain a different number of bindings, then * an SQLITE_ERROR is returned. Nothing else can go wrong, so otherwise * SQLITE_OK is returned.
 
-  **Call shape [`sqlite3_transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L28878):**
+  **Call shape [`sqlite3_transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L28877):**
 
   ```lm2
   db.sql\sqlite3\transfer_bindings(input_arg1 input_arg2)
@@ -2175,7 +2175,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:95344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95344)
 
-  Source: [sqlite3.c:95332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95332) · [sqlite3.h:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6054) · [LMX adapter: db.lm2:28866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28866)
+  Source: [sqlite3.c:95332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95332) · [sqlite3.h:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6054) · [LMX adapter: db.lm2:28865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28865)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_424b9c201b1e612b).
 
@@ -2183,11 +2183,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28003)
+- [`db.sql\uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28002)
 
   Obtain Values For URI Parameters
 
-  **Call shape [`sqlite3_uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28003):**
+  **Call shape [`sqlite3_uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28002):**
 
   ```lm2
   db.sql\sqlite3\uri_parameter(input_z input_zParam)
@@ -2226,7 +2226,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:193297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193297)
 
-  Source: [sqlite3.h:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4043) · [LMX adapter: db.lm2:27991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27991) · [sqlite3.h:4108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4108) · [LMX adapter: db.lm2:27991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27991)
+  Source: [sqlite3.h:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4043) · [LMX adapter: db.lm2:27990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27990) · [sqlite3.h:4108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4108) · [LMX adapter: db.lm2:27990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27990)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e821ff11397cf67c).
 
@@ -2234,11 +2234,11 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29193)
+- [`db.sql\value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29192)
 
   Return true if a parameter value originated from an sqlite3_bind()
 
-  **Call shape [`sqlite3_value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29193):**
+  **Call shape [`sqlite3_value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29192):**
 
   ```lm2
   db.sql\sqlite3\value_frombind(input_arg1)
@@ -2246,7 +2246,7 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **C implementation:** [sqlite3.c:93589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93589)
 
-  Source: [sqlite3.c:93588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93588) · [sqlite3.h:6199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6199) · [LMX adapter: db.lm2:29164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29164)
+  Source: [sqlite3.c:93588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93588) · [sqlite3.h:6199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6199) · [LMX adapter: db.lm2:29163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_88f79c8c3ec89077).
 
@@ -2265,11 +2265,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 | `fd`, `lobjId`, `filename`, `mode` | A PostgreSQL large-object ID and the handle returned by lo_open; mode sets access, and filename selects an import/export file. |
 | `len`, `buf`, `offset`, `whence`, `buffer`, `nbytes`, `errormsg` | Data and chunk size for lo/COPY; offset and whence specify a seek. On COPY completion, errormsg supplies the server with a transfer-failure reason. |
 
-- [`db.sql\PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22482)
+- [`db.sql\PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22481)
 
   Routines for copy in/out
 
-  **Call shape [`PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22482):**
+  **Call shape [`PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22481):**
 
   ```lm2
   db.sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
@@ -2287,7 +2287,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-exec.c:2712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2712)
 
-  Source: [fe-exec.c:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2705) · [libpq-fe.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-546) · [LMX adapter: db.lm2:22472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22472)
+  Source: [fe-exec.c:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2705) · [libpq-fe.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-546) · [LMX adapter: db.lm2:22471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_dc07b41fde6a582f).
 
@@ -2295,11 +2295,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22244)
+- [`db.sql\PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22243)
 
   PQputCopyEnd - send EOF indication to the backend during COPY IN
 
-  **Call shape [`PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22244):**
+  **Call shape [`PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22243):**
 
   ```lm2
   db.sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
@@ -2316,7 +2316,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-exec.c:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2766)
 
-  Source: [fe-exec.c:2758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2758) · [libpq-fe.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-548) · [LMX adapter: db.lm2:22236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22236)
+  Source: [fe-exec.c:2758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2758) · [libpq-fe.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-548) · [LMX adapter: db.lm2:22235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d8bd8e97a94ab97e).
 
@@ -2324,11 +2324,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\PQputline`](../../docs/core_catalog/bindings/db.lm2#L22374)
+- [`db.sql\PQputline`](../../docs/core_catalog/bindings/db.lm2#L22373)
 
   PQputline -- sends a string to the backend during COPY IN. Returns 0 if OK, EOF if not.
 
-  **Call shape [`PQputline`](../../docs/core_catalog/bindings/db.lm2#L22374):**
+  **Call shape [`PQputline`](../../docs/core_catalog/bindings/db.lm2#L22373):**
 
   ```lm2
   db.sql\postgresql_libpq\PQputline(input_conn input_string)
@@ -2345,7 +2345,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-exec.c:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2935)
 
-  Source: [fe-exec.c:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2926) · [libpq-fe.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-553) · [LMX adapter: db.lm2:22366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22366)
+  Source: [fe-exec.c:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2926) · [libpq-fe.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-553) · [LMX adapter: db.lm2:22365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22365)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8c4e46202d2e9589).
 
@@ -2353,11 +2353,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_close`](../../docs/core_catalog/bindings/db.lm2#L22666)
+- [`db.sql\lo_close`](../../docs/core_catalog/bindings/db.lm2#L22665)
 
   lo_close closes an existing large object
 
-  **Call shape [`lo_close`](../../docs/core_catalog/bindings/db.lm2#L22666):**
+  **Call shape [`lo_close`](../../docs/core_catalog/bindings/db.lm2#L22665):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_close(input_conn input_fd)
@@ -2373,7 +2373,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-96)
 
-  Source: [fe-lobj.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-88) · [libpq-fe.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-690) · [LMX adapter: db.lm2:22658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22658)
+  Source: [fe-lobj.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-88) · [libpq-fe.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-690) · [LMX adapter: db.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22657)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b73d4797df732f6b).
 
@@ -2381,11 +2381,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22709)
+- [`db.sql\lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22708)
 
   lo_creat create a new large object the mode is ignored (once upon a time it had a use)
 
-  **Call shape [`lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22709):**
+  **Call shape [`lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22708):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_creat(input_conn input_mode)
@@ -2401,7 +2401,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-438)
 
-  Source: [fe-lobj.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-429) · [libpq-fe.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-695) · [LMX adapter: db.lm2:22701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22701)
+  Source: [fe-lobj.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-429) · [libpq-fe.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-695) · [LMX adapter: db.lm2:22700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22700)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5d119dfa6bd9dafe).
 
@@ -2409,11 +2409,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_create`](../../docs/core_catalog/bindings/db.lm2#L22080)
+- [`db.sql\lo_create`](../../docs/core_catalog/bindings/db.lm2#L22079)
 
   lo_create create a new large object if lobjId isn't InvalidOid, it specifies the OID to (attempt to) create
 
-  **Call shape [`lo_create`](../../docs/core_catalog/bindings/db.lm2#L22080):**
+  **Call shape [`lo_create`](../../docs/core_catalog/bindings/db.lm2#L22079):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_create(input_conn input_lobjId)
@@ -2429,7 +2429,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-474)
 
-  Source: [fe-lobj.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-465) · [libpq-fe.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-696) · [LMX adapter: db.lm2:22072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22072)
+  Source: [fe-lobj.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-465) · [libpq-fe.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-696) · [LMX adapter: db.lm2:22071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22071)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_be672b335b628e40).
 
@@ -2437,11 +2437,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_export`](../../docs/core_catalog/bindings/db.lm2#L22107)
+- [`db.sql\lo_export`](../../docs/core_catalog/bindings/db.lm2#L22106)
 
   lo_export - exports an (inversion) large object. returns -1 upon failure, 1 if OK
 
-  **Call shape [`lo_export`](../../docs/core_catalog/bindings/db.lm2#L22107):**
+  **Call shape [`lo_export`](../../docs/core_catalog/bindings/db.lm2#L22106):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
@@ -2449,7 +2449,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-748)
 
-  Source: [fe-lobj.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-742) · [libpq-fe.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-704) · [LMX adapter: db.lm2:22097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22097)
+  Source: [fe-lobj.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-742) · [libpq-fe.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-704) · [LMX adapter: db.lm2:22096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22096)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f215e8ad605065c6).
 
@@ -2457,11 +2457,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_import`](../../docs/core_catalog/bindings/db.lm2#L22256)
+- [`db.sql\lo_import`](../../docs/core_catalog/bindings/db.lm2#L22255)
 
   lo_import - imports a file as an (inversion) large object.
 
-  **Call shape [`lo_import`](../../docs/core_catalog/bindings/db.lm2#L22256):**
+  **Call shape [`lo_import`](../../docs/core_catalog/bindings/db.lm2#L22255):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_import(input_conn input_filename)
@@ -2477,7 +2477,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-626)
 
-  Source: [fe-lobj.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-617) · [libpq-fe.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-702) · [LMX adapter: db.lm2:22248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22248)
+  Source: [fe-lobj.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-617) · [libpq-fe.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-702) · [LMX adapter: db.lm2:22247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1caf7baff5337260).
 
@@ -2485,11 +2485,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22400)
+- [`db.sql\lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22399)
 
   lo_import_with_oid - imports a file as an (inversion) large object. large object id can be specified.
 
-  **Call shape [`lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22400):**
+  **Call shape [`lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22399):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjId)
@@ -2505,7 +2505,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-641)
 
-  Source: [fe-lobj.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-631) · [libpq-fe.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-703) · [LMX adapter: db.lm2:22390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22390)
+  Source: [fe-lobj.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-631) · [libpq-fe.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-703) · [LMX adapter: db.lm2:22389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6890e9f26bc40f9e).
 
@@ -2513,11 +2513,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22773)
+- [`db.sql\lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22772)
 
   lo_lseek change the current read or write location on a large object
 
-  **Call shape [`lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22773):**
+  **Call shape [`lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22772):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
@@ -2525,7 +2525,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-344)
 
-  Source: [fe-lobj.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-339) · [libpq-fe.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-693) · [LMX adapter: db.lm2:22763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22763)
+  Source: [fe-lobj.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-339) · [libpq-fe.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-693) · [LMX adapter: db.lm2:22762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22762)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_be303b7b603bdd67).
 
@@ -2533,11 +2533,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22758)
+- [`db.sql\lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22757)
 
   lo_lseek64 change the current read or write location on a large object
 
-  **Call shape [`lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22758):**
+  **Call shape [`lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22757):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence)
@@ -2545,7 +2545,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-385)
 
-  Source: [fe-lobj.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-380) · [libpq-fe.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-694) · [LMX adapter: db.lm2:22746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22746)
+  Source: [fe-lobj.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-380) · [libpq-fe.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-694) · [LMX adapter: db.lm2:22745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_cf15bec7a2e71bb0).
 
@@ -2553,11 +2553,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_open`](../../docs/core_catalog/bindings/db.lm2#L22122)
+- [`db.sql\lo_open`](../../docs/core_catalog/bindings/db.lm2#L22121)
 
   Large-object access routines
 
-  **Call shape [`lo_open`](../../docs/core_catalog/bindings/db.lm2#L22122):**
+  **Call shape [`lo_open`](../../docs/core_catalog/bindings/db.lm2#L22121):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
@@ -2576,7 +2576,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-57)
 
-  Source: [fe-lobj.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-49) · [libpq-fe.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-688) · [LMX adapter: db.lm2:22112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22112)
+  Source: [fe-lobj.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-49) · [libpq-fe.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-688) · [LMX adapter: db.lm2:22111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e564f94d327dea04).
 
@@ -2584,11 +2584,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_read`](../../docs/core_catalog/bindings/db.lm2#L22790)
+- [`db.sql\lo_read`](../../docs/core_catalog/bindings/db.lm2#L22789)
 
   lo_read read len bytes of the large object into buf
 
-  **Call shape [`lo_read`](../../docs/core_catalog/bindings/db.lm2#L22790):**
+  **Call shape [`lo_read`](../../docs/core_catalog/bindings/db.lm2#L22789):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
@@ -2604,7 +2604,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-245)
 
-  Source: [fe-lobj.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-236) · [libpq-fe.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-691) · [LMX adapter: db.lm2:22778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22778)
+  Source: [fe-lobj.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-236) · [libpq-fe.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-691) · [LMX adapter: db.lm2:22777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_20788dcc76eaf198).
 
@@ -2612,11 +2612,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22673)
+- [`db.sql\lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22672)
 
   lo_tell returns the current seek location of the large object
 
-  **Call shape [`lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22673):**
+  **Call shape [`lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22672):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_tell(input_conn input_fd)
@@ -2635,7 +2635,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-515)
 
-  Source: [fe-lobj.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-510) · [libpq-fe.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-697) · [LMX adapter: db.lm2:22658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22658)
+  Source: [fe-lobj.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-510) · [libpq-fe.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-697) · [LMX adapter: db.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22657)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_41757a893ccf2860).
 
@@ -2643,11 +2643,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22685)
+- [`db.sql\lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22684)
 
   lo_tell64 returns the current seek location of the large object
 
-  **Call shape [`lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22685):**
+  **Call shape [`lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22684):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_tell64(input_conn input_fd)
@@ -2655,7 +2655,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-548)
 
-  Source: [fe-lobj.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-543) · [libpq-fe.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-698) · [LMX adapter: db.lm2:22677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22677)
+  Source: [fe-lobj.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-543) · [libpq-fe.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-698) · [LMX adapter: db.lm2:22676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22676)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_94e9269a9d49e41e).
 
@@ -2663,11 +2663,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22828)
+- [`db.sql\lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22827)
 
   lo_truncate truncates an existing large object to the given size
 
-  **Call shape [`lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22828):**
+  **Call shape [`lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22827):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
@@ -2683,7 +2683,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-131)
 
-  Source: [fe-lobj.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-123) · [libpq-fe.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-699) · [LMX adapter: db.lm2:22818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22818)
+  Source: [fe-lobj.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-123) · [libpq-fe.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-699) · [LMX adapter: db.lm2:22817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22817)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b63d35d389fbf0a3).
 
@@ -2691,11 +2691,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22741)
+- [`db.sql\lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22740)
 
   lo_truncate64 truncates an existing large object to the given size
 
-  **Call shape [`lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22741):**
+  **Call shape [`lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22740):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
@@ -2711,7 +2711,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-195)
 
-  Source: [fe-lobj.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-187) · [libpq-fe.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-700) · [LMX adapter: db.lm2:22731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22731)
+  Source: [fe-lobj.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-187) · [libpq-fe.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-700) · [LMX adapter: db.lm2:22730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22730)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4e08eab15b69b572).
 
@@ -2719,11 +2719,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22092)
+- [`db.sql\lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22091)
 
   lo_unlink delete a file
 
-  **Call shape [`lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22092):**
+  **Call shape [`lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22091):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
@@ -2731,7 +2731,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-589)
 
-  Source: [fe-lobj.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-583) · [libpq-fe.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-701) · [LMX adapter: db.lm2:22084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22084)
+  Source: [fe-lobj.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-583) · [libpq-fe.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-701) · [LMX adapter: db.lm2:22083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22083)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a2ba3fefd354c8f1).
 
@@ -2739,11 +2739,11 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\lo_write`](../../docs/core_catalog/bindings/db.lm2#L22726)
+- [`db.sql\lo_write`](../../docs/core_catalog/bindings/db.lm2#L22725)
 
   lo_write write len bytes of buf into the large object fd
 
-  **Call shape [`lo_write`](../../docs/core_catalog/bindings/db.lm2#L22726):**
+  **Call shape [`lo_write`](../../docs/core_catalog/bindings/db.lm2#L22725):**
 
   ```lm2
   db.sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
@@ -2758,7 +2758,7 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   **C implementation:** [fe-lobj.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-295)
 
-  Source: [fe-lobj.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-288) · [libpq-fe.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-692) · [LMX adapter: db.lm2:22714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22714)
+  Source: [fe-lobj.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=en#line-288) · [libpq-fe.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-692) · [LMX adapter: db.lm2:22713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22713)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5ee0d41b18ff9158).
 
@@ -2778,11 +2778,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 | `xStep`, `xFinal`, `xDestroy`, `xFunc`, `xCompare`, `xEntryPoint`, `xValue`, `xInverse` | Scalar/aggregate/window function, comparison and state-cleanup callbacks; xEntryPoint supplies an extension entry point. |
 | `zFile`, `zProc`, `pzErrMsg`, `zVfsName`, `makeDflt`, `onoff` | Library/entry-point name and error-message storage, or a VFS name and default-selection flag. onoff enables the corresponding feature. |
 
-- [`db.sql\aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26207)
+- [`db.sql\aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26206)
 
   Obtain Aggregate Function Context
 
-  **Call shape [`sqlite3_aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26207):**
+  **Call shape [`sqlite3_aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26206):**
 
   ```lm2
   db.sql\sqlite3\aggregate_context(input_arg1 input_nBytes)
@@ -2817,7 +2817,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:94459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94459)
 
-  Source: [sqlite3.c:94454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94454) · [sqlite3.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6260) · [LMX adapter: db.lm2:26195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26195)
+  Source: [sqlite3.c:94454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94454) · [sqlite3.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6260) · [LMX adapter: db.lm2:26194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e1cc24bef5c63f33).
 
@@ -2825,11 +2825,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28655)
+- [`db.sql\aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28654)
 
   Deprecated Functions DEPRECATED
 
-  **Call shape [`sqlite3_aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28655):**
+  **Call shape [`sqlite3_aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28654):**
 
   ```lm2
   db.sql\sqlite3\aggregate_count(input_arg1)
@@ -2854,7 +2854,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:94568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94568)
 
-  Source: [sqlite3.c:94559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94559) · [sqlite3.h:6041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6041) · [LMX adapter: db.lm2:28645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28645)
+  Source: [sqlite3.c:94559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94559) · [sqlite3.h:6041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6041) · [LMX adapter: db.lm2:28644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28644)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_56b29468625ce303).
 
@@ -2862,11 +2862,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29283)
+- [`db.sql\auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29282)
 
   Automatically Load Statically Linked Extensions
 
-  **Call shape [`sqlite3_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29283):**
+  **Call shape [`sqlite3_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29282):**
 
   ```lm2
   db.sql\sqlite3\auto_extension(input_xEntryPoint)
@@ -2896,7 +2896,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:144512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144512)
 
-  Source: [sqlite3.c:144508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144508) · [sqlite3.h:7657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7657) · [LMX adapter: db.lm2:29273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29273)
+  Source: [sqlite3.c:144508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144508) · [sqlite3.h:7657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7657) · [LMX adapter: db.lm2:29272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c30f9febd05f0729).
 
@@ -2904,11 +2904,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29298)
+- [`db.sql\cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29297)
 
   Cancel Automatic Extension Loading
 
-  **Call shape [`sqlite3_cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29298):**
+  **Call shape [`sqlite3_cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29297):**
 
   ```lm2
   db.sql\sqlite3\cancel_auto_extension(input_xEntryPoint)
@@ -2933,7 +2933,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:144562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144562)
 
-  Source: [sqlite3.c:144553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144553) · [sqlite3.h:7695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7695) · [LMX adapter: db.lm2:29288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29288)
+  Source: [sqlite3.c:144553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144553) · [sqlite3.h:7695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7695) · [LMX adapter: db.lm2:29287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7fdfdaa979aac69c).
 
@@ -2941,11 +2941,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26782)
+- [`db.sql\collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26781)
 
   Collation Needed Callbacks
 
-  **Call shape [`sqlite3_collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26782):**
+  **Call shape [`sqlite3_collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26781):**
 
   ```lm2
   db.sql\sqlite3\collation_needed(input_arg1 input_arg2 input_arg3)
@@ -2971,7 +2971,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:192231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192231)
 
-  Source: [sqlite3.c:192227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192227) · [sqlite3.h:6792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6792) · [LMX adapter: db.lm2:26767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26767)
+  Source: [sqlite3.c:192227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192227) · [sqlite3.h:6792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6792) · [LMX adapter: db.lm2:26766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26766)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9424d673e14467f2).
 
@@ -2979,11 +2979,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26762)
+- [`db.sql\collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26761)
 
   * Register a collation sequence factory callback with the database handle * db. Replace any previously installed collation sequence factory.
 
-  **Call shape [`sqlite3_collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26762):**
+  **Call shape [`sqlite3_collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26761):**
 
   ```lm2
   db.sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
@@ -2991,7 +2991,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:192252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192252)
 
-  Source: [sqlite3.c:192248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192248) · [sqlite3.h:6824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6824) · [LMX adapter: db.lm2:26749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26749)
+  Source: [sqlite3.c:192248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192248) · [sqlite3.h:6824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6824) · [LMX adapter: db.lm2:26748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26748)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d044925e89887ca6).
 
@@ -2999,11 +2999,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\create_collation`](../../docs/core_catalog/bindings/db.lm2#L25541)
+- [`db.sql\create_collation`](../../docs/core_catalog/bindings/db.lm2#L25540)
 
   Define New Collating Sequences
 
-  **Call shape [`sqlite3_create_collation`](../../docs/core_catalog/bindings/db.lm2#L25541):**
+  **Call shape [`sqlite3_create_collation`](../../docs/core_catalog/bindings/db.lm2#L25540):**
 
   ```lm2
   db.sql\sqlite3\create_collation(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
@@ -3055,7 +3055,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:192163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192163)
 
-  Source: [sqlite3.c:192160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192160) · [sqlite3.h:6688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6688) · [LMX adapter: db.lm2:25522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25522)
+  Source: [sqlite3.c:192160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192160) · [sqlite3.h:6688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6688) · [LMX adapter: db.lm2:25521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f6c428424784cdee).
 
@@ -3063,11 +3063,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\create_collation16`](../../docs/core_catalog/bindings/db.lm2#L25933)
+- [`db.sql\create_collation16`](../../docs/core_catalog/bindings/db.lm2#L25932)
 
   * Register a new collation sequence with the database handle db.
 
-  **Call shape [`sqlite3_create_collation16`](../../docs/core_catalog/bindings/db.lm2#L25933):**
+  **Call shape [`sqlite3_create_collation16`](../../docs/core_catalog/bindings/db.lm2#L25932):**
 
   ```lm2
   db.sql\sqlite3\create_collation16(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
@@ -3075,7 +3075,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:192201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192201)
 
-  Source: [sqlite3.c:192198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192198) · [sqlite3.h:6784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6784) · [LMX adapter: db.lm2:25917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25917)
+  Source: [sqlite3.c:192198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192198) · [sqlite3.h:6784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6784) · [LMX adapter: db.lm2:25916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25916)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3a8d729435fd0530).
 
@@ -3083,11 +3083,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25517)
+- [`db.sql\create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25516)
 
   * Register a new collation sequence with the database handle db.
 
-  **Call shape [`sqlite3_create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25517):**
+  **Call shape [`sqlite3_create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25516):**
 
   ```lm2
   db.sql\sqlite3\create_collation_v2(input_arg1 input_zName input_eTextRep input_pArg input_xCompare input_xDestroy)
@@ -3095,7 +3095,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:192176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192176)
 
-  Source: [sqlite3.c:192173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192173) · [sqlite3.h:6776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6776) · [LMX adapter: db.lm2:25499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25499)
+  Source: [sqlite3.c:192173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192173) · [sqlite3.h:6776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6776) · [LMX adapter: db.lm2:25498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5682692c21a93532).
 
@@ -3103,11 +3103,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\create_function`](../../docs/core_catalog/bindings/db.lm2#L25440)
+- [`db.sql\create_function`](../../docs/core_catalog/bindings/db.lm2#L25439)
 
   Create Or Redefine SQL Functions
 
-  **Call shape [`sqlite3_create_function`](../../docs/core_catalog/bindings/db.lm2#L25440):**
+  **Call shape [`sqlite3_create_function`](../../docs/core_catalog/bindings/db.lm2#L25439):**
 
   ```lm2
   db.sql\sqlite3\create_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
@@ -3158,7 +3158,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:190503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190503)
 
-  Source: [sqlite3.c:190500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190500) · [sqlite3.h:5708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5708) · [LMX adapter: db.lm2:25413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25413)
+  Source: [sqlite3.c:190500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190500) · [sqlite3.h:5708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5708) · [LMX adapter: db.lm2:25412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d132d1088f54f0e9).
 
@@ -3166,9 +3166,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\create_function16`](../../docs/core_catalog/bindings/db.lm2#L25912)
+- [`db.sql\create_function16`](../../docs/core_catalog/bindings/db.lm2#L25911)
 
-  **Call shape [`sqlite3_create_function16`](../../docs/core_catalog/bindings/db.lm2#L25912):**
+  **Call shape [`sqlite3_create_function16`](../../docs/core_catalog/bindings/db.lm2#L25911):**
 
   ```lm2
   db.sql\sqlite3\create_function16(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
@@ -3176,7 +3176,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:190547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190547)
 
-  Source: [sqlite3.h:5841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5841) · [LMX adapter: db.lm2:25889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25889) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:25889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25889)
+  Source: [sqlite3.h:5841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5841) · [LMX adapter: db.lm2:25888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25888) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:25888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25888)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cb1c3cb3c8181415).
 
@@ -3184,9 +3184,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25408)
+- [`db.sql\create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25407)
 
-  **Call shape [`sqlite3_create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25408):**
+  **Call shape [`sqlite3_create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25407):**
 
   ```lm2
   db.sql\sqlite3\create_function_v2(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal input_xDestroy)
@@ -3194,7 +3194,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:190516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190516)
 
-  Source: [sqlite3.h:5851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5851) · [LMX adapter: db.lm2:25383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25383) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:25383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25383)
+  Source: [sqlite3.h:5851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5851) · [LMX adapter: db.lm2:25382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25382) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:25382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a454d992d93140a2).
 
@@ -3202,11 +3202,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\create_module`](../../docs/core_catalog/bindings/db.lm2#L25664)
+- [`db.sql\create_module`](../../docs/core_catalog/bindings/db.lm2#L25663)
 
   Register A Virtual Table Implementation
 
-  **Call shape [`sqlite3_create_module`](../../docs/core_catalog/bindings/db.lm2#L25664):**
+  **Call shape [`sqlite3_create_module`](../../docs/core_catalog/bindings/db.lm2#L25663):**
 
   ```lm2
   db.sql\sqlite3\create_module(input_db input_zName input_p input_pClientData)
@@ -3231,7 +3231,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:162712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-162712)
 
-  Source: [sqlite3.h:7984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7984) · [LMX adapter: db.lm2:25650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25650) · [sqlite3.h:8016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8016) · [LMX adapter: db.lm2:25650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25650)
+  Source: [sqlite3.h:7984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7984) · [LMX adapter: db.lm2:25649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25649) · [sqlite3.h:8016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8016) · [LMX adapter: db.lm2:25649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_33f58545b6168db9).
 
@@ -3239,9 +3239,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25682)
+- [`db.sql\create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25681)
 
-  **Call shape [`sqlite3_create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25682):**
+  **Call shape [`sqlite3_create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25681):**
 
   ```lm2
   db.sql\sqlite3\create_module_v2(input_db input_zName input_p input_pClientData input_xDestroy)
@@ -3249,7 +3249,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:162727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-162727)
 
-  Source: [sqlite3.h:8022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8022) · [LMX adapter: db.lm2:25669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25669) · [sqlite3.c:8344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-8344)
+  Source: [sqlite3.h:8022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8022) · [LMX adapter: db.lm2:25668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25668) · [sqlite3.c:8344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-8344)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9eb114e65b7ef038).
 
@@ -3257,9 +3257,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25473)
+- [`db.sql\create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25472)
 
-  **Call shape [`sqlite3_create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25473):**
+  **Call shape [`sqlite3_create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25472):**
 
   ```lm2
   db.sql\sqlite3\create_window_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xStep input_xFinal input_xValue input_xInverse input_xDestroy)
@@ -3267,7 +3267,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:190530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190530)
 
-  Source: [sqlite3.h:5862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5862) · [LMX adapter: db.lm2:25445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25445) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:25445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25445)
+  Source: [sqlite3.h:5862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-5862) · [LMX adapter: db.lm2:25444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25444) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:25444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4b7674e6e82f4ae7).
 
@@ -3275,11 +3275,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25216)
+- [`db.sql\declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25215)
 
   Declare The Schema Of A Virtual Table
 
-  **Call shape [`sqlite3_declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25216):**
+  **Call shape [`sqlite3_declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25215):**
 
   ```lm2
   db.sql\sqlite3\declare_vtab(input_arg1 input_zSQL)
@@ -3300,7 +3300,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:163419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-163419)
 
-  Source: [sqlite3.c:163414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-163414) · [sqlite3.h:8094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8094) · [LMX adapter: db.lm2:25205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25205)
+  Source: [sqlite3.c:163414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-163414) · [sqlite3.h:8094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8094) · [LMX adapter: db.lm2:25204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9bec26b758685e98).
 
@@ -3308,11 +3308,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25629)
+- [`db.sql\drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25628)
 
   Remove Unnecessary Virtual Table Implementations
 
-  **Call shape [`sqlite3_drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25629):**
+  **Call shape [`sqlite3_drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25628):**
 
   ```lm2
   db.sql\sqlite3\drop_modules(input_db input_azKeep)
@@ -3334,7 +3334,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:162744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-162744)
 
-  Source: [sqlite3.c:162740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-162740) · [sqlite3.h:8030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8030) · [LMX adapter: db.lm2:25618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25618)
+  Source: [sqlite3.c:162740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-162740) · [sqlite3.h:8030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8030) · [LMX adapter: db.lm2:25617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_72642a09848bf6db).
 
@@ -3342,11 +3342,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26460)
+- [`db.sql\enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26459)
 
   Enable Or Disable Extension Loading
 
-  **Call shape [`sqlite3_enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26460):**
+  **Call shape [`sqlite3_enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26459):**
 
   ```lm2
   db.sql\sqlite3\enable_load_extension(input_db input_onoff)
@@ -3372,7 +3372,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:144463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144463)
 
-  Source: [sqlite3.c:144459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144459) · [sqlite3.h:7630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7630) · [LMX adapter: db.lm2:26448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26448)
+  Source: [sqlite3.c:144459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144459) · [sqlite3.h:7630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7630) · [LMX adapter: db.lm2:26447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_765210a3574f3ad4).
 
@@ -3380,11 +3380,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\load_extension`](../../docs/core_catalog/bindings/db.lm2#L25359)
+- [`db.sql\load_extension`](../../docs/core_catalog/bindings/db.lm2#L25358)
 
   Load An Extension
 
-  **Call shape [`sqlite3_load_extension`](../../docs/core_catalog/bindings/db.lm2#L25359):**
+  **Call shape [`sqlite3_load_extension`](../../docs/core_catalog/bindings/db.lm2#L25358):**
 
   ```lm2
   db.sql\sqlite3\load_extension(input_db input_zFile input_zProc input_pzErrMsg)
@@ -3413,7 +3413,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:144432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144432)
 
-  Source: [sqlite3.h:7579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7579) · [LMX adapter: db.lm2:25345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25345) · [sqlite3.h:7623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7623) · [LMX adapter: db.lm2:25345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25345)
+  Source: [sqlite3.h:7579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7579) · [LMX adapter: db.lm2:25344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25344) · [sqlite3.h:7623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7623) · [LMX adapter: db.lm2:25344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25344)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1b542938561bb8be).
 
@@ -3421,11 +3421,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\overload_function`](../../docs/core_catalog/bindings/db.lm2#L25378)
+- [`db.sql\overload_function`](../../docs/core_catalog/bindings/db.lm2#L25377)
 
   Overload A Function For A Virtual Table
 
-  **Call shape [`sqlite3_overload_function`](../../docs/core_catalog/bindings/db.lm2#L25378):**
+  **Call shape [`sqlite3_overload_function`](../../docs/core_catalog/bindings/db.lm2#L25377):**
 
   ```lm2
   db.sql\sqlite3\overload_function(input_arg1 input_zFuncName input_nArg)
@@ -3455,7 +3455,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:190609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190609)
 
-  Source: [sqlite3.c:190597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190597) · [sqlite3.h:8104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8104) · [LMX adapter: db.lm2:25364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25364)
+  Source: [sqlite3.c:190597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190597) · [sqlite3.h:8104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8104) · [LMX adapter: db.lm2:25363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25363)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cc94764d6cfe1520).
 
@@ -3463,11 +3463,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28247)
+- [`db.sql\reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28246)
 
   Reset Automatic Extension Loading
 
-  **Call shape [`sqlite3_reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28247):**
+  **Call shape [`sqlite3_reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28246):**
 
   ```lm2
   db.sql\sqlite3\reset_auto_extension()
@@ -3486,7 +3486,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:144590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144590)
 
-  Source: [sqlite3.c:144587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144587) · [sqlite3.h:7707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7707) · [LMX adapter: db.lm2:28241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28241)
+  Source: [sqlite3.c:144587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-144587) · [sqlite3.h:7707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7707) · [LMX adapter: db.lm2:28240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ecd28999897e73ab).
 
@@ -3494,11 +3494,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24308)
+- [`db.sql\vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24307)
 
   Virtual File System Objects
 
-  **Call shape [`sqlite3_vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24308):**
+  **Call shape [`sqlite3_vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24307):**
 
   ```lm2
   db.sql\sqlite3\vfs_find(input_zVfsName)
@@ -3524,7 +3524,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:28027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-28027)
 
-  Source: [sqlite3.c:28023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-28023) · [sqlite3.h:8365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8365) · [LMX adapter: db.lm2:24299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24299)
+  Source: [sqlite3.c:28023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-28023) · [sqlite3.h:8365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8365) · [LMX adapter: db.lm2:24298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c39c0f5f2346922f).
 
@@ -3532,11 +3532,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vfs_register`](../../docs/core_catalog/bindings/db.lm2#L27986)
+- [`db.sql\vfs_register`](../../docs/core_catalog/bindings/db.lm2#L27985)
 
   * Register a VFS with the system. It is harmless to register the same * VFS multiple times. The new VFS becomes the default if makeDflt is * true.
 
-  **Call shape [`sqlite3_vfs_register`](../../docs/core_catalog/bindings/db.lm2#L27986):**
+  **Call shape [`sqlite3_vfs_register`](../../docs/core_catalog/bindings/db.lm2#L27985):**
 
   ```lm2
   db.sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
@@ -3544,7 +3544,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:28073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-28073)
 
-  Source: [sqlite3.c:28068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-28068) · [sqlite3.h:8395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8395) · [LMX adapter: db.lm2:27977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27977)
+  Source: [sqlite3.c:28068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-28068) · [sqlite3.h:8395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8395) · [LMX adapter: db.lm2:27976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27976)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cac70e656999c107).
 
@@ -3552,11 +3552,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29268)
+- [`db.sql\vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29267)
 
   * Unregister a VFS so that it is no longer accessible.
 
-  **Call shape [`sqlite3_vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29268):**
+  **Call shape [`sqlite3_vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29267):**
 
   ```lm2
   db.sql\sqlite3\vfs_unregister(input_arg1)
@@ -3577,7 +3577,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:28101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-28101)
 
-  Source: [sqlite3.c:28098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-28098) · [sqlite3.h:8396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8396) · [LMX adapter: db.lm2:29262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29262)
+  Source: [sqlite3.c:28098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-28098) · [sqlite3.h:8396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8396) · [LMX adapter: db.lm2:29261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8d4407d8b68419b8).
 
@@ -3585,11 +3585,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26344)
+- [`db.sql\vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26343)
 
   Determine The Collation For a Virtual Table Constraint
 
-  **Call shape [`sqlite3_vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26344):**
+  **Call shape [`sqlite3_vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26343):**
 
   ```lm2
   db.sql\sqlite3\vtab_collation(input_arg1 input_arg2)
@@ -3630,7 +3630,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:174263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-174263)
 
-  Source: [sqlite3.c:174248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-174248) · [sqlite3.h:10405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10405) · [LMX adapter: db.lm2:26332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26332)
+  Source: [sqlite3.c:174248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-174248) · [sqlite3.h:10405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10405) · [LMX adapter: db.lm2:26331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_435f75d82979ea37).
 
@@ -3667,11 +3667,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28729)
+- [`db.sql\vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28728)
 
   Determine if a virtual table query is DISTINCT
 
-  **Call shape [`sqlite3_vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28729):**
+  **Call shape [`sqlite3_vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28728):**
 
   ```lm2
   db.sql\sqlite3\vtab_distinct(input_arg1)
@@ -3709,7 +3709,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:174338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-174338)
 
-  Source: [sqlite3.c:174335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-174335) · [sqlite3.h:10440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10440) · [LMX adapter: db.lm2:28720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28720)
+  Source: [sqlite3.c:174335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-174335) · [sqlite3.h:10440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10440) · [LMX adapter: db.lm2:28719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28719)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_71b5daf6e387da22).
 
@@ -3717,11 +3717,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26362)
+- [`db.sql\vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26361)
 
   Identify and handle IN constraints in xBestIndex
 
-  **Call shape [`sqlite3_vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26362):**
+  **Call shape [`sqlite3_vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26361):**
 
   ```lm2
   db.sql\sqlite3\vtab_in(input_arg1 input_iCons input_bHandle)
@@ -3760,7 +3760,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:174283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-174283)
 
-  Source: [sqlite3.c:174278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-174278) · [sqlite3.h:10535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10535) · [LMX adapter: db.lm2:26349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26349)
+  Source: [sqlite3.c:174278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-174278) · [sqlite3.h:10535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10535) · [LMX adapter: db.lm2:26348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f398c596bc8a5f45).
 
@@ -3768,11 +3768,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L27962)
+- [`db.sql\vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L27961)
 
   Find all elements on the right-hand side of an IN constraint.
 
-  **Call shape [`sqlite3_vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L27962):**
+  **Call shape [`sqlite3_vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L27961):**
 
   ```lm2
   db.sql\sqlite3\vtab_in_first(input_pVal input_ppOut)
@@ -3802,7 +3802,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:94398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94398)
 
-  Source: [sqlite3.c:94394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94394) · [sqlite3.h:10608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10608) · [LMX adapter: db.lm2:27950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27950)
+  Source: [sqlite3.c:94394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94394) · [sqlite3.h:10608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10608) · [LMX adapter: db.lm2:27949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27949)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2bf073cd39c96c05).
 
@@ -3810,11 +3810,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L27972)
+- [`db.sql\vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L27971)
 
   * Set the iterator value pVal to point to the next value in the set. * Set (*ppOut) to point to this value before returning.
 
-  **Call shape [`sqlite3_vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L27972):**
+  **Call shape [`sqlite3_vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L27971):**
 
   ```lm2
   db.sql\sqlite3\vtab_in_next(input_pVal input_ppOut)
@@ -3822,7 +3822,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:94406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94406)
 
-  Source: [sqlite3.c:94402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94402) · [sqlite3.h:10654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10654) · [LMX adapter: db.lm2:27950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27950)
+  Source: [sqlite3.c:94402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94402) · [sqlite3.h:10654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10654) · [LMX adapter: db.lm2:27949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27949)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3246dd7ed98745e9).
 
@@ -3830,11 +3830,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28664)
+- [`db.sql\vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28663)
 
   Determine If Virtual Table Column Access Is For UPDATE
 
-  **Call shape [`sqlite3_vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28664):**
+  **Call shape [`sqlite3_vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28663):**
 
   ```lm2
   db.sql\sqlite3\vtab_nochange(input_arg1)
@@ -3868,7 +3868,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:94319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94319)
 
-  Source: [sqlite3.c:94305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94305) · [sqlite3.h:10379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10379) · [LMX adapter: db.lm2:28645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28645)
+  Source: [sqlite3.c:94305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94305) · [sqlite3.h:10379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10379) · [LMX adapter: db.lm2:28644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28644)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_90b5ffe7716920f9).
 
@@ -3876,11 +3876,11 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db.sql\vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28468)
+- [`db.sql\vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28467)
 
   Determine The Virtual Table Conflict Policy
 
-  **Call shape [`sqlite3_vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28468):**
+  **Call shape [`sqlite3_vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28467):**
 
   ```lm2
   db.sql\sqlite3\vtab_on_conflict(input_arg1)
@@ -3903,7 +3903,7 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   **C implementation:** [sqlite3.c:163936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-163936)
 
-  Source: [sqlite3.c:163929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-163929) · [sqlite3.h:10367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10367) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352)
+  Source: [sqlite3.c:163929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-163929) · [sqlite3.h:10367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10367) · [LMX adapter: db.lm2:28351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_dcd37d9098dd0fa7).
 

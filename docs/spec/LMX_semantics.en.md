@@ -211,9 +211,11 @@ Array assignment `destination := source` copies elements from `source` storage t
 <a id="system-receivers"></a>
 ### Auxiliary sys methods
 
-Every package and every source brought by `include` separates its first field with one dot: `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. Later steps keep `\`, for example `sys.c\layout`. Import such a package with `import: math.*`, `import: sys.*`, and the same form for every other root that is itself addressed with a dot.
+For a kernel package or an included file, use a dot before the first field and `\` for later steps, as in `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock` and `sys.c\layout`. To import a package, write `import: math.*` or `import: sys.*`.
 
-`include` opens access to the Structures of a file from the namespace where it is written; the graph keeps the written `include`. What it brings is written like a package, with the dot at the first step, whether the file is a library of the kernel or the program's own: `include: "../math.lm2"` is followed by `return: math.transform\pffft\pffft_transform_t`. The name before the dot is the Structure that the file declares at its root, not the name of the file. A name written with the dot is never hidden by an input, a field or a local of the same name.
+An included file is a Structure. Its name is the file name without the directory or extension. After [`include: "parts.lm2"`](LMX_grammar.en.md#paths), `parts.limit` selects a variable at the root, `parts.const\size` a constant and `parts.Parser\read` a field of the nested Structure `Parser`. Write `limit`, the `const` block and `Parser` directly at the root of `parts.lm2`. The [frame](#composition-result-in-frame) provides access to them.
+
+An input, field or local variable named `db` cannot hide `db.sqlite`. Bare names resolve among the source's own declarations and those exposed by [`import`](#import-receiver). Including a file alone does not introduce short names.
 
 A kernel package is written the same way with no `include`: `math.sdl\case\double\x\sqrt`. An ordinary Structure with the same name keeps its own path, such as `net\layers`. Lexical parsing does not consult the package inventory. Name resolution decides what the name denotes.
 
@@ -933,6 +935,8 @@ A computed description preserves its source expressions and lexical bindings. Ea
 <a id="choose-type-branch"></a>
 #### `case` branches and implementation selection
 
+Here `math` is an ordinary Structure declared in the same text. The path `math\case\double` selects one of its branches. To access the kernel package of the same name, put a dot after `math`, as in `math.cephes\sqrt`.
+
 ```lmx
 math:
     case:
@@ -1551,7 +1555,7 @@ The walker never scans ahead in DATA or CODE for names and runs no separate init
 
 A callable description is data with the common visibility and occurrence-selection rules. The position of the description of inputs, of the `return` field and of the code creates no separate early-evaluation rule. Inputs map to the call namespace without executing computed declarations. The common parser does not classify a field's role through a special case for its name.
 
-Program files form no categories of a main file and parts: a message is a Structure, and included files join the program graph. Declaration order for variables and `const`, and visibility of named Structures and callables in the sequential traversal of their DATA, follow the resulting lexical tree. Comparing line offsets in separate source documents does not define visibility.
+When a program [includes a file](#system-receivers), its graph retains the written `include`. The frame provides access to the file's root Structure. The sequential traversal of DATA in each lexical scope determines the declaration order of variables and `const` and the visibility of named Structures and callables. Line numbers in different files have no bearing on visibility.
 
 A signature describes inputs and the result; it is not an executable body ([named signature](#fn-signature)). A formal's spelling does not execute the call, declaration, or assignment that the same spelling might denote in a body. The formals are declared by methods -- `arg :int default`, `arg :@Template`; the latter has a typed requirement and no written default, whereas `arg :@ @Template` would initialize a universal-reference formal with Template.
 
@@ -3131,7 +3135,7 @@ Drawn, not the author's wording (fable_pc): the stored graph is what was written
 
 On `include` the author said the same day ([the entry](../../LMX_blog/2026-12-24-graph-is-as-written-results-in-the-frame.md)): «По поводу include -- пока делаем именно доступ из кадра потому что эттюо обычно библиотеки и не будем же мы в каждый актор их копировать чтобы мегять их граф.» (“As for include, for now we make just the access from the frame, for these are usually libraries, and we are not going to copy them into every actor so as to change their graph.”). It is the rule for now.
 
-Decided by fable_pc on the author's delegation, not the author's rule ([the page](../../dev/k3-actors/fable/INCLUDE-IS-A-PACKAGE-20261224.md)): `include` and the dot are two ways to one package. `include` is the `import` of the root of the named file's graph, one mechanism. The graph of a package is built once, sealed and shared; it is never copied into an actor. A store into it is refused by the ordinary rule of immutable data. The kernel does not write the `include` of an LMX file yet.
+As the [author clarified on 25 December](../../LMX_blog/2026-12-25-included-file-is-the-root.md), `include` gives the frame access to the file under its own name. The file's graph is built once and shared. The usual rules for immutable data prevent writes to this graph. A [field path](#system-receivers) begins with the file name and a dot. Use [`import`](#import-receiver) to bring short names into scope.
 
 <a id="import-copy-merge-identity"></a>
 Copy copies the **address stored in each source slot**, not the address of that slot. It does not duplicate the pointed `{type value}` record, copy a referenced subtree recursively or invent a new lexical parent for existing material. Two distinct slots can therefore refer to the same record. Replacing one slot leaves the other slot unchanged; a permitted write into the shared record is visible through both references. The name is read from the shared value address; copying the reference creates no separate name binding for the receiving slot.

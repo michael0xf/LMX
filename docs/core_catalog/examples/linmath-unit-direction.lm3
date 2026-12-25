@@ -12,12 +12,12 @@ LinmathUnitDirection:
             step := [0.0, 0.0, 0.0]
         math.linear\linmath\vec3_sub(difference target start)
         distance :float math.linear\vec3_len(difference)
-        Standard\assert(distance > 0.0)
+        standard.assert(distance > 0.0)
         math.linear\linmath\vec3_norm(direction difference)
         math.linear\linmath\vec3_scale(step direction 2.0)
-        Standard\assert(math.fabs(distance - 5.0) < 1e-6)
-        Standard\assert(math.fabs(math.linear\vec3_len(direction) - 1.0) < 1e-6)
-        Standard\assert(math.fabs(step[0] - 1.2) < 1e-6)
-        Standard\assert(math.fabs(step[1] - 1.6) < 1e-6)
-        Standard\puts("distance = 5; step = (1.2, 1.6, 0)")
+        standard.assert(math.fabs(distance - 5.0) < 1e-6)
+        standard.assert(math.fabs(math.linear\vec3_len(direction) - 1.0) < 1e-6)
+        standard.assert(math.fabs(step[0] - 1.2) < 1e-6)
+        standard.assert(math.fabs(step[1] - 1.6) < 1e-6)
+        standard.puts("distance = 5; step = (1.2, 1.6, 0)")
         return: 0

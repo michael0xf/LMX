@@ -194,8 +194,8 @@ double:
     relativeChange := 1e-12
     logarithmicChange := math.log1p(relativeChange)
     recovered := math.expm1(logarithmicChange)
-Standard\assert(logarithmicChange > 0.0)
-Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
+standard.assert(logarithmicChange > 0.0)
+standard.assert(math.fabs(recovered - relativeChange) < 1e-27)
 ```
 
 Обратная пара log1p/expm1 сохраняет малое изменение с указанной погрешностью; сравнение проверяет именно восстановленную прибавку.
@@ -227,7 +227,7 @@ Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
 ```lmx
 coefficients :[3]double [2.0, -3.0, 5.0]
 measurement :double math.polevl(3.0 @coefficients[0] 2)
-Standard\assert(measurement = 14.0)
+standard.assert(measurement = 14.0)
 ```
 
 При x = 3 получаем 18 − 9 + 5 = 14. Простое значение позволяет проверить и порядок коэффициентов.
@@ -264,9 +264,9 @@ axis = (0, 0, 1), direction = (1, 0, 0); turned заранее выделен д
 rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
 math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
 math.linear\quat_mul_vec3(turned rotation direction)
-Standard\assert(math.fabs(turned[0]) < 1e-6)
-Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
-Standard\assert(math.fabs(turned[2]) < 1e-6)
+standard.assert(math.fabs(turned[0]) < 1e-6)
+standard.assert(math.fabs(turned[1] - 1.0) < 1e-6)
+standard.assert(math.fabs(turned[2]) < 1e-6)
 ```
 
 Число 1.570796… задаёт π/2 radians, или 90°. Три проверки вместе подтверждают ожидаемое направление (0, 1, 0).

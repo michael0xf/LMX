@@ -10,12 +10,12 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3151) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_zstd.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13475) | Fast lossless compression with one-shot and streaming contexts. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_zlib.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11900) | DEFLATE/zlib compression with checksums and streaming state. |
-| heatshrink | [Help](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12) | Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output. |
-| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_lz4.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L966) | Fast lossless block compression. |
-| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_miniz.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8259) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3150) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_zstd.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13474) | Fast lossless compression with one-shot and streaming contexts. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_zlib.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11899) | DEFLATE/zlib compression with checksums and streaming state. |
+| heatshrink | [Help](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11) | Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output. |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_lz4.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L965) | Fast lossless block compression. |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_miniz.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8258) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
 
 <a id="purpose-compression"></a>
 ## Compression
@@ -32,15 +32,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `data`, `numBlocks`, `state`, `delta`, `size` | AES transforms `data` in place; `numBlocks` counts 16-byte blocks. Delta also transforms `data` in place: `size` is the byte count, `delta` is the backward distance and `state` retains history between chunks. |
 | `p` | BCJ2 state holds its input and output stream positions. `Init` prepares the state; `Encode` or `Decode` processes available data. |
 
-- [`archive.AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6224)
+- [`archive.AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6223)
 
-  **Call shape [`AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6224):**
+  **Call shape [`AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6223):**
 
   ```lm2
   archive.lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
   ```
 
-  Source: [Aes.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-47) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+  Source: [Aes.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-47) · [LMX adapter: archive.lm2:6189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6c112a4d19b29c3e).
 
@@ -48,15 +48,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6232)
+- [`archive.AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6231)
 
-  **Call shape [`AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6232):**
+  **Call shape [`AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6231):**
 
   ```lm2
   archive.lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
   ```
 
-  Source: [Aes.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-51) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6190)
+  Source: [Aes.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-51) · [LMX adapter: archive.lm2:6189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_27a1ccc3c5d43a84).
 
@@ -64,15 +64,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6289)
+- [`archive.Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6288)
 
-  **Call shape [`Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6289):**
+  **Call shape [`Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6288):**
 
   ```lm2
   archive.lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
   ```
 
-  Source: [Aes.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-24) · [LMX adapter: archive.lm2:6273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6273)
+  Source: [Aes.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-24) · [LMX adapter: archive.lm2:6272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d846925604349a1c).
 
@@ -80,17 +80,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6772)
+- [`archive.Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6771)
 
   at exit: p->State < BCJ2_NUM_STREAMS : we need more buffer space for output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : we need more data in input src stream (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : after fully encoded stream
 
-  **Call shape [`Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6772):**
+  **Call shape [`Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6771):**
 
   ```lm2
   archive.lzma_sdk\Bcj2Enc_Encode(input_p)
   ```
 
-  Source: [Bcj2.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-294) · [LMX adapter: archive.lm2:6764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6764) · [Bcj2.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-302) · [LMX adapter: archive.lm2:6764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6764)
+  Source: [Bcj2.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-294) · [LMX adapter: archive.lm2:6763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6763) · [Bcj2.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-302) · [LMX adapter: archive.lm2:6763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6763)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8059e7128a56d11b).
 
@@ -98,9 +98,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6778)
+- [`archive.Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6777)
 
-  **Call shape [`Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6778):**
+  **Call shape [`Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6777):**
 
   ```lm2
   archive.lzma_sdk\Bcj2Enc_Init(input_p)
@@ -119,7 +119,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   The next pass skips the call. Set the flag again when the settings change.
 
-  Source: [Bcj2.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-291) · [LMX adapter: archive.lm2:6764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6764) · [Bcj2.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-289) · [LMX adapter: archive.lm2:6764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6764)
+  Source: [Bcj2.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-291) · [LMX adapter: archive.lm2:6763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6763) · [Bcj2.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-289) · [LMX adapter: archive.lm2:6763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6763)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_df1b693f0808e2ca).
 
@@ -127,9 +127,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5125)
+- [`archive.Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5124)
 
-  **Call shape [`Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5125):**
+  **Call shape [`Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5124):**
 
   ```lm2
   archive.lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
@@ -137,7 +137,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [Delta.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-16)
 
-  Source: [Delta.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-14) · [LMX adapter: archive.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5105)
+  Source: [Delta.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-14) · [LMX adapter: archive.lm2:5104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bc446e375607c66a).
 
@@ -163,11 +163,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
               original := [10, 13, 16, 19]
           archive.Delta_Init(@state[0])
           archive.Delta_Encode(@state[0], 1, @samples[0], 4)
-          Standard\assert(samples[0] = 10 && samples[1] = 3 && samples[2] = 3 && samples[3] = 3)
+          standard.assert(samples[0] = 10 && samples[1] = 3 && samples[2] = 3 && samples[3] = 3)
           archive.Delta_Init(@state[0])
           archive.Delta_Decode(@state[0], 1, @samples[0], 4)
-          Standard\assert(Standard\memcmp(@samples[0], @original[0], 4) = 0)
-          Standard\puts("delta: 10, 3, 3, 3; restored 4 samples")
+          standard.assert(standard.memcmp(@samples[0], @original[0], 4) = 0)
+          standard.puts("delta: 10, 3, 3, 3; restored 4 samples")
           return: 0
   ```
 
@@ -189,7 +189,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `properties`, `size` | `LzmaEnc_WriteProperties` writes format properties to `properties`; `size` supplies capacity and then receives the written size. |
 | `good_length`, `max_lazy`, `nice_length`, `max_chain` | `deflateTune` match-length and search limits. `max_chain` limits the number of chain entries examined. |
 
-- [`archive.LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2613)
+- [`archive.LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2612)
 
   Provides minimum dstCapacity required to guarantee success of LZ4F_compressUpdate(), given a srcSize and preferences, for a worst case scenario. Smaller capacities are allowed, but then the operation may fail. When srcSize==0, LZ4F_compressBound() provides a dstCapacity for LZ4F_flush() and LZ4F_compressEnd() instead : in single-threaded mode, their output remains strictly below it, so that a single invocation completes them ; with nbWorkers >= 1, each invocation emits at least one job, see LZ4F_preferences_t.nbWorkers.
 
@@ -208,7 +208,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   LZ4F_preferences_t structure is optional : if NULL, preferences will be set to cover worst case scenario.
   This function cannot fail.
 
-  **Call shape [`LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2613):**
+  **Call shape [`LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2612):**
 
   ```lm2
   archive.lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
@@ -227,7 +227,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4frame.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1128)
 
-  Source: [lz4frame.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1123) · [lz4frame.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-390) · [LMX adapter: archive.lm2:2592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2592)
+  Source: [lz4frame.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1123) · [lz4frame.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-390) · [LMX adapter: archive.lm2:2591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2591)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6d7e0d1c4c02c5e9).
 
@@ -235,11 +235,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2588)
+- [`archive.LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2587)
 
   Returns the maximum possible compressed size with LZ4F_compressFrame() given srcSize and preferences. `preferencesPtr` is optional. It can be replaced by NULL, in which case, the function will assume default preferences. Note : this result is only usable with LZ4F_compressFrame(). It may also be relevant to LZ4F_compressUpdate() _only if_ no flush() operation is ever performed.
 
-  **Call shape [`LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2588):**
+  **Call shape [`LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2587):**
 
   ```lm2
   archive.lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
@@ -247,7 +247,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4frame.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-470)
 
-  Source: [lz4frame.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-288) · [LMX adapter: archive.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2576) · [lz4frame.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-294) · [LMX adapter: archive.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2576)
+  Source: [lz4frame.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-288) · [LMX adapter: archive.lm2:2575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2575) · [lz4frame.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-294) · [LMX adapter: archive.lm2:2575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2575)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_edec6f0d099544d1).
 
@@ -255,7 +255,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1243)
+- [`archive.compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1242)
 
   Provides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible) This function is primarily useful for memory allocation purposes (destination buffer size). Macro LZ4_COMPRESSBOUND() is also provided for compilation-time evaluation (stack memory allocation for example). Note that LZ4_compress_default() compresses faster when dstCapacity is >= LZ4_compressBound(srcSize)
 
@@ -270,7 +270,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Expected result — `16`.
 
-  **Call shape [`LZ4_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1243):**
+  **Call shape [`LZ4_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1242):**
 
   ```lm2
   archive.lz4\compressBound(input_inputSize)
@@ -278,7 +278,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-779)
 
-  Source: [lz4.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-224) · [LMX adapter: archive.lm2:1233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1233) · [lz4.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-233) · [LMX adapter: archive.lm2:1233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1233)
+  Source: [lz4.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-224) · [LMX adapter: archive.lm2:1232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1232) · [lz4.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-233) · [LMX adapter: archive.lm2:1232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1232)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_0ee85d15bc2c0093).
 
@@ -286,7 +286,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2016)
+- [`archive.compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2015)
 
   v1.9.0+ Similar to LZ4_compress_HC_continue(), but will read as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided into 2 parts :
 
@@ -295,7 +295,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   `srcSizePtr` : on success, *srcSizePtr will be updated to indicate how much bytes were read from `src`.
   Note that this function may not consume the entire input.
 
-  **Call shape [`LZ4_compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2016):**
+  **Call shape [`LZ4_compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2015):**
 
   ```lm2
   archive.lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -303,7 +303,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4hc.c:1845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1845)
 
-  Source: [lz4hc.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-167) · [LMX adapter: archive.lm2:1996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1996) · [lz4hc.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-177) · [LMX adapter: archive.lm2:1996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1996)
+  Source: [lz4hc.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-167) · [LMX adapter: archive.lm2:1995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1995) · [lz4hc.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-177) · [LMX adapter: archive.lm2:1995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2ecfc1ead01a8e0b).
 
@@ -311,7 +311,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2395)
+- [`archive.compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2394)
 
   v1.9.0+ Will compress as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided in 2 parts :
 
@@ -319,7 +319,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   or 0 if compression fails.
   `srcSizePtr` : on success, *srcSizePtr is updated to indicate how much bytes were read from `src`
 
-  **Call shape [`LZ4_compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2395):**
+  **Call shape [`LZ4_compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2394):**
 
   ```lm2
   archive.lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
@@ -334,7 +334,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4hc.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1639)
 
-  Source: [lz4hc.c:1638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1638) · [lz4hc.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-86) · [LMX adapter: archive.lm2:2375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2375)
+  Source: [lz4hc.c:1638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1638) · [lz4hc.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-86) · [LMX adapter: archive.lm2:2374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2374)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_1da1619925921289).
 
@@ -342,7 +342,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1491)
+- [`archive.compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1490)
 
   Reverse the logic : compresses as much data as possible from 'src' buffer into already allocated buffer 'dst', of size >= 'dstCapacity'. This function either compresses the entire 'src' content into 'dst' if it's large enough, or fill 'dst' buffer completely with as much data as possible from 'src'. note: acceleration parameter is fixed to "default".
 
@@ -362,7 +362,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   a dstCapacity which is > decompressedSize, by at least 1 byte.
   See https://github.com/lz4/lz4/issues/859 for details
 
-  **Call shape [`LZ4_compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1491):**
+  **Call shape [`LZ4_compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1490):**
 
   ```lm2
   archive.lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -379,7 +379,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1636)
 
-  Source: [lz4.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-255) · [LMX adapter: archive.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1468) · [lz4.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-281) · [LMX adapter: archive.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1468)
+  Source: [lz4.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-255) · [LMX adapter: archive.lm2:1467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1467) · [lz4.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-281) · [LMX adapter: archive.lm2:1467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_d81facf8a6b1433c).
 
@@ -387,11 +387,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2417)
+- [`archive.compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2416)
 
   introduced in v1.10.0 Same as LZ4_compress_destSize(), but using an externally allocated state. Also: exposes @acceleration
 
-  **Call shape [`LZ4_compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2417):**
+  **Call shape [`LZ4_compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2416):**
 
   ```lm2
   archive.lz4\compress_destSize_extState(input_state input_src input_dst input_srcSizePtr input_targetDstSize input_acceleration)
@@ -399,7 +399,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1627)
 
-  Source: [lz4.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-630) · [LMX adapter: archive.lm2:2399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2399) · [lz4.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-634) · [LMX adapter: archive.lm2:2399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2399)
+  Source: [lz4.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-630) · [LMX adapter: archive.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2398) · [lz4.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-634) · [LMX adapter: archive.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_8515a2519fe9eb72).
 
@@ -407,15 +407,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6916)
+- [`archive.Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6915)
 
-  **Call shape [`Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6916):**
+  **Call shape [`Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6915):**
 
   ```lm2
   archive.lzma_sdk\Lzma2EncProps_Init(input_p)
   ```
 
-  Source: [Lzma2Enc.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-24) · [LMX adapter: archive.lm2:6911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6911) · [Lzma2Enc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6911)
+  Source: [Lzma2Enc.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-24) · [LMX adapter: archive.lm2:6910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6910) · [Lzma2Enc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6910)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e2b0589698563d9d).
 
@@ -423,15 +423,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6922)
+- [`archive.Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6921)
 
-  **Call shape [`Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6922):**
+  **Call shape [`Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6921):**
 
   ```lm2
   archive.lzma_sdk\Lzma2EncProps_Normalize(input_p)
   ```
 
-  Source: [Lzma2Enc.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-25) · [LMX adapter: archive.lm2:6911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6911) · [Lzma2Enc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6911)
+  Source: [Lzma2Enc.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-25) · [LMX adapter: archive.lm2:6910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6910) · [Lzma2Enc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6910)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_51f8e6813c822bd5).
 
@@ -439,15 +439,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4355)
+- [`archive.Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4354)
 
-  **Call shape [`Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4355):**
+  **Call shape [`Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4354):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
   ```
 
-  Source: [Lzma2Enc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4349)
+  Source: [Lzma2Enc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_151d319bdff3ecf1).
 
@@ -455,15 +455,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4368)
+- [`archive.Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4367)
 
-  **Call shape [`Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4368):**
+  **Call shape [`Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4367):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
   ```
 
-  Source: [Lzma2Enc.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-46) · [LMX adapter: archive.lm2:4360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4360) · [Lzma2Enc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:4360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4360)
+  Source: [Lzma2Enc.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-46) · [LMX adapter: archive.lm2:4359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4359) · [Lzma2Enc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:4359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ca29934f029a232d).
 
@@ -471,15 +471,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4130)
+- [`archive.Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4129)
 
-  **Call shape [`Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4130):**
+  **Call shape [`Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4129):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Enc_WriteProperties(input_p)
   ```
 
-  Source: [Lzma2Enc.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-48) · [LMX adapter: archive.lm2:4125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4125)
+  Source: [Lzma2Enc.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-48) · [LMX adapter: archive.lm2:4124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ebd4f68894271d78).
 
@@ -487,15 +487,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7426)
+- [`archive.LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7425)
 
-  **Call shape [`LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7426):**
+  **Call shape [`LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7425):**
 
   ```lm2
   archive.lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
   ```
 
-  Source: [LzmaEnc.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7420) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:7420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7420)
+  Source: [LzmaEnc.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7419) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:7419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_aa6ea01878db3f15).
 
@@ -503,15 +503,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6941)
+- [`archive.LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6940)
 
-  **Call shape [`LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6941):**
+  **Call shape [`LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6940):**
 
   ```lm2
   archive.lzma_sdk\LzmaEncProps_Init(input_p)
   ```
 
-  Source: [LzmaEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:6936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6936) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6936)
+  Source: [LzmaEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6935) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_34172ad2da898484).
 
@@ -519,15 +519,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6947)
+- [`archive.LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6946)
 
-  **Call shape [`LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6947):**
+  **Call shape [`LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6946):**
 
   ```lm2
   archive.lzma_sdk\LzmaEncProps_Normalize(input_p)
   ```
 
-  Source: [LzmaEnc.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-42) · [LMX adapter: archive.lm2:6936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6936) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6936)
+  Source: [LzmaEnc.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-42) · [LMX adapter: archive.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6935) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d33cd1e66e3ff8dd).
 
@@ -535,15 +535,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L4148)
+- [`archive.LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L4147)
 
-  **Call shape [`LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L4148):**
+  **Call shape [`LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L4147):**
 
   ```lm2
   archive.lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
   ```
 
-  Source: [LzmaEnc.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-69) · [LMX adapter: archive.lm2:4143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4143)
+  Source: [LzmaEnc.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-69) · [LMX adapter: archive.lm2:4142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b51c9756c01df2e8).
 
@@ -551,15 +551,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4410)
+- [`archive.LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4409)
 
-  **Call shape [`LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4410):**
+  **Call shape [`LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4409):**
 
   ```lm2
   archive.lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
   ```
 
-  Source: [LzmaEnc.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-67) · [LMX adapter: archive.lm2:4404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4404)
+  Source: [LzmaEnc.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-67) · [LMX adapter: archive.lm2:4403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4403)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_00806b834bf773df).
 
@@ -567,15 +567,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4462)
+- [`archive.LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4461)
 
-  **Call shape [`LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4462):**
+  **Call shape [`LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4461):**
 
   ```lm2
   archive.lzma_sdk\LzmaEnc_SetProps(input_p input_props)
   ```
 
-  Source: [LzmaEnc.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-66) · [LMX adapter: archive.lm2:4454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4454) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:4454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4454)
+  Source: [LzmaEnc.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-66) · [LMX adapter: archive.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4453) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_edbef6ce52337374).
 
@@ -583,15 +583,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4424)
+- [`archive.LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4423)
 
-  **Call shape [`LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4424):**
+  **Call shape [`LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4423):**
 
   ```lm2
   archive.lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
   ```
 
-  Source: [LzmaEnc.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-68) · [LMX adapter: archive.lm2:4415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4415)
+  Source: [LzmaEnc.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-68) · [LMX adapter: archive.lm2:4414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4414)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e44bc8909a8ba438).
 
@@ -599,15 +599,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4518)
+- [`archive.XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4517)
 
-  **Call shape [`XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4518):**
+  **Call shape [`XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4517):**
 
   ```lm2
   archive.lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
   ```
 
-  Source: [XzEnc.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-52) · [LMX adapter: archive.lm2:4512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4512)
+  Source: [XzEnc.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-52) · [LMX adapter: archive.lm2:4511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5eae06bea828ca52).
 
@@ -615,15 +615,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4531)
+- [`archive.XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4530)
 
-  **Call shape [`XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4531):**
+  **Call shape [`XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4530):**
 
   ```lm2
   archive.lzma_sdk\XzEnc_SetProps(input_p input_props)
   ```
 
-  Source: [XzEnc.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-51) · [LMX adapter: archive.lm2:4523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4523) · [XzEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4523)
+  Source: [XzEnc.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-51) · [LMX adapter: archive.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4522) · [XzEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4522)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d0a72de0f62d9f8f).
 
@@ -631,15 +631,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7329)
+- [`archive.XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7328)
 
-  **Call shape [`XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7329):**
+  **Call shape [`XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7328):**
 
   ```lm2
   archive.lzma_sdk\XzFilterProps_Init(input_p)
   ```
 
-  Source: [XzEnc.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-26) · [LMX adapter: archive.lm2:7324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7324) · [XzEnc.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-24) · [LMX adapter: archive.lm2:7324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7324)
+  Source: [XzEnc.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-26) · [LMX adapter: archive.lm2:7323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7323) · [XzEnc.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-24) · [LMX adapter: archive.lm2:7323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_96735bd0cda0115f).
 
@@ -647,15 +647,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7339)
+- [`archive.XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7338)
 
-  **Call shape [`XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7339):**
+  **Call shape [`XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7338):**
 
   ```lm2
   archive.lzma_sdk\XzProps_Init(input_p)
   ```
 
-  Source: [XzEnc.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7334) · [XzEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:7334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7334)
+  Source: [XzEnc.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7333) · [XzEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:7333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7333)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a35956fddf606937).
 
@@ -663,15 +663,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7437)
+- [`archive.Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7436)
 
-  **Call shape [`Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7437):**
+  **Call shape [`Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7436):**
 
   ```lm2
   archive.lzma_sdk\Xz_GetPackSize(input_p)
   ```
 
-  Source: [Xz.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-131) · [LMX adapter: archive.lm2:7431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7431) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7431)
+  Source: [Xz.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-131) · [LMX adapter: archive.lm2:7430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7430) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b39f2d9f97fe21f0).
 
@@ -679,11 +679,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14499)
+- [`archive.CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14498)
 
   Same as ZSTD_registerSequenceProducer(), but operates on ZSTD_CCtx_params. This is used for accurate size estimation with ZSTD_estimateCCtxSize_usingCCtxParams(), which is needed when creating a ZSTD_CCtx with ZSTD_initStaticCCtx().
 
-  **Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14499):**
+  **Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14498):**
 
   ```lm2
   archive.zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
@@ -701,7 +701,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:32088](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32088)
 
-  Source: [zstd.h:3038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3038) · [LMX adapter: archive.lm2:14487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14487) · [zstd.h:3048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3048) · [LMX adapter: archive.lm2:14487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14487)
+  Source: [zstd.h:3038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3038) · [LMX adapter: archive.lm2:14486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14486) · [zstd.h:3048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3048) · [LMX adapter: archive.lm2:14486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14486)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ec358fa1f7ee7801).
 
@@ -709,7 +709,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zstd\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16119)
+- [`archive.zstd\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16118)
 
   < maximum compressed size in worst case single-pass scenario
 
@@ -733,7 +733,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16119):**
+  **Call shape [`ZSTD_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16118):**
 
   ```lm2
   archive.zstd\compressBound(input_srcSize)
@@ -741,7 +741,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:23641](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23641)
 
-  Source: [zstd.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-272) · [LMX adapter: archive.lm2:16113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113) · [simple_compression.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=en#line-21)
+  Source: [zstd.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-272) · [LMX adapter: archive.lm2:16112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16112) · [simple_compression.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=en#line-21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c8501e55fe98b393).
 
@@ -749,7 +749,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14051)
+- [`archive.findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14050)
 
   Requires v1.4.0+ `src` should point to the start of a ZSTD frame or skippable frame. `srcSize` must be >= first frame size
 
@@ -762,7 +762,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   it returns the size of the complete skippable frame,
   which is always equal to its content size + 8 bytes for headers.
 
-  **Call shape [`ZSTD_findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14051):**
+  **Call shape [`ZSTD_findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14050):**
 
   ```lm2
   archive.zstd\findFrameCompressedSize(input_src input_srcSize)
@@ -782,7 +782,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:43946](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43946)
 
-  Source: [zstd.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-216) · [LMX adapter: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021) · [zstd.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-227) · [LMX adapter: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
+  Source: [zstd.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-216) · [LMX adapter: archive.lm2:14020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14020) · [zstd.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-227) · [LMX adapter: archive.lm2:14020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14020)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_aa79a7c76921c349).
 
@@ -790,7 +790,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16127)
+- [`archive.sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16126)
 
   `srcSize` : size of the input buffer
 
@@ -799,7 +799,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   note : returns number of sequences - to get bytes, multiply by sizeof(ZSTD_Sequence).
 
-  **Call shape [`ZSTD_sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16127):**
+  **Call shape [`ZSTD_sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16126):**
 
   ```lm2
   archive.zstd\sequenceBound(input_srcSize)
@@ -807,7 +807,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:27044](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-27044)
 
-  Source: [zstd.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1656) · [LMX adapter: archive.lm2:16113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113) · [zstd.h:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1663) · [LMX adapter: archive.lm2:16113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113)
+  Source: [zstd.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1656) · [LMX adapter: archive.lm2:16112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16112) · [zstd.h:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1663) · [LMX adapter: archive.lm2:16112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7dbefc9b47df67de).
 
@@ -815,11 +815,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13032)
+- [`archive.compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13031)
 
   =========================================================================== If the default memLevel or windowBits for deflateInit() is changed, then this function needs to be updated.
 
-  **Call shape [`compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13032):**
+  **Call shape [`compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13031):**
 
   ```lm2
   archive.zlib\compressBound_z(input_sourceLen)
@@ -827,7 +827,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [compress.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-91)
 
-  Source: [compress.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-87) · [zlib.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1312) · [LMX adapter: archive.lm2:13025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13025)
+  Source: [compress.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-87) · [zlib.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1312) · [LMX adapter: archive.lm2:13024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c30b04673b66d467).
 
@@ -835,11 +835,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L12945)
+- [`archive.deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L12944)
 
   ========================================================================= For the default windowBits of 15 and memLevel of 8, this function returns a close to exact, as well as small, upper bound on the compressed size. This is an expansion of ~0.03%, plus a small constant.
 
-  **Call shape [`deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L12945):**
+  **Call shape [`deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L12944):**
 
   ```lm2
   archive.zlib\deflateBound_z(input_strm input_sourceLen)
@@ -871,7 +871,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [deflate.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-875)
 
-  Source: [deflate.c:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-851) · [zlib.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-771) · [LMX adapter: archive.lm2:12935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12935)
+  Source: [deflate.c:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-851) · [zlib.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-771) · [LMX adapter: archive.lm2:12934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_e2879a1aa3425556).
 
@@ -879,11 +879,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12765)
+- [`archive.deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12764)
 
   This function is equivalent to deflateEnd followed by deflateInit, but does not free and reallocate the internal compression state. The stream will leave the compression level and any other attributes that may have been set unchanged. total_in, total_out, adler, and msg are initialized.
 
-  **Call shape [`deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12765):**
+  **Call shape [`deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12764):**
 
   ```lm2
   archive.zlib\deflateParams(input_strm input_level input_strategy)
@@ -899,7 +899,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [deflate.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-793)
 
-  Source: [zlib.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-705) · [LMX adapter: archive.lm2:12753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12753) · [zlib.h:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-715) · [LMX adapter: archive.lm2:12753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12753)
+  Source: [zlib.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-705) · [LMX adapter: archive.lm2:12752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12752) · [zlib.h:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-715) · [LMX adapter: archive.lm2:12752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12752)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_dac5e153fedd9bb1).
 
@@ -907,11 +907,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12784)
+- [`archive.deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12783)
 
   Dynamically update the compression level and compression strategy. The interpretation of level and strategy is as in deflateInit2(). This can be used to switch between compression and straight copy of the input data, or to switch to a different kind of input data requiring a different strategy.
 
-  **Call shape [`deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12784):**
+  **Call shape [`deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12783):**
 
   ```lm2
   archive.zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
@@ -949,7 +949,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [deflate.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-838)
 
-  Source: [zlib.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-718) · [LMX adapter: archive.lm2:12770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12770) · [zlib.h:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-753) · [LMX adapter: archive.lm2:12770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12770)
+  Source: [zlib.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-718) · [LMX adapter: archive.lm2:12769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12769) · [zlib.h:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-753) · [LMX adapter: archive.lm2:12769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_6a181ca348b0264d).
 
@@ -957,17 +957,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9909)
+- [`archive.miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9908)
 
-  **Call shape [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9909):**
+  **Call shape [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9908):**
 
   ```lm2
   archive.miniz\compressBound(input_source_len)
   ```
 
-  **Implementation in header:** [miniz.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:9904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9904)
+  **Implementation in header:** [miniz.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:9903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9903)
 
-  Source: [miniz.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:9904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9904)
+  Source: [miniz.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:9903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9903)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_176c324ae8a006ed).
 
@@ -975,17 +975,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8678)
+- [`archive.deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8677)
 
-  **Call shape [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8678):**
+  **Call shape [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8677):**
 
   ```lm2
   archive.miniz\deflateBound(input_pStream input_source_len)
   ```
 
-  **Implementation in header:** [miniz.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8671)
+  **Implementation in header:** [miniz.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8670)
 
-  Source: [miniz.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8671)
+  Source: [miniz.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d3d8d8ba3bad46b9).
 
@@ -993,11 +993,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9916)
+- [`archive.mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9915)
 
   mz_compressBound() returns a (very) conservative upper bound on the amount of data that could be generated by calling mz_compress().
 
-  **Call shape [`mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9916):**
+  **Call shape [`mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9915):**
 
   ```lm2
   archive.miniz\mz_compressBound(input_source_len)
@@ -1005,7 +1005,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [miniz.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-353)
 
-  Source: [miniz.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-405) · [LMX adapter: archive.lm2:9904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9904) · [miniz.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-406) · [LMX adapter: archive.lm2:9904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9904)
+  Source: [miniz.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-405) · [LMX adapter: archive.lm2:9903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9903) · [miniz.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-406) · [LMX adapter: archive.lm2:9903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9903)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3b4f0cf04ba26ce).
 
@@ -1013,11 +1013,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8686)
+- [`archive.mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8685)
 
   mz_deflateBound() returns a (very) conservative upper bound on the amount of data that could be generated by deflate(), assuming flush is set to only MZ_NO_FLUSH or MZ_FINISH.
 
-  **Call shape [`mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8686):**
+  **Call shape [`mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8685):**
 
   ```lm2
   archive.miniz\mz_deflateBound(input_pStream input_source_len)
@@ -1025,7 +1025,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [miniz.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-311)
 
-  Source: [miniz.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-397) · [LMX adapter: archive.lm2:8671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8671) · [miniz.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-398) · [LMX adapter: archive.lm2:8671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8671)
+  Source: [miniz.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-397) · [LMX adapter: archive.lm2:8670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8670) · [miniz.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-398) · [LMX adapter: archive.lm2:8670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_05b18431bedbddd3).
 
@@ -1033,11 +1033,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13000)
+- [`archive.zlib\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L12999)
 
   Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data.
 
-  **Call shape [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13000):**
+  **Call shape [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L12999):**
 
   ```lm2
   archive.zlib\compressBound(input_sourceLen)
@@ -1054,7 +1054,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [compress.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-96)
 
-  Source: [zlib.h:1298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1298) · [LMX adapter: archive.lm2:12991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12991) · [zlib.h:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1311) · [LMX adapter: archive.lm2:12991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12991)
+  Source: [zlib.h:1298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1298) · [LMX adapter: archive.lm2:12990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12990) · [zlib.h:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1311) · [LMX adapter: archive.lm2:12990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12990)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c96172ff21b7735e).
 
@@ -1062,11 +1062,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L12930)
+- [`archive.zlib\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L12929)
 
   Fine tune deflate's internal compression parameters. This should only be used by someone who understands the algorithm used by zlib's deflate for searching for the best matching string, and even then only by the most fanatic optimizer trying to squeeze out the last compressed bit for their specific input data. Read the deflate.c source code for the meaning of the max_lazy, good_length, nice_length, and max_chain parameters.
 
-  **Call shape [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L12930):**
+  **Call shape [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L12929):**
 
   ```lm2
   archive.zlib\deflateBound(input_strm input_sourceLen)
@@ -1082,7 +1082,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [deflate.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-948)
 
-  Source: [zlib.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-758) · [LMX adapter: archive.lm2:12919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12919) · [zlib.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-770) · [LMX adapter: archive.lm2:12919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12919)
+  Source: [zlib.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-758) · [LMX adapter: archive.lm2:12918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12918) · [zlib.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-770) · [LMX adapter: archive.lm2:12918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12918)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_2f397ebbe75c4840).
 
@@ -1151,11 +1151,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 | `cctxPtr`, `version`, `stream_size` | `cctxPtr` receives a new LZ4F context; `version` supplies `LZ4F_VERSION`. For zlib, `version` is the `ZLIB_VERSION` string and `stream_size` is the size of `z_stream`. |
 | `d`, `pComp`, `flags` | `d`/`pComp` is miniz tdefl state; `flags` configures encoding in `tdefl_init`. |
 
-- [`archive.LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2483)
+- [`archive.LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2482)
 
   The first thing to do is to create a compressionContext object, which will keep track of operation state during streaming compression. This is achieved using LZ4F_createCompressionContext(), which takes as argument a version, and a pointer to LZ4F_cctx*, to write the resulting pointer into. provided MUST be LZ4F_VERSION. It is intended to track potential version mismatch, notably when using DLL.
 
-  **Call shape [`LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2483):**
+  **Call shape [`LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2482):**
 
   ```lm2
   archive.lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
@@ -1184,7 +1184,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-785)
 
-  Source: [lz4frame.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-776) · [lz4frame.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-339) · [LMX adapter: archive.lm2:2472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2472)
+  Source: [lz4frame.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-776) · [lz4frame.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-339) · [LMX adapter: archive.lm2:2471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5f4bfc960aab214d).
 
@@ -1192,11 +1192,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1288)
+- [`archive.LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1287)
 
   -********************************* Advanced compression functions *********************************
 
-  **Call shape [`LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1288):**
+  **Call shape [`LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1287):**
 
   ```lm2
   archive.lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version)
@@ -1204,7 +1204,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-763)
 
-  Source: [lz4frame.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-758) · [lz4frame.h:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-898) · [LMX adapter: archive.lm2:1279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1279)
+  Source: [lz4frame.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-758) · [lz4frame.h:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-898) · [LMX adapter: archive.lm2:1278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cc52dedfe58be919).
 
@@ -1212,9 +1212,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2744)
+- [`archive.LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2743)
 
-  **Call shape [`LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2744):**
+  **Call shape [`LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2743):**
 
   ```lm2
   archive.lz4\LZ4F_freeCompressionContext(input_cctx)
@@ -1222,7 +1222,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-796)
 
-  Source: [lz4frame.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-355) · [LMX adapter: archive.lm2:2738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2738)
+  Source: [lz4frame.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-355) · [LMX adapter: archive.lm2:2737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f5c52f591f5cb304).
 
@@ -1230,11 +1230,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2370)
+- [`archive.compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2369)
 
   A variant of LZ4_compress_HC_extStateHC().
 
-  **Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2370):**
+  **Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2369):**
 
   ```lm2
   archive.lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -1258,7 +1258,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4hc.c:1600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1600)
 
-  Source: [lz4hc.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1598) · [lz4hc.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-380) · [LMX adapter: archive.lm2:2355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2355)
+  Source: [lz4hc.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1598) · [lz4hc.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-380) · [LMX adapter: archive.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2354)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_45470915828328f6).
 
@@ -1266,11 +1266,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2351)
+- [`archive.compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2350)
 
   A variant of LZ4_compress_fast_extState().
 
-  **Call shape [`LZ4_compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2351):**
+  **Call shape [`LZ4_compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2350):**
 
   ```lm2
   archive.lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -1298,7 +1298,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1569)
 
-  Source: [lz4.c:1560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1560) · [lz4.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-618) · [LMX adapter: archive.lm2:2325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2325)
+  Source: [lz4.c:1560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1560) · [lz4.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-618) · [LMX adapter: archive.lm2:2324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_96bf5921acdc9697).
 
@@ -1306,17 +1306,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4208)
+- [`archive.Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4207)
 
   Z7_DECLARE_HANDLE(CLzma2EncHandle)
 
-  **Call shape [`Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4208):**
+  **Call shape [`Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4207):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
   ```
 
-  Source: [Lzma2Enc.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-42) · [LMX adapter: archive.lm2:4201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4201) · [Lzma2Enc.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-44) · [LMX adapter: archive.lm2:4201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4201)
+  Source: [Lzma2Enc.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-42) · [LMX adapter: archive.lm2:4200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4200) · [Lzma2Enc.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-44) · [LMX adapter: archive.lm2:4200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_756b24afadc650b9).
 
@@ -1324,15 +1324,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4138)
+- [`archive.Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4137)
 
-  **Call shape [`Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4138):**
+  **Call shape [`Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4137):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Enc_Destroy(input_p)
   ```
 
-  Source: [Lzma2Enc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-45) · [LMX adapter: archive.lm2:4134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4134)
+  Source: [Lzma2Enc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-45) · [LMX adapter: archive.lm2:4133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c0d11dec3f9aa958).
 
@@ -1340,17 +1340,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4250)
+- [`archive.LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4249)
 
   Z7_DECLARE_HANDLE(CLzmaEncHandle)
 
-  **Call shape [`LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4250):**
+  **Call shape [`LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4249):**
 
   ```lm2
   archive.lzma_sdk\LzmaEnc_Create(input_alloc)
   ```
 
-  Source: [LzmaEnc.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-61) · [LMX adapter: archive.lm2:4244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4244) · [LzmaEnc.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-63) · [LMX adapter: archive.lm2:4244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4244)
+  Source: [LzmaEnc.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-61) · [LMX adapter: archive.lm2:4243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4243) · [LzmaEnc.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-63) · [LMX adapter: archive.lm2:4243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4243)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_94339ddec32d49c6).
 
@@ -1358,15 +1358,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4399)
+- [`archive.LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4398)
 
-  **Call shape [`LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4399):**
+  **Call shape [`LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4398):**
 
   ```lm2
   archive.lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
   ```
 
-  Source: [LzmaEnc.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-64) · [LMX adapter: archive.lm2:4392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4392)
+  Source: [LzmaEnc.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-64) · [LMX adapter: archive.lm2:4391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_932e9d642a4e8b86).
 
@@ -1374,17 +1374,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4219)
+- [`archive.XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4218)
 
   Z7_DECLARE_HANDLE(CXzEncHandle)
 
-  **Call shape [`XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4219):**
+  **Call shape [`XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4218):**
 
   ```lm2
   archive.lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
   ```
 
-  Source: [XzEnc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4212) · [XzEnc.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4212)
+  Source: [XzEnc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4211) · [XzEnc.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e4e67b2a14f85836).
 
@@ -1392,15 +1392,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4166)
+- [`archive.XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4165)
 
-  **Call shape [`XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4166):**
+  **Call shape [`XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4165):**
 
   ```lm2
   archive.lzma_sdk\XzEnc_Destroy(input_p)
   ```
 
-  Source: [XzEnc.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-50) · [LMX adapter: archive.lm2:4162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4162)
+  Source: [XzEnc.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-50) · [LMX adapter: archive.lm2:4161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_838816b18ad119c8).
 
@@ -1408,19 +1408,19 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8605)
+- [`archive.deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8604)
 
   Compatiblity with zlib API. See called functions for documentation
 
-  **Call shape [`deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8605):**
+  **Call shape [`deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8604):**
 
   ```lm2
   archive.miniz\deflateInit(input_pStream input_level)
   ```
 
-  **Implementation in header:** [miniz.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8595)
+  **Implementation in header:** [miniz.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8594)
 
-  Source: [miniz.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-501) · [LMX adapter: archive.lm2:8595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8595) · [miniz.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8595)
+  Source: [miniz.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-501) · [LMX adapter: archive.lm2:8594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8594) · [miniz.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3ee4f2b0d810cc13).
 
@@ -1428,17 +1428,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8652)
+- [`archive.deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8651)
 
-  **Call shape [`deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8652):**
+  **Call shape [`deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8651):**
 
   ```lm2
   archive.miniz\deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
   ```
 
-  **Implementation in header:** [miniz.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8638)
+  **Implementation in header:** [miniz.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8637)
 
-  Source: [miniz.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8638)
+  Source: [miniz.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8637)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4e91f329c21442f9).
 
@@ -1446,9 +1446,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12805)
+- [`archive.deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12804)
 
-  **Call shape [`deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12805):**
+  **Call shape [`deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12804):**
 
   ```lm2
   archive.zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
@@ -1456,7 +1456,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-387)
 
-  Source: [zlib.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1917) · [LMX adapter: archive.lm2:12789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12789)
+  Source: [zlib.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1917) · [LMX adapter: archive.lm2:12788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12788)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c302209dfbb81ea5).
 
@@ -1464,11 +1464,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12707)
+- [`archive.deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12706)
 
   deflateInit and inflateInit are macros to allow checking the zlib version and the compiler's view of z_stream:
 
-  **Call shape [`deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12707):**
+  **Call shape [`deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12706):**
 
   ```lm2
   archive.zlib\deflateInit_(input_strm input_level input_version input_stream_size)
@@ -1476,7 +1476,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-379)
 
-  Source: [zlib.h:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1910) · [LMX adapter: archive.lm2:12694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12694) · [zlib.h:1913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1913) · [LMX adapter: archive.lm2:12694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12694)
+  Source: [zlib.h:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1910) · [LMX adapter: archive.lm2:12693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12693) · [zlib.h:1913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1913) · [LMX adapter: archive.lm2:12693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_db085480176c5ee7).
 
@@ -1484,9 +1484,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13042)
+- [`archive.deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13041)
 
-  **Call shape [`deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13042):**
+  **Call shape [`deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13041):**
 
   ```lm2
   archive.zlib\deflateResetKeep(input_arg1)
@@ -1494,7 +1494,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-644)
 
-  Source: [zlib.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2051) · [LMX adapter: archive.lm2:13037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13037) · [deflate.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-644)
+  Source: [zlib.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2051) · [LMX adapter: archive.lm2:13036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13036) · [deflate.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-644)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d4317138babdac47).
 
@@ -1502,11 +1502,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L233)
+- [`archive.heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L232)
 
   Allocate a new encoder struct and its buffers. Returns NULL on error.
 
-  **Call shape [`heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L233):**
+  **Call shape [`heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L232):**
 
   ```lm2
   archive.heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2)
@@ -1514,7 +1514,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-70)
 
-  Source: [heatshrink_encoder.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-81) · [LMX adapter: archive.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-226) · [heatshrink_encoder.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-83) · [LMX adapter: archive.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-226)
+  Source: [heatshrink_encoder.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-81) · [LMX adapter: archive.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-225) · [heatshrink_encoder.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-83) · [LMX adapter: archive.lm2:225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_fd628a7f774b29bc).
 
@@ -1522,11 +1522,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L214)
+- [`archive.heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L213)
 
   Free an encoder.
 
-  **Call shape [`heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L214):**
+  **Call shape [`heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L213):**
 
   ```lm2
   archive.heatshrink\heatshrink_encoder_free(input_hse)
@@ -1534,7 +1534,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-106)
 
-  Source: [heatshrink_encoder.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-86) · [LMX adapter: archive.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-208) · [heatshrink_encoder.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-87) · [LMX adapter: archive.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-208)
+  Source: [heatshrink_encoder.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-86) · [LMX adapter: archive.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-207) · [heatshrink_encoder.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-87) · [LMX adapter: archive.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_8d6e64b00066c6c1).
 
@@ -1542,11 +1542,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L221)
+- [`archive.heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L220)
 
   Reset an encoder.
 
-  **Call shape [`heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L221):**
+  **Call shape [`heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L220):**
 
   ```lm2
   archive.heatshrink\heatshrink_encoder_reset(input_hse)
@@ -1554,7 +1554,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-118)
 
-  Source: [heatshrink_encoder.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-90) · [LMX adapter: archive.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-208) · [heatshrink_encoder.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-91) · [LMX adapter: archive.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-208)
+  Source: [heatshrink_encoder.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-90) · [LMX adapter: archive.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-207) · [heatshrink_encoder.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-91) · [LMX adapter: archive.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_4f059dbaf5fcefb3).
 
@@ -1562,17 +1562,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9851)
+- [`archive.deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9850)
 
-  **Call shape [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9851):**
+  **Call shape [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9850):**
 
   ```lm2
   archive.miniz\deflateReset(input_pStream)
   ```
 
-  **Implementation in header:** [miniz.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  **Implementation in header:** [miniz.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
-  Source: [miniz.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  Source: [miniz.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9d26dff42507450a).
 
@@ -1580,11 +1580,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8614)
+- [`archive.mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8613)
 
   MZ_MEM_ERROR on out of memory.
 
-  **Call shape [`mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8614):**
+  **Call shape [`mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8613):**
 
   ```lm2
   archive.miniz\mz_deflateInit(input_pStream input_level)
@@ -1592,7 +1592,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-191)
 
-  Source: [miniz.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-366) · [LMX adapter: archive.lm2:8595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8595) · [miniz.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-367) · [LMX adapter: archive.lm2:8595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8595)
+  Source: [miniz.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-366) · [LMX adapter: archive.lm2:8594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8594) · [miniz.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-367) · [LMX adapter: archive.lm2:8594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8b160baf0bceddbb).
 
@@ -1600,11 +1600,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8666)
+- [`archive.mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8665)
 
   mem_level must be between [1, 9] (it's checked but ignored by miniz.c)
 
-  **Call shape [`mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8666):**
+  **Call shape [`mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8665):**
 
   ```lm2
   archive.miniz\mz_deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
@@ -1612,7 +1612,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-196)
 
-  Source: [miniz.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-373) · [LMX adapter: archive.lm2:8638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8638) · [miniz.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-374) · [LMX adapter: archive.lm2:8638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8638)
+  Source: [miniz.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-373) · [LMX adapter: archive.lm2:8637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8637) · [miniz.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-374) · [LMX adapter: archive.lm2:8637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8637)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_09a1b5e3c4e812f4).
 
@@ -1620,11 +1620,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9880)
+- [`archive.mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9879)
 
   Quickly resets a compressor without having to reallocate anything. Same as calling mz_deflateEnd() followed by mz_deflateInit()/mz_deflateInit2().
 
-  **Call shape [`mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9880):**
+  **Call shape [`mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9879):**
 
   ```lm2
   archive.miniz\mz_deflateReset(input_pStream)
@@ -1632,7 +1632,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-232)
 
-  Source: [miniz.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-376) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841) · [miniz.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-377) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  Source: [miniz.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-376) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840) · [miniz.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-377) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_98558f4f5728cb97).
 
@@ -1640,11 +1640,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9945)
+- [`archive.tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9944)
 
   structure size and allocation mechanism.
 
-  **Call shape [`tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9945):**
+  **Call shape [`tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9944):**
 
   ```lm2
   archive.miniz\tdefl_compressor_alloc()
@@ -1652,7 +1652,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1583)
 
-  Source: [miniz_tdef.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-190) · [LMX adapter: archive.lm2:9939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9939) · [miniz_tdef.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-191) · [LMX adapter: archive.lm2:9939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9939)
+  Source: [miniz_tdef.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-190) · [LMX adapter: archive.lm2:9938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9938) · [miniz_tdef.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-191) · [LMX adapter: archive.lm2:9938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9938)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3322e95e25579dd6).
 
@@ -1660,9 +1660,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10144)
+- [`archive.tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10143)
 
-  **Call shape [`tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10144):**
+  **Call shape [`tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10143):**
 
   ```lm2
   archive.miniz\tdefl_compressor_free(input_pComp)
@@ -1670,7 +1670,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1588)
 
-  Source: [miniz_tdef.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-192) · [LMX adapter: archive.lm2:10139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10139)
+  Source: [miniz_tdef.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-192) · [LMX adapter: archive.lm2:10138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10138)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ee4ddda6c61f487b).
 
@@ -1678,9 +1678,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9715)
+- [`archive.tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9714)
 
-  **Call shape [`tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9715):**
+  **Call shape [`tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9714):**
 
   ```lm2
   archive.miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -1688,7 +1688,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1340)
 
-  Source: [miniz_tdef.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-168) · [LMX adapter: archive.lm2:9702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9702) · [miniz_tdef.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-169) · [LMX adapter: archive.lm2:9702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9702)
+  Source: [miniz_tdef.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-168) · [LMX adapter: archive.lm2:9701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9701) · [miniz_tdef.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-169) · [LMX adapter: archive.lm2:9701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9701)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_50d50212ecf3a801).
 
@@ -1696,11 +1696,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13105)
+- [`archive.zlib\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13104)
 
   Sets the destination stream as a complete copy of the source stream.
 
-  **Call shape [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13105):**
+  **Call shape [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13104):**
 
   ```lm2
   archive.zlib\deflateReset(input_strm)
@@ -1738,7 +1738,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-718)
 
-  Source: [zlib.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-686) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-704) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
+  Source: [zlib.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-686) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090) · [zlib.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-704) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0199d8daa46d846b).
 
@@ -1758,14 +1758,14 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 | `sequenceProducer`, `sequenceProducerState` | The Zstandard callback produces literal/match sequences; the accompanying parameter supplies its user state. |
 | `cdict`, `fParams`, `pledgedSrcSize` | `cdict` is a prepared compression dictionary. `fParams` configures the Zstandard frame; `pledgedSrcSize` supplies the pledged total input byte count. |
 
-- [`archive.LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1679)
+- [`archive.LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1678)
 
   stable since v1.10 Inits streaming dictionary compression, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, note however that it's the only way to insert a @dictID in the frame header. must outlive the compression session.
 
   **Result:** : number of bytes written into dstBuffer for the header,
   or an error code, which can be tested using LZ4F_isError().
 
-  **Call shape [`LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1679):**
+  **Call shape [`LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1678):**
 
   ```lm2
   archive.lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCapacity input_cdict input_prefsPtr)
@@ -1773,7 +1773,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1112)
 
-  Source: [lz4frame.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-731) · [LMX adapter: archive.lm2:1658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1658) · [lz4frame.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-740) · [LMX adapter: archive.lm2:1658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1658)
+  Source: [lz4frame.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-731) · [LMX adapter: archive.lm2:1657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1657) · [lz4frame.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-740) · [LMX adapter: archive.lm2:1657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1657)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6e734cddaa8451e5).
 
@@ -1781,7 +1781,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1653)
+- [`archive.LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1652)
 
   stable since v1.10 Inits dictionary compression streaming, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, however, it's the only way to provide dictID in the frame header. must outlive the compression session.
 
@@ -1794,7 +1794,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   but less thoroughly at fast levels (frames can be slightly larger than with a CDict, or smaller at level 2).
   To compress multiple frames, prefer a CDict.
 
-  **Call shape [`LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1653):**
+  **Call shape [`LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1652):**
 
   ```lm2
   archive.lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCapacity input_dictBuffer input_dictSize input_prefsPtr)
@@ -1802,7 +1802,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1102)
 
-  Source: [lz4frame.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-656) · [LMX adapter: archive.lm2:1626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1626) · [lz4frame.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-672) · [LMX adapter: archive.lm2:1626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1626)
+  Source: [lz4frame.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-656) · [LMX adapter: archive.lm2:1625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1625) · [lz4frame.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-672) · [LMX adapter: archive.lm2:1625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1625)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_bf973f07b73f3eb5).
 
@@ -1810,7 +1810,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1591)
+- [`archive.LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1590)
 
   stable since v1.10 Compress an entire srcBuffer into a valid LZ4 frame using a digested Dictionary. must point to a context created by LZ4F_createCompressionContext().
 
@@ -1823,7 +1823,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   : number of bytes written into dstBuffer,
   or an error code if it fails (can be tested using LZ4F_isError())
 
-  **Call shape [`LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1591):**
+  **Call shape [`LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1590):**
 
   ```lm2
   archive.lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
@@ -1846,7 +1846,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-580)
 
-  Source: [lz4frame.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-570) · [lz4frame.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-711) · [LMX adapter: archive.lm2:1563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1563)
+  Source: [lz4frame.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-570) · [lz4frame.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-711) · [LMX adapter: archive.lm2:1562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_315fd6294166b280).
 
@@ -1900,7 +1900,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14643)
+- [`archive.compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14642)
 
   Compression using a digested Dictionary. Recommended when same dictionary is used multiple times. Note : compression level is _decided at dictionary creation time_, and frame parameters are hardcoded (dictID=yes, contentSize=yes, checksum=no)
 
@@ -1924,7 +1924,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14643):**
+  **Call shape [`ZSTD_compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14642):**
 
   ```lm2
   archive.zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
@@ -1932,7 +1932,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29504](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29504)
 
-  Source: [zstd.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1042) · [LMX adapter: archive.lm2:14625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14625) · [zstd.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1047) · [LMX adapter: archive.lm2:14625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14625)
+  Source: [zstd.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1042) · [LMX adapter: archive.lm2:14624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14624) · [zstd.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1047) · [LMX adapter: archive.lm2:14624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14624)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6769cf30a5489526).
 
@@ -1954,11 +1954,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14597)
+- [`archive.compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14596)
 
   Compression at an explicit compression level using a Dictionary. A dictionary can be any arbitrary data segment (also called a prefix), or a buffer with specified information (see zdict.h). Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note 2 : When `dict == NULL || dictSize < 8` no dictionary is used.
 
-  **Call shape [`ZSTD_compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14597):**
+  **Call shape [`ZSTD_compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14596):**
 
   ```lm2
   archive.zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
@@ -1966,7 +1966,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29024](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29024)
 
-  Source: [zstd.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-990) · [LMX adapter: archive.lm2:14574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14574) · [zstd.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-997) · [LMX adapter: archive.lm2:14574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14574)
+  Source: [zstd.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-990) · [LMX adapter: archive.lm2:14573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14573) · [zstd.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-997) · [LMX adapter: archive.lm2:14573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14573)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7a8d2bfc173590cd).
 
@@ -1974,11 +1974,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14546)
+- [`archive.registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14545)
 
   Instruct zstd to use a block-level external sequence producer function.
 
-  **Call shape [`ZSTD_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14546):**
+  **Call shape [`ZSTD_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14545):**
 
   ```lm2
   archive.zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
@@ -2008,7 +2008,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:32077](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32077)
 
-  Source: [zstd.h:3012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3012) · [LMX adapter: archive.lm2:14536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14536) · [zstd.h:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3032) · [LMX adapter: archive.lm2:14536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14536)
+  Source: [zstd.h:3012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3012) · [LMX adapter: archive.lm2:14535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14535) · [zstd.h:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3032) · [LMX adapter: archive.lm2:14535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14535)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0204a01127fc15e3).
 
@@ -2016,11 +2016,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12844)
+- [`archive.deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12843)
 
   Initializes the compression dictionary from the given byte sequence without producing any compressed output.
 
-  **Call shape [`deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12844):**
+  **Call shape [`deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12843):**
 
   ```lm2
   archive.zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -2063,7 +2063,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-625)
 
-  Source: [zlib.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-621) · [LMX adapter: archive.lm2:12831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12831) · [zlib.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-662) · [LMX adapter: archive.lm2:12831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12831)
+  Source: [zlib.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-621) · [LMX adapter: archive.lm2:12830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12830) · [zlib.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-662) · [LMX adapter: archive.lm2:12830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d8ae9843d9ba0e0a).
 
@@ -2071,11 +2071,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12871)
+- [`archive.deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12870)
 
   ZEXTERN int ZEXPORT deflateInit2(z_streamp strm, int level, int method, int windowBits, int memLevel, int strategy);
 
-  **Call shape [`deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12871):**
+  **Call shape [`deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12870):**
 
   ```lm2
   archive.zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -2171,7 +2171,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-558)
 
-  Source: [zlib.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-542) · [LMX adapter: archive.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859) · [zlib.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-618) · [LMX adapter: archive.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859)
+  Source: [zlib.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-542) · [LMX adapter: archive.lm2:12858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12858) · [zlib.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-618) · [LMX adapter: archive.lm2:12858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0c48af9d462f9377).
 
@@ -2194,14 +2194,14 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 | `pending`, `head` | `deflatePending` writes pending bytes to `pending` and remaining bits to `bits`. `deflateUsed` writes the number of used bits in the last byte. `head` supplies the gzip header to write. |
 | `cOptPtr`, `pledgedSrcSize` | `cOptPtr` configures the LZ4F chunk; `pledgedSrcSize` is the pledged total Zstandard stream size in bytes. |
 
-- [`archive.LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1745)
+- [`archive.LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1744)
 
   will write the frame header into dstBuffer. Success is guaranteed when dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes. Actual header size is between LZ4F_HEADER_SIZE_MIN and LZ4F_HEADER_SIZE_MAX, depending on preferences, and only this size is required. Arguments are validated first : rejecting them (ex: dstCapacity too small) doesn't modify `cctx`, so that a frame in progress continues. Other failures (ex: allocation) invalidate it (see LZ4F_compressUpdate()). `prefsPtr` is optional : NULL can be provided to set all preferences to default.
 
   **Result:** : number of bytes written into dstBuffer for the header
   or an error code (which can be tested using LZ4F_isError())
 
-  **Call shape [`LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1745):**
+  **Call shape [`LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1744):**
 
   ```lm2
   archive.lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity input_prefsPtr)
@@ -2209,7 +2209,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1093)
 
-  Source: [lz4frame.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-375) · [LMX adapter: archive.lm2:1726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1726) · [lz4frame.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-386) · [LMX adapter: archive.lm2:1726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1726)
+  Source: [lz4frame.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-375) · [LMX adapter: archive.lm2:1725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1725) · [lz4frame.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-386) · [LMX adapter: archive.lm2:1725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2e464b35b2defd0e).
 
@@ -2217,7 +2217,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1703)
+- [`archive.LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1702)
 
   To properly finish an LZ4 frame, invoke LZ4F_compressEnd().
 
@@ -2226,7 +2226,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall), without modifying the frame.
   Once completed, or after an error, `cctx` is available again for another compression task.
 
-  **Call shape [`LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1703):**
+  **Call shape [`LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1702):**
 
   ```lm2
   archive.lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -2249,7 +2249,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:2656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2656)
 
-  Source: [lz4frame.c:2645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2645) · [lz4frame.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-452) · [LMX adapter: archive.lm2:1684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1684)
+  Source: [lz4frame.c:2645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2645) · [lz4frame.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-452) · [LMX adapter: archive.lm2:1683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1683)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_956619cc8a84e6e8).
 
@@ -2257,7 +2257,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1621)
+- [`archive.LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1620)
 
   LZ4F_compressUpdate() can be called repetitively to compress as much data as necessary. Success is guaranteed when dstCapacity >= LZ4F_compressBound(srcSize, prefsPtr). A smaller dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the output doesn't fit.
 
@@ -2268,7 +2268,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   or an error code if it fails (which can be tested using LZ4F_isError())
   After an error, the frame is invalidated, and must be restarted with LZ4F_compressBegin().
 
-  **Call shape [`LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1621):**
+  **Call shape [`LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1620):**
 
   ```lm2
   archive.lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
@@ -2297,7 +2297,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2538)
 
-  Source: [lz4frame.c:2523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2523) · [lz4frame.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-414) · [LMX adapter: archive.lm2:1596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1596)
+  Source: [lz4frame.c:2523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2523) · [lz4frame.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-414) · [LMX adapter: archive.lm2:1595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5b4eef8c2c74fc46).
 
@@ -2321,9 +2321,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1991)
+- [`archive.compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1990)
 
-  **Call shape [`LZ4_compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1991):**
+  **Call shape [`LZ4_compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1990):**
 
   ```lm2
   archive.lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_srcSize input_maxDstSize)
@@ -2331,7 +2331,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4hc.c:1836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1836)
 
-  Source: [lz4hc.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-163) · [LMX adapter: archive.lm2:1978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1978)
+  Source: [lz4hc.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-163) · [LMX adapter: archive.lm2:1977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1977)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_a4504e2aa87b25fe).
 
@@ -2339,7 +2339,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2153)
+- [`archive.compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2152)
 
   Compress 'src' content using data from previously compressed blocks, for better compression ratio. 'dst' buffer must be already allocated. If dstCapacity >= LZ4_compressBound(srcSize), compression is guaranteed to succeed, and runs faster.
 
@@ -2361,7 +2361,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Note 5 : After an error, the stream status is undefined (invalid), it can only be reset or freed.
 
-  **Call shape [`LZ4_compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2153):**
+  **Call shape [`LZ4_compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2152):**
 
   ```lm2
   archive.lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2378,7 +2378,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4.c:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1854)
 
-  Source: [lz4.c:1848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1848) · [lz4.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-427) · [LMX adapter: archive.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2128)
+  Source: [lz4.c:1848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1848) · [lz4.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-427) · [LMX adapter: archive.lm2:2127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2127)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cc10d850e9ac99a4).
 
@@ -2444,11 +2444,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compressStream`](../../docs/core_catalog/bindings/archive.lm2#L14834)
+- [`archive.compressStream`](../../docs/core_catalog/bindings/archive.lm2#L14833)
 
   Alternative for ZSTD_compressStream2(zcs, output, input, ZSTD_e_continue). NOTE: The return value is different. ZSTD_compressStream() returns a hint for the next read size (if non-zero and not an error). ZSTD_compressStream2() returns the minimum nb of bytes left to flush (if non-zero and not an error).
 
-  **Call shape [`ZSTD_compressStream`](../../docs/core_catalog/bindings/archive.lm2#L14834):**
+  **Call shape [`ZSTD_compressStream`](../../docs/core_catalog/bindings/archive.lm2#L14833):**
 
   ```lm2
   archive.zstd\compressStream(input_zcs input_output input_input)
@@ -2456,7 +2456,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29893](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29893)
 
-  Source: [zstd.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-893) · [LMX adapter: archive.lm2:14822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14822) · [zstd.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-899) · [LMX adapter: archive.lm2:14822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14822)
+  Source: [zstd.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-893) · [LMX adapter: archive.lm2:14821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14821) · [zstd.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-899) · [LMX adapter: archive.lm2:14821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3f70e5f5fba5fa85).
 
@@ -2464,7 +2464,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14519)
+- [`archive.compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14518)
 
   Requires v1.4.0+ Behaves about the same as ZSTD_compressStream, with additional control on end directive. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - Compression parameters cannot be changed once compression is started (save a list of exceptions in multi-threading mode) - output->pos must be <= dstCapacity, input->pos must be <= srcSize - output->pos and input->pos will be updated.
 
@@ -2488,7 +2488,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14519):**
+  **Call shape [`ZSTD_compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14518):**
 
   ```lm2
   archive.zstd\compressStream2(input_cctx input_output input_input input_endOp)
@@ -2511,7 +2511,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:30039](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30039)
 
-  Source: [zstd.h:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-826) · [LMX adapter: archive.lm2:14504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14504) · [zstd.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-853) · [LMX adapter: archive.lm2:14504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14504)
+  Source: [zstd.h:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-826) · [LMX adapter: archive.lm2:14503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14503) · [zstd.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-853) · [LMX adapter: archive.lm2:14503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14503)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9f378ce5eb81d8eb).
 
@@ -2519,11 +2519,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14727)
+- [`archive.compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14726)
 
   Same as ZSTD_compressStream2(), but using only integral types as arguments. This variant might be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
 
-  **Call shape [`ZSTD_compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14727):**
+  **Call shape [`ZSTD_compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14726):**
 
   ```lm2
   archive.zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
@@ -2531,7 +2531,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:30157](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30157)
 
-  Source: [zstd.h:2501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2501) · [LMX adapter: archive.lm2:14706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14706) · [zstd.h:2507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2507) · [LMX adapter: archive.lm2:14706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14706)
+  Source: [zstd.h:2501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2501) · [LMX adapter: archive.lm2:14705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14705) · [zstd.h:2507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2507) · [LMX adapter: archive.lm2:14705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14705)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1324394bcea9a01a).
 
@@ -2539,11 +2539,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13079)
+- [`archive.deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13078)
 
   Returns the sliding dictionary being maintained by deflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If deflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
 
-  **Call shape [`deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13079):**
+  **Call shape [`deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13078):**
 
   ```lm2
   archive.zlib\deflateCopy(input_dest input_source)
@@ -2571,7 +2571,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1336)
 
-  Source: [deflate.c:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1331) · [zlib.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-665) · [LMX adapter: archive.lm2:13069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13069)
+  Source: [deflate.c:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1331) · [zlib.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-665) · [LMX adapter: archive.lm2:13068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13068)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_e82eb228d2f5d3e6).
 
@@ -2579,11 +2579,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L12914)
+- [`archive.deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L12913)
 
   deflateBound() returns an upper bound on the compressed size after deflation of sourceLen bytes. It must be called after deflateInit() or deflateInit2(), and after deflateSetHeader() or deflateSetDictionary(), if used. This would be used to allocate an output buffer for deflation in a single pass, and so would be called before deflate().
 
-  **Call shape [`deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L12914):**
+  **Call shape [`deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L12913):**
 
   ```lm2
   archive.zlib\deflatePending(input_strm input_pending input_bits)
@@ -2603,7 +2603,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-736)
 
-  Source: [zlib.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-772) · [LMX adapter: archive.lm2:12902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12902) · [zlib.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-788) · [LMX adapter: archive.lm2:12902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12902)
+  Source: [zlib.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-772) · [LMX adapter: archive.lm2:12901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12901) · [zlib.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-788) · [LMX adapter: archive.lm2:12901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12901)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c9b9bfdb872fe6a4).
 
@@ -2611,11 +2611,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12738)
+- [`archive.deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12737)
 
   deflateUsed() returns in *bits the most recent number of deflate bits used in the last byte when flushing to a byte boundary. The result is in 1..8, or 0 if there has not yet been a flush. This helps determine the location of the last bit of a deflate stream.
 
-  **Call shape [`deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12738):**
+  **Call shape [`deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12737):**
 
   ```lm2
   archive.zlib\deflatePrime(input_strm input_bits input_value)
@@ -2631,7 +2631,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-759)
 
-  Source: [zlib.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-808) · [LMX adapter: archive.lm2:12727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12727) · [zlib.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-818) · [LMX adapter: archive.lm2:12727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12727)
+  Source: [zlib.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-808) · [LMX adapter: archive.lm2:12726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12726) · [zlib.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-818) · [LMX adapter: archive.lm2:12726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b4cc48e2fc4e58c).
 
@@ -2639,11 +2639,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12589)
+- [`archive.deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12588)
 
   deflatePrime() inserts bits in the deflate output stream. The intent is that this function is used to start off the deflate output with the bits leftover from a previous deflate stream when appending to it. As such, this function can only be used for raw deflate, and must be used before the first deflate() call after a deflateInit2() or deflateReset(). bits must be less than or equal to 16, and that many of the least significant bits of value will be inserted in the output.
 
-  **Call shape [`deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12589):**
+  **Call shape [`deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12588):**
 
   ```lm2
   archive.zlib\deflateSetHeader(input_strm input_head)
@@ -2660,7 +2660,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-728)
 
-  Source: [zlib.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-821) · [LMX adapter: archive.lm2:12578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12578) · [zlib.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-835) · [LMX adapter: archive.lm2:12578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12578)
+  Source: [zlib.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-821) · [LMX adapter: archive.lm2:12577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12577) · [zlib.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-835) · [LMX adapter: archive.lm2:12577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b5680217daa75adf).
 
@@ -2668,11 +2668,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L12897)
+- [`archive.deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L12896)
 
   deflatePending() returns the number of bytes and bits of output that have been generated, but not yet provided in the available output. The bytes not provided would be due to the available output space having been consumed. The number of bits of output not provided are between 0 and 7, where they await more bits to join them in order to fill out a full byte. If pending or bits are Z_NULL, then those values are not set.
 
-  **Call shape [`deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L12897):**
+  **Call shape [`deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L12896):**
 
   ```lm2
   archive.zlib\deflateUsed(input_strm input_bits)
@@ -2691,7 +2691,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-751)
 
-  Source: [zlib.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-791) · [LMX adapter: archive.lm2:12885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12885) · [zlib.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-806) · [LMX adapter: archive.lm2:12885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12885)
+  Source: [zlib.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-791) · [LMX adapter: archive.lm2:12884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12884) · [zlib.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-806) · [LMX adapter: archive.lm2:12884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12884)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_892497a51e2ef979).
 
@@ -2699,11 +2699,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L204)
+- [`archive.heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L203)
 
   Notify the encoder that the input stream is finished. If the return value is HSER_FINISH_MORE, there is still more output, so call heatshrink_encoder_poll and repeat.
 
-  **Call shape [`heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L204):**
+  **Call shape [`heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L203):**
 
   ```lm2
   archive.heatshrink\heatshrink_encoder_finish(input_hse)
@@ -2711,7 +2711,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-252)
 
-  Source: [heatshrink_encoder.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-104) · [LMX adapter: archive.lm2:196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-196) · [heatshrink_encoder.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-107) · [LMX adapter: archive.lm2:196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-196)
+  Source: [heatshrink_encoder.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-104) · [LMX adapter: archive.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-195) · [heatshrink_encoder.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-107) · [LMX adapter: archive.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_b8588be1a24e967b).
 
@@ -2719,11 +2719,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L145)
+- [`archive.heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L144)
 
   Poll for output from the encoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
 
-  **Call shape [`heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L145):**
+  **Call shape [`heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L144):**
 
   ```lm2
   archive.heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf_size input_output_size)
@@ -2731,7 +2731,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-190)
 
-  Source: [heatshrink_encoder.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-99) · [LMX adapter: archive.lm2:131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-131) · [heatshrink_encoder.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-101) · [LMX adapter: archive.lm2:131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-131)
+  Source: [heatshrink_encoder.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-99) · [LMX adapter: archive.lm2:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-130) · [heatshrink_encoder.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-101) · [LMX adapter: archive.lm2:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_856c4373ec4ffde1).
 
@@ -2739,11 +2739,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L127)
+- [`archive.heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L126)
 
   Sink up to SIZE bytes from IN_BUF into the encoder. INPUT_SIZE is set to the number of bytes actually sunk (in case a buffer was filled.).
 
-  **Call shape [`heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L127):**
+  **Call shape [`heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L126):**
 
   ```lm2
   archive.heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size input_input_size)
@@ -2751,7 +2751,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-137)
 
-  Source: [heatshrink_encoder.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-93) · [LMX adapter: archive.lm2:113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-113) · [heatshrink_encoder.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-96) · [LMX adapter: archive.lm2:113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-113)
+  Source: [heatshrink_encoder.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-93) · [LMX adapter: archive.lm2:112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-112) · [heatshrink_encoder.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-96) · [LMX adapter: archive.lm2:112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_658a875594e807c2).
 
@@ -2782,31 +2782,31 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
               encoded := 0
               decoded := 0
           finished :int 0
-          Standard\assert(encoder != 0 && decoder != 0)
-          Standard\assert(archive.heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = HeatshrinkNative.HSER_SINK_OK() && accepted = 32)
+          standard.assert(encoder != 0 && decoder != 0)
+          standard.assert(archive.heatshrink_encoder_sink(encoder, (cast: (@uint8_t) @input[0]), 32, @accepted) = storage_extra_heatshrink.HSER_SINK_OK() && accepted = 32)
           while: !finished
               finish :archive.heatshrink\HSE_finish_res archive.heatshrink_encoder_finish(encoder)
-              Standard\assert(finish >= 0)
-              poll :archive.heatshrink\HSE_poll_res HeatshrinkNative.HSER_POLL_MORE()
-              while: poll = HeatshrinkNative.HSER_POLL_MORE()
-                  Standard\assert(encoded < 64)
+              standard.assert(finish >= 0)
+              poll :archive.heatshrink\HSE_poll_res storage_extra_heatshrink.HSER_POLL_MORE()
+              while: poll = storage_extra_heatshrink.HSER_POLL_MORE()
+                  standard.assert(encoded < 64)
                   poll := archive.heatshrink_encoder_poll(encoder, @compressed[encoded], 64 - encoded, @produced)
-                  Standard\assert(poll >= 0)
+                  standard.assert(poll >= 0)
                   encoded := encoded + produced
-              finished := finish = HeatshrinkNative.HSER_FINISH_DONE()
-          Standard\assert(encoded < 32)
-          Standard\assert(archive.heatshrink_decoder_sink(decoder, @compressed[0], encoded, @accepted) = HeatshrinkNative.HSDR_SINK_OK() && accepted = encoded)
-          decodePoll :archive.heatshrink\HSD_poll_res HeatshrinkNative.HSDR_POLL_MORE()
-          while: decodePoll = HeatshrinkNative.HSDR_POLL_MORE()
-              Standard\assert(decoded < 64)
+              finished := finish = storage_extra_heatshrink.HSER_FINISH_DONE()
+          standard.assert(encoded < 32)
+          standard.assert(archive.heatshrink_decoder_sink(decoder, @compressed[0], encoded, @accepted) = storage_extra_heatshrink.HSDR_SINK_OK() && accepted = encoded)
+          decodePoll :archive.heatshrink\HSD_poll_res storage_extra_heatshrink.HSDR_POLL_MORE()
+          while: decodePoll = storage_extra_heatshrink.HSDR_POLL_MORE()
+              standard.assert(decoded < 64)
               decodePoll := archive.heatshrink_decoder_poll(decoder, @restored[decoded], 64 - decoded, @produced)
-              Standard\assert(decodePoll >= 0)
+              standard.assert(decodePoll >= 0)
               decoded := decoded + produced
-          Standard\assert(archive.heatshrink_decoder_finish(decoder) = HeatshrinkNative.HSDR_FINISH_DONE())
-          Standard\assert(decoded = 32 && Standard\memcmp(@input[0], @restored[0], 32) = 0)
+          standard.assert(archive.heatshrink_decoder_finish(decoder) = storage_extra_heatshrink.HSDR_FINISH_DONE())
+          standard.assert(decoded = 32 && standard.memcmp(@input[0], @restored[0], 32) = 0)
           archive.heatshrink_decoder_free(decoder)
           archive.heatshrink_encoder_free(encoder)
-          Standard\puts("heatshrink: compressed and restored 32 bytes")
+          standard.puts("heatshrink: compressed and restored 32 bytes")
           return: 0
   ```
 
@@ -2814,17 +2814,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`archive.deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9846)
+- [`archive.deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9845)
 
-  **Call shape [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9846):**
+  **Call shape [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9845):**
 
   ```lm2
   archive.miniz\deflateEnd(input_pStream)
   ```
 
-  **Implementation in header:** [miniz.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  **Implementation in header:** [miniz.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
-  Source: [miniz.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  Source: [miniz.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_39dd0fd99208c9a9).
 
@@ -2832,11 +2832,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9873)
+- [`archive.mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9872)
 
   MZ_STREAM_ERROR if the stream is bogus.
 
-  **Call shape [`mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9873):**
+  **Call shape [`mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9872):**
 
   ```lm2
   archive.miniz\mz_deflateEnd(input_pStream)
@@ -2855,7 +2855,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-299)
 
-  Source: [miniz.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-394) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841) · [miniz.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-395) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9841)
+  Source: [miniz.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-394) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840) · [miniz.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-395) · [LMX adapter: archive.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fd55cfad963f3f8e).
 
@@ -2863,11 +2863,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13099)
+- [`archive.zlib\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13098)
 
   deflate compresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
 
-  **Call shape [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13099):**
+  **Call shape [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13098):**
 
   ```lm2
   archive.zlib\deflateEnd(input_strm)
@@ -2984,7 +2984,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1312)
 
-  Source: [zlib.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-255) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-367) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
+  Source: [zlib.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-255) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090) · [zlib.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-367) · [LMX adapter: archive.lm2:13090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1ffcad38347ab4e5).
 
@@ -3009,14 +3009,14 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 | `data`, `size`, `pc`, `state` | `z7_BranchConv*` filters transform instructions in `data` in place: `size` is bytes and `pc` the starting address. The X86 variant carries state between chunks in `state`. |
 | `writeEndMark`, `filterMode`, `lc`, `lp`, `pb`, `fb`, `numThreads` | LZMA settings: end marker, x86 filter, literal/position context bits, fast-match search length and thread count. |
 
-- [`archive.LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L2467)
+- [`archive.LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L2466)
 
   Compress srcBuffer content into an LZ4-compressed frame. It's a one shot operation, all input content is consumed, and all output is generated.
 
   **Result:** : number of bytes written into dstBuffer.
   or an error code if it fails (can be tested using LZ4F_isError())
 
-  **Call shape [`LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L2467):**
+  **Call shape [`LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L2466):**
 
   ```lm2
   archive.lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
@@ -3049,7 +3049,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-649)
 
-  Source: [lz4frame.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-641) · [lz4frame.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-264) · [LMX adapter: archive.lm2:2449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2449)
+  Source: [lz4frame.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-641) · [lz4frame.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-264) · [LMX adapter: archive.lm2:2448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2448)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4c9e983d4377eba2).
 
@@ -3057,11 +3057,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2632)
+- [`archive.LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2631)
 
   **Result:** maximum allowed compression level (currently: 12)
 
-  **Call shape [`LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2632):**
+  **Call shape [`LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2631):**
 
   ```lm2
   archive.lz4\LZ4F_compressionLevel_max()
@@ -3080,7 +3080,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-409)
 
-  Source: [lz4frame.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-297) · [LMX adapter: archive.lm2:2626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2626) · [lz4frame.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-300) · [LMX adapter: archive.lm2:2626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2626)
+  Source: [lz4frame.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-297) · [LMX adapter: archive.lm2:2625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2625) · [lz4frame.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-300) · [LMX adapter: archive.lm2:2625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2625)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_519ff7bfd8138dc3).
 
@@ -3088,14 +3088,14 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1411)
+- [`archive.compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1410)
 
   Compress data from `src` into `dst`, using the powerful but slower "HC" algorithm. `dst` must be already allocated.
 
   **Result:** : the number of bytes written into 'dst'
   or 0 if compression fails.
 
-  **Call shape [`LZ4_compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1411):**
+  **Call shape [`LZ4_compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1410):**
 
   ```lm2
   archive.lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -3110,7 +3110,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4hc.c:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1619)
 
-  Source: [lz4hc.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-55) · [LMX adapter: archive.lm2:1396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1396) · [lz4hc.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-69) · [LMX adapter: archive.lm2:1396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1396)
+  Source: [lz4hc.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-55) · [LMX adapter: archive.lm2:1395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1395) · [lz4hc.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-69) · [LMX adapter: archive.lm2:1395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5cf766a8517df0ea).
 
@@ -3144,13 +3144,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
               return: 1
           if: archive.decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
               return: 1
-          if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
+          if: standard.memcmp(@input[0] @restored[0] 4096) != 0
               return: 1
           if: archive.decompress_safe(@fast[0] @restored[0] fastSize 4096) != 4096
               return: 1
-          if: Standard\memcmp(@input[0] @restored[0] 4096) != 0
+          if: standard.memcmp(@input[0] @restored[0] 4096) != 0
               return: 1
-          Standard\puts("lz4-high-compression: ok")
+          standard.puts("lz4-high-compression: ok")
           return: 0
   ```
 
@@ -3158,9 +3158,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.lm3&lang=en&ref=main#line-1)
 
-- [`archive.compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2321)
+- [`archive.compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2320)
 
-  **Call shape [`LZ4_compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2321):**
+  **Call shape [`LZ4_compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2320):**
 
   ```lm2
   archive.lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSize input_maxDstSize input_compressionLevel)
@@ -3168,7 +3168,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4hc.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1612)
 
-  Source: [lz4hc.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-83) · [LMX adapter: archive.lm2:2307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2307)
+  Source: [lz4hc.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-83) · [LMX adapter: archive.lm2:2306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c15dbbceb7724a9e).
 
@@ -3176,7 +3176,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1349)
+- [`archive.compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1348)
 
   Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer of size 'dstCapacity'. Compression is guaranteed to succeed if 'dstCapacity' >= LZ4_compressBound(srcSize). It also runs faster, so it's a recommended setting. If the function cannot compress 'src' into a more limited 'dst' budget, compression stops *immediately*, and the function result is zero. In which case, 'dst' content is undefined (invalid).
 
@@ -3184,7 +3184,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   or 0 if compression fails
   Note : This function is protected against buffer overflow scenarios (never writes outside 'dst' buffer, nor read outside 'source' buffer).
 
-  **Call shape [`LZ4_compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1349):**
+  **Call shape [`LZ4_compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1348):**
 
   ```lm2
   archive.lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity)
@@ -3192,7 +3192,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1602)
 
-  Source: [lz4.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-181) · [LMX adapter: archive.lm2:1332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1332) · [lz4.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-195) · [LMX adapter: archive.lm2:1332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1332)
+  Source: [lz4.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-181) · [LMX adapter: archive.lm2:1331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1331) · [lz4.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-195) · [LMX adapter: archive.lm2:1331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_0ca034a42c30754a).
 
@@ -3222,11 +3222,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
           if: count <= 0
               return: 1
           decoded :int archive.decompress_safe(@compressed[0] @restored[0] count 48)
-          if: decoded != 48 || Standard\memcmp(@input[0] @restored[0] 48) != 0
+          if: decoded != 48 || standard.memcmp(@input[0] @restored[0] 48) != 0
               return: 1
           if: archive.decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
               return: 1
-          Standard\puts("lz4-block-roundtrip: ok")
+          standard.puts("lz4-block-roundtrip: ok")
           return: 0
   ```
 
@@ -3234,11 +3234,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`archive.compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1392)
+- [`archive.compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1391)
 
   Same as LZ4_compress_default(), but allows selection of "acceleration" factor. The larger the acceleration value, the faster the algorithm, but also the lesser the compression. It's a trade-off. It can be fine tuned, with each successive value providing roughly +~3% to speed. An acceleration value of "1" is the same as regular LZ4_compress_default() Values <= 0 will be replaced by LZ4_ACCELERATION_DEFAULT (currently == 1, see LZ4_STATIC_LINKING_ONLY section). Values > LZ4_ACCELERATION_MAX will be replaced by LZ4_ACCELERATION_MAX (currently == 65537, see LZ4_STATIC_LINKING_ONLY section).
 
-  **Call shape [`LZ4_compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1392):**
+  **Call shape [`LZ4_compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1391):**
 
   ```lm2
   archive.lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -3246,7 +3246,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1583)
 
-  Source: [lz4.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-235) · [LMX adapter: archive.lm2:1377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1377) · [lz4.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-243) · [LMX adapter: archive.lm2:1377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1377)
+  Source: [lz4.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-235) · [LMX adapter: archive.lm2:1376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1376) · [lz4.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-243) · [LMX adapter: archive.lm2:1376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1376)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b1e0a8d65957c079).
 
@@ -3254,9 +3254,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2339)
+- [`archive.compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2338)
 
-  **Call shape [`LZ4_compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2339):**
+  **Call shape [`LZ4_compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2338):**
 
   ```lm2
   archive.lz4\compress_fast_extState(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -3264,7 +3264,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4.c:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1552)
 
-  Source: [lz4.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-253) · [LMX adapter: archive.lm2:2325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2325)
+  Source: [lz4.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-253) · [LMX adapter: archive.lm2:2324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_88d9eb840c3b84e6).
 
@@ -3272,11 +3272,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2030)
+- [`archive.setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2029)
 
   v1.8.0+ (experimental) It's possible to change compression level between successive invocations of LZ4_compress_HC_continue*() for dynamic adaptation.
 
-  **Call shape [`LZ4_setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2030):**
+  **Call shape [`LZ4_setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2029):**
 
   ```lm2
   archive.lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
@@ -3284,7 +3284,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4hc.c:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1717)
 
-  Source: [lz4hc.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-333) · [LMX adapter: archive.lm2:2021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2021) · [lz4hc.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-338) · [LMX adapter: archive.lm2:2021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2021)
+  Source: [lz4hc.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-333) · [LMX adapter: archive.lm2:2020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2020) · [lz4hc.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-338) · [LMX adapter: archive.lm2:2020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2020)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b22312df03c82294).
 
@@ -3292,15 +3292,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4344)
+- [`archive.Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4343)
 
-  **Call shape [`Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4344):**
+  **Call shape [`Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4343):**
 
   ```lm2
   archive.lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_outBufSize input_inStream input_inData input_inDataSize input_progress)
   ```
 
-  Source: [Lzma2Enc.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4325)
+  Source: [Lzma2Enc.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bbff482c048867b0).
 
@@ -3308,15 +3308,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5100)
+- [`archive.Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5099)
 
-  **Call shape [`Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5100):**
+  **Call shape [`Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5099):**
 
   ```lm2
   archive.lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen input_level input_dictSize input_filterMode)
   ```
 
-  Source: [Lzma86.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-71) · [LMX adapter: archive.lm2:5083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5083)
+  Source: [Lzma86.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-71) · [LMX adapter: archive.lm2:5082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5082)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_85de16af4b40dca2).
 
@@ -3324,7 +3324,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6503)
+- [`archive.LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6502)
 
   LzmaCompress ------------
 
@@ -3334,7 +3334,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   SZ_ERROR_OUTPUT_EOF - output buffer overflow
   SZ_ERROR_THREAD     - errors in multithreading functions (only for Mt version)
 
-  **Call shape [`LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6503):**
+  **Call shape [`LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6502):**
 
   ```lm2
   archive.lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
@@ -3409,7 +3409,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   </details>
 
-  Source: [LzmaLib.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-28) · [LMX adapter: archive.lm2:6464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464) · [LzmaLib.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-103) · [LMX adapter: archive.lm2:6464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6464)
+  Source: [LzmaLib.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-28) · [LMX adapter: archive.lm2:6463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463) · [LzmaLib.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-103) · [LMX adapter: archive.lm2:6463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_dbb5fe3d0f1a2708).
 
@@ -3417,15 +3417,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4387)
+- [`archive.LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4386)
 
-  **Call shape [`LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4387):**
+  **Call shape [`LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4386):**
 
   ```lm2
   archive.lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_progress input_alloc input_allocBig)
   ```
 
-  Source: [LzmaEnc.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-71) · [LMX adapter: archive.lm2:4373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4373)
+  Source: [LzmaEnc.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-71) · [LMX adapter: archive.lm2:4372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3c868520d8d317e5).
 
@@ -3433,15 +3433,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4449)
+- [`archive.LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4448)
 
-  **Call shape [`LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4449):**
+  **Call shape [`LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4448):**
 
   ```lm2
   archive.lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src input_srcLen input_writeEndMark input_progress input_alloc input_allocBig)
   ```
 
-  Source: [LzmaEnc.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-73) · [LMX adapter: archive.lm2:4429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4429)
+  Source: [LzmaEnc.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-73) · [LMX adapter: archive.lm2:4428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_20ac83f2ab6dd867).
 
@@ -3449,15 +3449,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L4996)
+- [`archive.LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L4995)
 
-  **Call shape [`LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L4996):**
+  **Call shape [`LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L4995):**
 
   ```lm2
   archive.lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen input_props input_propsEncoded input_propsSize input_writeEndMark input_progress input_alloc input_allocBig)
   ```
 
-  Source: [LzmaEnc.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-79) · [LMX adapter: archive.lm2:4971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4971) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:4971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4971)
+  Source: [LzmaEnc.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-79) · [LMX adapter: archive.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4970) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4970)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_93b2bea978caf310).
 
@@ -3465,15 +3465,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4507)
+- [`archive.XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4506)
 
-  **Call shape [`XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4507):**
+  **Call shape [`XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4506):**
 
   ```lm2
   archive.lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progress)
   ```
 
-  Source: [XzEnc.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-53) · [LMX adapter: archive.lm2:4496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4496)
+  Source: [XzEnc.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-53) · [LMX adapter: archive.lm2:4495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4495)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_180a177dbb38e2f1).
 
@@ -3481,15 +3481,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4636)
+- [`archive.Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4635)
 
-  **Call shape [`Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4636):**
+  **Call shape [`Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4635):**
 
   ```lm2
   archive.lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_progress)
   ```
 
-  Source: [XzEnc.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-55) · [LMX adapter: archive.lm2:4624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4624) · [XzEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4624)
+  Source: [XzEnc.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-55) · [LMX adapter: archive.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4623) · [XzEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4623)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_31b9667a45821fde).
 
@@ -3497,15 +3497,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4196)
+- [`archive.Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4195)
 
-  **Call shape [`Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4196):**
+  **Call shape [`Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4195):**
 
   ```lm2
   archive.lzma_sdk\Xz_EncodeEmpty(input_outStream)
   ```
 
-  Source: [XzEnc.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-58) · [LMX adapter: archive.lm2:4191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4191)
+  Source: [XzEnc.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-58) · [LMX adapter: archive.lm2:4190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c69014159b831da0).
 
@@ -3513,7 +3513,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zstd\compress`](../../docs/core_catalog/bindings/archive.lm2#L15546)
+- [`archive.zstd\compress`](../../docs/core_catalog/bindings/archive.lm2#L15545)
 
   Compresses `src` content as a single zstd compressed frame into already allocated `dst`. NOTE: Providing `dstCapacity >= ZSTD_compressBound(srcSize)` guarantees that zstd will have enough space to successfully compress the data.
 
@@ -3540,7 +3540,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_compress`](../../docs/core_catalog/bindings/archive.lm2#L15546):**
+  **Call shape [`ZSTD_compress`](../../docs/core_catalog/bindings/archive.lm2#L15545):**
 
   ```lm2
   archive.zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -3548,7 +3548,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29049](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29049)
 
-  Source: [zstd.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-154) · [LMX adapter: archive.lm2:15528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15528) · [zstd.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-160) · [LMX adapter: archive.lm2:15528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15528)
+  Source: [zstd.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-154) · [LMX adapter: archive.lm2:15527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15527) · [zstd.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-160) · [LMX adapter: archive.lm2:15527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15527)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_401975d9a2ff1e21).
 
@@ -3556,14 +3556,14 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zstd\compress2`](../../docs/core_catalog/bindings/archive.lm2#L14569)
+- [`archive.zstd\compress2`](../../docs/core_catalog/bindings/archive.lm2#L14568)
 
   Behave the same as ZSTD_compressCCtx(), but compression parameters are set using the advanced API. (note that this entry point doesn't even expose a compression level parameter).
 
   **Result:** : compressed size written into `dst` (<= `dstCapacity),
   or an error code if it fails (which can be tested using ZSTD_isError()).
 
-  **Call shape [`ZSTD_compress2`](../../docs/core_catalog/bindings/archive.lm2#L14569):**
+  **Call shape [`ZSTD_compress2`](../../docs/core_catalog/bindings/archive.lm2#L14568):**
 
   ```lm2
   archive.zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3578,7 +3578,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:30179](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30179)
 
-  Source: [zstd.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-637) · [LMX adapter: archive.lm2:14551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14551) · [zstd.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-649) · [LMX adapter: archive.lm2:14551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14551)
+  Source: [zstd.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-637) · [LMX adapter: archive.lm2:14550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14550) · [zstd.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-649) · [LMX adapter: archive.lm2:14550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14550)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3168cdfe9fad46f0).
 
@@ -3600,11 +3600,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14620)
+- [`archive.compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14619)
 
   Same as ZSTD_compress(), using an explicit ZSTD_CCtx. Important : in order to mirror `ZSTD_compress()` behavior, this function compresses at the requested compression level, __ignoring any other advanced parameter__ . If any advanced parameter was set using the advanced API, they will all be reset. Only @compressionLevel remains.
 
-  **Call shape [`ZSTD_compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14620):**
+  **Call shape [`ZSTD_compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14619):**
 
   ```lm2
   archive.zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -3612,7 +3612,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29039](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29039)
 
-  Source: [zstd.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-306) · [LMX adapter: archive.lm2:14602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14602) · [zstd.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-314) · [LMX adapter: archive.lm2:14602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14602)
+  Source: [zstd.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-306) · [LMX adapter: archive.lm2:14601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14601) · [zstd.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-314) · [LMX adapter: archive.lm2:14601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4d2b4f8b1c29abc9).
 
@@ -3657,13 +3657,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
               if: archive.isError(decoded) != 0 || decoded != messageSize
                   failed := 1
                   break
-              if: Standard\memcmp(@restored[0] message messageSize) != 0
+              if: standard.memcmp(@restored[0] message messageSize) != 0
                   failed := 1
                   break
               i += 1
           if: archive.isError(archive.freeCCtx(context)) != 0 || failed != 0
               return: 1
-          Standard\puts("zstd-reuse-context: ok")
+          standard.puts("zstd-reuse-context: ok")
           return: 0
   ```
 
@@ -3671,13 +3671,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm3&lang=en&ref=main#line-1)
 
-- [`archive.compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14701)
+- [`archive.compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14700)
 
   Compress an array of ZSTD_Sequence, associated with @src buffer, into dst. contains the entire input (not just the literals). If @srcSize > sum(sequence.length), the remaining bytes are considered all literals If a dictionary is included, then the cctx should reference the dict (see: ZSTD_CCtx_refCDict(), ZSTD_CCtx_loadDictionary(), etc.). The entire source is compressed into a single frame.
 
   **Result:** : final compressed size, or a ZSTD error code.
 
-  **Call shape [`ZSTD_compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14701):**
+  **Call shape [`ZSTD_compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14700):**
 
   ```lm2
   archive.zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
@@ -3720,7 +3720,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:30679](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30679)
 
-  Source: [zstd.h:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1712) · [LMX adapter: archive.lm2:14678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14678) · [zstd.h:1749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1749) · [LMX adapter: archive.lm2:14678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14678)
+  Source: [zstd.h:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1712) · [LMX adapter: archive.lm2:14677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14677) · [zstd.h:1749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1749) · [LMX adapter: archive.lm2:14677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14677)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6f432648a70fbf44).
 
@@ -3728,13 +3728,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14673)
+- [`archive.compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14672)
 
   This is a variant of ZSTD_compressSequences() which, instead of receiving (src,srcSize) as input parameter, receives (literals,litSize), aka all the literals, already extracted and laid out into a single continuous buffer. This can be useful if the process generating the sequences also happens to generate the buffer of literals, thus skipping an extraction + caching stage.
 
   **Result:** : final compressed size, or a ZSTD error code.
 
-  **Call shape [`ZSTD_compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14673):**
+  **Call shape [`ZSTD_compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14672):**
 
   ```lm2
   archive.zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
@@ -3753,7 +3753,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:31706](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31706)
 
-  Source: [zstd.h:1755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1755) · [LMX adapter: archive.lm2:14648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14648) · [zstd.h:1776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1776) · [LMX adapter: archive.lm2:14648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14648)
+  Source: [zstd.h:1755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1755) · [LMX adapter: archive.lm2:14647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14647) · [zstd.h:1776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1776) · [LMX adapter: archive.lm2:14647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14647)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_35a5ef2b5d261329).
 
@@ -3789,11 +3789,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12416)
+- [`archive.compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12415)
 
   =========================================================================== Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least 0.1% larger than sourceLen plus 12 bytes. Upon exit, destLen is the actual size of the compressed buffer.
 
-  **Call shape [`compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12416):**
+  **Call shape [`compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12415):**
 
   ```lm2
   archive.zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
@@ -3812,7 +3812,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [compress.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-24)
 
-  Source: [compress.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-11) · [zlib.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1295) · [LMX adapter: archive.lm2:12399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12399)
+  Source: [compress.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-11) · [zlib.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1295) · [LMX adapter: archive.lm2:12398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_8efb72d423249d2d).
 
@@ -3820,9 +3820,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12386)
+- [`archive.compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12385)
 
-  **Call shape [`compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12386):**
+  **Call shape [`compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12385):**
 
   ```lm2
   archive.zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
@@ -3830,7 +3830,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [compress.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-77)
 
-  Source: [zlib.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1277) · [LMX adapter: archive.lm2:12375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12375)
+  Source: [zlib.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1277) · [LMX adapter: archive.lm2:12374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12374)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a9a44b5bf4e2afda).
 
@@ -3838,17 +3838,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress`](../../docs/core_catalog/bindings/archive.lm2#L9757)
+- [`archive.compress`](../../docs/core_catalog/bindings/archive.lm2#L9756)
 
-  **Call shape [`compress`](../../docs/core_catalog/bindings/archive.lm2#L9757):**
+  **Call shape [`compress`](../../docs/core_catalog/bindings/archive.lm2#L9756):**
 
   ```lm2
   archive.miniz\compress(input_pDest input_pDest_len input_pSource input_source_len)
   ```
 
-  **Implementation in header:** [miniz.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9746)
+  **Implementation in header:** [miniz.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9745)
 
-  Source: [miniz.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9746)
+  Source: [miniz.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_bc952607fe3b0677).
 
@@ -3856,17 +3856,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.compress2`](../../docs/core_catalog/bindings/archive.lm2#L9802)
+- [`archive.compress2`](../../docs/core_catalog/bindings/archive.lm2#L9801)
 
-  **Call shape [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L9802):**
+  **Call shape [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L9801):**
 
   ```lm2
   archive.miniz\compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
   ```
 
-  **Implementation in header:** [miniz.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9788)
+  **Implementation in header:** [miniz.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9787)
 
-  Source: [miniz.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9788)
+  Source: [miniz.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9787)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a4ba37a309eadc2d).
 
@@ -3874,17 +3874,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.deflate`](../../docs/core_catalog/bindings/archive.lm2#L8555)
+- [`archive.deflate`](../../docs/core_catalog/bindings/archive.lm2#L8554)
 
-  **Call shape [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L8555):**
+  **Call shape [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L8554):**
 
   ```lm2
   archive.miniz\deflate(input_pStream input_flush)
   ```
 
-  **Implementation in header:** [miniz.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546)
+  **Implementation in header:** [miniz.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8545)
 
-  Source: [miniz.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546) · [miniz.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546)
+  Source: [miniz.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8545) · [miniz.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c49669106104b040).
 
@@ -3892,17 +3892,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9783)
+- [`archive.uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9782)
 
-  **Call shape [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9783):**
+  **Call shape [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9782):**
 
   ```lm2
   archive.miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_len)
   ```
 
-  **Implementation in header:** [miniz.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9746)
+  **Implementation in header:** [miniz.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9745)
 
-  Source: [miniz.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9746)
+  Source: [miniz.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_604230d50754f693).
 
@@ -3910,17 +3910,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9836)
+- [`archive.uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9835)
 
-  **Call shape [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9836):**
+  **Call shape [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9835):**
 
   ```lm2
   archive.miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
   ```
 
-  **Implementation in header:** [miniz.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9817)
+  **Implementation in header:** [miniz.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9816)
 
-  Source: [miniz.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9817)
+  Source: [miniz.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9816)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_33dafdf976016d37).
 
@@ -3928,11 +3928,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9766)
+- [`archive.mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9765)
 
   Returns MZ_OK on success, or one of the error codes from mz_deflate() on failure.
 
-  **Call shape [`mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9766):**
+  **Call shape [`mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9765):**
 
   ```lm2
   archive.miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -3940,7 +3940,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-348)
 
-  Source: [miniz.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-401) · [LMX adapter: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9746) · [miniz.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-402) · [LMX adapter: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9746)
+  Source: [miniz.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-401) · [LMX adapter: archive.lm2:9745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9745) · [miniz.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-402) · [LMX adapter: archive.lm2:9745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_72023918e9f80a10).
 
@@ -3948,9 +3948,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9812)
+- [`archive.mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9811)
 
-  **Call shape [`mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9812):**
+  **Call shape [`mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9811):**
 
   ```lm2
   archive.miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
@@ -3958,7 +3958,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-318)
 
-  Source: [miniz.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-403) · [LMX adapter: archive.lm2:9788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9788)
+  Source: [miniz.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-403) · [LMX adapter: archive.lm2:9787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9787)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_555c2ee30d704c4f).
 
@@ -3966,11 +3966,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8577)
+- [`archive.mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8576)
 
   MZ_BUF_ERROR if no forward progress is possible because the input and/or output buffers are empty. (Fill up the input buffer or free up some output space and try again.)
 
-  **Call shape [`mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8577):**
+  **Call shape [`mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8576):**
 
   ```lm2
   archive.miniz\mz_deflate(input_pStream input_flush)
@@ -3978,7 +3978,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-241)
 
-  Source: [miniz.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-388) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546) · [miniz.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-389) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8546)
+  Source: [miniz.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-388) · [LMX adapter: archive.lm2:8545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8545) · [miniz.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-389) · [LMX adapter: archive.lm2:8545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_40d79121165e2875).
 
@@ -3986,11 +3986,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9775)
+- [`archive.mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9774)
 
   Returns MZ_OK on success, or one of the error codes from mz_inflate() on failure.
 
-  **Call shape [`mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9775):**
+  **Call shape [`mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9774):**
 
   ```lm2
   archive.miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -3998,7 +3998,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-592)
 
-  Source: [miniz.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-442) · [LMX adapter: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9746) · [miniz.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-443) · [LMX adapter: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9746)
+  Source: [miniz.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-442) · [LMX adapter: archive.lm2:9745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9745) · [miniz.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-443) · [LMX adapter: archive.lm2:9745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a6632eacde0ce3b4).
 
@@ -4006,9 +4006,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9828)
+- [`archive.mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9827)
 
-  **Call shape [`mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9828):**
+  **Call shape [`mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9827):**
 
   ```lm2
   archive.miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
@@ -4016,7 +4016,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-561)
 
-  Source: [miniz.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-444) · [LMX adapter: archive.lm2:9817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9817)
+  Source: [miniz.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-444) · [LMX adapter: archive.lm2:9816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9816)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_7b92bb30ed781088).
 
@@ -4024,11 +4024,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9678)
+- [`archive.tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9677)
 
   Compresses a block of data, consuming as much of the specified input buffer as possible, and writing as much compressed data to the specified output buffer as possible.
 
-  **Call shape [`tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9678):**
+  **Call shape [`tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9677):**
 
   ```lm2
   archive.miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut_buf input_pOut_buf_size input_flush)
@@ -4036,7 +4036,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1266)
 
-  Source: [miniz_tdef.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-171) · [LMX adapter: archive.lm2:9659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9659) · [miniz_tdef.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-172) · [LMX adapter: archive.lm2:9659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9659)
+  Source: [miniz_tdef.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-171) · [LMX adapter: archive.lm2:9658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9658) · [miniz_tdef.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-172) · [LMX adapter: archive.lm2:9658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0b5571d1266fa001).
 
@@ -4044,11 +4044,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9697)
+- [`archive.tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9696)
 
   tdefl_compress_buffer() always consumes the entire input buffer.
 
-  **Call shape [`tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9697):**
+  **Call shape [`tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9696):**
 
   ```lm2
   archive.miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size input_flush)
@@ -4056,7 +4056,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1334)
 
-  Source: [miniz_tdef.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-175) · [LMX adapter: archive.lm2:9683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9683) · [miniz_tdef.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-176) · [LMX adapter: archive.lm2:9683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9683)
+  Source: [miniz_tdef.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-175) · [LMX adapter: archive.lm2:9682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9682) · [miniz_tdef.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-176) · [LMX adapter: archive.lm2:9682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9682)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d0fc3ca227724ffa).
 
@@ -4064,11 +4064,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8507)
+- [`archive.tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8506)
 
   The caller must free() the returned block when it's no longer needed.
 
-  **Call shape [`tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8507):**
+  **Call shape [`tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8506):**
 
   ```lm2
   archive.miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -4076,7 +4076,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1433)
 
-  Source: [miniz_tdef.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-55) · [LMX adapter: archive.lm2:8492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8492) · [miniz_tdef.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-56) · [LMX adapter: archive.lm2:8492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8492)
+  Source: [miniz_tdef.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-55) · [LMX adapter: archive.lm2:8491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8491) · [miniz_tdef.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-56) · [LMX adapter: archive.lm2:8491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_62a1477e58e0e8d6).
 
@@ -4109,9 +4109,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
               return: 1
           decoded :size_t archive.tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
           archive.mz_free(packed)
-          if: decoded != 256 || Standard\memcmp(@input[0] @restored[0] 256) != 0
+          if: decoded != 256 || standard.memcmp(@input[0] @restored[0] 256) != 0
               return: 1
-          Standard\puts("miniz-raw-deflate: ok")
+          standard.puts("miniz-raw-deflate: ok")
           return: 0
   ```
 
@@ -4119,11 +4119,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.lm3&lang=en&ref=main#line-1)
 
-- [`archive.tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8767)
+- [`archive.tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8766)
 
   Returns 0 on failure.
 
-  **Call shape [`tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8767):**
+  **Call shape [`tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8766):**
 
   ```lm2
   archive.miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -4131,7 +4131,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1448)
 
-  Source: [miniz_tdef.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-59) · [LMX adapter: archive.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8752) · [miniz_tdef.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-60) · [LMX adapter: archive.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8752)
+  Source: [miniz_tdef.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-59) · [LMX adapter: archive.lm2:8751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8751) · [miniz_tdef.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-60) · [LMX adapter: archive.lm2:8751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8751)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ac070b74ea31a6c0).
 
@@ -4139,11 +4139,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8541)
+- [`archive.tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8540)
 
   tdefl_compress_mem_to_output() compresses a block to an output stream. The above helpers use this function internally.
 
-  **Call shape [`tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8541):**
+  **Call shape [`tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8540):**
 
   ```lm2
   archive.miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -4151,7 +4151,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1386)
 
-  Source: [miniz_tdef.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-78) · [LMX adapter: archive.lm2:8524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8524) · [miniz_tdef.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-79) · [LMX adapter: archive.lm2:8524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8524)
+  Source: [miniz_tdef.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-78) · [LMX adapter: archive.lm2:8523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8523) · [miniz_tdef.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-79) · [LMX adapter: archive.lm2:8523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8523)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3be2dd189ecc18e).
 
@@ -4159,9 +4159,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L10135)
+- [`archive.tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L10134)
 
-  **Call shape [`tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L10135):**
+  **Call shape [`tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L10134):**
 
   ```lm2
   archive.miniz\tdefl_get_prev_return_status(input_d)
@@ -4169,7 +4169,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1376)
 
-  Source: [miniz_tdef.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-178) · [LMX adapter: archive.lm2:10129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10129)
+  Source: [miniz_tdef.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-178) · [LMX adapter: archive.lm2:10128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cb94c40d311a2973).
 
@@ -4177,11 +4177,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12370)
+- [`archive.uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12369)
 
   =========================================================================== Decompresses the source buffer into the destination buffer. *sourceLen is the byte length of the source buffer.
 
-  **Call shape [`uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12370):**
+  **Call shape [`uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12369):**
 
   ```lm2
   archive.zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
@@ -4203,7 +4203,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [uncompr.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-29)
 
-  Source: [uncompr.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-11) · [zlib.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1341) · [LMX adapter: archive.lm2:12355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12355)
+  Source: [uncompr.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-11) · [zlib.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1341) · [LMX adapter: archive.lm2:12354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12354)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_20877c6265cc66a2).
 
@@ -4211,9 +4211,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12394)
+- [`archive.uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12393)
 
-  **Call shape [`uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12394):**
+  **Call shape [`uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12393):**
 
   ```lm2
   archive.zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
@@ -4221,7 +4221,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [uncompr.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-92)
 
-  Source: [zlib.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1321) · [LMX adapter: archive.lm2:12375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12375)
+  Source: [zlib.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1321) · [LMX adapter: archive.lm2:12374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12374)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_dbaa616433522d1d).
 
@@ -4229,15 +4229,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4954)
+- [`archive.z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4953)
 
-  **Call shape [`z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4954):**
+  **Call shape [`z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4953):**
 
   ```lm2
   archive.lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_state)
   ```
 
-  Source: [Bra.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-28) · [LMX adapter: archive.lm2:4933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4933)
+  Source: [Bra.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-28) · [LMX adapter: archive.lm2:4932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b3f194cd65c394fe).
 
@@ -4245,15 +4245,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4832)
+- [`archive.z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4831)
 
-  **Call shape [`z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4832):**
+  **Call shape [`z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4831):**
 
   ```lm2
   archive.lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-34) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+  Source: [Bra.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-34) · [LMX adapter: archive.lm2:4813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a2cf273a70493174).
 
@@ -4261,15 +4261,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4848)
+- [`archive.z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4847)
 
-  **Call shape [`z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4848):**
+  **Call shape [`z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4847):**
 
   ```lm2
   archive.lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-36) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+  Source: [Bra.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-36) · [LMX adapter: archive.lm2:4813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1e5db40db9c4326a).
 
@@ -4277,15 +4277,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4864)
+- [`archive.z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4863)
 
-  **Call shape [`z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4864):**
+  **Call shape [`z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4863):**
 
   ```lm2
   archive.lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-35) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+  Source: [Bra.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-35) · [LMX adapter: archive.lm2:4813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6af1ada2d827e494).
 
@@ -4293,15 +4293,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4880)
+- [`archive.z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4879)
 
-  **Call shape [`z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4880):**
+  **Call shape [`z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4879):**
 
   ```lm2
   archive.lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-39) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+  Source: [Bra.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-39) · [LMX adapter: archive.lm2:4813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c5f45196498a6485).
 
@@ -4309,15 +4309,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4896)
+- [`archive.z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4895)
 
-  **Call shape [`z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4896):**
+  **Call shape [`z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4895):**
 
   ```lm2
   archive.lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-37) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+  Source: [Bra.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-37) · [LMX adapter: archive.lm2:4813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_28c433a141d7c620).
 
@@ -4325,15 +4325,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4912)
+- [`archive.z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4911)
 
-  **Call shape [`z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4912):**
+  **Call shape [`z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4911):**
 
   ```lm2
   archive.lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-40) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+  Source: [Bra.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-40) · [LMX adapter: archive.lm2:4813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_10658db91cc58661).
 
@@ -4341,15 +4341,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4928)
+- [`archive.z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4927)
 
-  **Call shape [`z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4928):**
+  **Call shape [`z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4927):**
 
   ```lm2
   archive.lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-38) · [LMX adapter: archive.lm2:4814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4814)
+  Source: [Bra.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-38) · [LMX adapter: archive.lm2:4813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_eaa9173fe6d60cde).
 
@@ -4357,11 +4357,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\compress`](../../docs/core_catalog/bindings/archive.lm2#L12317)
+- [`archive.zlib\compress`](../../docs/core_catalog/bindings/archive.lm2#L12316)
 
   The following utility functions are implemented on top of the basic stream-oriented functions. To simplify the interface, some default options are assumed (compression level and memory usage, standard memory allocation functions). The source code of these utility functions can be modified if you need special options. The _z versions of the functions use the size_t type for lengths. Note that a long is 32 bits on Windows.
 
-  **Call shape [`compress`](../../docs/core_catalog/bindings/archive.lm2#L12317):**
+  **Call shape [`compress`](../../docs/core_catalog/bindings/archive.lm2#L12316):**
 
   ```lm2
   archive.zlib\compress(input_dest input_destLen input_source input_sourceLen)
@@ -4369,7 +4369,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [compress.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-82)
 
-  Source: [zlib.h:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1266) · [LMX adapter: archive.lm2:12302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12302) · [zlib.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1275) · [LMX adapter: archive.lm2:12302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12302)
+  Source: [zlib.h:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1266) · [LMX adapter: archive.lm2:12301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12301) · [zlib.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1275) · [LMX adapter: archive.lm2:12301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12301)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_f8a226c7916c7675).
 
@@ -4377,11 +4377,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\compress2`](../../docs/core_catalog/bindings/archive.lm2#L12350)
+- [`archive.zlib\compress2`](../../docs/core_catalog/bindings/archive.lm2#L12349)
 
   Compresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data. compress() is equivalent to compress2() with a level parameter of Z_DEFAULT_COMPRESSION.
 
-  **Call shape [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L12350):**
+  **Call shape [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L12349):**
 
   ```lm2
   archive.zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
@@ -4398,7 +4398,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [compress.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-67)
 
-  Source: [zlib.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1279) · [LMX adapter: archive.lm2:12332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12332) · [zlib.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1292) · [LMX adapter: archive.lm2:12332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12332)
+  Source: [zlib.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1279) · [LMX adapter: archive.lm2:12331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12331) · [zlib.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1292) · [LMX adapter: archive.lm2:12331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0732eecb50673d02).
 
@@ -4422,22 +4422,22 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
           input :[]uchar [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
           inputSize :archive.zlib\uLong 29
           packedSize :archive.zlib\uLongf archive.zlib\compressBound(inputSize)
-          packed :@archive.zlib\Bytef Standard\malloc(packedSize)
+          packed :@archive.zlib\Bytef standard.malloc(packedSize)
           if: packed = 0
               return: 1
           result :int archive.zlib\compress2(packed @packedSize @input[0] inputSize 9)
           if: result != 0
-              Standard\free(packed)
+              standard.free(packed)
               return: 1
           restored :[29]uchar
           restoredSize :archive.zlib\uLongf 29
           result := archive.zlib\uncompress(@restored[0] @restoredSize packed packedSize)
-          Standard\free(packed)
+          standard.free(packed)
           if: result != 0 || restoredSize != inputSize
               return: 1
-          if: Standard\memcmp(@input[0] @restored[0] inputSize) != 0
+          if: standard.memcmp(@input[0] @restored[0] inputSize) != 0
               return: 1
-          Standard\puts("zlib-message-roundtrip: ok")
+          standard.puts("zlib-message-roundtrip: ok")
           return: 0
   ```
 
@@ -4445,11 +4445,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`archive.zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L12652)
+- [`archive.zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L12651)
 
   ZEXTERN int ZEXPORT deflateInit(z_streamp strm, int level);
 
-  **Call shape [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L12652):**
+  **Call shape [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L12651):**
 
   ```lm2
   archive.zlib\deflate(input_strm input_flush)
@@ -4480,7 +4480,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1000)
 
-  Source: [zlib.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-231) · [LMX adapter: archive.lm2:12643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12643) · [zlib.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-254) · [LMX adapter: archive.lm2:12643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12643)
+  Source: [zlib.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-231) · [LMX adapter: archive.lm2:12642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12642) · [zlib.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-254) · [LMX adapter: archive.lm2:12642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_7ab0247d4e073e7f).
 
@@ -4488,11 +4488,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12327)
+- [`archive.zlib\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12326)
 
   compressBound() returns an upper bound on the compressed size after compress() or compress2() on sourceLen bytes. It would be used before a compress() or compress2() call to allocate the destination buffer.
 
-  **Call shape [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12327):**
+  **Call shape [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12326):**
 
   ```lm2
   archive.zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
@@ -4500,7 +4500,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [uncompr.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-97)
 
-  Source: [zlib.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1313) · [LMX adapter: archive.lm2:12302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12302) · [zlib.h:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1319) · [LMX adapter: archive.lm2:12302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12302)
+  Source: [zlib.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1313) · [LMX adapter: archive.lm2:12301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12301) · [zlib.h:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1319) · [LMX adapter: archive.lm2:12301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12301)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1b2367fd3fbb099e).
 
@@ -4508,11 +4508,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive.zlib\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12297)
+- [`archive.zlib\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12296)
 
   Decompresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. On entry, *destLen is the total size of the destination buffer, which must be large enough to hold the entire uncompressed data. (The size of the uncompressed data must have been saved previously by the compressor and transmitted to the decompressor by some mechanism outside the scope of this compression library.) On exit, *destLen is the actual size of the uncompressed data.
 
-  **Call shape [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12297):**
+  **Call shape [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12296):**
 
   ```lm2
   archive.zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
@@ -4531,7 +4531,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [uncompr.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-83)
 
-  Source: [zlib.h:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1323) · [LMX adapter: archive.lm2:12283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12283) · [zlib.h:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1339) · [LMX adapter: archive.lm2:12283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12283)
+  Source: [zlib.h:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1323) · [LMX adapter: archive.lm2:12282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12282) · [zlib.h:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1339) · [LMX adapter: archive.lm2:12282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_fd975ff62d3200b7).
 

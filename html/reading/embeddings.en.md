@@ -95,10 +95,10 @@ table contains vectors (3, 0) and (0, 3); ids=[0, 1] selects both. Dimension is 
 
 ```lmx
 out :[2]float
-Standard\assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative.okay())
-Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
-Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
-Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+standard.assert(ml.embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = embeddings_static_embeddings.okay())
+standard.assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
+standard.assert(math.fabsf(out[1] - out[0]) < 1e-6)
+standard.assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
 ```
 
 The two coordinates match and are close to 1/√2; the sum of their squares checks unit length.
@@ -133,12 +133,12 @@ In [SQL, a language for querying tables](../read.html?doc=html/reading/sql.en.md
 An in-memory SQLite database is created and sqlite-vec is loaded into it. The query requests L2 distance for two specified vectors.
 
 ```lmx
-Standard\assert(db.sql\open(":memory:", @database) = SqliteNative.SQLITE_OK())
-Standard\assert(db.sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative.SQLITE_OK())
-Standard\assert(db.sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative.SQLITE_OK())
-Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_ROW() && db.sql\column_double(query, 0) = 5.0)
-Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_DONE())
-Standard\assert(db.sql\finalize(query) = SqliteNative.SQLITE_OK() && db.sql\close(database) = SqliteNative.SQLITE_OK())
+standard.assert(db.sql\open(":memory:", @database) = sqlite3.SQLITE_OK())
+standard.assert(db.sql\vector\sqlite3_vec_init(database, 0, 0) = sqlite3.SQLITE_OK())
+standard.assert(db.sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = sqlite3.SQLITE_OK())
+standard.assert(db.sql\step(query) = sqlite3.SQLITE_ROW() && db.sql\column_double(query, 0) = 5.0)
+standard.assert(db.sql\step(query) = sqlite3.SQLITE_DONE())
+standard.assert(db.sql\finalize(query) = sqlite3.SQLITE_OK() && db.sql\close(database) = sqlite3.SQLITE_OK())
 ```
 
 The result is five. After reading the row, the query’s completion is checked and the database is closed.
@@ -166,7 +166,7 @@ start=(1, 2, 3), target=(4, 6, 3). difference, direction and step are allocated 
 ```lmx
 math.linear\linmath\vec3_sub(difference target start)
 distance :float math.linear\vec3_len(difference)
-Standard\assert(distance > 0.0)
+standard.assert(distance > 0.0)
 math.linear\linmath\vec3_norm(direction difference)
 math.linear\linmath\vec3_scale(step direction 2.0)
 ```

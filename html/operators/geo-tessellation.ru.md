@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| libtess2 | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L5285) | Тесселяция многоугольников формирует вершины и индексы элементов по выбранному правилу заполнения контуров (winding rule). |
+| libtess2 | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libtess2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L5284) | Тесселяция многоугольников формирует вершины и индексы элементов по выбранному правилу заполнения контуров (winding rule). |
 
 <a id="purpose-projection"></a>
 ## Контуры и результат тесселяции
@@ -27,11 +27,11 @@
 | `vertexSize`, `normal` | Число координат выходной вершины (2/3) и нормаль плоскости; нулевой указатель позволяет вычислить нормаль. |
 | `option`, `value` | Параметр алгоритма и 0/1 для его выключения/включения. |
 
-- [`geo.tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5354)
+- [`geo.tessellation\tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5353)
 
   tessAddContour() — добавляет контур для мозаики. type координат vertex предполагается TESSreal. parameter: tess — pointer на object тесселятора. размер - количество координат на vertex. Должен быть 2 или 3. pointer - pointer на первую координату первой vertex array. stride — определяет offset в byte между последовательными vertex. count - количество vertex в контуре.
 
-  **Форма вызова [`tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5354):**
+  **Форма вызова [`tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L5353):**
 
   ```lm2
   geo.tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
@@ -39,7 +39,7 @@
 
   **Реализация C:** [tess.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-927)
 
-  Источник: [tesselator.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-200) · [LMX adapter: geo.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5339) · [tesselator.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-208) · [LMX adapter: geo.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5339)
+  Источник: [tesselator.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-200) · [LMX adapter: geo.lm2:5338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5338) · [tesselator.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-208) · [LMX adapter: geo.lm2:5338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5338)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_978eb2430789b8f5).
 
@@ -47,11 +47,11 @@
 
   [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
-- [`geo.tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5475)
+- [`geo.tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5474)
 
   tessDeleteTess() — удаляет тесселятор. parameter: tess - pointer на удаляемый object тесселятора.
 
-  **Форма вызова [`tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5475):**
+  **Форма вызова [`tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5474):**
 
   ```lm2
   geo.tessellation\libtess2\tessDeleteTess(input_tess)
@@ -59,7 +59,7 @@
 
   **Реализация C:** [tess.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-665)
 
-  Источник: [tesselator.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-195) · [LMX adapter: geo.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5470) · [tesselator.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-198) · [LMX adapter: geo.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5470)
+  Источник: [tesselator.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-195) · [LMX adapter: geo.lm2:5469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5469) · [tesselator.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-198) · [LMX adapter: geo.lm2:5469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5469)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_5e43d201f0e80eea).
 
@@ -67,11 +67,11 @@
 
   [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
-- [`geo.tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5428)
+- [`geo.tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5427)
 
   tessGetElementCount() — возвращает количество элементов в мозаичном выводе.
 
-  **Форма вызова [`tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5428):**
+  **Форма вызова [`tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5427):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetElementCount(input_tess)
@@ -79,7 +79,7 @@
 
   **Реализация C:** [tess.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-1119)
 
-  Источник: [tesselator.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-241) · [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5421) · [tesselator.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-242) · [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5421)
+  Источник: [tesselator.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-241) · [LMX adapter: geo.lm2:5420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5420) · [tesselator.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-242) · [LMX adapter: geo.lm2:5420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5420)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_91d3e09bf582cb8b).
 
@@ -87,11 +87,11 @@
 
   [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
-- [`geo.tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5446)
+- [`geo.tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5445)
 
   tessGetElements() — возвращает pointer на первый элемент.
 
-  **Форма вызова [`tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5446):**
+  **Форма вызова [`tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5445):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetElements(input_tess)
@@ -99,7 +99,7 @@
 
   **Реализация C:** [tess.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-1124)
 
-  Источник: [tesselator.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-244) · [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5439) · [tesselator.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-245) · [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5439)
+  Источник: [tesselator.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-244) · [LMX adapter: geo.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5438) · [tesselator.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-245) · [LMX adapter: geo.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5438)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_79947d17440aa25a).
 
@@ -107,11 +107,11 @@
 
   [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
-- [`geo.tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5417)
+- [`geo.tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5416)
 
   Верните статус успеха или неудачи. Если tessTesselate дает сбой (или произойдет сбой, например, после передачи неверных данных в tessAddContour), это может более конкретно указать причину. Его также можно проверить после tessAddContour, чтобы узнать, нужно ли выходить из системы досрочно.
 
-  **Форма вызова [`tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5417):**
+  **Форма вызова [`tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5416):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetStatus(input_tess)
@@ -119,7 +119,7 @@
 
   **Реализация C:** [tess.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-1129)
 
-  Источник: [tesselator.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-253) · [LMX adapter: geo.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5408) · [tesselator.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-257) · [LMX adapter: geo.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5408)
+  Источник: [tesselator.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-253) · [LMX adapter: geo.lm2:5407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5407) · [tesselator.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-257) · [LMX adapter: geo.lm2:5407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_491fe1e976dbd214).
 
@@ -127,11 +127,11 @@
 
   [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
-- [`geo.tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5435)
+- [`geo.tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5434)
 
   tessGetVertexCount() — возвращает количество vertex в мозаичном выводе.
 
-  **Форма вызова [`tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5435):**
+  **Форма вызова [`tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5434):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetVertexCount(input_tess)
@@ -152,7 +152,7 @@
 
   **Реализация C:** [tess.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-1104)
 
-  Источник: [tesselator.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-229) · [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5421) · [tesselator.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-230) · [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5421)
+  Источник: [tesselator.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-229) · [LMX adapter: geo.lm2:5420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5420) · [tesselator.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-230) · [LMX adapter: geo.lm2:5420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5420)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_26428dc780dcabde).
 
@@ -160,11 +160,11 @@
 
   [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
-- [`geo.tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5455)
+- [`geo.tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5454)
 
   tessGetVertexIndices() — возвращает pointer на index первой vertex. index vertex можно использовать для сопоставления сгенерированных vertex с исходными vertex. Каждая точка, добавленная с помощью tessAddContour(), получит новый index, начинающийся с 0. Новым vertex, сгенерированным на пересечениях отрезков, присваивается значение TESS_UNDEF.
 
-  **Форма вызова [`tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5455):**
+  **Форма вызова [`tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5454):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetVertexIndices(input_tess)
@@ -172,7 +172,7 @@
 
   **Реализация C:** [tess.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-1114)
 
-  Источник: [tesselator.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-235) · [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5439) · [tesselator.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-239) · [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5439)
+  Источник: [tesselator.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-235) · [LMX adapter: geo.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5438) · [tesselator.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-239) · [LMX adapter: geo.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5438)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_23b1ed6ae05fe9de).
 
@@ -180,11 +180,11 @@
 
   [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
-- [`geo.tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5466)
+- [`geo.tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5465)
 
   tessGetVertices() — Возвращает pointer на первую координату первой vertex.
 
-  **Форма вызова [`tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5466):**
+  **Форма вызова [`tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5465):**
 
   ```lm2
   geo.tessellation\libtess2\tessGetVertices(input_tess)
@@ -192,7 +192,7 @@
 
   **Реализация C:** [tess.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-1109)
 
-  Источник: [tesselator.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-232) · [LMX adapter: geo.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5459) · [tesselator.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-233) · [LMX adapter: geo.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5459)
+  Источник: [tesselator.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-232) · [LMX adapter: geo.lm2:5458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5458) · [tesselator.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-233) · [LMX adapter: geo.lm2:5458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_837d0492d29616a5).
 
@@ -200,13 +200,13 @@
 
   [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
-- [`geo.tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5403)
+- [`geo.tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5402)
 
   Пример использования:
 
   **Результат:** новый object тесселятора.
 
-  **Форма вызова [`tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5403):**
+  **Форма вызова [`tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5402):**
 
   ```lm2
   geo.tessellation\libtess2\tessNewTess(input_alloc)
@@ -224,7 +224,7 @@
 
   **Реализация C:** [tess.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-601)
 
-  Источник: [tesselator.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-180) · [LMX adapter: geo.lm2:5396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5396) · [tesselator.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-193) · [LMX adapter: geo.lm2:5396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5396)
+  Источник: [tesselator.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-180) · [LMX adapter: geo.lm2:5395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5395) · [tesselator.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-193) · [LMX adapter: geo.lm2:5395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5395)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_0523c7767eee8e2b).
 
@@ -232,11 +232,11 @@
 
   [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
-- [`geo.tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5369)
+- [`geo.tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5368)
 
   tessSetOption() — переключает дополнительные parameter тесселяции. parameter: option — одно из значений TessOption — 1, если включено, 0, если отключено.
 
-  **Форма вызова [`tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5369):**
+  **Форма вызова [`tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5368):**
 
   ```lm2
   geo.tessellation\libtess2\tessSetOption(input_tess input_option input_value)
@@ -244,7 +244,7 @@
 
   **Реализация C:** [tess.c:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-999)
 
-  Источник: [tesselator.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-210) · [LMX adapter: geo.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5359) · [tesselator.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-214) · [LMX adapter: geo.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5359)
+  Источник: [tesselator.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-210) · [LMX adapter: geo.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5358) · [tesselator.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-214) · [LMX adapter: geo.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5358)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_62ed488404da0ee2).
 
@@ -252,13 +252,13 @@
 
   [По теме: Как collision detection находит пересечения, а triangulation делит контуры](../read.html?doc=html/reading/collisions.ru.md&lang=ru)
 
-- [`geo.tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5391)
+- [`geo.tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5390)
 
   tessTesselate() — мозаичные контуры. parameter: tess — pointer на object тесселятора. windingRule — правила намотки, используемые для тесселяции, должны быть одним из TessWindingRule. elementType — определяет type элемента результата тесселяции, должен быть одним из TessElementType. polySize — определяет максимальное количество vertex на полигоны, если выходные данные представляют собой полигоны. vertexSize - определяет количество координат в vertex результата тесселяции, должно быть 2 или 3. нормальный - определяет нормаль входных контуров, при нулевом значении нормаль рассчитывается автоматически.
 
   **Результат:** 1 в случае успеха, 0 в случае неудачи (tessGetStatus можно использовать после, чтобы получить более конкретный статус ошибки)
 
-  **Форма вызова [`tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5391):**
+  **Форма вызова [`tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5390):**
 
   ```lm2
   geo.tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
@@ -273,7 +273,7 @@
 
   **Реализация C:** [tess.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-1013)
 
-  Источник: [tesselator.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-216) · [LMX adapter: geo.lm2:5374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5374) · [tesselator.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-227) · [LMX adapter: geo.lm2:5374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5374)
+  Источник: [tesselator.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-216) · [LMX adapter: geo.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5373) · [tesselator.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=ru#line-227) · [LMX adapter: geo.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md#method-capi_c8e1f5868b0f5b0f).
 
@@ -296,11 +296,11 @@
       run:
           contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
           tess :@geo.tessellation\libtess2\TESStesselator geo.tessellation\tessNewTess(0)
-          Standard\assert(tess != 0)
+          standard.assert(tess != 0)
           geo.tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
-          Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native.oddWinding() LibTess2Native.polygonElements() 3 2 0))
+          standard.assert(geo.tessellation\tessTesselate(tess text_hash_extra_libtess2.oddWinding() text_hash_extra_libtess2.polygonElements() 3 2 0))
           count :int geo.tessellation\tessGetElementCount(tess)
-          Standard\assert(count = 2)
+          standard.assert(count = 2)
           const: vertices :@float geo.tessellation\tessGetVertices(tess)
           const: indices :@int geo.tessellation\tessGetElements(tess)
           area :double 0
@@ -310,7 +310,7 @@
                   a := indices[3 * i]
                   b := indices[3 * i + 1]
                   third := indices[3 * i + 2]
-              Standard\assert(a != LibTess2Native.undefinedIndex() && b != LibTess2Native.undefinedIndex() && third != LibTess2Native.undefinedIndex())
+              standard.assert(a != text_hash_extra_libtess2.undefinedIndex() && b != text_hash_extra_libtess2.undefinedIndex() && third != text_hash_extra_libtess2.undefinedIndex())
               double:
                   ux := vertices[2 * b] - vertices[2 * a]
                   uy := vertices[2 * b + 1] - vertices[2 * a + 1]
@@ -318,9 +318,9 @@
                   vy := vertices[2 * third + 1] - vertices[2 * a + 1]
               area := area + 0.5 * math.fabs(ux * vy - uy * vx)
               i := i + 1
-          Standard\assert(math.fabs(area - 4) < 1e-6)
+          standard.assert(math.fabs(area - 4) < 1e-6)
           geo.tessellation\tessDeleteTess(tess)
-          Standard\puts("square triangulation = 2 triangles; total area = 4")
+          standard.puts("square triangulation = 2 triangles; total area = 4")
           return: 0
   ```
 

@@ -14,5 +14,5 @@ ZlibIncrementalAdler:
         state := archive.zlib\adler32(state @message[6] 3)
         if: state != archive.zlib\adler32(1 @message[0] 9) || state != 0x11e60398
             return: 1
-        Standard\puts("zlib-incremental-adler: ok")
+        standard.puts("zlib-incremental-adler: ok")
         return: 0

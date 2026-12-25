@@ -295,8 +295,8 @@ code.jit\sljit\sljit_get_compiler_error(compiler)
 
 ```lmx
 compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
-code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)
-code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)
+code.jit\sljit\sljit_emit_enter(compiler 0 base_sljit.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)
+code.jit\sljit\sljit_emit_return(compiler base_sljit.SLJIT_MOV() base_sljit.SLJIT_R0() 0)
 code.jit\sljit\sljit_generate_code(compiler 0 0)
 code.jit\sljit\sljit_get_generated_code_size(compiler)
 ```

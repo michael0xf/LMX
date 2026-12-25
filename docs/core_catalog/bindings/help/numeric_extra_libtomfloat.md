@@ -58,7 +58,7 @@ int mpf_abs ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_abs`](../number.lm2#L18135):**
+**Call shape [`mpf_abs`](../number.lm2#L18134):**
 
 ```lm2
 number.real\libtomfloat\mpf_abs(input_a input_b)
@@ -94,7 +94,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_abs.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_abs.c&lang=en#line-15)
 
-Source: [mpf_abs.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_abs.c&lang=en#line-1) · [tomfloat.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-62) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128) · [tomfloat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-63) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_abs.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_abs.c&lang=en#line-1) · [tomfloat.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-62) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127) · [tomfloat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-63) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -119,7 +119,7 @@ int mpf_acos ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_acos`](../number.lm2#L18142):**
+**Call shape [`mpf_acos`](../number.lm2#L18141):**
 
 ```lm2
 number.real\libtomfloat\mpf_acos(input_a input_b)
@@ -144,7 +144,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_acos.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_acos.c&lang=en#line-15)
 
-Source: [mpf_acos.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_acos.c&lang=en#line-1) · [tomfloat.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-97) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_acos.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_acos.c&lang=en#line-1) · [tomfloat.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-97) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -170,7 +170,7 @@ int mpf_add ( mp_float * a , mp_float * b , mp_float * c )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_add`](../number.lm2#L18276):**
+**Call shape [`mpf_add`](../number.lm2#L18275):**
 
 ```lm2
 number.real\libtomfloat\mpf_add(input_a input_b input_c)
@@ -195,7 +195,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_add.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add.c&lang=en#line-15)
 
-Source: [mpf_add.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add.c&lang=en#line-1) · [tomfloat.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-69) · [LMX adapter: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
+Source: [mpf_add.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add.c&lang=en#line-1) · [tomfloat.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-69) · [LMX adapter: number.lm2:18267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18267)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -212,19 +212,19 @@ ExtendedPrecisionIncrement:
     return: int
     run:
         number.real\libtomfloat\mp_float: one epsilon sum difference
-        Standard\assert(number.real\mpf_init(@one 256) = LibTomFloatNative.okay() && number.real\mpf_init(@epsilon 256) = LibTomFloatNative.okay())
-        Standard\assert(number.real\mpf_init(@sum 256) = LibTomFloatNative.okay() && number.real\mpf_init(@difference 256) = LibTomFloatNative.okay())
-        Standard\assert(number.real\mpf_const_d(@one 1) = LibTomFloatNative.okay() && number.real\mpf_const_d(@epsilon 1) = LibTomFloatNative.okay())
+        standard.assert(number.real\mpf_init(@one 256) = numeric_extra_libtomfloat.okay() && number.real\mpf_init(@epsilon 256) = numeric_extra_libtomfloat.okay())
+        standard.assert(number.real\mpf_init(@sum 256) = numeric_extra_libtomfloat.okay() && number.real\mpf_init(@difference 256) = numeric_extra_libtomfloat.okay())
+        standard.assert(number.real\mpf_const_d(@one 1) = numeric_extra_libtomfloat.okay() && number.real\mpf_const_d(@epsilon 1) = numeric_extra_libtomfloat.okay())
         epsilon\exp := epsilon\exp - 100
-        Standard\assert(number.real\mpf_add(@one @epsilon @sum) = LibTomFloatNative.okay())
-        Standard\assert(number.real\mpf_sub(@sum @one @difference) = LibTomFloatNative.okay())
-        Standard\assert(number.real\mpf_cmp(@difference @epsilon) = LibTomFloatNative.equal())
-        Standard\assert(LibTomFloatNative.isZero(@difference) = LibTomFloatNative.no())
+        standard.assert(number.real\mpf_add(@one @epsilon @sum) = numeric_extra_libtomfloat.okay())
+        standard.assert(number.real\mpf_sub(@sum @one @difference) = numeric_extra_libtomfloat.okay())
+        standard.assert(number.real\mpf_cmp(@difference @epsilon) = numeric_extra_libtomfloat.equal())
+        standard.assert(numeric_extra_libtomfloat.isZero(@difference) = numeric_extra_libtomfloat.no())
         number.real\mpf_clear(@difference)
         number.real\mpf_clear(@sum)
         number.real\mpf_clear(@epsilon)
         number.real\mpf_clear(@one)
-        Standard\puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
+        standard.puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
         return: 0
 ```
 
@@ -254,7 +254,7 @@ int mpf_add_d ( mp_float * a , long b , mp_float * c )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_add_d`](../number.lm2#L17996):**
+**Call shape [`mpf_add_d`](../number.lm2#L17995):**
 
 ```lm2
 number.real\libtomfloat\mpf_add_d(input_a input_b input_c)
@@ -279,7 +279,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_add_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add_d.c&lang=en#line-15)
 
-Source: [mpf_add_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add_d.c&lang=en#line-1) · [tomfloat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-75) · [LMX adapter: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17986)
+Source: [mpf_add_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add_d.c&lang=en#line-1) · [tomfloat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-75) · [LMX adapter: number.lm2:17985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17985)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -304,7 +304,7 @@ int mpf_asin ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_asin`](../number.lm2#L18149):**
+**Call shape [`mpf_asin`](../number.lm2#L18148):**
 
 ```lm2
 number.real\libtomfloat\mpf_asin(input_a input_b)
@@ -329,7 +329,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_asin.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_asin.c&lang=en#line-15)
 
-Source: [mpf_asin.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_asin.c&lang=en#line-1) · [tomfloat.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-98) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_asin.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_asin.c&lang=en#line-1) · [tomfloat.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-98) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -354,7 +354,7 @@ int mpf_atan ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_atan`](../number.lm2#L18156):**
+**Call shape [`mpf_atan`](../number.lm2#L18155):**
 
 ```lm2
 number.real\libtomfloat\mpf_atan(input_a input_b)
@@ -369,7 +369,7 @@ y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
 
 **C implementation:** [mpf_atan.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_atan.c&lang=en#line-17)
 
-Source: [mpf_atan.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_atan.c&lang=en#line-15) · [tomfloat.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-99) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_atan.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_atan.c&lang=en#line-15) · [tomfloat.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-99) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -391,7 +391,7 @@ void mpf_clear ( mp_float * a )
 
 **Native result:** `void`.
 
-**Call shape [`mpf_clear`](../number.lm2#L18124):**
+**Call shape [`mpf_clear`](../number.lm2#L18123):**
 
 ```lm2
 number.real\libtomfloat\mpf_clear(input_a)
@@ -414,7 +414,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_clear.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear.c&lang=en#line-15)
 
-Source: [mpf_clear.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear.c&lang=en#line-1) · [tomfloat.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-27) · [LMX adapter: number.lm2:18119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18119)
+Source: [mpf_clear.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear.c&lang=en#line-1) · [tomfloat.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-27) · [LMX adapter: number.lm2:18118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18118)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -466,7 +466,7 @@ int mpf_cmp ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_cmp`](../number.lm2#L18163):**
+**Call shape [`mpf_cmp`](../number.lm2#L18162):**
 
 ```lm2
 number.real\libtomfloat\mpf_cmp(input_a input_b)
@@ -491,7 +491,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_cmp.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=en#line-15)
 
-Source: [mpf_cmp.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=en#line-1) · [tomfloat.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-80) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128) · [tomfloat.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-81) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_cmp.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=en#line-1) · [tomfloat.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-80) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127) · [tomfloat.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-81) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -517,7 +517,7 @@ int mpf_cmp_d ( mp_float * a , long b , int * res )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_cmp_d`](../number.lm2#L17981):**
+**Call shape [`mpf_cmp_d`](../number.lm2#L17980):**
 
 ```lm2
 number.real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
@@ -540,7 +540,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_cmp_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp_d.c&lang=en#line-15)
 
-Source: [mpf_cmp_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp_d.c&lang=en#line-1) · [tomfloat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-82) · [LMX adapter: number.lm2:17971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17971)
+Source: [mpf_cmp_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp_d.c&lang=en#line-1) · [tomfloat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-82) · [LMX adapter: number.lm2:17970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17970)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -564,7 +564,7 @@ int mpf_const_0 ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_0`](../number.lm2#L18031):**
+**Call shape [`mpf_const_0`](../number.lm2#L18030):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_0(input_a)
@@ -590,7 +590,7 @@ zero defined as 0 * 2^1
 
 **C implementation:** [mpf_const_0.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_0.c&lang=en#line-16)
 
-Source: [mpf_const_0.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_0.c&lang=en#line-15) · [tomfloat.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-42) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025) · [tomfloat.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-43) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_0.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_0.c&lang=en#line-15) · [tomfloat.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-42) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024) · [tomfloat.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-43) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -614,7 +614,7 @@ int mpf_const_1pi ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_1pi`](../number.lm2#L18037):**
+**Call shape [`mpf_const_1pi`](../number.lm2#L18036):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_1pi(input_a)
@@ -639,7 +639,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_1pi.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1pi.c&lang=en#line-15)
 
-Source: [mpf_const_1pi.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1pi.c&lang=en#line-1) · [tomfloat.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-56) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_1pi.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1pi.c&lang=en#line-1) · [tomfloat.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-56) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -663,7 +663,7 @@ int mpf_const_1r2 ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_1r2`](../number.lm2#L18043):**
+**Call shape [`mpf_const_1r2`](../number.lm2#L18042):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_1r2(input_a)
@@ -688,7 +688,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_1r2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1r2.c&lang=en#line-15)
 
-Source: [mpf_const_1r2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1r2.c&lang=en#line-1) · [tomfloat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-60) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_1r2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1r2.c&lang=en#line-1) · [tomfloat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-60) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -712,7 +712,7 @@ int mpf_const_2pi ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_2pi`](../number.lm2#L18049):**
+**Call shape [`mpf_const_2pi`](../number.lm2#L18048):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_2pi(input_a)
@@ -737,7 +737,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_2pi.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2pi.c&lang=en#line-15)
 
-Source: [mpf_const_2pi.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2pi.c&lang=en#line-1) · [tomfloat.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-57) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_2pi.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2pi.c&lang=en#line-1) · [tomfloat.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-57) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -761,7 +761,7 @@ int mpf_const_2rpi ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_2rpi`](../number.lm2#L18055):**
+**Call shape [`mpf_const_2rpi`](../number.lm2#L18054):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_2rpi(input_a)
@@ -786,7 +786,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_2rpi.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2rpi.c&lang=en#line-15)
 
-Source: [mpf_const_2rpi.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2rpi.c&lang=en#line-1) · [tomfloat.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-58) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_2rpi.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2rpi.c&lang=en#line-1) · [tomfloat.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-58) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -811,7 +811,7 @@ int mpf_const_d ( mp_float * a , long d )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_d`](../number.lm2#L17966):**
+**Call shape [`mpf_const_d`](../number.lm2#L17965):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_d(input_a input_d)
@@ -836,7 +836,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_d.c&lang=en#line-15)
 
-Source: [mpf_const_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_d.c&lang=en#line-1) · [tomfloat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-44) · [LMX adapter: number.lm2:17958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17958)
+Source: [mpf_const_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_d.c&lang=en#line-1) · [tomfloat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-44) · [LMX adapter: number.lm2:17957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17957)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -860,7 +860,7 @@ int mpf_const_e ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_e`](../number.lm2#L18061):**
+**Call shape [`mpf_const_e`](../number.lm2#L18060):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_e(input_a)
@@ -885,7 +885,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_e.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_e.c&lang=en#line-15)
 
-Source: [mpf_const_e.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_e.c&lang=en#line-1) · [tomfloat.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-48) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025) · [tomfloat.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-49) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_e.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_e.c&lang=en#line-1) · [tomfloat.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-48) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024) · [tomfloat.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-49) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -909,7 +909,7 @@ int mpf_const_l10e ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_l10e`](../number.lm2#L18067):**
+**Call shape [`mpf_const_l10e`](../number.lm2#L18066):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_l10e(input_a)
@@ -934,7 +934,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_l10e.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l10e.c&lang=en#line-15)
 
-Source: [mpf_const_l10e.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l10e.c&lang=en#line-1) · [tomfloat.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-51) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_l10e.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l10e.c&lang=en#line-1) · [tomfloat.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-51) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -958,7 +958,7 @@ int mpf_const_l2e ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_l2e`](../number.lm2#L18073):**
+**Call shape [`mpf_const_l2e`](../number.lm2#L18072):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_l2e(input_a)
@@ -983,7 +983,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_l2e.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l2e.c&lang=en#line-15)
 
-Source: [mpf_const_l2e.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l2e.c&lang=en#line-1) · [tomfloat.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-50) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_l2e.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l2e.c&lang=en#line-1) · [tomfloat.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-50) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1007,7 +1007,7 @@ int mpf_const_le2 ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_le2`](../number.lm2#L18079):**
+**Call shape [`mpf_const_le2`](../number.lm2#L18078):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_le2(input_a)
@@ -1032,7 +1032,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_le2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_le2.c&lang=en#line-15)
 
-Source: [mpf_const_le2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_le2.c&lang=en#line-1) · [tomfloat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-52) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_le2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_le2.c&lang=en#line-1) · [tomfloat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-52) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1057,7 +1057,7 @@ int mpf_const_ln_d ( mp_float * a , long b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_ln_d`](../number.lm2#L17947):**
+**Call shape [`mpf_const_ln_d`](../number.lm2#L17946):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_ln_d(input_a input_b)
@@ -1082,7 +1082,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_ln_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_ln_d.c&lang=en#line-15)
 
-Source: [mpf_const_ln_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_ln_d.c&lang=en#line-1) · [tomfloat.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-45) · [LMX adapter: number.lm2:17939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17939)
+Source: [mpf_const_ln_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_ln_d.c&lang=en#line-1) · [tomfloat.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-45) · [LMX adapter: number.lm2:17938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17938)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -1106,7 +1106,7 @@ int mpf_const_pi ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_pi`](../number.lm2#L18085):**
+**Call shape [`mpf_const_pi`](../number.lm2#L18084):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_pi(input_a)
@@ -1121,7 +1121,7 @@ Pi = 4arctan(1)
 
 **C implementation:** [mpf_const_pi.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi.c&lang=en#line-17)
 
-Source: [mpf_const_pi.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi.c&lang=en#line-16) · [tomfloat.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-53) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_pi.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi.c&lang=en#line-16) · [tomfloat.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-53) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1145,7 +1145,7 @@ int mpf_const_pi2 ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_pi2`](../number.lm2#L18091):**
+**Call shape [`mpf_const_pi2`](../number.lm2#L18090):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_pi2(input_a)
@@ -1170,7 +1170,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_pi2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi2.c&lang=en#line-15)
 
-Source: [mpf_const_pi2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi2.c&lang=en#line-1) · [tomfloat.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-54) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_pi2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi2.c&lang=en#line-1) · [tomfloat.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-54) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1194,7 +1194,7 @@ int mpf_const_pi4 ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_pi4`](../number.lm2#L18097):**
+**Call shape [`mpf_const_pi4`](../number.lm2#L18096):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_pi4(input_a)
@@ -1219,7 +1219,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_pi4.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi4.c&lang=en#line-15)
 
-Source: [mpf_const_pi4.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi4.c&lang=en#line-1) · [tomfloat.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-55) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_pi4.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi4.c&lang=en#line-1) · [tomfloat.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-55) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1243,7 +1243,7 @@ int mpf_const_r2 ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_r2`](../number.lm2#L18103):**
+**Call shape [`mpf_const_r2`](../number.lm2#L18102):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_r2(input_a)
@@ -1268,7 +1268,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_r2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_r2.c&lang=en#line-15)
 
-Source: [mpf_const_r2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_r2.c&lang=en#line-1) · [tomfloat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-59) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_const_r2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_r2.c&lang=en#line-1) · [tomfloat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-59) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1293,7 +1293,7 @@ int mpf_const_sqrt_d ( mp_float * a , long b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_const_sqrt_d`](../number.lm2#L17954):**
+**Call shape [`mpf_const_sqrt_d`](../number.lm2#L17953):**
 
 ```lm2
 number.real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
@@ -1318,7 +1318,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_const_sqrt_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_sqrt_d.c&lang=en#line-15)
 
-Source: [mpf_const_sqrt_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_sqrt_d.c&lang=en#line-1) · [tomfloat.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-46) · [LMX adapter: number.lm2:17939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17939)
+Source: [mpf_const_sqrt_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_sqrt_d.c&lang=en#line-1) · [tomfloat.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-46) · [LMX adapter: number.lm2:17938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17938)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -1343,7 +1343,7 @@ int mpf_copy ( mp_float * src , mp_float * dest )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_copy`](../number.lm2#L18319):**
+**Call shape [`mpf_copy`](../number.lm2#L18318):**
 
 ```lm2
 number.real\libtomfloat\mpf_copy(input_src input_dest)
@@ -1366,7 +1366,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_copy.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_copy.c&lang=en#line-15)
 
-Source: [mpf_copy.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_copy.c&lang=en#line-1) · [tomfloat.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-34) · [LMX adapter: number.lm2:18312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18312)
+Source: [mpf_copy.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_copy.c&lang=en#line-1) · [tomfloat.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-34) · [LMX adapter: number.lm2:18311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18311)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1391,7 +1391,7 @@ int mpf_cos ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_cos`](../number.lm2#L18170):**
+**Call shape [`mpf_cos`](../number.lm2#L18169):**
 
 ```lm2
 number.real\libtomfloat\mpf_cos(input_a input_b)
@@ -1417,7 +1417,7 @@ using cos x == \sum_{n=0}^{\infty} ((-1)^n/(2n)!) * x^2n
 
 **C implementation:** [mpf_cos.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cos.c&lang=en#line-16)
 
-Source: [mpf_cos.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cos.c&lang=en#line-15) · [tomfloat.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-93) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128) · [tomfloat.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-94) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_cos.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cos.c&lang=en#line-15) · [tomfloat.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-93) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127) · [tomfloat.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-94) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -1443,7 +1443,7 @@ int mpf_div ( mp_float * a , mp_float * b , mp_float * c )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_div`](../number.lm2#L18284):**
+**Call shape [`mpf_div`](../number.lm2#L18283):**
 
 ```lm2
 number.real\libtomfloat\mpf_div(input_a input_b input_c)
@@ -1468,7 +1468,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_div.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div.c&lang=en#line-15)
 
-Source: [mpf_div.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div.c&lang=en#line-1) · [tomfloat.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-72) · [LMX adapter: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
+Source: [mpf_div.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div.c&lang=en#line-1) · [tomfloat.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-72) · [LMX adapter: number.lm2:18267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18267)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1493,7 +1493,7 @@ int mpf_div_2 ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_div_2`](../number.lm2#L18177):**
+**Call shape [`mpf_div_2`](../number.lm2#L18176):**
 
 ```lm2
 number.real\libtomfloat\mpf_div_2(input_a input_b)
@@ -1518,7 +1518,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_div_2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_2.c&lang=en#line-15)
 
-Source: [mpf_div_2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_2.c&lang=en#line-1) · [tomfloat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-68) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_div_2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_2.c&lang=en#line-1) · [tomfloat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-68) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1544,7 +1544,7 @@ int mpf_div_d ( mp_float * a , long b , mp_float * c )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_div_d`](../number.lm2#L18004):**
+**Call shape [`mpf_div_d`](../number.lm2#L18003):**
 
 ```lm2
 number.real\libtomfloat\mpf_div_d(input_a input_b input_c)
@@ -1569,7 +1569,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_div_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_d.c&lang=en#line-15)
 
-Source: [mpf_div_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_d.c&lang=en#line-1) · [tomfloat.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-78) · [LMX adapter: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17986)
+Source: [mpf_div_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_d.c&lang=en#line-1) · [tomfloat.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-78) · [LMX adapter: number.lm2:17985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17985)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1592,7 +1592,7 @@ void mpf_exch ( mp_float * a , mp_float * b )
 
 **Native result:** `void`.
 
-**Call shape [`mpf_exch`](../number.lm2#L18264):**
+**Call shape [`mpf_exch`](../number.lm2#L18263):**
 
 ```lm2
 number.real\libtomfloat\mpf_exch(input_a input_b)
@@ -1615,7 +1615,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_exch.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exch.c&lang=en#line-15)
 
-Source: [mpf_exch.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exch.c&lang=en#line-1) · [tomfloat.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-35) · [LMX adapter: number.lm2:18258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18258)
+Source: [mpf_exch.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exch.c&lang=en#line-1) · [tomfloat.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-35) · [LMX adapter: number.lm2:18257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18257)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1640,7 +1640,7 @@ int mpf_exp ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_exp`](../number.lm2#L18184):**
+**Call shape [`mpf_exp`](../number.lm2#L18183):**
 
 ```lm2
 number.real\libtomfloat\mpf_exp(input_a input_b)
@@ -1655,7 +1655,7 @@ compute b = e^a using e^x == \sum_{n=0}^{\infty} {1 \over n!}x^n
 
 **C implementation:** [mpf_exp.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exp.c&lang=en#line-17)
 
-Source: [mpf_exp.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exp.c&lang=en#line-16) · [tomfloat.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-85) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128) · [tomfloat.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-86) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_exp.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exp.c&lang=en#line-16) · [tomfloat.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-85) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127) · [tomfloat.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-86) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -1706,7 +1706,7 @@ int mpf_init ( mp_float * a , long radix )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_init`](../number.lm2#L17928):**
+**Call shape [`mpf_init`](../number.lm2#L17927):**
 
 ```lm2
 number.real\libtomfloat\mpf_init(input_a input_radix)
@@ -1731,7 +1731,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_init.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init.c&lang=en#line-15)
 
-Source: [mpf_init.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init.c&lang=en#line-1) · [tomfloat.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-25) · [LMX adapter: number.lm2:17920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17920) · [tomfloat.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-26) · [LMX adapter: number.lm2:17920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17920)
+Source: [mpf_init.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init.c&lang=en#line-1) · [tomfloat.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-25) · [LMX adapter: number.lm2:17919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17919) · [tomfloat.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-26) · [LMX adapter: number.lm2:17919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17919)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1756,7 +1756,7 @@ int mpf_init_copy ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_init_copy`](../number.lm2#L18191):**
+**Call shape [`mpf_init_copy`](../number.lm2#L18190):**
 
 ```lm2
 number.real\libtomfloat\mpf_init_copy(input_a input_b)
@@ -1779,7 +1779,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_init_copy.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_copy.c&lang=en#line-15)
 
-Source: [mpf_init_copy.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_copy.c&lang=en#line-1) · [tomfloat.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-32) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_init_copy.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_copy.c&lang=en#line-1) · [tomfloat.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-32) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1834,7 +1834,7 @@ int mpf_inv ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_inv`](../number.lm2#L18198):**
+**Call shape [`mpf_inv`](../number.lm2#L18197):**
 
 ```lm2
 number.real\libtomfloat\mpf_inv(input_a input_b)
@@ -1849,7 +1849,7 @@ compute 1/x by (1/sqrt(x))^2
 
 **C implementation:** [mpf_inv.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_inv.c&lang=en#line-16)
 
-Source: [mpf_inv.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_inv.c&lang=en#line-15) · [tomfloat.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-90) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_inv.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_inv.c&lang=en#line-15) · [tomfloat.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-90) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1874,7 +1874,7 @@ int mpf_invsqrt ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_invsqrt`](../number.lm2#L18205):**
+**Call shape [`mpf_invsqrt`](../number.lm2#L18204):**
 
 ```lm2
 number.real\libtomfloat\mpf_invsqrt(input_a input_b)
@@ -1889,7 +1889,7 @@ using newtons method we have 1/sqrt(x) = Y_{n+1} = y_n * ((3 - xy^2_n)/2)
 
 **C implementation:** [mpf_invsqrt.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_invsqrt.c&lang=en#line-16)
 
-Source: [mpf_invsqrt.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_invsqrt.c&lang=en#line-15) · [tomfloat.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-89) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_invsqrt.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_invsqrt.c&lang=en#line-15) · [tomfloat.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-89) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -1913,7 +1913,7 @@ int mpf_iterations ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_iterations`](../number.lm2#L18109):**
+**Call shape [`mpf_iterations`](../number.lm2#L18108):**
 
 ```lm2
 number.real\libtomfloat\mpf_iterations(input_a)
@@ -1936,7 +1936,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_iterations.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_iterations.c&lang=en#line-15)
 
-Source: [mpf_iterations.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_iterations.c&lang=en#line-1) · [tomfloat.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-40) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_iterations.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_iterations.c&lang=en#line-1) · [tomfloat.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-40) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -1961,7 +1961,7 @@ int mpf_ln ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_ln`](../number.lm2#L18212):**
+**Call shape [`mpf_ln`](../number.lm2#L18211):**
 
 ```lm2
 number.real\libtomfloat\mpf_ln(input_a input_b)
@@ -1989,7 +1989,7 @@ Which converges quickly and we can reuse e^y so we only calc it once per loop
 
 **C implementation:** [mpf_ln.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_ln.c&lang=en#line-22)
 
-Source: [mpf_ln.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_ln.c&lang=en#line-15) · [tomfloat.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-88) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_ln.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_ln.c&lang=en#line-15) · [tomfloat.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-88) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -2015,7 +2015,7 @@ int mpf_mul ( mp_float * a , mp_float * b , mp_float * c )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_mul`](../number.lm2#L18292):**
+**Call shape [`mpf_mul`](../number.lm2#L18291):**
 
 ```lm2
 number.real\libtomfloat\mpf_mul(input_a input_b input_c)
@@ -2040,7 +2040,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_mul.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul.c&lang=en#line-15)
 
-Source: [mpf_mul.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul.c&lang=en#line-1) · [tomfloat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-71) · [LMX adapter: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
+Source: [mpf_mul.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul.c&lang=en#line-1) · [tomfloat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-71) · [LMX adapter: number.lm2:18267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18267)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -2065,7 +2065,7 @@ int mpf_mul_2 ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_mul_2`](../number.lm2#L18219):**
+**Call shape [`mpf_mul_2`](../number.lm2#L18218):**
 
 ```lm2
 number.real\libtomfloat\mpf_mul_2(input_a input_b)
@@ -2090,7 +2090,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_mul_2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_2.c&lang=en#line-15)
 
-Source: [mpf_mul_2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_2.c&lang=en#line-1) · [tomfloat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-66) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128) · [tomfloat.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-67) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_mul_2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_2.c&lang=en#line-1) · [tomfloat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-66) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127) · [tomfloat.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-67) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -2116,7 +2116,7 @@ int mpf_mul_d ( mp_float * a , long b , mp_float * c )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_mul_d`](../number.lm2#L18012):**
+**Call shape [`mpf_mul_d`](../number.lm2#L18011):**
 
 ```lm2
 number.real\libtomfloat\mpf_mul_d(input_a input_b input_c)
@@ -2141,7 +2141,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_mul_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_d.c&lang=en#line-15)
 
-Source: [mpf_mul_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_d.c&lang=en#line-1) · [tomfloat.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-77) · [LMX adapter: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17986)
+Source: [mpf_mul_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_d.c&lang=en#line-1) · [tomfloat.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-77) · [LMX adapter: number.lm2:17985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17985)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -2166,7 +2166,7 @@ int mpf_neg ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_neg`](../number.lm2#L18226):**
+**Call shape [`mpf_neg`](../number.lm2#L18225):**
 
 ```lm2
 number.real\libtomfloat\mpf_neg(input_a input_b)
@@ -2191,7 +2191,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_neg.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_neg.c&lang=en#line-15)
 
-Source: [mpf_neg.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_neg.c&lang=en#line-1) · [tomfloat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-64) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_neg.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_neg.c&lang=en#line-1) · [tomfloat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-64) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -2215,7 +2215,7 @@ int mpf_normalize ( mp_float * a )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_normalize`](../number.lm2#L18115):**
+**Call shape [`mpf_normalize`](../number.lm2#L18114):**
 
 ```lm2
 number.real\libtomfloat\mpf_normalize(input_a)
@@ -2251,7 +2251,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_normalize.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize.c&lang=en#line-15)
 
-Source: [mpf_normalize.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize.c&lang=en#line-1) · [tomfloat.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-37) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025) · [tomfloat.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-38) · [LMX adapter: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+Source: [mpf_normalize.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize.c&lang=en#line-1) · [tomfloat.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-37) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024) · [tomfloat.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-38) · [LMX adapter: number.lm2:18024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18024)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -2276,7 +2276,7 @@ int mpf_normalize_to ( mp_float * a , long radix )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_normalize_to`](../number.lm2#L17935):**
+**Call shape [`mpf_normalize_to`](../number.lm2#L17934):**
 
 ```lm2
 number.real\libtomfloat\mpf_normalize_to(input_a input_radix)
@@ -2299,7 +2299,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_normalize_to.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize_to.c&lang=en#line-15)
 
-Source: [mpf_normalize_to.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize_to.c&lang=en#line-1) · [tomfloat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-39) · [LMX adapter: number.lm2:17920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17920)
+Source: [mpf_normalize_to.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize_to.c&lang=en#line-1) · [tomfloat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-39) · [LMX adapter: number.lm2:17919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17919)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -2325,7 +2325,7 @@ int mpf_pow ( mp_float * a , mp_float * b , mp_float * c )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_pow`](../number.lm2#L18300):**
+**Call shape [`mpf_pow`](../number.lm2#L18299):**
 
 ```lm2
 number.real\libtomfloat\mpf_pow(input_a input_b input_c)
@@ -2340,7 +2340,7 @@ we have e^x, so why not write a^b as e^(lna * b) ;-) w00t w00t
 
 **C implementation:** [mpf_pow.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_pow.c&lang=en#line-16)
 
-Source: [mpf_pow.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_pow.c&lang=en#line-15) · [tomfloat.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-87) · [LMX adapter: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
+Source: [mpf_pow.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_pow.c&lang=en#line-15) · [tomfloat.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-87) · [LMX adapter: number.lm2:18267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18267)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -2365,7 +2365,7 @@ int mpf_sin ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_sin`](../number.lm2#L18233):**
+**Call shape [`mpf_sin`](../number.lm2#L18232):**
 
 ```lm2
 number.real\libtomfloat\mpf_sin(input_a input_b)
@@ -2380,7 +2380,7 @@ using sin x == \sum_{n=0}^{\infty} ((-1)^n/(2n+1)!) * x^(2n+1)
 
 **C implementation:** [mpf_sin.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sin.c&lang=en#line-16)
 
-Source: [mpf_sin.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sin.c&lang=en#line-15) · [tomfloat.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-95) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_sin.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sin.c&lang=en#line-15) · [tomfloat.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-95) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -2405,7 +2405,7 @@ int mpf_sqr ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_sqr`](../number.lm2#L18240):**
+**Call shape [`mpf_sqr`](../number.lm2#L18239):**
 
 ```lm2
 number.real\libtomfloat\mpf_sqr(input_a input_b)
@@ -2430,7 +2430,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_sqr.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqr.c&lang=en#line-15)
 
-Source: [mpf_sqr.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqr.c&lang=en#line-1) · [tomfloat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-73) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_sqr.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqr.c&lang=en#line-1) · [tomfloat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-73) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -2455,7 +2455,7 @@ int mpf_sqrt ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_sqrt`](../number.lm2#L18247):**
+**Call shape [`mpf_sqrt`](../number.lm2#L18246):**
 
 ```lm2
 number.real\libtomfloat\mpf_sqrt(input_a input_b)
@@ -2470,7 +2470,7 @@ compute using sqrt(x) = y_{n+1} = 0.5 * (y_{n} + x/y_{n})
 
 **C implementation:** [mpf_sqrt.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqrt.c&lang=en#line-16)
 
-Source: [mpf_sqrt.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqrt.c&lang=en#line-15) · [tomfloat.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-91) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_sqrt.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqrt.c&lang=en#line-15) · [tomfloat.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-91) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
@@ -2496,7 +2496,7 @@ int mpf_sub ( mp_float * a , mp_float * b , mp_float * c )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_sub`](../number.lm2#L18308):**
+**Call shape [`mpf_sub`](../number.lm2#L18307):**
 
 ```lm2
 number.real\libtomfloat\mpf_sub(input_a input_b input_c)
@@ -2521,7 +2521,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_sub.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub.c&lang=en#line-15)
 
-Source: [mpf_sub.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub.c&lang=en#line-1) · [tomfloat.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-70) · [LMX adapter: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
+Source: [mpf_sub.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub.c&lang=en#line-1) · [tomfloat.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-70) · [LMX adapter: number.lm2:18267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18267)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -2547,7 +2547,7 @@ int mpf_sub_d ( mp_float * a , long b , mp_float * c )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_sub_d`](../number.lm2#L18020):**
+**Call shape [`mpf_sub_d`](../number.lm2#L18019):**
 
 ```lm2
 number.real\libtomfloat\mpf_sub_d(input_a input_b input_c)
@@ -2572,7 +2572,7 @@ Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **C implementation:** [mpf_sub_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub_d.c&lang=en#line-15)
 
-Source: [mpf_sub_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub_d.c&lang=en#line-1) · [tomfloat.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-76) · [LMX adapter: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17986)
+Source: [mpf_sub_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub_d.c&lang=en#line-1) · [tomfloat.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-76) · [LMX adapter: number.lm2:17985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17985)
 
 [Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
@@ -2597,7 +2597,7 @@ int mpf_tan ( mp_float * a , mp_float * b )
 
 **Native result:** `int`.
 
-**Call shape [`mpf_tan`](../number.lm2#L18254):**
+**Call shape [`mpf_tan`](../number.lm2#L18253):**
 
 ```lm2
 number.real\libtomfloat\mpf_tan(input_a input_b)
@@ -2612,7 +2612,7 @@ tan = sin/cos, prolly fix this up later
 
 **C implementation:** [mpf_tan.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_tan.c&lang=en#line-16)
 
-Source: [mpf_tan.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_tan.c&lang=en#line-15) · [tomfloat.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-96) · [LMX adapter: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+Source: [mpf_tan.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_tan.c&lang=en#line-15) · [tomfloat.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-96) · [LMX adapter: number.lm2:18127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18127)
 
 [Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 

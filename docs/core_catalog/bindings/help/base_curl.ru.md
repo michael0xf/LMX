@@ -100,7 +100,7 @@ CURL_EXTERN void curl_easy_cleanup ( CURL * curl )
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_cleanup`](../net.lm2#L3104):**
+**Форма вызова [`curl_easy_cleanup`](../net.lm2#L3103):**
 
 ```lm2
 net.curl\curl_easy_cleanup(input_curl)
@@ -122,7 +122,7 @@ Cleanup освобождает handle. Полученные application data и�
 
 **Реализация C:** [easy.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-883)
 
-Источник: [easy.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-879) · [easy.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-44) · [LMX adapter: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3099) · [http-post.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-59)
+Источник: [easy.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-879) · [easy.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-44) · [LMX adapter: net.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3098) · [http-post.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-59)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -146,7 +146,7 @@ CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )
 
 **Нативный результат:** `CURL *`.
 
-**Форма вызова [`curl_easy_duphandle`](../net.lm2#L3069):**
+**Форма вызова [`curl_easy_duphandle`](../net.lm2#L3068):**
 
 ```lm2
 net.curl\curl_easy_duphandle(input_curl)
@@ -166,7 +166,7 @@ curl_easy_duphandle() — это внешний интерфейс, позвол
 
 **Реализация C:** [easy.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1002)
 
-Источник: [easy.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-997) · [easy.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-61) · [LMX adapter: net.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3063) · [easy.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-73) · [LMX adapter: net.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3063)
+Источник: [easy.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-997) · [easy.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-61) · [LMX adapter: net.lm2:3062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3062) · [easy.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-73) · [LMX adapter: net.lm2:3062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3062)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -192,7 +192,7 @@ CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int le
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_easy_escape`](../net.lm2#L2570):**
+**Форма вызова [`curl_easy_escape`](../net.lm2#L2569):**
 
 ```lm2
 net.curl\curl_easy_escape(input_curl input_string input_length)
@@ -212,7 +212,7 @@ net.curl\curl_easy_escape(input_curl input_string input_length)
 
 **Реализация C:** [escape.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-156)
 
-Источник: [escape.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-153) · [curl.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2719) · [LMX adapter: net.lm2:2560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2560) · [curl.h:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2728) · [LMX adapter: net.lm2:2560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2560)
+Источник: [escape.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-153) · [curl.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2719) · [LMX adapter: net.lm2:2559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2559) · [curl.h:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2728) · [LMX adapter: net.lm2:2559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2559)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -297,7 +297,7 @@ CURL_EXTERN CURLcode curl_easy_getinfo ( CURL * curl , CURLINFO info , ... )
 curl_easy_getinfo(easy, CURLINFO_ACTIVESOCKET, socket);
 ```
 
-**Форма вызова [`curl_easy_getinfo_activesocket`](../typed/curl.lm2#L425):**
+**Форма вызова [`curl_easy_getinfo_activesocket`](../typed/net.lm2#L501):**
 
 ```lm2
 net.curl\curl_easy_getinfo_activesocket(input_easy input_socket)
@@ -311,7 +311,7 @@ net.curl\curl_easy_getinfo_activesocket(input_easy input_socket)
 ```lm2
 socket :net.curl\curl_socket_t
 status :net.curl\CURLcode net.curl\curl_easy_getinfo_activesocket(easy, @socket)
-connected :int (status = 0 && socket != CurlNative\CURL_SOCKET_BAD())
+connected :int (status = 0 && socket != base_curl.CURL_SOCKET_BAD())
 ```
 
 Даже при успешном запросе libcurl может вернуть `CURL_SOCKET_BAD`. Тогда у цикла событий нет сокета для наблюдения.
@@ -339,7 +339,7 @@ connected :int (status = 0 && socket != CurlNative\CURL_SOCKET_BAD())
 curl_easy_getinfo(easy, CURLINFO_CERTINFO, certificates);
 ```
 
-**Форма вызова [`curl_easy_getinfo_certinfo`](../typed/curl.lm2#L401):**
+**Форма вызова [`curl_easy_getinfo_certinfo`](../typed/net.lm2#L477):**
 
 ```lm2
 net.curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
@@ -381,7 +381,7 @@ readable :int (status = 0 && chain != 0)
 curl_easy_getinfo(easy, CURLINFO_COOKIELIST, cookies);
 ```
 
-**Форма вызова [`curl_easy_getinfo_cookielist`](../typed/curl.lm2#L417):**
+**Форма вызова [`curl_easy_getinfo_cookielist`](../typed/net.lm2#L493):**
 
 ```lm2
 net.curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
@@ -425,7 +425,7 @@ if: hasCookies
 curl_easy_getinfo(easy, CURLINFO_EFFECTIVE_URL, url);
 ```
 
-**Форма вызова [`curl_easy_getinfo_effective_url`](../typed/curl.lm2#L457):**
+**Форма вызова [`curl_easy_getinfo_effective_url`](../typed/net.lm2#L533):**
 
 ```lm2
 net.curl\curl_easy_getinfo_effective_url(input_easy input_url)
@@ -467,7 +467,7 @@ canRead :int (status = 0 && finalUrl != 0)
 curl_easy_getinfo(easy, CURLINFO_RESPONSE_CODE, status);
 ```
 
-**Форма вызова [`curl_easy_getinfo_response_code`](../typed/curl.lm2#L449):**
+**Форма вызова [`curl_easy_getinfo_response_code`](../typed/net.lm2#L525):**
 
 ```lm2
 net.curl\curl_easy_getinfo_response_code(input_easy input_status)
@@ -509,7 +509,7 @@ notFound :int (status = 0 && response = 404)
 curl_easy_getinfo(easy, CURLINFO_SIZE_DOWNLOAD_T, bytes);
 ```
 
-**Форма вызова [`curl_easy_getinfo_size_download_t`](../typed/curl.lm2#L409):**
+**Форма вызова [`curl_easy_getinfo_size_download_t`](../typed/net.lm2#L485):**
 
 ```lm2
 net.curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
@@ -551,7 +551,7 @@ completeLength :int (status = 0 && bytes = 4096)
 curl_easy_getinfo(easy, CURLINFO_TLS_SSL_PTR, session);
 ```
 
-**Форма вызова [`curl_easy_getinfo_tls_ssl_ptr`](../typed/curl.lm2#L433):**
+**Форма вызова [`curl_easy_getinfo_tls_ssl_ptr`](../typed/net.lm2#L509):**
 
 ```lm2
 net.curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
@@ -593,7 +593,7 @@ hasInfo :int (status = 0 && session != 0)
 curl_easy_getinfo(easy, CURLINFO_TOTAL_TIME, seconds);
 ```
 
-**Форма вызова [`curl_easy_getinfo_total_time`](../typed/curl.lm2#L441):**
+**Форма вызова [`curl_easy_getinfo_total_time`](../typed/net.lm2#L517):**
 
 ```lm2
 net.curl\curl_easy_getinfo_total_time(input_easy input_seconds)
@@ -661,7 +661,7 @@ printf("All server headers:\n");
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_header`](../net.lm2#L2610):**
+**Форма вызова [`curl_easy_header`](../net.lm2#L2609):**
 
 ```lm2
 net.curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
@@ -669,7 +669,7 @@ net.curl\curl_easy_header(input_curl input_name input_nameindex input_origin inp
 
 **Реализация C — варианты исходников:** [headers.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-56) · [headers.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-485)
 
-Источник: [headers.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-55) · [header.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=ru#line-58) · [LMX adapter: net.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2592) · [headerapi.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=ru#line-65)
+Источник: [headers.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-55) · [header.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=ru#line-58) · [LMX adapter: net.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2591) · [headerapi.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=ru#line-65)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -711,7 +711,7 @@ if(curl) {
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_init`](../net.lm2#L3004):**
+**Форма вызова [`curl_easy_init`](../net.lm2#L3003):**
 
 ```lm2
 net.curl\curl_easy_init()
@@ -731,7 +731,7 @@ transfer := net.curl\curl_easy_init()
 
 **Реализация C:** [easy.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-368)
 
-Источник: [easy.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-364) · [easy.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-41) · [LMX adapter: net.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2997) · [http-post.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-43)
+Источник: [easy.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-364) · [easy.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-41) · [LMX adapter: net.lm2:2996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2996) · [http-post.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-43)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -778,7 +778,7 @@ curl_easy_cleanup(curl);
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_nextheader`](../net.lm2#L2747):**
+**Форма вызова [`curl_easy_nextheader`](../net.lm2#L2746):**
 
 ```lm2
 net.curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
@@ -786,7 +786,7 @@ net.curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
 
 **Реализация C — варианты исходников:** [headers.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-218) · [headers.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-501)
 
-Источник: [headers.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-217) · [header.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=ru#line-65) · [LMX adapter: net.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2734) · [headerapi.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=ru#line-74)
+Источник: [headers.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-217) · [header.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=ru#line-65) · [LMX adapter: net.lm2:2733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2733) · [headerapi.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=ru#line-74)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -808,7 +808,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption i
 
 **Нативный результат:** `const struct curl_easyoption *`.
 
-**Форма вызова [`curl_easy_option_by_id`](../net.lm2#L2104):**
+**Форма вызова [`curl_easy_option_by_id`](../net.lm2#L2103):**
 
 ```lm2
 net.curl\curl_easy_option_by_id(input_id)
@@ -816,7 +816,7 @@ net.curl\curl_easy_option_by_id(input_id)
 
 **Реализация C — варианты исходников:** [easygetopt.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-59) · [easygetopt.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-85)
 
-Источник: [options.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-62) · [LMX adapter: net.lm2:2099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2099)
+Источник: [options.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-62) · [LMX adapter: net.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2098)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -838,7 +838,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char
 
 **Нативный результат:** `const struct curl_easyoption *`.
 
-**Форма вызова [`curl_easy_option_by_name`](../net.lm2#L2145):**
+**Форма вызова [`curl_easy_option_by_name`](../net.lm2#L2144):**
 
 ```lm2
 net.curl\curl_easy_option_by_name(input_name)
@@ -846,7 +846,7 @@ net.curl\curl_easy_option_by_name(input_name)
 
 **Реализация C — варианты исходников:** [easygetopt.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-53) · [easygetopt.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-79)
 
-Источник: [options.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-59) · [LMX adapter: net.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2140)
+Источник: [options.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-59) · [LMX adapter: net.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2139)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -870,7 +870,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct 
 
 **Нативный результат:** `const struct curl_easyoption *`.
 
-**Форма вызова [`curl_easy_option_next`](../net.lm2#L3196):**
+**Форма вызова [`curl_easy_option_next`](../net.lm2#L3195):**
 
 ```lm2
 net.curl\curl_easy_option_next(input_prev)
@@ -878,7 +878,7 @@ net.curl\curl_easy_option_next(input_prev)
 
 **Реализация C — варианты исходников:** [easygetopt.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-65) · [easygetopt.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-91)
 
-Источник: [easygetopt.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-64) · [options.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-65) · [LMX adapter: net.lm2:3190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3190)
+Источник: [easygetopt.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-64) · [options.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-65) · [LMX adapter: net.lm2:3189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3189)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -903,7 +903,7 @@ CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_pause`](../net.lm2#L2661):**
+**Форма вызова [`curl_easy_pause`](../net.lm2#L2660):**
 
 ```lm2
 net.curl\curl_easy_pause(input_curl input_action)
@@ -928,7 +928,7 @@ curl_easy_pause() позволяет приложению приостанавл
 
 **Реализация C:** [easy.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1194)
 
-Источник: [easy.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1181) · [curl.h:3273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3273) · [LMX adapter: net.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2653) · [curl.h:3282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3282) · [LMX adapter: net.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2653)
+Источник: [easy.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1181) · [curl.h:3273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3273) · [LMX adapter: net.lm2:2652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2652) · [curl.h:3282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3282) · [LMX adapter: net.lm2:2652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2652)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -972,7 +972,7 @@ curl_easy_cleanup(curl);
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_perform`](../net.lm2#L3079):**
+**Форма вызова [`curl_easy_perform`](../net.lm2#L3078):**
 
 ```lm2
 net.curl\curl_easy_perform(input_curl)
@@ -993,7 +993,7 @@ net.curl\curl_easy_perform(transfer)
 
 **Реализация C:** [easy.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-849)
 
-Источник: [easy.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-845) · [easy.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-43) · [LMX adapter: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3073) · [http-post.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-52)
+Источник: [easy.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-845) · [easy.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-43) · [LMX adapter: net.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3072) · [http-post.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-52)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -1020,7 +1020,7 @@ CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t bufle
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_recv`](../net.lm2#L2678):**
+**Форма вызова [`curl_easy_recv`](../net.lm2#L2677):**
 
 ```lm2
 net.curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
@@ -1037,7 +1037,7 @@ net.curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
 
 **Реализация C:** [easy.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1300)
 
-Источник: [easy.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-88) · [LMX adapter: net.lm2:2666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2666) · [easy.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-96) · [LMX adapter: net.lm2:2666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2666)
+Источник: [easy.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-88) · [LMX adapter: net.lm2:2665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2665) · [easy.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-96) · [LMX adapter: net.lm2:2665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2665)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -1059,7 +1059,7 @@ CURL_EXTERN void curl_easy_reset ( CURL * curl )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`curl_easy_reset`](../net.lm2#L3110):**
+**Форма вызова [`curl_easy_reset`](../net.lm2#L3109):**
 
 ```lm2
 net.curl\curl_easy_reset(input_curl)
@@ -1080,7 +1080,7 @@ curl_easy_reset() — это внешний интерфейс, который �
 
 **Реализация C:** [easy.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1142)
 
-Источник: [easy.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1138) · [easy.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-75) · [LMX adapter: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3099) · [easy.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-86) · [LMX adapter: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3099)
+Источник: [easy.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1138) · [easy.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-75) · [LMX adapter: net.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3098) · [easy.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-86) · [LMX adapter: net.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3098)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -1107,7 +1107,7 @@ CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_send`](../net.lm2#L2627):**
+**Форма вызова [`curl_easy_send`](../net.lm2#L2626):**
 
 ```lm2
 net.curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
@@ -1126,7 +1126,7 @@ net.curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
 
 **Реализация C:** [easy.c:1371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1371)
 
-Источник: [easy.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1367) · [easy.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-99) · [LMX adapter: net.lm2:2615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2615) · [easy.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-107) · [LMX adapter: net.lm2:2615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2615)
+Источник: [easy.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1367) · [easy.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-99) · [LMX adapter: net.lm2:2614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2614) · [easy.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-107) · [LMX adapter: net.lm2:2614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2614)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -1199,7 +1199,7 @@ if(curl) {
 curl_easy_setopt(easy, CURLOPT_CHUNK_BGN_FUNCTION, onBegin);
 ```
 
-**Форма вызова [`curl_easy_setopt_chunk_bgn_function`](../typed/curl.lm2#L489):**
+**Форма вызова [`curl_easy_setopt_chunk_bgn_function`](../typed/net.lm2#L565):**
 
 ```lm2
 net.curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
@@ -1240,7 +1240,7 @@ filterReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_CHUNK_END_FUNCTION, onEnd);
 ```
 
-**Форма вызова [`curl_easy_setopt_chunk_end_function`](../typed/curl.lm2#L497):**
+**Форма вызова [`curl_easy_setopt_chunk_end_function`](../typed/net.lm2#L573):**
 
 ```lm2
 net.curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
@@ -1281,7 +1281,7 @@ finishReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_CLOSESOCKETFUNCTION, closeSocket);
 ```
 
-**Форма вызова [`curl_easy_setopt_closesocketfunction`](../typed/curl.lm2#L505):**
+**Форма вызова [`curl_easy_setopt_closesocketfunction`](../typed/net.lm2#L581):**
 
 ```lm2
 net.curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
@@ -1322,7 +1322,7 @@ closeReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_CONV_FROM_NETWORK_FUNCTION, convert);
 ```
 
-**Форма вызова [`curl_easy_setopt_conv_from_network_function`](../typed/curl.lm2#L513):**
+**Форма вызова [`curl_easy_setopt_conv_from_network_function`](../typed/net.lm2#L589):**
 
 ```lm2
 net.curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
@@ -1335,7 +1335,7 @@ net.curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
 
 ```lm2
 status :net.curl\CURLcode net.curl\curl_easy_setopt_conv_from_network_function(easy convert)
-unsupported :int (status = CurlNative\CURLE_UNKNOWN_OPTION())
+unsupported :int (status = base_curl.CURLE_UNKNOWN_OPTION())
 ```
 
 Здесь библиотека возвращает `CURLE_UNKNOWN_OPTION`. Поэтому приложение должно само преобразовать полученные байты.
@@ -1363,7 +1363,7 @@ unsupported :int (status = CurlNative\CURLE_UNKNOWN_OPTION())
 curl_easy_setopt(easy, CURLOPT_CURLU, address);
 ```
 
-**Форма вызова [`curl_easy_setopt_curlu`](../typed/curl.lm2#L560):**
+**Форма вызова [`curl_easy_setopt_curlu`](../typed/net.lm2#L636):**
 
 ```lm2
 net.curl\curl_easy_setopt_curlu(input_easy input_address)
@@ -1404,7 +1404,7 @@ targetSet :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_DEBUGFUNCTION, onDebug);
 ```
 
-**Форма вызова [`curl_easy_setopt_debugfunction`](../typed/curl.lm2#L568):**
+**Форма вызова [`curl_easy_setopt_debugfunction`](../typed/net.lm2#L644):**
 
 ```lm2
 net.curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
@@ -1445,7 +1445,7 @@ traceReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_ERRORBUFFER, buffer);
 ```
 
-**Форма вызова [`curl_easy_setopt_errorbuffer`](../typed/curl.lm2#L576):**
+**Форма вызова [`curl_easy_setopt_errorbuffer`](../typed/net.lm2#L652):**
 
 ```lm2
 net.curl\curl_easy_setopt_errorbuffer(input_easy input_buffer)
@@ -1487,7 +1487,7 @@ attached :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_FNMATCH_FUNCTION, match);
 ```
 
-**Форма вызова [`curl_easy_setopt_fnmatch_function`](../typed/curl.lm2#L584):**
+**Форма вызова [`curl_easy_setopt_fnmatch_function`](../typed/net.lm2#L660):**
 
 ```lm2
 net.curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
@@ -1528,7 +1528,7 @@ matcherReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_HSTSREADFUNCTION, readEntry);
 ```
 
-**Форма вызова [`curl_easy_setopt_hstsreadfunction`](../typed/curl.lm2#L592):**
+**Форма вызова [`curl_easy_setopt_hstsreadfunction`](../typed/net.lm2#L668):**
 
 ```lm2
 net.curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
@@ -1569,7 +1569,7 @@ readerReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_HSTSWRITEFUNCTION, writeEntry);
 ```
 
-**Форма вызова [`curl_easy_setopt_hstswritefunction`](../typed/curl.lm2#L600):**
+**Форма вызова [`curl_easy_setopt_hstswritefunction`](../typed/net.lm2#L676):**
 
 ```lm2
 net.curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
@@ -1610,7 +1610,7 @@ writerReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_HTTPHEADER, headers);
 ```
 
-**Форма вызова [`curl_easy_setopt_httpheader`](../typed/curl.lm2#L552):**
+**Форма вызова [`curl_easy_setopt_httpheader`](../typed/net.lm2#L628):**
 
 ```lm2
 net.curl\curl_easy_setopt_httpheader(input_easy input_headers)
@@ -1651,7 +1651,7 @@ attached :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_HTTPPOST, form);
 ```
 
-**Форма вызова [`curl_easy_setopt_httppost`](../typed/curl.lm2#L528):**
+**Форма вызова [`curl_easy_setopt_httppost`](../typed/net.lm2#L604):**
 
 ```lm2
 net.curl\curl_easy_setopt_httppost(input_easy input_form)
@@ -1692,7 +1692,7 @@ attached :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_INFILESIZE_LARGE, bytes);
 ```
 
-**Форма вызова [`curl_easy_setopt_infilesize_large`](../typed/curl.lm2#L544):**
+**Форма вызова [`curl_easy_setopt_infilesize_large`](../typed/net.lm2#L620):**
 
 ```lm2
 net.curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
@@ -1734,7 +1734,7 @@ sizeSet :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_INTERLEAVEFUNCTION, receiveFrame);
 ```
 
-**Форма вызова [`curl_easy_setopt_interleavefunction`](../typed/curl.lm2#L608):**
+**Форма вызова [`curl_easy_setopt_interleavefunction`](../typed/net.lm2#L684):**
 
 ```lm2
 net.curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
@@ -1775,7 +1775,7 @@ receiverReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_IOCTLFUNCTION, onControl);
 ```
 
-**Форма вызова [`curl_easy_setopt_ioctlfunction`](../typed/curl.lm2#L616):**
+**Форма вызова [`curl_easy_setopt_ioctlfunction`](../typed/net.lm2#L692):**
 
 ```lm2
 net.curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
@@ -1816,7 +1816,7 @@ controlReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_MIMEPOST, form);
 ```
 
-**Форма вызова [`curl_easy_setopt_mimepost`](../typed/curl.lm2#L536):**
+**Форма вызова [`curl_easy_setopt_mimepost`](../typed/net.lm2#L612):**
 
 ```lm2
 net.curl\curl_easy_setopt_mimepost(input_easy input_form)
@@ -1857,7 +1857,7 @@ attached :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_OPENSOCKETFUNCTION, openSocket);
 ```
 
-**Форма вызова [`curl_easy_setopt_opensocketfunction`](../typed/curl.lm2#L632):**
+**Форма вызова [`curl_easy_setopt_opensocketfunction`](../typed/net.lm2#L708):**
 
 ```lm2
 net.curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
@@ -1898,7 +1898,7 @@ openerReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_POSTFIELDS, body);
 ```
 
-**Форма вызова [`curl_easy_setopt_postfields`](../typed/curl.lm2#L640):**
+**Форма вызова [`curl_easy_setopt_postfields`](../typed/net.lm2#L716):**
 
 ```lm2
 net.curl\curl_easy_setopt_postfields(input_easy input_body)
@@ -1939,7 +1939,7 @@ bodySet :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_PREREQFUNCTION, beforeRequest);
 ```
 
-**Форма вызова [`curl_easy_setopt_prereqfunction`](../typed/curl.lm2#L648):**
+**Форма вызова [`curl_easy_setopt_prereqfunction`](../typed/net.lm2#L724):**
 
 ```lm2
 net.curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
@@ -1980,7 +1980,7 @@ checkReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_PROGRESSFUNCTION, onProgress);
 ```
 
-**Форма вызова [`curl_easy_setopt_progressfunction`](../typed/curl.lm2#L656):**
+**Форма вызова [`curl_easy_setopt_progressfunction`](../typed/net.lm2#L732):**
 
 ```lm2
 net.curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
@@ -2021,7 +2021,7 @@ progressReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_READFUNCTION, readBody);
 ```
 
-**Форма вызова [`curl_easy_setopt_readfunction`](../typed/curl.lm2#L664):**
+**Форма вызова [`curl_easy_setopt_readfunction`](../typed/net.lm2#L740):**
 
 ```lm2
 net.curl\curl_easy_setopt_readfunction(input_easy input_readBody)
@@ -2062,7 +2062,7 @@ readerReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_RESOLVER_START_FUNCTION, beforeResolve);
 ```
 
-**Форма вызова [`curl_easy_setopt_resolver_start_function`](../typed/curl.lm2#L672):**
+**Форма вызова [`curl_easy_setopt_resolver_start_function`](../typed/net.lm2#L748):**
 
 ```lm2
 net.curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve)
@@ -2103,7 +2103,7 @@ clockReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_SEEKFUNCTION, seek);
 ```
 
-**Форма вызова [`curl_easy_setopt_seekfunction`](../typed/curl.lm2#L680):**
+**Форма вызова [`curl_easy_setopt_seekfunction`](../typed/net.lm2#L756):**
 
 ```lm2
 net.curl\curl_easy_setopt_seekfunction(input_easy input_seek)
@@ -2144,7 +2144,7 @@ seekReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_SHARE, share);
 ```
 
-**Форма вызова [`curl_easy_setopt_share`](../typed/curl.lm2#L465):**
+**Форма вызова [`curl_easy_setopt_share`](../typed/net.lm2#L541):**
 
 ```lm2
 net.curl\curl_easy_setopt_share(input_easy input_share)
@@ -2185,7 +2185,7 @@ sharedDns :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_SOCKOPTFUNCTION, configureSocket);
 ```
 
-**Форма вызова [`curl_easy_setopt_sockoptfunction`](../typed/curl.lm2#L688):**
+**Форма вызова [`curl_easy_setopt_sockoptfunction`](../typed/net.lm2#L764):**
 
 ```lm2
 net.curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
@@ -2226,7 +2226,7 @@ setupReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_SSH_HOSTKEYFUNCTION, checkHostKey);
 ```
 
-**Форма вызова [`curl_easy_setopt_ssh_hostkeyfunction`](../typed/curl.lm2#L696):**
+**Форма вызова [`curl_easy_setopt_ssh_hostkeyfunction`](../typed/net.lm2#L772):**
 
 ```lm2
 net.curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
@@ -2267,7 +2267,7 @@ checkReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_SSH_KEYFUNCTION, compareKeys);
 ```
 
-**Форма вызова [`curl_easy_setopt_ssh_keyfunction`](../typed/curl.lm2#L704):**
+**Форма вызова [`curl_easy_setopt_ssh_keyfunction`](../typed/net.lm2#L780):**
 
 ```lm2
 net.curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
@@ -2308,7 +2308,7 @@ comparisonReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_SSL_CTX_FUNCTION, configureTls);
 ```
 
-**Форма вызова [`curl_easy_setopt_ssl_ctx_function`](../typed/curl.lm2#L712):**
+**Форма вызова [`curl_easy_setopt_ssl_ctx_function`](../typed/net.lm2#L788):**
 
 ```lm2
 net.curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
@@ -2349,7 +2349,7 @@ setupReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_STDERR, stream);
 ```
 
-**Форма вызова [`curl_easy_setopt_stderr`](../typed/curl.lm2#L473):**
+**Форма вызова [`curl_easy_setopt_stderr`](../typed/net.lm2#L549):**
 
 ```lm2
 net.curl\curl_easy_setopt_stderr(input_easy input_stream)
@@ -2390,7 +2390,7 @@ logSelected :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_STREAM_DEPENDS, parentTransfer);
 ```
 
-**Форма вызова [`curl_easy_setopt_stream_depends`](../typed/curl.lm2#L520):**
+**Форма вызова [`curl_easy_setopt_stream_depends`](../typed/net.lm2#L596):**
 
 ```lm2
 net.curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
@@ -2431,7 +2431,7 @@ accepted :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_TIMEOUT_MS, milliseconds);
 ```
 
-**Форма вызова [`curl_easy_setopt_timeout_ms`](../typed/curl.lm2#L624):**
+**Форма вызова [`curl_easy_setopt_timeout_ms`](../typed/net.lm2#L700):**
 
 ```lm2
 net.curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
@@ -2473,7 +2473,7 @@ configured :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_TRAILERFUNCTION, appendHeaders);
 ```
 
-**Форма вызова [`curl_easy_setopt_trailerfunction`](../typed/curl.lm2#L728):**
+**Форма вызова [`curl_easy_setopt_trailerfunction`](../typed/net.lm2#L804):**
 
 ```lm2
 net.curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
@@ -2514,7 +2514,7 @@ trailerReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_URL, url);
 ```
 
-**Форма вызова [`curl_easy_setopt_url`](../typed/curl.lm2#L720):**
+**Форма вызова [`curl_easy_setopt_url`](../typed/net.lm2#L796):**
 
 ```lm2
 net.curl\curl_easy_setopt_url(input_easy input_url)
@@ -2556,7 +2556,7 @@ if: status = 0
 curl_easy_setopt(easy, CURLOPT_WRITEDATA, context);
 ```
 
-**Форма вызова [`curl_easy_setopt_writedata`](../typed/curl.lm2#L481):**
+**Форма вызова [`curl_easy_setopt_writedata`](../typed/net.lm2#L557):**
 
 ```lm2
 net.curl\curl_easy_setopt_writedata(input_easy input_context)
@@ -2597,7 +2597,7 @@ status :net.curl\CURLcode net.curl\curl_easy_setopt_writedata(easy, @received)
 curl_easy_setopt(easy, CURLOPT_WRITEFUNCTION, receiveBody);
 ```
 
-**Форма вызова [`curl_easy_setopt_writefunction`](../typed/curl.lm2#L736):**
+**Форма вызова [`curl_easy_setopt_writefunction`](../typed/net.lm2#L812):**
 
 ```lm2
 net.curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
@@ -2638,7 +2638,7 @@ receiverReady :int (status = 0)
 curl_easy_setopt(easy, CURLOPT_XFERINFOFUNCTION, onProgress);
 ```
 
-**Форма вызова [`curl_easy_setopt_xferinfofunction`](../typed/curl.lm2#L744):**
+**Форма вызова [`curl_easy_setopt_xferinfofunction`](../typed/net.lm2#L820):**
 
 ```lm2
 net.curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
@@ -2682,7 +2682,7 @@ CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb *
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_ssls_export`](../net.lm2#L2714):**
+**Форма вызова [`curl_easy_ssls_export`](../net.lm2#L2713):**
 
 ```lm2
 net.curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
@@ -2699,7 +2699,7 @@ function curl_easy_ssls_export перебирает все сеансы SSL, х�
 
 **Реализация C:** [easy.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1437)
 
-Источник: [curl.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3322) · [LMX adapter: net.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2703) · [curl.h:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3332) · [LMX adapter: net.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2703)
+Источник: [curl.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3322) · [LMX adapter: net.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2702) · [curl.h:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3332) · [LMX adapter: net.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2702)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -2728,7 +2728,7 @@ CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_ssls_import`](../net.lm2#L2555):**
+**Форма вызова [`curl_easy_ssls_import`](../net.lm2#L2554):**
 
 ```lm2
 net.curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
@@ -2745,7 +2745,7 @@ function curl_easy_ssls_import добавляет ранее экспортир�
 
 **Реализация C:** [easy.c:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1409)
 
-Источник: [curl.h:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3293) · [LMX adapter: net.lm2:2539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2539) · [curl.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3301) · [LMX adapter: net.lm2:2539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2539)
+Источник: [curl.h:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3293) · [LMX adapter: net.lm2:2538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2538) · [curl.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3301) · [LMX adapter: net.lm2:2538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2538)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -2789,7 +2789,7 @@ CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_strerror`](../net.lm2#L2094):**
+**Форма вызова [`curl_easy_strerror`](../net.lm2#L2093):**
 
 ```lm2
 net.curl\curl_easy_strerror(input_error)
@@ -2818,7 +2818,7 @@ function curl_easy_strerror можно использовать для прео�
 
 **Реализация C:** [strerror.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-34)
 
-Источник: [curl.h:3251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3251) · [LMX adapter: net.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2088) · [curl.h:3260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3260) · [LMX adapter: net.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2088) · [http-post.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-56)
+Источник: [curl.h:3251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3251) · [LMX adapter: net.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2087) · [curl.h:3260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3260) · [LMX adapter: net.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2087) · [http-post.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-56)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -2845,7 +2845,7 @@ CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int 
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_easy_unescape`](../net.lm2#L2587):**
+**Форма вызова [`curl_easy_unescape`](../net.lm2#L2586):**
 
 ```lm2
 net.curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
@@ -2868,7 +2868,7 @@ net.curl\curl_easy_unescape(input_curl input_string input_inlength input_outleng
 
 **Реализация C:** [escape.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-312)
 
-Источник: [escape.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-305) · [curl.h:2736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2736) · [LMX adapter: net.lm2:2575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2575) · [curl.h:2747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2747) · [LMX adapter: net.lm2:2575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2575)
+Источник: [escape.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-305) · [curl.h:2736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2736) · [LMX adapter: net.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2574) · [curl.h:2747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2747) · [LMX adapter: net.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2574)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -2892,7 +2892,7 @@ CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_upkeep`](../net.lm2#L3085):**
+**Форма вызова [`curl_easy_upkeep`](../net.lm2#L3084):**
 
 ```lm2
 net.curl\curl_easy_upkeep(input_curl)
@@ -2911,7 +2911,7 @@ net.curl\curl_easy_upkeep(input_curl)
 
 **Реализация C:** [easy.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1396)
 
-Источник: [easy.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1393) · [easy.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-110) · [LMX adapter: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3073) · [easy.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-117) · [LMX adapter: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3073)
+Источник: [easy.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1393) · [easy.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-110) · [LMX adapter: net.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3072) · [easy.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-117) · [LMX adapter: net.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3072)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -2936,7 +2936,7 @@ CURL_EXTERN char * curl_escape ( const char * string , int length )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_escape`](../net.lm2#L2216):**
+**Форма вызова [`curl_escape`](../net.lm2#L2215):**
 
 ```lm2
 net.curl\curl_escape(input_string input_length)
@@ -2951,7 +2951,7 @@ net.curl\curl_escape(input_string input_length)
 
 **Реализация C:** [escape.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-36)
 
-Источник: [escape.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-35) · [curl.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2732) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2208) · [curl.h:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2733) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2208)
+Источник: [escape.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-35) · [curl.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2732) · [LMX adapter: net.lm2:2207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2207) · [curl.h:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2733) · [LMX adapter: net.lm2:2207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2207)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3055,7 +3055,7 @@ CURL_EXTERN void curl_free ( void * p )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`curl_free`](../net.lm2#L3058):**
+**Форма вызова [`curl_free`](../net.lm2#L3057):**
 
 ```lm2
 net.curl\curl_free(input_p)
@@ -3087,7 +3087,7 @@ if: releasePending
 
 **Реализация C:** [escape.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-339)
 
-Источник: [escape.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-336) · [curl.h:2756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2756) · [LMX adapter: net.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3053) · [curl.h:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2764) · [LMX adapter: net.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3053)
+Источник: [escape.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-336) · [curl.h:2756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2756) · [LMX adapter: net.lm2:3052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3052) · [curl.h:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2764) · [LMX adapter: net.lm2:3052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3052)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3112,7 +3112,7 @@ CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )
 
 **Нативный результат:** `time_t`.
 
-**Форма вызова [`curl_getdate`](../net.lm2#L2237):**
+**Форма вызова [`curl_getdate`](../net.lm2#L2236):**
 
 ```lm2
 net.curl\curl_getdate(input_p input_unused)
@@ -3129,7 +3129,7 @@ net.curl\curl_getdate(input_p input_unused)
 
 **Реализация C:** [parsedate.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fparsedate.c&lang=ru#line-718)
 
-Источник: [curl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2890) · [LMX adapter: net.lm2:2228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2228) · [curl.h:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2899) · [LMX adapter: net.lm2:2228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2228)
+Источник: [curl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2890) · [LMX adapter: net.lm2:2227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2227) · [curl.h:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2899) · [LMX adapter: net.lm2:2227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2227)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3153,7 +3153,7 @@ CURL_EXTERN char * curl_getenv ( const char * variable )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_getenv`](../net.lm2#L2166):**
+**Форма вызова [`curl_getenv`](../net.lm2#L2165):**
 
 ```lm2
 net.curl\curl_getenv(input_variable)
@@ -3170,7 +3170,7 @@ net.curl\curl_getenv(input_variable)
 
 **Реализация C:** [getenv.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fgetenv.c&lang=ru#line-26)
 
-Источник: [curl.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2700) · [LMX adapter: net.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2160) · [curl.h:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2708) · [LMX adapter: net.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2160)
+Источник: [curl.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2700) · [LMX adapter: net.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2159) · [curl.h:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2708) · [LMX adapter: net.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2159)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3205,7 +3205,7 @@ CURL_EXTERN void curl_global_cleanup ( void )
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_global_cleanup`](../net.lm2#L3048):**
+**Форма вызова [`curl_global_cleanup`](../net.lm2#L3047):**
 
 ```lm2
 net.curl\curl_global_cleanup()
@@ -3224,7 +3224,7 @@ curl_global_cleanup() глобально очищает завиток.
 
 **Реализация C:** [easy.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-289)
 
-Источник: [easy.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-286) · [curl.h:2799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2799) · [LMX adapter: net.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3043) · [curl.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2807) · [LMX adapter: net.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3043) · [http-post.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-61)
+Источник: [easy.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-286) · [curl.h:2799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2799) · [LMX adapter: net.lm2:3042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3042) · [curl.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2807) · [LMX adapter: net.lm2:3042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3042) · [http-post.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-61)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3268,7 +3268,7 @@ CURL_EXTERN CURLcode curl_global_init ( long flags )
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_global_init`](../net.lm2#L2177):**
+**Форма вызова [`curl_global_init`](../net.lm2#L2176):**
 
 ```lm2
 net.curl\curl_global_init(input_flags)
@@ -3289,7 +3289,7 @@ curl_global_init()  глобально инициализирует Curl с уч
 
 **Реализация C:** [easy.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-233)
 
-Источник: [easy.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-229) · [curl.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2766) · [LMX adapter: net.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2171) · [curl.h:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2777) · [LMX adapter: net.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2171) · [http-post.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-38)
+Источник: [easy.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-229) · [curl.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2766) · [LMX adapter: net.lm2:2170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2170) · [curl.h:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2777) · [LMX adapter: net.lm2:2170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2170) · [http-post.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-38)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3318,7 +3318,7 @@ CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m 
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_global_init_mem`](../net.lm2#L2311):**
+**Форма вызова [`curl_global_init_mem`](../net.lm2#L2310):**
 
 ```lm2
 net.curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
@@ -3337,7 +3337,7 @@ curl_global_init_mem() глобально инициализирует Curl, а 
 
 **Реализация C:** [easy.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-249)
 
-Источник: [easy.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-245) · [curl.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2779) · [LMX adapter: net.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2295) · [curl.h:2792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2792) · [LMX adapter: net.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2295)
+Источник: [easy.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-245) · [curl.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2779) · [LMX adapter: net.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2294) · [curl.h:2792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2792) · [LMX adapter: net.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2294)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3363,7 +3363,7 @@ CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * na
 
 **Нативный результат:** `CURLsslset`.
 
-**Форма вызова [`curl_global_sslset`](../net.lm2#L2290):**
+**Форма вызова [`curl_global_sslset`](../net.lm2#L2289):**
 
 ```lm2
 net.curl\curl_global_sslset(input_id input_name input_avail)
@@ -3371,7 +3371,7 @@ net.curl\curl_global_sslset(input_id input_name input_avail)
 
 **Реализация C:** [easy.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-350)
 
-Источник: [easy.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-347) · [curl.h:2867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2867) · [LMX adapter: net.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2280)
+Источник: [easy.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-347) · [curl.h:2867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2867) · [LMX adapter: net.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2279)
 
 [По теме: Как SSH и TLS проверяют identity и защищают обмен](../../../../html/read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
@@ -3395,7 +3395,7 @@ CURL_EXTERN CURLcode curl_global_trace ( const char * config )
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_global_trace`](../net.lm2#L2136):**
+**Форма вызова [`curl_global_trace`](../net.lm2#L2135):**
 
 ```lm2
 net.curl\curl_global_trace(input_config)
@@ -3416,7 +3416,7 @@ curl_global_trace()  глобально инициализирует веден�
 
 **Реализация C:** [easy.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-330)
 
-Источник: [easy.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-327) · [curl.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2809) · [LMX adapter: net.lm2:2130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2130) · [curl.h:2820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2820) · [LMX adapter: net.lm2:2130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2130)
+Источник: [easy.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-327) · [curl.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2809) · [LMX adapter: net.lm2:2129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2129) · [curl.h:2820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2820) · [LMX adapter: net.lm2:2129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2129)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3499,7 +3499,7 @@ CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )
 
 **Нативный результат:** `curl_mimepart *`.
 
-**Форма вызова [`curl_mime_addpart`](../net.lm2#L3207):**
+**Форма вызова [`curl_mime_addpart`](../net.lm2#L3206):**
 
 ```lm2
 net.curl\curl_mime_addpart(input_mime)
@@ -3518,7 +3518,7 @@ net.curl\curl_mime_addpart(input_mime)
 
 **Реализация C — варианты исходников:** [mime.c:1278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1278) · [mime.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2245)
 
-Источник: [mime.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1277) · [curl.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2482) · [LMX adapter: net.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3201) · [curl.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2490) · [LMX adapter: net.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3201)
+Источник: [mime.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1277) · [curl.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2482) · [LMX adapter: net.lm2:3200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3200) · [curl.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2490) · [LMX adapter: net.lm2:3200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3200)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3544,7 +3544,7 @@ CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data ,
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_data`](../net.lm2#L2902):**
+**Форма вызова [`curl_mime_data`](../net.lm2#L2901):**
 
 ```lm2
 net.curl\curl_mime_data(input_part input_data input_datasize)
@@ -3563,7 +3563,7 @@ net.curl\curl_mime_data(input_part input_data input_datasize)
 
 **Реализация C — варианты исходников:** [mime.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1337) · [mime.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2279)
 
-Источник: [mime.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1336) · [curl.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2530) · [LMX adapter: net.lm2:2891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2891) · [curl.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2537) · [LMX adapter: net.lm2:2891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2891)
+Источник: [mime.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1336) · [curl.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2530) · [LMX adapter: net.lm2:2890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2890) · [curl.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2537) · [LMX adapter: net.lm2:2890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2890)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3592,7 +3592,7 @@ CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datas
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_data_cb`](../net.lm2#L2925):**
+**Форма вызова [`curl_mime_data_cb`](../net.lm2#L2924):**
 
 ```lm2
 net.curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
@@ -3611,7 +3611,7 @@ net.curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfu
 
 **Реализация C — варианты исходников:** [mime.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1479) · [mime.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2294)
 
-Источник: [mime.c:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1478) · [curl.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2550) · [LMX adapter: net.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2907) · [curl.h:2557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2557) · [LMX adapter: net.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2907)
+Источник: [mime.c:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1478) · [curl.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2550) · [LMX adapter: net.lm2:2906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2906) · [curl.h:2557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2557) · [LMX adapter: net.lm2:2906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2906)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3636,7 +3636,7 @@ CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * enc
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_encoder`](../net.lm2#L2839):**
+**Форма вызова [`curl_mime_encoder`](../net.lm2#L2838):**
 
 ```lm2
 net.curl\curl_mime_encoder(input_part input_encoding)
@@ -3655,7 +3655,7 @@ net.curl\curl_mime_encoder(input_part input_encoding)
 
 **Реализация C — варианты исходников:** [mime.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1438) · [mime.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2272)
 
-Источник: [mime.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1437) · [curl.h:2520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2520) · [LMX adapter: net.lm2:2830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2830) · [curl.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2527) · [LMX adapter: net.lm2:2830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2830)
+Источник: [mime.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1437) · [curl.h:2520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2520) · [LMX adapter: net.lm2:2829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2829) · [curl.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2527) · [LMX adapter: net.lm2:2829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2829)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3680,7 +3680,7 @@ CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * fi
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_filedata`](../net.lm2#L2852):**
+**Форма вызова [`curl_mime_filedata`](../net.lm2#L2851):**
 
 ```lm2
 net.curl\curl_mime_filedata(input_part input_filename)
@@ -3699,7 +3699,7 @@ net.curl\curl_mime_filedata(input_part input_filename)
 
 **Реализация C — варианты исходников:** [mime.c:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1364) · [mime.c:2287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2287)
 
-Источник: [mime.c:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1363) · [curl.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2540) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2843) · [curl.h:2547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2547) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2843)
+Источник: [mime.c:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1363) · [curl.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2540) · [LMX adapter: net.lm2:2842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2842) · [curl.h:2547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2547) · [LMX adapter: net.lm2:2842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2842)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3724,7 +3724,7 @@ CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * fi
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_filename`](../net.lm2#L2860):**
+**Форма вызова [`curl_mime_filename`](../net.lm2#L2859):**
 
 ```lm2
 net.curl\curl_mime_filename(input_part input_filename)
@@ -3759,7 +3759,7 @@ ReadCurlMimeFilename:
 
 **Реализация C — варианты исходников:** [mime.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1320) · [mime.c:2258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2258)
 
-Источник: [mime.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1319) · [curl.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2501) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2843) · [curl.h:2508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2508) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2843)
+Источник: [mime.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1319) · [curl.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2501) · [LMX adapter: net.lm2:2842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2842) · [curl.h:2508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2508) · [LMX adapter: net.lm2:2842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2842)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3781,7 +3781,7 @@ CURL_EXTERN void curl_mime_free ( curl_mime * mime )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`curl_mime_free`](../net.lm2#L3216):**
+**Форма вызова [`curl_mime_free`](../net.lm2#L3215):**
 
 ```lm2
 net.curl\curl_mime_free(input_mime)
@@ -3800,7 +3800,7 @@ net.curl\curl_mime_free(input_mime)
 
 **Реализация C — варианты исходников:** [mime.c:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1094) · [mime.c:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2240)
 
-Источник: [mime.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1093) · [curl.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2473) · [LMX adapter: net.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3211) · [curl.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2480) · [LMX adapter: net.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3211)
+Источник: [mime.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1093) · [curl.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2473) · [LMX adapter: net.lm2:3210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3210) · [curl.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2480) · [LMX adapter: net.lm2:3210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3210)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3826,7 +3826,7 @@ CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slis
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_headers`](../net.lm2#L2955):**
+**Форма вызова [`curl_mime_headers`](../net.lm2#L2954):**
 
 ```lm2
 net.curl\curl_mime_headers(input_part input_headers input_take_ownership)
@@ -3845,7 +3845,7 @@ net.curl\curl_mime_headers(input_part input_headers input_take_ownership)
 
 **Реализация C — варианты исходников:** [mime.c:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1461) · [mime.c:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2316)
 
-Источник: [mime.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1460) · [curl.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2573) · [LMX adapter: net.lm2:2944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2944) · [curl.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2580) · [LMX adapter: net.lm2:2944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2944)
+Источник: [mime.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1460) · [curl.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2573) · [LMX adapter: net.lm2:2943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2943) · [curl.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2580) · [LMX adapter: net.lm2:2943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2943)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3869,7 +3869,7 @@ CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )
 
 **Нативный результат:** `curl_mime *`.
 
-**Форма вызова [`curl_mime_init`](../net.lm2#L3120):**
+**Форма вызова [`curl_mime_init`](../net.lm2#L3119):**
 
 ```lm2
 net.curl\curl_mime_init(input_easy)
@@ -3888,7 +3888,7 @@ Mime не скомпилирован: определите заглушки дл
 
 **Реализация C — варианты исходников:** [mime.c:1246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1246) · [mime.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2234)
 
-Источник: [mime.c:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2233) · [curl.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2463) · [LMX adapter: net.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3114) · [curl.h:2471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2471) · [LMX adapter: net.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3114)
+Источник: [mime.c:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2233) · [curl.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2463) · [LMX adapter: net.lm2:3113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3113) · [curl.h:2471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2471) · [LMX adapter: net.lm2:3113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3113)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3913,7 +3913,7 @@ CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_name`](../net.lm2#L2886):**
+**Форма вызова [`curl_mime_name`](../net.lm2#L2885):**
 
 ```lm2
 net.curl\curl_mime_name(input_part input_name)
@@ -3932,7 +3932,7 @@ net.curl\curl_mime_name(input_part input_name)
 
 **Реализация C — варианты исходников:** [mime.c:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1303) · [mime.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2251)
 
-Источник: [mime.c:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1302) · [curl.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2492) · [LMX adapter: net.lm2:2877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2877) · [curl.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2499) · [LMX adapter: net.lm2:2877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2877)
+Источник: [mime.c:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1302) · [curl.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2492) · [LMX adapter: net.lm2:2876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2876) · [curl.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2499) · [LMX adapter: net.lm2:2876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2876)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3957,7 +3957,7 @@ CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * sub
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_subparts`](../net.lm2#L2939):**
+**Форма вызова [`curl_mime_subparts`](../net.lm2#L2938):**
 
 ```lm2
 net.curl\curl_mime_subparts(input_part input_subparts)
@@ -3974,7 +3974,7 @@ net.curl\curl_mime_subparts(input_part input_subparts)
 
 **Реализация C — варианты исходников:** [mime.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1553) · [mime.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2309)
 
-Источник: [curl.h:2564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2564) · [LMX adapter: net.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2930) · [curl.h:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2571) · [LMX adapter: net.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2930)
+Источник: [curl.h:2564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2564) · [LMX adapter: net.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2929) · [curl.h:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2571) · [LMX adapter: net.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2929)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -3999,7 +3999,7 @@ CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimety
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_type`](../net.lm2#L2873):**
+**Форма вызова [`curl_mime_type`](../net.lm2#L2872):**
 
 ```lm2
 net.curl\curl_mime_type(input_part input_mimetype)
@@ -4018,7 +4018,7 @@ net.curl\curl_mime_type(input_part input_mimetype)
 
 **Реализация C — варианты исходников:** [mime.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1412) · [mime.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2265)
 
-Источник: [mime.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1411) · [curl.h:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2511) · [LMX adapter: net.lm2:2864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2864) · [curl.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2518) · [LMX adapter: net.lm2:2864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2864)
+Источник: [mime.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1411) · [curl.h:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2511) · [LMX adapter: net.lm2:2863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2863) · [curl.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2518) · [LMX adapter: net.lm2:2863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2863)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4153,7 +4153,7 @@ if(multi) {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_add_handle`](../net.lm2#L2373):**
+**Форма вызова [`curl_multi_add_handle`](../net.lm2#L2372):**
 
 ```lm2
 net.curl\curl_multi_add_handle(input_m input_curl)
@@ -4168,7 +4168,7 @@ net.curl\curl_multi_add_handle(input_m input_curl)
 
 **Реализация C:** [multi.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-573)
 
-Источник: [multi.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-128) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2364) · [multi.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-135) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2364) · [multi-single.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-59)
+Источник: [multi.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-128) · [LMX adapter: net.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2363) · [multi.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-135) · [LMX adapter: net.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2363) · [multi-single.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-59)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4194,7 +4194,7 @@ CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , voi
 
 **Результат:** error code CURLM.
 
-**Форма вызова [`curl_multi_assign`](../net.lm2#L2359):**
+**Форма вызова [`curl_multi_assign`](../net.lm2#L2358):**
 
 ```lm2
 net.curl\curl_multi_assign(input_m input_sockfd input_sockp)
@@ -4209,7 +4209,7 @@ net.curl\curl_multi_assign(input_m input_sockfd input_sockp)
 
 **Реализация C:** [multi.c:3835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3835)
 
-Источник: [multi.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-441) · [LMX adapter: net.lm2:2348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2348) · [multi.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-450) · [LMX adapter: net.lm2:2348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2348)
+Источник: [multi.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-441) · [LMX adapter: net.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2347) · [multi.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-450) · [LMX adapter: net.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2347)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4253,7 +4253,7 @@ curl_global_cleanup();
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_cleanup`](../net.lm2#L3132):**
+**Форма вызова [`curl_multi_cleanup`](../net.lm2#L3131):**
 
 ```lm2
 net.curl\curl_multi_cleanup(input_m)
@@ -4268,7 +4268,7 @@ net.curl\curl_multi_cleanup(input_m)
 
 **Реализация C:** [multi.c:2984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-2984)
 
-Источник: [multi.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-219) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3125) · [multi.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-229) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3125) · [multi-single.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-78)
+Источник: [multi.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-219) · [LMX adapter: net.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3124) · [multi.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-229) · [LMX adapter: net.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3124) · [multi-single.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-78)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4296,7 +4296,7 @@ CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_s
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_fdset`](../net.lm2#L2402):**
+**Форма вызова [`curl_multi_fdset`](../net.lm2#L2401):**
 
 ```lm2
 net.curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
@@ -4311,7 +4311,7 @@ net.curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc
 
 **Реализация C:** [multi.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1240)
 
-Источник: [multi.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-148) · [LMX adapter: net.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2386) · [multi.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-157) · [LMX adapter: net.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2386)
+Источник: [multi.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-148) · [LMX adapter: net.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2385) · [multi.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-157) · [LMX adapter: net.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2385)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4335,7 +4335,7 @@ CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
 
 **Результат:** NULL при ошибке; иначе — pointer типа CURL ** на array.
 
-**Форма вызова [`curl_multi_get_handles`](../net.lm2#L3150):**
+**Форма вызова [`curl_multi_get_handles`](../net.lm2#L3149):**
 
 ```lm2
 net.curl\curl_multi_get_handles(input_m)
@@ -4362,7 +4362,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [multi.c:3916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3916)
 
-Источник: [multi.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-453) · [LMX adapter: net.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3143) · [multi.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-463) · [LMX adapter: net.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3143)
+Источник: [multi.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-453) · [LMX adapter: net.lm2:3142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3142) · [multi.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-463) · [LMX adapter: net.lm2:3142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3142)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4388,7 +4388,7 @@ CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , cu
 
 **Результат:** CULRM_OK или ошибка, когда значение невозможно получить.
 
-**Форма вызова [`curl_multi_get_offt`](../net.lm2#L2327):**
+**Форма вызова [`curl_multi_get_offt`](../net.lm2#L2326):**
 
 ```lm2
 net.curl\curl_multi_get_offt(input_m input_info input_pvalue)
@@ -4403,7 +4403,7 @@ net.curl\curl_multi_get_offt(input_m input_info input_pvalue)
 
 **Реализация C:** [multi.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3946)
 
-Источник: [multi.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-485) · [LMX adapter: net.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2316) · [multi.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-492) · [LMX adapter: net.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2316)
+Источник: [multi.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-485) · [LMX adapter: net.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2315) · [multi.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-492) · [LMX adapter: net.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2315)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4428,7 +4428,7 @@ CURL_EXTERN CURLMsg * curl_multi_info_read ( CURLM * m , int * msgs_in_queue )
 
 **Результат:** pointer на заполненную структуру или NULL, если она не удалась или структуры закончились. Он также записывает количество сообщений, оставшихся в queue (после этого чтения) в виде integer, на которое указывает второй argument.
 
-**Форма вызова [`curl_multi_info_read`](../net.lm2#L2417):**
+**Форма вызова [`curl_multi_info_read`](../net.lm2#L2416):**
 
 ```lm2
 net.curl\curl_multi_info_read(input_m input_msgs_in_queue)
@@ -4460,7 +4460,7 @@ curl_multi_info_read()
 
 **Реализация C:** [multi.c:3094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3094)
 
-Источник: [multi.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3087) · [multi.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-231) · [LMX adapter: net.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2407) · [multi.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-259) · [LMX adapter: net.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2407)
+Источник: [multi.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3087) · [multi.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-231) · [LMX adapter: net.lm2:2406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2406) · [multi.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-259) · [LMX adapter: net.lm2:2406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2406)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4502,7 +4502,7 @@ if(multi) {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_init`](../net.lm2#L3014):**
+**Форма вызова [`curl_multi_init`](../net.lm2#L3013):**
 
 ```lm2
 net.curl\curl_multi_init()
@@ -4517,7 +4517,7 @@ net.curl\curl_multi_init()
 
 **Реализация C:** [multi.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-377)
 
-Источник: [multi.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-119) · [LMX adapter: net.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3007) · [multi.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-126) · [LMX adapter: net.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3007) · [multi-single.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-55)
+Источник: [multi.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-119) · [LMX adapter: net.lm2:3006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3006) · [multi.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-126) · [LMX adapter: net.lm2:3006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3006) · [multi-single.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-55)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4540,7 +4540,7 @@ CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notif
 
 **Нативный результат:** `CURLMcode`.
 
-**Форма вызова [`curl_multi_notify_disable`](../net.lm2#L2510):**
+**Форма вызова [`curl_multi_notify_disable`](../net.lm2#L2509):**
 
 ```lm2
 net.curl\curl_multi_notify_disable(input_m input_notification)
@@ -4548,7 +4548,7 @@ net.curl\curl_multi_notify_disable(input_m input_notification)
 
 **Реализация C:** [multi.c:4226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-4226)
 
-Источник: [multi.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-551) · [LMX adapter: net.lm2:2503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2503)
+Источник: [multi.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-551) · [LMX adapter: net.lm2:2502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2502)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4571,7 +4571,7 @@ CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notifi
 
 **Нативный результат:** `CURLMcode`.
 
-**Форма вызова [`curl_multi_notify_enable`](../net.lm2#L2516):**
+**Форма вызова [`curl_multi_notify_enable`](../net.lm2#L2515):**
 
 ```lm2
 net.curl\curl_multi_notify_enable(input_m input_notification)
@@ -4579,7 +4579,7 @@ net.curl\curl_multi_notify_enable(input_m input_notification)
 
 **Реализация C:** [multi.c:4214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-4214)
 
-Источник: [multi.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-554) · [LMX adapter: net.lm2:2503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2503)
+Источник: [multi.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-554) · [LMX adapter: net.lm2:2502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2502)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4624,7 +4624,7 @@ do {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_perform`](../net.lm2#L2431):**
+**Форма вызова [`curl_multi_perform`](../net.lm2#L2430):**
 
 ```lm2
 net.curl\curl_multi_perform(input_m input_running_handles)
@@ -4639,7 +4639,7 @@ net.curl\curl_multi_perform(input_m input_running_handles)
 
 **Реализация C:** [multi.c:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-2972)
 
-Источник: [multi.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-200) · [LMX adapter: net.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2421) · [multi.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-216) · [LMX adapter: net.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2421) · [multi-single.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-62)
+Источник: [multi.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-200) · [LMX adapter: net.lm2:2420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2420) · [multi.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-216) · [LMX adapter: net.lm2:2420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2420) · [multi-single.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-62)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4687,7 +4687,7 @@ do {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_poll`](../net.lm2#L2486):**
+**Форма вызова [`curl_multi_poll`](../net.lm2#L2485):**
 
 ```lm2
 net.curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -4702,7 +4702,7 @@ net.curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_
 
 **Реализация C:** [multi.c:1660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1660)
 
-Источник: [multi.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-177) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2470) · [multi.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-185) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2470) · [multi-single.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-66)
+Источник: [multi.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-177) · [LMX adapter: net.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2469) · [multi.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-185) · [LMX adapter: net.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2469) · [multi-single.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-66)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4747,7 +4747,7 @@ CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_remove_handle`](../net.lm2#L2381):**
+**Форма вызова [`curl_multi_remove_handle`](../net.lm2#L2380):**
 
 ```lm2
 net.curl\curl_multi_remove_handle(input_m input_curl)
@@ -4762,7 +4762,7 @@ net.curl\curl_multi_remove_handle(input_m input_curl)
 
 **Реализация C:** [multi.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-884)
 
-Источник: [multi.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-138) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2364) · [multi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-145) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2364) · [multi-single.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-76)
+Источник: [multi.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-138) · [LMX adapter: net.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2363) · [multi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-145) · [LMX adapter: net.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2363) · [multi-single.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-76)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -4824,7 +4824,7 @@ CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
 curl_multi_setopt(multi, CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE, bytes);
 ```
 
-**Форма вызова [`curl_multi_setopt_content_length_penalty_size`](../typed/curl.lm2#L768):**
+**Форма вызова [`curl_multi_setopt_content_length_penalty_size`](../typed/net.lm2#L844):**
 
 ```lm2
 net.curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
@@ -4865,7 +4865,7 @@ status :net.curl\CURLMcode net.curl\curl_multi_setopt_content_length_penalty_siz
 curl_multi_setopt(multi, CURLMOPT_MAX_TOTAL_CONNECTIONS, limit);
 ```
 
-**Форма вызова [`curl_multi_setopt_max_total_connections`](../typed/curl.lm2#L776):**
+**Форма вызова [`curl_multi_setopt_max_total_connections`](../typed/net.lm2#L852):**
 
 ```lm2
 net.curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
@@ -4907,7 +4907,7 @@ configured :int (status = 0)
 curl_multi_setopt(multi, CURLMOPT_NOTIFYFUNCTION, onNotify);
 ```
 
-**Форма вызова [`curl_multi_setopt_notifyfunction`](../typed/curl.lm2#L784):**
+**Форма вызова [`curl_multi_setopt_notifyfunction`](../typed/net.lm2#L860):**
 
 ```lm2
 net.curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
@@ -4948,7 +4948,7 @@ notifierReady :int (status = 0)
 curl_multi_setopt(multi, CURLMOPT_PIPELINING_SITE_BL, sites);
 ```
 
-**Форма вызова [`curl_multi_setopt_pipelining_site_bl`](../typed/curl.lm2#L760):**
+**Форма вызова [`curl_multi_setopt_pipelining_site_bl`](../typed/net.lm2#L836):**
 
 ```lm2
 net.curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
@@ -4989,7 +4989,7 @@ accepted :int (status = 0)
 curl_multi_setopt(multi, CURLMOPT_PUSHFUNCTION, onPush);
 ```
 
-**Форма вызова [`curl_multi_setopt_pushfunction`](../typed/curl.lm2#L792):**
+**Форма вызова [`curl_multi_setopt_pushfunction`](../typed/net.lm2#L868):**
 
 ```lm2
 net.curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
@@ -5030,7 +5030,7 @@ pushReady :int (status = 0)
 curl_multi_setopt(multi, CURLMOPT_SOCKETDATA, context);
 ```
 
-**Форма вызова [`curl_multi_setopt_socketdata`](../typed/curl.lm2#L752):**
+**Форма вызова [`curl_multi_setopt_socketdata`](../typed/net.lm2#L828):**
 
 ```lm2
 net.curl\curl_multi_setopt_socketdata(input_multi input_context)
@@ -5071,7 +5071,7 @@ contextSet :int (status = 0)
 curl_multi_setopt(multi, CURLMOPT_SOCKETFUNCTION, onSocket);
 ```
 
-**Форма вызова [`curl_multi_setopt_socketfunction`](../typed/curl.lm2#L800):**
+**Форма вызова [`curl_multi_setopt_socketfunction`](../typed/net.lm2#L876):**
 
 ```lm2
 net.curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
@@ -5112,7 +5112,7 @@ watcherReady :int (status = 0)
 curl_multi_setopt(multi, CURLMOPT_TIMERFUNCTION, onTimer);
 ```
 
-**Форма вызова [`curl_multi_setopt_timerfunction`](../typed/curl.lm2#L808):**
+**Форма вызова [`curl_multi_setopt_timerfunction`](../typed/net.lm2#L884):**
 
 ```lm2
 net.curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
@@ -5183,7 +5183,7 @@ CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , i
 
 **Нативный результат:** `CURLMcode`.
 
-**Форма вызова [`curl_multi_socket_action`](../net.lm2#L2343):**
+**Форма вызова [`curl_multi_socket_action`](../net.lm2#L2342):**
 
 ```lm2
 net.curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
@@ -5191,7 +5191,7 @@ net.curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running
 
 **Реализация C:** [multi.c:3476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3476)
 
-Источник: [multi.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-319) · [LMX adapter: net.lm2:2332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2332)
+Источник: [multi.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-319) · [LMX adapter: net.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2331)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5240,7 +5240,7 @@ CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
 
 **Результат:** pointer на сообщение об ошибке, завершающееся нулем.
 
-**Форма вызова [`curl_multi_strerror`](../net.lm2#L2060):**
+**Форма вызова [`curl_multi_strerror`](../net.lm2#L2059):**
 
 ```lm2
 net.curl\curl_multi_strerror(input_error)
@@ -5255,7 +5255,7 @@ net.curl\curl_multi_strerror(input_error)
 
 **Реализация C:** [strerror.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-326)
 
-Источник: [multi.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-262) · [LMX adapter: net.lm2:2053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2053) · [multi.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-271) · [LMX adapter: net.lm2:2053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2053)
+Источник: [multi.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-262) · [LMX adapter: net.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2052) · [multi.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-271) · [LMX adapter: net.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2052)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5280,7 +5280,7 @@ CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
 
 **Результат:** error code CURLM.
 
-**Форма вызова [`curl_multi_timeout`](../net.lm2#L2446):**
+**Форма вызова [`curl_multi_timeout`](../net.lm2#L2445):**
 
 ```lm2
 net.curl\curl_multi_timeout(input_m input_timeout_ms)
@@ -5295,7 +5295,7 @@ net.curl\curl_multi_timeout(input_m input_timeout_ms)
 
 **Реализация C:** [multi.c:3562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3562)
 
-Источник: [multi.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-334) · [LMX adapter: net.lm2:2436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2436) · [multi.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-343) · [LMX adapter: net.lm2:2436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2436)
+Источник: [multi.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-334) · [LMX adapter: net.lm2:2435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2435) · [multi.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-343) · [LMX adapter: net.lm2:2435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2435)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5323,7 +5323,7 @@ CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_wait`](../net.lm2#L2498):**
+**Форма вызова [`curl_multi_wait`](../net.lm2#L2497):**
 
 ```lm2
 net.curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -5338,7 +5338,7 @@ net.curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_
 
 **Реализация C:** [multi.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1644)
 
-Источник: [multi.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-163) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2470) · [multi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-171) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2470)
+Источник: [multi.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-163) · [LMX adapter: net.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2469) · [multi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-171) · [LMX adapter: net.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2469)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5365,7 +5365,7 @@ CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_waitfds`](../net.lm2#L2465):**
+**Форма вызова [`curl_multi_waitfds`](../net.lm2#L2464):**
 
 ```lm2
 net.curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
@@ -5381,7 +5381,7 @@ net.curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
 
 **Реализация C:** [multi.c:1295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1295)
 
-Источник: [multi.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-522) · [LMX adapter: net.lm2:2451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2451) · [multi.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-531) · [LMX adapter: net.lm2:2451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2451)
+Источник: [multi.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-522) · [LMX adapter: net.lm2:2450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2450) · [multi.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-531) · [LMX adapter: net.lm2:2450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2450)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5405,7 +5405,7 @@ CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_wakeup`](../net.lm2#L3139):**
+**Форма вызова [`curl_multi_wakeup`](../net.lm2#L3138):**
 
 ```lm2
 net.curl\curl_multi_wakeup(input_m)
@@ -5420,7 +5420,7 @@ net.curl\curl_multi_wakeup(input_m)
 
 **Реализация C:** [multi.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1676)
 
-Источник: [multi.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-191) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3125) · [multi.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-198) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3125)
+Источник: [multi.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-191) · [LMX adapter: net.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3124) · [multi.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-198) · [LMX adapter: net.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3124)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5443,7 +5443,7 @@ CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TE
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_mvaprintf`](../net.lm2#L2260):**
+**Форма вызова [`curl_mvaprintf`](../net.lm2#L2259):**
 
 ```lm2
 net.curl\curl_mvaprintf(input_format input_args)
@@ -5451,7 +5451,7 @@ net.curl\curl_mvaprintf(input_format input_args)
 
 **Реализация C:** [mprintf.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1395)
 
-Источник: [mprintf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-76) · [LMX adapter: net.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2253)
+Источник: [mprintf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-76) · [LMX adapter: net.lm2:2252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2252)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5475,7 +5475,7 @@ CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvfprintf`](../net.lm2#L2761):**
+**Форма вызова [`curl_mvfprintf`](../net.lm2#L2760):**
 
 ```lm2
 net.curl\curl_mvfprintf(input_fd input_format input_args)
@@ -5483,7 +5483,7 @@ net.curl\curl_mvfprintf(input_fd input_format input_args)
 
 **Реализация C:** [mprintf.c:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1476)
 
-Источник: [mprintf.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-67) · [LMX adapter: net.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2752)
+Источник: [mprintf.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-67) · [LMX adapter: net.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2751)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5506,7 +5506,7 @@ CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_P
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvprintf`](../net.lm2#L2249):**
+**Форма вызова [`curl_mvprintf`](../net.lm2#L2248):**
 
 ```lm2
 net.curl\curl_mvprintf(input_format input_args)
@@ -5514,7 +5514,7 @@ net.curl\curl_mvprintf(input_format input_args)
 
 **Реализация C:** [mprintf.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1515)
 
-Источник: [mprintf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-65) · [LMX adapter: net.lm2:2242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2242)
+Источник: [mprintf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-65) · [LMX adapter: net.lm2:2241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2241)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5539,7 +5539,7 @@ CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvsnprintf`](../net.lm2#L2806):**
+**Форма вызова [`curl_mvsnprintf`](../net.lm2#L2805):**
 
 ```lm2
 net.curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
@@ -5547,7 +5547,7 @@ net.curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
 
 **Реализация C:** [mprintf.c:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1247)
 
-Источник: [mprintf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-71) · [LMX adapter: net.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2795)
+Источник: [mprintf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-71) · [LMX adapter: net.lm2:2794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2794)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5571,7 +5571,7 @@ CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list a
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvsprintf`](../net.lm2#L2790):**
+**Форма вызова [`curl_mvsprintf`](../net.lm2#L2789):**
 
 ```lm2
 net.curl\curl_mvsprintf(input_buffer input_format input_args)
@@ -5579,7 +5579,7 @@ net.curl\curl_mvsprintf(input_buffer input_format input_args)
 
 **Реализация C:** [mprintf.c:1508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1508)
 
-Источник: [mprintf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-69) · [LMX adapter: net.lm2:2781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2781)
+Источник: [mprintf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-69) · [LMX adapter: net.lm2:2780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2780)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5604,7 +5604,7 @@ CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const 
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_pushheader_byname`](../net.lm2#L2968):**
+**Форма вызова [`curl_pushheader_byname`](../net.lm2#L2967):**
 
 ```lm2
 net.curl\curl_pushheader_byname(input_h input_name)
@@ -5612,7 +5612,7 @@ net.curl\curl_pushheader_byname(input_h input_name)
 
 **Реализация C — варианты исходников:** [http2.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-696) · [http2.c:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-3009)
 
-Источник: [http2.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-693) · [multi.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-513) · [LMX adapter: net.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2960)
+Источник: [http2.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-693) · [multi.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-513) · [LMX adapter: net.lm2:2959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2959)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5635,7 +5635,7 @@ CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t 
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_pushheader_bynum`](../net.lm2#L2980):**
+**Форма вызова [`curl_pushheader_bynum`](../net.lm2#L2979):**
 
 ```lm2
 net.curl\curl_pushheader_bynum(input_h input_num)
@@ -5655,7 +5655,7 @@ hasAddress :int (address != 0)
 
 **Реализация C — варианты исходников:** [http2.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-680) · [http2.c:3002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-3002)
 
-Источник: [multi.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-511) · [LMX adapter: net.lm2:2973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2973)
+Источник: [multi.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-511) · [LMX adapter: net.lm2:2972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2972)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5677,7 +5677,7 @@ CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )
 
 **Нативный результат:** `CURLSHcode`.
 
-**Форма вызова [`curl_share_cleanup`](../net.lm2#L3161):**
+**Форма вызова [`curl_share_cleanup`](../net.lm2#L3160):**
 
 ```lm2
 net.curl\curl_share_cleanup(input_sh)
@@ -5685,7 +5685,7 @@ net.curl\curl_share_cleanup(input_sh)
 
 **Реализация C:** [curl_share.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=ru#line-359)
 
-Источник: [curl.h:3111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3111) · [LMX adapter: net.lm2:3155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3155)
+Источник: [curl.h:3111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3111) · [LMX adapter: net.lm2:3154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3154)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5705,7 +5705,7 @@ CURL_EXTERN CURLSH * curl_share_init ( void )
 
 **Нативный результат:** `CURLSH *`.
 
-**Форма вызова [`curl_share_init`](../net.lm2#L3022):**
+**Форма вызова [`curl_share_init`](../net.lm2#L3021):**
 
 ```lm2
 net.curl\curl_share_init()
@@ -5713,7 +5713,7 @@ net.curl\curl_share_init()
 
 **Реализация C:** [curl_share.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=ru#line-71)
 
-Источник: [curl.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3109) · [LMX adapter: net.lm2:3017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3017)
+Источник: [curl.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3109) · [LMX adapter: net.lm2:3016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3016)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5767,7 +5767,7 @@ CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`curl_share_strerror`](../net.lm2#L2071):**
+**Форма вызова [`curl_share_strerror`](../net.lm2#L2070):**
 
 ```lm2
 net.curl\curl_share_strerror(input_error)
@@ -5796,7 +5796,7 @@ function curl_share_strerror можно использовать для прео
 
 **Реализация C:** [strerror.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-385)
 
-Источник: [curl.h:3262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3262) · [LMX adapter: net.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2065) · [curl.h:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3271) · [LMX adapter: net.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2065)
+Источник: [curl.h:3262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3262) · [LMX adapter: net.lm2:2064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2064) · [curl.h:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3271) · [LMX adapter: net.lm2:2064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2064)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5841,7 +5841,7 @@ if(curl) {
 
 Подготовьте локальный сервер HTTP или замените адрес localhost в исходнике. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_slist_append`](../net.lm2#L2993):**
+**Форма вызова [`curl_slist_append`](../net.lm2#L2992):**
 
 ```lm2
 net.curl\curl_slist_append(input_list input_data)
@@ -5861,7 +5861,7 @@ curl_slist_append() добавляет string в связанный список
 
 **Реализация C:** [slist.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-85)
 
-Источник: [slist.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-78) · [curl.h:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2870) · [LMX adapter: net.lm2:2985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2985) · [curl.h:2878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2878) · [LMX adapter: net.lm2:2985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2985) · [httpcustomheader.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=ru#line-45)
+Источник: [slist.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-78) · [curl.h:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2870) · [LMX adapter: net.lm2:2984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2984) · [curl.h:2878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2878) · [LMX adapter: net.lm2:2984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2984) · [httpcustomheader.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=ru#line-45)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5900,7 +5900,7 @@ CURL_EXTERN void curl_slist_free_all ( struct curl_slist * list )
 
 Подготовьте локальный сервер HTTP или замените адрес localhost в исходнике. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_slist_free_all`](../net.lm2#L3226):**
+**Форма вызова [`curl_slist_free_all`](../net.lm2#L3225):**
 
 ```lm2
 net.curl\curl_slist_free_all(input_list)
@@ -5919,7 +5919,7 @@ net.curl\curl_slist_free_all(input_list)
 
 **Реализация C:** [slist.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-124)
 
-Источник: [slist.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-123) · [curl.h:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2881) · [LMX adapter: net.lm2:3221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3221) · [curl.h:2888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2888) · [LMX adapter: net.lm2:3221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3221) · [httpcustomheader.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=ru#line-73)
+Источник: [slist.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-123) · [curl.h:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2881) · [LMX adapter: net.lm2:3220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3220) · [curl.h:2888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2888) · [LMX adapter: net.lm2:3220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3220) · [httpcustomheader.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=ru#line-73)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5944,7 +5944,7 @@ CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_strequal`](../net.lm2#L2156):**
+**Форма вызова [`curl_strequal`](../net.lm2#L2155):**
 
 ```lm2
 net.curl\curl_strequal(input_s1 input_s2)
@@ -5959,7 +5959,7 @@ net.curl\curl_strequal(input_s1 input_s2)
 
 **Реализация C:** [strequal.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-76)
 
-Источник: [strequal.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-75) · [curl.h:2451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2451) · [LMX adapter: net.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2149) · [curl.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2453) · [LMX adapter: net.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2149)
+Источник: [strequal.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-75) · [curl.h:2451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2451) · [LMX adapter: net.lm2:2148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2148) · [curl.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2453) · [LMX adapter: net.lm2:2148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2148)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -5985,7 +5985,7 @@ CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_strnequal`](../net.lm2#L2203):**
+**Форма вызова [`curl_strnequal`](../net.lm2#L2202):**
 
 ```lm2
 net.curl\curl_strnequal(input_s1 input_s2 input_n)
@@ -5993,7 +5993,7 @@ net.curl\curl_strnequal(input_s1 input_s2 input_n)
 
 **Реализация C:** [strequal.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-87)
 
-Источник: [strequal.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-86) · [curl.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2454) · [LMX adapter: net.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2194)
+Источник: [strequal.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-86) · [curl.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2454) · [LMX adapter: net.lm2:2193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2193)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6018,7 +6018,7 @@ CURL_EXTERN char * curl_unescape ( const char * string , int length )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_unescape`](../net.lm2#L2223):**
+**Форма вызова [`curl_unescape`](../net.lm2#L2222):**
 
 ```lm2
 net.curl\curl_unescape(input_string input_length)
@@ -6033,7 +6033,7 @@ net.curl\curl_unescape(input_string input_length)
 
 **Реализация C:** [escape.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-42)
 
-Источник: [escape.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-41) · [curl.h:2752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2752) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2208) · [curl.h:2753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2753) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2208)
+Источник: [escape.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-41) · [curl.h:2752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2752) · [LMX adapter: net.lm2:2207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2207) · [curl.h:2753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2753) · [LMX adapter: net.lm2:2207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2207)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6075,7 +6075,7 @@ if(uc) {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_url`](../net.lm2#L3031):**
+**Форма вызова [`curl_url`](../net.lm2#L3030):**
 
 ```lm2
 net.curl\curl_url()
@@ -6083,7 +6083,7 @@ net.curl\curl_url()
 
 **Реализация C:** [urlapi.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1412)
 
-Источник: [urlapi.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-110) · [LMX adapter: net.lm2:3025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3025) · [urlapi.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-114) · [LMX adapter: net.lm2:3025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3025) · [urlapi.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-46)
+Источник: [urlapi.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-110) · [LMX adapter: net.lm2:3024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3024) · [urlapi.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-114) · [LMX adapter: net.lm2:3024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3024) · [urlapi.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-46)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6101,20 +6101,20 @@ MoreSystemsCurlUrlParts:
     return: int
     run:
         url :@net.curl\CURLU net.curl\curl_url()
-        Standard\assert(url != 0)
-        Standard\assert(net.curl\curl_url_set(url CurlNative.CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative.CURLUE_OK())
+        standard.assert(url != 0)
+        standard.assert(net.curl\curl_url_set(url base_curl.CURLUPART_URL() "https://example.test/a/../b" 0) = base_curl.CURLUE_OK())
         text :@char 0
-        Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_PATH() @text 0) = CurlNative.CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+        standard.assert(net.curl\curl_url_get(url base_curl.CURLUPART_PATH() @text 0) = base_curl.CURLUE_OK() && standard.strcmp(text "/b") = 0)
         net.curl\curl_free(text)
-        Standard\assert(net.curl\curl_url_set(url CurlNative.CURLUPART_PATH() "/red blue" CurlNative.CURLU_URLENCODE()) = CurlNative.CURLUE_OK())
-        Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_URL() @text 0) = CurlNative.CURLUE_OK())
-        Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
+        standard.assert(net.curl\curl_url_set(url base_curl.CURLUPART_PATH() "/red blue" base_curl.CURLU_URLENCODE()) = base_curl.CURLUE_OK())
+        standard.assert(net.curl\curl_url_get(url base_curl.CURLUPART_URL() @text 0) = base_curl.CURLUE_OK())
+        standard.assert(standard.strcmp(text "https://example.test/red%20blue") = 0)
         net.curl\curl_free(text)
-        Standard\assert(net.curl\curl_url_get(url CurlNative.CURLUPART_PATH() @text CurlNative.CURLU_URLDECODE()) = CurlNative.CURLUE_OK())
-        Standard\assert(Standard\strcmp(text "/red blue") = 0)
+        standard.assert(net.curl\curl_url_get(url base_curl.CURLUPART_PATH() @text base_curl.CURLU_URLDECODE()) = base_curl.CURLUE_OK())
+        standard.assert(standard.strcmp(text "/red blue") = 0)
         net.curl\curl_free(text)
         net.curl\curl_url_cleanup(url)
-        Standard\puts("URL = https://example.test/red%20blue")
+        standard.puts("URL = https://example.test/red%20blue")
         return: 0
 ```
 
@@ -6157,7 +6157,7 @@ cleanup:
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_url_cleanup`](../net.lm2#L3172):**
+**Форма вызова [`curl_url_cleanup`](../net.lm2#L3171):**
 
 ```lm2
 net.curl\curl_url_cleanup(input_u)
@@ -6165,7 +6165,7 @@ net.curl\curl_url_cleanup(input_u)
 
 **Реализация C:** [urlapi.c:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1417)
 
-Источник: [urlapi.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-116) · [LMX adapter: net.lm2:3166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3166) · [urlapi.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-121) · [LMX adapter: net.lm2:3166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3166) · [urlapi.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-73)
+Источник: [urlapi.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-116) · [LMX adapter: net.lm2:3165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3165) · [urlapi.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-121) · [LMX adapter: net.lm2:3165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3165) · [urlapi.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-73)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6189,7 +6189,7 @@ CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
 
 **Нативный результат:** `CURLU *`.
 
-**Форма вызова [`curl_url_dup`](../net.lm2#L3185):**
+**Форма вызова [`curl_url_dup`](../net.lm2#L3184):**
 
 ```lm2
 net.curl\curl_url_dup(input_in)
@@ -6197,7 +6197,7 @@ net.curl\curl_url_dup(input_in)
 
 **Реализация C:** [urlapi.c:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1434)
 
-Источник: [urlapi.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-123) · [LMX adapter: net.lm2:3177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3177) · [urlapi.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-127) · [LMX adapter: net.lm2:3177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3177)
+Источник: [urlapi.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-123) · [LMX adapter: net.lm2:3176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3176) · [urlapi.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-127) · [LMX adapter: net.lm2:3176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3176)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6224,7 +6224,7 @@ CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * *
 
 **Нативный результат:** `CURLUcode`.
 
-**Форма вызова [`curl_url_get`](../net.lm2#L2825):**
+**Форма вызова [`curl_url_get`](../net.lm2#L2824):**
 
 ```lm2
 net.curl\curl_url_get(input_u input_what input_part input_flags)
@@ -6232,7 +6232,7 @@ net.curl\curl_url_get(input_u input_what input_part input_flags)
 
 **Реализация C:** [urlapi.c:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1682)
 
-Источник: [urlapi.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-129) · [LMX adapter: net.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2811) · [urlapi.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-134) · [LMX adapter: net.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2811)
+Источник: [urlapi.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-129) · [LMX adapter: net.lm2:2810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2810) · [urlapi.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-134) · [LMX adapter: net.lm2:2810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2810)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6279,7 +6279,7 @@ if(uc) {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_url_set`](../net.lm2#L2534):**
+**Форма вызова [`curl_url_set`](../net.lm2#L2533):**
 
 ```lm2
 net.curl\curl_url_set(input_u input_what input_part input_flags)
@@ -6287,7 +6287,7 @@ net.curl\curl_url_set(input_u input_what input_part input_flags)
 
 **Реализация C:** [urlapi.c:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-2090)
 
-Источник: [urlapi.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-137) · [LMX adapter: net.lm2:2521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2521) · [urlapi.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-142) · [LMX adapter: net.lm2:2521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2521) · [urlapi.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-47)
+Источник: [urlapi.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-137) · [LMX adapter: net.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2520) · [urlapi.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-142) · [LMX adapter: net.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2520) · [urlapi.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-47)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6331,7 +6331,7 @@ if(curl) {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_url_strerror`](../net.lm2#L2083):**
+**Форма вызова [`curl_url_strerror`](../net.lm2#L2082):**
 
 ```lm2
 net.curl\curl_url_strerror(input_error)
@@ -6339,7 +6339,7 @@ net.curl\curl_url_strerror(input_error)
 
 **Реализация C:** [strerror.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-420)
 
-Источник: [urlapi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-145) · [LMX adapter: net.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2076) · [urlapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-150) · [LMX adapter: net.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2076) · [urlapi.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-51)
+Источник: [urlapi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-145) · [LMX adapter: net.lm2:2075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2075) · [urlapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-150) · [LMX adapter: net.lm2:2075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2075) · [urlapi.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-51)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6361,7 +6361,7 @@ CURL_EXTERN char * curl_version ( void )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_version`](../net.lm2#L3040):**
+**Форма вызова [`curl_version`](../net.lm2#L3039):**
 
 ```lm2
 net.curl\curl_version()
@@ -6382,7 +6382,7 @@ curl_version() возвращает pointer на статический buffer.
 
 **Реализация C:** [version.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-140)
 
-Источник: [version.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-130) · [curl.h:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2710) · [LMX adapter: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3034) · [curl.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2717) · [LMX adapter: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3034)
+Источник: [version.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-130) · [curl.h:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2710) · [LMX adapter: net.lm2:3033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3033) · [curl.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2717) · [LMX adapter: net.lm2:3033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3033)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6406,7 +6406,7 @@ CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )
 
 **Нативный результат:** `curl_version_info_data *`.
 
-**Форма вызова [`curl_version_info`](../net.lm2#L2115):**
+**Форма вызова [`curl_version_info`](../net.lm2#L2114):**
 
 ```lm2
 net.curl\curl_version_info(input_stamp)
@@ -6435,7 +6435,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [version.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-574)
 
-Источник: [curl.h:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3241) · [LMX adapter: net.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2109) · [curl.h:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3249) · [LMX adapter: net.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2109)
+Источник: [curl.h:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3241) · [LMX adapter: net.lm2:2108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2108) · [curl.h:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3249) · [LMX adapter: net.lm2:2108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2108)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6459,7 +6459,7 @@ CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
 
 **Нативный результат:** `const struct curl_ws_frame *`.
 
-**Форма вызова [`curl_ws_meta`](../net.lm2#L3095):**
+**Форма вызова [`curl_ws_meta`](../net.lm2#L3094):**
 
 ```lm2
 net.curl\curl_ws_meta(input_curl)
@@ -6479,7 +6479,7 @@ hasAddress :int (address != 0)
 
 **Реализация C — варианты исходников:** [ws.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1948) · [ws.c:2060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2060)
 
-Источник: [websockets.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-88) · [LMX adapter: net.lm2:3089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3089) · [websockets.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-92) · [LMX adapter: net.lm2:3089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3089)
+Источник: [websockets.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-88) · [LMX adapter: net.lm2:3088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3088) · [websockets.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-92) · [LMX adapter: net.lm2:3088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3088)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6507,7 +6507,7 @@ CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen 
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_ws_recv`](../net.lm2#L2698):**
+**Форма вызова [`curl_ws_recv`](../net.lm2#L2697):**
 
 ```lm2
 net.curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
@@ -6524,7 +6524,7 @@ net.curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_meta
 
 **Реализация C — варианты исходников:** [ws.c:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1596) · [ws.c:2034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2034)
 
-Источник: [websockets.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-47) · [LMX adapter: net.lm2:2683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2683) · [websockets.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-55) · [LMX adapter: net.lm2:2683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2683)
+Источник: [websockets.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-47) · [LMX adapter: net.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2682) · [websockets.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-55) · [LMX adapter: net.lm2:2682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2682)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6553,7 +6553,7 @@ CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_ws_send`](../net.lm2#L2648):**
+**Форма вызова [`curl_ws_send`](../net.lm2#L2647):**
 
 ```lm2
 net.curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
@@ -6570,7 +6570,7 @@ net.curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_
 
 **Реализация C — варианты исходников:** [ws.c:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1855) · [ws.c:2046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2046)
 
-Источник: [websockets.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-62) · [LMX adapter: net.lm2:2632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2632) · [websockets.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-70) · [LMX adapter: net.lm2:2632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2632)
+Источник: [websockets.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-62) · [LMX adapter: net.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2631) · [websockets.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-70) · [LMX adapter: net.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2631)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6596,7 +6596,7 @@ CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , cu
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_ws_start_frame`](../net.lm2#L2729):**
+**Форма вызова [`curl_ws_start_frame`](../net.lm2#L2728):**
 
 ```lm2
 net.curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
@@ -6614,7 +6614,7 @@ net.curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
 
 **Реализация C — варианты исходников:** [ws.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1963) · [ws.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2066)
 
-Источник: [websockets.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-75) · [LMX adapter: net.lm2:2719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2719) · [websockets.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-84) · [LMX adapter: net.lm2:2719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2719)
+Источник: [websockets.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-75) · [LMX adapter: net.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2718) · [websockets.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-84) · [LMX adapter: net.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2718)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6639,13 +6639,13 @@ size_t fread ( void * , size_t , size_t , FILE * )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`fread`](../net.lm2#L2776):**
+**Форма вызова [`fread`](../net.lm2#L2775):**
 
 ```lm2
 net.curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Источник: [stdcheaders.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-29) · [LMX adapter: net.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2766)
+Источник: [stdcheaders.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-29) · [LMX adapter: net.lm2:2765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2765)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6690,13 +6690,13 @@ int main(void)
 
 Понадобятся сервер SSH/SFTP, учётная запись и ключ, поддерживаемый libssh2, в агенте SSH. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`fwrite`](../net.lm2#L2275):**
+**Форма вызова [`fwrite`](../net.lm2#L2274):**
 
 ```lm2
 net.curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Источник: [stdcheaders.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-30) · [LMX adapter: net.lm2:2265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2265) · [sftpget.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=ru#line-62)
+Источник: [stdcheaders.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-30) · [LMX adapter: net.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2264) · [sftpget.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=ru#line-62)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6719,13 +6719,13 @@ int strcasecmp ( const char * , const char * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`strcasecmp`](../net.lm2#L2126):**
+**Форма вызова [`strcasecmp`](../net.lm2#L2125):**
 
 ```lm2
 net.curl\strcasecmp(input_arg1 input_arg2)
 ```
 
-Источник: [stdcheaders.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-32) · [LMX adapter: net.lm2:2120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2120)
+Источник: [stdcheaders.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-32) · [LMX adapter: net.lm2:2119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2119)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
@@ -6749,12 +6749,12 @@ int strncasecmp ( const char * , const char * , size_t )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`strncasecmp`](../net.lm2#L2190):**
+**Форма вызова [`strncasecmp`](../net.lm2#L2189):**
 
 ```lm2
 net.curl\strncasecmp(input_arg1 input_arg2 input_arg3)
 ```
 
-Источник: [stdcheaders.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-33) · [LMX adapter: net.lm2:2182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2182)
+Источник: [stdcheaders.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-33) · [LMX adapter: net.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2181)
 
 [По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)

@@ -103,8 +103,8 @@ source contains the six bytes *moon*; output_callback receives output chunks, an
 
 ```lmx
 source :[]char "*moon*\0"
-Md4cNative.OutputBuffer: output
-document.markup\md4c\md_html(@source[0] 6 Md4cNative.outputCallback() @output 0 0)
+documents_md4c.OutputBuffer: output
+document.markup\md4c\md_html(@source[0] 6 documents_md4c.outputCallback() @output 0 0)
 ```
 
 MD4C emits HTML with em inside a paragraph. Output may arrive in multiple chunks; the callback uses their lengths rather than assuming one NUL-terminated string.
@@ -123,8 +123,8 @@ source contains the eight bytes `*moon*`, including two backticks; callback and 
 
 ```lmx
 source :[]char "`*moon*`\0"
-Md4cNative.OutputBuffer: output
-document.markup\md4c\md_html(@source[0] 8 Md4cNative.outputCallback() @output 0 0)
+documents_md4c.OutputBuffer: output
+document.markup\md4c\md_html(@source[0] 8 documents_md4c.outputCallback() @output 0 0)
 ```
 
 Now *moon* belongs to a code span, an inline-code fragment. Its asterisks remain visible instead of marking emphasis.

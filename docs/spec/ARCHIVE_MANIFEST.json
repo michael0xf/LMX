@@ -89,7 +89,7 @@
     {
       "path": "C_ABI_TYPES_2026-11-29.md",
       "bytes": 23974,
-      "sha256": "98aef7864e11e733147c61b78577fc554dfba5f1abed519aa3d179769b489422"
+      "sha256": "e3080fbd7331c36ef70769a5c90fe76c085b5b13b29cddcc2f8986dacb0880d2"
     },
     {
       "path": "EXPRESSION_ALGORITHM.md",
@@ -134,7 +134,7 @@
     {
       "path": "INTERPRETER_AND_NATIVE.md",
       "bytes": 26963,
-      "sha256": "e94ee397a5fe1aab9b63ca28bcfb9a0a0bf99230943c9cc9b1c6a6df1f571fb9"
+      "sha256": "bb3c6e6b3c2b5e5494f540ac82188ebeda95674ae9f657eb55767c56f88d69bf"
     },
     {
       "path": "L1_spec_en.md",
@@ -148,18 +148,18 @@
     },
     {
       "path": "L2_L3_CODING_INSTRUCTION.md",
-      "bytes": 71576,
-      "sha256": "aa7e7679ceda139c492c876e25476598addd33dd8144b26648d69f33c6b93568"
+      "bytes": 71788,
+      "sha256": "4d1c1b6ca977781c072b474310f0fad5ea2a15db56fc4975136fab8d95d81777"
     },
     {
       "path": "L2_spec_en.md",
-      "bytes": 111273,
-      "sha256": "e3dae90fc777f599fb948db6d59f0268605f7839616a78a79c77a41af52e1fa1"
+      "bytes": 111546,
+      "sha256": "88e7e6c9a881c5db5d76a5f396b7d16b7e424790f99caaf739b645b4c3a39bb4"
     },
     {
       "path": "L2_spec_ru.md",
-      "bytes": 185809,
-      "sha256": "4c0ad73f6fc1bad06db7e9a75aeb2061753b672c30619ae2886020d4cd7adc33"
+      "bytes": 186222,
+      "sha256": "8e586dc5784a56cf87f667b5eba6fd91bbda482634120c0095cfd6389b4417e9"
     },
     {
       "path": "LMX_dynamic_binding_revision_2026-11-29.md",
@@ -168,23 +168,23 @@
     },
     {
       "path": "LMX_grammar.en.md",
-      "bytes": 131805,
-      "sha256": "2e6e0d29e1217d7a492598f99cfcf92b34f365177235e7b41bf29a733a8df17f"
+      "bytes": 132436,
+      "sha256": "74742dcc4993ad81618105b6ef927ec0fbdce0ddf309fc72b3503880af81bbf3"
     },
     {
       "path": "LMX_grammar.ru.md",
-      "bytes": 210035,
-      "sha256": "4854c6ff3007ffa2851607e4d558ce9c0675d53ff279d61cff8df55fa7cb8742"
+      "bytes": 211177,
+      "sha256": "1200433b7f2463093826ac4094b5d3c760c62bb20353988f49b8e77f09dbb7bc"
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 548339,
-      "sha256": "dbc1f04ec2aef4cdf9eeee28933f99e6e765f5c95c7e714adae2578fa0bba55b"
+      "bytes": 548501,
+      "sha256": "88b171eded76689e6150c87620d6f3db1ffe63f7368c321e991acd95c4e62332"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 922239,
-      "sha256": "3734e84b0cab089b32dd16d7a4a9c1b1bafda9e320635552a84ffd721774872d"
+      "bytes": 922626,
+      "sha256": "4317a1f791ebdfa0d81142db828882deae44d776194b44e353de14442bb9dc14"
     },
     {
       "path": "LMX_semantics_guide.en.md",
@@ -223,8 +223,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6965,
-      "sha256": "1f7d6da11b5cef8ab3953540f771fc130414ec858262a033856ed8bdd31e54b2"
+      "bytes": 7195,
+      "sha256": "93bd9320aac15441e2e3f377006b35769892342b1373e9e8a198fa9493e5b3f2"
     },
     {
       "path": "RESTORATION_2026-11-23.md",

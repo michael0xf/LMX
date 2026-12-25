@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/archives_cmp.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document.binary](../bindings/document.lm2#L646).
+Адаптеры: [document.binary](../bindings/document.lm2#L645).
 
 Версия: `v20`.
 Записей: **178**; кандидатов вызова: **170**; scalar prototypes: **0**.

@@ -30,5 +30,5 @@ StbPackAtlas:
                     return: 1
                 j += 1
             i += 1
-        Standard\puts("stb-pack-atlas: ok")
+        standard.puts("stb-pack-atlas: ok")
         return: 0

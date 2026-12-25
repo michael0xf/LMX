@@ -510,7 +510,7 @@ def refresh_binding_sources(catalog_root):
     new scenario from a similar name.
     """
     from build_adapter_drafts import binding_index
-    from check_library_help import block, header
+    from check_library_help import block, header, file_field
 
     input_path = catalog_root / 'help/library_topics.json'
     document = json.loads(input_path.read_text(encoding='utf-8'))
@@ -578,9 +578,9 @@ def refresh_binding_sources(catalog_root):
             sources[path] = (data.decode('utf-8'), sha(data))
         text, digest = sources[path]
         if available:
-            if header(text, entry['data_path']) != selected['actual_data_header']:
+            if header(text, file_field(entry, 'data_path')) != selected['actual_data_header']:
                 raise ValueError('Native DATA differs from its binding index: ' + topic['component'])
-            block(text, entry['body_path'])
+            block(text, file_field(entry, 'body_path'))
             if text.splitlines()[entry['body_line'] - 1].strip() != entry['body_path'].rsplit('\\', 1)[-1] + ':':
                 raise ValueError('Index does not locate the native body: ' + topic['component'])
         stored = selected['binding_source']

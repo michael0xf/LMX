@@ -57,7 +57,7 @@ re_t re_compile ( const char * pattern )
 
 **Нативный результат:** `re_t`.
 
-**Форма вызова [`re_compile`](../text.lm2#L9339):**
+**Форма вызова [`re_compile`](../text.lm2#L9338):**
 
 ```lm2
 text.tiny_regex_c\re_compile(input_pattern)
@@ -77,7 +77,7 @@ text.tiny_regex_c\re_compile(@digits[0])
 
 **Реализация C:** [re.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-109)
 
-Источник: [re.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-49) · [LMX adapter: text.lm2:9333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9333) · [re.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-50) · [LMX adapter: text.lm2:9333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9333)
+Источник: [re.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-49) · [LMX adapter: text.lm2:9332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9332) · [re.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-50) · [LMX adapter: text.lm2:9332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9332)
 
 [По теме: Как regular expressions и parser раскрывают структуру текста](../../../../html/read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
@@ -103,7 +103,7 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`re_match`](../text.lm2#L9353):**
+**Форма вызова [`re_match`](../text.lm2#L9352):**
 
 ```lm2
 text.tiny_regex_c\re_match(input_pattern input_text input_matchlength)
@@ -132,7 +132,7 @@ text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
 
 **Реализация C:** [re.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-73)
 
-Источник: [re.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-72) · [re.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-57) · [LMX adapter: text.lm2:9344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9344) · [re.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-58) · [LMX adapter: text.lm2:9344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9344)
+Источник: [re.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-72) · [re.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-57) · [LMX adapter: text.lm2:9343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9343) · [re.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-58) · [LMX adapter: text.lm2:9343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9343)
 
 [По теме: Как regular expressions и parser раскрывают структуру текста](../../../../html/read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
@@ -155,10 +155,10 @@ RegexExtractPrice:
         int:
             length := 0
             offset := text.re_match(@pricePattern[0], input, @length)
-        Standard\assert(offset = 7 && length = 5)
-        Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
-        Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
-        Standard\puts("price: 12.50")
+        standard.assert(offset = 7 && length = 5)
+        standard.assert(standard.memcmp(@inputBytes[offset], "12.50", length) = 0)
+        standard.assert(standard.memcmp(@inputBytes[offset] "12.50" length) = 0)
+        standard.puts("price: 12.50")
         return: 0
 ```
 
@@ -188,7 +188,7 @@ int re_matchp ( re_t pattern , const char * text , int * matchlength )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`re_matchp`](../text.lm2#L9368):**
+**Форма вызова [`re_matchp`](../text.lm2#L9367):**
 
 ```lm2
 text.tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
@@ -211,7 +211,7 @@ text.tiny_regex_c\re_matchp(compiled @sourceText[0] @length)
 
 **Реализация C:** [re.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-78)
 
-Источник: [re.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-53) · [LMX adapter: text.lm2:9358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9358) · [re.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-54) · [LMX adapter: text.lm2:9358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9358)
+Источник: [re.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-53) · [LMX adapter: text.lm2:9357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9357) · [re.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=ru#line-54) · [LMX adapter: text.lm2:9357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9357)
 
 [По теме: Как regular expressions и parser раскрывают структуру текста](../../../../html/read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
@@ -235,12 +235,12 @@ RegexReusePattern:
             extendedCode := "AB-123x\0"
         pattern :text.tiny_regex_c\re_t text.re_compile(@codePattern[0])
         length :int 0
-        Standard\assert(pattern != 0)
-        Standard\assert(text.re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
-        Standard\assert(text.re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
-        Standard\assert(text.re_matchp(pattern, @lowercaseCode[0], @length) = -1)
-        Standard\assert(text.re_matchp(pattern, @extendedCode[0], @length) = -1)
-        Standard\puts("codes: 2 accepted, 2 rejected")
+        standard.assert(pattern != 0)
+        standard.assert(text.re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+        standard.assert(text.re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+        standard.assert(text.re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+        standard.assert(text.re_matchp(pattern, @extendedCode[0], @length) = -1)
+        standard.puts("codes: 2 accepted, 2 rejected")
         return: 0
 ```
 

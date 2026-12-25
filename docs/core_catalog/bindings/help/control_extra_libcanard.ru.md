@@ -54,7 +54,7 @@ void canard_destroy ( canard_t * const self )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`canard_destroy`](../net.lm2#L1200):**
+**Форма вызова [`canard_destroy`](../net.lm2#L1199):**
 
 ```lm2
 net.can\libcanard\canard_destroy(input_self)
@@ -75,7 +75,7 @@ if: releasePending
 
 **Реализация C:** [canard.c:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1994)
 
-Источник: [canard.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-399) · [LMX adapter: net.lm2:1192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1192) · [canard.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-402) · [LMX adapter: net.lm2:1192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1192) · [canard.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-399) · [LMX adapter: net.lm2:1192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1192)
+Источник: [canard.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-399) · [LMX adapter: net.lm2:1191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1191) · [canard.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-402) · [LMX adapter: net.lm2:1191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1191) · [canard.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-399) · [LMX adapter: net.lm2:1191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1191)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -101,7 +101,7 @@ canard_subscription_t * canard_find_subscription ( const canard_t * const self ,
 
 **Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_find_subscription`](../net.lm2#L1790):**
+**Форма вызова [`canard_find_subscription`](../net.lm2#L1789):**
 
 ```lm2
 net.can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
@@ -109,7 +109,7 @@ net.can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
 
 **Реализация C:** [canard.c:1843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1843)
 
-Источник: [canard.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-540) · [LMX adapter: net.lm2:1777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1777) · [canard.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-542) · [LMX adapter: net.lm2:1777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1777) · [canard.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-540) · [LMX adapter: net.lm2:1777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1777)
+Источник: [canard.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-540) · [LMX adapter: net.lm2:1776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1776) · [canard.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-542) · [LMX adapter: net.lm2:1776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1776) · [canard.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-540) · [LMX adapter: net.lm2:1776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1776)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -137,7 +137,7 @@ bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp ,
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`canard_ingest_frame`](../net.lm2#L1618):**
+**Форма вызова [`canard_ingest_frame`](../net.lm2#L1617):**
 
 ```lm2
 net.can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
@@ -159,7 +159,7 @@ if: flag
 
 **Реализация C:** [canard.c:2071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-2071)
 
-Источник: [canard.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-422) · [LMX adapter: net.lm2:1600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1600) · [canard.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-429) · [LMX adapter: net.lm2:1600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1600) · [canard.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-422) · [LMX adapter: net.lm2:1600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1600)
+Источник: [canard.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-422) · [LMX adapter: net.lm2:1599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1599) · [canard.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-429) · [LMX adapter: net.lm2:1599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1599) · [canard.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-422) · [LMX adapter: net.lm2:1599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1599)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -181,7 +181,7 @@ static inline uint_least8_t canard_kind_version ( const canard_kind_t kind )
 
 **Нативный результат:** `uint_least8_t`.
 
-**Форма вызова [`canard_kind_version`](../net.lm2#L1223):**
+**Форма вызова [`canard_kind_version`](../net.lm2#L1222):**
 
 ```lm2
 net.can\libcanard\canard_kind_version(input_kind)
@@ -202,9 +202,9 @@ ReadCanardKindVersion:
 
 При вызове `run` получим значение типа `uint_least8_t`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [canard.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-107) · [LMX adapter: net.lm2:1217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1217)
+**Реализация в заголовке:** [canard.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-107) · [LMX adapter: net.lm2:1216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1216)
 
-Источник: [canard.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-107) · [LMX adapter: net.lm2:1217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1217)
+Источник: [canard.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-107) · [LMX adapter: net.lm2:1216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1216)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -234,7 +234,7 @@ bool canard_new ( canard_t * const self , const canard_vtable_t * const vtable ,
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`canard_new`](../net.lm2#L1740):**
+**Форма вызова [`canard_new`](../net.lm2#L1739):**
 
 ```lm2
 net.can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
@@ -282,7 +282,7 @@ iface_bitmap — набор интерфейсов, доступных на эт
 
 **Реализация C:** [canard.c:1964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1964)
 
-Источник: [canard.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-363) · [LMX adapter: net.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1714) · [canard.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-391) · [LMX adapter: net.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1714) · [canard.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-363) · [LMX adapter: net.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1714)
+Источник: [canard.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-363) · [LMX adapter: net.lm2:1713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1713) · [canard.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-391) · [LMX adapter: net.lm2:1713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1713) · [canard.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-363) · [LMX adapter: net.lm2:1713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1713)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -299,39 +299,39 @@ include: "../bindings/extensions/control_extra_libcanard.lm2"
 MoreSystemsCanardFrame:
     return: int
     run:
-        CanardNative.Bus: bus
-        Standard\memset(@bus 0 sizeof(bus))
-        CanardNative.Allocator: allocator
-        CanardNative.configureAllocator(@allocator)
-        CanardNative.Memory: memory
+        control_extra_libcanard.Bus: bus
+        standard.memset(@bus 0 sizeof(bus))
+        control_extra_libcanard.Allocator: allocator
+        control_extra_libcanard.configureAllocator(@allocator)
+        control_extra_libcanard.Memory: memory
         memory\vtable := @allocator
         memory\context := @bus
-        CanardNative.Resources: resources
+        control_extra_libcanard.Resources: resources
         resources\tx_transfer := memory
         resources\tx_frame := memory
         resources\rx_session := memory
         resources\rx_payload := memory
         resources\rx_filters := memory
-        CanardNative.Callbacks: callbacks
-        CanardNative.configureCallbacks(@callbacks)
-        CanardNative.Node: node
-        Standard\assert(net.can\libcanard\canard_new(@node @callbacks resources 1 8 123 0))
+        control_extra_libcanard.Callbacks: callbacks
+        control_extra_libcanard.configureCallbacks(@callbacks)
+        control_extra_libcanard.Node: node
+        standard.assert(net.can\libcanard\canard_new(@node @callbacks resources 1 8 123 0))
         \user_context := @bus
         \tx\fd := 0
-        Standard\assert(net.can\libcanard\canard_set_node_id(@node 11))
+        standard.assert(net.can\libcanard\canard_set_node_id(@node 11))
         payload :[]uchar [10 20 30]
-        CanardNative.Payload: data
+        control_extra_libcanard.Payload: data
         data\bytes\size := 3
         data\bytes\data := @payload[0]
         data\next := 0
-        Standard\assert(net.can\libcanard\canard_publish_13b(@node 2000 1 CanardNative.canard_prio_nominal() 123 7 data 0))
-        Standard\assert(net.can\libcanard\canard_pending_ifaces(@node) = 1)
+        standard.assert(net.can\libcanard\canard_publish_13b(@node 2000 1 control_extra_libcanard.canard_prio_nominal() 123 7 data 0))
+        standard.assert(net.can\libcanard\canard_pending_ifaces(@node) = 1)
         net.can\libcanard\canard_poll(@node 1)
-        Standard\assert(net.can\libcanard\canard_pending_ifaces(@node) = 0 && bus\count = 1 && bus\size = 4)
-        Standard\assert(Standard\memcmp(bus\bytes @payload[0] 3) = 0 && bus\bytes[3] = 0xe7)
+        standard.assert(net.can\libcanard\canard_pending_ifaces(@node) = 0 && bus\count = 1 && bus\size = 4)
+        standard.assert(standard.memcmp(bus\bytes @payload[0] 3) = 0 && bus\bytes[3] = 0xe7)
         net.can\libcanard\canard_destroy(@node)
-        Standard\assert(bus\allocations = 0)
-        Standard\puts("CAN frame: 0A 14 1E E7; queue drained")
+        standard.assert(bus\allocations = 0)
+        standard.puts("CAN frame: 0A 14 1E E7; queue drained")
         return: 0
 ```
 
@@ -359,7 +359,7 @@ uint_least8_t canard_pending_ifaces ( const canard_t * const self )
 
 **Нативный результат:** `uint_least8_t`.
 
-**Форма вызова [`canard_pending_ifaces`](../net.lm2#L1235):**
+**Форма вызова [`canard_pending_ifaces`](../net.lm2#L1234):**
 
 ```lm2
 net.can\libcanard\canard_pending_ifaces(input_self)
@@ -367,7 +367,7 @@ net.can\libcanard\canard_pending_ifaces(input_self)
 
 **Реализация C:** [canard.c:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-870)
 
-Источник: [canard.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-419) · [LMX adapter: net.lm2:1228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1228) · [canard.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-420) · [LMX adapter: net.lm2:1228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1228) · [canard.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-419) · [LMX adapter: net.lm2:1228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1228)
+Источник: [canard.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-419) · [LMX adapter: net.lm2:1227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1227) · [canard.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-420) · [LMX adapter: net.lm2:1227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1227) · [canard.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-419) · [LMX adapter: net.lm2:1227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1227)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -390,7 +390,7 @@ void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bi
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`canard_poll`](../net.lm2#L1772):**
+**Форма вызова [`canard_poll`](../net.lm2#L1771):**
 
 ```lm2
 net.can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
@@ -398,7 +398,7 @@ net.can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
 
 **Реализация C:** [canard.c:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-2023)
 
-Источник: [canard.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-411) · [LMX adapter: net.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1761) · [canard.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-417) · [LMX adapter: net.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1761) · [canard.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-411) · [LMX adapter: net.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1761)
+Источник: [canard.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-411) · [LMX adapter: net.lm2:1760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1760) · [canard.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-417) · [LMX adapter: net.lm2:1760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1760) · [canard.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-411) · [LMX adapter: net.lm2:1760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1760)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -427,7 +427,7 @@ bool canard_publish_13b ( canard_t * const self , const canard_us_t deadline , c
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`canard_publish_13b`](../net.lm2#L1650):**
+**Форма вызова [`canard_publish_13b`](../net.lm2#L1649):**
 
 ```lm2
 net.can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -435,7 +435,7 @@ net.can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitma
 
 **Реализация C:** [canard.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-916)
 
-Источник: [canard.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-465) · [LMX adapter: net.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1623)
+Источник: [canard.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-465) · [LMX adapter: net.lm2:1622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1622)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -466,7 +466,7 @@ bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , c
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`canard_publish_16b`](../net.lm2#L1674):**
+**Форма вызова [`canard_publish_16b`](../net.lm2#L1673):**
 
 ```lm2
 net.can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -485,7 +485,7 @@ net.can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitma
 
 **Реализация C:** [canard.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-881)
 
-Источник: [canard.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-444) · [LMX adapter: net.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1623) · [canard.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-457) · [LMX adapter: net.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1623) · [canard.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-444) · [LMX adapter: net.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1623)
+Источник: [canard.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-444) · [LMX adapter: net.lm2:1622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1622) · [canard.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-457) · [LMX adapter: net.lm2:1622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1622) · [canard.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-444) · [LMX adapter: net.lm2:1622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1622)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -508,7 +508,7 @@ void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`canard_refcount_dec`](../net.lm2#L1465):**
+**Форма вызова [`canard_refcount_dec`](../net.lm2#L1464):**
 
 ```lm2
 net.can\libcanard\canard_refcount_dec(input_self input_obj)
@@ -529,7 +529,7 @@ if: hasItem
 
 **Реализация C:** [canard.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-388)
 
-Источник: [canard.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-440) · [LMX adapter: net.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1456) · [canard.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-442) · [LMX adapter: net.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1456) · [canard.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-440) · [LMX adapter: net.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1456)
+Источник: [canard.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-440) · [LMX adapter: net.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1455) · [canard.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-442) · [LMX adapter: net.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1455) · [canard.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-440) · [LMX adapter: net.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1455)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -551,7 +551,7 @@ void canard_refcount_inc ( const canard_bytes_t obj )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`canard_refcount_inc`](../net.lm2#L1212):**
+**Форма вызова [`canard_refcount_inc`](../net.lm2#L1211):**
 
 ```lm2
 net.can\libcanard\canard_refcount_inc(input_obj)
@@ -559,7 +559,7 @@ net.can\libcanard\canard_refcount_inc(input_obj)
 
 **Реализация C:** [canard.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-379)
 
-Источник: [canard.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-435) · [LMX adapter: net.lm2:1205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1205) · [canard.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-438) · [LMX adapter: net.lm2:1205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1205) · [canard.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-435) · [LMX adapter: net.lm2:1205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1205)
+Источник: [canard.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-435) · [LMX adapter: net.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1204) · [canard.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-438) · [LMX adapter: net.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1204) · [canard.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-435) · [LMX adapter: net.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1204)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -590,7 +590,7 @@ bool canard_request ( canard_t * const self , const canard_us_t deadline , const
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`canard_request`](../net.lm2#L1528):**
+**Форма вызова [`canard_request`](../net.lm2#L1527):**
 
 ```lm2
 net.can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
@@ -598,7 +598,7 @@ net.can\libcanard\canard_request(input_self input_deadline input_priority input_
 
 **Реализация C:** [canard.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-960)
 
-Источник: [canard.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-474) · [LMX adapter: net.lm2:1501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1501) · [canard.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-475) · [LMX adapter: net.lm2:1501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1501) · [canard.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-474) · [LMX adapter: net.lm2:1501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1501)
+Источник: [canard.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-474) · [LMX adapter: net.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1500) · [canard.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-475) · [LMX adapter: net.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1500) · [canard.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-474) · [LMX adapter: net.lm2:1500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1500)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -629,7 +629,7 @@ bool canard_respond ( canard_t * const self , const canard_us_t deadline , const
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`canard_respond`](../net.lm2#L1497):**
+**Форма вызова [`canard_respond`](../net.lm2#L1496):**
 
 ```lm2
 net.can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
@@ -637,7 +637,7 @@ net.can\libcanard\canard_respond(input_self input_deadline input_priority input_
 
 **Реализация C:** [canard.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-973)
 
-Источник: [canard.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-484) · [LMX adapter: net.lm2:1470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1470) · [canard.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-485) · [LMX adapter: net.lm2:1470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1470) · [canard.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-484) · [LMX adapter: net.lm2:1470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1470)
+Источник: [canard.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-484) · [LMX adapter: net.lm2:1469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1469) · [canard.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-485) · [LMX adapter: net.lm2:1469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1469) · [canard.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-484) · [LMX adapter: net.lm2:1469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1469)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -662,7 +662,7 @@ bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`canard_set_node_id`](../net.lm2#L1757):**
+**Форма вызова [`canard_set_node_id`](../net.lm2#L1756):**
 
 ```lm2
 net.can\libcanard\canard_set_node_id(input_self input_node_id)
@@ -684,7 +684,7 @@ if: flag
 
 **Реализация C:** [canard.c:2010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-2010)
 
-Источник: [canard.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-404) · [LMX adapter: net.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1745) · [canard.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-409) · [LMX adapter: net.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1745) · [canard.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-404) · [LMX adapter: net.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1745)
+Источник: [canard.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-404) · [LMX adapter: net.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1744) · [canard.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-409) · [LMX adapter: net.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1744) · [canard.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-404) · [LMX adapter: net.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1744)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -711,7 +711,7 @@ canard_subscription_t * canard_subscribe_13b ( canard_t * const self , canard_su
 
 **Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_subscribe_13b`](../net.lm2#L1318):**
+**Форма вызова [`canard_subscribe_13b`](../net.lm2#L1317):**
 
 ```lm2
 net.can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -719,7 +719,7 @@ net.can\libcanard\canard_subscribe_13b(input_self input_subscription input_subje
 
 **Реализация C:** [canard.c:1801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1801)
 
-Источник: [canard.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-510) · [LMX adapter: net.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1297)
+Источник: [canard.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-510) · [LMX adapter: net.lm2:1296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1296)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -748,7 +748,7 @@ canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_su
 
 **Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_subscribe_16b`](../net.lm2#L1337):**
+**Форма вызова [`canard_subscribe_16b`](../net.lm2#L1336):**
 
 ```lm2
 net.can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -766,7 +766,7 @@ net.can\libcanard\canard_subscribe_16b(input_self input_subscription input_subje
 
 **Реализация C:** [canard.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1790)
 
-Источник: [canard.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-494) · [LMX adapter: net.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1297) · [canard.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-504) · [LMX adapter: net.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1297) · [canard.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-494) · [LMX adapter: net.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1297)
+Источник: [canard.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-494) · [LMX adapter: net.lm2:1296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1296) · [canard.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-504) · [LMX adapter: net.lm2:1296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1296) · [canard.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-494) · [LMX adapter: net.lm2:1296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1296)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -795,7 +795,7 @@ canard_subscription_t * canard_subscribe_request ( canard_t * const self , canar
 
 **Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_subscribe_request`](../net.lm2#L1293):**
+**Форма вызова [`canard_subscribe_request`](../net.lm2#L1292):**
 
 ```lm2
 net.can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
@@ -803,7 +803,7 @@ net.can\libcanard\canard_subscribe_request(input_self input_subscription input_s
 
 **Реализация C:** [canard.c:1819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1819)
 
-Источник: [canard.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-517) · [LMX adapter: net.lm2:1268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1268) · [canard.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-523) · [LMX adapter: net.lm2:1268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1268) · [canard.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-517) · [LMX adapter: net.lm2:1268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1268)
+Источник: [canard.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-517) · [LMX adapter: net.lm2:1267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1267) · [canard.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-523) · [LMX adapter: net.lm2:1267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1267) · [canard.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-517) · [LMX adapter: net.lm2:1267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1267)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -831,7 +831,7 @@ canard_subscription_t * canard_subscribe_response ( canard_t * const self , cana
 
 **Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_subscribe_response`](../net.lm2#L1393):**
+**Форма вызова [`canard_subscribe_response`](../net.lm2#L1392):**
 
 ```lm2
 net.can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
@@ -839,7 +839,7 @@ net.can\libcanard\canard_subscribe_response(input_self input_subscription input_
 
 **Реализация C:** [canard.c:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1832)
 
-Источник: [canard.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-530) · [LMX adapter: net.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1372) · [canard.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-534) · [LMX adapter: net.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1372) · [canard.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-530) · [LMX adapter: net.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1372)
+Источник: [canard.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-530) · [LMX adapter: net.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1371) · [canard.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-534) · [LMX adapter: net.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1371) · [canard.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-530) · [LMX adapter: net.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1371)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -862,7 +862,7 @@ void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`canard_unsubscribe`](../net.lm2#L1263):**
+**Форма вызова [`canard_unsubscribe`](../net.lm2#L1262):**
 
 ```lm2
 net.can\libcanard\canard_unsubscribe(input_self input_subscription)
@@ -870,7 +870,7 @@ net.can\libcanard\canard_unsubscribe(input_self input_subscription)
 
 **Реализация C:** [canard.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1891)
 
-Источник: [canard.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-546) · [LMX adapter: net.lm2:1253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1253) · [canard.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-548) · [LMX adapter: net.lm2:1253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1253) · [canard.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-546) · [LMX adapter: net.lm2:1253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1253)
+Источник: [canard.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-546) · [LMX adapter: net.lm2:1252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1252) · [canard.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-548) · [LMX adapter: net.lm2:1252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1252) · [canard.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-546) · [LMX adapter: net.lm2:1252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1252)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -894,7 +894,7 @@ uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_
 
 **Нативный результат:** `uint16_t`.
 
-**Форма вызова [`canard_v0_crc_seed_from_data_type_signature`](../net.lm2#L1248):**
+**Форма вызова [`canard_v0_crc_seed_from_data_type_signature`](../net.lm2#L1247):**
 
 ```lm2
 net.can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
@@ -902,7 +902,7 @@ net.can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_si
 
 **Реализация C:** [canard.c:2097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-2097)
 
-Источник: [canard.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-655) · [LMX adapter: net.lm2:1240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1240) · [canard.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-657) · [LMX adapter: net.lm2:1240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1240) · [canard.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-655) · [LMX adapter: net.lm2:1240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1240)
+Источник: [canard.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-655) · [LMX adapter: net.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1239) · [canard.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-657) · [LMX adapter: net.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1239) · [canard.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-655) · [LMX adapter: net.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1239)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -934,7 +934,7 @@ bool canard_v0_publish ( canard_t * const self , const canard_us_t deadline , co
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`canard_v0_publish`](../net.lm2#L1709):**
+**Форма вызова [`canard_v0_publish`](../net.lm2#L1708):**
 
 ```lm2
 net.can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
@@ -972,7 +972,7 @@ Interface bitmap объединяется побитовой операцией 
 
 **Реализация C:** [canard.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-986)
 
-Источник: [canard.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-550) · [LMX adapter: net.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1679) · [canard.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-587) · [LMX adapter: net.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1679) · [canard.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-550) · [LMX adapter: net.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1679)
+Источник: [canard.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-550) · [LMX adapter: net.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1678) · [canard.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-587) · [LMX adapter: net.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1678) · [canard.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-550) · [LMX adapter: net.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1678)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -1004,7 +1004,7 @@ bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , co
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`canard_v0_request`](../net.lm2#L1595):**
+**Форма вызова [`canard_v0_request`](../net.lm2#L1594):**
 
 ```lm2
 net.can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
@@ -1012,7 +1012,7 @@ net.can\libcanard\canard_v0_request(input_self input_deadline input_priority inp
 
 **Реализация C:** [canard.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1031)
 
-Источник: [canard.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-597) · [LMX adapter: net.lm2:1566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1566) · [canard.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-599) · [LMX adapter: net.lm2:1566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1566) · [canard.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-597) · [LMX adapter: net.lm2:1566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1566)
+Источник: [canard.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-597) · [LMX adapter: net.lm2:1565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1565) · [canard.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-599) · [LMX adapter: net.lm2:1565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1565) · [canard.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-597) · [LMX adapter: net.lm2:1565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1565)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -1044,7 +1044,7 @@ bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , co
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`canard_v0_respond`](../net.lm2#L1562):**
+**Форма вызова [`canard_v0_respond`](../net.lm2#L1561):**
 
 ```lm2
 net.can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
@@ -1052,7 +1052,7 @@ net.can\libcanard\canard_v0_respond(input_self input_deadline input_priority inp
 
 **Реализация C:** [canard.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1045)
 
-Источник: [canard.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-609) · [LMX adapter: net.lm2:1533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1533) · [canard.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-611) · [LMX adapter: net.lm2:1533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1533) · [canard.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-609) · [LMX adapter: net.lm2:1533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1533)
+Источник: [canard.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-609) · [LMX adapter: net.lm2:1532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1532) · [canard.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-611) · [LMX adapter: net.lm2:1532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1532) · [canard.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-609) · [LMX adapter: net.lm2:1532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1532)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -1082,7 +1082,7 @@ canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_sub
 
 **Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_v0_subscribe`](../net.lm2#L1367):**
+**Форма вызова [`canard_v0_subscribe`](../net.lm2#L1366):**
 
 ```lm2
 net.can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -1090,7 +1090,7 @@ net.can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_t
 
 **Реализация C:** [canard.c:1850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1850)
 
-Источник: [canard.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-621) · [LMX adapter: net.lm2:1342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1342) · [canard.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-625) · [LMX adapter: net.lm2:1342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1342) · [canard.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-621) · [LMX adapter: net.lm2:1342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1342)
+Источник: [canard.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-621) · [LMX adapter: net.lm2:1341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1341) · [canard.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-625) · [LMX adapter: net.lm2:1341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1341) · [canard.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-621) · [LMX adapter: net.lm2:1341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1341)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -1120,7 +1120,7 @@ canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , ca
 
 **Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_v0_subscribe_request`](../net.lm2#L1423):**
+**Форма вызова [`canard_v0_subscribe_request`](../net.lm2#L1422):**
 
 ```lm2
 net.can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -1128,7 +1128,7 @@ net.can\libcanard\canard_v0_subscribe_request(input_self input_subscription inpu
 
 **Реализация C:** [canard.c:1862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1862)
 
-Источник: [canard.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-633) · [LMX adapter: net.lm2:1398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1398) · [canard.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-636) · [LMX adapter: net.lm2:1398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1398) · [canard.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-633) · [LMX adapter: net.lm2:1398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1398)
+Источник: [canard.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-633) · [LMX adapter: net.lm2:1397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1397) · [canard.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-636) · [LMX adapter: net.lm2:1397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1397) · [canard.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-633) · [LMX adapter: net.lm2:1397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1397)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
@@ -1157,7 +1157,7 @@ canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , c
 
 **Нативный результат:** `canard_subscription_t *`.
 
-**Форма вызова [`canard_v0_subscribe_response`](../net.lm2#L1451):**
+**Форма вызова [`canard_v0_subscribe_response`](../net.lm2#L1450):**
 
 ```lm2
 net.can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)
@@ -1165,6 +1165,6 @@ net.can\libcanard\canard_v0_subscribe_response(input_self input_subscription inp
 
 **Реализация C:** [canard.c:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1880)
 
-Источник: [canard.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-644) · [LMX adapter: net.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1428) · [canard.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-648) · [LMX adapter: net.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1428) · [canard.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-644) · [LMX adapter: net.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1428)
+Источник: [canard.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-644) · [LMX adapter: net.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1427) · [canard.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-648) · [LMX adapter: net.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1427) · [canard.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-644) · [LMX adapter: net.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1427)
 
 [По теме: Как CAN, Cyphal и Modbus связывают controllers](../../../../html/read.html?doc=html/reading/fieldbus.ru.md&lang=ru)

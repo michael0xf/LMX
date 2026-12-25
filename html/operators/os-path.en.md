@@ -12,10 +12,10 @@ A path can be split into a root, directory and name, joined with another part or
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6343) | Memory, strings, containers, files and system services. |
-| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_whereami.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6549) | Discover the current executable or module path using the selected host implementation. |
-| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_tinydir.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6420) | Directory traversal and file-property queries. |
-| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5935) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6342) | Memory, strings, containers, files and system services. |
+| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_whereami.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6548) | Discover the current executable or module path using the selected host implementation. |
+| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_tinydir.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6419) | Directory traversal and file-property queries. |
+| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5934) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
 
 ## Contents
 
@@ -36,14 +36,14 @@ Parsing extracts the root, directory, name and extension without reading file co
 | `basename`, `extension`, `length` | basename and extension receive a pointer into path; length receives the matched portion's byte length. A cwalk extension starts with the dot; use its outputs only when true is returned. get_dirname and get_root write the length of a leading path portion to length. The extracted portion is not necessarily NUL-terminated at its boundary. |
 | `segment` | The cwalk traversal structure: get_first_segment/get_last_segment fill it from path; get_next_segment/get_previous_segment advance its position. get_segment_type reads the selected segment; change_segment uses its source path and selected portion. |
 
-- [`os.path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6098)
+- [`os.path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6097)
 
   Changes the basename of a file path.
 
   **Result:** Returns the size which the complete new path would have if it was
   not truncated.
 
-  **Call shape [`cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6098):**
+  **Call shape [`cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6097):**
 
   ```lm2
   os.path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
@@ -63,7 +63,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-972)
 
-  Source: [cwalk.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-231) · [LMX adapter: os.lm2:6086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6086) · [cwalk.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-249) · [LMX adapter: os.lm2:6086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6086)
+  Source: [cwalk.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-231) · [LMX adapter: os.lm2:6085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6085) · [cwalk.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-249) · [LMX adapter: os.lm2:6085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6085)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_69c121dbf7dbe341).
 
@@ -71,14 +71,14 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6114)
+- [`os.path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6113)
 
   Changes the extension of a file path.
 
   **Result:** Returns the total size which the output would have if it was not
   truncated.
 
-  **Call shape [`cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6114):**
+  **Call shape [`cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6113):**
 
   ```lm2
   os.path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
@@ -100,7 +100,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1075)
 
-  Source: [cwalk.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-294) · [LMX adapter: os.lm2:6102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6102) · [cwalk.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-315) · [LMX adapter: os.lm2:6102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6102)
+  Source: [cwalk.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-294) · [LMX adapter: os.lm2:6101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6101) · [cwalk.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-315) · [LMX adapter: os.lm2:6101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a8bd7373d7c02b53).
 
@@ -125,17 +125,17 @@ Parsing extracts the root, directory, name and extension without reading file co
               sourcePath := "archive/report.csv\0"
               newExtension := ".json\0"
           @char:
-              output := Standard\malloc(128)
+              output := standard.malloc(128)
               extension := 0
           length :size_t 0
-          Standard\assert(output != 0)
-          os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
-          Standard\assert(os.path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
-          Standard\assert(Standard\strcmp(output, "archive/report.json") = 0)
-          Standard\assert(os.path\cwk_path_get_extension(output, @extension, @length))
-          Standard\assert(length = 5 && Standard\memcmp(extension, ".json", length) = 0)
-          Standard\puts(output)
-          Standard\free(output)
+          standard.assert(output != 0)
+          os.path\cwk_path_set_style(cwalk.CWK_STYLE_UNIX())
+          standard.assert(os.path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
+          standard.assert(standard.strcmp(output, "archive/report.json") = 0)
+          standard.assert(os.path\cwk_path_get_extension(output, @extension, @length))
+          standard.assert(length = 5 && standard.memcmp(extension, ".json", length) = 0)
+          standard.puts(output)
+          standard.free(output)
           return: 0
   ```
 
@@ -143,13 +143,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm3&lang=en&ref=main#line-1)
 
-- [`os.path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6130)
+- [`os.path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6129)
 
   Changes the root of a path.
 
   **Result:** Returns the total amount of characters of the new path.
 
-  **Call shape [`cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6130):**
+  **Call shape [`cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6129):**
 
   ```lm2
   os.path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
@@ -169,7 +169,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-895)
 
-  Source: [cwalk.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-171) · [LMX adapter: os.lm2:6118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6118) · [cwalk.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-188) · [LMX adapter: os.lm2:6118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6118)
+  Source: [cwalk.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-171) · [LMX adapter: os.lm2:6117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6117) · [cwalk.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-188) · [LMX adapter: os.lm2:6117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6117)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_723ee1a29966d7d8).
 
@@ -177,14 +177,14 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6221)
+- [`os.path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6220)
 
   Changes the content of a segment.
 
   **Result:** Returns the total size which would have been written if the output
   was not truncated.
 
-  **Call shape [`cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6221):**
+  **Call shape [`cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6220):**
 
   ```lm2
   os.path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
@@ -204,7 +204,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1361)
 
-  Source: [cwalk.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-426) · [LMX adapter: os.lm2:6208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6208) · [cwalk.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-443) · [LMX adapter: os.lm2:6208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6208)
+  Source: [cwalk.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-426) · [LMX adapter: os.lm2:6207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6207) · [cwalk.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-443) · [LMX adapter: os.lm2:6207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_8ee943a741172dff).
 
@@ -212,11 +212,11 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6018)
+- [`os.path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6017)
 
   Gets the basename of a file path.
 
-  **Call shape [`cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6018):**
+  **Call shape [`cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6017):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
@@ -236,7 +236,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-947)
 
-  Source: [cwalk.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-213) · [LMX adapter: os.lm2:6009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6009) · [cwalk.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-228) · [LMX adapter: os.lm2:6009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6009)
+  Source: [cwalk.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-213) · [LMX adapter: os.lm2:6008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6008) · [cwalk.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-228) · [LMX adapter: os.lm2:6008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6008)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_f6ccd4486c2de713).
 
@@ -244,11 +244,11 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6174)
+- [`os.path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6173)
 
   Gets the dirname of a file path.
 
-  **Call shape [`cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6174):**
+  **Call shape [`cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6173):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_dirname(input_path input_length)
@@ -266,7 +266,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1021)
 
-  Source: [cwalk.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-252) · [LMX adapter: os.lm2:6167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167) · [cwalk.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-263) · [LMX adapter: os.lm2:6167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167)
+  Source: [cwalk.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-252) · [LMX adapter: os.lm2:6166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6166) · [cwalk.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-263) · [LMX adapter: os.lm2:6166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_1c7dbb91c503421f).
 
@@ -274,13 +274,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6033)
+- [`os.path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6032)
 
   Gets the extension of a file path.
 
   **Result:** Returns true if an extension is found or false otherwise.
 
-  **Call shape [`cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6033):**
+  **Call shape [`cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6032):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
@@ -300,7 +300,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1038)
 
-  Source: [cwalk.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-265) · [LMX adapter: os.lm2:6022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6022) · [cwalk.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-280) · [LMX adapter: os.lm2:6022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6022)
+  Source: [cwalk.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-265) · [LMX adapter: os.lm2:6021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6021) · [cwalk.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-280) · [LMX adapter: os.lm2:6021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_490390dac14bebc0).
 
@@ -308,13 +308,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6195)
+- [`os.path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6194)
 
   Gets the first segment of a path.
 
   **Result:** Returns true if there is a segment or false if there is none.
 
-  **Call shape [`cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6195):**
+  **Call shape [`cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6194):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_first_segment(input_path input_segment)
@@ -331,7 +331,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1227)
 
-  Source: [cwalk.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-357) · [LMX adapter: os.lm2:6186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186) · [cwalk.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-368) · [LMX adapter: os.lm2:6186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186)
+  Source: [cwalk.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-357) · [LMX adapter: os.lm2:6185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6185) · [cwalk.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-368) · [LMX adapter: os.lm2:6185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a3ed9c04ac6e8da5).
 
@@ -339,13 +339,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6203)
+- [`os.path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6202)
 
   Gets the last segment of the path.
 
   **Result:** Returns true if there is a segment or false if there is none.
 
-  **Call shape [`cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6203):**
+  **Call shape [`cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6202):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_last_segment(input_path input_segment)
@@ -364,7 +364,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1242)
 
-  Source: [cwalk.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-371) · [LMX adapter: os.lm2:6186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186) · [cwalk.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-384) · [LMX adapter: os.lm2:6186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186)
+  Source: [cwalk.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-371) · [LMX adapter: os.lm2:6185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6185) · [cwalk.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-384) · [LMX adapter: os.lm2:6185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_d21933e8977a4e19).
 
@@ -372,13 +372,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6256)
+- [`os.path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6255)
 
   Advances to the next segment.
 
   **Result:** Returns true if another segment was found or false otherwise.
 
-  **Call shape [`cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6256):**
+  **Call shape [`cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6255):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_next_segment(input_segment)
@@ -395,7 +395,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1261)
 
-  Source: [cwalk.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-387) · [LMX adapter: os.lm2:6249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249) · [cwalk.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-397) · [LMX adapter: os.lm2:6249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249)
+  Source: [cwalk.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-387) · [LMX adapter: os.lm2:6248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6248) · [cwalk.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-397) · [LMX adapter: os.lm2:6248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_6cdac48814727d0f).
 
@@ -403,14 +403,14 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6263)
+- [`os.path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6262)
 
   Moves to the previous segment.
 
   **Result:** Returns true if there is a segment before this one or false
   otherwise.
 
-  **Call shape [`cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6263):**
+  **Call shape [`cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6262):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_previous_segment(input_segment)
@@ -427,7 +427,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1299)
 
-  Source: [cwalk.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-399) · [LMX adapter: os.lm2:6249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249) · [cwalk.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-410) · [LMX adapter: os.lm2:6249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249)
+  Source: [cwalk.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-399) · [LMX adapter: os.lm2:6248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6248) · [cwalk.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-410) · [LMX adapter: os.lm2:6248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a367a53e0140b6f9).
 
@@ -435,11 +435,11 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6181)
+- [`os.path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6180)
 
   Determines the root of a path.
 
-  **Call shape [`cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6181):**
+  **Call shape [`cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6180):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_root(input_path input_length)
@@ -456,7 +456,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-884)
 
-  Source: [cwalk.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-159) · [LMX adapter: os.lm2:6167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167) · [cwalk.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-169) · [LMX adapter: os.lm2:6167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167)
+  Source: [cwalk.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-159) · [LMX adapter: os.lm2:6166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6166) · [cwalk.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-169) · [LMX adapter: os.lm2:6166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_ca73545fb5618350).
 
@@ -464,13 +464,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6244)
+- [`os.path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6243)
 
   Gets the type of the submitted path segment.
 
   **Result:** Returns the type of the segment.
 
-  **Call shape [`cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6244):**
+  **Call shape [`cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6243):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_segment_type(input_segment)
@@ -488,7 +488,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1330)
 
-  Source: [cwalk.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-412) · [LMX adapter: os.lm2:6237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6237) · [cwalk.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-423) · [LMX adapter: os.lm2:6237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6237)
+  Source: [cwalk.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-412) · [LMX adapter: os.lm2:6236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6236) · [cwalk.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-423) · [LMX adapter: os.lm2:6236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_ba6c3f7205f18531).
 
@@ -496,13 +496,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L5969)
+- [`os.path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L5968)
 
   Determines whether the file path has an extension.
 
   **Result:** Returns true if the path has an extension or false otherwise.
 
-  **Call shape [`cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L5969):**
+  **Call shape [`cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L5968):**
 
   ```lm2
   os.path\cwalk\cwk_path_has_extension(input_path)
@@ -532,7 +532,7 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1066)
 
-  Source: [cwalk.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-283) · [LMX adapter: os.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962) · [cwalk.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-292) · [LMX adapter: os.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
+  Source: [cwalk.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-283) · [LMX adapter: os.lm2:5961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961) · [cwalk.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-292) · [LMX adapter: os.lm2:5961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_3b21db6a7aba0a1a).
 
@@ -540,17 +540,17 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L6367)
+- [`os.path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L6366)
 
-  **Call shape [`gb_path_extension`](../../docs/core_catalog/bindings/os.lm2#L6367):**
+  **Call shape [`gb_path_extension`](../../docs/core_catalog/bindings/os.lm2#L6366):**
 
   ```lm2
   os.path\gb\path_extension(input_path)
   ```
 
-  **Implementation in header:** [gb.h:8107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8107) · [LMX adapter: os.lm2:6357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6357)
+  **Implementation in header:** [gb.h:8107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8107) · [LMX adapter: os.lm2:6356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6356)
 
-  Source: [gb.h:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2076) · [LMX adapter: os.lm2:6357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6357)
+  Source: [gb.h:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2076) · [LMX adapter: os.lm2:6356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_59646a54d139ce76).
 
@@ -558,17 +558,17 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6386)
+- [`os.path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6385)
 
-  **Call shape [`gb_path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6386):**
+  **Call shape [`gb_path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6385):**
 
   ```lm2
   os.path\gb\path_is_root(input_path)
   ```
 
-  **Implementation in header:** [gb.h:8089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8089) · [LMX adapter: os.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6371)
+  **Implementation in header:** [gb.h:8089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8089) · [LMX adapter: os.lm2:6370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6370)
 
-  Source: [gb.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2074) · [LMX adapter: os.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6371)
+  Source: [gb.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2074) · [LMX adapter: os.lm2:6370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_250eecade7aaaa9f).
 
@@ -587,13 +587,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 | `path_a`, `path_b`, `paths` | join combines the two strings path_a and path_b; join_multiple takes a paths array terminated by a NULL pointer. Each path string is NUL-terminated. |
 | `buffer`, `buffer_size` | The output buffer and its byte capacity including room for NUL. The return value is the complete result length excluding NUL; compare it with buffer_size to detect truncation. Storing the complete result requires one byte more than the returned length. |
 
-- [`os.path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6066)
+- [`os.path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6065)
 
   Generates an absolute path based on a base.
 
   **Result:** Returns the total amount of characters of the new absolute path.
 
-  **Call shape [`cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6066):**
+  **Call shape [`cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6065):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
@@ -615,7 +615,7 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-681)
 
-  Source: [cwalk.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-74) · [LMX adapter: os.lm2:6054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6054) · [cwalk.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-93) · [LMX adapter: os.lm2:6054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6054)
+  Source: [cwalk.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-74) · [LMX adapter: os.lm2:6053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6053) · [cwalk.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-93) · [LMX adapter: os.lm2:6053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6053)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_216201e0298dc98c).
 
@@ -623,13 +623,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6050)
+- [`os.path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6049)
 
   Generates a relative path based on a base.
 
   **Result:** Returns the total amount of characters of the full path.
 
-  **Call shape [`cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6050):**
+  **Call shape [`cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6049):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
@@ -650,7 +650,7 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-753)
 
-  Source: [cwalk.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-96) · [LMX adapter: os.lm2:6038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6038) · [cwalk.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-114) · [LMX adapter: os.lm2:6038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6038)
+  Source: [cwalk.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-96) · [LMX adapter: os.lm2:6037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6037) · [cwalk.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-114) · [LMX adapter: os.lm2:6037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_8bdafbb7f8f05bcb).
 
@@ -675,18 +675,18 @@ Joining respects a path root, while normalization simplifies its textual compone
               basePath := "/srv/site/pages\0"
               imagePath := "/srv/site/assets/logo.svg\0"
           @char:
-              relative := Standard\malloc(128)
-              restored := Standard\malloc(128)
-          Standard\assert(relative != 0 && restored != 0)
-          os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
-          Standard\assert(os.path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
-          Standard\assert(Standard\strcmp(relative, "../assets/logo.svg") = 0)
-          Standard\assert(os.path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
-          Standard\assert(Standard\strcmp(restored, "/srv/site/assets/logo.svg") = 0)
-          Standard\assert(Standard\strcmp(relative "../assets/logo.svg") = 0)
-          Standard\puts("link: ../assets/logo.svg")
-          Standard\free(restored)
-          Standard\free(relative)
+              relative := standard.malloc(128)
+              restored := standard.malloc(128)
+          standard.assert(relative != 0 && restored != 0)
+          os.path\cwk_path_set_style(cwalk.CWK_STYLE_UNIX())
+          standard.assert(os.path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
+          standard.assert(standard.strcmp(relative, "../assets/logo.svg") = 0)
+          standard.assert(os.path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
+          standard.assert(standard.strcmp(restored, "/srv/site/assets/logo.svg") = 0)
+          standard.assert(standard.strcmp(relative "../assets/logo.svg") = 0)
+          standard.puts("link: ../assets/logo.svg")
+          standard.free(restored)
+          standard.free(relative)
           return: 0
   ```
 
@@ -694,13 +694,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm3&lang=en&ref=main#line-1)
 
-- [`os.path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5976)
+- [`os.path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5975)
 
   Determine whether the path is absolute or not.
 
   **Result:** Returns true if the path is absolute or false otherwise.
 
-  **Call shape [`cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5976):**
+  **Call shape [`cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L5975):**
 
   ```lm2
   os.path\cwalk\cwk_path_is_absolute(input_path)
@@ -728,7 +728,7 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-929)
 
-  Source: [cwalk.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-191) · [LMX adapter: os.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962) · [cwalk.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-200) · [LMX adapter: os.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
+  Source: [cwalk.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-191) · [LMX adapter: os.lm2:5961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961) · [cwalk.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-200) · [LMX adapter: os.lm2:5961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_57429dc8c975e83d).
 
@@ -736,13 +736,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5983)
+- [`os.path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5982)
 
   Determine whether the path is relative or not.
 
   **Result:** Returns true if the path is relative or false otherwise.
 
-  **Call shape [`cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5983):**
+  **Call shape [`cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L5982):**
 
   ```lm2
   os.path\cwalk\cwk_path_is_relative(input_path)
@@ -758,7 +758,7 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-941)
 
-  Source: [cwalk.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-202) · [LMX adapter: os.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962) · [cwalk.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-211) · [LMX adapter: os.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
+  Source: [cwalk.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-202) · [LMX adapter: os.lm2:5961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961) · [cwalk.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-211) · [LMX adapter: os.lm2:5961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_373e6cb7184a409a).
 
@@ -766,13 +766,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6082)
+- [`os.path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6081)
 
   Joins two paths together.
 
   **Result:** Returns the total amount of characters of the full, combined path.
 
-  **Call shape [`cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6082):**
+  **Call shape [`cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6081):**
 
   ```lm2
   os.path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
@@ -808,7 +808,7 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-860)
 
-  Source: [cwalk.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-117) · [LMX adapter: os.lm2:6070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6070) · [cwalk.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-135) · [LMX adapter: os.lm2:6070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6070)
+  Source: [cwalk.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-117) · [LMX adapter: os.lm2:6069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6069) · [cwalk.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-135) · [LMX adapter: os.lm2:6069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_56b69d2109e12f89).
 
@@ -816,13 +816,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6146)
+- [`os.path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6145)
 
   Joins multiple paths together.
 
   **Result:** Returns the total amount of characters of the full, combined path.
 
-  **Call shape [`cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6146):**
+  **Call shape [`cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6145):**
 
   ```lm2
   os.path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
@@ -845,7 +845,7 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-876)
 
-  Source: [cwalk.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-138) · [LMX adapter: os.lm2:6135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6135) · [cwalk.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-156) · [LMX adapter: os.lm2:6135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6135)
+  Source: [cwalk.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-138) · [LMX adapter: os.lm2:6134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6134) · [cwalk.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-156) · [LMX adapter: os.lm2:6134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_981e5c75a2c15d7d).
 
@@ -853,14 +853,14 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6162)
+- [`os.path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6161)
 
   Creates a normalized version of the path.
 
   **Result:** The size which the complete normalized path has if it was not
   truncated.
 
-  **Call shape [`cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6162):**
+  **Call shape [`cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6161):**
 
   ```lm2
   os.path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
@@ -886,7 +886,7 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1146)
 
-  Source: [cwalk.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-318) · [LMX adapter: os.lm2:6151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6151) · [cwalk.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-340) · [LMX adapter: os.lm2:6151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6151)
+  Source: [cwalk.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-318) · [LMX adapter: os.lm2:6150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6150) · [cwalk.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-340) · [LMX adapter: os.lm2:6150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_1470bbef0221734d).
 
@@ -908,14 +908,14 @@ Joining respects a path root, while normalization simplifies its textual compone
       return: int
       run:
           sourcePath :[]char "/home/ana/./notes/../report.txt\0"
-          normalized :@char Standard\malloc(128)
-          Standard\assert(normalized != 0)
-          os.path\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())
+          normalized :@char standard.malloc(128)
+          standard.assert(normalized != 0)
+          os.path\cwk_path_set_style(cwalk.CWK_STYLE_UNIX())
           length :size_t os.path\cwk_path_normalize(@sourcePath[0], normalized, 128)
-          Standard\assert(length < 128 && length = Standard\strlen(normalized))
-          Standard\assert(Standard\strcmp(normalized, "/home/ana/report.txt") = 0)
-          Standard\puts(normalized)
-          Standard\free(normalized)
+          standard.assert(length < 128 && length = standard.strlen(normalized))
+          standard.assert(standard.strcmp(normalized, "/home/ana/report.txt") = 0)
+          standard.puts(normalized)
+          standard.free(normalized)
           return: 0
   ```
 
@@ -923,17 +923,17 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm3&lang=en&ref=main#line-1)
 
-- [`os.path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6376)
+- [`os.path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6375)
 
-  **Call shape [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6376):**
+  **Call shape [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6375):**
 
   ```lm2
   os.path\gb\path_is_absolute(input_path)
   ```
 
-  **Implementation in header:** [gb.h:8074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8074) · [LMX adapter: os.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6371)
+  **Implementation in header:** [gb.h:8074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8074) · [LMX adapter: os.lm2:6370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6370)
 
-  Source: [gb.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2072) · [LMX adapter: os.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6371)
+  Source: [gb.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2072) · [LMX adapter: os.lm2:6370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c9b0aa026bb86e6c).
 
@@ -941,17 +941,17 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6381)
+- [`os.path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6380)
 
-  **Call shape [`gb_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6381):**
+  **Call shape [`gb_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6380):**
 
   ```lm2
   os.path\gb\path_is_relative(input_path)
   ```
 
-  **Implementation in header:** [gb.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8087) · [LMX adapter: os.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6371)
+  **Implementation in header:** [gb.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8087) · [LMX adapter: os.lm2:6370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6370)
 
-  Source: [gb.h:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2073) · [LMX adapter: os.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6371)
+  Source: [gb.h:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2073) · [LMX adapter: os.lm2:6370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a69b55a5b09feb5f).
 
@@ -1000,13 +1000,13 @@ This group combines path comparison with queries about actual files or directori
 | `out`, `capacity` | The whereami buffer and its byte capacity. First call with out = NULL and capacity = 0 to obtain the path length; allocate length + 1 bytes, call again, and append NUL yourself. whereami does not append NUL. The return value is the length excluding NUL, or -1 on failure. |
 | `dirname_length` | An optional whereami output pointer for the directory portion's length. It is filled only when capacity is sufficient; NULL means the length is not needed. |
 
-- [`os.path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5947)
+- [`os.path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5946)
 
   Finds common portions in two paths.
 
   **Result:** Returns the number of characters which are common in the base path.
 
-  **Call shape [`cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5947):**
+  **Call shape [`cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5946):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
@@ -1023,7 +1023,7 @@ This group combines path comparison with queries about actual files or directori
 
   **C implementation:** [cwalk.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1158)
 
-  Source: [cwalk.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-343) · [LMX adapter: os.lm2:5939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5939) · [cwalk.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-354) · [LMX adapter: os.lm2:5939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5939)
+  Source: [cwalk.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-343) · [LMX adapter: os.lm2:5938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5938) · [cwalk.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-354) · [LMX adapter: os.lm2:5938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5938)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_4a01ef7cfcfaeab9).
 
@@ -1031,13 +1031,13 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6232)
+- [`os.path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6231)
 
   Gets the path style configuration.
 
   **Result:** Returns the current path style configuration.
 
-  **Call shape [`cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6232):**
+  **Call shape [`cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6231):**
 
   ```lm2
   os.path\cwalk\cwk_path_get_style()
@@ -1053,7 +1053,7 @@ This group combines path comparison with queries about actual files or directori
 
   **C implementation:** [cwalk.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1475)
 
-  Source: [cwalk.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-484) · [LMX adapter: os.lm2:6225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6225) · [cwalk.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-492) · [LMX adapter: os.lm2:6225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6225)
+  Source: [cwalk.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-484) · [LMX adapter: os.lm2:6224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6224) · [cwalk.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-492) · [LMX adapter: os.lm2:6224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6224)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_825eaee5cbc088aa).
 
@@ -1061,13 +1061,13 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5958)
+- [`os.path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5957)
 
   Guesses the path style.
 
   **Result:** Returns the style which is most likely used for the path.
 
-  **Call shape [`cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5958):**
+  **Call shape [`cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5957):**
 
   ```lm2
   os.path\cwalk\cwk_path_guess_style(input_path)
@@ -1084,7 +1084,7 @@ This group combines path comparison with queries about actual files or directori
 
   **C implementation:** [cwalk.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1414)
 
-  Source: [cwalk.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-459) · [LMX adapter: os.lm2:5951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5951) · [cwalk.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-469) · [LMX adapter: os.lm2:5951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5951)
+  Source: [cwalk.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-459) · [LMX adapter: os.lm2:5950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5950) · [cwalk.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-469) · [LMX adapter: os.lm2:5950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_3c35b8300cc05418).
 
@@ -1092,13 +1092,13 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L5994)
+- [`os.path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L5993)
 
   Checks whether the submitted pointer points to a separator.
 
   **Result:** Returns true if it is a separator, or false otherwise.
 
-  **Call shape [`cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L5994):**
+  **Call shape [`cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L5993):**
 
   ```lm2
   os.path\cwalk\cwk_path_is_separator(input_str)
@@ -1130,7 +1130,7 @@ This group combines path comparison with queries about actual files or directori
 
   **C implementation:** [cwalk.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1344)
 
-  Source: [cwalk.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-446) · [LMX adapter: os.lm2:5987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5987) · [cwalk.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-457) · [LMX adapter: os.lm2:5987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5987)
+  Source: [cwalk.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-446) · [LMX adapter: os.lm2:5986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5986) · [cwalk.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-457) · [LMX adapter: os.lm2:5986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_670ea66024d36ce0).
 
@@ -1138,11 +1138,11 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6004)
+- [`os.path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6003)
 
   Configures which path style is used.
 
-  **Call shape [`cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6004):**
+  **Call shape [`cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6003):**
 
   ```lm2
   os.path\cwalk\cwk_path_set_style(input_style)
@@ -1161,7 +1161,7 @@ This group combines path comparison with queries about actual files or directori
 
   **C implementation:** [cwalk.c:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1467)
 
-  Source: [cwalk.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-471) · [LMX adapter: os.lm2:5999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5999) · [cwalk.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-482) · [LMX adapter: os.lm2:5999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5999)
+  Source: [cwalk.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-471) · [LMX adapter: os.lm2:5998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5998) · [cwalk.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-482) · [LMX adapter: os.lm2:5998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5998)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_037b944d5b838ad2).
 
@@ -1169,17 +1169,17 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6362)
+- [`os.path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6361)
 
-  **Call shape [`gb_path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6362):**
+  **Call shape [`gb_path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6361):**
 
   ```lm2
   os.path\gb\path_base_name(input_path)
   ```
 
-  **Implementation in header:** [gb.h:8100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8100) · [LMX adapter: os.lm2:6357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6357)
+  **Implementation in header:** [gb.h:8100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8100) · [LMX adapter: os.lm2:6356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6356)
 
-  Source: [gb.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2075) · [LMX adapter: os.lm2:6357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6357)
+  Source: [gb.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2075) · [LMX adapter: os.lm2:6356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cef96ba1ccdeae90).
 
@@ -1187,17 +1187,17 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6398)
+- [`os.path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6397)
 
-  **Call shape [`gb_path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6398):**
+  **Call shape [`gb_path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6397):**
 
   ```lm2
   os.path\gb\path_get_full_name(input_a input_path)
   ```
 
-  **Implementation in header:** [gb.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8120) · [LMX adapter: os.lm2:6391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6391)
+  **Implementation in header:** [gb.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8120) · [LMX adapter: os.lm2:6390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6390)
 
-  Source: [gb.h:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2077) · [LMX adapter: os.lm2:6391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6391)
+  Source: [gb.h:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2077) · [LMX adapter: os.lm2:6390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6390)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cf6a39c5d0630973).
 
@@ -1205,7 +1205,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6511)
+- [`os.path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6510)
 
   **Upstream usage excerpt:**
 
@@ -1222,15 +1222,15 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6511):**
+  **Call shape [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6510):**
 
   ```lm2
   os.path\tinydir\tinydir_close(input_dir)
   ```
 
-  **Implementation in header:** [tinydir.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-424) · [LMX adapter: os.lm2:6507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6507)
+  **Implementation in header:** [tinydir.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-424) · [LMX adapter: os.lm2:6506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6506)
 
-  Source: [tinydir.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-242) · [LMX adapter: os.lm2:6507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6507) · [random_access_sample.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-32)
+  Source: [tinydir.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-242) · [LMX adapter: os.lm2:6506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6506) · [random_access_sample.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_2585a83e8ccbd515).
 
@@ -1238,7 +1238,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6493)
+- [`os.path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6492)
 
   **Upstream usage excerpt:**
 
@@ -1260,15 +1260,15 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6493):**
+  **Call shape [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6492):**
 
   ```lm2
   os.path\tinydir\tinydir_file_open(input_file input_path)
   ```
 
-  **Implementation in header:** [tinydir.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-640) · [LMX adapter: os.lm2:6485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6485)
+  **Implementation in header:** [tinydir.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-640) · [LMX adapter: os.lm2:6484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6484)
 
-  Source: [tinydir.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-254) · [LMX adapter: os.lm2:6485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6485) · [file_open_sample.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Ffile_open_sample.c&lang=en#line-12)
+  Source: [tinydir.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-254) · [LMX adapter: os.lm2:6484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6484) · [file_open_sample.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Ffile_open_sample.c&lang=en#line-12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_e12a950a0a52ddda).
 
@@ -1288,16 +1288,16 @@ This group combines path comparison with queries about actual files or directori
   MoreSystemsTinydirFile:
       return: int
       run:
-          output :@Standard\File Standard\fopen("report.csv" "wb")
-          Standard\assert(output != 0)
-          Standard\assert(Standard\fputs("name,value\n" output) >= 0)
-          Standard\assert(Standard\fclose(output) = 0)
+          output :@standard.File standard.fopen("report.csv" "wb")
+          standard.assert(output != 0)
+          standard.assert(standard.fputs("name,value\n" output) >= 0)
+          standard.assert(standard.fclose(output) = 0)
           file :os.path\tinydir\tinydir_file
-          Standard\assert(os.path\tinydir\tinydir_file_open(@file "report.csv") = 0)
-          Standard\assert(file\is_reg != 0 && file\is_dir = 0)
-          Standard\assert(Standard\strcmp(file\name "report.csv") = 0 && Standard\strcmp(file\extension "csv") = 0)
-          Standard\assert(Standard\remove("report.csv") = 0)
-          Standard\puts("file = report.csv; extension = csv")
+          standard.assert(os.path\tinydir\tinydir_file_open(@file "report.csv") = 0)
+          standard.assert(file\is_reg != 0 && file\is_dir = 0)
+          standard.assert(standard.strcmp(file\name "report.csv") = 0 && standard.strcmp(file\extension "csv") = 0)
+          standard.assert(standard.remove("report.csv") = 0)
+          standard.puts("file = report.csv; extension = csv")
           return: 0
   ```
 
@@ -1305,7 +1305,7 @@ This group combines path comparison with queries about actual files or directori
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.lm3&lang=en&ref=main#line-1)
 
-- [`os.path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6503)
+- [`os.path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6502)
 
   **Upstream usage excerpt:**
 
@@ -1327,15 +1327,15 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6503):**
+  **Call shape [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6502):**
 
   ```lm2
   os.path\tinydir\tinydir_next(input_dir)
   ```
 
-  **Implementation in header:** [tinydir.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-457) · [LMX adapter: os.lm2:6498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6498)
+  **Implementation in header:** [tinydir.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-457) · [LMX adapter: os.lm2:6497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6497)
 
-  Source: [tinydir.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-245) · [LMX adapter: os.lm2:6498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6498) · [iterate_sample.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=en#line-29)
+  Source: [tinydir.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-245) · [LMX adapter: os.lm2:6497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6497) · [iterate_sample.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=en#line-29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_9bd6fd5a2929cd21).
 
@@ -1343,7 +1343,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6462)
+- [`os.path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6461)
 
   declarations
 
@@ -1367,15 +1367,15 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6462):**
+  **Call shape [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6461):**
 
   ```lm2
   os.path\tinydir\tinydir_open(input_dir input_path)
   ```
 
-  **Implementation in header:** [tinydir.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-270) · [LMX adapter: os.lm2:6454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454)
+  **Implementation in header:** [tinydir.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-270) · [LMX adapter: os.lm2:6453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6453)
 
-  Source: [tinydir.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-235) · [LMX adapter: os.lm2:6454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454) · [tinydir.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-238) · [LMX adapter: os.lm2:6454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454)
+  Source: [tinydir.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-235) · [LMX adapter: os.lm2:6453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6453) · [tinydir.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-238) · [LMX adapter: os.lm2:6453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_a1cfc64ca51a6dae).
 
@@ -1383,7 +1383,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6468)
+- [`os.path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6467)
 
   **Upstream usage excerpt:**
 
@@ -1405,15 +1405,15 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6468):**
+  **Call shape [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6467):**
 
   ```lm2
   os.path\tinydir\tinydir_open_sorted(input_dir input_path)
   ```
 
-  **Implementation in header:** [tinydir.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-361) · [LMX adapter: os.lm2:6454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454)
+  **Implementation in header:** [tinydir.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-361) · [LMX adapter: os.lm2:6453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6453)
 
-  Source: [tinydir.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-240) · [LMX adapter: os.lm2:6454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454) · [random_access_sample.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-8)
+  Source: [tinydir.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-240) · [LMX adapter: os.lm2:6453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6453) · [random_access_sample.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-8)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_01d45144eb37c616).
 
@@ -1421,17 +1421,17 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6480)
+- [`os.path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6479)
 
-  **Call shape [`tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6480):**
+  **Call shape [`tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6479):**
 
   ```lm2
   os.path\tinydir\tinydir_open_subdir_n(input_dir input_i)
   ```
 
-  **Implementation in header:** [tinydir.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-614) · [LMX adapter: os.lm2:6473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6473)
+  **Implementation in header:** [tinydir.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-614) · [LMX adapter: os.lm2:6472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6472)
 
-  Source: [tinydir.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-251) · [LMX adapter: os.lm2:6473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6473)
+  Source: [tinydir.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-251) · [LMX adapter: os.lm2:6472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_816347a61128c803).
 
@@ -1439,7 +1439,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6433)
+- [`os.path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6432)
 
   **Upstream usage excerpt:**
 
@@ -1461,15 +1461,15 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6433):**
+  **Call shape [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6432):**
 
   ```lm2
   os.path\tinydir\tinydir_readfile(input_dir input_file)
   ```
 
-  **Implementation in header:** [tinydir.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-504) · [LMX adapter: os.lm2:6424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6424)
+  **Implementation in header:** [tinydir.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-504) · [LMX adapter: os.lm2:6423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6423)
 
-  Source: [tinydir.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-247) · [LMX adapter: os.lm2:6424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6424) · [iterate_sample.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=en#line-16)
+  Source: [tinydir.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-247) · [LMX adapter: os.lm2:6423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6423) · [iterate_sample.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=en#line-16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_9bd92f3e865d3c91).
 
@@ -1477,7 +1477,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6449)
+- [`os.path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6448)
 
   **Upstream usage excerpt:**
 
@@ -1499,15 +1499,15 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6449):**
+  **Call shape [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6448):**
 
   ```lm2
   os.path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
   ```
 
-  **Implementation in header:** [tinydir.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-594) · [LMX adapter: os.lm2:6438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6438)
+  **Implementation in header:** [tinydir.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-594) · [LMX adapter: os.lm2:6437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6437)
 
-  Source: [tinydir.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-249) · [LMX adapter: os.lm2:6438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6438) · [random_access_sample.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-17)
+  Source: [tinydir.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-249) · [LMX adapter: os.lm2:6437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6437) · [random_access_sample.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_07a7326bf829b13b).
 
@@ -1515,7 +1515,7 @@ This group combines path comparison with queries about actual files or directori
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os.path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6562)
+- [`os.path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6561)
 
   **Upstream usage excerpt:**
 
@@ -1537,7 +1537,7 @@ This group combines path comparison with queries about actual files or directori
 
   Example license — MIT.
 
-  **Call shape [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6562):**
+  **Call shape [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6561):**
 
   ```lm2
   os.path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
@@ -1555,7 +1555,7 @@ This group combines path comparison with queries about actual files or directori
 
   </details>
 
-  Source: [whereami.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=en#line-41) · [LMX adapter: os.lm2:6553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6553) · [library.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=en#line-16)
+  Source: [whereami.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=en#line-41) · [LMX adapter: os.lm2:6552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6552) · [library.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=en#line-16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_whereami.md#method-capi_5f8b741ff264264e).
 
@@ -1578,18 +1578,18 @@ This group combines path comparison with queries about actual files or directori
           int:
               length := os.path\whereami\wai_getExecutablePath(0 0 0)
               directoryEnd := 0
-          Standard\assert(length > 0)
-          path :@char Standard\malloc(length + 1)
-          Standard\assert(path != 0)
-          Standard\assert(os.path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
+          standard.assert(length > 0)
+          path :@char standard.malloc(length + 1)
+          standard.assert(path != 0)
+          standard.assert(os.path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
           path[length] := 0
-          Standard\assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
-          Standard\assert(path[directoryEnd] = 47)
-          file :@Standard\File Standard\fopen(path "rb")
-          Standard\assert(file != 0)
-          Standard\assert(Standard\fclose(file) = 0)
-          Standard\free(path)
-          Standard\puts("executable path and directory boundary found")
+          standard.assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
+          standard.assert(path[directoryEnd] = 47)
+          file :@standard.File standard.fopen(path "rb")
+          standard.assert(file != 0)
+          standard.assert(standard.fclose(file) = 0)
+          standard.free(path)
+          standard.puts("executable path and directory boundary found")
           return: 0
   ```
 
@@ -1597,7 +1597,7 @@ This group combines path comparison with queries about actual files or directori
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.lm3&lang=en&ref=main#line-1)
 
-- [`os.path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6569)
+- [`os.path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6568)
 
   **Upstream usage excerpt:**
 
@@ -1619,7 +1619,7 @@ This group combines path comparison with queries about actual files or directori
 
   Example license — MIT.
 
-  **Call shape [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6569):**
+  **Call shape [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6568):**
 
   ```lm2
   os.path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
@@ -1636,7 +1636,7 @@ This group combines path comparison with queries about actual files or directori
 
   </details>
 
-  Source: [whereami.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=en#line-63) · [LMX adapter: os.lm2:6553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6553) · [library.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=en#line-30)
+  Source: [whereami.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=en#line-63) · [LMX adapter: os.lm2:6552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6552) · [library.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=en#line-30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_whereami.md#method-capi_41dbd56714810e95).
 

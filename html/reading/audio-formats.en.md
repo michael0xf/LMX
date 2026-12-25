@@ -684,13 +684,13 @@ Both streams must relate their data to a shared timeline.
 Four mono PCM16 samples [−1000,0,1000,2000] at 8 kHz are prepared as the starting point for writing and reading back.
 
 ```lmx
-Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
-Standard\assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
-Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative.DRWAV_SUCCESS())
-Standard\assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
-Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
-Standard\assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
-Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
+standard.assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+standard.assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+standard.assert(audio.dr_wav\drwav_uninit(@writer) = media_dr_wav.DRWAV_SUCCESS())
+standard.assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
+standard.assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
+standard.assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+standard.assert(standard.memcmp(@samples[0] @restored[0] 8) = 0)
 ```
 
 The writer and reader preserve all eight original PCM bytes.
@@ -721,12 +721,12 @@ An audio frame contains one sample per channel at one instant; in mono, a frame 
 SystemsFixtures provides a small FLAC with the same samples. Its decoded result can be compared with the preceding WAV round trip.
 
 ```lmx
-decoder :@audio.dr_flac\drflac audio.dr_flac\drflac_open_memory(@(SystemsFixtures\flac[0]) length(SystemsFixtures\flac) 0)
-Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
+decoder :@audio.dr_flac\drflac audio.dr_flac\drflac_open_memory(@(more_systems_media.SystemsFixtures\flac[0]) length(more_systems_media.SystemsFixtures\flac) 0)
+standard.assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
 pcm :[4]short
-Standard\assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
-Standard\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
-Standard\assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
+standard.assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
+standard.assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
+standard.assert(audio.dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
 audio.dr_flac\drflac_close(decoder)
 ```
 
@@ -761,8 +761,8 @@ This fragment separately converts existing float samples to PCM16. It does not r
 samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
 pcm :[5]short
 audio.dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
-Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
-Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+standard.assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+standard.assert(pcm[3] = 16384 && pcm[4] = 32767)
 ```
 
 Look at the endpoints. In this PCM16 conversion `−1` becomes `−32768` and `+1` becomes `32767`. The positive value `32768` lies just outside the range. The half-scale inputs here give exact opposites, `−16384` and `16384`.

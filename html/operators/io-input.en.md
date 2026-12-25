@@ -12,7 +12,7 @@ Events report input changes, while state queries return the current position, bu
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/io.lm2#L409) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/io.lm2#L408) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -34,14 +34,14 @@ The following methods operate on the selected family’s state and data.
 
 Window selects the window whose unfinished IME composition is cleared.
 
-- [`io.input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3342)
+- [`io.input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3341)
 
   Dismiss the composition window/IME without disabling the subsystem.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3342):**
+  **Call shape [`SDL_ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3341):**
 
   ```lm2
   io.input\sdl\ClearComposition(input_window)
@@ -75,7 +75,7 @@ Window selects the window whose unfinished IME composition is cleared.
 
   **C implementation:** [SDL_video.c:5913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5913)
 
-  Source: [SDL_keyboard.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-520) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335) · [SDL_keyboard.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-534) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335)
+  Source: [SDL_keyboard.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-520) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334) · [SDL_keyboard.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-534) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dbbc8528d27c9c3).
 
@@ -89,14 +89,14 @@ Names, identifiers and properties help select a device and inspect its character
 
 Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the reverse GetKeyName conversion.
 
-- [`io.input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1383)
+- [`io.input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1382)
 
   Get a key code from a human-readable name.
 
   **Result:** key code, or `SDLK_UNKNOWN` if the name wasn't recognized; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1383):**
+  **Call shape [`SDL_GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1382):**
 
   ```lm2
   io.input\sdl\GetKeyFromName(input_name)
@@ -117,7 +117,7 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
 
   **C implementation:** [SDL_keymap.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1163)
 
-  Source: [SDL_keyboard.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-342) · [LMX adapter: io.lm2:1376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1376) · [SDL_keyboard.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-357) · [LMX adapter: io.lm2:1376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1376)
+  Source: [SDL_keyboard.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-342) · [LMX adapter: io.lm2:1375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1375) · [SDL_keyboard.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-357) · [LMX adapter: io.lm2:1375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb789bddde65498a).
 
@@ -125,13 +125,13 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L1215)
+- [`io.input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L1214)
 
   Get a human-readable name for a key.
 
   **Result:** a UTF-8 encoded string of the key name.
 
-  **Call shape [`SDL_GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L1215):**
+  **Call shape [`SDL_GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L1214):**
 
   ```lm2
   io.input\sdl\GetKeyName(input_key)
@@ -168,7 +168,7 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
 
   **C implementation:** [SDL_keymap.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1105)
 
-  Source: [SDL_keyboard.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-322) · [LMX adapter: io.lm2:1208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1208) · [SDL_keyboard.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-340) · [LMX adapter: io.lm2:1208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1208)
+  Source: [SDL_keyboard.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-322) · [LMX adapter: io.lm2:1207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1207) · [SDL_keyboard.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-340) · [LMX adapter: io.lm2:1207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e0b7d6bcd10dce3).
 
@@ -188,13 +188,13 @@ Key codes and text input have separate representations; use the form matching th
 | `window`, `props` | Window selects the text-input window; props configures StartTextInputWithProperties. Start/Stop enables or disables input; Active/ScreenKeyboardShown queries state. |
 | `rect`, `cursor` | SetTextInputArea takes a rectangle in window coordinates and a cursor offset relative to rect.x. GetTextInputArea writes those values through output rect/cursor pointers. |
 
-- [`io.input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1609)
+- [`io.input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1608)
 
   Get the key code corresponding to the given scancode according to the current keyboard layout.
 
   **Result:** the SDL_Keycode that corresponds to the given SDL_Scancode.
 
-  **Call shape [`SDL_GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1609):**
+  **Call shape [`SDL_GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1608):**
 
   ```lm2
   io.input\sdl\GetKeyFromScancode(input_scancode input_modstate input_key_event)
@@ -219,7 +219,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keyboard.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-491)
 
-  Source: [SDL_keyboard.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-216) · [LMX adapter: io.lm2:1598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1598) · [SDL_keyboard.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-238) · [LMX adapter: io.lm2:1598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1598)
+  Source: [SDL_keyboard.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-216) · [LMX adapter: io.lm2:1597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1597) · [SDL_keyboard.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-238) · [LMX adapter: io.lm2:1597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ac0a8507096d5ca).
 
@@ -227,13 +227,13 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2733)
+- [`io.input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2732)
 
   Query the window which currently has keyboard focus.
 
   **Result:** the window with keyboard focus.
 
-  **Call shape [`SDL_GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2733):**
+  **Call shape [`SDL_GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2732):**
 
   ```lm2
   io.input\sdl\GetKeyboardFocus()
@@ -250,7 +250,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keyboard.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-327)
 
-  Source: [SDL_keyboard.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-117) · [LMX adapter: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2726) · [SDL_keyboard.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-126) · [LMX adapter: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2726)
+  Source: [SDL_keyboard.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-117) · [LMX adapter: io.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2725) · [SDL_keyboard.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-126) · [LMX adapter: io.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_72b07aac0378632b).
 
@@ -258,14 +258,14 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L1203)
+- [`io.input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L1202)
 
   Get the name of a keyboard.
 
   **Result:** the name of the selected keyboard or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L1203):**
+  **Call shape [`SDL_GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L1202):**
 
   ```lm2
   io.input\sdl\GetKeyboardNameForID(input_instance_id)
@@ -286,7 +286,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keyboard.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-201)
 
-  Source: [SDL_keyboard.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-100) · [LMX adapter: io.lm2:1196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1196) · [SDL_keyboard.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-115) · [LMX adapter: io.lm2:1196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1196)
+  Source: [SDL_keyboard.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-100) · [LMX adapter: io.lm2:1195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1195) · [SDL_keyboard.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-115) · [LMX adapter: io.lm2:1195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_360fe4cc7c93bdcc).
 
@@ -294,13 +294,13 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3526)
+- [`io.input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3525)
 
   Get a snapshot of the current state of the keyboard.
 
   **Result:** a pointer to an array of key states.
 
-  **Call shape [`SDL_GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3526):**
+  **Call shape [`SDL_GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3525):**
 
   ```lm2
   io.input\sdl\GetKeyboardState(input_numkeys)
@@ -345,7 +345,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keyboard.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-935)
 
-  Source: [SDL_keyboard.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-128) · [LMX adapter: io.lm2:3519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3519) · [SDL_keyboard.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-166) · [LMX adapter: io.lm2:3519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3519)
+  Source: [SDL_keyboard.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-128) · [LMX adapter: io.lm2:3518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3518) · [SDL_keyboard.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-166) · [LMX adapter: io.lm2:3518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3518)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8358dbf09a9888e).
 
@@ -353,7 +353,7 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3479)
+- [`io.input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3478)
 
   Get a list of currently connected keyboards.
 
@@ -361,7 +361,7 @@ Key codes and text input have separate representations; use the form matching th
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3479):**
+  **Call shape [`SDL_GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3478):**
 
   ```lm2
   io.input\sdl\GetKeyboards(input_count)
@@ -386,7 +386,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keyboard.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-177)
 
-  Source: [SDL_keyboard.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-77) · [LMX adapter: io.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3471) · [SDL_keyboard.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-98) · [LMX adapter: io.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3471)
+  Source: [SDL_keyboard.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-77) · [LMX adapter: io.lm2:3470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3470) · [SDL_keyboard.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-98) · [LMX adapter: io.lm2:3470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_df4ba46500c736ab).
 
@@ -394,13 +394,13 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1578)
+- [`io.input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1577)
 
   Get the scancode corresponding to the given key code according to the current keyboard layout.
 
   **Result:** the SDL_Scancode that corresponds to the given SDL_Keycode.
 
-  **Call shape [`SDL_GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1578):**
+  **Call shape [`SDL_GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1577):**
 
   ```lm2
   io.input\sdl\GetScancodeFromKey(input_key input_modstate)
@@ -423,7 +423,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keyboard.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-521)
 
-  Source: [SDL_keyboard.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-240) · [LMX adapter: io.lm2:1568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1568) · [SDL_keyboard.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-259) · [LMX adapter: io.lm2:1568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1568)
+  Source: [SDL_keyboard.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-240) · [LMX adapter: io.lm2:1567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1567) · [SDL_keyboard.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-259) · [LMX adapter: io.lm2:1567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6f244090084ffa0).
 
@@ -431,14 +431,14 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1395)
+- [`io.input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1394)
 
   Get a scancode from a human-readable name.
 
   **Result:** the SDL_Scancode, or `SDL_SCANCODE_UNKNOWN` if the name wasn't
   recognized; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1395):**
+  **Call shape [`SDL_GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1394):**
 
   ```lm2
   io.input\sdl\GetScancodeFromName(input_name)
@@ -459,7 +459,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keymap.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1083)
 
-  Source: [SDL_keyboard.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-305) · [LMX adapter: io.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1387) · [SDL_keyboard.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-320) · [LMX adapter: io.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1387)
+  Source: [SDL_keyboard.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-305) · [LMX adapter: io.lm2:1386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1386) · [SDL_keyboard.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-320) · [LMX adapter: io.lm2:1386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1386)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6431c9f46da24435).
 
@@ -467,14 +467,14 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1263)
+- [`io.input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1262)
 
   Get a human-readable name for a scancode.
 
   **Result:** a pointer to the name for the scancode. If the scancode doesn't
   have a name this function returns an empty string ("").
 
-  **Call shape [`SDL_GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1263):**
+  **Call shape [`SDL_GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1262):**
 
   ```lm2
   io.input\sdl\GetScancodeName(input_scancode)
@@ -504,7 +504,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keymap.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1066)
 
-  Source: [SDL_keyboard.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-279) · [LMX adapter: io.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1255) · [SDL_keyboard.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-303) · [LMX adapter: io.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1255)
+  Source: [SDL_keyboard.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-279) · [LMX adapter: io.lm2:1254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1254) · [SDL_keyboard.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-303) · [LMX adapter: io.lm2:1254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9505d0cd4f11c22).
 
@@ -512,14 +512,14 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2517)
+- [`io.input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2516)
 
   Get the area used to type Unicode text input.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2517):**
+  **Call shape [`SDL_GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2516):**
 
   ```lm2
   io.input\sdl\GetTextInputArea(input_window input_rect input_cursor)
@@ -540,7 +540,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_video.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5900)
 
-  Source: [SDL_keyboard.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-559) · [LMX adapter: io.lm2:2506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2506) · [SDL_keyboard.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-578) · [LMX adapter: io.lm2:2506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2506)
+  Source: [SDL_keyboard.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-559) · [LMX adapter: io.lm2:2505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2505) · [SDL_keyboard.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-578) · [LMX adapter: io.lm2:2505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2505)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_840d8d2c71697fc3).
 
@@ -548,13 +548,13 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2647)
+- [`io.input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2646)
 
   Return whether a keyboard is currently connected.
 
   **Result:** true if a keyboard is connected, false otherwise.
 
-  **Call shape [`SDL_HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2647):**
+  **Call shape [`SDL_HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2646):**
 
   ```lm2
   io.input\sdl\HasKeyboard()
@@ -587,7 +587,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keyboard.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-172)
 
-  Source: [SDL_keyboard.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-64) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_keyboard.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-75) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_keyboard.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-64) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_keyboard.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-75) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7a1620a0dc5748).
 
@@ -595,14 +595,14 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2661)
+- [`io.input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2660)
 
   Check whether the platform has screen keyboard support.
 
   **Result:** true if the platform has some screen keyboard support or false if
   not.
 
-  **Call shape [`SDL_HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2661):**
+  **Call shape [`SDL_HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2660):**
 
   ```lm2
   io.input\sdl\HasScreenKeyboardSupport()
@@ -622,7 +622,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_video.c:5923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5923)
 
-  Source: [SDL_keyboard.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-580) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_keyboard.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-593) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_keyboard.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-580) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_keyboard.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-593) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7072fcd51df93aaa).
 
@@ -630,11 +630,11 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2760)
+- [`io.input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2759)
 
   Clear the state of the keyboard.
 
-  **Call shape [`SDL_ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2760):**
+  **Call shape [`SDL_ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2759):**
 
   ```lm2
   io.input\sdl\ResetKeyboard()
@@ -655,7 +655,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keyboard.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-224)
 
-  Source: [SDL_keyboard.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-168) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743) · [SDL_keyboard.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-179) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743)
+  Source: [SDL_keyboard.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-168) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742) · [SDL_keyboard.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-179) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c77a6b81ccfa87d2).
 
@@ -663,13 +663,13 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3356)
+- [`io.input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3355)
 
   Check whether the screen keyboard is shown for given window.
 
   **Result:** true if screen keyboard is shown or false if not.
 
-  **Call shape [`SDL_ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3356):**
+  **Call shape [`SDL_ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3355):**
 
   ```lm2
   io.input\sdl\ScreenKeyboardShown(input_window)
@@ -688,7 +688,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_video.c:5931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5931)
 
-  Source: [SDL_keyboard.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-595) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335) · [SDL_keyboard.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-607) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335)
+  Source: [SDL_keyboard.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-595) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334) · [SDL_keyboard.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-607) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0ecf0161fe6a269).
 
@@ -696,14 +696,14 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1624)
+- [`io.input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1623)
 
   Set a human-readable name for a scancode.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1624):**
+  **Call shape [`SDL_SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1623):**
 
   ```lm2
   io.input\sdl\SetScancodeName(input_scancode input_name)
@@ -722,7 +722,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_keymap.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1056)
 
-  Source: [SDL_keyboard.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-261) · [LMX adapter: io.lm2:1614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1614) · [SDL_keyboard.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-277) · [LMX adapter: io.lm2:1614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1614)
+  Source: [SDL_keyboard.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-261) · [LMX adapter: io.lm2:1613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1613) · [SDL_keyboard.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-277) · [LMX adapter: io.lm2:1613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1613)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a09aeab3a81af3c).
 
@@ -730,14 +730,14 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2534)
+- [`io.input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2533)
 
   Set the area used to type Unicode text input.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2534):**
+  **Call shape [`SDL_SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2533):**
 
   ```lm2
   io.input\sdl\SetTextInputArea(input_window input_rect input_cursor)
@@ -760,7 +760,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_video.c:5880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5880)
 
-  Source: [SDL_keyboard.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-536) · [LMX adapter: io.lm2:2522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2522) · [SDL_keyboard.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-557) · [LMX adapter: io.lm2:2522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2522)
+  Source: [SDL_keyboard.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-536) · [LMX adapter: io.lm2:2521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2521) · [SDL_keyboard.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-557) · [LMX adapter: io.lm2:2521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c8d853dc1163a97).
 
@@ -768,14 +768,14 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3363)
+- [`io.input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3362)
 
   Start accepting Unicode text input events in a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3363):**
+  **Call shape [`SDL_StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3362):**
 
   ```lm2
   io.input\sdl\StartTextInput(input_window)
@@ -807,7 +807,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_video.c:5805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5805)
 
-  Source: [SDL_keyboard.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-359) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335) · [SDL_keyboard.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-385) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335)
+  Source: [SDL_keyboard.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-359) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334) · [SDL_keyboard.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-385) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bf5495e7317546e).
 
@@ -815,14 +815,14 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2474)
+- [`io.input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2473)
 
   Start accepting Unicode text input events in a window, with properties describing the input.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2474):**
+  **Call shape [`SDL_StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2473):**
 
   ```lm2
   io.input\sdl\StartTextInputWithProperties(input_window input_props)
@@ -876,7 +876,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_video.c:5810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5810)
 
-  Source: [SDL_keyboard.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-430) · [LMX adapter: io.lm2:2465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2465) · [SDL_keyboard.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-480) · [LMX adapter: io.lm2:2465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2465)
+  Source: [SDL_keyboard.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-430) · [LMX adapter: io.lm2:2464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2464) · [SDL_keyboard.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-480) · [LMX adapter: io.lm2:2464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2464)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_918091dbb44f9e57).
 
@@ -884,14 +884,14 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3370)
+- [`io.input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3369)
 
   Stop receiving any text input events in a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3370):**
+  **Call shape [`SDL_StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3369):**
 
   ```lm2
   io.input\sdl\StopTextInput(input_window)
@@ -913,7 +913,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_video.c:5859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5859)
 
-  Source: [SDL_keyboard.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-502) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335) · [SDL_keyboard.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-518) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335)
+  Source: [SDL_keyboard.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-502) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334) · [SDL_keyboard.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-518) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff9db53d69aa1e94).
 
@@ -921,13 +921,13 @@ Key codes and text input have separate representations; use the form matching th
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3377)
+- [`io.input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3376)
 
   Check whether or not Unicode text input events are enabled for a window.
 
   **Result:** true if text input events are enabled else false.
 
-  **Call shape [`SDL_TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3377):**
+  **Call shape [`SDL_TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3376):**
 
   ```lm2
   io.input\sdl\TextInputActive(input_window)
@@ -946,7 +946,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **C implementation:** [SDL_video.c:5852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5852)
 
-  Source: [SDL_keyboard.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-488) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335) · [SDL_keyboard.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-500) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335)
+  Source: [SDL_keyboard.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-488) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334) · [SDL_keyboard.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-500) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bd121a7dbc5c20a7).
 
@@ -960,13 +960,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 No arguments. Returns the current SDL_Keymod keyboard-modifier mask.
 
-- [`io.input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L2609)
+- [`io.input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L2608)
 
   Get the current key modifier state for the keyboard.
 
   **Result:** an OR'd combination of the modifier keys for the keyboard.
 
-  **Call shape [`SDL_GetModState`](../../docs/core_catalog/bindings/io.lm2#L2609):**
+  **Call shape [`SDL_GetModState`](../../docs/core_catalog/bindings/io.lm2#L2608):**
 
   ```lm2
   io.input\sdl\GetModState()
@@ -1000,7 +1000,7 @@ No arguments. Returns the current SDL_Keymod keyboard-modifier mask.
 
   **C implementation:** [SDL_keyboard.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-945)
 
-  Source: [SDL_keyboard.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-181) · [LMX adapter: io.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2602) · [SDL_keyboard.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-193) · [LMX adapter: io.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2602)
+  Source: [SDL_keyboard.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-181) · [LMX adapter: io.lm2:2601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2601) · [SDL_keyboard.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-193) · [LMX adapter: io.lm2:2601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4dd0821b877ea31).
 
@@ -1014,11 +1014,11 @@ Settings control subsequent work; a callback connects an event to an application
 
 Modstate is the new SDL_Keymod mask to store as current modifier state.
 
-- [`io.input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L1225)
+- [`io.input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L1224)
 
   Set the current key modifier state for the keyboard.
 
-  **Call shape [`SDL_SetModState`](../../docs/core_catalog/bindings/io.lm2#L1225):**
+  **Call shape [`SDL_SetModState`](../../docs/core_catalog/bindings/io.lm2#L1224):**
 
   ```lm2
   io.input\sdl\SetModState(input_modstate)
@@ -1058,7 +1058,7 @@ Modstate is the new SDL_Keymod mask to store as current modifier state.
 
   **C implementation:** [SDL_keyboard.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-952)
 
-  Source: [SDL_keyboard.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-195) · [LMX adapter: io.lm2:1220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1220) · [SDL_keyboard.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-214) · [LMX adapter: io.lm2:1220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1220)
+  Source: [SDL_keyboard.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-195) · [LMX adapter: io.lm2:1219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1219) · [SDL_keyboard.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=en#line-214) · [LMX adapter: io.lm2:1219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1219)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae0437e300527836).
 
@@ -1082,14 +1082,14 @@ The following methods operate on the selected family’s state and data.
 
 ShowCursor/HideCursor change visibility without arguments; CursorVisible and HasMouse query visibility and mouse presence.
 
-- [`io.input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2583)
+- [`io.input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2582)
 
   Capture the mouse and to track input outside an SDL window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2583):**
+  **Call shape [`SDL_CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2582):**
 
   ```lm2
   io.input\sdl\CaptureMouse(input_enabled)
@@ -1141,7 +1141,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   **C implementation:** [SDL_mouse.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1482)
 
-  Source: [SDL_mouse.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-492) · [LMX adapter: io.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2576) · [SDL_mouse.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-538) · [LMX adapter: io.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2576)
+  Source: [SDL_mouse.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-492) · [LMX adapter: io.lm2:2575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2575) · [SDL_mouse.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-538) · [LMX adapter: io.lm2:2575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2575)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5b64df7b2c0c91f).
 
@@ -1149,14 +1149,14 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2619)
+- [`io.input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2618)
 
   Return whether the cursor is currently being shown.
 
   **Result:** `true` if the cursor is being shown, or `false` if the cursor is
   hidden.
 
-  **Call shape [`SDL_CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2619):**
+  **Call shape [`SDL_CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2618):**
 
   ```lm2
   io.input\sdl\CursorVisible()
@@ -1176,7 +1176,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   **C implementation:** [SDL_mouse.c:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1951)
 
-  Source: [SDL_mouse.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-792) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_mouse.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-805) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_mouse.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-792) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_mouse.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-805) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97116dbd30d7627b).
 
@@ -1184,13 +1184,13 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2654)
+- [`io.input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2653)
 
   Return whether a mouse is currently connected.
 
   **Result:** true if a mouse is connected, false otherwise.
 
-  **Call shape [`SDL_HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2654):**
+  **Call shape [`SDL_HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2653):**
 
   ```lm2
   io.input\sdl\HasMouse()
@@ -1223,7 +1223,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   **C implementation:** [SDL_mouse.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-393)
 
-  Source: [SDL_mouse.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-215) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_mouse.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-226) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_mouse.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-215) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_mouse.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-226) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bff44e04e67d691).
 
@@ -1231,14 +1231,14 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2668)
+- [`io.input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2667)
 
   Hide the cursor.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2668):**
+  **Call shape [`SDL_HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2667):**
 
   ```lm2
   io.input\sdl\HideCursor()
@@ -1258,7 +1258,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   **C implementation:** [SDL_mouse.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1940)
 
-  Source: [SDL_mouse.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-777) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_mouse.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-790) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_mouse.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-777) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_mouse.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-790) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51f0ab7c36d43939).
 
@@ -1266,14 +1266,14 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2696)
+- [`io.input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2695)
 
   Show the cursor.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2696):**
+  **Call shape [`SDL_ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2695):**
 
   ```lm2
   io.input\sdl\ShowCursor()
@@ -1293,7 +1293,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   **C implementation:** [SDL_mouse.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1924)
 
-  Source: [SDL_mouse.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-762) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_mouse.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-775) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_mouse.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-762) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_mouse.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-775) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6fe18f9ca4658dcf).
 
@@ -1301,14 +1301,14 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1444)
+- [`io.input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1443)
 
   Move the mouse to the given position in global screen space.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1444):**
+  **Call shape [`SDL_WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1443):**
 
   ```lm2
   io.input\sdl\WarpMouseGlobal(input_x input_y)
@@ -1335,7 +1335,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   **C implementation:** [SDL_mouse.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1347)
 
-  Source: [SDL_mouse.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-408) · [LMX adapter: io.lm2:1436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1436) · [SDL_mouse.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-430) · [LMX adapter: io.lm2:1436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1436)
+  Source: [SDL_mouse.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-408) · [LMX adapter: io.lm2:1435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1435) · [SDL_mouse.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-430) · [LMX adapter: io.lm2:1435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8ed05408431e634).
 
@@ -1343,11 +1343,11 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2487)
+- [`io.input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2486)
 
   Move the mouse cursor to the given position within the window.
 
-  **Call shape [`SDL_WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2487):**
+  **Call shape [`SDL_WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2486):**
 
   ```lm2
   io.input\sdl\WarpMouseInWindow(input_window input_x input_y)
@@ -1373,7 +1373,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   **C implementation:** [SDL_mouse.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1339)
 
-  Source: [SDL_mouse.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-384) · [LMX adapter: io.lm2:2479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2479) · [SDL_mouse.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-405) · [LMX adapter: io.lm2:2479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2479)
+  Source: [SDL_mouse.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-384) · [LMX adapter: io.lm2:2478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2478) · [SDL_mouse.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-405) · [LMX adapter: io.lm2:2478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2478)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a101f5e59286f219).
 
@@ -1392,14 +1392,14 @@ Creation and initialization prepare working state; reset returns it to the start
 | `hot_x`, `hot_y` | The hotspot inside the image, in pixels: 0 ≤ hot_x < width and 0 ≤ hot_y < height. |
 | `id` | An SDL_SystemCursor selects a standard system cursor. |
 
-- [`io.input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1667)
+- [`io.input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1666)
 
   Create an animated color cursor.
 
   **Result:** the new cursor on success or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1667):**
+  **Call shape [`SDL_CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1666):**
 
   ```lm2
   io.input\sdl\CreateAnimatedCursor(input_frames input_frame_count input_hot_x input_hot_y)
@@ -1448,7 +1448,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL_mouse.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1631)
 
-  Source: [SDL_mouse.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-626) · [LMX adapter: io.lm2:1656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1656) · [SDL_mouse.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-672) · [LMX adapter: io.lm2:1656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1656)
+  Source: [SDL_mouse.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-626) · [LMX adapter: io.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1655) · [SDL_mouse.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-672) · [LMX adapter: io.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cbc68503925a1364).
 
@@ -1456,14 +1456,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2460)
+- [`io.input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2459)
 
   Create a color cursor.
 
   **Result:** the new cursor on success or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2460):**
+  **Call shape [`SDL_CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2459):**
 
   ```lm2
   io.input\sdl\CreateColorCursor(input_surface input_hot_x input_hot_y)
@@ -1501,7 +1501,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL_mouse.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1735)
 
-  Source: [SDL_mouse.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-590) · [LMX adapter: io.lm2:2450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2450) · [SDL_mouse.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-622) · [LMX adapter: io.lm2:2450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2450)
+  Source: [SDL_mouse.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-590) · [LMX adapter: io.lm2:2449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2449) · [SDL_mouse.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-622) · [LMX adapter: io.lm2:2449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2449)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6af18f3e93d96b93).
 
@@ -1509,14 +1509,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2571)
+- [`io.input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2570)
 
   Create a cursor using the specified bitmap data and mask (in MSB format).
 
   **Result:** a new cursor with the specified parameters on success or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2571):**
+  **Call shape [`SDL_CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2570):**
 
   ```lm2
   io.input\sdl\CreateCursor(input_data input_mask input_w input_h input_hot_x input_hot_y)
@@ -1560,7 +1560,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL_mouse.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1509)
 
-  Source: [SDL_mouse.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-540) · [LMX adapter: io.lm2:2555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2555) · [SDL_mouse.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-585) · [LMX adapter: io.lm2:2555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2555)
+  Source: [SDL_mouse.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-540) · [LMX adapter: io.lm2:2554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2554) · [SDL_mouse.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-585) · [LMX adapter: io.lm2:2554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9745ec2ea8f15b9a).
 
@@ -1568,14 +1568,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1275)
+- [`io.input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1274)
 
   Create a system cursor.
 
   **Result:** a cursor on success or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1275):**
+  **Call shape [`SDL_CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1274):**
 
   ```lm2
   io.input\sdl\CreateSystemCursor(input_id)
@@ -1606,7 +1606,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [SDL_mouse.c:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1781)
 
-  Source: [SDL_mouse.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-677) · [LMX adapter: io.lm2:1268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1268) · [SDL_mouse.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-690) · [LMX adapter: io.lm2:1268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1268)
+  Source: [SDL_mouse.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-677) · [LMX adapter: io.lm2:1267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1267) · [SDL_mouse.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-690) · [LMX adapter: io.lm2:1267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1267)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_969d47d23db58ec1).
 
@@ -1620,11 +1620,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 Cursor is the created SDL cursor to release.
 
-- [`io.input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2799)
+- [`io.input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2798)
 
   Free a previously-created cursor.
 
-  **Call shape [`SDL_DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2799):**
+  **Call shape [`SDL_DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2798):**
 
   ```lm2
   io.input\sdl\DestroyCursor(input_cursor)
@@ -1662,7 +1662,7 @@ Cursor is the created SDL cursor to release.
 
   **C implementation:** [SDL_mouse.c:1885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1885)
 
-  Source: [SDL_mouse.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-743) · [LMX adapter: io.lm2:2794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2794) · [SDL_mouse.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-760) · [LMX adapter: io.lm2:2794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2794)
+  Source: [SDL_mouse.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-743) · [LMX adapter: io.lm2:2793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2793) · [SDL_mouse.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-760) · [LMX adapter: io.lm2:2793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2793)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e61edc4629b4fbe4).
 
@@ -1682,13 +1682,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the current cursor, default cursor or mouse-focused window.
 
-- [`io.input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2706)
+- [`io.input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2705)
 
   Get the active cursor.
 
   **Result:** the active cursor or NULL if there is no mouse.
 
-  **Call shape [`SDL_GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2706):**
+  **Call shape [`SDL_GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2705):**
 
   ```lm2
   io.input\sdl\GetCursor()
@@ -1710,7 +1710,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **C implementation:** [SDL_mouse.c:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1865)
 
-  Source: [SDL_mouse.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-712) · [LMX adapter: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2699) · [SDL_mouse.h:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-726) · [LMX adapter: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2699)
+  Source: [SDL_mouse.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-712) · [LMX adapter: io.lm2:2698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2698) · [SDL_mouse.h:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-726) · [LMX adapter: io.lm2:2698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2698)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f524abb6fc123315).
 
@@ -1718,14 +1718,14 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2713)
+- [`io.input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2712)
 
   Get the default cursor.
 
   **Result:** the default cursor on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2713):**
+  **Call shape [`SDL_GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2712):**
 
   ```lm2
   io.input\sdl\GetDefaultCursor()
@@ -1745,7 +1745,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **C implementation:** [SDL_mouse.c:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1875)
 
-  Source: [SDL_mouse.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-728) · [LMX adapter: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2699) · [SDL_mouse.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-741) · [LMX adapter: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2699)
+  Source: [SDL_mouse.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-728) · [LMX adapter: io.lm2:2698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2698) · [SDL_mouse.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-741) · [LMX adapter: io.lm2:2698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2698)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_541dcd8c2b6b9899).
 
@@ -1753,14 +1753,14 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3416)
+- [`io.input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3415)
 
   Query the platform for the asynchronous mouse button state and the desktop-relative platform-cursor position.
 
   **Result:** a 32-bit bitmask of the button state that can be bitwise-compared
   against the SDL_BUTTON_MASK(X) macro.
 
-  **Call shape [`SDL_GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3416):**
+  **Call shape [`SDL_GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3415):**
 
   ```lm2
   io.input\sdl\GetGlobalMouseState(input_x input_y)
@@ -1797,7 +1797,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **C implementation:** [SDL_mouse.c:1228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1228)
 
-  Source: [SDL_mouse.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-312) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3406) · [SDL_mouse.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-347) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3406)
+  Source: [SDL_mouse.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-312) · [LMX adapter: io.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3405) · [SDL_mouse.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-347) · [LMX adapter: io.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3ba5e3dcfcea516).
 
@@ -1805,7 +1805,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L3491)
+- [`io.input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L3490)
 
   Get a list of currently connected mice.
 
@@ -1813,7 +1813,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetMice`](../../docs/core_catalog/bindings/io.lm2#L3491):**
+  **Call shape [`SDL_GetMice`](../../docs/core_catalog/bindings/io.lm2#L3490):**
 
   ```lm2
   io.input\sdl\GetMice(input_count)
@@ -1838,7 +1838,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **C implementation:** [SDL_mouse.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-398)
 
-  Source: [SDL_mouse.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-228) · [LMX adapter: io.lm2:3483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3483) · [SDL_mouse.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-249) · [LMX adapter: io.lm2:3483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3483)
+  Source: [SDL_mouse.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-228) · [LMX adapter: io.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3482) · [SDL_mouse.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-249) · [LMX adapter: io.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9af0af1e71b0efb3).
 
@@ -1846,13 +1846,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2740)
+- [`io.input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2739)
 
   Get the window which currently has mouse focus.
 
   **Result:** the window with mouse focus.
 
-  **Call shape [`SDL_GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2740):**
+  **Call shape [`SDL_GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2739):**
 
   ```lm2
   io.input\sdl\GetMouseFocus()
@@ -1869,7 +1869,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **C implementation:** [SDL_mouse.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-543)
 
-  Source: [SDL_mouse.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-268) · [LMX adapter: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2726) · [SDL_mouse.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-277) · [LMX adapter: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2726)
+  Source: [SDL_mouse.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-268) · [LMX adapter: io.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2725) · [SDL_mouse.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-277) · [LMX adapter: io.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2725)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17e6fd41e3e61288).
 
@@ -1877,14 +1877,14 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3426)
+- [`io.input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3425)
 
   Query SDL's cache for the synchronous mouse button state and the window-relative SDL-cursor position.
 
   **Result:** a 32-bit bitmask of the button state that can be bitwise-compared
   against the SDL_BUTTON_MASK(X) macro.
 
-  **Call shape [`SDL_GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3426):**
+  **Call shape [`SDL_GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3425):**
 
   ```lm2
   io.input\sdl\GetMouseState(input_x input_y)
@@ -1917,7 +1917,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **C implementation:** [SDL_mouse.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1200)
 
-  Source: [SDL_mouse.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-279) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3406) · [SDL_mouse.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-310) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3406)
+  Source: [SDL_mouse.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-279) · [LMX adapter: io.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3405) · [SDL_mouse.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-310) · [LMX adapter: io.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5860432ed39cff35).
 
@@ -1925,14 +1925,14 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3434)
+- [`io.input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3433)
 
   Query SDL's cache for the synchronous mouse button state and accumulated mouse delta since last call.
 
   **Result:** a 32-bit bitmask of the button state that can be bitwise-compared
   against the SDL_BUTTON_MASK(X) macro.
 
-  **Call shape [`SDL_GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3434):**
+  **Call shape [`SDL_GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3433):**
 
   ```lm2
   io.input\sdl\GetRelativeMouseState(input_x input_y)
@@ -1967,7 +1967,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **C implementation:** [SDL_mouse.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1213)
 
-  Source: [SDL_mouse.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-349) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3406) · [SDL_mouse.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-382) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3406)
+  Source: [SDL_mouse.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-349) · [LMX adapter: io.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3405) · [SDL_mouse.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-382) · [LMX adapter: io.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4287e808bf873bf0).
 
@@ -1975,13 +1975,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3349)
+- [`io.input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3348)
 
   Query whether relative mouse mode is enabled for a window.
 
   **Result:** true if relative mode is enabled for a window or false otherwise.
 
-  **Call shape [`SDL_GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3349):**
+  **Call shape [`SDL_GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3348):**
 
   ```lm2
   io.input\sdl\GetWindowRelativeMouseMode(input_window)
@@ -2014,7 +2014,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **C implementation:** [SDL_video.c:4165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4165)
 
-  Source: [SDL_mouse.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-478) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335) · [SDL_mouse.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-490) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3335)
+  Source: [SDL_mouse.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-478) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334) · [SDL_mouse.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-490) · [LMX adapter: io.lm2:3334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea8cb65139f5e9b1).
 
@@ -2028,14 +2028,14 @@ Names, identifiers and properties help select a device and inspect its character
 
 Instance_id is the SDL_MouseID of the mouse whose name is requested.
 
-- [`io.input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1237)
+- [`io.input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1236)
 
   Get the name of a mouse.
 
   **Result:** the name of the selected mouse, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1237):**
+  **Call shape [`SDL_GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1236):**
 
   ```lm2
   io.input\sdl\GetMouseNameForID(input_instance_id)
@@ -2068,7 +2068,7 @@ Instance_id is the SDL_MouseID of the mouse whose name is requested.
 
   **C implementation:** [SDL_mouse.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-422)
 
-  Source: [SDL_mouse.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-251) · [LMX adapter: io.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1230) · [SDL_mouse.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-266) · [LMX adapter: io.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1230)
+  Source: [SDL_mouse.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-251) · [LMX adapter: io.lm2:1229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1229) · [SDL_mouse.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-266) · [LMX adapter: io.lm2:1229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f79a00a7a5e2320).
 
@@ -2082,13 +2082,13 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
 No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the device for controlling mouse effects.
 
-- [`io.input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2675)
+- [`io.input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2674)
 
   Query whether or not the current mouse has haptic capabilities.
 
   **Result:** true if the mouse is haptic or false if it isn't.
 
-  **Call shape [`SDL_IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2675):**
+  **Call shape [`SDL_IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2674):**
 
   ```lm2
   io.input\sdl\IsMouseHaptic()
@@ -2119,7 +2119,7 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
 
   **C implementation:** [SDL_haptic.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-281)
 
-  Source: [SDL_haptic.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1056) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_haptic.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1065) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_haptic.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1056) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_haptic.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1065) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdba7ce382addab6).
 
@@ -2127,14 +2127,14 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2723)
+- [`io.input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2722)
 
   Try to open a haptic device from the current mouse.
 
   **Result:** the haptic device identifier or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2723):**
+  **Call shape [`SDL_OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2722):**
 
   ```lm2
   io.input\sdl\OpenHapticFromMouse()
@@ -2152,7 +2152,7 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
 
   **C implementation:** [SDL_haptic.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-289)
 
-  Source: [SDL_haptic.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1067) · [LMX adapter: io.lm2:2716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2716) · [SDL_haptic.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1078) · [LMX adapter: io.lm2:2716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2716)
+  Source: [SDL_haptic.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1067) · [LMX adapter: io.lm2:2715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2715) · [SDL_haptic.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1078) · [LMX adapter: io.lm2:2715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2715)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb0ae4a57a276b22).
 
@@ -2170,14 +2170,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `window`, `enabled` | Window selects a window; enabled switches relative mouse mode on or off. |
 | `callback`, `userdata` | Callback transforms relative mouse motion and receives userdata; NULL restores the default transform. |
 
-- [`io.input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2790)
+- [`io.input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2789)
 
   Set the active cursor.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2790):**
+  **Call shape [`SDL_SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2789):**
 
   ```lm2
   io.input\sdl\SetCursor(input_cursor)
@@ -2219,7 +2219,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_mouse.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1829)
 
-  Source: [SDL_mouse.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1825) · [SDL_mouse.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-692) · [LMX adapter: io.lm2:2783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2783)
+  Source: [SDL_mouse.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1825) · [SDL_mouse.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-692) · [LMX adapter: io.lm2:2782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b18f37ac420274a8).
 
@@ -2227,14 +2227,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1593)
+- [`io.input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1592)
 
   Set a user-defined function by which to transform relative mouse inputs.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1593):**
+  **Call shape [`SDL_SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1592):**
 
   ```lm2
   io.input\sdl\SetRelativeMouseTransform(input_callback input_userdata)
@@ -2254,7 +2254,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_mouse.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1189)
 
-  Source: [SDL_mouse.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-432) · [LMX adapter: io.lm2:1583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1583) · [SDL_mouse.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-448) · [LMX adapter: io.lm2:1583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1583)
+  Source: [SDL_mouse.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-432) · [LMX adapter: io.lm2:1582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1582) · [SDL_mouse.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-448) · [LMX adapter: io.lm2:1582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5958eb8d683252e0).
 
@@ -2262,14 +2262,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2501)
+- [`io.input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2500)
 
   Set relative mouse mode for a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2501):**
+  **Call shape [`SDL_SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2500):**
 
   ```lm2
   io.input\sdl\SetWindowRelativeMouseMode(input_window input_enabled)
@@ -2300,7 +2300,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_video.c:4134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4134)
 
-  Source: [SDL_mouse.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-450) · [LMX adapter: io.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2492) · [SDL_mouse.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-476) · [LMX adapter: io.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2492)
+  Source: [SDL_mouse.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-450) · [LMX adapter: io.lm2:2491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2491) · [SDL_mouse.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=en#line-476) · [LMX adapter: io.lm2:2491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b53cc282b2de6a2).
 
@@ -2323,14 +2323,14 @@ Mappings associate controls on a particular device with standard gamepad control
 | `gamepad`, `guid`, `instance_id` | An open gamepad, model GUID or device ID selects bindings to query or replace. |
 | `count` | The output length of the binding or mapping-string list returned by the query. |
 
-- [`io.input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1372)
+- [`io.input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1371)
 
   Add support for gamepads that SDL is unaware of or change the binding of an existing gamepad.
 
   **Result:** 1 if a new mapping is added, 0 if an existing mapping is updated,
   -1 on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1372):**
+  **Call shape [`SDL_AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1371):**
 
   ```lm2
   io.input\sdl\AddGamepadMapping(input_mapping)
@@ -2378,7 +2378,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   **C implementation:** [SDL_gamepad.c:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2727)
 
-  Source: [SDL_gamepad.c:2724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2724) · [SDL_gamepad.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-306) · [LMX adapter: io.lm2:1364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1364)
+  Source: [SDL_gamepad.c:2724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2724) · [SDL_gamepad.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-306) · [LMX adapter: io.lm2:1363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1363)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83bde5aa130dcfb5).
 
@@ -2386,14 +2386,14 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1360)
+- [`io.input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1359)
 
   Load a set of gamepad mappings from a file.
 
   **Result:** the number of mappings added or -1 on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1360):**
+  **Call shape [`SDL_AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1359):**
 
   ```lm2
   io.input\sdl\AddGamepadMappingsFromFile(input_file)
@@ -2431,7 +2431,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   **C implementation:** [SDL_gamepad.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2461)
 
-  Source: [SDL_gamepad.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-389) · [LMX adapter: io.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1353) · [SDL_gamepad.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-421) · [LMX adapter: io.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1353)
+  Source: [SDL_gamepad.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-389) · [LMX adapter: io.lm2:1352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1352) · [SDL_gamepad.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-421) · [LMX adapter: io.lm2:1352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a79610f93b8f855).
 
@@ -2439,14 +2439,14 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2168)
+- [`io.input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2167)
 
   Load a set of gamepad mappings from an SDL_IOStream.
 
   **Result:** the number of mappings added or -1 on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2168):**
+  **Call shape [`SDL_AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2167):**
 
   ```lm2
   io.input\sdl\AddGamepadMappingsFromIO(input_src input_closeio)
@@ -2490,7 +2490,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   **C implementation:** [SDL_gamepad.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2409)
 
-  Source: [SDL_gamepad.c:2406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2406) · [SDL_gamepad.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-349) · [LMX adapter: io.lm2:2159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2159)
+  Source: [SDL_gamepad.c:2406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2406) · [SDL_gamepad.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-349) · [LMX adapter: io.lm2:2158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2158)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56e7fb9e58c47b1d).
 
@@ -2498,7 +2498,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2004)
+- [`io.input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2003)
 
   Get the SDL joystick layer bindings for a gamepad.
 
@@ -2507,7 +2507,7 @@ Mappings associate controls on a particular device with standard gamepad control
   single allocation that should be freed with SDL_free() when it is
   no longer needed.
 
-  **Call shape [`SDL_GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2004):**
+  **Call shape [`SDL_GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2003):**
 
   ```lm2
   io.input\sdl\GetGamepadBindings(input_gamepad input_count)
@@ -2526,7 +2526,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   **C implementation:** [SDL_gamepad.c:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4229)
 
-  Source: [SDL_gamepad.c:4226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4226) · [SDL_gamepad.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1125) · [LMX adapter: io.lm2:1994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1994)
+  Source: [SDL_gamepad.c:4226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4226) · [SDL_gamepad.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1125) · [LMX adapter: io.lm2:1993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1993)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b797b0b7f493e5a).
 
@@ -2534,7 +2534,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3004)
+- [`io.input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3003)
 
   Get the current mapping of a gamepad.
 
@@ -2542,7 +2542,7 @@ Mappings associate controls on a particular device with standard gamepad control
   available; call SDL_GetError() for more information. This should
   be freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3004):**
+  **Call shape [`SDL_GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3003):**
 
   ```lm2
   io.input\sdl\GetGamepadMapping(input_gamepad)
@@ -2568,7 +2568,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   **C implementation:** [SDL_gamepad.c:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2896)
 
-  Source: [SDL_gamepad.c:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2893) · [SDL_gamepad.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-470) · [LMX adapter: io.lm2:2996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2996)
+  Source: [SDL_gamepad.c:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2893) · [SDL_gamepad.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-470) · [LMX adapter: io.lm2:2995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1fe038ec07478b38).
 
@@ -2576,7 +2576,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L891)
+- [`io.input\GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L890)
 
   Get the gamepad mapping string for a given GUID.
 
@@ -2584,7 +2584,7 @@ Mappings associate controls on a particular device with standard gamepad control
   information. This should be freed with SDL_free() when it is no
   longer needed.
 
-  **Call shape [`SDL_GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L891):**
+  **Call shape [`SDL_GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L890):**
 
   ```lm2
   io.input\sdl\GetGamepadMappingForGUID(input_guid)
@@ -2606,7 +2606,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   **C implementation:** [SDL_gamepad.c:2874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2874)
 
-  Source: [SDL_gamepad.c:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2871) · [SDL_gamepad.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-453) · [LMX adapter: io.lm2:883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-883)
+  Source: [SDL_gamepad.c:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2871) · [SDL_gamepad.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-453) · [LMX adapter: io.lm2:882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-882)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3b5e18172586a3f).
 
@@ -2614,14 +2614,14 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L1191)
+- [`io.input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L1190)
 
   Get the mapping of a gamepad.
 
   **Result:** the mapping string. Returns NULL if no mapping is available. This
   should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L1191):**
+  **Call shape [`SDL_GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L1190):**
 
   ```lm2
   io.input\sdl\GetGamepadMappingForID(input_instance_id)
@@ -2643,7 +2643,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   **C implementation:** [SDL_gamepad.c:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3186)
 
-  Source: [SDL_gamepad.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-722) · [LMX adapter: io.lm2:1183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1183) · [SDL_gamepad.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-738) · [LMX adapter: io.lm2:1183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1183)
+  Source: [SDL_gamepad.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-722) · [LMX adapter: io.lm2:1182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1182) · [SDL_gamepad.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-738) · [LMX adapter: io.lm2:1182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d92922e73eeb63b0).
 
@@ -2651,7 +2651,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3515)
+- [`io.input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3514)
 
   Get the current gamepad mappings.
 
@@ -2660,7 +2660,7 @@ Mappings associate controls on a particular device with standard gamepad control
   single allocation that should be freed with SDL_free() when it is
   no longer needed.
 
-  **Call shape [`SDL_GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3515):**
+  **Call shape [`SDL_GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3514):**
 
   ```lm2
   io.input\sdl\GetGamepadMappings(input_count)
@@ -2677,7 +2677,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   **C implementation:** [SDL_gamepad.c:2795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2795)
 
-  Source: [SDL_gamepad.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-437) · [LMX adapter: io.lm2:3507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3507) · [SDL_gamepad.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-451) · [LMX adapter: io.lm2:3507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3507)
+  Source: [SDL_gamepad.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-437) · [LMX adapter: io.lm2:3506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3506) · [SDL_gamepad.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-451) · [LMX adapter: io.lm2:3506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3506)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0fa49ee585e253f0).
 
@@ -2685,14 +2685,14 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2689)
+- [`io.input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2688)
 
   Reinitialize the SDL mapping database to its initial state.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2689):**
+  **Call shape [`SDL_ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2688):**
 
   ```lm2
   io.input\sdl\ReloadGamepadMappings()
@@ -2711,7 +2711,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   **C implementation:** [SDL_gamepad.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2470)
 
-  Source: [SDL_gamepad.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-423) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_gamepad.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-435) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_gamepad.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-423) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_gamepad.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-435) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f229890880a27a80).
 
@@ -2719,14 +2719,14 @@ Mappings associate controls on a particular device with standard gamepad control
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1563)
+- [`io.input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1562)
 
   Set the current mapping of a joystick or gamepad.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1563):**
+  **Call shape [`SDL_SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1562):**
 
   ```lm2
   io.input\sdl\SetGamepadMapping(input_instance_id input_mapping)
@@ -2764,7 +2764,7 @@ Mappings associate controls on a particular device with standard gamepad control
 
   **C implementation:** [SDL_gamepad.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2914)
 
-  Source: [SDL_gamepad.c:2911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2911) · [SDL_gamepad.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-491) · [LMX adapter: io.lm2:1554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1554)
+  Source: [SDL_gamepad.c:2911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2911) · [SDL_gamepad.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-491) · [LMX adapter: io.lm2:1553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1553)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47b98ec99688f664).
 
@@ -2784,14 +2784,14 @@ The following methods operate on the selected family’s state and data.
 
 Has*/EventsEnabled query device presence and event enablement; Update* refreshes state. LockJoysticks/UnlockJoysticks form a paired joystick-access lock. These operations take no arguments.
 
-- [`io.input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3401)
+- [`io.input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3400)
 
   Attach a new virtual joystick.
 
   **Result:** the joystick instance ID, or 0 on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3401):**
+  **Call shape [`SDL_AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3400):**
 
   ```lm2
   io.input\sdl\AttachVirtualJoystick(input_desc)
@@ -2828,7 +2828,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_joystick.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1478)
 
-  Source: [SDL_joystick.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-508) · [LMX adapter: io.lm2:3394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3394) · [SDL_joystick.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-539) · [LMX adapter: io.lm2:3394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3394)
+  Source: [SDL_joystick.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-508) · [LMX adapter: io.lm2:3393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3393) · [SDL_joystick.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-539) · [LMX adapter: io.lm2:3393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3393)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_63e363e39d75d35a).
 
@@ -2836,14 +2836,14 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L1126)
+- [`io.input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L1125)
 
   Detach a virtual joystick.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L1126):**
+  **Call shape [`SDL_DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L1125):**
 
   ```lm2
   io.input\sdl\DetachVirtualJoystick(input_instance_id)
@@ -2862,7 +2862,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_joystick.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1493)
 
-  Source: [SDL_joystick.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-541) · [LMX adapter: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1119) · [SDL_joystick.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-555) · [LMX adapter: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1119)
+  Source: [SDL_joystick.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-541) · [LMX adapter: io.lm2:1118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1118) · [SDL_joystick.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-555) · [LMX adapter: io.lm2:1118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0739d246355a0b6c).
 
@@ -2870,7 +2870,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2981)
+- [`io.input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2980)
 
   Check if a gamepad has been opened and is currently connected.
 
@@ -2879,7 +2879,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   0 if not plugged in, 1 if still present.
 
-  **Call shape [`SDL_GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2981):**
+  **Call shape [`SDL_GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2980):**
 
   ```lm2
   io.input\sdl\GamepadConnected(input_gamepad)
@@ -2898,7 +2898,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_gamepad.c:4159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4159)
 
-  Source: [SDL_gamepad.c:4155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4155) · [SDL_gamepad.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1056) · [LMX adapter: io.lm2:2973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2973)
+  Source: [SDL_gamepad.c:4155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4155) · [SDL_gamepad.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1056) · [LMX adapter: io.lm2:2972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2972)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90fa50de0a477687).
 
@@ -2906,13 +2906,13 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2626)
+- [`io.input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2625)
 
   Query the state of gamepad event processing.
 
   **Result:** true if gamepad events are being processed, false otherwise.
 
-  **Call shape [`SDL_GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2626):**
+  **Call shape [`SDL_GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2625):**
 
   ```lm2
   io.input\sdl\GamepadEventsEnabled()
@@ -2934,7 +2934,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_gamepad.c:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4485)
 
-  Source: [SDL_gamepad.h:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1109) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_gamepad.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1123) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_gamepad.h:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1109) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_gamepad.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1123) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19fbb77aefd90b2a).
 
@@ -2942,13 +2942,13 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2633)
+- [`io.input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2632)
 
   Return whether a gamepad is currently connected.
 
   **Result:** true if a gamepad is connected, false otherwise.
 
-  **Call shape [`SDL_HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2633):**
+  **Call shape [`SDL_HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2632):**
 
   ```lm2
   io.input\sdl\HasGamepad()
@@ -2981,7 +2981,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_gamepad.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3055)
 
-  Source: [SDL_gamepad.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-511) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_gamepad.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-522) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_gamepad.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-511) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_gamepad.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-522) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22a16fe1820bb5ff).
 
@@ -2989,13 +2989,13 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2640)
+- [`io.input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2639)
 
   Return whether a joystick is currently connected.
 
   **Result:** true if a joystick is connected, false otherwise.
 
-  **Call shape [`SDL_HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2640):**
+  **Call shape [`SDL_HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2639):**
 
   ```lm2
   io.input\sdl\HasJoystick()
@@ -3014,7 +3014,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_joystick.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-923)
 
-  Source: [SDL_joystick.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-201) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_joystick.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-212) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_joystick.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-201) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_joystick.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-212) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30dbd3d72992f13a).
 
@@ -3022,14 +3022,14 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L1134)
+- [`io.input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L1133)
 
   Check if the given joystick is supported by the gamepad interface.
 
   **Result:** true if the given joystick is supported by the gamepad interface,
   false if it isn't or it's an invalid index.
 
-  **Call shape [`SDL_IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L1134):**
+  **Call shape [`SDL_IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L1133):**
 
   ```lm2
   io.input\sdl\IsGamepad(input_instance_id)
@@ -3051,7 +3051,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_gamepad.c:3228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3228)
 
-  Source: [SDL_gamepad.c:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3225) · [SDL_gamepad.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-542) · [LMX adapter: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1119)
+  Source: [SDL_gamepad.c:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3225) · [SDL_gamepad.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-542) · [LMX adapter: io.lm2:1118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32605296ba0162c8).
 
@@ -3059,13 +3059,13 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L1141)
+- [`io.input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L1140)
 
   Query whether or not a joystick is virtual.
 
   **Result:** true if the joystick is virtual, false otherwise.
 
-  **Call shape [`SDL_IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L1141):**
+  **Call shape [`SDL_IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L1140):**
 
   ```lm2
   io.input\sdl\IsJoystickVirtual(input_instance_id)
@@ -3082,7 +3082,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_joystick.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1507)
 
-  Source: [SDL_joystick.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-557) · [LMX adapter: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1119) · [SDL_joystick.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-567) · [LMX adapter: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1119)
+  Source: [SDL_joystick.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-557) · [LMX adapter: io.lm2:1118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1118) · [SDL_joystick.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-567) · [LMX adapter: io.lm2:1118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e0d1ab03b47d382).
 
@@ -3090,7 +3090,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3309)
+- [`io.input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3308)
 
   Get the status of a specified joystick.
 
@@ -3099,7 +3099,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   false if not plugged in, true if still present.
 
-  **Call shape [`SDL_JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3309):**
+  **Call shape [`SDL_JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3308):**
 
   ```lm2
   io.input\sdl\JoystickConnected(input_joystick)
@@ -3118,7 +3118,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_joystick.c:1872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1872)
 
-  Source: [SDL_joystick.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1868) · [SDL_joystick.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-974) · [LMX adapter: io.lm2:3294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3294)
+  Source: [SDL_joystick.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1868) · [SDL_joystick.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-974) · [LMX adapter: io.lm2:3293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3293)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fc91aa5308943b50).
 
@@ -3126,13 +3126,13 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2682)
+- [`io.input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2681)
 
   Query the state of joystick event processing.
 
   **Result:** true if joystick events are being processed, false otherwise.
 
-  **Call shape [`SDL_JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2682):**
+  **Call shape [`SDL_JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2681):**
 
   ```lm2
   io.input\sdl\JoystickEventsEnabled()
@@ -3155,7 +3155,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_joystick.c:2846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2846)
 
-  Source: [SDL_joystick.h:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1099) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612) · [SDL_joystick.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1114) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2612)
+  Source: [SDL_joystick.h:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1099) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611) · [SDL_joystick.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1114) · [LMX adapter: io.lm2:2611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_14d75c7fa35f8b75).
 
@@ -3163,11 +3163,11 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2748)
+- [`io.input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2747)
 
   Locking for atomic access to the joystick API.
 
-  **Call shape [`SDL_LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2748):**
+  **Call shape [`SDL_LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2747):**
 
   ```lm2
   io.input\sdl\LockJoysticks()
@@ -3188,7 +3188,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_joystick.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-657)
 
-  Source: [SDL_joystick.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-178) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743) · [SDL_joystick.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-189) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743)
+  Source: [SDL_joystick.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-178) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742) · [SDL_joystick.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-189) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_14164905d7de74ae).
 
@@ -3196,11 +3196,11 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2766)
+- [`io.input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2765)
 
   Unlocking for atomic access to the joystick API.
 
-  **Call shape [`SDL_UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2766):**
+  **Call shape [`SDL_UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2765):**
 
   ```lm2
   io.input\sdl\UnlockJoysticks()
@@ -3218,7 +3218,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_joystick.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-666)
 
-  Source: [SDL_joystick.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-191) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743) · [SDL_joystick.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-199) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743)
+  Source: [SDL_joystick.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-191) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742) · [SDL_joystick.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-199) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_feaa4c7e0fdb9850).
 
@@ -3226,11 +3226,11 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2772)
+- [`io.input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2771)
 
   Manually pump gamepad updates if not using the loop.
 
-  **Call shape [`SDL_UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2772):**
+  **Call shape [`SDL_UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2771):**
 
   ```lm2
   io.input\sdl\UpdateGamepads()
@@ -3253,7 +3253,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_gamepad.c:3408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3408)
 
-  Source: [SDL_gamepad.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3405) · [SDL_gamepad.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1141) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743)
+  Source: [SDL_gamepad.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3405) · [SDL_gamepad.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1141) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8685352cb8a52d0a).
 
@@ -3261,11 +3261,11 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2778)
+- [`io.input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2777)
 
   Update the current state of the open joysticks.
 
-  **Call shape [`SDL_UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2778):**
+  **Call shape [`SDL_UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2777):**
 
   ```lm2
   io.input\sdl\UpdateJoysticks()
@@ -3285,7 +3285,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **C implementation:** [SDL_joystick.c:2741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2741)
 
-  Source: [SDL_joystick.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1116) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743) · [SDL_joystick.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1126) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743)
+  Source: [SDL_joystick.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1116) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742) · [SDL_joystick.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1126) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ef989e4fb0784ac).
 
@@ -3299,11 +3299,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 Gamepad or joystick is the open device closed by the corresponding function.
 
-- [`io.input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3013)
+- [`io.input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3012)
 
   Close a gamepad previously opened with SDL_OpenGamepad().
 
-  **Call shape [`SDL_CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3013):**
+  **Call shape [`SDL_CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3012):**
 
   ```lm2
   io.input\sdl\CloseGamepad(input_gamepad)
@@ -3335,7 +3335,7 @@ Gamepad or joystick is the open device closed by the corresponding function.
 
   **C implementation:** [SDL_gamepad.c:4303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4303)
 
-  Source: [SDL_gamepad.h:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1605) · [LMX adapter: io.lm2:3008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3008) · [SDL_gamepad.h:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1617) · [LMX adapter: io.lm2:3008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3008)
+  Source: [SDL_gamepad.h:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1605) · [LMX adapter: io.lm2:3007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3007) · [SDL_gamepad.h:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1617) · [LMX adapter: io.lm2:3007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3007)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b6588c4d04638ee).
 
@@ -3343,11 +3343,11 @@ Gamepad or joystick is the open device closed by the corresponding function.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3330)
+- [`io.input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3329)
 
   Close a joystick previously opened with SDL_OpenJoystick().
 
-  **Call shape [`SDL_CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3330):**
+  **Call shape [`SDL_CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3329):**
 
   ```lm2
   io.input\sdl\CloseJoystick(input_joystick)
@@ -3368,7 +3368,7 @@ Gamepad or joystick is the open device closed by the corresponding function.
 
   **C implementation:** [SDL_joystick.c:2178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2178)
 
-  Source: [SDL_joystick.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2175) · [SDL_joystick.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1329) · [LMX adapter: io.lm2:3325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3325)
+  Source: [SDL_joystick.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2175) · [SDL_joystick.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1329) · [LMX adapter: io.lm2:3324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc5725e5472f41c9).
 
@@ -3387,13 +3387,13 @@ An axis, ball or hat value describes the current position of that input control.
 | `state`, `dx`, `dy` | Outputs: the initial axis value in state or relative trackball motion in dx/dy. |
 | `value`, `xrel`, `yrel` | Virtual-device inputs: value sets a Sint16 axis value or an SDL_HAT_* mask; xrel/yrel supplies relative trackball motion. |
 
-- [`io.input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1756)
+- [`io.input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1755)
 
   Query whether a gamepad has a given axis.
 
   **Result:** true if the gamepad has this axis, false otherwise.
 
-  **Call shape [`SDL_GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1756):**
+  **Call shape [`SDL_GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1755):**
 
   ```lm2
   io.input\sdl\GamepadHasAxis(input_gamepad input_axis)
@@ -3418,7 +3418,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_gamepad.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3417)
 
-  Source: [SDL_gamepad.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3414) · [SDL_gamepad.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1230) · [LMX adapter: io.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1747)
+  Source: [SDL_gamepad.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3414) · [SDL_gamepad.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1230) · [LMX adapter: io.lm2:1746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1746)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9702b01ab60dcc28).
 
@@ -3426,13 +3426,13 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1743)
+- [`io.input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1742)
 
   Return the sfSymbolsName for a given axis on a gamepad on Apple platforms.
 
   **Result:** the sfSymbolsName or NULL if the name can't be found.
 
-  **Call shape [`SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1743):**
+  **Call shape [`SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1742):**
 
   ```lm2
   io.input\sdl\GetGamepadAppleSFSymbolsNameForAxis(input_gamepad input_axis)
@@ -3451,7 +3451,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_gamepad.c:4535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4535)
 
-  Source: [SDL_gamepad.h:1635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1635) · [LMX adapter: io.lm2:1734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1734) · [SDL_gamepad.h:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1648) · [LMX adapter: io.lm2:1734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1734)
+  Source: [SDL_gamepad.h:1635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1635) · [LMX adapter: io.lm2:1733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1733) · [SDL_gamepad.h:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1648) · [LMX adapter: io.lm2:1733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_650fbe8c8c54c1df).
 
@@ -3459,13 +3459,13 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1730)
+- [`io.input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1729)
 
   Get the current state of an axis control on a gamepad.
 
   **Result:** axis state.
 
-  **Call shape [`SDL_GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1730):**
+  **Call shape [`SDL_GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1729):**
 
   ```lm2
   io.input\sdl\GetGamepadAxis(input_gamepad input_axis)
@@ -3499,7 +3499,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_gamepad.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3443)
 
-  Source: [SDL_gamepad.c:3440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3440) · [SDL_gamepad.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1249) · [LMX adapter: io.lm2:1721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1721)
+  Source: [SDL_gamepad.c:3440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3440) · [SDL_gamepad.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1249) · [LMX adapter: io.lm2:1720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1720)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f3602766e462e9b).
 
@@ -3507,14 +3507,14 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1407)
+- [`io.input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1406)
 
   Convert a string into SDL_GamepadAxis enum.
 
   **Result:** the SDL_GamepadAxis enum corresponding to the input string, or
   `SDL_GAMEPAD_AXIS_INVALID` if no match was found.
 
-  **Call shape [`SDL_GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1407):**
+  **Call shape [`SDL_GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1406):**
 
   ```lm2
   io.input\sdl\GetGamepadAxisFromString(input_str)
@@ -3544,7 +3544,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_gamepad.c:1546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1546)
 
-  Source: [SDL_gamepad.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1543) · [SDL_gamepad.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1190) · [LMX adapter: io.lm2:1399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1399)
+  Source: [SDL_gamepad.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1543) · [SDL_gamepad.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1190) · [LMX adapter: io.lm2:1398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e575e86796f9b576).
 
@@ -3552,7 +3552,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L904)
+- [`io.input\GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L903)
 
   Convert from an SDL_GamepadAxis enum to a string.
 
@@ -3560,7 +3560,7 @@ An axis, ball or hat value describes the current position of that input control.
   specified. The string returned is of the format used by
   SDL_Gamepad mapping strings.
 
-  **Call shape [`SDL_GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L904):**
+  **Call shape [`SDL_GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L903):**
 
   ```lm2
   io.input\sdl\GetGamepadStringForAxis(input_axis)
@@ -3581,7 +3581,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_gamepad.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1569)
 
-  Source: [SDL_gamepad.c:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1566) · [SDL_gamepad.h:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1214) · [LMX adapter: io.lm2:896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-896)
+  Source: [SDL_gamepad.c:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1566) · [SDL_gamepad.h:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1214) · [LMX adapter: io.lm2:895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d1af9e218a67b68).
 
@@ -3589,14 +3589,14 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2268)
+- [`io.input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2267)
 
   Get the current state of an axis control on a joystick.
 
   **Result:** a 16-bit signed integer representing the current position of the
   axis or 0 on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2268):**
+  **Call shape [`SDL_GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2267):**
 
   ```lm2
   io.input\sdl\GetJoystickAxis(input_joystick input_axis)
@@ -3627,7 +3627,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_joystick.c:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1747)
 
-  Source: [SDL_joystick.c:1744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1744) · [SDL_joystick.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1128) · [LMX adapter: io.lm2:2258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2258)
+  Source: [SDL_joystick.c:1744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1744) · [SDL_joystick.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1128) · [LMX adapter: io.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3647f0463996ebc).
 
@@ -3635,13 +3635,13 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2412)
+- [`io.input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2411)
 
   Get the initial state of an axis control on a joystick.
 
   **Result:** true if this axis has any initial value, or false if not.
 
-  **Call shape [`SDL_GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2412):**
+  **Call shape [`SDL_GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2411):**
 
   ```lm2
   io.input\sdl\GetJoystickAxisInitialState(input_joystick input_axis input_state)
@@ -3664,7 +3664,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_joystick.c:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1770)
 
-  Source: [SDL_joystick.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1767) · [SDL_joystick.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1154) · [LMX adapter: io.lm2:2401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2401)
+  Source: [SDL_joystick.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1767) · [SDL_joystick.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1154) · [LMX adapter: io.lm2:2400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5e0a4d9d621aa86).
 
@@ -3672,14 +3672,14 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2429)
+- [`io.input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2428)
 
   Get the ball axis change since the last poll.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2429):**
+  **Call shape [`SDL_GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2428):**
 
   ```lm2
   io.input\sdl\GetJoystickBall(input_joystick input_ball input_dx input_dy)
@@ -3705,7 +3705,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_joystick.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1819)
 
-  Source: [SDL_joystick.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1816) · [SDL_joystick.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1172) · [LMX adapter: io.lm2:2417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2417)
+  Source: [SDL_joystick.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1816) · [SDL_joystick.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1172) · [LMX adapter: io.lm2:2416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2416)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f06f14dbf961ea09).
 
@@ -3713,13 +3713,13 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2294)
+- [`io.input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2293)
 
   Get the current state of a POV hat on a joystick.
 
   **Result:** the current hat position.
 
-  **Call shape [`SDL_GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2294):**
+  **Call shape [`SDL_GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2293):**
 
   ```lm2
   io.input\sdl\GetJoystickHat(input_joystick input_hat)
@@ -3742,7 +3742,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_joystick.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1796)
 
-  Source: [SDL_joystick.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1793) · [SDL_joystick.h:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1195) · [LMX adapter: io.lm2:2285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2285)
+  Source: [SDL_joystick.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1793) · [SDL_joystick.h:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1195) · [LMX adapter: io.lm2:2284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d3c553fc93b2d9a).
 
@@ -3750,14 +3750,14 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3276)
+- [`io.input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3275)
 
   Get the number of trackballs on a joystick.
 
   **Result:** the number of trackballs on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3276):**
+  **Call shape [`SDL_GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3275):**
 
   ```lm2
   io.input\sdl\GetNumJoystickBalls(input_joystick)
@@ -3786,7 +3786,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_joystick.c:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1711)
 
-  Source: [SDL_joystick.c:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1708) · [SDL_joystick.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1022) · [LMX adapter: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3254)
+  Source: [SDL_joystick.c:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1708) · [SDL_joystick.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1022) · [LMX adapter: io.lm2:3253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efafd8df971ddeb3).
 
@@ -3794,14 +3794,14 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3290)
+- [`io.input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3289)
 
   Get the number of POV hats on a joystick.
 
   **Result:** the number of POV hats on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3290):**
+  **Call shape [`SDL_GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3289):**
 
   ```lm2
   io.input\sdl\GetNumJoystickHats(input_joystick)
@@ -3836,7 +3836,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_joystick.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1693)
 
-  Source: [SDL_joystick.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1690) · [SDL_joystick.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1045) · [LMX adapter: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3254)
+  Source: [SDL_joystick.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1690) · [SDL_joystick.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1045) · [LMX adapter: io.lm2:3253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a6b42dd585b9d17).
 
@@ -3844,14 +3844,14 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2324)
+- [`io.input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2323)
 
   Set the state of an axis on an opened virtual joystick.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2324):**
+  **Call shape [`SDL_SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2323):**
 
   ```lm2
   io.input\sdl\SetJoystickVirtualAxis(input_joystick input_axis input_value)
@@ -3884,7 +3884,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_joystick.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1528)
 
-  Source: [SDL_joystick.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-569) · [LMX adapter: io.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2313) · [SDL_joystick.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-598) · [LMX adapter: io.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2313)
+  Source: [SDL_joystick.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-569) · [LMX adapter: io.lm2:2312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2312) · [SDL_joystick.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-598) · [LMX adapter: io.lm2:2312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae029f542c4c782c).
 
@@ -3892,14 +3892,14 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2341)
+- [`io.input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2340)
 
   Generate ball motion on an opened virtual joystick.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2341):**
+  **Call shape [`SDL_SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2340):**
 
   ```lm2
   io.input\sdl\SetJoystickVirtualBall(input_joystick input_ball input_xrel input_yrel)
@@ -3928,7 +3928,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_joystick.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1548)
 
-  Source: [SDL_joystick.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-600) · [LMX adapter: io.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2329) · [SDL_joystick.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-626) · [LMX adapter: io.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2329)
+  Source: [SDL_joystick.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-600) · [LMX adapter: io.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2328) · [SDL_joystick.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-626) · [LMX adapter: io.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2328)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42603187bc387f01).
 
@@ -3936,14 +3936,14 @@ An axis, ball or hat value describes the current position of that input control.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2357)
+- [`io.input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2356)
 
   Set the state of a hat on an opened virtual joystick.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2357):**
+  **Call shape [`SDL_SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2356):**
 
   ```lm2
   io.input\sdl\SetJoystickVirtualHat(input_joystick input_hat input_value)
@@ -3972,7 +3972,7 @@ An axis, ball or hat value describes the current position of that input control.
 
   **C implementation:** [SDL_joystick.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1588)
 
-  Source: [SDL_joystick.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-655) · [LMX adapter: io.lm2:2346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2346) · [SDL_joystick.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-680) · [LMX adapter: io.lm2:2346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2346)
+  Source: [SDL_joystick.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-655) · [LMX adapter: io.lm2:2345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2345) · [SDL_joystick.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-680) · [LMX adapter: io.lm2:2345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2345)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5588856a84a6fd3).
 
@@ -3990,13 +3990,13 @@ Functions read button states and associate identifiers with labels.
 | `str`, `type` | Str is a button name to convert; type is an SDL_GamepadType used to choose the button label for that controller kind. |
 | `down` | New virtual-joystick button state: true is pressed; false is released. |
 
-- [`io.input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1796)
+- [`io.input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1795)
 
   Query whether a gamepad has a given button.
 
   **Result:** true if the gamepad has this button, false otherwise.
 
-  **Call shape [`SDL_GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1796):**
+  **Call shape [`SDL_GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1795):**
 
   ```lm2
   io.input\sdl\GamepadHasButton(input_gamepad input_button)
@@ -4020,7 +4020,7 @@ Functions read button states and associate identifiers with labels.
 
   **C implementation:** [SDL_gamepad.c:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3512)
 
-  Source: [SDL_gamepad.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3509) · [SDL_gamepad.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1313) · [LMX adapter: io.lm2:1787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1787)
+  Source: [SDL_gamepad.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3509) · [SDL_gamepad.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1313) · [LMX adapter: io.lm2:1786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1786)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aaa8c3d807ac9930).
 
@@ -4028,13 +4028,13 @@ Functions read button states and associate identifiers with labels.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1783)
+- [`io.input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1782)
 
   Return the sfSymbolsName for a given button on a gamepad on Apple platforms.
 
   **Result:** the sfSymbolsName or NULL if the name can't be found.
 
-  **Call shape [`SDL_GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1783):**
+  **Call shape [`SDL_GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1782):**
 
   ```lm2
   io.input\sdl\GetGamepadAppleSFSymbolsNameForButton(input_gamepad input_button)
@@ -4053,7 +4053,7 @@ Functions read button states and associate identifiers with labels.
 
   **C implementation:** [SDL_gamepad.c:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4518)
 
-  Source: [SDL_gamepad.h:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1619) · [LMX adapter: io.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1774) · [SDL_gamepad.h:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1633) · [LMX adapter: io.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1774)
+  Source: [SDL_gamepad.h:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1619) · [LMX adapter: io.lm2:1773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1773) · [SDL_gamepad.h:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1633) · [LMX adapter: io.lm2:1773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1773)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c031962e4f6a149).
 
@@ -4061,13 +4061,13 @@ Functions read button states and associate identifiers with labels.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1804)
+- [`io.input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1803)
 
   Get the current state of a button on a gamepad.
 
   **Result:** true if the button is pressed, false otherwise.
 
-  **Call shape [`SDL_GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1804):**
+  **Call shape [`SDL_GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1803):**
 
   ```lm2
   io.input\sdl\GetGamepadButton(input_gamepad input_button)
@@ -4089,7 +4089,7 @@ Functions read button states and associate identifiers with labels.
 
   **C implementation:** [SDL_gamepad.c:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3538)
 
-  Source: [SDL_gamepad.c:3535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3535) · [SDL_gamepad.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1331) · [LMX adapter: io.lm2:1787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1787)
+  Source: [SDL_gamepad.c:3535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3535) · [SDL_gamepad.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1331) · [LMX adapter: io.lm2:1786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1786)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_905dba56ea6348ae).
 
@@ -4097,14 +4097,14 @@ Functions read button states and associate identifiers with labels.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1419)
+- [`io.input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1418)
 
   Convert a string into an SDL_GamepadButton enum.
 
   **Result:** the SDL_GamepadButton enum corresponding to the input string, or
   `SDL_GAMEPAD_BUTTON_INVALID` if no match was found.
 
-  **Call shape [`SDL_GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1419):**
+  **Call shape [`SDL_GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1418):**
 
   ```lm2
   io.input\sdl\GetGamepadButtonFromString(input_str)
@@ -4128,7 +4128,7 @@ Functions read button states and associate identifiers with labels.
 
   **C implementation:** [SDL_gamepad.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1650)
 
-  Source: [SDL_gamepad.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1277) · [LMX adapter: io.lm2:1411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1411) · [SDL_gamepad.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1295) · [LMX adapter: io.lm2:1411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1411)
+  Source: [SDL_gamepad.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1277) · [LMX adapter: io.lm2:1410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1410) · [SDL_gamepad.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1295) · [LMX adapter: io.lm2:1410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1410)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce9846cf21edd37c).
 
@@ -4136,13 +4136,13 @@ Functions read button states and associate identifiers with labels.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1770)
+- [`io.input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1769)
 
   Get the label of a button on a gamepad.
 
   **Result:** the SDL_GamepadButtonLabel enum corresponding to the button label.
 
-  **Call shape [`SDL_GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1770):**
+  **Call shape [`SDL_GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1769):**
 
   ```lm2
   io.input\sdl\GetGamepadButtonLabel(input_gamepad input_button)
@@ -4161,7 +4161,7 @@ Functions read button states and associate identifiers with labels.
 
   **C implementation:** [SDL_gamepad.c:3678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3678)
 
-  Source: [SDL_gamepad.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1362) · [LMX adapter: io.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1761) · [SDL_gamepad.h:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1375) · [LMX adapter: io.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1761)
+  Source: [SDL_gamepad.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1362) · [LMX adapter: io.lm2:1760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1760) · [SDL_gamepad.h:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1375) · [LMX adapter: io.lm2:1760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1760)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76d6664bd3d1b885).
 
@@ -4169,13 +4169,13 @@ Functions read button states and associate identifiers with labels.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1549)
+- [`io.input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1548)
 
   Get the label of a button on a gamepad.
 
   **Result:** the SDL_GamepadButtonLabel enum corresponding to the button label.
 
-  **Call shape [`SDL_GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1549):**
+  **Call shape [`SDL_GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1548):**
 
   ```lm2
   io.input\sdl\GetGamepadButtonLabelForType(input_type input_button)
@@ -4194,7 +4194,7 @@ Functions read button states and associate identifiers with labels.
 
   **C implementation:** [SDL_gamepad.c:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3670)
 
-  Source: [SDL_gamepad.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1347) · [LMX adapter: io.lm2:1540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1540) · [SDL_gamepad.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1360) · [LMX adapter: io.lm2:1540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1540)
+  Source: [SDL_gamepad.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1347) · [LMX adapter: io.lm2:1539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1539) · [SDL_gamepad.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1360) · [LMX adapter: io.lm2:1539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2483587abd475b42).
 
@@ -4202,7 +4202,7 @@ Functions read button states and associate identifiers with labels.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L917)
+- [`io.input\GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L916)
 
   Convert from an SDL_GamepadButton enum to a string.
 
@@ -4210,7 +4210,7 @@ Functions read button states and associate identifiers with labels.
   specified. The string returned is of the format used by
   SDL_Gamepad mapping strings.
 
-  **Call shape [`SDL_GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L917):**
+  **Call shape [`SDL_GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L916):**
 
   ```lm2
   io.input\sdl\GetGamepadStringForButton(input_button)
@@ -4231,7 +4231,7 @@ Functions read button states and associate identifiers with labels.
 
   **C implementation:** [SDL_gamepad.c:1658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1658)
 
-  Source: [SDL_gamepad.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1655) · [SDL_gamepad.h:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1297) · [LMX adapter: io.lm2:909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-909)
+  Source: [SDL_gamepad.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1655) · [SDL_gamepad.h:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1297) · [LMX adapter: io.lm2:908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-908)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2e6add0efb903fd0).
 
@@ -4239,13 +4239,13 @@ Functions read button states and associate identifiers with labels.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2281)
+- [`io.input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2280)
 
   Get the current state of a button on a joystick.
 
   **Result:** true if the button is pressed, false otherwise.
 
-  **Call shape [`SDL_GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2281):**
+  **Call shape [`SDL_GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2280):**
 
   ```lm2
   io.input\sdl\GetJoystickButton(input_joystick input_button)
@@ -4266,7 +4266,7 @@ Functions read button states and associate identifiers with labels.
 
   **C implementation:** [SDL_joystick.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1849)
 
-  Source: [SDL_joystick.c:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1846) · [SDL_joystick.h:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1222) · [LMX adapter: io.lm2:2272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2272)
+  Source: [SDL_joystick.c:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1846) · [SDL_joystick.h:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1222) · [LMX adapter: io.lm2:2271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58b8d4aa4c4e2781).
 
@@ -4274,14 +4274,14 @@ Functions read button states and associate identifiers with labels.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3283)
+- [`io.input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3282)
 
   Get the number of buttons on a joystick.
 
   **Result:** the number of buttons on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3283):**
+  **Call shape [`SDL_GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3282):**
 
   ```lm2
   io.input\sdl\GetNumJoystickButtons(input_joystick)
@@ -4316,7 +4316,7 @@ Functions read button states and associate identifiers with labels.
 
   **C implementation:** [SDL_joystick.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1729)
 
-  Source: [SDL_joystick.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1726) · [SDL_joystick.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1063) · [LMX adapter: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3254)
+  Source: [SDL_joystick.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1726) · [SDL_joystick.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1063) · [LMX adapter: io.lm2:3253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_59a1399cbfa248a7).
 
@@ -4324,14 +4324,14 @@ Functions read button states and associate identifiers with labels.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2396)
+- [`io.input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2395)
 
   Set the state of a button on an opened virtual joystick.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2396):**
+  **Call shape [`SDL_SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2395):**
 
   ```lm2
   io.input\sdl\SetJoystickVirtualButton(input_joystick input_button input_down)
@@ -4360,7 +4360,7 @@ Functions read button states and associate identifiers with labels.
 
   **C implementation:** [SDL_joystick.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1568)
 
-  Source: [SDL_joystick.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-628) · [LMX adapter: io.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2385) · [SDL_joystick.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-653) · [LMX adapter: io.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2385)
+  Source: [SDL_joystick.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-628) · [LMX adapter: io.lm2:2384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2384) · [SDL_joystick.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-653) · [LMX adapter: io.lm2:2384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da1440fa7a465195).
 
@@ -4381,13 +4381,13 @@ Dedicated functions obtain sensor data and touchpad contacts for the selected de
 
 GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
-- [`io.input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1831)
+- [`io.input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1830)
 
   Return whether a gamepad has a particular sensor.
 
   **Result:** true if the sensor exists, false otherwise.
 
-  **Call shape [`SDL_GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1831):**
+  **Call shape [`SDL_GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1830):**
 
   ```lm2
   io.input\sdl\GamepadHasSensor(input_gamepad input_type)
@@ -4408,7 +4408,7 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **C implementation:** [SDL_gamepad.c:3778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3778)
 
-  Source: [SDL_gamepad.h:1432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1432) · [LMX adapter: io.lm2:1822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1822) · [SDL_gamepad.h:1447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1447) · [LMX adapter: io.lm2:1822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1822)
+  Source: [SDL_gamepad.h:1432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1432) · [LMX adapter: io.lm2:1821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1821) · [SDL_gamepad.h:1447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1447) · [LMX adapter: io.lm2:1821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28e4de42b1d165a9).
 
@@ -4416,13 +4416,13 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1839)
+- [`io.input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1838)
 
   Query whether sensor data reporting is enabled for a gamepad.
 
   **Result:** true if the sensor is enabled, false otherwise.
 
-  **Call shape [`SDL_GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1839):**
+  **Call shape [`SDL_GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1838):**
 
   ```lm2
   io.input\sdl\GamepadSensorEnabled(input_gamepad input_type)
@@ -4443,7 +4443,7 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **C implementation:** [SDL_gamepad.c:3880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3880)
 
-  Source: [SDL_gamepad.c:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3877) · [SDL_gamepad.h:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1467) · [LMX adapter: io.lm2:1822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1822)
+  Source: [SDL_gamepad.c:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3877) · [SDL_gamepad.h:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1467) · [LMX adapter: io.lm2:1821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c79ba8743591248f).
 
@@ -4451,14 +4451,14 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1873)
+- [`io.input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1872)
 
   Get the current state of a gamepad sensor.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1873):**
+  **Call shape [`SDL_GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1872):**
 
   ```lm2
   io.input\sdl\GetGamepadSensorData(input_gamepad input_type input_data input_num_values)
@@ -4480,7 +4480,7 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **C implementation:** [SDL_gamepad.c:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3932)
 
-  Source: [SDL_gamepad.c:3929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3929) · [SDL_gamepad.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1495) · [LMX adapter: io.lm2:1860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1860)
+  Source: [SDL_gamepad.c:3929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3929) · [SDL_gamepad.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1495) · [LMX adapter: io.lm2:1859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1859)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_054e581a0c38a1e2).
 
@@ -4488,13 +4488,13 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1818)
+- [`io.input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1817)
 
   Get the data rate (number of events per second) of a gamepad sensor.
 
   **Result:** the data rate, or 0.0f if the data rate is not available.
 
-  **Call shape [`SDL_GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1818):**
+  **Call shape [`SDL_GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1817):**
 
   ```lm2
   io.input\sdl\GetGamepadSensorDataRate(input_gamepad input_type)
@@ -4513,7 +4513,7 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **C implementation:** [SDL_gamepad.c:3905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3905)
 
-  Source: [SDL_gamepad.c:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3902) · [SDL_gamepad.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1482) · [LMX adapter: io.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1809)
+  Source: [SDL_gamepad.c:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3902) · [SDL_gamepad.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1482) · [LMX adapter: io.lm2:1808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b15bf194634cb1fb).
 
@@ -4521,14 +4521,14 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1989)
+- [`io.input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1988)
 
   Get the current state of a finger on a touchpad on a gamepad.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1989):**
+  **Call shape [`SDL_GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1988):**
 
   ```lm2
   io.input\sdl\GetGamepadTouchpadFinger(input_gamepad input_touchpad input_finger input_down input_x input_y input_pressure)
@@ -4547,7 +4547,7 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **C implementation:** [SDL_gamepad.c:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3736)
 
-  Source: [SDL_gamepad.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1408) · [LMX adapter: io.lm2:1971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1971) · [SDL_gamepad.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1430) · [LMX adapter: io.lm2:1971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1971)
+  Source: [SDL_gamepad.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1408) · [LMX adapter: io.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1970) · [SDL_gamepad.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1430) · [LMX adapter: io.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1970)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_244404d7a8e73e94).
 
@@ -4555,13 +4555,13 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1966)
+- [`io.input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1965)
 
   Get the number of supported simultaneous fingers on a touchpad on a game gamepad.
 
   **Result:** number of supported simultaneous fingers.
 
-  **Call shape [`SDL_GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1966):**
+  **Call shape [`SDL_GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1965):**
 
   ```lm2
   io.input\sdl\GetNumGamepadTouchpadFingers(input_gamepad input_touchpad)
@@ -4583,7 +4583,7 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **C implementation:** [SDL_gamepad.c:3715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3715)
 
-  Source: [SDL_gamepad.c:3712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3712) · [SDL_gamepad.h:1391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1391) · [LMX adapter: io.lm2:1957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1957)
+  Source: [SDL_gamepad.c:3712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3712) · [SDL_gamepad.h:1391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1391) · [LMX adapter: io.lm2:1956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1956)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_242532cbb9cd3955).
 
@@ -4591,13 +4591,13 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2969)
+- [`io.input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2968)
 
   Get the number of touchpads on a gamepad.
 
   **Result:** number of touchpads.
 
-  **Call shape [`SDL_GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2969):**
+  **Call shape [`SDL_GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2968):**
 
   ```lm2
   io.input\sdl\GetNumGamepadTouchpads(input_gamepad)
@@ -4627,7 +4627,7 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **C implementation:** [SDL_gamepad.c:3696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3696)
 
-  Source: [SDL_gamepad.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1377) · [LMX adapter: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2955) · [SDL_gamepad.h:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1389) · [LMX adapter: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2955)
+  Source: [SDL_gamepad.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1377) · [LMX adapter: io.lm2:2954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2954) · [SDL_gamepad.h:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1389) · [LMX adapter: io.lm2:2954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2954)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a02158d3bbeb3ce8).
 
@@ -4635,14 +4635,14 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2188)
+- [`io.input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2187)
 
   Send a sensor update for an opened virtual joystick.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2188):**
+  **Call shape [`SDL_SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2187):**
 
   ```lm2
   io.input\sdl\SendJoystickVirtualSensorData(input_joystick input_type input_sensor_timestamp input_data input_num_values)
@@ -4671,7 +4671,7 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **C implementation:** [SDL_joystick.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1628)
 
-  Source: [SDL_joystick.h:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-716) · [LMX adapter: io.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2173) · [SDL_joystick.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-744) · [LMX adapter: io.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2173)
+  Source: [SDL_joystick.h:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-716) · [LMX adapter: io.lm2:2172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2172) · [SDL_joystick.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-744) · [LMX adapter: io.lm2:2172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c14e2897ae4777e).
 
@@ -4679,14 +4679,14 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1855)
+- [`io.input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1854)
 
   Set whether data reporting for a gamepad sensor is enabled.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1855):**
+  **Call shape [`SDL_SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1854):**
 
   ```lm2
   io.input\sdl\SetGamepadSensorEnabled(input_gamepad input_type input_enabled)
@@ -4708,7 +4708,7 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **C implementation:** [SDL_gamepad.c:3803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3803)
 
-  Source: [SDL_gamepad.c:3800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3800) · [SDL_gamepad.h:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1449) · [LMX adapter: io.lm2:1844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1844)
+  Source: [SDL_gamepad.c:3800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3800) · [SDL_gamepad.h:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1449) · [LMX adapter: io.lm2:1843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_788329deab311638).
 
@@ -4716,14 +4716,14 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2380)
+- [`io.input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2379)
 
   Set touchpad finger state on an opened virtual joystick.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2380):**
+  **Call shape [`SDL_SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2379):**
 
   ```lm2
   io.input\sdl\SetJoystickVirtualTouchpad(input_joystick input_touchpad input_finger input_down input_x input_y input_pressure)
@@ -4752,7 +4752,7 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **C implementation:** [SDL_joystick.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1608)
 
-  Source: [SDL_joystick.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-682) · [LMX adapter: io.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2362) · [SDL_joystick.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-714) · [LMX adapter: io.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2362)
+  Source: [SDL_joystick.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-682) · [LMX adapter: io.lm2:2361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2361) · [SDL_joystick.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-714) · [LMX adapter: io.lm2:2361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2361)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3366d9eb5f114afc).
 
@@ -4770,7 +4770,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `percent` | The output charge percentage; -1 means unknown. |
 | `count` | The output number of IDs in the returned device list. |
 
-- [`io.input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2858)
+- [`io.input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2857)
 
   Get the connection state of a gamepad.
 
@@ -4778,7 +4778,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `SDL_JOYSTICK_CONNECTION_INVALID` on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2858):**
+  **Call shape [`SDL_GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2857):**
 
   ```lm2
   io.input\sdl\GetGamepadConnectionState(input_gamepad)
@@ -4795,7 +4795,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_gamepad.c:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4132)
 
-  Source: [SDL_gamepad.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1020) · [LMX adapter: io.lm2:2850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2850) · [SDL_gamepad.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1032) · [LMX adapter: io.lm2:2850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2850)
+  Source: [SDL_gamepad.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1020) · [LMX adapter: io.lm2:2849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2849) · [SDL_gamepad.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1032) · [LMX adapter: io.lm2:2849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2849)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_930abfdf179803f0).
 
@@ -4803,14 +4803,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2992)
+- [`io.input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2991)
 
   Get the underlying joystick from a gamepad.
 
   **Result:** an SDL_Joystick object, or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2992):**
+  **Call shape [`SDL_GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2991):**
 
   ```lm2
   io.input\sdl\GetGamepadJoystick(input_gamepad)
@@ -4838,7 +4838,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_gamepad.c:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4172)
 
-  Source: [SDL_gamepad.c:4169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4169) · [SDL_gamepad.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1070) · [LMX adapter: io.lm2:2985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2985)
+  Source: [SDL_gamepad.c:4169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4169) · [SDL_gamepad.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1070) · [LMX adapter: io.lm2:2984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2984)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_475c1973e937d7d2).
 
@@ -4846,13 +4846,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2018)
+- [`io.input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2017)
 
   Get the battery state of a gamepad.
 
   **Result:** the current battery state.
 
-  **Call shape [`SDL_GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2018):**
+  **Call shape [`SDL_GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2017):**
 
   ```lm2
   io.input\sdl\GetGamepadPowerInfo(input_gamepad input_percent)
@@ -4875,7 +4875,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_gamepad.c:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4142)
 
-  Source: [SDL_gamepad.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1034) · [LMX adapter: io.lm2:2008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2008) · [SDL_gamepad.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1054) · [LMX adapter: io.lm2:2008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2008)
+  Source: [SDL_gamepad.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1034) · [LMX adapter: io.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2007) · [SDL_gamepad.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1054) · [LMX adapter: io.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2007)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_765b74291461a701).
 
@@ -4883,13 +4883,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2924)
+- [`io.input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2923)
 
   Get the Steam Input handle of an opened gamepad, if available.
 
   **Result:** the gamepad handle, or 0 if unavailable.
 
-  **Call shape [`SDL_GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2924):**
+  **Call shape [`SDL_GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2923):**
 
   ```lm2
   io.input\sdl\GetGamepadSteamHandle(input_gamepad)
@@ -4909,7 +4909,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_gamepad.c:4117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4117)
 
-  Source: [SDL_gamepad.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1005) · [LMX adapter: io.lm2:2917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2917) · [SDL_gamepad.h:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1018) · [LMX adapter: io.lm2:2917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2917)
+  Source: [SDL_gamepad.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1005) · [LMX adapter: io.lm2:2916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2916) · [SDL_gamepad.h:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1018) · [LMX adapter: io.lm2:2916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2916)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_709f4852cdf0f09f).
 
@@ -4917,7 +4917,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3459)
+- [`io.input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3458)
 
   Get a list of currently connected gamepads.
 
@@ -4925,7 +4925,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3459):**
+  **Call shape [`SDL_GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3458):**
 
   ```lm2
   io.input\sdl\GetGamepads(input_count)
@@ -4957,7 +4957,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_gamepad.c:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3075)
 
-  Source: [SDL_gamepad.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-524) · [LMX adapter: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3451) · [SDL_gamepad.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-540) · [LMX adapter: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3451)
+  Source: [SDL_gamepad.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-524) · [LMX adapter: io.lm2:3450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3450) · [SDL_gamepad.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-540) · [LMX adapter: io.lm2:3450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3450)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b4e49e184404af6).
 
@@ -4965,7 +4965,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3157)
+- [`io.input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3156)
 
   Get the connection state of a joystick.
 
@@ -4973,7 +4973,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `SDL_JOYSTICK_CONNECTION_INVALID` on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3157):**
+  **Call shape [`SDL_GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3156):**
 
   ```lm2
   io.input\sdl\GetJoystickConnectionState(input_joystick)
@@ -4990,7 +4990,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_joystick.c:3708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3708)
 
-  Source: [SDL_joystick.h:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1342) · [LMX adapter: io.lm2:3149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3149) · [SDL_joystick.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1354) · [LMX adapter: io.lm2:3149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3149)
+  Source: [SDL_joystick.h:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1342) · [LMX adapter: io.lm2:3148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3148) · [SDL_joystick.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1354) · [LMX adapter: io.lm2:3148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5fec44b4bdd5310).
 
@@ -4998,14 +4998,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2445)
+- [`io.input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2444)
 
   Get the battery state of a joystick.
 
   **Result:** the current battery state or `SDL_POWERSTATE_ERROR` on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2445):**
+  **Call shape [`SDL_GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2444):**
 
   ```lm2
   io.input\sdl\GetJoystickPowerInfo(input_joystick input_percent)
@@ -5028,7 +5028,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_joystick.c:3723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3723)
 
-  Source: [SDL_joystick.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1356) · [LMX adapter: io.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2434) · [SDL_joystick.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1377) · [LMX adapter: io.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2434)
+  Source: [SDL_joystick.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1356) · [LMX adapter: io.lm2:2433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2433) · [SDL_joystick.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1377) · [LMX adapter: io.lm2:2433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29eb16cc07134a52).
 
@@ -5036,7 +5036,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3467)
+- [`io.input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3466)
 
   Get a list of currently connected joysticks.
 
@@ -5044,7 +5044,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3467):**
+  **Call shape [`SDL_GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3466):**
 
   ```lm2
   io.input\sdl\GetJoysticks(input_count)
@@ -5064,7 +5064,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_joystick.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-942)
 
-  Source: [SDL_joystick.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-214) · [LMX adapter: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3451) · [SDL_joystick.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-230) · [LMX adapter: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3451)
+  Source: [SDL_joystick.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-214) · [LMX adapter: io.lm2:3450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3450) · [SDL_joystick.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-230) · [LMX adapter: io.lm2:3450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3450)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b99c4141ee2a0cd9).
 
@@ -5083,13 +5083,13 @@ Names, identifiers and properties help select a device and inspect its character
 | `guid`, `vendor`, `product`, `version`, `crc16` | GetJoystickGUIDInfo decodes the input GUID and writes vendor/product/version/crc16 through output pointers. |
 | `type`, `str` | An SDL_GamepadType and its string name for conversion in either direction. |
 
-- [`io.input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2892)
+- [`io.input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2891)
 
   Get the firmware version of an opened gamepad, if available.
 
   **Result:** the gamepad firmware version, or zero if unavailable.
 
-  **Call shape [`SDL_GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2892):**
+  **Call shape [`SDL_GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2891):**
 
   ```lm2
   io.input\sdl\GetGamepadFirmwareVersion(input_gamepad)
@@ -5108,7 +5108,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4096)
 
-  Source: [SDL_gamepad.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-977) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2885) · [SDL_gamepad.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-989) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2885)
+  Source: [SDL_gamepad.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-977) · [LMX adapter: io.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2884) · [SDL_gamepad.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-989) · [LMX adapter: io.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2884)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4e813c561acc155).
 
@@ -5116,14 +5116,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L1153)
+- [`io.input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L1152)
 
   Get the SDL_Gamepad associated with a joystick instance ID, if it has been opened.
 
   **Result:** an SDL_Gamepad on success or NULL on failure or if it hasn't been
   opened yet; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L1153):**
+  **Call shape [`SDL_GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L1152):**
 
   ```lm2
   io.input\sdl\GetGamepadFromID(input_instance_id)
@@ -5142,7 +5142,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4190)
 
-  Source: [SDL_gamepad.c:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4187) · [SDL_gamepad.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-756) · [LMX adapter: io.lm2:1145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1145)
+  Source: [SDL_gamepad.c:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4187) · [SDL_gamepad.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-756) · [LMX adapter: io.lm2:1144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2edb10f1eb187275).
 
@@ -5150,13 +5150,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1468)
+- [`io.input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1467)
 
   Get the SDL_Gamepad associated with a player index.
 
   **Result:** the SDL_Gamepad associated with a player index.
 
-  **Call shape [`SDL_GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1468):**
+  **Call shape [`SDL_GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1467):**
 
   ```lm2
   io.input\sdl\GetGamepadFromPlayerIndex(input_player_index)
@@ -5178,7 +5178,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4210)
 
-  Source: [SDL_gamepad.c:4207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4207) · [SDL_gamepad.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-770) · [LMX adapter: io.lm2:1461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1461)
+  Source: [SDL_gamepad.c:4207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4207) · [SDL_gamepad.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-770) · [LMX adapter: io.lm2:1460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e87fd199f7e5d60c).
 
@@ -5186,14 +5186,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L974)
+- [`io.input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L973)
 
   Get the implementation-dependent GUID of a gamepad.
 
   **Result:** the GUID of the selected gamepad. If called on an invalid index,
   this function returns a zero GUID.
 
-  **Call shape [`SDL_GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L974):**
+  **Call shape [`SDL_GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L973):**
 
   ```lm2
   io.input\sdl\GetGamepadGUIDForID(input_instance_id)
@@ -5215,7 +5215,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3117)
 
-  Source: [SDL_gamepad.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-611) · [LMX adapter: io.lm2:967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-967) · [SDL_gamepad.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-627) · [LMX adapter: io.lm2:967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-967)
+  Source: [SDL_gamepad.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-611) · [LMX adapter: io.lm2:966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-966) · [SDL_gamepad.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-627) · [LMX adapter: io.lm2:966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-966)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_151518aeb9006597).
 
@@ -5223,14 +5223,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2870)
+- [`io.input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2869)
 
   Get the instance ID of an opened gamepad.
 
   **Result:** the instance ID of the specified gamepad on success or 0 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2870):**
+  **Call shape [`SDL_GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2869):**
 
   ```lm2
   io.input\sdl\GetGamepadID(input_gamepad)
@@ -5247,7 +5247,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3956)
 
-  Source: [SDL_gamepad.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-820) · [LMX adapter: io.lm2:2862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2862) · [SDL_gamepad.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-832) · [LMX adapter: io.lm2:2862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2862)
+  Source: [SDL_gamepad.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-820) · [LMX adapter: io.lm2:2861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2861) · [SDL_gamepad.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-832) · [LMX adapter: io.lm2:2861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2861)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4cbe47f7a6895aeb).
 
@@ -5255,14 +5255,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2936)
+- [`io.input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2935)
 
   Get the implementation-dependent name for an opened gamepad.
 
   **Result:** the implementation dependent name for the gamepad, or NULL if
   there is no name or the identifier passed is invalid.
 
-  **Call shape [`SDL_GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2936):**
+  **Call shape [`SDL_GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2935):**
 
   ```lm2
   io.input\sdl\GetGamepadName(input_gamepad)
@@ -5281,7 +5281,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3981)
 
-  Source: [SDL_gamepad.h:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-834) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2928) · [SDL_gamepad.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-848) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2928)
+  Source: [SDL_gamepad.h:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-834) · [LMX adapter: io.lm2:2927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2927) · [SDL_gamepad.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-848) · [LMX adapter: io.lm2:2927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2927)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9513800b4c9ed4ad).
 
@@ -5289,14 +5289,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L1073)
+- [`io.input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L1072)
 
   Get the implementation dependent name of a gamepad.
 
   **Result:** the name of the selected gamepad. If no name can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L1073):**
+  **Call shape [`SDL_GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L1072):**
 
   ```lm2
   io.input\sdl\GetGamepadNameForID(input_instance_id)
@@ -5318,7 +5318,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3096)
 
-  Source: [SDL_gamepad.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-558) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1065) · [SDL_gamepad.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-574) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1065)
+  Source: [SDL_gamepad.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-558) · [LMX adapter: io.lm2:1064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1064) · [SDL_gamepad.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-574) · [LMX adapter: io.lm2:1064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1064)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6cbbb24af3389397).
 
@@ -5326,14 +5326,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2944)
+- [`io.input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2943)
 
   Get the implementation-dependent path for an opened gamepad.
 
   **Result:** the implementation dependent path for the gamepad, or NULL if
   there is no path or the identifier passed is invalid.
 
-  **Call shape [`SDL_GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2944):**
+  **Call shape [`SDL_GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2943):**
 
   ```lm2
   io.input\sdl\GetGamepadPath(input_gamepad)
@@ -5352,7 +5352,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4001)
 
-  Source: [SDL_gamepad.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-850) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2928) · [SDL_gamepad.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-864) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2928)
+  Source: [SDL_gamepad.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-850) · [LMX adapter: io.lm2:2927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2927) · [SDL_gamepad.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-864) · [LMX adapter: io.lm2:2927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2927)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_41292a49dd4520c1).
 
@@ -5360,14 +5360,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L1081)
+- [`io.input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L1080)
 
   Get the implementation dependent path of a gamepad.
 
   **Result:** the path of the selected gamepad. If no path can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L1081):**
+  **Call shape [`SDL_GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L1080):**
 
   ```lm2
   io.input\sdl\GetGamepadPathForID(input_instance_id)
@@ -5389,7 +5389,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3107)
 
-  Source: [SDL_gamepad.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-576) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1065) · [SDL_gamepad.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-592) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1065)
+  Source: [SDL_gamepad.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-576) · [LMX adapter: io.lm2:1064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1064) · [SDL_gamepad.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-592) · [LMX adapter: io.lm2:1064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1064)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1408e538a5e2ca87).
 
@@ -5397,13 +5397,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2962)
+- [`io.input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2961)
 
   Get the player index of an opened gamepad.
 
   **Result:** the player index for gamepad, or -1 if it's not available.
 
-  **Call shape [`SDL_GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2962):**
+  **Call shape [`SDL_GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2961):**
 
   ```lm2
   io.input\sdl\GetGamepadPlayerIndex(input_gamepad)
@@ -5424,7 +5424,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4042)
 
-  Source: [SDL_gamepad.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-896) · [LMX adapter: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2955) · [SDL_gamepad.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-910) · [LMX adapter: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2955)
+  Source: [SDL_gamepad.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-896) · [LMX adapter: io.lm2:2954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2954) · [SDL_gamepad.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-910) · [LMX adapter: io.lm2:2954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2954)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_726b475d4a6986ba).
 
@@ -5432,13 +5432,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1108)
+- [`io.input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1107)
 
   Get the player index of a gamepad.
 
   **Result:** the player index of a gamepad, or -1 if it's not available.
 
-  **Call shape [`SDL_GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1108):**
+  **Call shape [`SDL_GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1107):**
 
   ```lm2
   io.input\sdl\GetGamepadPlayerIndexForID(input_instance_id)
@@ -5460,7 +5460,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3112)
 
-  Source: [SDL_gamepad.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-594) · [LMX adapter: io.lm2:1101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1101) · [SDL_gamepad.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-609) · [LMX adapter: io.lm2:1101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1101)
+  Source: [SDL_gamepad.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-594) · [LMX adapter: io.lm2:1100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1100) · [SDL_gamepad.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-609) · [LMX adapter: io.lm2:1100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_028c2d1ce4f9c813).
 
@@ -5468,13 +5468,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2899)
+- [`io.input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2898)
 
   Get the USB product ID of an opened gamepad, if available.
 
   **Result:** the USB product ID, or zero if unavailable.
 
-  **Call shape [`SDL_GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2899):**
+  **Call shape [`SDL_GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2898):**
 
   ```lm2
   io.input\sdl\GetGamepadProduct(input_gamepad)
@@ -5495,7 +5495,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4076)
 
-  Source: [SDL_gamepad.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-945) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2885) · [SDL_gamepad.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-959) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2885)
+  Source: [SDL_gamepad.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-945) · [LMX adapter: io.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2884) · [SDL_gamepad.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-959) · [LMX adapter: io.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2884)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_970fbbedf7a2bd85).
 
@@ -5503,14 +5503,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L1023)
+- [`io.input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L1022)
 
   Get the USB product ID of a gamepad, if available.
 
   **Result:** the USB product ID of the selected gamepad. If called on an
   invalid index, this function returns zero.
 
-  **Call shape [`SDL_GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L1023):**
+  **Call shape [`SDL_GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L1022):**
 
   ```lm2
   io.input\sdl\GetGamepadProductForID(input_instance_id)
@@ -5533,7 +5533,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3127)
 
-  Source: [SDL_gamepad.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-648) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016) · [SDL_gamepad.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-665) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016)
+  Source: [SDL_gamepad.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-648) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015) · [SDL_gamepad.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-665) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aeb77d18af120d70).
 
@@ -5541,13 +5541,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2906)
+- [`io.input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2905)
 
   Get the product version of an opened gamepad, if available.
 
   **Result:** the USB product version, or zero if unavailable.
 
-  **Call shape [`SDL_GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2906):**
+  **Call shape [`SDL_GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2905):**
 
   ```lm2
   io.input\sdl\GetGamepadProductVersion(input_gamepad)
@@ -5568,7 +5568,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4086)
 
-  Source: [SDL_gamepad.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-961) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2885) · [SDL_gamepad.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-975) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2885)
+  Source: [SDL_gamepad.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-961) · [LMX adapter: io.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2884) · [SDL_gamepad.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-975) · [LMX adapter: io.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2884)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55583181dbbd01ef).
 
@@ -5576,14 +5576,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1030)
+- [`io.input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1029)
 
   Get the product version of a gamepad, if available.
 
   **Result:** the product version of the selected gamepad. If called on an
   invalid index, this function returns zero.
 
-  **Call shape [`SDL_GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1030):**
+  **Call shape [`SDL_GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1029):**
 
   ```lm2
   io.input\sdl\GetGamepadProductVersionForID(input_instance_id)
@@ -5621,7 +5621,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3132)
 
-  Source: [SDL_gamepad.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-667) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016) · [SDL_gamepad.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-684) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016)
+  Source: [SDL_gamepad.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-667) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015) · [SDL_gamepad.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-684) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0e0c3d330834a544).
 
@@ -5629,14 +5629,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2881)
+- [`io.input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2880)
 
   Get the properties associated with an opened gamepad.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2881):**
+  **Call shape [`SDL_GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2880):**
 
   ```lm2
   io.input\sdl\GetGamepadProperties(input_gamepad)
@@ -5668,7 +5668,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3966)
 
-  Source: [SDL_gamepad.h:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-785) · [LMX adapter: io.lm2:2874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2874) · [SDL_gamepad.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-812) · [LMX adapter: io.lm2:2874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2874)
+  Source: [SDL_gamepad.h:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-785) · [LMX adapter: io.lm2:2873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2873) · [SDL_gamepad.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-812) · [LMX adapter: io.lm2:2873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2873)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9146e86fd1084567).
 
@@ -5676,13 +5676,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2951)
+- [`io.input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2950)
 
   Get the serial number of an opened gamepad, if available.
 
   **Result:** the serial number, or NULL if unavailable.
 
-  **Call shape [`SDL_GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2951):**
+  **Call shape [`SDL_GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2950):**
 
   ```lm2
   io.input\sdl\GetGamepadSerial(input_gamepad)
@@ -5701,7 +5701,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4106)
 
-  Source: [SDL_gamepad.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-991) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2928) · [SDL_gamepad.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1003) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2928)
+  Source: [SDL_gamepad.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-991) · [LMX adapter: io.lm2:2927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2927) · [SDL_gamepad.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1003) · [LMX adapter: io.lm2:2927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2927)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_936ce95f1cae951d).
 
@@ -5709,7 +5709,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L930)
+- [`io.input\GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L929)
 
   Convert from an SDL_GamepadType enum to a string.
 
@@ -5717,7 +5717,7 @@ Names, identifiers and properties help select a device and inspect its character
   specified. The string returned is of the format used by
   SDL_Gamepad mapping strings.
 
-  **Call shape [`SDL_GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L930):**
+  **Call shape [`SDL_GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L929):**
 
   ```lm2
   io.input\sdl\GetGamepadStringForType(input_type)
@@ -5738,7 +5738,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1525)
 
-  Source: [SDL_gamepad.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1522) · [SDL_gamepad.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1174) · [LMX adapter: io.lm2:922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-922)
+  Source: [SDL_gamepad.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1522) · [SDL_gamepad.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1174) · [LMX adapter: io.lm2:921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db1c4cdf04365c9c).
 
@@ -5746,14 +5746,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2839)
+- [`io.input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2838)
 
   Get the type of an opened gamepad.
 
   **Result:** the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not
   available.
 
-  **Call shape [`SDL_GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2839):**
+  **Call shape [`SDL_GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2838):**
 
   ```lm2
   io.input\sdl\GetGamepadType(input_gamepad)
@@ -5772,7 +5772,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4011)
 
-  Source: [SDL_gamepad.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-866) · [LMX adapter: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2832) · [SDL_gamepad.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-879) · [LMX adapter: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2832)
+  Source: [SDL_gamepad.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-866) · [LMX adapter: io.lm2:2831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2831) · [SDL_gamepad.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-879) · [LMX adapter: io.lm2:2831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f36e161bed262fad).
 
@@ -5780,13 +5780,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L993)
+- [`io.input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L992)
 
   Get the type of a gamepad.
 
   **Result:** the gamepad type.
 
-  **Call shape [`SDL_GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L993):**
+  **Call shape [`SDL_GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L992):**
 
   ```lm2
   io.input\sdl\GetGamepadTypeForID(input_instance_id)
@@ -5809,7 +5809,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3137)
 
-  Source: [SDL_gamepad.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-686) · [LMX adapter: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-986) · [SDL_gamepad.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-702) · [LMX adapter: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-986)
+  Source: [SDL_gamepad.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-686) · [LMX adapter: io.lm2:985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-985) · [SDL_gamepad.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-702) · [LMX adapter: io.lm2:985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-985)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ee764e1d8c2b7f3).
 
@@ -5817,14 +5817,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1431)
+- [`io.input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1430)
 
   Convert a string into SDL_GamepadType enum.
 
   **Result:** the SDL_GamepadType enum corresponding to the input string, or
   `SDL_GAMEPAD_TYPE_UNKNOWN` if no match was found.
 
-  **Call shape [`SDL_GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1431):**
+  **Call shape [`SDL_GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1430):**
 
   ```lm2
   io.input\sdl\GetGamepadTypeFromString(input_str)
@@ -5850,7 +5850,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1502)
 
-  Source: [SDL_gamepad.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1499) · [SDL_gamepad.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1154) · [LMX adapter: io.lm2:1423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1423)
+  Source: [SDL_gamepad.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1499) · [SDL_gamepad.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1154) · [LMX adapter: io.lm2:1422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f4ca1aa973d80ea).
 
@@ -5858,13 +5858,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2913)
+- [`io.input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2912)
 
   Get the USB vendor ID of an opened gamepad, if available.
 
   **Result:** the USB vendor ID, or zero if unavailable.
 
-  **Call shape [`SDL_GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2913):**
+  **Call shape [`SDL_GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2912):**
 
   ```lm2
   io.input\sdl\GetGamepadVendor(input_gamepad)
@@ -5885,7 +5885,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4066)
 
-  Source: [SDL_gamepad.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-929) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2885) · [SDL_gamepad.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-943) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2885)
+  Source: [SDL_gamepad.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-929) · [LMX adapter: io.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2884) · [SDL_gamepad.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-943) · [LMX adapter: io.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2884)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e054f6aefa8c70eb).
 
@@ -5893,14 +5893,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1037)
+- [`io.input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1036)
 
   Get the USB vendor ID of a gamepad, if available.
 
   **Result:** the USB vendor ID of the selected gamepad. If called on an invalid
   index, this function returns zero.
 
-  **Call shape [`SDL_GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1037):**
+  **Call shape [`SDL_GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1036):**
 
   ```lm2
   io.input\sdl\GetGamepadVendorForID(input_instance_id)
@@ -5923,7 +5923,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3122)
 
-  Source: [SDL_gamepad.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-629) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016) · [SDL_gamepad.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-646) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016)
+  Source: [SDL_gamepad.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-629) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015) · [SDL_gamepad.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-646) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd38e97f01577cad).
 
@@ -5931,14 +5931,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3202)
+- [`io.input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3201)
 
   Get the firmware version of an opened joystick, if available.
 
   **Result:** the firmware version of the selected joystick, or 0 if
   unavailable.
 
-  **Call shape [`SDL_GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3202):**
+  **Call shape [`SDL_GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3201):**
 
   ```lm2
   io.input\sdl\GetJoystickFirmwareVersion(input_joystick)
@@ -5957,7 +5957,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3638)
 
-  Source: [SDL_joystick.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-909) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3195) · [SDL_joystick.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-922) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3195)
+  Source: [SDL_joystick.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-909) · [LMX adapter: io.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3194) · [SDL_joystick.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-922) · [LMX adapter: io.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ed7afb14ca56aea).
 
@@ -5965,14 +5965,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L1172)
+- [`io.input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L1171)
 
   Get the SDL_Joystick associated with an instance ID, if it has been opened.
 
   **Result:** an SDL_Joystick on success or NULL on failure or if it hasn't been
   opened yet; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L1172):**
+  **Call shape [`SDL_GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L1171):**
 
   ```lm2
   io.input\sdl\GetJoystickFromID(input_instance_id)
@@ -5991,7 +5991,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1908)
 
-  Source: [SDL_joystick.c:1905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1905) · [SDL_joystick.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-397) · [LMX adapter: io.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1164)
+  Source: [SDL_joystick.c:1905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1905) · [SDL_joystick.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-397) · [LMX adapter: io.lm2:1163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0919ad7206e2ddb).
 
@@ -5999,14 +5999,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1479)
+- [`io.input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1478)
 
   Get the SDL_Joystick associated with a player index.
 
   **Result:** an SDL_Joystick on success or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1479):**
+  **Call shape [`SDL_GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1478):**
 
   ```lm2
   io.input\sdl\GetJoystickFromPlayerIndex(input_player_index)
@@ -6028,7 +6028,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1925)
 
-  Source: [SDL_joystick.c:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1922) · [SDL_joystick.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-410) · [LMX adapter: io.lm2:1472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1472)
+  Source: [SDL_joystick.c:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1922) · [SDL_joystick.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-410) · [LMX adapter: io.lm2:1471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67e8863861195a1b).
 
@@ -6036,7 +6036,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3145)
+- [`io.input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3144)
 
   Get the implementation-dependent GUID for the joystick.
 
@@ -6044,7 +6044,7 @@ Names, identifiers and properties help select a device and inspect its character
   this function returns a zero GUID; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3145):**
+  **Call shape [`SDL_GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3144):**
 
   ```lm2
   io.input\sdl\GetJoystickGUID(input_joystick)
@@ -6066,7 +6066,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3566)
 
-  Source: [SDL_joystick.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-842) · [LMX adapter: io.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3137) · [SDL_joystick.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-859) · [LMX adapter: io.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3137)
+  Source: [SDL_joystick.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-842) · [LMX adapter: io.lm2:3136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3136) · [SDL_joystick.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-859) · [LMX adapter: io.lm2:3136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88b29367da767372).
 
@@ -6074,14 +6074,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L982)
+- [`io.input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L981)
 
   Get the implementation-dependent GUID of a joystick.
 
   **Result:** the GUID of the selected joystick. If called with an invalid
   instance_id, this function returns a zero GUID.
 
-  **Call shape [`SDL_GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L982):**
+  **Call shape [`SDL_GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L981):**
 
   ```lm2
   io.input\sdl\GetJoystickGUIDForID(input_instance_id)
@@ -6105,7 +6105,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3488)
 
-  Source: [SDL_joystick.c:3487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3487) · [SDL_joystick.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-285) · [LMX adapter: io.lm2:967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-967)
+  Source: [SDL_joystick.c:3487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3487) · [SDL_joystick.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-285) · [LMX adapter: io.lm2:966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-966)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36809819eab90aea).
 
@@ -6113,11 +6113,11 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1535)
+- [`io.input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1534)
 
   Get the device information encoded in a SDL_GUID structure.
 
-  **Call shape [`SDL_GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1535):**
+  **Call shape [`SDL_GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1534):**
 
   ```lm2
   io.input\sdl\GetJoystickGUIDInfo(input_guid input_vendor input_product input_version input_crc16)
@@ -6136,7 +6136,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:2860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2860)
 
-  Source: [SDL_joystick.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-953) · [LMX adapter: io.lm2:1524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1524) · [SDL_joystick.h:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-972) · [LMX adapter: io.lm2:1524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1524)
+  Source: [SDL_joystick.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-953) · [LMX adapter: io.lm2:1523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1523) · [SDL_joystick.h:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-972) · [LMX adapter: io.lm2:1523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1523)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad3fd57330e52007).
 
@@ -6144,14 +6144,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3169)
+- [`io.input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3168)
 
   Get the instance ID of an opened joystick.
 
   **Result:** the instance ID of the specified joystick on success or 0 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3169):**
+  **Call shape [`SDL_GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3168):**
 
   ```lm2
   io.input\sdl\GetJoystickID(input_joystick)
@@ -6170,7 +6170,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1890)
 
-  Source: [SDL_joystick.c:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1887) · [SDL_joystick.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-987) · [LMX adapter: io.lm2:3161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3161)
+  Source: [SDL_joystick.c:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1887) · [SDL_joystick.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-987) · [LMX adapter: io.lm2:3160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2daaea183ea944ec).
 
@@ -6178,14 +6178,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3235)
+- [`io.input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3234)
 
   Get the implementation dependent name of a joystick.
 
   **Result:** the name of the selected joystick. If no name can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3235):**
+  **Call shape [`SDL_GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3234):**
 
   ```lm2
   io.input\sdl\GetJoystickName(input_joystick)
@@ -6206,7 +6206,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1965)
 
-  Source: [SDL_joystick.c:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1962) · [SDL_joystick.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-778) · [LMX adapter: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3227)
+  Source: [SDL_joystick.c:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1962) · [SDL_joystick.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-778) · [LMX adapter: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9719d5a4182d669).
 
@@ -6214,14 +6214,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L1089)
+- [`io.input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L1088)
 
   Get the implementation dependent name of a joystick.
 
   **Result:** the name of the selected joystick. If no name can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L1089):**
+  **Call shape [`SDL_GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L1088):**
 
   ```lm2
   io.input\sdl\GetJoystickNameForID(input_instance_id)
@@ -6243,7 +6243,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1040)
 
-  Source: [SDL_joystick.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-232) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1065) · [SDL_joystick.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-248) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1065)
+  Source: [SDL_joystick.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-232) · [LMX adapter: io.lm2:1064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1064) · [SDL_joystick.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-248) · [LMX adapter: io.lm2:1064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1064)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e20500eb80cdd01).
 
@@ -6251,14 +6251,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3243)
+- [`io.input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3242)
 
   Get the implementation dependent path of a joystick.
 
   **Result:** the path of the selected joystick. If no path can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3243):**
+  **Call shape [`SDL_GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3242):**
 
   ```lm2
   io.input\sdl\GetJoystickPath(input_joystick)
@@ -6279,7 +6279,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1989)
 
-  Source: [SDL_joystick.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1986) · [SDL_joystick.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-793) · [LMX adapter: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3227)
+  Source: [SDL_joystick.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1986) · [SDL_joystick.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-793) · [LMX adapter: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f9ebbf63a0f1c75).
 
@@ -6287,14 +6287,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L1097)
+- [`io.input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L1096)
 
   Get the implementation dependent path of a joystick.
 
   **Result:** the path of the selected joystick. If no path can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L1097):**
+  **Call shape [`SDL_GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L1096):**
 
   ```lm2
   io.input\sdl\GetJoystickPathForID(input_instance_id)
@@ -6318,7 +6318,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1054)
 
-  Source: [SDL_joystick.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1051) · [SDL_joystick.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-250) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1065)
+  Source: [SDL_joystick.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1051) · [SDL_joystick.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-250) · [LMX adapter: io.lm2:1064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1064)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16340c53e5703ec5).
 
@@ -6326,13 +6326,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3261)
+- [`io.input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3260)
 
   Get the player index of an opened joystick.
 
   **Result:** the player index, or -1 if it's not available.
 
-  **Call shape [`SDL_GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3261):**
+  **Call shape [`SDL_GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3260):**
 
   ```lm2
   io.input\sdl\GetJoystickPlayerIndex(input_joystick)
@@ -6356,7 +6356,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2012)
 
-  Source: [SDL_joystick.c:2009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2009) · [SDL_joystick.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-808) · [LMX adapter: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3254)
+  Source: [SDL_joystick.c:2009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2009) · [SDL_joystick.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-808) · [LMX adapter: io.lm2:3253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe8da8cc9ea6ad4f).
 
@@ -6364,13 +6364,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1115)
+- [`io.input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1114)
 
   Get the player index of a joystick.
 
   **Result:** the player index of a joystick, or -1 if it's not available.
 
-  **Call shape [`SDL_GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1115):**
+  **Call shape [`SDL_GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1114):**
 
   ```lm2
   io.input\sdl\GetJoystickPlayerIndexForID(input_instance_id)
@@ -6394,7 +6394,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1075)
 
-  Source: [SDL_joystick.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1072) · [SDL_joystick.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-268) · [LMX adapter: io.lm2:1101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1101)
+  Source: [SDL_joystick.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1072) · [SDL_joystick.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-268) · [LMX adapter: io.lm2:1100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_212293911eb1dec0).
 
@@ -6402,13 +6402,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3209)
+- [`io.input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3208)
 
   Get the USB product ID of an opened joystick, if available.
 
   **Result:** the USB product ID of the selected joystick, or 0 if unavailable.
 
-  **Call shape [`SDL_GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3209):**
+  **Call shape [`SDL_GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3208):**
 
   ```lm2
   io.input\sdl\GetJoystickProduct(input_joystick)
@@ -6429,7 +6429,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3606)
 
-  Source: [SDL_joystick.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-877) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3195) · [SDL_joystick.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-891) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3195)
+  Source: [SDL_joystick.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-877) · [LMX adapter: io.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3194) · [SDL_joystick.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-891) · [LMX adapter: io.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f122b33d8f32e12d).
 
@@ -6437,14 +6437,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L1045)
+- [`io.input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L1044)
 
   Get the USB product ID of a joystick, if available.
 
   **Result:** the USB product ID of the selected joystick. If called with an
   invalid instance_id, this function returns 0.
 
-  **Call shape [`SDL_GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L1045):**
+  **Call shape [`SDL_GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L1044):**
 
   ```lm2
   io.input\sdl\GetJoystickProductForID(input_instance_id)
@@ -6467,7 +6467,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3524)
 
-  Source: [SDL_joystick.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-322) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016) · [SDL_joystick.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-339) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016)
+  Source: [SDL_joystick.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-322) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015) · [SDL_joystick.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-339) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29982f6cafcfc69d).
 
@@ -6475,13 +6475,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3216)
+- [`io.input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3215)
 
   Get the product version of an opened joystick, if available.
 
   **Result:** the product version of the selected joystick, or 0 if unavailable.
 
-  **Call shape [`SDL_GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3216):**
+  **Call shape [`SDL_GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3215):**
 
   ```lm2
   io.input\sdl\GetJoystickProductVersion(input_joystick)
@@ -6502,7 +6502,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3629)
 
-  Source: [SDL_joystick.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-893) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3195) · [SDL_joystick.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-907) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3195)
+  Source: [SDL_joystick.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-893) · [LMX adapter: io.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3194) · [SDL_joystick.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-907) · [LMX adapter: io.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91de7357981f4899).
 
@@ -6510,14 +6510,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1053)
+- [`io.input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1052)
 
   Get the product version of a joystick, if available.
 
   **Result:** the product version of the selected joystick. If called with an
   invalid instance_id, this function returns 0.
 
-  **Call shape [`SDL_GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1053):**
+  **Call shape [`SDL_GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1052):**
 
   ```lm2
   io.input\sdl\GetJoystickProductVersionForID(input_instance_id)
@@ -6540,7 +6540,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3543)
 
-  Source: [SDL_joystick.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-341) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016) · [SDL_joystick.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-358) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016)
+  Source: [SDL_joystick.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-341) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015) · [SDL_joystick.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-358) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2876610c4ca4894e).
 
@@ -6548,14 +6548,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3191)
+- [`io.input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3190)
 
   Get the properties associated with a joystick.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3191):**
+  **Call shape [`SDL_GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3190):**
 
   ```lm2
   io.input\sdl\GetJoystickProperties(input_joystick)
@@ -6587,7 +6587,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1944)
 
-  Source: [SDL_joystick.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1941) · [SDL_joystick.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-746) · [LMX adapter: io.lm2:3184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3184)
+  Source: [SDL_joystick.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1941) · [SDL_joystick.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-746) · [LMX adapter: io.lm2:3183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5dc73301a26505d).
 
@@ -6595,14 +6595,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3250)
+- [`io.input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3249)
 
   Get the serial number of an opened joystick, if available.
 
   **Result:** the serial number of the selected joystick, or NULL if
   unavailable.
 
-  **Call shape [`SDL_GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3250):**
+  **Call shape [`SDL_GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3249):**
 
   ```lm2
   io.input\sdl\GetJoystickSerial(input_joystick)
@@ -6621,7 +6621,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3653)
 
-  Source: [SDL_joystick.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-924) · [LMX adapter: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3227) · [SDL_joystick.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-937) · [LMX adapter: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3227)
+  Source: [SDL_joystick.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-924) · [LMX adapter: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3226) · [SDL_joystick.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-937) · [LMX adapter: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03a0efe22766d595).
 
@@ -6629,13 +6629,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3180)
+- [`io.input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3179)
 
   Get the type of an opened joystick.
 
   **Result:** the SDL_JoystickType of the selected joystick.
 
-  **Call shape [`SDL_GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3180):**
+  **Call shape [`SDL_GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3179):**
 
   ```lm2
   io.input\sdl\GetJoystickType(input_joystick)
@@ -6654,7 +6654,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3668)
 
-  Source: [SDL_joystick.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-939) · [LMX adapter: io.lm2:3173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3173) · [SDL_joystick.h:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-951) · [LMX adapter: io.lm2:3173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3173)
+  Source: [SDL_joystick.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-939) · [LMX adapter: io.lm2:3172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3172) · [SDL_joystick.h:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-951) · [LMX adapter: io.lm2:3172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fecb2efbedfa4200).
 
@@ -6662,7 +6662,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1012)
+- [`io.input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1011)
 
   Get the type of a joystick, if available.
 
@@ -6670,7 +6670,7 @@ Names, identifiers and properties help select a device and inspect its character
   invalid instance_id, this function returns
   `SDL_JOYSTICK_TYPE_UNKNOWN`.
 
-  **Call shape [`SDL_GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1012):**
+  **Call shape [`SDL_GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1011):**
 
   ```lm2
   io.input\sdl\GetJoystickTypeForID(input_instance_id)
@@ -6692,7 +6692,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3552)
 
-  Source: [SDL_joystick.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-360) · [LMX adapter: io.lm2:1004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1004) · [SDL_joystick.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-377) · [LMX adapter: io.lm2:1004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1004)
+  Source: [SDL_joystick.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-360) · [LMX adapter: io.lm2:1003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1003) · [SDL_joystick.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-377) · [LMX adapter: io.lm2:1003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1003)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e4220d07413e7df9).
 
@@ -6700,13 +6700,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3223)
+- [`io.input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3222)
 
   Get the USB vendor ID of an opened joystick, if available.
 
   **Result:** the USB vendor ID of the selected joystick, or 0 if unavailable.
 
-  **Call shape [`SDL_GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3223):**
+  **Call shape [`SDL_GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3222):**
 
   ```lm2
   io.input\sdl\GetJoystickVendor(input_joystick)
@@ -6727,7 +6727,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3583)
 
-  Source: [SDL_joystick.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-861) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3195) · [SDL_joystick.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-875) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3195)
+  Source: [SDL_joystick.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-861) · [LMX adapter: io.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3194) · [SDL_joystick.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-875) · [LMX adapter: io.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a852fb263630303b).
 
@@ -6735,14 +6735,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1061)
+- [`io.input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1060)
 
   Get the USB vendor ID of a joystick, if available.
 
   **Result:** the USB vendor ID of the selected joystick. If called with an
   invalid instance_id, this function returns 0.
 
-  **Call shape [`SDL_GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1061):**
+  **Call shape [`SDL_GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1060):**
 
   ```lm2
   io.input\sdl\GetJoystickVendorForID(input_instance_id)
@@ -6765,7 +6765,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3505)
 
-  Source: [SDL_joystick.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-303) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016) · [SDL_joystick.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-320) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1016)
+  Source: [SDL_joystick.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-303) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015) · [SDL_joystick.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-320) · [LMX adapter: io.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b761b66e8ffee13).
 
@@ -6773,14 +6773,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3269)
+- [`io.input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3268)
 
   Get the number of general axis controls on a joystick.
 
   **Result:** the number of axis controls/number of axes on success or -1 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3269):**
+  **Call shape [`SDL_GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3268):**
 
   ```lm2
   io.input\sdl\GetNumJoystickAxes(input_joystick)
@@ -6808,7 +6808,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1675)
 
-  Source: [SDL_joystick.c:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1672) · [SDL_joystick.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1000) · [LMX adapter: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3254)
+  Source: [SDL_joystick.c:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1672) · [SDL_joystick.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1000) · [LMX adapter: io.lm2:3253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5938cd522dc608fe).
 
@@ -6816,14 +6816,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2846)
+- [`io.input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2845)
 
   Get the type of an opened gamepad, ignoring any mapping override.
 
   **Result:** the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not
   available.
 
-  **Call shape [`SDL_GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2846):**
+  **Call shape [`SDL_GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2845):**
 
   ```lm2
   io.input\sdl\GetRealGamepadType(input_gamepad)
@@ -6842,7 +6842,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4032)
 
-  Source: [SDL_gamepad.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-881) · [LMX adapter: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2832) · [SDL_gamepad.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-894) · [LMX adapter: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2832)
+  Source: [SDL_gamepad.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-881) · [LMX adapter: io.lm2:2831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2831) · [SDL_gamepad.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-894) · [LMX adapter: io.lm2:2831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0edb0043a8111fc).
 
@@ -6850,13 +6850,13 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1000)
+- [`io.input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L999)
 
   Get the type of a gamepad, ignoring any mapping override.
 
   **Result:** the gamepad type.
 
-  **Call shape [`SDL_GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1000):**
+  **Call shape [`SDL_GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L999):**
 
   ```lm2
   io.input\sdl\GetRealGamepadTypeForID(input_instance_id)
@@ -6879,7 +6879,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3167)
 
-  Source: [SDL_gamepad.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-704) · [LMX adapter: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-986) · [SDL_gamepad.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-720) · [LMX adapter: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-986)
+  Source: [SDL_gamepad.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-704) · [LMX adapter: io.lm2:985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-985) · [SDL_gamepad.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-720) · [LMX adapter: io.lm2:985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-985)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94ed8509d0675649).
 
@@ -6887,14 +6887,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1953)
+- [`io.input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1952)
 
   Set the player index of an opened gamepad.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1953):**
+  **Call shape [`SDL_SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1952):**
 
   ```lm2
   io.input\sdl\SetGamepadPlayerIndex(input_gamepad input_player_index)
@@ -6915,7 +6915,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_gamepad.c:4055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4055)
 
-  Source: [SDL_gamepad.c:4052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4052) · [SDL_gamepad.h:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-912) · [LMX adapter: io.lm2:1943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1943)
+  Source: [SDL_gamepad.c:4052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4052) · [SDL_gamepad.h:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-912) · [LMX adapter: io.lm2:1942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1942)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3780d3a1e7ef9100).
 
@@ -6923,14 +6923,14 @@ Names, identifiers and properties help select a device and inspect its character
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2308)
+- [`io.input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2307)
 
   Set the player index of an opened joystick.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2308):**
+  **Call shape [`SDL_SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2307):**
 
   ```lm2
   io.input\sdl\SetJoystickPlayerIndex(input_joystick input_player_index)
@@ -6951,7 +6951,7 @@ Names, identifiers and properties help select a device and inspect its character
 
   **C implementation:** [SDL_joystick.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2030)
 
-  Source: [SDL_joystick.c:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2027) · [SDL_joystick.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-825) · [LMX adapter: io.lm2:2298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2298)
+  Source: [SDL_joystick.c:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2027) · [SDL_joystick.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-825) · [LMX adapter: io.lm2:2297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_600927a9c87561df).
 
@@ -6970,13 +6970,13 @@ The device receives vibration, haptic-effect or light-indicator settings.
 | `data`, `size` | Send*Effect reads an effect description from the size-byte input buffer; its format is device-specific. |
 | `red`, `green`, `blue` | Input LED components from 0 to 255. |
 
-- [`io.input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3301)
+- [`io.input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3300)
 
   Query if a joystick has haptic features.
 
   **Result:** true if the joystick is haptic or false if it isn't.
 
-  **Call shape [`SDL_IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3301):**
+  **Call shape [`SDL_IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3300):**
 
   ```lm2
   io.input\sdl\IsJoystickHaptic(input_joystick)
@@ -7007,7 +7007,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-303)
 
-  Source: [SDL_haptic.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1080) · [LMX adapter: io.lm2:3294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3294) · [SDL_haptic.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1090) · [LMX adapter: io.lm2:3294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3294)
+  Source: [SDL_haptic.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1080) · [LMX adapter: io.lm2:3293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3293) · [SDL_haptic.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1090) · [LMX adapter: io.lm2:3293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3293)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38c0711c98c8cdf9).
 
@@ -7015,14 +7015,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3321)
+- [`io.input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3320)
 
   Open a haptic device for use from a joystick device.
 
   **Result:** a valid haptic device identifier on success or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3321):**
+  **Call shape [`SDL_OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3320):**
 
   ```lm2
   io.input\sdl\OpenHapticFromJoystick(input_joystick)
@@ -7048,7 +7048,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-324)
 
-  Source: [SDL_haptic.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1092) · [LMX adapter: io.lm2:3313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3313) · [SDL_haptic.h:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1112) · [LMX adapter: io.lm2:3313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3313)
+  Source: [SDL_haptic.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1092) · [LMX adapter: io.lm2:3312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3312) · [SDL_haptic.h:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1112) · [LMX adapter: io.lm2:3312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9bb58242c8fe1733).
 
@@ -7056,14 +7056,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1906)
+- [`io.input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1905)
 
   Start a rumble effect on a gamepad.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1906):**
+  **Call shape [`SDL_RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1905):**
 
   ```lm2
   io.input\sdl\RumbleGamepad(input_gamepad input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
@@ -7086,7 +7086,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_gamepad.c:4263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4263)
 
-  Source: [SDL_gamepad.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1514) · [LMX adapter: io.lm2:1894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1894) · [SDL_gamepad.h:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1536) · [LMX adapter: io.lm2:1894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1894)
+  Source: [SDL_gamepad.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1514) · [LMX adapter: io.lm2:1893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1893) · [SDL_gamepad.h:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1536) · [LMX adapter: io.lm2:1893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1893)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_133c339339da6643).
 
@@ -7094,14 +7094,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1890)
+- [`io.input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1889)
 
   Start a rumble effect in the gamepad's triggers.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1890):**
+  **Call shape [`SDL_RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1889):**
 
   ```lm2
   io.input\sdl\RumbleGamepadTriggers(input_gamepad input_left_rumble input_right_rumble input_duration_ms)
@@ -7130,7 +7130,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_gamepad.c:4273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4273)
 
-  Source: [SDL_gamepad.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1538) · [LMX adapter: io.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1878) · [SDL_gamepad.h:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1566) · [LMX adapter: io.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1878)
+  Source: [SDL_gamepad.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1538) · [LMX adapter: io.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1877) · [SDL_gamepad.h:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1566) · [LMX adapter: io.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1877)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff5f82670245eaa3).
 
@@ -7138,13 +7138,13 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2221)
+- [`io.input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2220)
 
   Start a rumble effect.
 
   **Result:** true, or false if rumble isn't supported on this joystick.
 
-  **Call shape [`SDL_RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2221):**
+  **Call shape [`SDL_RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2220):**
 
   ```lm2
   io.input\sdl\RumbleJoystick(input_joystick input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
@@ -7167,7 +7167,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_joystick.c:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2045)
 
-  Source: [SDL_joystick.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1238) · [LMX adapter: io.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2209) · [SDL_joystick.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1259) · [LMX adapter: io.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2209)
+  Source: [SDL_joystick.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1238) · [LMX adapter: io.lm2:2208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2208) · [SDL_joystick.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1259) · [LMX adapter: io.lm2:2208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a0975cf82240c5c7).
 
@@ -7175,14 +7175,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2205)
+- [`io.input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2204)
 
   Start a rumble effect in the joystick's triggers.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2205):**
+  **Call shape [`SDL_RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2204):**
 
   ```lm2
   io.input\sdl\RumbleJoystickTriggers(input_joystick input_left_rumble input_right_rumble input_duration_ms)
@@ -7212,7 +7212,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_joystick.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2089)
 
-  Source: [SDL_joystick.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1261) · [LMX adapter: io.lm2:2193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2193) · [SDL_joystick.h:1290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1290) · [LMX adapter: io.lm2:2193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2193)
+  Source: [SDL_joystick.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1261) · [LMX adapter: io.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2192) · [SDL_joystick.h:1290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1290) · [LMX adapter: io.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2192)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13974f2aa8917344).
 
@@ -7220,14 +7220,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1938)
+- [`io.input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1937)
 
   Send a gamepad specific effect packet.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1938):**
+  **Call shape [`SDL_SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1937):**
 
   ```lm2
   io.input\sdl\SendGamepadEffect(input_gamepad input_data input_size)
@@ -7244,7 +7244,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_gamepad.c:4293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4293)
 
-  Source: [SDL_gamepad.h:1590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1590) · [LMX adapter: io.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1927) · [SDL_gamepad.h:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1603) · [LMX adapter: io.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1927)
+  Source: [SDL_gamepad.h:1590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1590) · [LMX adapter: io.lm2:1926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1926) · [SDL_gamepad.h:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1603) · [LMX adapter: io.lm2:1926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1926)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f422bde2c52a61ce).
 
@@ -7252,14 +7252,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2253)
+- [`io.input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2252)
 
   Send a joystick specific effect packet.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2253):**
+  **Call shape [`SDL_SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2252):**
 
   ```lm2
   io.input\sdl\SendJoystickEffect(input_joystick input_data input_size)
@@ -7276,7 +7276,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_joystick.c:2160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2160)
 
-  Source: [SDL_joystick.h:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1314) · [LMX adapter: io.lm2:2242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2242) · [SDL_joystick.h:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1327) · [LMX adapter: io.lm2:2242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2242)
+  Source: [SDL_joystick.h:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1314) · [LMX adapter: io.lm2:2241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2241) · [SDL_joystick.h:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1327) · [LMX adapter: io.lm2:2241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5c220499288a176).
 
@@ -7284,14 +7284,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1922)
+- [`io.input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1921)
 
   Update a gamepad's LED color.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1922):**
+  **Call shape [`SDL_SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1921):**
 
   ```lm2
   io.input\sdl\SetGamepadLED(input_gamepad input_red input_green input_blue)
@@ -7314,7 +7314,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_gamepad.c:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4283)
 
-  Source: [SDL_gamepad.h:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1568) · [LMX adapter: io.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1911) · [SDL_gamepad.h:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1588) · [LMX adapter: io.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1911)
+  Source: [SDL_gamepad.h:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1568) · [LMX adapter: io.lm2:1910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1910) · [SDL_gamepad.h:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1588) · [LMX adapter: io.lm2:1910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1910)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bc03635a40680af).
 
@@ -7322,14 +7322,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2237)
+- [`io.input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2236)
 
   Update a joystick's LED color.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2237):**
+  **Call shape [`SDL_SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2236):**
 
   ```lm2
   io.input\sdl\SetJoystickLED(input_joystick input_red input_green input_blue)
@@ -7352,7 +7352,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_joystick.c:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2129)
 
-  Source: [SDL_joystick.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1292) · [LMX adapter: io.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2226) · [SDL_joystick.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1312) · [LMX adapter: io.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2226)
+  Source: [SDL_joystick.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1292) · [LMX adapter: io.lm2:2225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2225) · [SDL_joystick.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1312) · [LMX adapter: io.lm2:2225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81e79a5898f90c5d).
 
@@ -7366,14 +7366,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joystick for subsequent operations.
 
-- [`io.input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L1160)
+- [`io.input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L1159)
 
   Open a gamepad for use.
 
   **Result:** a gamepad identifier or NULL if an error occurred; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L1160):**
+  **Call shape [`SDL_OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L1159):**
 
   ```lm2
   io.input\sdl\OpenGamepad(input_instance_id)
@@ -7409,7 +7409,7 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
 
   **C implementation:** [SDL_gamepad.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3326)
 
-  Source: [SDL_gamepad.c:3321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3321) · [SDL_gamepad.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-740) · [LMX adapter: io.lm2:1145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1145)
+  Source: [SDL_gamepad.c:3321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3321) · [SDL_gamepad.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-740) · [LMX adapter: io.lm2:1144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af464113b3c0a0a6).
 
@@ -7417,14 +7417,14 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L1179)
+- [`io.input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L1178)
 
   Open a joystick for use.
 
   **Result:** a joystick identifier or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L1179):**
+  **Call shape [`SDL_OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L1178):**
 
   ```lm2
   io.input\sdl\OpenJoystick(input_instance_id)
@@ -7452,7 +7452,7 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
 
   **C implementation:** [SDL_joystick.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1330)
 
-  Source: [SDL_joystick.c:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1323) · [SDL_joystick.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-379) · [LMX adapter: io.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1164)
+  Source: [SDL_joystick.c:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1323) · [SDL_joystick.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-379) · [LMX adapter: io.lm2:1163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3aea13bbcf7d101f).
 
@@ -7466,11 +7466,11 @@ Settings control subsequent work; a callback connects an event to an application
 
 Enabled switches gamepad or joystick events on or off.
 
-- [`io.input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2592)
+- [`io.input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2591)
 
   Set the state of gamepad event processing.
 
-  **Call shape [`SDL_SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2592):**
+  **Call shape [`SDL_SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2591):**
 
   ```lm2
   io.input\sdl\SetGamepadEventsEnabled(input_enabled)
@@ -7506,7 +7506,7 @@ Enabled switches gamepad or joystick events on or off.
 
   **C implementation:** [SDL_gamepad.c:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4476)
 
-  Source: [SDL_gamepad.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1092) · [LMX adapter: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2587) · [SDL_gamepad.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1107) · [LMX adapter: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2587)
+  Source: [SDL_gamepad.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1092) · [LMX adapter: io.lm2:2586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2586) · [SDL_gamepad.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=en#line-1107) · [LMX adapter: io.lm2:2586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2586)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c671e049c82e9ff).
 
@@ -7514,11 +7514,11 @@ Enabled switches gamepad or joystick events on or off.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2598)
+- [`io.input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2597)
 
   Set the state of joystick event processing.
 
-  **Call shape [`SDL_SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2598):**
+  **Call shape [`SDL_SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2597):**
 
   ```lm2
   io.input\sdl\SetJoystickEventsEnabled(input_enabled)
@@ -7542,7 +7542,7 @@ Enabled switches gamepad or joystick events on or off.
 
   **C implementation:** [SDL_joystick.c:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2837)
 
-  Source: [SDL_joystick.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1081) · [LMX adapter: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2587) · [SDL_joystick.h:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1097) · [LMX adapter: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2587)
+  Source: [SDL_joystick.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1081) · [LMX adapter: io.lm2:2586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2586) · [SDL_joystick.h:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=en#line-1097) · [LMX adapter: io.lm2:2586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2586)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28a219371b774ad7).
 
@@ -7561,14 +7561,14 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 | `touchID` | The touch device whose name, type or current contacts are queried. |
 | `count` | The output number of devices or fingers in the returned array. |
 
-- [`io.input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1250)
+- [`io.input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1249)
 
   Get the device type of the given pen.
 
   **Result:** the device type of the given pen, or SDL_PEN_DEVICE_TYPE_INVALID
   on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1250):**
+  **Call shape [`SDL_GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1249):**
 
   ```lm2
   io.input\sdl\GetPenDeviceType(input_instance_id)
@@ -7603,7 +7603,7 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   **C implementation:** [SDL_pen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_pen.c&lang=en#line-231)
 
-  Source: [SDL_pen.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_pen.h&lang=en#line-175) · [LMX adapter: io.lm2:1242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1242) · [SDL_pen.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_pen.h&lang=en#line-189) · [LMX adapter: io.lm2:1242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1242)
+  Source: [SDL_pen.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_pen.h&lang=en#line-175) · [LMX adapter: io.lm2:1241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1241) · [SDL_pen.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_pen.h&lang=en#line-189) · [LMX adapter: io.lm2:1241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f884441ba237fe30).
 
@@ -7611,14 +7611,14 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1298)
+- [`io.input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1297)
 
   Get the touch device name as reported from the driver.
 
   **Result:** touch device name, or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1298):**
+  **Call shape [`SDL_GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1297):**
 
   ```lm2
   io.input\sdl\GetTouchDeviceName(input_touchID)
@@ -7633,7 +7633,7 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   **C implementation:** [SDL_touch.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-148)
 
-  Source: [SDL_touch.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-142) · [LMX adapter: io.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1291) · [SDL_touch.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-151) · [LMX adapter: io.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1291)
+  Source: [SDL_touch.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-142) · [LMX adapter: io.lm2:1290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1290) · [SDL_touch.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-151) · [LMX adapter: io.lm2:1290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1a71271f71b8bf9).
 
@@ -7641,13 +7641,13 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1287)
+- [`io.input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1286)
 
   Get the type of the given touch device.
 
   **Result:** touch device type.
 
-  **Call shape [`SDL_GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1287):**
+  **Call shape [`SDL_GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1286):**
 
   ```lm2
   io.input\sdl\GetTouchDeviceType(input_touchID)
@@ -7662,7 +7662,7 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   **C implementation:** [SDL_touch.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-164)
 
-  Source: [SDL_touch.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-153) · [LMX adapter: io.lm2:1280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1280) · [SDL_touch.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-161) · [LMX adapter: io.lm2:1280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1280)
+  Source: [SDL_touch.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-153) · [LMX adapter: io.lm2:1279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1279) · [SDL_touch.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-161) · [LMX adapter: io.lm2:1279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78c6b92fdee32699).
 
@@ -7670,7 +7670,7 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3503)
+- [`io.input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3502)
 
   Get a list of registered touch devices.
 
@@ -7678,7 +7678,7 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   SDL_GetError() for more information. This should be freed with
   SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3503):**
+  **Call shape [`SDL_GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3502):**
 
   ```lm2
   io.input\sdl\GetTouchDevices(input_count)
@@ -7697,7 +7697,7 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   **C implementation:** [SDL_touch.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-86)
 
-  Source: [SDL_touch.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-125) · [LMX adapter: io.lm2:3495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3495) · [SDL_touch.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-140) · [LMX adapter: io.lm2:3495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3495)
+  Source: [SDL_touch.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-125) · [LMX adapter: io.lm2:3494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3494) · [SDL_touch.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-140) · [LMX adapter: io.lm2:3494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3494)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_511c2baf8f868b93).
 
@@ -7705,7 +7705,7 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1639)
+- [`io.input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1638)
 
   Get a list of active fingers for a given touch device.
 
@@ -7714,7 +7714,7 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   allocation that should be freed with SDL_free() when it is no
   longer needed.
 
-  **Call shape [`SDL_GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1639):**
+  **Call shape [`SDL_GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1638):**
 
   ```lm2
   io.input\sdl\GetTouchFingers(input_touchID input_count)
@@ -7729,7 +7729,7 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   **C implementation:** [SDL_touch.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-204)
 
-  Source: [SDL_touch.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-163) · [LMX adapter: io.lm2:1629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1629) · [SDL_touch.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-176) · [LMX adapter: io.lm2:1629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1629)
+  Source: [SDL_touch.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-163) · [LMX adapter: io.lm2:1628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1628) · [SDL_touch.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=en#line-176) · [LMX adapter: io.lm2:1628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dea12a31209940d8).
 
@@ -7737,14 +7737,14 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L962)
+- [`io.input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L961)
 
   Open a haptic device for use.
 
   **Result:** the device identifier or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L962):**
+  **Call shape [`SDL_OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L961):**
 
   ```lm2
   io.input\sdl\OpenHaptic(input_instance_id)
@@ -7773,7 +7773,7 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   **C implementation:** [SDL_haptic.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-190)
 
-  Source: [SDL_haptic.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-994) · [LMX adapter: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-947) · [SDL_haptic.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1017) · [LMX adapter: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-947)
+  Source: [SDL_haptic.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-994) · [LMX adapter: io.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-946) · [SDL_haptic.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1017) · [LMX adapter: io.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24091b89c578805d).
 
@@ -7796,11 +7796,11 @@ The device receives vibration, haptic-effect or light-indicator settings.
 | `autocenter`, `gain` | Autocenter level and overall gain as percentages from 0 to 100. |
 | `count` | The output length of the ID list returned by GetHaptics. |
 
-- [`io.input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3132)
+- [`io.input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3131)
 
   Close a haptic device previously opened with SDL_OpenHaptic().
 
-  **Call shape [`SDL_CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3132):**
+  **Call shape [`SDL_CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3131):**
 
   ```lm2
   io.input\sdl\CloseHaptic(input_haptic)
@@ -7817,7 +7817,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-419)
 
-  Source: [SDL_haptic.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1114) · [LMX adapter: io.lm2:3127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3127) · [SDL_haptic.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1123) · [LMX adapter: io.lm2:3127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3127)
+  Source: [SDL_haptic.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1114) · [LMX adapter: io.lm2:3126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3126) · [SDL_haptic.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1123) · [LMX adapter: io.lm2:3126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_285392b2b96301fc).
 
@@ -7825,14 +7825,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2141)
+- [`io.input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2140)
 
   Create a new haptic effect on a specified device.
 
   **Result:** the ID of the effect on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2141):**
+  **Call shape [`SDL_CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2140):**
 
   ```lm2
   io.input\sdl\CreateHapticEffect(input_haptic input_effect)
@@ -7851,7 +7851,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-525)
 
-  Source: [SDL_haptic.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1201) · [LMX adapter: io.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2131) · [SDL_haptic.h:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1216) · [LMX adapter: io.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2131)
+  Source: [SDL_haptic.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1201) · [LMX adapter: io.lm2:2130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2130) · [SDL_haptic.h:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1216) · [LMX adapter: io.lm2:2130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a75d9d2771bfaf47).
 
@@ -7859,11 +7859,11 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2051)
+- [`io.input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2050)
 
   Destroy a haptic effect on the device.
 
-  **Call shape [`SDL_DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2051):**
+  **Call shape [`SDL_DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2050):**
 
   ```lm2
   io.input\sdl\DestroyHapticEffect(input_haptic input_effect)
@@ -7883,7 +7883,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-653)
 
-  Source: [SDL_haptic.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1279) · [LMX adapter: io.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2044) · [SDL_haptic.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1292) · [LMX adapter: io.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2044)
+  Source: [SDL_haptic.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1279) · [LMX adapter: io.lm2:2043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2043) · [SDL_haptic.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1292) · [LMX adapter: io.lm2:2043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2043)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67711fe8d7e2826f).
 
@@ -7891,14 +7891,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2032)
+- [`io.input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2031)
 
   Get the status of the current effect on the specified haptic device.
 
   **Result:** true if it is playing, false if it isn't playing or haptic status
   isn't supported.
 
-  **Call shape [`SDL_GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2032):**
+  **Call shape [`SDL_GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2031):**
 
   ```lm2
   io.input\sdl\GetHapticEffectStatus(input_haptic input_effect)
@@ -7917,7 +7917,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-676)
 
-  Source: [SDL_haptic.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1294) · [LMX adapter: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2023) · [SDL_haptic.h:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1308) · [LMX adapter: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2023)
+  Source: [SDL_haptic.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1294) · [LMX adapter: io.lm2:2022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2022) · [SDL_haptic.h:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1308) · [LMX adapter: io.lm2:2022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7d2ea2a93ab7a06).
 
@@ -7925,14 +7925,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3038)
+- [`io.input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3037)
 
   Get the haptic device's supported features in bitwise manner.
 
   **Result:** a list of supported haptic features in bitwise manner (OR'd), or 0
   on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3038):**
+  **Call shape [`SDL_GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3037):**
 
   ```lm2
   io.input\sdl\GetHapticFeatures(input_haptic)
@@ -7950,7 +7950,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-497)
 
-  Source: [SDL_haptic.h:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1159) · [LMX adapter: io.lm2:3030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3030) · [SDL_haptic.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1171) · [LMX adapter: io.lm2:3030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3030)
+  Source: [SDL_haptic.h:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1159) · [LMX adapter: io.lm2:3029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3029) · [SDL_haptic.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1171) · [LMX adapter: io.lm2:3029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3029)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ab5db84d8b5c7da).
 
@@ -7958,14 +7958,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L955)
+- [`io.input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L954)
 
   Get the SDL_Haptic associated with an instance ID, if it has been opened.
 
   **Result:** an SDL_Haptic on success or NULL on failure or if it hasn't been
   opened yet; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L955):**
+  **Call shape [`SDL_GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L954):**
 
   ```lm2
   io.input\sdl\GetHapticFromID(input_instance_id)
@@ -7980,7 +7980,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-255)
 
-  Source: [SDL_haptic.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1020) · [LMX adapter: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-947) · [SDL_haptic.h:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1029) · [LMX adapter: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-947)
+  Source: [SDL_haptic.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1020) · [LMX adapter: io.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-946) · [SDL_haptic.h:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1029) · [LMX adapter: io.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48c2248d54691fbb).
 
@@ -7988,14 +7988,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3026)
+- [`io.input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3025)
 
   Get the instance ID of an opened haptic device.
 
   **Result:** the instance ID of the specified haptic device on success or 0 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3026):**
+  **Call shape [`SDL_GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3025):**
 
   ```lm2
   io.input\sdl\GetHapticID(input_haptic)
@@ -8010,7 +8010,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-267)
 
-  Source: [SDL_haptic.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1031) · [LMX adapter: io.lm2:3018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3018) · [SDL_haptic.h:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1040) · [LMX adapter: io.lm2:3018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3018)
+  Source: [SDL_haptic.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1031) · [LMX adapter: io.lm2:3017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3017) · [SDL_haptic.h:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1040) · [LMX adapter: io.lm2:3017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3017)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64c10fdf0df8a7d1).
 
@@ -8018,7 +8018,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3050)
+- [`io.input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3049)
 
   Get the implementation dependent name of a haptic device.
 
@@ -8026,7 +8026,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
   this function returns NULL; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3050):**
+  **Call shape [`SDL_GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3049):**
 
   ```lm2
   io.input\sdl\GetHapticName(input_haptic)
@@ -8043,7 +8043,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-274)
 
-  Source: [SDL_haptic.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1042) · [LMX adapter: io.lm2:3042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3042) · [SDL_haptic.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1054) · [LMX adapter: io.lm2:3042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3042)
+  Source: [SDL_haptic.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1042) · [LMX adapter: io.lm2:3041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3041) · [SDL_haptic.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1054) · [LMX adapter: io.lm2:3041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3041)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65b5745b1b38b5cb).
 
@@ -8051,7 +8051,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L943)
+- [`io.input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L942)
 
   Get the implementation dependent name of a haptic device.
 
@@ -8059,7 +8059,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
   this function returns NULL; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L943):**
+  **Call shape [`SDL_GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L942):**
 
   ```lm2
   io.input\sdl\GetHapticNameForID(input_instance_id)
@@ -8079,7 +8079,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-179)
 
-  Source: [SDL_haptic.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-977) · [LMX adapter: io.lm2:935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-935) · [SDL_haptic.h:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-992) · [LMX adapter: io.lm2:935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-935)
+  Source: [SDL_haptic.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-977) · [LMX adapter: io.lm2:934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-934) · [SDL_haptic.h:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-992) · [LMX adapter: io.lm2:934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_694784dcc4a04800).
 
@@ -8087,7 +8087,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3447)
+- [`io.input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3446)
 
   Get a list of currently connected haptic devices.
 
@@ -8095,7 +8095,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
   failure; call SDL_GetError() for more information. This should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3447):**
+  **Call shape [`SDL_GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3446):**
 
   ```lm2
   io.input\sdl\GetHaptics(input_count)
@@ -8112,7 +8112,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-150)
 
-  Source: [SDL_haptic.h:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-962) · [LMX adapter: io.lm2:3439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3439) · [SDL_haptic.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-975) · [LMX adapter: io.lm2:3439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3439)
+  Source: [SDL_haptic.h:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-962) · [LMX adapter: io.lm2:3438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3438) · [SDL_haptic.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-975) · [LMX adapter: io.lm2:3438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3438)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9931ee5c750dd881).
 
@@ -8120,14 +8120,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3062)
+- [`io.input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3061)
 
   Get the number of effects a haptic device can store.
 
   **Result:** the number of effects the haptic device can store or a negative
   error code on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3062):**
+  **Call shape [`SDL_GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3061):**
 
   ```lm2
   io.input\sdl\GetMaxHapticEffects(input_haptic)
@@ -8149,7 +8149,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-483)
 
-  Source: [SDL_haptic.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1125) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3054) · [SDL_haptic.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1141) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3054)
+  Source: [SDL_haptic.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1125) · [LMX adapter: io.lm2:3053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3053) · [SDL_haptic.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1141) · [LMX adapter: io.lm2:3053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3053)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0555cbb375441985).
 
@@ -8157,14 +8157,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3070)
+- [`io.input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3069)
 
   Get the number of effects a haptic device can play at the same time.
 
   **Result:** the number of effects the haptic device can play at the same time
   or -1 on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3070):**
+  **Call shape [`SDL_GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3069):**
 
   ```lm2
   io.input\sdl\GetMaxHapticEffectsPlaying(input_haptic)
@@ -8184,7 +8184,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-490)
 
-  Source: [SDL_haptic.h:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1143) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3054) · [SDL_haptic.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1157) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3054)
+  Source: [SDL_haptic.h:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1143) · [LMX adapter: io.lm2:3053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3053) · [SDL_haptic.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1157) · [LMX adapter: io.lm2:3053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3053)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6cb1713200dacae8).
 
@@ -8192,14 +8192,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3077)
+- [`io.input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3076)
 
   Get the number of haptic axes the device has.
 
   **Result:** the number of axes on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3077):**
+  **Call shape [`SDL_GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3076):**
 
   ```lm2
   io.input\sdl\GetNumHapticAxes(input_haptic)
@@ -8231,7 +8231,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-504)
 
-  Source: [SDL_haptic.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1173) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3054) · [SDL_haptic.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1185) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3054)
+  Source: [SDL_haptic.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1173) · [LMX adapter: io.lm2:3053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3053) · [SDL_haptic.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1185) · [LMX adapter: io.lm2:3053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3053)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_593e02531011d9ea).
 
@@ -8239,13 +8239,13 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2154)
+- [`io.input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2153)
 
   Check to see if an effect is supported by a haptic device.
 
   **Result:** true if the effect is supported or false if it isn't.
 
-  **Call shape [`SDL_HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2154):**
+  **Call shape [`SDL_HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2153):**
 
   ```lm2
   io.input\sdl\HapticEffectSupported(input_haptic input_effect)
@@ -8263,7 +8263,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-511)
 
-  Source: [SDL_haptic.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1187) · [LMX adapter: io.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2145) · [SDL_haptic.h:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1199) · [LMX adapter: io.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2145)
+  Source: [SDL_haptic.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1187) · [LMX adapter: io.lm2:2144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2144) · [SDL_haptic.h:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1199) · [LMX adapter: io.lm2:2144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f23f865b408f231).
 
@@ -8271,13 +8271,13 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3088)
+- [`io.input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3087)
 
   Check whether rumble is supported on a haptic device.
 
   **Result:** true if the effect is supported or false if it isn't.
 
-  **Call shape [`SDL_HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3088):**
+  **Call shape [`SDL_HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3087):**
 
   ```lm2
   io.input\sdl\HapticRumbleSupported(input_haptic)
@@ -8294,7 +8294,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-809)
 
-  Source: [SDL_haptic.h:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1399) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081) · [SDL_haptic.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1409) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081)
+  Source: [SDL_haptic.h:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1399) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080) · [SDL_haptic.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1409) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_137e73cd06c206eb).
 
@@ -8302,14 +8302,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3095)
+- [`io.input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3094)
 
   Initialize a haptic device for simple rumble playback.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3095):**
+  **Call shape [`SDL_InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3094):**
 
   ```lm2
   io.input\sdl\InitHapticRumble(input_haptic)
@@ -8328,7 +8328,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-817)
 
-  Source: [SDL_haptic.h:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1411) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081) · [SDL_haptic.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1424) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081)
+  Source: [SDL_haptic.h:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1411) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080) · [SDL_haptic.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1424) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_580111508b3dddfb).
 
@@ -8336,14 +8336,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3102)
+- [`io.input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3101)
 
   Pause a haptic device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3102):**
+  **Call shape [`SDL_PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3101):**
 
   ```lm2
   io.input\sdl\PauseHaptic(input_haptic)
@@ -8366,7 +8366,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-762)
 
-  Source: [SDL_haptic.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1351) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081) · [SDL_haptic.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1368) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081)
+  Source: [SDL_haptic.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1351) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080) · [SDL_haptic.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1368) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ea5d0c1d0d6e730).
 
@@ -8374,14 +8374,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2099)
+- [`io.input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2098)
 
   Run a simple rumble effect on a haptic device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2099):**
+  **Call shape [`SDL_PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2098):**
 
   ```lm2
   io.input\sdl\PlayHapticRumble(input_haptic input_strength input_length)
@@ -8399,7 +8399,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-853)
 
-  Source: [SDL_haptic.h:1426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1426) · [LMX adapter: io.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2088) · [SDL_haptic.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1440) · [LMX adapter: io.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2088)
+  Source: [SDL_haptic.h:1426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1426) · [LMX adapter: io.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2087) · [SDL_haptic.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1440) · [LMX adapter: io.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10761a15d4011f6a).
 
@@ -8407,14 +8407,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3109)
+- [`io.input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3108)
 
   Resume a haptic device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3109):**
+  **Call shape [`SDL_ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3108):**
 
   ```lm2
   io.input\sdl\ResumeHaptic(input_haptic)
@@ -8433,7 +8433,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-779)
 
-  Source: [SDL_haptic.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1370) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081) · [SDL_haptic.h:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1383) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081)
+  Source: [SDL_haptic.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1370) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080) · [SDL_haptic.h:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1383) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a751681b640e5578).
 
@@ -8441,14 +8441,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2067)
+- [`io.input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2066)
 
   Run the haptic effect on its associated haptic device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2067):**
+  **Call shape [`SDL_RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2066):**
 
   ```lm2
   io.input\sdl\RunHapticEffect(input_haptic input_effect input_iterations)
@@ -8473,7 +8473,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-609)
 
-  Source: [SDL_haptic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1240) · [LMX adapter: io.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2056) · [SDL_haptic.h:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1262) · [LMX adapter: io.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2056)
+  Source: [SDL_haptic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1240) · [LMX adapter: io.lm2:2055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2055) · [SDL_haptic.h:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1262) · [LMX adapter: io.lm2:2055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2055)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8da82d7fdebffd84).
 
@@ -8481,14 +8481,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2113)
+- [`io.input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2112)
 
   Set the global autocenter of the device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2113):**
+  **Call shape [`SDL_SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2112):**
 
   ```lm2
   io.input\sdl\SetHapticAutocenter(input_haptic input_autocenter)
@@ -8510,7 +8510,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-741)
 
-  Source: [SDL_haptic.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1332) · [LMX adapter: io.lm2:2104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2104) · [SDL_haptic.h:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1349) · [LMX adapter: io.lm2:2104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2104)
+  Source: [SDL_haptic.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1332) · [LMX adapter: io.lm2:2103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2103) · [SDL_haptic.h:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1349) · [LMX adapter: io.lm2:2103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2103)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b7bf5611f1e56ab).
 
@@ -8518,14 +8518,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2126)
+- [`io.input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2125)
 
   Set the global gain of the specified haptic device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2126):**
+  **Call shape [`SDL_SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2125):**
 
   ```lm2
   io.input\sdl\SetHapticGain(input_haptic input_gain)
@@ -8549,7 +8549,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-699)
 
-  Source: [SDL_haptic.h:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1310) · [LMX adapter: io.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2117) · [SDL_haptic.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1330) · [LMX adapter: io.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2117)
+  Source: [SDL_haptic.h:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1310) · [LMX adapter: io.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2116) · [SDL_haptic.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1330) · [LMX adapter: io.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c68448b042a02dca).
 
@@ -8557,14 +8557,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2040)
+- [`io.input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2039)
 
   Stop the haptic effect on its associated haptic device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2040):**
+  **Call shape [`SDL_StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2039):**
 
   ```lm2
   io.input\sdl\StopHapticEffect(input_haptic input_effect)
@@ -8582,7 +8582,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-631)
 
-  Source: [SDL_haptic.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1264) · [LMX adapter: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2023) · [SDL_haptic.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1277) · [LMX adapter: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2023)
+  Source: [SDL_haptic.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1264) · [LMX adapter: io.lm2:2022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2022) · [SDL_haptic.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1277) · [LMX adapter: io.lm2:2022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea0dbd71c3b9a824).
 
@@ -8590,14 +8590,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3116)
+- [`io.input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3115)
 
   Stop all the currently playing effects on a haptic device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3116):**
+  **Call shape [`SDL_StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3115):**
 
   ```lm2
   io.input\sdl\StopHapticEffects(input_haptic)
@@ -8615,7 +8615,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-796)
 
-  Source: [SDL_haptic.h:1385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1385) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081) · [SDL_haptic.h:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1397) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081)
+  Source: [SDL_haptic.h:1385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1385) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080) · [SDL_haptic.h:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1397) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e2897dcbc1a784f1).
 
@@ -8623,14 +8623,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3123)
+- [`io.input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3122)
 
   Stop the simple rumble on a haptic device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3123):**
+  **Call shape [`SDL_StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3122):**
 
   ```lm2
   io.input\sdl\StopHapticRumble(input_haptic)
@@ -8647,7 +8647,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-890)
 
-  Source: [SDL_haptic.h:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1442) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081) · [SDL_haptic.h:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1453) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3081)
+  Source: [SDL_haptic.h:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1442) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080) · [SDL_haptic.h:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1453) · [LMX adapter: io.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca6b3636c66a6d00).
 
@@ -8655,14 +8655,14 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`io.input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2083)
+- [`io.input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2082)
 
   Update the properties of an effect.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2083):**
+  **Call shape [`SDL_UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2082):**
 
   ```lm2
   io.input\sdl\UpdateHapticEffect(input_haptic input_effect input_data)
@@ -8685,7 +8685,7 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **C implementation:** [SDL_haptic.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-576)
 
-  Source: [SDL_haptic.h:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1218) · [LMX adapter: io.lm2:2072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2072) · [SDL_haptic.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1238) · [LMX adapter: io.lm2:2072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2072)
+  Source: [SDL_haptic.h:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1218) · [LMX adapter: io.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2071) · [SDL_haptic.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=en#line-1238) · [LMX adapter: io.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2071)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5648ddc92eeccdf).
 
@@ -8710,14 +8710,14 @@ The following methods operate on the selected family’s state and data.
 | `events`, `numevents`, `action` | PeepEvents takes an array and its element count; ADD reads events, while PEEK/GET fills it. RegisterEvents uses numevents as the number of new types to reserve. |
 | `timeoutMS` | The maximum event-wait time in milliseconds. |
 
-- [`io.input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1493)
+- [`io.input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1492)
 
   Add a callback to be triggered when an event is added to the event queue.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1493):**
+  **Call shape [`SDL_AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1492):**
 
   ```lm2
   io.input\sdl\AddEventWatch(input_filter input_userdata)
@@ -8752,7 +8752,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1868)
 
-  Source: [SDL_events.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1484) · [LMX adapter: io.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1484) · [SDL_events.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1514) · [LMX adapter: io.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1484)
+  Source: [SDL_events.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1484) · [LMX adapter: io.lm2:1483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1483) · [SDL_events.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1514) · [LMX adapter: io.lm2:1483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1483)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ae8a6736044ea35).
 
@@ -8760,13 +8760,13 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1332)
+- [`io.input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1331)
 
   Query the state of processing events by type.
 
   **Result:** true if the event is being processed, false otherwise.
 
-  **Call shape [`SDL_EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1332):**
+  **Call shape [`SDL_EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1331):**
 
   ```lm2
   io.input\sdl\EventEnabled(input_type)
@@ -8785,7 +8785,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1953)
 
-  Source: [SDL_events.h:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1567) · [LMX adapter: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1325) · [SDL_events.h:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1579) · [LMX adapter: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1325)
+  Source: [SDL_events.h:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1567) · [LMX adapter: io.lm2:1324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1324) · [SDL_events.h:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1579) · [LMX adapter: io.lm2:1324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_babbe865a77727f4).
 
@@ -8793,11 +8793,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1505)
+- [`io.input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1504)
 
   Run a specific filter function on the current event queue, removing any events for which the filter returns false.
 
-  **Call shape [`SDL_FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1505):**
+  **Call shape [`SDL_FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1504):**
 
   ```lm2
   io.input\sdl\FilterEvents(input_filter input_userdata)
@@ -8821,7 +8821,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1878)
 
-  Source: [SDL_events.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1533) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1497) · [SDL_events.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1551) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1497)
+  Source: [SDL_events.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1533) · [LMX adapter: io.lm2:1496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1496) · [SDL_events.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1551) · [LMX adapter: io.lm2:1496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54c37e9e35951ec0).
 
@@ -8829,11 +8829,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1348)
+- [`io.input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1347)
 
   Clear events of a specific type from the event queue.
 
-  **Call shape [`SDL_FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1348):**
+  **Call shape [`SDL_FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1347):**
 
   ```lm2
   io.input\sdl\FlushEvent(input_type)
@@ -8867,7 +8867,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1250)
 
-  Source: [SDL_events.h:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1206) · [LMX adapter: io.lm2:1343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1343) · [SDL_events.h:1232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1232) · [LMX adapter: io.lm2:1343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1343)
+  Source: [SDL_events.h:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1206) · [LMX adapter: io.lm2:1342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1342) · [SDL_events.h:1232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1232) · [LMX adapter: io.lm2:1342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ea0394de74c562e).
 
@@ -8875,11 +8875,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1321)
+- [`io.input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1320)
 
   Clear events of a range of types from the event queue.
 
-  **Call shape [`SDL_FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1321):**
+  **Call shape [`SDL_FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1320):**
 
   ```lm2
   io.input\sdl\FlushEvents(input_minType input_maxType)
@@ -8909,7 +8909,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1255)
 
-  Source: [SDL_events.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1234) · [LMX adapter: io.lm2:1315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1315) · [SDL_events.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1259) · [LMX adapter: io.lm2:1315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1315)
+  Source: [SDL_events.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1234) · [LMX adapter: io.lm2:1314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1314) · [SDL_events.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1259) · [LMX adapter: io.lm2:1314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1314)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cf51a0522001531f).
 
@@ -8917,14 +8917,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1339)
+- [`io.input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1338)
 
   Check for the existence of a certain event type in the event queue.
 
   **Result:** true if events matching `type` are present, or false if events
   matching `type` are not present.
 
-  **Call shape [`SDL_HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1339):**
+  **Call shape [`SDL_HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1338):**
 
   ```lm2
   io.input\sdl\HasEvent(input_type)
@@ -8960,7 +8960,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1224)
 
-  Source: [SDL_events.h:1167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1167) · [LMX adapter: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1325) · [SDL_events.h:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1183) · [LMX adapter: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1325)
+  Source: [SDL_events.h:1167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1167) · [LMX adapter: io.lm2:1324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1324) · [SDL_events.h:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1183) · [LMX adapter: io.lm2:1324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_065ff86cf84b71c3).
 
@@ -8968,14 +8968,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1311)
+- [`io.input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1310)
 
   Check for the existence of certain event types in the event queue.
 
   **Result:** true if events with type >= `minType` and <= `maxType` are
   present, or false if not.
 
-  **Call shape [`SDL_HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1311):**
+  **Call shape [`SDL_HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1310):**
 
   ```lm2
   io.input\sdl\HasEvents(input_minType input_maxType)
@@ -8996,7 +8996,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1229)
 
-  Source: [SDL_events.h:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1186) · [LMX adapter: io.lm2:1303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1303) · [SDL_events.h:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1204) · [LMX adapter: io.lm2:1303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1303)
+  Source: [SDL_events.h:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1186) · [LMX adapter: io.lm2:1302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1302) · [SDL_events.h:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1204) · [LMX adapter: io.lm2:1302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d1fe25aee6f86df).
 
@@ -9004,14 +9004,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1716)
+- [`io.input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1715)
 
   Check the event queue for messages and optionally return them.
 
   **Result:** the number of events actually stored or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1716):**
+  **Call shape [`SDL_PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1715):**
 
   ```lm2
   io.input\sdl\PeepEvents(input_events input_numevents input_action input_minType input_maxType)
@@ -9049,7 +9049,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1218)
 
-  Source: [SDL_events.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1122) · [LMX adapter: io.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1700) · [SDL_events.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1164) · [LMX adapter: io.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1700)
+  Source: [SDL_events.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1122) · [LMX adapter: io.lm2:1699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1699) · [SDL_events.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1164) · [LMX adapter: io.lm2:1699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1699)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e16c1015b65b7daa).
 
@@ -9057,13 +9057,13 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2811)
+- [`io.input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2810)
 
   Poll for currently pending events.
 
   **Result:** true if this got an event or false if there are none available.
 
-  **Call shape [`SDL_PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2811):**
+  **Call shape [`SDL_PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2810):**
 
   ```lm2
   io.input\sdl\PollEvent(input_event)
@@ -9120,7 +9120,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1550)
 
-  Source: [SDL_events.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1548) · [SDL_events.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1261) · [LMX adapter: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2804)
+  Source: [SDL_events.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1548) · [SDL_events.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1261) · [LMX adapter: io.lm2:2803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5292c08aae2ce79).
 
@@ -9128,11 +9128,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2754)
+- [`io.input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2753)
 
   Pump the event loop, gathering events from the input devices.
 
-  **Call shape [`SDL_PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2754):**
+  **Call shape [`SDL_PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2753):**
 
   ```lm2
   io.input\sdl\PumpEvents()
@@ -9162,7 +9162,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1543)
 
-  Source: [SDL_events.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1086) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743) · [SDL_events.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1106) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2743)
+  Source: [SDL_events.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1086) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742) · [SDL_events.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1106) · [LMX adapter: io.lm2:2742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_736c81f87746ff71).
 
@@ -9170,7 +9170,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2819)
+- [`io.input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2818)
 
   Add an event to the event queue.
 
@@ -9178,7 +9178,7 @@ The following methods operate on the selected family’s state and data.
   call SDL_GetError() for more information. A common reason for
   error is the event queue being full.
 
-  **Call shape [`SDL_PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2819):**
+  **Call shape [`SDL_PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2818):**
 
   ```lm2
   io.input\sdl\PushEvent(input_event)
@@ -9215,7 +9215,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1806)
 
-  Source: [SDL_events.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1366) · [LMX adapter: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2804) · [SDL_events.h:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1398) · [LMX adapter: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2804)
+  Source: [SDL_events.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1366) · [LMX adapter: io.lm2:2803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2803) · [SDL_events.h:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1398) · [LMX adapter: io.lm2:2803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ea876a78131ed96).
 
@@ -9223,14 +9223,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1457)
+- [`io.input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1456)
 
   Allocate a set of user-defined events, and return the beginning event number for that set of events.
 
   **Result:** the beginning event number, or 0 if numevents is invalid or if
   there are not enough user-defined events left.
 
-  **Call shape [`SDL_RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1457):**
+  **Call shape [`SDL_RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1456):**
 
   ```lm2
   io.input\sdl\RegisterEvents(input_numevents)
@@ -9249,7 +9249,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1966)
 
-  Source: [SDL_events.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1581) · [LMX adapter: io.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1449) · [SDL_events.h:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1595) · [LMX adapter: io.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1449)
+  Source: [SDL_events.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1581) · [LMX adapter: io.lm2:1448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1448) · [SDL_events.h:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1595) · [LMX adapter: io.lm2:1448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1448)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dab8dfc6cadd020).
 
@@ -9257,11 +9257,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1512)
+- [`io.input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1511)
 
   Remove an event watch callback added with SDL_AddEventWatch().
 
-  **Call shape [`SDL_RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1512):**
+  **Call shape [`SDL_RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1511):**
 
   ```lm2
   io.input\sdl\RemoveEventWatch(input_filter input_userdata)
@@ -9283,7 +9283,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1873)
 
-  Source: [SDL_events.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1516) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1497) · [SDL_events.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1531) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1497)
+  Source: [SDL_events.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1516) · [LMX adapter: io.lm2:1496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1496) · [SDL_events.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1531) · [LMX adapter: io.lm2:1496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ea16714a2a148ef).
 
@@ -9291,14 +9291,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2827)
+- [`io.input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2826)
 
   Wait indefinitely for the next available event.
 
   **Result:** true on success or false if there was an error while waiting for
   events; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2827):**
+  **Call shape [`SDL_WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2826):**
 
   ```lm2
   io.input\sdl\WaitEvent(input_event)
@@ -9325,7 +9325,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1663)
 
-  Source: [SDL_events.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1312) · [LMX adapter: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2804) · [SDL_events.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1334) · [LMX adapter: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2804)
+  Source: [SDL_events.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1312) · [LMX adapter: io.lm2:2803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2803) · [SDL_events.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1334) · [LMX adapter: io.lm2:2803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b53ce09f63b4cb45).
 
@@ -9333,14 +9333,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1695)
+- [`io.input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1694)
 
   Wait until the specified timeout (in milliseconds) for the next available event.
 
   **Result:** true if this got an event or false if the timeout elapsed without
   any events available.
 
-  **Call shape [`SDL_WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1695):**
+  **Call shape [`SDL_WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1694):**
 
   ```lm2
   io.input\sdl\WaitEventTimeout(input_event input_timeoutMS)
@@ -9370,7 +9370,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [SDL_events.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1668)
 
-  Source: [SDL_events.h:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1336) · [LMX adapter: io.lm2:1686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1686) · [SDL_events.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1364) · [LMX adapter: io.lm2:1686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1686)
+  Source: [SDL_events.h:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1336) · [LMX adapter: io.lm2:1685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1685) · [SDL_events.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1364) · [LMX adapter: io.lm2:1685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1685)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_063d8839948c4b71).
 
@@ -9387,14 +9387,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `event`, `buf`, `buflen` | Event is the input event. GetEventDescription writes its description to buf of buflen bytes; GetWindowFromEvent returns its associated window. |
 | `filter`, `userdata` | Output pointers for the installed event filter and its associated data. |
 
-- [`io.input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2550)
+- [`io.input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2549)
 
   Generate an English description of an event.
 
   **Result:** number of bytes needed for the full string, not counting the
   null-terminator byte.
 
-  **Call shape [`SDL_GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2550):**
+  **Call shape [`SDL_GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2549):**
 
   ```lm2
   io.input\sdl\GetEventDescription(input_event input_buf input_buflen)
@@ -9428,7 +9428,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_events.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-447)
 
-  Source: [SDL_events.h:1613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1613) · [LMX adapter: io.lm2:2539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2539) · [SDL_events.h:1643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1643) · [LMX adapter: io.lm2:2539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2539)
+  Source: [SDL_events.h:1613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1613) · [LMX adapter: io.lm2:2538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2538) · [SDL_events.h:1643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1643) · [LMX adapter: io.lm2:2538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-2538)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81d73f4e47f0f154).
 
@@ -9436,13 +9436,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1681)
+- [`io.input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1680)
 
   Query the current event filter.
 
   **Result:** true on success or false if there is no event filter set.
 
-  **Call shape [`SDL_GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1681):**
+  **Call shape [`SDL_GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1680):**
 
   ```lm2
   io.input\sdl\GetEventFilter(input_filter input_userdata)
@@ -9478,7 +9478,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_events.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1849)
 
-  Source: [SDL_events.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1465) · [LMX adapter: io.lm2:1672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1672) · [SDL_events.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1482) · [LMX adapter: io.lm2:1672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1672)
+  Source: [SDL_events.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1465) · [LMX adapter: io.lm2:1671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1671) · [SDL_events.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1482) · [LMX adapter: io.lm2:1671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1671)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c9c003237eaa239).
 
@@ -9486,13 +9486,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3389)
+- [`io.input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3388)
 
   Get window associated with an event.
 
   **Result:** the associated window on success or NULL if there is none.
 
-  **Call shape [`SDL_GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3389):**
+  **Call shape [`SDL_GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3388):**
 
   ```lm2
   io.input\sdl\GetWindowFromEvent(input_event)
@@ -9513,7 +9513,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [SDL_categories.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_categories.c&lang=en#line-192)
 
-  Source: [SDL_events.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1597) · [LMX adapter: io.lm2:3382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3382) · [SDL_events.h:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1611) · [LMX adapter: io.lm2:3382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3382)
+  Source: [SDL_events.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1597) · [LMX adapter: io.lm2:3381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3381) · [SDL_events.h:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1611) · [LMX adapter: io.lm2:3381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-3381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e890c010913ace3d).
 
@@ -9530,11 +9530,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `type`, `enabled` | Type selects an SDL event type; enabled enables or disables its delivery. |
 | `filter`, `userdata` | The new event filter and data for its calls; the filter decides whether to admit an event to the queue. |
 
-- [`io.input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1651)
+- [`io.input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1650)
 
   Set the state of processing events by type.
 
-  **Call shape [`SDL_SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1651):**
+  **Call shape [`SDL_SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1650):**
 
   ```lm2
   io.input\sdl\SetEventEnabled(input_type input_enabled)
@@ -9566,7 +9566,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_events.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1893)
 
-  Source: [SDL_events.h:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1553) · [LMX adapter: io.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1644) · [SDL_events.h:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1565) · [LMX adapter: io.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1644)
+  Source: [SDL_events.h:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1553) · [LMX adapter: io.lm2:1643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1643) · [SDL_events.h:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1565) · [LMX adapter: io.lm2:1643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7996478c1d2a781).
 
@@ -9574,11 +9574,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`io.input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1519)
+- [`io.input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1518)
 
   Set up a filter to process all events before they are added to the internal event queue.
 
-  **Call shape [`SDL_SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1519):**
+  **Call shape [`SDL_SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1518):**
 
   ```lm2
   io.input\sdl\SetEventFilter(input_filter input_userdata)
@@ -9626,7 +9626,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [SDL_events.c:1824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1824)
 
-  Source: [SDL_events.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1421) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1497) · [SDL_events.h:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1463) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1497)
+  Source: [SDL_events.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1421) · [LMX adapter: io.lm2:1496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1496) · [SDL_events.h:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=en#line-1463) · [LMX adapter: io.lm2:1496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-1496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a2221456648e6dd).
 

@@ -56,7 +56,7 @@ SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const s
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_init`](../db.lm2#L31117):**
+**Форма вызова [`sqlite3_vec_init`](../db.lm2#L31116):**
 
 ```lm2
 db.sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
@@ -64,7 +64,7 @@ db.sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
 
 **Реализация C:** [sqlite-vec.c:10064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10064)
 
-Источник: [sqlite-vec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [LMX adapter: db.lm2:31108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-31108)
+Источник: [sqlite-vec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [LMX adapter: db.lm2:31107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-31107)
 
 [По теме: Как embeddings и vector search находят похожие слова и объекты](../../../../html/read.html?doc=html/reading/embeddings.ru.md&lang=ru)
 
@@ -83,13 +83,13 @@ SqliteVecDistance:
     run:
         database :@db.sql\sqlite3\sqlite3 0
         query :@db.sql\sqlite3\sqlite3_stmt 0
-        Standard\assert(db.sql\open(":memory:", @database) = SqliteNative.SQLITE_OK())
-        Standard\assert(db.sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative.SQLITE_OK())
-        Standard\assert(db.sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative.SQLITE_OK())
-        Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_ROW() && db.sql\column_double(query, 0) = 5.0)
-        Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_DONE())
-        Standard\assert(db.sql\finalize(query) = SqliteNative.SQLITE_OK() && db.sql\close(database) = SqliteNative.SQLITE_OK())
-        Standard\puts("SQLite vector L2 distance: 5")
+        standard.assert(db.sql\open(":memory:", @database) = sqlite3.SQLITE_OK())
+        standard.assert(db.sql\vector\sqlite3_vec_init(database, 0, 0) = sqlite3.SQLITE_OK())
+        standard.assert(db.sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = sqlite3.SQLITE_OK())
+        standard.assert(db.sql\step(query) = sqlite3.SQLITE_ROW() && db.sql\column_double(query, 0) = 5.0)
+        standard.assert(db.sql\step(query) = sqlite3.SQLITE_DONE())
+        standard.assert(db.sql\finalize(query) = sqlite3.SQLITE_OK() && db.sql\close(database) = sqlite3.SQLITE_OK())
+        standard.puts("SQLite vector L2 distance: 5")
         return: 0
 ```
 
@@ -117,7 +117,7 @@ SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L31124):**
+**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L31123):**
 
 ```lm2
 db.sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
@@ -162,7 +162,7 @@ SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErr
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L31131):**
+**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L31130):**
 
 ```lm2
 db.sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)

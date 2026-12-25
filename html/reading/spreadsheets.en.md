@@ -200,7 +200,7 @@ document.sheet\xlsxiowrite_add_cell_int(writer 12)
 document.sheet\xlsxiowrite_next_row(writer)
 document.sheet\xlsxiowrite_close(writer)
 reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
-sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
+sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" xlsxio_xlsxio.XLSXIOREAD_SKIP_EMPTY_ROWS())
 document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
 ```
 
@@ -224,7 +224,7 @@ document.sheet\xlsxiowrite_add_cell_int(writer 12)
 document.sheet\xlsxiowrite_next_row(writer)
 document.sheet\xlsxiowrite_close(writer)
 reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
-sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
+sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" xlsxio_xlsxio.XLSXIOREAD_SKIP_EMPTY_ROWS())
 document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
 amount :int64_t 0
 document.sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheet @amount)
@@ -250,7 +250,7 @@ text_out points to the writable XLSXIOCHAR pointer variable text. This is the su
 
 ```lmx
 reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
-sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())
+sheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader "Measures" xlsxio_xlsxio.XLSXIOREAD_SKIP_EMPTY_ROWS())
 document.sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
 text :@char 0
 document.sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheet @text)

@@ -10,8 +10,8 @@ QR-коды — библиотеки QR Code Generator и quirc.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1743) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
-| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2026) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
+| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1742) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
+| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2025) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
 
 ## Содержание
 
@@ -35,11 +35,11 @@ QR можно построить из текста, бинарных данны�
 | `qrcode`, `tempBuffer`, `dataAndTemp` | Массив результата и рабочая память кодера. Для qrcodegen размеры выбираются по максимальной разрешённой версии QR. |
 | `ecl`, `boostEcl`, `minVersion`, `maxVersion`, `mask` | Уровень исправления ошибок, разрешение его повышения, диапазон версий QR и маска модулей. |
 
-- [`image.code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1958)
+- [`image.code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1957)
 
   Кодирует заданные двоичные данные в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
-  **Форма вызова [`qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1958):**
+  **Форма вызова [`qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1957):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -75,7 +75,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-167)
 
-  Источник: [qrcodegen.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-166) · [qrcodegen.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-191) · [LMX adapter: image.lm2:1938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1938)
+  Источник: [qrcodegen.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-166) · [qrcodegen.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-191) · [LMX adapter: image.lm2:1937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1937)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_65187046eaffcf92).
 
@@ -96,25 +96,25 @@ QR можно построить из текста, бинарных данны�
   QrBinaryCapacity:
       return: int
       run:
-          data :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
-          code :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+          data :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+          code :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uint8_t
           i :int 0
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
-          if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_1() 0) != 0
+          if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 1 qrcodegen.qrcodegen_Mask_1() 0) != 0
               return: 1
           i := 0
           while: i < 40
               data[i] := (i * 7) & 255
               i += 1
-          if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative.qrcodegen_Mask_1() 0) = 0
+          if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 4 qrcodegen.qrcodegen_Mask_1() 0) = 0
               return: 1
           if: image.code\qrcodegen_getSize(@code[0]) != 29
               return: 1
           if: image.code\qrcodegen_getModule(@code[0] 28 0) = 0 || image.code\qrcodegen_getModule(@code[0] 27 1) != 0
               return: 1
-          Standard\puts("qr-binary-capacity: ok")
+          standard.puts("qr-binary-capacity: ok")
           return: 0
   ```
 
@@ -122,7 +122,7 @@ QR можно построить из текста, бинарных данны�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm3&lang=ru&ref=main#line-1)
 
-- [`image.code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1870)
+- [`image.code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1869)
 
   Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию на данном уровне ECC, возвращается false.
 
@@ -146,7 +146,7 @@ QR можно построить из текста, бинарных данны�
 
   Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-  **Форма вызова [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1870):**
+  **Форма вызова [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1869):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
@@ -180,7 +180,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-196)
 
-  Источник: [qrcodegen.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-195) · [qrcodegen.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-232) · [LMX adapter: image.lm2:1856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1856)
+  Источник: [qrcodegen.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-195) · [qrcodegen.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-232) · [LMX adapter: image.lm2:1855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1855)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_d3a76b5635b38a20).
 
@@ -188,11 +188,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1851)
+- [`image.code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1850)
 
   Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
-  **Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1851):**
+  **Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1850):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
@@ -228,7 +228,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-204)
 
-  Источник: [qrcodegen.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-203) · [qrcodegen.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-267) · [LMX adapter: image.lm2:1830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1830)
+  Источник: [qrcodegen.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-203) · [qrcodegen.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-267) · [LMX adapter: image.lm2:1829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1829)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_7f218d1787f90060).
 
@@ -236,7 +236,7 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1825)
+- [`image.code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1824)
 
   Кодирует данную текстовую string в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
@@ -260,7 +260,7 @@ QR можно построить из текста, бинарных данны�
 
   Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-  **Форма вызова [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1825):**
+  **Форма вызова [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1824):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -297,7 +297,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-129)
 
-  Источник: [qrcodegen.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-128) · [qrcodegen.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-150) · [LMX adapter: image.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1806)
+  Источник: [qrcodegen.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-128) · [qrcodegen.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-150) · [LMX adapter: image.lm2:1805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_8accdad006b01311).
 
@@ -319,9 +319,9 @@ QR можно построить из текста, бинарных данны�
       return: int
       run:
           payload :[]char "HELLO WORLD\0"
-          work :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
-          code :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
-          if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0
+          work :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+          code :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+          if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] qrcodegen.qrcodegen_Ecc_MEDIUM() 1 1 qrcodegen.qrcodegen_Mask_0() 0) = 0
               return: 1
           size :int image.code\qrcodegen_getSize(@code[0])
           if: size != 21 || image.code\qrcodegen_getModule(@code[0] 0 0) = 0
@@ -339,7 +339,7 @@ QR можно построить из текста, бинарных данны�
               y += 1
           if: dark <= 0 || dark >= size * size
               return: 1
-          Standard\puts("qr-text-grid: ok")
+          standard.puts("qr-text-grid: ok")
           return: 0
   ```
 
@@ -347,7 +347,7 @@ QR можно построить из текста, бинарных данны�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm3&lang=ru&ref=main#line-1)
 
-- [`image.code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1801)
+- [`image.code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1800)
 
   Возвращает сегмент, представляющий данную текстовую string, закодированную в буквенно-цифровом режиме. Допустимые символы: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
 
@@ -371,7 +371,7 @@ QR можно построить из текста, бинарных данны�
 
   Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-  **Форма вызова [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1801):**
+  **Форма вызова [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1800):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
@@ -386,7 +386,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-925)
 
-  Источник: [qrcodegen.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-924) · [qrcodegen.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-349) · [LMX adapter: image.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1792)
+  Источник: [qrcodegen.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-924) · [qrcodegen.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-349) · [LMX adapter: image.lm2:1791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1791)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_b8f00c94c4a07583).
 
@@ -394,7 +394,7 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1902)
+- [`image.code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1901)
 
   Возвращает сегмент, представляющий заданные двоичные данные, закодированные в байтовом режиме. Все входные array byte приемлемы. Любая текстовая string может быть преобразована в UTF-8 bytes и закодирована как сегмент байтового режима.
 
@@ -418,7 +418,7 @@ QR можно построить из текста, бинарных данны�
 
   Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-  **Форма вызова [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1902):**
+  **Форма вызова [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1901):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
@@ -433,7 +433,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-876)
 
-  Источник: [qrcodegen.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-875) · [qrcodegen.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-335) · [LMX adapter: image.lm2:1891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1891)
+  Источник: [qrcodegen.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-875) · [qrcodegen.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-335) · [LMX adapter: image.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_0fd95e0845734005).
 
@@ -441,11 +441,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1933)
+- [`image.code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1932)
 
   Возвращает сегмент, представляющий указатель расширенной интерпретации канала (ECI) с заданным значением назначения.
 
-  **Форма вызова [`qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1933):**
+  **Форма вызова [`qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1932):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
@@ -460,7 +460,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-959)
 
-  Источник: [qrcodegen.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-958) · [qrcodegen.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-357) · [LMX adapter: image.lm2:1924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1924)
+  Источник: [qrcodegen.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-958) · [qrcodegen.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-357) · [LMX adapter: image.lm2:1923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1923)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_56f12dbc5a34ae1f).
 
@@ -468,7 +468,7 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1788)
+- [`image.code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1787)
 
   Возвращает сегмент, представляющий заданную string десятичных цифр, закодированную в числовом режиме.
 
@@ -492,7 +492,7 @@ QR можно построить из текста, бинарных данны�
 
   Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-  **Форма вызова [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1788):**
+  **Форма вызова [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1787):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
@@ -523,7 +523,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-891)
 
-  Источник: [qrcodegen.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-890) · [qrcodegen.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-343) · [LMX adapter: image.lm2:1780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1780)
+  Источник: [qrcodegen.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-890) · [qrcodegen.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-343) · [LMX adapter: image.lm2:1779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1779)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_d61d105219a1b755).
 
@@ -546,7 +546,7 @@ QR можно построить из текста, бинарных данны�
 | `w`, `h` | Размеры изображения распознавателя. |
 | `mode`, `numChars` | Режим сегмента и число символов для расчёта размера. |
 
-- [`image.code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1919)
+- [`image.code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1918)
 
   Возвращает количество byte (uint8_t), необходимое для buffer данных сегмента, содержащего заданное количество символов, в данном режиме.
 
@@ -570,7 +570,7 @@ QR можно построить из текста, бинарных данны�
 
   Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-  **Форма вызова [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1919):**
+  **Форма вызова [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1918):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
@@ -591,7 +591,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-832)
 
-  Источник: [qrcodegen.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-831) · [qrcodegen.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-321) · [LMX adapter: image.lm2:1907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1907)
+  Источник: [qrcodegen.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-831) · [qrcodegen.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-321) · [LMX adapter: image.lm2:1906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1906)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_32335b1553244aae).
 
@@ -599,7 +599,7 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1886)
+- [`image.code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1885)
 
   Возвращает цвет модуля (пикселя) по заданным координатам, который является ложным для светлого или истинным для темного. В верхнем левом углу указаны координаты (x=0, y=0). Если данные координаты выходят за пределы, возвращается false (свет).
 
@@ -621,7 +621,7 @@ QR можно построить из текста, бинарных данны�
 
   Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-  **Форма вызова [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1886):**
+  **Форма вызова [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1885):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
@@ -636,7 +636,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-762)
 
-  Источник: [qrcodegen.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-761) · [qrcodegen.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-375) · [LMX adapter: image.lm2:1875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1875)
+  Источник: [qrcodegen.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-761) · [qrcodegen.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-375) · [LMX adapter: image.lm2:1874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1874)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_a122e965b5e2274b).
 
@@ -644,7 +644,7 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1775)
+- [`image.code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1774)
 
   Возвращает длину стороны заданного кода QR, предполагая, что кодирование прошло успешно. Результат находится в диапазоне [21, 177]. . Обратите внимание, что длина buffer array связана с длиной стороны: каждый 'uint8_t qrcode[]' должен иметь длину не менее qrcodegen_BUFFER_LEN_FOR_VERSION(версия), что равно ceil(size^2 / 8 + 1).
 
@@ -668,7 +668,7 @@ QR можно построить из текста, бинарных данны�
 
   Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-  **Форма вызова [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1775):**
+  **Форма вызова [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1774):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_getSize(input_qrcode)
@@ -696,7 +696,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-752)
 
-  Источник: [qrcodegen.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-751) · [qrcodegen.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-366) · [LMX adapter: image.lm2:1767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1767)
+  Источник: [qrcodegen.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-751) · [qrcodegen.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-366) · [LMX adapter: image.lm2:1766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1766)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_be22a293de9daf6d).
 
@@ -704,11 +704,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2066)
+- [`image.code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2065)
 
   Измените размер распознавателя кода QR. Размер изображения должен быть указан перед анализом кодов.
 
-  **Форма вызова [`quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2066):**
+  **Форма вызова [`quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2065):**
 
   ```lm2
   image.code\quirc\quirc_resize(input_q input_w input_h)
@@ -723,7 +723,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-48)
 
-  Источник: [quirc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-39) · [LMX adapter: image.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2057) · [quirc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [LMX adapter: image.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2057)
+  Источник: [quirc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-39) · [LMX adapter: image.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2056) · [quirc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [LMX adapter: image.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_b1a990fe277e9878).
 
@@ -745,11 +745,11 @@ QR можно построить из текста, бинарных данны�
 | `text` | Проверяемый текст для выбора режима QR. |
 | `err` | Код ошибки, преобразуемый в сообщение. |
 
-- [`image.code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1755)
+- [`image.code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1754)
 
   Проверяет, может ли данная string быть закодирована как сегмент в буквенно-цифровом режиме. string является кодируемой, если каждый символ находится в следующем наборе: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
 
-  **Форма вызова [`qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1755):**
+  **Форма вызова [`qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1754):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
@@ -764,7 +764,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-821)
 
-  Источник: [qrcodegen.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-820) · [qrcodegen.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-313) · [LMX adapter: image.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1747)
+  Источник: [qrcodegen.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-820) · [qrcodegen.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-313) · [LMX adapter: image.lm2:1746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1746)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_afdcdccab64f388a).
 
@@ -772,11 +772,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1762)
+- [`image.code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1761)
 
   Проверяет, может ли данная string быть закодирована как сегмент в числовом режиме. string является кодируемой, если каждый символ находится в диапазоне от 0 до 9.
 
-  **Форма вызова [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1762):**
+  **Форма вызова [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1761):**
 
   ```lm2
   image.code\qrcodegen\qrcodegen_isNumeric(input_text)
@@ -791,7 +791,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-810)
 
-  Источник: [qrcodegen.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-809) · [qrcodegen.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-306) · [LMX adapter: image.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1747)
+  Источник: [qrcodegen.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-809) · [qrcodegen.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-306) · [LMX adapter: image.lm2:1746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1746)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_4768e115539dce6b).
 
@@ -799,11 +799,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2082)
+- [`image.code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2081)
 
   Эти function используются для обработки изображений для распознавания QR-кода. Сначала необходимо вызвать quirc_begin(), чтобы получить доступ к buffer, в который должно быть помещено входное изображение. При желании можно вернуть текущую ширину и высоту.
 
-  **Форма вызова [`quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2082):**
+  **Форма вызова [`quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2081):**
 
   ```lm2
   image.code\quirc\quirc_begin(input_q input_w input_h)
@@ -818,7 +818,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [identify.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1090)
 
-  Источник: [quirc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-47) · [LMX adapter: image.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2071) · [quirc.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [LMX adapter: image.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2071)
+  Источник: [quirc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-47) · [LMX adapter: image.lm2:2070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2070) · [quirc.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [LMX adapter: image.lm2:2070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2070)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_03f6ef7bc55621cb).
 
@@ -826,11 +826,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2123)
+- [`image.code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2122)
 
   Возвращает количество QR-кодов, идентифицированных в последнем обработанном изображении.
 
-  **Форма вызова [`quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2123):**
+  **Форма вызова [`quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2122):**
 
   ```lm2
   image.code\quirc\quirc_count(input_q)
@@ -838,7 +838,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-143)
 
-  Источник: [quirc.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-158) · [LMX adapter: image.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2117) · [quirc.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [LMX adapter: image.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2117)
+  Источник: [quirc.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-158) · [LMX adapter: image.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2116) · [quirc.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [LMX adapter: image.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_ec93b02db9ed6c17).
 
@@ -846,11 +846,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2038)
+- [`image.code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2037)
 
   Декодируйте код QR, возвращая payload.
 
-  **Форма вызова [`quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2038):**
+  **Форма вызова [`quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2037):**
 
   ```lm2
   image.code\quirc\quirc_decode(input_code input_data)
@@ -858,7 +858,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [decode.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-883)
 
-  Источник: [quirc.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-167) · [LMX adapter: image.lm2:2030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2030) · [quirc.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [LMX adapter: image.lm2:2030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2030)
+  Источник: [quirc.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-167) · [LMX adapter: image.lm2:2029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2029) · [quirc.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [LMX adapter: image.lm2:2029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2029)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_e61edb7fe7deb593).
 
@@ -866,11 +866,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2133)
+- [`image.code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2132)
 
   Уничтожьте распознаватель кода QR.
 
-  **Форма вызова [`quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2133):**
+  **Форма вызова [`quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2132):**
 
   ```lm2
   image.code\quirc\quirc_destroy(input_q)
@@ -878,7 +878,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-37)
 
-  Источник: [quirc.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-36) · [LMX adapter: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128) · [quirc.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [LMX adapter: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128)
+  Источник: [quirc.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-36) · [LMX adapter: image.lm2:2127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2127) · [quirc.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [LMX adapter: image.lm2:2127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_4138438764bdc40f).
 
@@ -886,9 +886,9 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2138)
+- [`image.code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2137)
 
-  **Форма вызова [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2138):**
+  **Форма вызова [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2137):**
 
   ```lm2
   image.code\quirc\quirc_end(input_q)
@@ -896,7 +896,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [identify.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1104)
 
-  Источник: [quirc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [LMX adapter: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128) · [quirc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [LMX adapter: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128)
+  Источник: [quirc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [LMX adapter: image.lm2:2127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2127) · [quirc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [LMX adapter: image.lm2:2127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8de134e55c0f39b8).
 
@@ -904,11 +904,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2052)
+- [`image.code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2051)
 
   Извлеките код QR, указанный по данному index.
 
-  **Форма вызова [`quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2052):**
+  **Форма вызова [`quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2051):**
 
   ```lm2
   image.code\quirc\quirc_extract(input_q input_index input_code)
@@ -916,7 +916,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [identify.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1118)
 
-  Источник: [quirc.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-163) · [LMX adapter: image.lm2:2043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2043) · [quirc.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [LMX adapter: image.lm2:2043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2043)
+  Источник: [quirc.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-163) · [LMX adapter: image.lm2:2042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2042) · [quirc.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [LMX adapter: image.lm2:2042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_924cbcce0b44151b).
 
@@ -924,11 +924,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2148)
+- [`image.code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2147)
 
   Переверните код QR в соответствии с дополнительной функцией зеркала ISO 18004:2015.
 
-  **Форма вызова [`quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2148):**
+  **Форма вызова [`quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2147):**
 
   ```lm2
   image.code\quirc\quirc_flip(input_code)
@@ -936,7 +936,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [decode.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-935)
 
-  Источник: [quirc.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-171) · [LMX adapter: image.lm2:2143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2143) · [quirc.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [LMX adapter: image.lm2:2143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2143)
+  Источник: [quirc.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-171) · [LMX adapter: image.lm2:2142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2142) · [quirc.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [LMX adapter: image.lm2:2142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8965102ceee75c04).
 
@@ -944,11 +944,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2101)
+- [`image.code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2100)
 
   Создайте новый распознаватель кода QR. Эта function вернет NULL, если не удалось выделить достаточно memory.
 
-  **Форма вызова [`quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2101):**
+  **Форма вызова [`quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2100):**
 
   ```lm2
   image.code\quirc\quirc_new()
@@ -956,7 +956,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-26)
 
-  Источник: [quirc.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-31) · [LMX adapter: image.lm2:2095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2095) · [quirc.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-34) · [LMX adapter: image.lm2:2095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2095)
+  Источник: [quirc.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-31) · [LMX adapter: image.lm2:2094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2094) · [quirc.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-34) · [LMX adapter: image.lm2:2094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2094)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_10f25b8a0ab13248).
 
@@ -979,20 +979,20 @@ QR можно построить из текста, бинарных данны�
       return: int
       run:
           reader :@image.code\quirc\struct_quirc image.code\quirc\quirc_new()
-          Standard\assert(reader != 0)
-          temporary :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uchar
-          qr :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uchar
-          Standard\assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative.qrcodegen_Ecc_LOW() 1 1 QrcodeNative.qrcodegen_Mask_0() 0))
+          standard.assert(reader != 0)
+          temporary :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uchar
+          qr :[qrcodegen.qrcodegen_BUFFER_LEN_MAX()]uchar
+          standard.assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] qrcodegen.qrcodegen_Ecc_LOW() 1 1 qrcodegen.qrcodegen_Mask_0() 0))
           int:
               modules := image.code\qrcodegen\qrcodegen_getSize(@qr[0])
               side := (modules + 8) * 4
-          Standard\assert(image.code\quirc\quirc_resize(reader side side) = 0)
+          standard.assert(image.code\quirc\quirc_resize(reader side side) = 0)
           int:
               width := 0
               height := 0
           pixels :@uchar image.code\quirc\quirc_begin(reader @width @height)
-          Standard\assert(pixels != 0 && width = side && height = side)
-          Standard\memset(pixels 255 side * side)
+          standard.assert(pixels != 0 && width = side && height = side)
+          standard.memset(pixels 255 side * side)
           y :int 0
           while: y < modules
               x :int 0
@@ -1008,14 +1008,14 @@ QR можно построить из текста, бинарных данны�
                   x += 1
               y += 1
           image.code\quirc\quirc_end(reader)
-          Standard\assert(image.code\quirc\quirc_count(reader) = 1)
+          standard.assert(image.code\quirc\quirc_count(reader) = 1)
           code :image.code\quirc\struct_quirc_code
           data :image.code\quirc\struct_quirc_data
           image.code\quirc\quirc_extract(reader 0 @code)
-          Standard\assert(image.code\quirc\quirc_decode(@code @data) = QuircNative.QUIRC_SUCCESS())
-          Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
+          standard.assert(image.code\quirc\quirc_decode(@code @data) = extras_quirc.QUIRC_SUCCESS())
+          standard.assert(data\payload_len = 3 && standard.memcmp(data\payload "LMX" 3) = 0)
           image.code\quirc\quirc_destroy(reader)
-          Standard\puts("QR decoded text = LMX")
+          standard.puts("QR decoded text = LMX")
           return: 0
   ```
 
@@ -1023,11 +1023,11 @@ QR можно построить из текста, бинарных данны�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.lm3&lang=ru&ref=main#line-1)
 
-- [`image.code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2112)
+- [`image.code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2111)
 
   Возвращает строковое сообщение об ошибке для error code.
 
-  **Форма вызова [`quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2112):**
+  **Форма вызова [`quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2111):**
 
   ```lm2
   image.code\quirc\quirc_strerror(input_err)
@@ -1035,7 +1035,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-159)
 
-  Источник: [quirc.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-77) · [LMX adapter: image.lm2:2106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2106) · [quirc.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [LMX adapter: image.lm2:2106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2106)
+  Источник: [quirc.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-77) · [LMX adapter: image.lm2:2105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2105) · [quirc.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [LMX adapter: image.lm2:2105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2105)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_b0acb2607813b0a1).
 
@@ -1043,11 +1043,11 @@ QR можно построить из текста, бинарных данны�
 
   [По теме: Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru)
 
-- [`image.code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2092)
+- [`image.code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2091)
 
   Получите string версии библиотеки.
 
-  **Форма вызова [`quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2092):**
+  **Форма вызова [`quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2091):**
 
   ```lm2
   image.code\quirc\quirc_version()
@@ -1067,7 +1067,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-21)
 
-  Источник: [quirc.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-28) · [LMX adapter: image.lm2:2086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2086) · [quirc.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-29) · [LMX adapter: image.lm2:2086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2086)
+  Источник: [quirc.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-28) · [LMX adapter: image.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2085) · [quirc.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-29) · [LMX adapter: image.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8f7438bdf0f21bf5).
 

@@ -10,7 +10,7 @@ Group: `db.flash`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| FlashDB | [Help](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L15533) | Embedded key/value and time-series storage with CRC protection for persisted records. |
+| FlashDB | [Help](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L15532) | Embedded key/value and time-series storage with CRC protection for persisted records. |
 
 ## Contents
 
@@ -28,13 +28,13 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 | `db`, `key`, `itr`, `blob`, `kv` | A FlashDB database, key or current iterator record. A blob describes variable-length data and its available buffer. |
 | `cb`, `cb_arg`, `from`, `to` | Iteration, locking and time callbacks with user data. from/to select a timestamp range, status is the log-record state, and cmd/arg carries a control request. |
 
-- [`db.flash\fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L15630)
+- [`db.flash\fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L15629)
 
   Read the blob object in database.
 
   **Result:** read length
 
-  **Call shape [`fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L15630):**
+  **Call shape [`fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L15629):**
 
   ```lm2
   db.flash\flashdb\fdb_blob_read(input_db input_blob)
@@ -42,7 +42,7 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   **C implementation:** [fdb_utils.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-237)
 
-  Source: [fdb_utils.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-229) · [flashdb.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-46) · [LMX adapter: db.lm2:15621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15621)
+  Source: [fdb_utils.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-229) · [flashdb.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-46) · [LMX adapter: db.lm2:15620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15620)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_3d736e02188a006b).
 
@@ -50,13 +50,13 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L15684)
+- [`db.flash\fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L15683)
 
   Get an KV value by key name.
 
   **Result:** value
 
-  **Call shape [`fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L15684):**
+  **Call shape [`fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L15683):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_get(input_db input_key)
@@ -72,7 +72,7 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   **C implementation:** [fdb_kvdb.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-792)
 
-  Source: [fdb_kvdb.c:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-781) · [flashdb.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-50) · [LMX adapter: db.lm2:15675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15675)
+  Source: [fdb_kvdb.c:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-781) · [flashdb.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-50) · [LMX adapter: db.lm2:15674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15674)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_3fc2f12d82f1df10).
 
@@ -80,13 +80,13 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L15749)
+- [`db.flash\fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L15748)
 
   Get a blob KV value by key name.
 
   **Result:** the actually get size on successful
 
-  **Call shape [`fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L15749):**
+  **Call shape [`fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L15748):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
@@ -94,7 +94,7 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   **C implementation:** [fdb_kvdb.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-761)
 
-  Source: [fdb_kvdb.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-752) · [flashdb.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-52) · [LMX adapter: db.lm2:15738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15738)
+  Source: [fdb_kvdb.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-752) · [flashdb.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-52) · [LMX adapter: db.lm2:15737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_1b5fc2e51410825f).
 
@@ -102,13 +102,13 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L15765)
+- [`db.flash\fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L15764)
 
   Get a KV object by key name
 
   **Result:** KV object when is not NULL
 
-  **Call shape [`fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L15765):**
+  **Call shape [`fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L15764):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
@@ -116,7 +116,7 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   **C implementation:** [fdb_kvdb.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-715)
 
-  Source: [fdb_kvdb.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-706) · [flashdb.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-54) · [LMX adapter: db.lm2:15754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15754)
+  Source: [fdb_kvdb.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-706) · [flashdb.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-54) · [LMX adapter: db.lm2:15753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15753)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_35b1e5bc84f6024a).
 
@@ -124,13 +124,13 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L15792)
+- [`db.flash\fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L15791)
 
   The KV database iterator.
 
   **Result:** false if iteration is ended, true if iteration is not ended.
 
-  **Call shape [`fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L15792):**
+  **Call shape [`fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L15791):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_iterate(input_db input_itr)
@@ -151,7 +151,7 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   **C implementation:** [fdb_kvdb.c:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1946)
 
-  Source: [fdb_kvdb.c:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1938) · [flashdb.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-59) · [LMX adapter: db.lm2:15783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15783)
+  Source: [fdb_kvdb.c:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1938) · [flashdb.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-59) · [LMX adapter: db.lm2:15782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_2ad149b4b16779bc).
 
@@ -159,13 +159,13 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L15779)
+- [`db.flash\fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L15778)
 
   The KV database initialization.
 
   **Result:** pointer to the iterator initialized.
 
-  **Call shape [`fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L15779):**
+  **Call shape [`fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L15778):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
@@ -173,7 +173,7 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   **C implementation:** [fdb_kvdb.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1924)
 
-  Source: [fdb_kvdb.c:1916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1916) · [flashdb.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-58) · [LMX adapter: db.lm2:15770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15770)
+  Source: [fdb_kvdb.c:1916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1916) · [flashdb.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-58) · [LMX adapter: db.lm2:15769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_815edbea5ceb9f87).
 
@@ -181,11 +181,11 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L15906)
+- [`db.flash\fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L15905)
 
   The TSDB iterator for each TSL.
 
-  **Call shape [`fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L15906):**
+  **Call shape [`fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L15905):**
 
   ```lm2
   db.flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
@@ -193,7 +193,7 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   **C implementation:** [fdb_tsdb.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-556)
 
-  Source: [fdb_tsdb.c:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-549) · [flashdb.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-64) · [LMX adapter: db.lm2:15897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15897)
+  Source: [fdb_tsdb.c:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-549) · [flashdb.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-64) · [LMX adapter: db.lm2:15896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15896)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_6895792beda91572).
 
@@ -201,11 +201,11 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L15876)
+- [`db.flash\fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L15875)
 
   The TSDB iterator for each TSL by timestamp.
 
-  **Call shape [`fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L15876):**
+  **Call shape [`fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L15875):**
 
   ```lm2
   db.flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb input_cb_arg)
@@ -213,7 +213,7 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   **C implementation:** [fdb_tsdb.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-691)
 
-  Source: [fdb_tsdb.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-682) · [flashdb.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-66) · [LMX adapter: db.lm2:15863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15863)
+  Source: [fdb_tsdb.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-682) · [flashdb.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-66) · [LMX adapter: db.lm2:15862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15862)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_7079b27bf2efbd99).
 
@@ -221,11 +221,11 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L15914)
+- [`db.flash\fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L15913)
 
   The TSDB iterator for each TSL.
 
-  **Call shape [`fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L15914):**
+  **Call shape [`fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L15913):**
 
   ```lm2
   db.flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
@@ -233,7 +233,7 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   **C implementation:** [fdb_tsdb.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-606)
 
-  Source: [fdb_tsdb.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-599) · [flashdb.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-65) · [LMX adapter: db.lm2:15897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15897)
+  Source: [fdb_tsdb.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-599) · [flashdb.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-65) · [LMX adapter: db.lm2:15896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15896)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_6eb072a33ab15218).
 
@@ -252,13 +252,13 @@ Keys are updated with values or blobs. Log records have a separate status that c
 | `value` | A value and its buffer, initial key/value pairs or the store name/path. max_len bounds a TSDB record’s length. |
 | `lock`, `unlock`, `status` | Iteration, locking and time callbacks with user data. from/to select a timestamp range, status is the log-record state, and cmd/arg carries a control request. |
 
-- [`db.flash\fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L15699)
+- [`db.flash\fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L15698)
 
   Key-Value API like a KV DB
 
   **Result:** result
 
-  **Call shape [`fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L15699):**
+  **Call shape [`fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L15698):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_set(input_db input_key input_value)
@@ -274,7 +274,7 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   **C implementation:** [fdb_kvdb.c:1431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1431)
 
-  Source: [fdb_kvdb.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1421) · [flashdb.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-48) · [LMX adapter: db.lm2:15689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15689)
+  Source: [fdb_kvdb.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1421) · [flashdb.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-48) · [LMX adapter: db.lm2:15688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15688)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_06c2c98d9b511577).
 
@@ -295,35 +295,35 @@ Keys are updated with values or blobs. Log records have a separate status that c
   FlashdbKey:
       return: int
       run:
-          FlashdbNative.Database: database
+          storage_extra_flashdb.Database: database
           defaults :db.flash\flashdb\struct_fdb_default_kv
-          Standard\memset(@database, 0, sizeof(database))
-          Standard\memset(@defaults, 0, sizeof(defaults))
+          standard.memset(@database, 0, sizeof(database))
+          standard.memset(@defaults, 0, sizeof(defaults))
           uint32_t:
               sectorSize := 4096
               maximumSize := 16384
           fileMode :native_bool true
-          db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
-          db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
-          db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
-          Standard\assert(db.flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative.FDB_NO_ERR())
-          Standard\assert(db.flash\fdb_kv_set(@database, "mode", "auto") = FlashdbNative.FDB_NO_ERR())
-          Standard\assert(db.flash\fdb_kvdb_deinit(@database) = FlashdbNative.FDB_NO_ERR())
-          Standard\memset(@database, 0, sizeof(database))
-          db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
-          db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
-          db.flash\fdb_kvdb_control(@database, FlashdbNative.FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
-          Standard\assert(db.flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative.FDB_NO_ERR())
+          db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
+          db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
+          db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
+          standard.assert(db.flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = storage_extra_flashdb.FDB_NO_ERR())
+          standard.assert(db.flash\fdb_kv_set(@database, "mode", "auto") = storage_extra_flashdb.FDB_NO_ERR())
+          standard.assert(db.flash\fdb_kvdb_deinit(@database) = storage_extra_flashdb.FDB_NO_ERR())
+          standard.memset(@database, 0, sizeof(database))
+          db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
+          db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
+          db.flash\fdb_kvdb_control(@database, storage_extra_flashdb.FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
+          standard.assert(db.flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = storage_extra_flashdb.FDB_NO_ERR())
           const: value :@char db.flash\fdb_kv_get(@database, "mode")
-          Standard\assert(value != 0 && Standard\strcmp(value, "auto") = 0)
-          Standard\assert(db.flash\fdb_kvdb_check(@database) = FlashdbNative.FDB_NO_ERR() && db.flash\fdb_kvdb_deinit(@database) = FlashdbNative.FDB_NO_ERR())
+          standard.assert(value != 0 && standard.strcmp(value, "auto") = 0)
+          standard.assert(db.flash\fdb_kvdb_check(@database) = storage_extra_flashdb.FDB_NO_ERR() && db.flash\fdb_kvdb_deinit(@database) = storage_extra_flashdb.FDB_NO_ERR())
           path :[32]char
           i :int 0
           while: i < 4
-              Standard\assert(FlashdbNative.storageFileName(path, length(path), i) > 0)
-              Standard\remove(@path[0])
+              standard.assert(storage_extra_flashdb.storageFileName(path, length(path), i) > 0)
+              standard.remove(@path[0])
               i := i + 1
-          Standard\puts("FlashDB after reopen: mode=auto")
+          standard.puts("FlashDB after reopen: mode=auto")
           return: 0
   ```
 
@@ -331,13 +331,13 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_flashdb_key.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_flashdb_key.lm3&lang=en&ref=main#line-1)
 
-- [`db.flash\fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L15734)
+- [`db.flash\fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L15733)
 
   Set a blob KV. If it blob value is NULL, delete it. If not find it in flash, then create it.
 
   **Result:** result
 
-  **Call shape [`fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L15734):**
+  **Call shape [`fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L15733):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
@@ -345,7 +345,7 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   **C implementation:** [fdb_kvdb.c:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1401)
 
-  Source: [fdb_kvdb.c:1391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1391) · [flashdb.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-51) · [LMX adapter: db.lm2:15723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15723)
+  Source: [fdb_kvdb.c:1391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1391) · [flashdb.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-51) · [LMX adapter: db.lm2:15722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_70bb472b684b63b9).
 
@@ -353,13 +353,13 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L15544)
+- [`db.flash\fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L15543)
 
   recovery all KV to default.
 
   **Result:** result
 
-  **Call shape [`fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L15544):**
+  **Call shape [`fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L15543):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_set_default(input_db)
@@ -379,7 +379,7 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   **C implementation:** [fdb_kvdb.c:1494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1494)
 
-  Source: [fdb_kvdb.c:1488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1488) · [flashdb.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-56) · [LMX adapter: db.lm2:15537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15537)
+  Source: [fdb_kvdb.c:1488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1488) · [flashdb.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-56) · [LMX adapter: db.lm2:15536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_628fca2eb651acab).
 
@@ -387,13 +387,13 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L15930)
+- [`db.flash\fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L15929)
 
   Set the TSL status.
 
   **Result:** result
 
-  **Call shape [`fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L15930):**
+  **Call shape [`fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L15929):**
 
   ```lm2
   db.flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
@@ -401,7 +401,7 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   **C implementation:** [fdb_tsdb.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-838)
 
-  Source: [fdb_tsdb.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-829) · [flashdb.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-69) · [LMX adapter: db.lm2:15919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15919)
+  Source: [fdb_tsdb.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-829) · [flashdb.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-69) · [LMX adapter: db.lm2:15918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15918)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_42139e95233cfaf0).
 
@@ -409,19 +409,19 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L15643)
+- [`db.flash\lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L15642)
 
   Set before initialization; use native typed fields, never void
 
-  **Call shape [`lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L15643):**
+  **Call shape [`lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L15642):**
 
   ```lm2
   db.flash\flashdb\lmx_fdb_set_callbacks(input_db input_lock input_unlock)
   ```
 
-  **Implementation in header:** [lmx_flashdb_callbacks.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-7) · [LMX adapter: db.lm2:15635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15635)
+  **Implementation in header:** [lmx_flashdb_callbacks.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-7) · [LMX adapter: db.lm2:15634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15634)
 
-  Source: [lmx_flashdb_callbacks.h:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-6) · [LMX adapter: db.lm2:15635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15635) · [lmx_flashdb_callbacks.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-7) · [LMX adapter: db.lm2:15635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15635)
+  Source: [lmx_flashdb_callbacks.h:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-6) · [LMX adapter: db.lm2:15634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15634) · [lmx_flashdb_callbacks.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=en#line-7) · [LMX adapter: db.lm2:15634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15634)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_7623fd8e8d7d9abc).
 
@@ -440,13 +440,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 | `name`, `path`, `value_buf`, `buf_len`, `buf`, `size`, `default_kv`, `max_len` | A value and its buffer, initial key/value pairs or the store name/path. max_len bounds a TSDB record’s length. |
 | `user_data`, `cmd`, `arg`, `get_time`, `status`, `from`, `to`, `timestamp` | Iteration, locking and time callbacks with user data. from/to select a timestamp range, status is the log-record state, and cmd/arg carries a control request. |
 
-- [`db.flash\fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L15616)
+- [`db.flash\fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L15615)
 
   blob API
 
   **Result:** new blob object
 
-  **Call shape [`fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L15616):**
+  **Call shape [`fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L15615):**
 
   ```lm2
   db.flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
@@ -461,7 +461,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_utils.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-221)
 
-  Source: [fdb_utils.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-212) · [flashdb.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-44) · [LMX adapter: db.lm2:15605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15605)
+  Source: [fdb_utils.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-212) · [flashdb.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-44) · [LMX adapter: db.lm2:15604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_4a16a46d0f1341e9).
 
@@ -469,13 +469,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L15974)
+- [`db.flash\fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L15973)
 
   fdb_utils.c
 
   **Result:** calculated CRC32 value
 
-  **Call shape [`fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L15974):**
+  **Call shape [`fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L15973):**
 
   ```lm2
   db.flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
@@ -490,7 +490,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_utils.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-77)
 
-  Source: [fdb_utils.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-68) · [flashdb.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-73) · [LMX adapter: db.lm2:15963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15963)
+  Source: [fdb_utils.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-68) · [flashdb.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-73) · [LMX adapter: db.lm2:15962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15962)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_53cb14645e095a52).
 
@@ -498,13 +498,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L15671)
+- [`db.flash\fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L15670)
 
   Delete an KV.
 
   **Result:** result
 
-  **Call shape [`fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L15671):**
+  **Call shape [`fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L15670):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_del(input_db input_key)
@@ -512,7 +512,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_kvdb.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1337)
 
-  Source: [fdb_kvdb.c:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1329) · [flashdb.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-53) · [LMX adapter: db.lm2:15662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15662)
+  Source: [fdb_kvdb.c:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1329) · [flashdb.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-53) · [LMX adapter: db.lm2:15661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_98e496e51cb69bb3).
 
@@ -520,11 +520,11 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L15567)
+- [`db.flash\fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L15566)
 
   Print all KV.
 
-  **Call shape [`fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L15567):**
+  **Call shape [`fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L15566):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_print(input_db)
@@ -532,7 +532,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_kvdb.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1553)
 
-  Source: [fdb_kvdb.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1548) · [flashdb.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-57) · [LMX adapter: db.lm2:15562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15562)
+  Source: [fdb_kvdb.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1548) · [flashdb.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-57) · [LMX adapter: db.lm2:15561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_d2bff7ccd8c25c97).
 
@@ -540,13 +540,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15657)
+- [`db.flash\fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15656)
 
   Convert the KV object to blob object
 
   **Result:** new blob object
 
-  **Call shape [`fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15657):**
+  **Call shape [`fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15656):**
 
   ```lm2
   db.flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
@@ -554,7 +554,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_kvdb.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-743)
 
-  Source: [fdb_kvdb.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-735) · [flashdb.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-55) · [LMX adapter: db.lm2:15648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15648)
+  Source: [fdb_kvdb.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-735) · [flashdb.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-55) · [LMX adapter: db.lm2:15647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15647)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_c205c0f8b5997740).
 
@@ -562,13 +562,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L15551)
+- [`db.flash\fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L15550)
 
   The database inergrity check
 
   **Result:** result, FDB_NO_ERR: check OK
 
-  **Call shape [`fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L15551):**
+  **Call shape [`fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L15550):**
 
   ```lm2
   db.flash\flashdb\fdb_kvdb_check(input_db)
@@ -576,7 +576,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_kvdb.c:2003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-2003)
 
-  Source: [fdb_kvdb.c:1996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1996) · [flashdb.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-37) · [LMX adapter: db.lm2:15537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15537)
+  Source: [fdb_kvdb.c:1996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1996) · [flashdb.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-37) · [LMX adapter: db.lm2:15536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_779431ee1686438b).
 
@@ -584,11 +584,11 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L15806)
+- [`db.flash\fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L15805)
 
   This function will get or set some options of the database
 
-  **Call shape [`fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L15806):**
+  **Call shape [`fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L15805):**
 
   ```lm2
   db.flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
@@ -596,7 +596,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_kvdb.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1743)
 
-  Source: [fdb_kvdb.c:1736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1736) · [flashdb.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-36) · [LMX adapter: db.lm2:15797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15797)
+  Source: [fdb_kvdb.c:1736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1736) · [flashdb.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-36) · [LMX adapter: db.lm2:15796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15796)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_a5f7f34f4267829a).
 
@@ -604,13 +604,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15558)
+- [`db.flash\fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15557)
 
   The KV database initialization.
 
   **Result:** result
 
-  **Call shape [`fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15558):**
+  **Call shape [`fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15557):**
 
   ```lm2
   db.flash\flashdb\fdb_kvdb_deinit(input_db)
@@ -618,7 +618,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_kvdb.c:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1906)
 
-  Source: [fdb_kvdb.c:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1899) · [flashdb.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-38) · [LMX adapter: db.lm2:15537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15537)
+  Source: [fdb_kvdb.c:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1899) · [flashdb.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-38) · [LMX adapter: db.lm2:15536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_6806010c766cf349).
 
@@ -626,13 +626,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L15718)
+- [`db.flash\fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L15717)
 
   FlashDB database API
 
   **Result:** result
 
-  **Call shape [`fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L15718):**
+  **Call shape [`fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L15717):**
 
   ```lm2
   db.flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
@@ -647,7 +647,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_kvdb.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1811)
 
-  Source: [fdb_kvdb.c:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1800) · [flashdb.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-33) · [LMX adapter: db.lm2:15704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15704)
+  Source: [fdb_kvdb.c:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1800) · [flashdb.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-33) · [LMX adapter: db.lm2:15703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15703)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_8a77e48d180e5fbd).
 
@@ -655,11 +655,11 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L15944)
+- [`db.flash\fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L15943)
 
   This function will get or set some options of the database
 
-  **Call shape [`fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L15944):**
+  **Call shape [`fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L15943):**
 
   ```lm2
   db.flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
@@ -667,7 +667,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_tsdb.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-940)
 
-  Source: [fdb_tsdb.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-933) · [flashdb.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-41) · [LMX adapter: db.lm2:15935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15935)
+  Source: [fdb_tsdb.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-933) · [flashdb.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-41) · [LMX adapter: db.lm2:15934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_53d690312f4cd225).
 
@@ -675,13 +675,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15579)
+- [`db.flash\fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15578)
 
   The time series database deinitialization.
 
   **Result:** result
 
-  **Call shape [`fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15579):**
+  **Call shape [`fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15578):**
 
   ```lm2
   db.flash\flashdb\fdb_tsdb_deinit(input_db)
@@ -689,7 +689,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_tsdb.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1114)
 
-  Source: [fdb_tsdb.c:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1107) · [flashdb.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-42) · [LMX adapter: db.lm2:15572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15572)
+  Source: [fdb_tsdb.c:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1107) · [flashdb.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-42) · [LMX adapter: db.lm2:15571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15571)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_f2202867f1de65bf).
 
@@ -697,13 +697,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L15827)
+- [`db.flash\fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L15826)
 
   The time series database initialization.
 
   **Result:** result
 
-  **Call shape [`fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L15827):**
+  **Call shape [`fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L15826):**
 
   ```lm2
   db.flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time input_max_len input_user_data)
@@ -711,7 +711,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_tsdb.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1020)
 
-  Source: [fdb_tsdb.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1008) · [flashdb.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-39) · [LMX adapter: db.lm2:15811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15811)
+  Source: [fdb_tsdb.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-1008) · [flashdb.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-39) · [LMX adapter: db.lm2:15810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15810)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_ca803d6e3eef0857).
 
@@ -719,13 +719,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L15841)
+- [`db.flash\fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L15840)
 
   Time series log API like a TSDB
 
   **Result:** result
 
-  **Call shape [`fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L15841):**
+  **Call shape [`fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L15840):**
 
   ```lm2
   db.flash\flashdb\fdb_tsl_append(input_db input_blob)
@@ -740,7 +740,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_tsdb.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-509)
 
-  Source: [fdb_tsdb.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-501) · [flashdb.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-61) · [LMX adapter: db.lm2:15832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15832)
+  Source: [fdb_tsdb.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-501) · [flashdb.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-61) · [LMX adapter: db.lm2:15831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_623cac68d2242bb3).
 
@@ -748,13 +748,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L15858)
+- [`db.flash\fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L15857)
 
   Append a new log to TSDB with specific timestamp.
 
   **Result:** result
 
-  **Call shape [`fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L15858):**
+  **Call shape [`fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L15857):**
 
   ```lm2
   db.flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
@@ -762,7 +762,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_tsdb.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-533)
 
-  Source: [fdb_tsdb.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-525) · [flashdb.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-63) · [LMX adapter: db.lm2:15846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15846)
+  Source: [fdb_tsdb.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-525) · [flashdb.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-63) · [LMX adapter: db.lm2:15845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15845)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_6bd71d10c64285be).
 
@@ -770,11 +770,11 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L15600)
+- [`db.flash\fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L15599)
 
   Clean all the data in the TSDB.
 
-  **Call shape [`fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L15600):**
+  **Call shape [`fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L15599):**
 
   ```lm2
   db.flash\flashdb\fdb_tsl_clean(input_db)
@@ -789,7 +789,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_tsdb.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-926)
 
-  Source: [fdb_tsdb.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-919) · [flashdb.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-70) · [LMX adapter: db.lm2:15595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15595)
+  Source: [fdb_tsdb.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-919) · [flashdb.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-70) · [LMX adapter: db.lm2:15594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_ab0d367b26e8894d).
 
@@ -797,13 +797,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L15591)
+- [`db.flash\fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L15590)
 
   Get the maximum number of blobs that a TSL can hold, assuming all blobs are max_len (or FDB_TSDB_FIXED_BLOB_SIZE if defined).
 
   **Result:** the database capacity
 
-  **Call shape [`fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L15591):**
+  **Call shape [`fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L15590):**
 
   ```lm2
   db.flash\flashdb\fdb_tsl_max_blob_count(input_db)
@@ -823,7 +823,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_tsdb.c:814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-814)
 
-  Source: [fdb_tsdb.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-807) · [flashdb.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-68) · [LMX adapter: db.lm2:15583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15583)
+  Source: [fdb_tsdb.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-807) · [flashdb.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-68) · [LMX adapter: db.lm2:15582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_f546146fef060058).
 
@@ -831,11 +831,11 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L15892)
+- [`db.flash\fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L15891)
 
   Query some TSL's count by timestamp and status.
 
-  **Call shape [`fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L15892):**
+  **Call shape [`fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L15891):**
 
   ```lm2
   db.flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
@@ -843,7 +843,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_tsdb.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-790)
 
-  Source: [fdb_tsdb.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-782) · [flashdb.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-67) · [LMX adapter: db.lm2:15881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15881)
+  Source: [fdb_tsdb.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-782) · [flashdb.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-67) · [LMX adapter: db.lm2:15880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15880)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_bd98824c7c76f034).
 
@@ -851,13 +851,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
-- [`db.flash\fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15958)
+- [`db.flash\fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15957)
 
   Convert the TSL object to blob object
 
   **Result:** new blob object
 
-  **Call shape [`fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15958):**
+  **Call shape [`fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15957):**
 
   ```lm2
   db.flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
@@ -865,7 +865,7 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   **C implementation:** [fdb_tsdb.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-857)
 
-  Source: [fdb_tsdb.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-849) · [flashdb.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-71) · [LMX adapter: db.lm2:15949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15949)
+  Source: [fdb_tsdb.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-849) · [flashdb.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-71) · [LMX adapter: db.lm2:15948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15948)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_b78d80e43a83c1f6).
 

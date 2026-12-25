@@ -52,15 +52,15 @@ JSMN_API void jsmn_init ( jsmn_parser * parser )
 
 **Native result:** `void`.
 
-**Call shape [`jsmn_init`](../document.lm2#L65400):**
+**Call shape [`jsmn_init`](../document.lm2#L65399):**
 
 ```lm2
 document.json\jsmn\jsmn_init(input_parser)
 ```
 
-**Implementation in header:** [jsmn.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-456) · [LMX adapter: document.lm2:65395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65395)
+**Implementation in header:** [jsmn.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-456) · [LMX adapter: document.lm2:65394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65394)
 
-Source: [jsmn.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-89) · [LMX adapter: document.lm2:65395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65395) · [jsmn.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-92) · [LMX adapter: document.lm2:65395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65395)
+Source: [jsmn.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-89) · [LMX adapter: document.lm2:65394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65394) · [jsmn.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-92) · [LMX adapter: document.lm2:65394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65394)
 
 [Explore: How JSON represents nested data as readable text](../../../../html/read.html?doc=html/reading/json.en.md&lang=en)
 
@@ -88,15 +88,15 @@ JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t 
 
 **Native result:** `int`.
 
-**Call shape [`jsmn_parse`](../document.lm2#L65390):**
+**Call shape [`jsmn_parse`](../document.lm2#L65389):**
 
 ```lm2
 document.json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
 ```
 
-**Implementation in header:** [jsmn.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-265) · [LMX adapter: document.lm2:65376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65376)
+**Implementation in header:** [jsmn.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-265) · [LMX adapter: document.lm2:65375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65375)
 
-Source: [jsmn.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-94) · [LMX adapter: document.lm2:65376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65376) · [jsmn.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-99) · [LMX adapter: document.lm2:65376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65376)
+Source: [jsmn.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-94) · [LMX adapter: document.lm2:65375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65375) · [jsmn.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-99) · [LMX adapter: document.lm2:65375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65375)
 
 [Explore: How text patterns and parsers recognise structure](../../../../html/read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
@@ -116,15 +116,15 @@ JsmnIncremental:
         inputBytes :[]char "{\"ok\":true,\"n\":7}\0"
         const: input :@char @inputBytes[0]
         parser :document.json\jsmn\jsmn_parser
-        tokens :@document.json\jsmn\jsmntok_t Standard\malloc(8 * sizeof(document.json\jsmn\jsmntok_t))
-        Standard\assert(tokens != 0)
+        tokens :@document.json\jsmn\jsmntok_t standard.malloc(8 * sizeof(document.json\jsmn\jsmntok_t))
+        standard.assert(tokens != 0)
         document.json\jsmn_init(@parser)
-        Standard\assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative.JSMN_ERROR_PART())
-        count :int document.json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
-        Standard\assert(count = 5)
-        Standard\free(tokens)
-        Standard\assert(count = 5)
-        Standard\puts("incomplete -> complete: 5 tokens")
+        standard.assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = jsmn.JSMN_ERROR_PART())
+        count :int document.json\jsmn_parse(@parser, input, standard.strlen(input), tokens, 8)
+        standard.assert(count = 5)
+        standard.free(tokens)
+        standard.assert(count = 5)
+        standard.puts("incomplete -> complete: 5 tokens")
         return: 0
 ```
 

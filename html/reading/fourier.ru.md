@@ -1543,8 +1543,8 @@ input содержит [1,0,−1,0,1,0,−1,0]. Для real FFT заранее �
 math.transform\kissfft\kiss_fftr_cfg:
     forward := math.transform\kiss_fftr_alloc(8 0 0 0)
     inverse := math.transform\kiss_fftr_alloc(8 1 0 0)
-Standard\assert(forward != 0)
-Standard\assert(inverse != 0)
+standard.assert(forward != 0)
+standard.assert(inverse != 0)
 math.transform\kiss_fftr(forward @input[0] @spectrum[0])
 ```
 
@@ -1585,7 +1585,7 @@ inverse — готовый plan, а spectrum получен из восьми и
 math.transform\kiss_fftri(inverse @spectrum[0] @restored[0])
 i :int 0
 while: i < 8
-    Standard\assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+    standard.assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
     i := i + 1
 ```
 
@@ -1613,9 +1613,9 @@ input содержит [1,2,3,4,5,6,7,8]. Output располагает памя
 
 ```lmx
 wave :math.transform\wavelib\wave_object math.transform\wave_init("haar")
-Standard\assert(wave != 0)
+standard.assert(wave != 0)
 transform :math.transform\wavelib\wt_object math.transform\wt_init(wave "dwt" 8 1)
-Standard\assert(transform != 0)
+standard.assert(transform != 0)
 math.transform\dwt(transform @input[0])
 math.transform\idwt(transform @output[0])
 ```

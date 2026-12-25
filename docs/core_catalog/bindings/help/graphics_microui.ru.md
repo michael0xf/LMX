@@ -52,7 +52,7 @@ void mu_begin ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_begin`](../ui.lm2#L641):**
+**Форма вызова [`mu_begin`](../ui.lm2#L640):**
 
 ```lm2
 ui.microui\mu_begin(input_ctx)
@@ -60,7 +60,7 @@ ui.microui\mu_begin(input_ctx)
 
 **Реализация C:** [microui.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-138)
 
-Источник: [microui.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-221) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-221) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -82,7 +82,7 @@ void mu_begin_panel_ex ( mu_Context * ctx , const char * name , int opt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_begin_panel_ex`](../ui.lm2#L131):**
+**Форма вызова [`mu_begin_panel_ex`](../ui.lm2#L130):**
 
 ```lm2
 ui.microui\mu_begin_panel_ex(input_ctx input_name input_opt)
@@ -90,7 +90,7 @@ ui.microui\mu_begin_panel_ex(input_ctx input_name input_opt)
 
 **Реализация C:** [microui.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1191)
 
-Источник: [microui.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-293) · [LMX adapter: ui.lm2:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-123) · [microui.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-293) · [LMX adapter: ui.lm2:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-123)
+Источник: [microui.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-293) · [LMX adapter: ui.lm2:122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-122) · [microui.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-293) · [LMX adapter: ui.lm2:122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-122)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -113,7 +113,7 @@ int mu_begin_popup ( mu_Context * ctx , const char * name )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_begin_popup`](../ui.lm2#L55):**
+**Форма вызова [`mu_begin_popup`](../ui.lm2#L54):**
 
 ```lm2
 ui.microui\mu_begin_popup(input_ctx input_name)
@@ -121,7 +121,7 @@ ui.microui\mu_begin_popup(input_ctx input_name)
 
 **Реализация C:** [microui.c:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1179)
 
-Источник: [microui.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-291) · [LMX adapter: ui.lm2:48](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-48) · [microui.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-291) · [LMX adapter: ui.lm2:48](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-48)
+Источник: [microui.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-291) · [LMX adapter: ui.lm2:47](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-47) · [microui.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-291) · [LMX adapter: ui.lm2:47](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-47)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -145,7 +145,7 @@ int mu_begin_treenode_ex ( mu_Context * ctx , const char * label , int opt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_begin_treenode_ex`](../ui.lm2#L112):**
+**Форма вызова [`mu_begin_treenode_ex`](../ui.lm2#L111):**
 
 ```lm2
 ui.microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
@@ -153,7 +153,7 @@ ui.microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
 
 **Реализация C:** [microui.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-972)
 
-Источник: [microui.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-286) · [LMX adapter: ui.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-103) · [microui.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-286) · [LMX adapter: ui.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-103)
+Источник: [microui.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-286) · [LMX adapter: ui.lm2:102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-102) · [microui.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-286) · [LMX adapter: ui.lm2:102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-102)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -178,7 +178,7 @@ int mu_begin_window_ex ( mu_Context * ctx , const char * title , mu_Rect rect , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_begin_window_ex`](../ui.lm2#L162):**
+**Форма вызова [`mu_begin_window_ex`](../ui.lm2#L161):**
 
 ```lm2
 ui.microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
@@ -186,7 +186,7 @@ ui.microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
 
 **Реализация C:** [microui.c:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1083)
 
-Источник: [microui.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-288) · [LMX adapter: ui.lm2:151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-151) · [microui.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-288) · [LMX adapter: ui.lm2:151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-151)
+Источник: [microui.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-288) · [LMX adapter: ui.lm2:150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-150) · [microui.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-288) · [LMX adapter: ui.lm2:150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-150)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -207,7 +207,7 @@ void mu_bring_to_front ( mu_Context * ctx , mu_Container * cnt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_bring_to_front`](../ui.lm2#L520):**
+**Форма вызова [`mu_bring_to_front`](../ui.lm2#L519):**
 
 ```lm2
 ui.microui\mu_bring_to_front(input_ctx input_cnt)
@@ -215,7 +215,7 @@ ui.microui\mu_bring_to_front(input_ctx input_cnt)
 
 **Реализация C:** [microui.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-337)
 
-Источник: [microui.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-233) · [LMX adapter: ui.lm2:514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-514) · [microui.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-233) · [LMX adapter: ui.lm2:514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-514)
+Источник: [microui.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-233) · [LMX adapter: ui.lm2:513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-513) · [microui.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-233) · [LMX adapter: ui.lm2:513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-513)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -240,7 +240,7 @@ int mu_button_ex ( mu_Context * ctx , const char * label , int icon , int opt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_button_ex`](../ui.lm2#L146):**
+**Форма вызова [`mu_button_ex`](../ui.lm2#L145):**
 
 ```lm2
 ui.microui\mu_button_ex(input_ctx input_label input_icon input_opt)
@@ -248,7 +248,7 @@ ui.microui\mu_button_ex(input_ctx input_label input_icon input_opt)
 
 **Реализация C:** [microui.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-732)
 
-Источник: [microui.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-279) · [LMX adapter: ui.lm2:136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-136) · [microui.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-279) · [LMX adapter: ui.lm2:136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-136)
+Источник: [microui.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-279) · [LMX adapter: ui.lm2:135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-135) · [microui.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-279) · [LMX adapter: ui.lm2:135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-135)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -271,7 +271,7 @@ int mu_check_clip ( mu_Context * ctx , mu_Rect r )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_check_clip`](../ui.lm2#L414):**
+**Форма вызова [`mu_check_clip`](../ui.lm2#L413):**
 
 ```lm2
 ui.microui\mu_check_clip(input_ctx input_r)
@@ -279,7 +279,7 @@ ui.microui\mu_check_clip(input_ctx input_r)
 
 **Реализация C:** [microui.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-266)
 
-Источник: [microui.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-230) · [LMX adapter: ui.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-407) · [microui.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-230) · [LMX adapter: ui.lm2:407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-407)
+Источник: [microui.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-230) · [LMX adapter: ui.lm2:406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-406) · [microui.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-230) · [LMX adapter: ui.lm2:406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-406)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -303,7 +303,7 @@ int mu_checkbox ( mu_Context * ctx , const char * label , int * state )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_checkbox`](../ui.lm2#L192):**
+**Форма вызова [`mu_checkbox`](../ui.lm2#L191):**
 
 ```lm2
 ui.microui\mu_checkbox(input_ctx input_label input_state)
@@ -311,7 +311,7 @@ ui.microui\mu_checkbox(input_ctx input_label input_state)
 
 **Реализация C:** [microui.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-750)
 
-Источник: [microui.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-280) · [LMX adapter: ui.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-183) · [microui.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-280) · [LMX adapter: ui.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-183)
+Источник: [microui.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-280) · [LMX adapter: ui.lm2:182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-182) · [microui.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-280) · [LMX adapter: ui.lm2:182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-182)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -336,7 +336,7 @@ mu_Color mu_color ( int r , int g , int b , int a )
 
 **Нативный результат:** `mu_Color`.
 
-**Форма вызова [`mu_color`](../ui.lm2#L21):**
+**Форма вызова [`mu_color`](../ui.lm2#L20):**
 
 ```lm2
 ui.microui\mu_color(input_r input_g input_b input_a)
@@ -344,7 +344,7 @@ ui.microui\mu_color(input_r input_g input_b input_a)
 
 **Реализация C:** [microui.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-90)
 
-Источник: [microui.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-218) · [LMX adapter: ui.lm2:13](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13) · [microui.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-218) · [LMX adapter: ui.lm2:13](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13)
+Источник: [microui.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-218) · [LMX adapter: ui.lm2:12](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12) · [microui.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-218) · [LMX adapter: ui.lm2:12](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -366,7 +366,7 @@ void mu_draw_box ( mu_Context * ctx , mu_Rect rect , mu_Color color )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_draw_box`](../ui.lm2#L467):**
+**Форма вызова [`mu_draw_box`](../ui.lm2#L466):**
 
 ```lm2
 ui.microui\mu_draw_box(input_ctx input_rect input_color)
@@ -374,7 +374,7 @@ ui.microui\mu_draw_box(input_ctx input_rect input_color)
 
 **Реализация C:** [microui.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-477)
 
-Источник: [microui.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-251) · [LMX adapter: ui.lm2:459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-459) · [microui.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-251) · [LMX adapter: ui.lm2:459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-459)
+Источник: [microui.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-251) · [LMX adapter: ui.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-458) · [microui.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-251) · [LMX adapter: ui.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-458)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -398,7 +398,7 @@ void mu_draw_control_frame ( mu_Context * ctx , mu_Id id , mu_Rect rect , int co
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_draw_control_frame`](../ui.lm2#L402):**
+**Форма вызова [`mu_draw_control_frame`](../ui.lm2#L401):**
 
 ```lm2
 ui.microui\mu_draw_control_frame(input_ctx input_id input_rect input_colorid input_opt)
@@ -406,7 +406,7 @@ ui.microui\mu_draw_control_frame(input_ctx input_id input_rect input_colorid inp
 
 **Реализация C:** [microui.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-643)
 
-Источник: [microui.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-263) · [LMX adapter: ui.lm2:391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-391) · [microui.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-263) · [LMX adapter: ui.lm2:391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-391)
+Источник: [microui.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-263) · [LMX adapter: ui.lm2:390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-390) · [microui.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-263) · [LMX adapter: ui.lm2:390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-390)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -430,7 +430,7 @@ void mu_draw_control_text ( mu_Context * ctx , const char * str , mu_Rect rect ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_draw_control_text`](../ui.lm2#L178):**
+**Форма вызова [`mu_draw_control_text`](../ui.lm2#L177):**
 
 ```lm2
 ui.microui\mu_draw_control_text(input_ctx input_str input_rect input_colorid input_opt)
@@ -438,7 +438,7 @@ ui.microui\mu_draw_control_text(input_ctx input_str input_rect input_colorid inp
 
 **Реализация C:** [microui.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-652)
 
-Источник: [microui.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-264) · [LMX adapter: ui.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-167) · [microui.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-264) · [LMX adapter: ui.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-167)
+Источник: [microui.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-264) · [LMX adapter: ui.lm2:166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-166) · [microui.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-264) · [LMX adapter: ui.lm2:166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-166)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -461,7 +461,7 @@ void mu_draw_icon ( mu_Context * ctx , int id , mu_Rect rect , mu_Color color )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_draw_icon`](../ui.lm2#L341):**
+**Форма вызова [`mu_draw_icon`](../ui.lm2#L340):**
 
 ```lm2
 ui.microui\mu_draw_icon(input_ctx input_id input_rect input_color)
@@ -469,7 +469,7 @@ ui.microui\mu_draw_icon(input_ctx input_id input_rect input_color)
 
 **Реализация C:** [microui.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-507)
 
-Источник: [microui.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-253) · [LMX adapter: ui.lm2:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-331) · [microui.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-253) · [LMX adapter: ui.lm2:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-331)
+Источник: [microui.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-253) · [LMX adapter: ui.lm2:330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-330) · [microui.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-253) · [LMX adapter: ui.lm2:330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-330)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -491,7 +491,7 @@ void mu_draw_rect ( mu_Context * ctx , mu_Rect rect , mu_Color color )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_draw_rect`](../ui.lm2#L474):**
+**Форма вызова [`mu_draw_rect`](../ui.lm2#L473):**
 
 ```lm2
 ui.microui\mu_draw_rect(input_ctx input_rect input_color)
@@ -499,7 +499,7 @@ ui.microui\mu_draw_rect(input_ctx input_rect input_color)
 
 **Реализация C:** [microui.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-466)
 
-Источник: [microui.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-250) · [LMX adapter: ui.lm2:459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-459) · [microui.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-250) · [LMX adapter: ui.lm2:459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-459)
+Источник: [microui.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-250) · [LMX adapter: ui.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-458) · [microui.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-250) · [LMX adapter: ui.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-458)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -524,7 +524,7 @@ void mu_draw_text ( mu_Context * ctx , mu_Font font , const char * str , int len
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_draw_text`](../ui.lm2#L360):**
+**Форма вызова [`mu_draw_text`](../ui.lm2#L359):**
 
 ```lm2
 ui.microui\mu_draw_text(input_ctx input_font input_str input_len input_pos input_color)
@@ -532,7 +532,7 @@ ui.microui\mu_draw_text(input_ctx input_font input_str input_len input_pos input
 
 **Реализация C:** [microui.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-485)
 
-Источник: [microui.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-252) · [LMX adapter: ui.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-346) · [microui.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-252) · [LMX adapter: ui.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-346)
+Источник: [microui.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-252) · [LMX adapter: ui.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-345) · [microui.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-252) · [LMX adapter: ui.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-345)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -552,7 +552,7 @@ void mu_end ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_end`](../ui.lm2#L646):**
+**Форма вызова [`mu_end`](../ui.lm2#L645):**
 
 ```lm2
 ui.microui\mu_end(input_ctx)
@@ -560,7 +560,7 @@ ui.microui\mu_end(input_ctx)
 
 **Реализация C:** [microui.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-156)
 
-Источник: [microui.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-222) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-222) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -580,7 +580,7 @@ void mu_end_panel ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_end_panel`](../ui.lm2#L651):**
+**Форма вызова [`mu_end_panel`](../ui.lm2#L650):**
 
 ```lm2
 ui.microui\mu_end_panel(input_ctx)
@@ -588,7 +588,7 @@ ui.microui\mu_end_panel(input_ctx)
 
 **Реализация C:** [microui.c:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1205)
 
-Источник: [microui.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-294) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-294) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -608,7 +608,7 @@ void mu_end_popup ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_end_popup`](../ui.lm2#L656):**
+**Форма вызова [`mu_end_popup`](../ui.lm2#L655):**
 
 ```lm2
 ui.microui\mu_end_popup(input_ctx)
@@ -616,7 +616,7 @@ ui.microui\mu_end_popup(input_ctx)
 
 **Реализация C:** [microui.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1186)
 
-Источник: [microui.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-292) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-292) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -636,7 +636,7 @@ void mu_end_treenode ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_end_treenode`](../ui.lm2#L661):**
+**Форма вызова [`mu_end_treenode`](../ui.lm2#L660):**
 
 ```lm2
 ui.microui\mu_end_treenode(input_ctx)
@@ -644,7 +644,7 @@ ui.microui\mu_end_treenode(input_ctx)
 
 **Реализация C:** [microui.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-982)
 
-Источник: [microui.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-287) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-287) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -664,7 +664,7 @@ void mu_end_window ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_end_window`](../ui.lm2#L666):**
+**Форма вызова [`mu_end_window`](../ui.lm2#L665):**
 
 ```lm2
 ui.microui\mu_end_window(input_ctx)
@@ -672,7 +672,7 @@ ui.microui\mu_end_window(input_ctx)
 
 **Реализация C:** [microui.c:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1162)
 
-Источник: [microui.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-289) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-289) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -694,7 +694,7 @@ mu_Rect mu_get_clip_rect ( mu_Context * ctx )
 
 **Нативный результат:** `mu_Rect`.
 
-**Форма вызова [`mu_get_clip_rect`](../ui.lm2#L619):**
+**Форма вызова [`mu_get_clip_rect`](../ui.lm2#L618):**
 
 ```lm2
 ui.microui\mu_get_clip_rect(input_ctx)
@@ -717,7 +717,7 @@ ReadMuGetClipRect:
 
 **Реализация C:** [microui.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-260)
 
-Источник: [microui.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-229) · [LMX adapter: ui.lm2:614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-614)
+Источник: [microui.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-229) · [LMX adapter: ui.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-613)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -740,7 +740,7 @@ mu_Container * mu_get_container ( mu_Context * ctx , const char * name )
 
 **Нативный результат:** `mu_Container *`.
 
-**Форма вызова [`mu_get_container`](../ui.lm2#L66):**
+**Форма вызова [`mu_get_container`](../ui.lm2#L65):**
 
 ```lm2
 ui.microui\mu_get_container(input_ctx input_name)
@@ -748,7 +748,7 @@ ui.microui\mu_get_container(input_ctx input_name)
 
 **Реализация C:** [microui.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-331)
 
-Источник: [microui.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-232) · [LMX adapter: ui.lm2:59](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-59) · [microui.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-232) · [LMX adapter: ui.lm2:59](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-59)
+Источник: [microui.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-232) · [LMX adapter: ui.lm2:58](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-58) · [microui.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-232) · [LMX adapter: ui.lm2:58](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-58)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -770,7 +770,7 @@ mu_Container * mu_get_current_container ( mu_Context * ctx )
 
 **Нативный результат:** `mu_Container *`.
 
-**Форма вызова [`mu_get_current_container`](../ui.lm2#L633):**
+**Форма вызова [`mu_get_current_container`](../ui.lm2#L632):**
 
 ```lm2
 ui.microui\mu_get_current_container(input_ctx)
@@ -778,7 +778,7 @@ ui.microui\mu_get_current_container(input_ctx)
 
 **Реализация C:** [microui.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-304)
 
-Источник: [microui.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-231) · [LMX adapter: ui.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-628)
+Источник: [microui.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-231) · [LMX adapter: ui.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-627)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -802,7 +802,7 @@ mu_Id mu_get_id ( mu_Context * ctx , const void * data , int size )
 
 **Нативный результат:** `mu_Id`.
 
-**Форма вызова [`mu_get_id`](../ui.lm2#L206):**
+**Форма вызова [`mu_get_id`](../ui.lm2#L205):**
 
 ```lm2
 ui.microui\mu_get_id(input_ctx input_data input_size)
@@ -810,7 +810,7 @@ ui.microui\mu_get_id(input_ctx input_data input_size)
 
 **Реализация C:** [microui.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-230)
 
-Источник: [microui.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-224) · [LMX adapter: ui.lm2:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-197) · [microui.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-224) · [LMX adapter: ui.lm2:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-197)
+Источник: [microui.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-224) · [LMX adapter: ui.lm2:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-196) · [microui.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-224) · [LMX adapter: ui.lm2:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-196)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -834,7 +834,7 @@ int mu_header_ex ( mu_Context * ctx , const char * label , int opt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_header_ex`](../ui.lm2#L119):**
+**Форма вызова [`mu_header_ex`](../ui.lm2#L118):**
 
 ```lm2
 ui.microui\mu_header_ex(input_ctx input_label input_opt)
@@ -842,7 +842,7 @@ ui.microui\mu_header_ex(input_ctx input_label input_opt)
 
 **Реализация C:** [microui.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-967)
 
-Источник: [microui.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-285) · [LMX adapter: ui.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-103) · [microui.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-285) · [LMX adapter: ui.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-103)
+Источник: [microui.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-285) · [LMX adapter: ui.lm2:102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-102) · [microui.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-285) · [LMX adapter: ui.lm2:102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-102)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -862,7 +862,7 @@ void mu_init ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_init`](../ui.lm2#L671):**
+**Форма вызова [`mu_init`](../ui.lm2#L670):**
 
 ```lm2
 ui.microui\mu_init(input_ctx)
@@ -870,7 +870,7 @@ ui.microui\mu_init(input_ctx)
 
 **Реализация C:** [microui.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-130)
 
-Источник: [microui.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-220) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-220) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -891,13 +891,13 @@ MoreSystemsMicrouiInput:
         ui.microui\mu_init(@context)
         ui.microui\mu_input_text(@context "hel")
         ui.microui\mu_input_text(@context "lo")
-        ui.microui\mu_input_keydown(@context MicrouiNative.MU_KEY_SHIFT())
-        ui.microui\mu_input_keydown(@context MicrouiNative.MU_KEY_CTRL())
-        ui.microui\mu_input_keyup(@context MicrouiNative.MU_KEY_SHIFT())
-        Standard\assert(Standard\strcmp(context\input_text "hello") = 0)
-        Standard\assert(context\key_down = MicrouiNative.MU_KEY_CTRL())
-        Standard\assert(context\key_pressed = (MicrouiNative.MU_KEY_SHIFT() | MicrouiNative.MU_KEY_CTRL()))
-        Standard\puts("MicroUI: hello; Ctrl held; Shift released")
+        ui.microui\mu_input_keydown(@context graphics_microui.MU_KEY_SHIFT())
+        ui.microui\mu_input_keydown(@context graphics_microui.MU_KEY_CTRL())
+        ui.microui\mu_input_keyup(@context graphics_microui.MU_KEY_SHIFT())
+        standard.assert(standard.strcmp(context\input_text "hello") = 0)
+        standard.assert(context\key_down = graphics_microui.MU_KEY_CTRL())
+        standard.assert(context\key_pressed = (graphics_microui.MU_KEY_SHIFT() | graphics_microui.MU_KEY_CTRL()))
+        standard.puts("MicroUI: hello; Ctrl held; Shift released")
         return: 0
 ```
 
@@ -922,7 +922,7 @@ void mu_input_keydown ( mu_Context * ctx , int key )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_input_keydown`](../ui.lm2#L239):**
+**Форма вызова [`mu_input_keydown`](../ui.lm2#L238):**
 
 ```lm2
 ui.microui\mu_input_keydown(input_ctx input_key)
@@ -930,7 +930,7 @@ ui.microui\mu_input_keydown(input_ctx input_key)
 
 **Реализация C:** [microui.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-404)
 
-Источник: [microui.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-243) · [LMX adapter: ui.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-233) · [microui.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-243) · [LMX adapter: ui.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-233)
+Источник: [microui.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-243) · [LMX adapter: ui.lm2:232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-232) · [microui.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-243) · [LMX adapter: ui.lm2:232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-232)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -951,7 +951,7 @@ void mu_input_keyup ( mu_Context * ctx , int key )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_input_keyup`](../ui.lm2#L245):**
+**Форма вызова [`mu_input_keyup`](../ui.lm2#L244):**
 
 ```lm2
 ui.microui\mu_input_keyup(input_ctx input_key)
@@ -959,7 +959,7 @@ ui.microui\mu_input_keyup(input_ctx input_key)
 
 **Реализация C:** [microui.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-410)
 
-Источник: [microui.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-244) · [LMX adapter: ui.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-233) · [microui.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-244) · [LMX adapter: ui.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-233)
+Источник: [microui.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-244) · [LMX adapter: ui.lm2:232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-232) · [microui.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-244) · [LMX adapter: ui.lm2:232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-232)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -982,7 +982,7 @@ void mu_input_mousedown ( mu_Context * ctx , int x , int y , int btn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_input_mousedown`](../ui.lm2#L318):**
+**Форма вызова [`mu_input_mousedown`](../ui.lm2#L317):**
 
 ```lm2
 ui.microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
@@ -990,7 +990,7 @@ ui.microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
 
 **Реализация C:** [microui.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-385)
 
-Источник: [microui.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-240) · [LMX adapter: ui.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-310) · [microui.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-240) · [LMX adapter: ui.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-310)
+Источник: [microui.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-240) · [LMX adapter: ui.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-309) · [microui.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-240) · [LMX adapter: ui.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-309)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1014,7 +1014,7 @@ void mu_input_mousemove ( mu_Context * ctx , int x , int y )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_input_mousemove`](../ui.lm2#L298):**
+**Форма вызова [`mu_input_mousemove`](../ui.lm2#L297):**
 
 ```lm2
 ui.microui\mu_input_mousemove(input_ctx input_x input_y)
@@ -1022,7 +1022,7 @@ ui.microui\mu_input_mousemove(input_ctx input_x input_y)
 
 **Реализация C:** [microui.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-380)
 
-Источник: [microui.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-376) · [microui.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-239) · [LMX adapter: ui.lm2:289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-289) · [microui.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-239) · [LMX adapter: ui.lm2:289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-289)
+Источник: [microui.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-376) · [microui.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-239) · [LMX adapter: ui.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-288) · [microui.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-239) · [LMX adapter: ui.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-288)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1045,7 +1045,7 @@ void mu_input_mouseup ( mu_Context * ctx , int x , int y , int btn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_input_mouseup`](../ui.lm2#L326):**
+**Форма вызова [`mu_input_mouseup`](../ui.lm2#L325):**
 
 ```lm2
 ui.microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
@@ -1053,7 +1053,7 @@ ui.microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
 
 **Реализация C:** [microui.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-392)
 
-Источник: [microui.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-241) · [LMX adapter: ui.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-310) · [microui.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-241) · [LMX adapter: ui.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-310)
+Источник: [microui.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-241) · [LMX adapter: ui.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-309) · [microui.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-241) · [LMX adapter: ui.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-309)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1075,7 +1075,7 @@ void mu_input_scroll ( mu_Context * ctx , int x , int y )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_input_scroll`](../ui.lm2#L305):**
+**Форма вызова [`mu_input_scroll`](../ui.lm2#L304):**
 
 ```lm2
 ui.microui\mu_input_scroll(input_ctx input_x input_y)
@@ -1083,7 +1083,7 @@ ui.microui\mu_input_scroll(input_ctx input_x input_y)
 
 **Реализация C:** [microui.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-398)
 
-Источник: [microui.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-242) · [LMX adapter: ui.lm2:289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-289) · [microui.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-242) · [LMX adapter: ui.lm2:289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-289)
+Источник: [microui.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-242) · [LMX adapter: ui.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-288) · [microui.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-242) · [LMX adapter: ui.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-288)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1104,7 +1104,7 @@ void mu_input_text ( mu_Context * ctx , const char * text )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_input_text`](../ui.lm2#L86):**
+**Форма вызова [`mu_input_text`](../ui.lm2#L85):**
 
 ```lm2
 ui.microui\mu_input_text(input_ctx input_text)
@@ -1112,7 +1112,7 @@ ui.microui\mu_input_text(input_ctx input_text)
 
 **Реализация C:** [microui.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-415)
 
-Источник: [microui.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-245) · [LMX adapter: ui.lm2:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-80)
+Источник: [microui.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-245) · [LMX adapter: ui.lm2:79](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-79)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1133,7 +1133,7 @@ void mu_label ( mu_Context * ctx , const char * text )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_label`](../ui.lm2#L92):**
+**Форма вызова [`mu_label`](../ui.lm2#L91):**
 
 ```lm2
 ui.microui\mu_label(input_ctx input_text)
@@ -1141,7 +1141,7 @@ ui.microui\mu_label(input_ctx input_text)
 
 **Реализация C:** [microui.c:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-727)
 
-Источник: [microui.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-278) · [LMX adapter: ui.lm2:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-80)
+Источник: [microui.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-278) · [LMX adapter: ui.lm2:79](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-79)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1161,7 +1161,7 @@ void mu_layout_begin_column ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_layout_begin_column`](../ui.lm2#L676):**
+**Форма вызова [`mu_layout_begin_column`](../ui.lm2#L675):**
 
 ```lm2
 ui.microui\mu_layout_begin_column(input_ctx)
@@ -1169,7 +1169,7 @@ ui.microui\mu_layout_begin_column(input_ctx)
 
 **Реализация C:** [microui.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-530)
 
-Источник: [microui.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-258) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-258) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1189,7 +1189,7 @@ void mu_layout_end_column ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_layout_end_column`](../ui.lm2#L681):**
+**Форма вызова [`mu_layout_end_column`](../ui.lm2#L680):**
 
 ```lm2
 ui.microui\mu_layout_end_column(input_ctx)
@@ -1197,7 +1197,7 @@ ui.microui\mu_layout_end_column(input_ctx)
 
 **Реализация C:** [microui.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-535)
 
-Источник: [microui.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-259) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-259) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1218,7 +1218,7 @@ void mu_layout_height ( mu_Context * ctx , int height )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_layout_height`](../ui.lm2#L229):**
+**Форма вызова [`mu_layout_height`](../ui.lm2#L228):**
 
 ```lm2
 ui.microui\mu_layout_height(input_ctx input_height)
@@ -1226,7 +1226,7 @@ ui.microui\mu_layout_height(input_ctx input_height)
 
 **Реализация C:** [microui.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-566)
 
-Источник: [microui.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-257) · [LMX adapter: ui.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-223) · [microui.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-257) · [LMX adapter: ui.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-223)
+Источник: [microui.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-257) · [LMX adapter: ui.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-222) · [microui.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-257) · [LMX adapter: ui.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-222)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1248,7 +1248,7 @@ mu_Rect mu_layout_next ( mu_Context * ctx )
 
 **Нативный результат:** `mu_Rect`.
 
-**Форма вызова [`mu_layout_next`](../ui.lm2#L624):**
+**Форма вызова [`mu_layout_next`](../ui.lm2#L623):**
 
 ```lm2
 ui.microui\mu_layout_next(input_ctx)
@@ -1256,7 +1256,7 @@ ui.microui\mu_layout_next(input_ctx)
 
 **Реализация C:** [microui.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-578)
 
-Источник: [microui.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-261) · [LMX adapter: ui.lm2:614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-614)
+Источник: [microui.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-261) · [LMX adapter: ui.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-613)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1279,7 +1279,7 @@ void mu_layout_row ( mu_Context * ctx , int items , const int * widths , int hei
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_layout_row`](../ui.lm2#L270):**
+**Форма вызова [`mu_layout_row`](../ui.lm2#L269):**
 
 ```lm2
 ui.microui\mu_layout_row(input_ctx input_items input_widths input_height)
@@ -1287,7 +1287,7 @@ ui.microui\mu_layout_row(input_ctx input_items input_widths input_height)
 
 **Реализация C:** [microui.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-548)
 
-Источник: [microui.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-255) · [LMX adapter: ui.lm2:260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-260) · [microui.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-255) · [LMX adapter: ui.lm2:260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-260)
+Источник: [microui.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-255) · [LMX adapter: ui.lm2:259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-259) · [microui.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-255) · [LMX adapter: ui.lm2:259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-259)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1309,7 +1309,7 @@ void mu_layout_set_next ( mu_Context * ctx , mu_Rect r , int relative )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_layout_set_next`](../ui.lm2#L454):**
+**Форма вызова [`mu_layout_set_next`](../ui.lm2#L453):**
 
 ```lm2
 ui.microui\mu_layout_set_next(input_ctx input_r input_relative)
@@ -1317,7 +1317,7 @@ ui.microui\mu_layout_set_next(input_ctx input_r input_relative)
 
 **Реализация C:** [microui.c:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-571)
 
-Источник: [microui.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-260) · [LMX adapter: ui.lm2:446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-446) · [microui.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-260) · [LMX adapter: ui.lm2:446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-446)
+Источник: [microui.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-260) · [LMX adapter: ui.lm2:445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-445) · [microui.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-260) · [LMX adapter: ui.lm2:445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-445)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1338,7 +1338,7 @@ void mu_layout_width ( mu_Context * ctx , int width )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_layout_width`](../ui.lm2#L255):**
+**Форма вызова [`mu_layout_width`](../ui.lm2#L254):**
 
 ```lm2
 ui.microui\mu_layout_width(input_ctx input_width)
@@ -1346,7 +1346,7 @@ ui.microui\mu_layout_width(input_ctx input_width)
 
 **Реализация C:** [microui.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-561)
 
-Источник: [microui.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-256) · [LMX adapter: ui.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-249) · [microui.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-256) · [LMX adapter: ui.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-249)
+Источник: [microui.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-256) · [LMX adapter: ui.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-248) · [microui.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-256) · [LMX adapter: ui.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-248)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1369,7 +1369,7 @@ int mu_mouse_over ( mu_Context * ctx , mu_Rect rect )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_mouse_over`](../ui.lm2#L425):**
+**Форма вызова [`mu_mouse_over`](../ui.lm2#L424):**
 
 ```lm2
 ui.microui\mu_mouse_over(input_ctx input_rect)
@@ -1377,7 +1377,7 @@ ui.microui\mu_mouse_over(input_ctx input_rect)
 
 **Реализация C:** [microui.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-672)
 
-Источник: [microui.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-265) · [LMX adapter: ui.lm2:418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-418) · [microui.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-265) · [LMX adapter: ui.lm2:418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-418)
+Источник: [microui.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-265) · [LMX adapter: ui.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-417) · [microui.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-265) · [LMX adapter: ui.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-417)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1400,7 +1400,7 @@ int mu_next_command ( mu_Context * ctx , mu_Command * * cmd )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_next_command`](../ui.lm2#L609):**
+**Форма вызова [`mu_next_command`](../ui.lm2#L608):**
 
 ```lm2
 ui.microui\mu_next_command(input_ctx input_cmd)
@@ -1408,7 +1408,7 @@ ui.microui\mu_next_command(input_ctx input_cmd)
 
 **Реализация C:** [microui.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-437)
 
-Источник: [microui.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-248) · [LMX adapter: ui.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-602) · [microui.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-248) · [LMX adapter: ui.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-602)
+Источник: [microui.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-248) · [LMX adapter: ui.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-601) · [microui.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-248) · [LMX adapter: ui.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-601)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1434,7 +1434,7 @@ int mu_number_ex ( mu_Context * ctx , mu_Real * value , mu_Real step , const cha
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_number_ex`](../ui.lm2#L577):**
+**Форма вызова [`mu_number_ex`](../ui.lm2#L576):**
 
 ```lm2
 ui.microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
@@ -1454,7 +1454,7 @@ int: flags := ui.microui\mu_number_ex(ctx amount step format options), redraw :=
 
 **Реализация C:** [microui.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-894)
 
-Источник: [microui.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-284) · [LMX adapter: ui.lm2:564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-564) · [microui.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-284) · [LMX adapter: ui.lm2:564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-564)
+Источник: [microui.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-284) · [LMX adapter: ui.lm2:563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-563) · [microui.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-284) · [LMX adapter: ui.lm2:563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-563)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1475,7 +1475,7 @@ void mu_open_popup ( mu_Context * ctx , const char * name )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_open_popup`](../ui.lm2#L76):**
+**Форма вызова [`mu_open_popup`](../ui.lm2#L75):**
 
 ```lm2
 ui.microui\mu_open_popup(input_ctx input_name)
@@ -1483,7 +1483,7 @@ ui.microui\mu_open_popup(input_ctx input_name)
 
 **Реализация C:** [microui.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1168)
 
-Источник: [microui.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-290) · [LMX adapter: ui.lm2:70](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-70) · [microui.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-290) · [LMX adapter: ui.lm2:70](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-70)
+Источник: [microui.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-290) · [LMX adapter: ui.lm2:69](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-69) · [microui.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-290) · [LMX adapter: ui.lm2:69](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-69)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1508,7 +1508,7 @@ int mu_pool_get ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_pool_get`](../ui.lm2#L549):**
+**Форма вызова [`mu_pool_get`](../ui.lm2#L548):**
 
 ```lm2
 ui.microui\mu_pool_get(input_ctx input_items input_len input_id)
@@ -1516,7 +1516,7 @@ ui.microui\mu_pool_get(input_ctx input_items input_len input_id)
 
 **Реализация C:** [microui.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-361)
 
-Источник: [microui.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-236) · [LMX adapter: ui.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-538) · [microui.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-236) · [LMX adapter: ui.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-538)
+Источник: [microui.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-236) · [LMX adapter: ui.lm2:537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-537) · [microui.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-236) · [LMX adapter: ui.lm2:537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-537)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1543,7 +1543,7 @@ int mu_pool_init ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_pool_init`](../ui.lm2#L559):**
+**Форма вызова [`mu_pool_init`](../ui.lm2#L558):**
 
 ```lm2
 ui.microui\mu_pool_init(input_ctx input_items input_len input_id)
@@ -1551,7 +1551,7 @@ ui.microui\mu_pool_init(input_ctx input_items input_len input_id)
 
 **Реализация C:** [microui.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-346)
 
-Источник: [microui.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-342) · [microui.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-235) · [LMX adapter: ui.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-538) · [microui.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-235) · [LMX adapter: ui.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-538)
+Источник: [microui.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-342) · [microui.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-235) · [LMX adapter: ui.lm2:537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-537) · [microui.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-235) · [LMX adapter: ui.lm2:537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-537)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1573,7 +1573,7 @@ void mu_pool_update ( mu_Context * ctx , mu_PoolItem * items , int idx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_pool_update`](../ui.lm2#L533):**
+**Форма вызова [`mu_pool_update`](../ui.lm2#L532):**
 
 ```lm2
 ui.microui\mu_pool_update(input_ctx input_items input_idx)
@@ -1581,7 +1581,7 @@ ui.microui\mu_pool_update(input_ctx input_items input_idx)
 
 **Реализация C:** [microui.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-371)
 
-Источник: [microui.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-237) · [LMX adapter: ui.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-525) · [microui.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-237) · [LMX adapter: ui.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-525)
+Источник: [microui.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-237) · [LMX adapter: ui.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-524) · [microui.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-237) · [LMX adapter: ui.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-524)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1601,7 +1601,7 @@ void mu_pop_clip_rect ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_pop_clip_rect`](../ui.lm2#L686):**
+**Форма вызова [`mu_pop_clip_rect`](../ui.lm2#L685):**
 
 ```lm2
 ui.microui\mu_pop_clip_rect(input_ctx)
@@ -1609,7 +1609,7 @@ ui.microui\mu_pop_clip_rect(input_ctx)
 
 **Реализация C:** [microui.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-255)
 
-Источник: [microui.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-228) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-228) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1629,7 +1629,7 @@ void mu_pop_id ( mu_Context * ctx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_pop_id`](../ui.lm2#L691):**
+**Форма вызова [`mu_pop_id`](../ui.lm2#L690):**
 
 ```lm2
 ui.microui\mu_pop_id(input_ctx)
@@ -1637,7 +1637,7 @@ ui.microui\mu_pop_id(input_ctx)
 
 **Реализация C:** [microui.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-244)
 
-Источник: [microui.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-226) · [LMX adapter: ui.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+Источник: [microui.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-226) · [LMX adapter: ui.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-636)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1658,7 +1658,7 @@ void mu_push_clip_rect ( mu_Context * ctx , mu_Rect rect )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_push_clip_rect`](../ui.lm2#L435):**
+**Форма вызова [`mu_push_clip_rect`](../ui.lm2#L434):**
 
 ```lm2
 ui.microui\mu_push_clip_rect(input_ctx input_rect)
@@ -1666,7 +1666,7 @@ ui.microui\mu_push_clip_rect(input_ctx input_rect)
 
 **Реализация C:** [microui.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-249)
 
-Источник: [microui.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-227) · [LMX adapter: ui.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-429) · [microui.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-227) · [LMX adapter: ui.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-429)
+Источник: [microui.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-227) · [LMX adapter: ui.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-428) · [microui.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-227) · [LMX adapter: ui.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-428)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1692,7 +1692,7 @@ mu_Command * mu_push_command ( mu_Context * ctx , int type , int size )
 
 **Нативный результат:** `mu_Command *`.
 
-**Форма вызова [`mu_push_command`](../ui.lm2#L285):**
+**Форма вызова [`mu_push_command`](../ui.lm2#L284):**
 
 ```lm2
 ui.microui\mu_push_command(input_ctx input_type input_size)
@@ -1700,7 +1700,7 @@ ui.microui\mu_push_command(input_ctx input_type input_size)
 
 **Реализация C:** [microui.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-427)
 
-Источник: [microui.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-423) · [microui.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-247) · [LMX adapter: ui.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-275) · [microui.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-247) · [LMX adapter: ui.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-275)
+Источник: [microui.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-423) · [microui.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-247) · [LMX adapter: ui.lm2:274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-274) · [microui.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-247) · [LMX adapter: ui.lm2:274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-274)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1722,7 +1722,7 @@ void mu_push_id ( mu_Context * ctx , const void * data , int size )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_push_id`](../ui.lm2#L218):**
+**Форма вызова [`mu_push_id`](../ui.lm2#L217):**
 
 ```lm2
 ui.microui\mu_push_id(input_ctx input_data input_size)
@@ -1730,7 +1730,7 @@ ui.microui\mu_push_id(input_ctx input_data input_size)
 
 **Реализация C:** [microui.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-239)
 
-Источник: [microui.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-225) · [LMX adapter: ui.lm2:210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-210) · [microui.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-225) · [LMX adapter: ui.lm2:210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-210)
+Источник: [microui.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-225) · [LMX adapter: ui.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-209) · [microui.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-225) · [LMX adapter: ui.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-209)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1755,7 +1755,7 @@ mu_Rect mu_rect ( int x , int y , int w , int h )
 
 **Нативный результат:** `mu_Rect`.
 
-**Форма вызова [`mu_rect`](../ui.lm2#L43):**
+**Форма вызова [`mu_rect`](../ui.lm2#L42):**
 
 ```lm2
 ui.microui\mu_rect(input_x input_y input_w input_h)
@@ -1763,7 +1763,7 @@ ui.microui\mu_rect(input_x input_y input_w input_h)
 
 **Реализация C:** [microui.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-83)
 
-Источник: [microui.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-217) · [LMX adapter: ui.lm2:35](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-35) · [microui.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-217) · [LMX adapter: ui.lm2:35](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-35)
+Источник: [microui.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-217) · [LMX adapter: ui.lm2:34](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-34) · [microui.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-217) · [LMX adapter: ui.lm2:34](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-34)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1784,7 +1784,7 @@ void mu_set_clip ( mu_Context * ctx , mu_Rect rect )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_set_clip`](../ui.lm2#L441):**
+**Форма вызова [`mu_set_clip`](../ui.lm2#L440):**
 
 ```lm2
 ui.microui\mu_set_clip(input_ctx input_rect)
@@ -1792,7 +1792,7 @@ ui.microui\mu_set_clip(input_ctx input_rect)
 
 **Реализация C:** [microui.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-459)
 
-Источник: [microui.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-249) · [LMX adapter: ui.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-429) · [microui.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-249) · [LMX adapter: ui.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-429)
+Источник: [microui.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-249) · [LMX adapter: ui.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-428) · [microui.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-249) · [LMX adapter: ui.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-428)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1813,7 +1813,7 @@ void mu_set_focus ( mu_Context * ctx , mu_Id id )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_set_focus`](../ui.lm2#L371):**
+**Форма вызова [`mu_set_focus`](../ui.lm2#L370):**
 
 ```lm2
 ui.microui\mu_set_focus(input_ctx input_id)
@@ -1821,7 +1821,7 @@ ui.microui\mu_set_focus(input_ctx input_id)
 
 **Реализация C:** [microui.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-213)
 
-Источник: [microui.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-223) · [LMX adapter: ui.lm2:365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-365) · [microui.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-223) · [LMX adapter: ui.lm2:365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-365)
+Источник: [microui.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-223) · [LMX adapter: ui.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-364) · [microui.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-223) · [LMX adapter: ui.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-364)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1849,7 +1849,7 @@ int mu_slider_ex ( mu_Context * ctx , mu_Real * value , mu_Real low , mu_Real hi
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_slider_ex`](../ui.lm2#L597):**
+**Форма вызова [`mu_slider_ex`](../ui.lm2#L596):**
 
 ```lm2
 ui.microui\mu_slider_ex(input_ctx input_value input_low input_high input_step input_fmt input_opt)
@@ -1857,7 +1857,7 @@ ui.microui\mu_slider_ex(input_ctx input_value input_low input_high input_step in
 
 **Реализация C:** [microui.c:852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-852)
 
-Источник: [microui.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-283) · [LMX adapter: ui.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-582) · [microui.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-283) · [LMX adapter: ui.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-582)
+Источник: [microui.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-283) · [LMX adapter: ui.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-581) · [microui.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-283) · [LMX adapter: ui.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-581)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1878,7 +1878,7 @@ void mu_text ( mu_Context * ctx , const char * text )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_text`](../ui.lm2#L98):**
+**Форма вызова [`mu_text`](../ui.lm2#L97):**
 
 ```lm2
 ui.microui\mu_text(input_ctx input_text)
@@ -1899,7 +1899,7 @@ if: hasItem
 
 **Реализация C:** [microui.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-701)
 
-Источник: [microui.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-277) · [LMX adapter: ui.lm2:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-80)
+Источник: [microui.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-277) · [LMX adapter: ui.lm2:79](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-79)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1924,7 +1924,7 @@ int mu_textbox_ex ( mu_Context * ctx , char * buf , int bufsz , int opt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_textbox_ex`](../ui.lm2#L489):**
+**Форма вызова [`mu_textbox_ex`](../ui.lm2#L488):**
 
 ```lm2
 ui.microui\mu_textbox_ex(input_ctx input_buf input_bufsz input_opt)
@@ -1932,7 +1932,7 @@ ui.microui\mu_textbox_ex(input_ctx input_buf input_bufsz input_opt)
 
 **Реализация C:** [microui.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-845)
 
-Источник: [microui.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-282) · [LMX adapter: ui.lm2:479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-479) · [microui.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-282) · [LMX adapter: ui.lm2:479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-479)
+Источник: [microui.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-282) · [LMX adapter: ui.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-478) · [microui.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-282) · [LMX adapter: ui.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-478)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1959,7 +1959,7 @@ int mu_textbox_raw ( mu_Context * ctx , char * buf , int bufsz , mu_Id id , mu_R
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mu_textbox_raw`](../ui.lm2#L509):**
+**Форма вызова [`mu_textbox_raw`](../ui.lm2#L508):**
 
 ```lm2
 ui.microui\mu_textbox_raw(input_ctx input_buf input_bufsz input_id input_r input_opt)
@@ -1967,7 +1967,7 @@ ui.microui\mu_textbox_raw(input_ctx input_buf input_bufsz input_id input_r input
 
 **Реализация C:** [microui.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-772)
 
-Источник: [microui.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-281) · [LMX adapter: ui.lm2:494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-494) · [microui.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-281) · [LMX adapter: ui.lm2:494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-494)
+Источник: [microui.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-281) · [LMX adapter: ui.lm2:493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-493) · [microui.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-281) · [LMX adapter: ui.lm2:493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-493)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -1990,7 +1990,7 @@ void mu_update_control ( mu_Context * ctx , mu_Id id , mu_Rect rect , int opt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mu_update_control`](../ui.lm2#L386):**
+**Форма вызова [`mu_update_control`](../ui.lm2#L385):**
 
 ```lm2
 ui.microui\mu_update_control(input_ctx input_id input_rect input_opt)
@@ -1998,7 +1998,7 @@ ui.microui\mu_update_control(input_ctx input_id input_rect input_opt)
 
 **Реализация C:** [microui.c:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-679)
 
-Источник: [microui.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-266) · [LMX adapter: ui.lm2:376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-376) · [microui.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-266) · [LMX adapter: ui.lm2:376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-376)
+Источник: [microui.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-266) · [LMX adapter: ui.lm2:375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-375) · [microui.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-266) · [LMX adapter: ui.lm2:375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-375)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)
 
@@ -2021,7 +2021,7 @@ mu_Vec2 mu_vec2 ( int x , int y )
 
 **Нативный результат:** `mu_Vec2`.
 
-**Форма вызова [`mu_vec2`](../ui.lm2#L31):**
+**Форма вызова [`mu_vec2`](../ui.lm2#L30):**
 
 ```lm2
 ui.microui\mu_vec2(input_x input_y)
@@ -2029,6 +2029,6 @@ ui.microui\mu_vec2(input_x input_y)
 
 **Реализация C:** [microui.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-76)
 
-Источник: [microui.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-216) · [LMX adapter: ui.lm2:25](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-25) · [microui.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-216) · [LMX adapter: ui.lm2:25](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-25)
+Источник: [microui.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-216) · [LMX adapter: ui.lm2:24](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-24) · [microui.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-216) · [LMX adapter: ui.lm2:24](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-24)
 
 [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../../../../html/read.html?doc=html/reading/gui.ru.md&lang=ru)

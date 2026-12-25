@@ -879,7 +879,7 @@ start = (1,2,3) и target = (4,6,3) задают концы перемещени
 ```lmx
 math.linear\linmath\vec3_sub(difference target start)
 distance :float math.linear\vec3_len(difference)
-Standard\assert(distance > 0.0)
+standard.assert(distance > 0.0)
 math.linear\linmath\vec3_norm(direction difference)
 math.linear\linmath\vec3_scale(step direction 2.0)
 ```
@@ -922,9 +922,9 @@ math.linear\linmath\vec3_sub(ab b a)
 math.linear\linmath\vec3_sub(ac c a)
 math.linear\vec3_mul_cross(cross ab ac)
 area :float (0.5 * math.linear\vec3_len(cross))
-Standard\assert(area > 0.0)
+standard.assert(area > 0.0)
 math.linear\linmath\vec3_norm(normal cross)
-Standard\assert(area = 6.0)
+standard.assert(area = 6.0)
 ```
 
 Cross product имеет длину 12; половина этой длины даёт площадь 6.
@@ -957,9 +957,9 @@ axis = (0,0,1) выбирает ось z, direction = (1,0,0) — исходно
 rotation :math.linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
 math.linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
 math.linear\quat_mul_vec3(turned rotation direction)
-Standard\assert(math.fabs(turned[0]) < 1e-6)
-Standard\assert(math.fabs(turned[1] - 1.0) < 1e-6)
-Standard\assert(math.fabs(turned[2]) < 1e-6)
+standard.assert(math.fabs(turned[0]) < 1e-6)
+standard.assert(math.fabs(turned[1] - 1.0) < 1e-6)
+standard.assert(math.fabs(turned[2]) < 1e-6)
 ```
 
 Angle задан в radians; результат (0,1,0) сохраняет длину направления.

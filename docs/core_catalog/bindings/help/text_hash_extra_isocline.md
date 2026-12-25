@@ -62,7 +62,7 @@ bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completion`](../ui.lm2#L11342):**
+**Call shape [`ic_add_completion`](../ui.lm2#L11341):**
 
 ```lm2
 ui.terminal\isocline\ic_add_completion(input_cenv input_completion)
@@ -78,7 +78,7 @@ If `false` is returned, the callback should try to return and not add more compl
 
 **C implementation:** [completions.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-274)
 
-Source: [isocline.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-175) · [LMX adapter: ui.lm2:11332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11332) · [isocline.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-180) · [LMX adapter: ui.lm2:11332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11332)
+Source: [isocline.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-175) · [LMX adapter: ui.lm2:11331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11331) · [isocline.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-180) · [LMX adapter: ui.lm2:11331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11331)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -105,7 +105,7 @@ bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completion_ex`](../ui.lm2#L11381):**
+**Call shape [`ic_add_completion_ex`](../ui.lm2#L11380):**
 
 ```lm2
 ui.terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
@@ -121,7 +121,7 @@ If `false` is returned, the callback should try to return and not add more compl
 
 **C implementation:** [completions.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-278)
 
-Source: [isocline.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-182) · [LMX adapter: ui.lm2:11368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11368) · [isocline.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-189) · [LMX adapter: ui.lm2:11368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11368)
+Source: [isocline.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-182) · [LMX adapter: ui.lm2:11367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11367) · [isocline.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-189) · [LMX adapter: ui.lm2:11367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11367)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -150,7 +150,7 @@ bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completi
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completion_prim`](../ui.lm2#L11403):**
+**Call shape [`ic_add_completion_prim`](../ui.lm2#L11402):**
 
 ```lm2
 ui.terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
@@ -166,7 +166,7 @@ If `false` is returned, the callback should try to return and not add more compl
 
 **C implementation:** [completions.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-282)
 
-Source: [isocline.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-427) · [LMX adapter: ui.lm2:11386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11386) · [isocline.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-436) · [LMX adapter: ui.lm2:11386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11386)
+Source: [isocline.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-427) · [LMX adapter: ui.lm2:11385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11385) · [isocline.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-436) · [LMX adapter: ui.lm2:11385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11385)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -192,7 +192,7 @@ bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , con
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completions`](../ui.lm2#L11421):**
+**Call shape [`ic_add_completions`](../ui.lm2#L11420):**
 
 ```lm2
 ui.terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
@@ -212,7 +212,7 @@ Completer functions
 
 **C implementation:** [completions.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-265)
 
-Source: [completions.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-261) · [isocline.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-191) · [LMX adapter: ui.lm2:11408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11408) · [isocline.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-197) · [LMX adapter: ui.lm2:11408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11408)
+Source: [completions.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-261) · [isocline.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-191) · [LMX adapter: ui.lm2:11407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11407) · [isocline.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-197) · [LMX adapter: ui.lm2:11407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11407)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -234,7 +234,7 @@ bool ic_async_stop ( void )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_async_stop`](../ui.lm2#L11670):**
+**Call shape [`ic_async_stop`](../ui.lm2#L11669):**
 
 ```lm2
 ui.terminal\isocline\ic_async_stop()
@@ -242,7 +242,7 @@ ui.terminal\isocline\ic_async_stop()
 
 **C implementation:** [isocline.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-153)
 
-Source: [isocline.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-149) · [isocline.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-595) · [LMX adapter: ui.lm2:11663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11663)
+Source: [isocline.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-149) · [isocline.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-595) · [LMX adapter: ui.lm2:11662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11662)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -267,7 +267,7 @@ bool ic_char_is_digit ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_digit`](../ui.lm2#L11118):**
+**Call shape [`ic_char_is_digit`](../ui.lm2#L11117):**
 
 ```lm2
 ui.terminal\isocline\ic_char_is_digit(input_s input_len)
@@ -275,7 +275,7 @@ ui.terminal\isocline\ic_char_is_digit(input_s input_len)
 
 **C implementation:** [stringbuf.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-977)
 
-Source: [stringbuf.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-976) · [isocline.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-479) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-480) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+Source: [stringbuf.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-976) · [isocline.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-479) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109) · [isocline.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-480) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -300,7 +300,7 @@ bool ic_char_is_filename_letter ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_filename_letter`](../ui.lm2#L11125):**
+**Call shape [`ic_char_is_filename_letter`](../ui.lm2#L11124):**
 
 ```lm2
 ui.terminal\isocline\ic_char_is_filename_letter(input_s input_len)
@@ -315,7 +315,7 @@ Convenience: character class for filename letters (`[^ \t\r\n`@$><=;|&{(]`).
 
 **C implementation:** [stringbuf.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1005)
 
-Source: [stringbuf.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1004) · [isocline.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-488) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-489) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+Source: [stringbuf.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1004) · [isocline.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-488) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109) · [isocline.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-489) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -340,7 +340,7 @@ bool ic_char_is_hexdigit ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_hexdigit`](../ui.lm2#L11132):**
+**Call shape [`ic_char_is_hexdigit`](../ui.lm2#L11131):**
 
 ```lm2
 ui.terminal\isocline\ic_char_is_hexdigit(input_s input_len)
@@ -348,7 +348,7 @@ ui.terminal\isocline\ic_char_is_hexdigit(input_s input_len)
 
 **C implementation:** [stringbuf.c:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-984)
 
-Source: [stringbuf.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-983) · [isocline.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-482) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-483) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+Source: [stringbuf.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-983) · [isocline.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-482) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109) · [isocline.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-483) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -373,7 +373,7 @@ bool ic_char_is_idletter ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_idletter`](../ui.lm2#L11139):**
+**Call shape [`ic_char_is_idletter`](../ui.lm2#L11138):**
 
 ```lm2
 ui.terminal\isocline\ic_char_is_idletter(input_s input_len)
@@ -381,7 +381,7 @@ ui.terminal\isocline\ic_char_is_idletter(input_s input_len)
 
 **C implementation:** [stringbuf.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-998)
 
-Source: [stringbuf.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-997) · [isocline.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-485) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-486) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+Source: [stringbuf.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-997) · [isocline.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-485) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109) · [isocline.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-486) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -406,7 +406,7 @@ bool ic_char_is_letter ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_letter`](../ui.lm2#L11146):**
+**Call shape [`ic_char_is_letter`](../ui.lm2#L11145):**
 
 ```lm2
 ui.terminal\isocline\ic_char_is_letter(input_s input_len)
@@ -414,7 +414,7 @@ ui.terminal\isocline\ic_char_is_letter(input_s input_len)
 
 **C implementation:** [stringbuf.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-991)
 
-Source: [stringbuf.c:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-990) · [isocline.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-476) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-477) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+Source: [stringbuf.c:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-990) · [isocline.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-476) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109) · [isocline.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-477) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -439,7 +439,7 @@ bool ic_char_is_nonseparator ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_nonseparator`](../ui.lm2#L11153):**
+**Call shape [`ic_char_is_nonseparator`](../ui.lm2#L11152):**
 
 ```lm2
 ui.terminal\isocline\ic_char_is_nonseparator(input_s input_len)
@@ -447,7 +447,7 @@ ui.terminal\isocline\ic_char_is_nonseparator(input_s input_len)
 
 **C implementation:** [stringbuf.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-971)
 
-Source: [stringbuf.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-970) · [isocline.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-473) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-474) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+Source: [stringbuf.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-970) · [isocline.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-473) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109) · [isocline.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-474) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -472,7 +472,7 @@ bool ic_char_is_nonwhite ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_nonwhite`](../ui.lm2#L11160):**
+**Call shape [`ic_char_is_nonwhite`](../ui.lm2#L11159):**
 
 ```lm2
 ui.terminal\isocline\ic_char_is_nonwhite(input_s input_len)
@@ -480,7 +480,7 @@ ui.terminal\isocline\ic_char_is_nonwhite(input_s input_len)
 
 **C implementation:** [stringbuf.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-959)
 
-Source: [stringbuf.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-958) · [isocline.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-465) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-466) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+Source: [stringbuf.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-958) · [isocline.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-465) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109) · [isocline.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-466) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -505,7 +505,7 @@ bool ic_char_is_separator ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_separator`](../ui.lm2#L11168):**
+**Call shape [`ic_char_is_separator`](../ui.lm2#L11167):**
 
 ```lm2
 ui.terminal\isocline\ic_char_is_separator(input_s input_len)
@@ -520,7 +520,7 @@ Convenience: character class for separators `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
 
 **C implementation:** [stringbuf.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-964)
 
-Source: [stringbuf.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-963) · [isocline.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-468) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-471) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+Source: [stringbuf.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-963) · [isocline.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-468) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109) · [isocline.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-471) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -545,7 +545,7 @@ bool ic_char_is_white ( const char * s , long len )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_white`](../ui.lm2#L11175):**
+**Call shape [`ic_char_is_white`](../ui.lm2#L11174):**
 
 ```lm2
 ui.terminal\isocline\ic_char_is_white(input_s input_len)
@@ -567,7 +567,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [stringbuf.c:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-952)
 
-Source: [stringbuf.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-951) · [isocline.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-462) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-463) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+Source: [stringbuf.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-951) · [isocline.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-462) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109) · [isocline.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-463) · [LMX adapter: ui.lm2:11109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11109)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -593,7 +593,7 @@ void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , c
 
 **Native result:** `void`.
 
-**Call shape [`ic_complete_filename`](../ui.lm2#L11363):**
+**Call shape [`ic_complete_filename`](../ui.lm2#L11362):**
 
 ```lm2
 ui.terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
@@ -608,7 +608,7 @@ Complete a filename. Complete a filename given a semi-colon separated list of ro
 
 **C implementation:** [completers.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-673)
 
-Source: [isocline.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-199) · [LMX adapter: ui.lm2:11347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11347) · [isocline.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-213) · [LMX adapter: ui.lm2:11347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11347)
+Source: [isocline.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-199) · [LMX adapter: ui.lm2:11346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11346) · [isocline.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-213) · [LMX adapter: ui.lm2:11346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11346)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -633,7 +633,7 @@ void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_c
 
 **Native result:** `void`.
 
-**Call shape [`ic_complete_qword`](../ui.lm2#L11466):**
+**Call shape [`ic_complete_qword`](../ui.lm2#L11465):**
 
 ```lm2
 ui.terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
@@ -652,7 +652,7 @@ see: ic_complete_quoted_word() to customize the word boundary, quotes etc.
 
 **C implementation:** [completers.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-126)
 
-Source: [isocline.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-234) · [LMX adapter: ui.lm2:11451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451) · [isocline.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-251) · [LMX adapter: ui.lm2:11451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451)
+Source: [isocline.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-234) · [LMX adapter: ui.lm2:11450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11450) · [isocline.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-251) · [LMX adapter: ui.lm2:11450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11450)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -679,7 +679,7 @@ void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , i
 
 **Native result:** `void`.
 
-**Call shape [`ic_complete_qword_ex`](../ui.lm2#L11446):**
+**Call shape [`ic_complete_qword_ex`](../ui.lm2#L11445):**
 
 ```lm2
 ui.terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
@@ -692,7 +692,7 @@ see: ic_complete_word() which uses the default values for `non_word_chars`, `quo
 
 </details>
 
-Source: [isocline.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-255) · [LMX adapter: ui.lm2:11426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11426) · [isocline.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-262) · [LMX adapter: ui.lm2:11426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11426)
+Source: [isocline.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-255) · [LMX adapter: ui.lm2:11425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11425) · [isocline.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-262) · [LMX adapter: ui.lm2:11425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11425)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -717,7 +717,7 @@ void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_co
 
 **Native result:** `void`.
 
-**Call shape [`ic_complete_word`](../ui.lm2#L11480):**
+**Call shape [`ic_complete_word`](../ui.lm2#L11479):**
 
 ```lm2
 ui.terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
@@ -732,7 +732,7 @@ see: ic_complete_qword() for completing quoted and escaped tokens.
 
 **C implementation:** [completers.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-40)
 
-Source: [isocline.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-222) · [LMX adapter: ui.lm2:11451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451) · [isocline.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-231) · [LMX adapter: ui.lm2:11451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451)
+Source: [isocline.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-222) · [LMX adapter: ui.lm2:11450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11450) · [isocline.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-231) · [LMX adapter: ui.lm2:11450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11450)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -756,7 +756,7 @@ void * ic_completion_arg ( const ic_completion_env_t * cenv )
 
 **Native result:** `void *`.
 
-**Call shape [`ic_completion_arg`](../ui.lm2#L11756):**
+**Call shape [`ic_completion_arg`](../ui.lm2#L11755):**
 
 ```lm2
 ui.terminal\isocline\ic_completion_arg(input_cenv)
@@ -764,7 +764,7 @@ ui.terminal\isocline\ic_completion_arg(input_cenv)
 
 **C implementation:** [completions.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-157)
 
-Source: [isocline.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-417) · [LMX adapter: ui.lm2:11749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11749) · [isocline.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-418) · [LMX adapter: ui.lm2:11749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11749)
+Source: [isocline.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-417) · [LMX adapter: ui.lm2:11748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11748) · [isocline.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-418) · [LMX adapter: ui.lm2:11748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11748)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -813,7 +813,7 @@ bool ic_enable_auto_tab ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_auto_tab`](../ui.lm2#L11535):**
+**Call shape [`ic_enable_auto_tab`](../ui.lm2#L11534):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_auto_tab(input_enable)
@@ -821,7 +821,7 @@ ui.terminal\isocline\ic_enable_auto_tab(input_enable)
 
 **C implementation:** [isocline.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-225)
 
-Source: [isocline.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-350) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-353) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-350) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-353) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -845,7 +845,7 @@ bool ic_enable_beep ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_beep`](../ui.lm2#L11542):**
+**Call shape [`ic_enable_beep`](../ui.lm2#L11541):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_beep(input_enable)
@@ -853,7 +853,7 @@ ui.terminal\isocline\ic_enable_beep(input_enable)
 
 **C implementation:** [isocline.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-190)
 
-Source: [isocline.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-337) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-340) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-337) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-340) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -877,7 +877,7 @@ bool ic_enable_brace_insertion ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_brace_insertion`](../ui.lm2#L11548):**
+**Call shape [`ic_enable_brace_insertion`](../ui.lm2#L11547):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_brace_insertion(input_enable)
@@ -885,7 +885,7 @@ ui.terminal\isocline\ic_enable_brace_insertion(input_enable)
 
 **C implementation:** [isocline.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-300)
 
-Source: [isocline.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-395) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-396) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-395) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-396) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -909,7 +909,7 @@ bool ic_enable_brace_matching ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_brace_matching`](../ui.lm2#L11554):**
+**Call shape [`ic_enable_brace_matching`](../ui.lm2#L11553):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_brace_matching(input_enable)
@@ -917,7 +917,7 @@ ui.terminal\isocline\ic_enable_brace_matching(input_enable)
 
 **C implementation:** [isocline.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-281)
 
-Source: [isocline.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-388) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-389) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-388) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-389) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -941,7 +941,7 @@ bool ic_enable_color ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_color`](../ui.lm2#L11560):**
+**Call shape [`ic_enable_color`](../ui.lm2#L11559):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_color(input_enable)
@@ -963,7 +963,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [isocline.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-195)
 
-Source: [isocline.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-342) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-344) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-342) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-344) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -987,7 +987,7 @@ bool ic_enable_completion_preview ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_completion_preview`](../ui.lm2#L11566):**
+**Call shape [`ic_enable_completion_preview`](../ui.lm2#L11565):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_completion_preview(input_enable)
@@ -995,7 +995,7 @@ ui.terminal\isocline\ic_enable_completion_preview(input_enable)
 
 **C implementation:** [isocline.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-232)
 
-Source: [isocline.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-355) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-357) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-355) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-357) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1019,7 +1019,7 @@ bool ic_enable_highlight ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_highlight`](../ui.lm2#L11573):**
+**Call shape [`ic_enable_highlight`](../ui.lm2#L11572):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_highlight(input_enable)
@@ -1027,7 +1027,7 @@ ui.terminal\isocline\ic_enable_highlight(input_enable)
 
 **C implementation:** [isocline.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-267)
 
-Source: [isocline.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-377) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-380) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-377) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-380) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1051,7 +1051,7 @@ bool ic_enable_hint ( bool enable )
 
 **Result:** the previous setting.
 
-**Call shape [`ic_enable_hint`](../ui.lm2#L11580):**
+**Call shape [`ic_enable_hint`](../ui.lm2#L11579):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_hint(input_enable)
@@ -1073,7 +1073,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [isocline.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-246)
 
-Source: [isocline.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-369) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-372) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-369) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-372) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1097,7 +1097,7 @@ bool ic_enable_history_duplicates ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_history_duplicates`](../ui.lm2#L11586):**
+**Call shape [`ic_enable_history_duplicates`](../ui.lm2#L11585):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_history_duplicates(input_enable)
@@ -1119,7 +1119,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [isocline.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-200)
 
-Source: [isocline.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-346) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-348) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-346) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-348) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1143,7 +1143,7 @@ bool ic_enable_inline_help ( bool enable )
 
 **Result:** the previous setting.
 
-**Call shape [`ic_enable_inline_help`](../ui.lm2#L11594):**
+**Call shape [`ic_enable_inline_help`](../ui.lm2#L11593):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_inline_help(input_enable)
@@ -1151,7 +1151,7 @@ ui.terminal\isocline\ic_enable_inline_help(input_enable)
 
 **C implementation:** [isocline.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-274)
 
-Source: [isocline.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-364) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-367) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-364) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-367) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1175,7 +1175,7 @@ bool ic_enable_multiline ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_multiline`](../ui.lm2#L11600):**
+**Call shape [`ic_enable_multiline`](../ui.lm2#L11599):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_multiline(input_enable)
@@ -1183,7 +1183,7 @@ ui.terminal\isocline\ic_enable_multiline(input_enable)
 
 **C implementation:** [isocline.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-183)
 
-Source: [isocline.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-333) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-335) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-333) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-335) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1207,7 +1207,7 @@ bool ic_enable_multiline_indent ( bool enable )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_multiline_indent`](../ui.lm2#L11607):**
+**Call shape [`ic_enable_multiline_indent`](../ui.lm2#L11606):**
 
 ```lm2
 ui.terminal\isocline\ic_enable_multiline_indent(input_enable)
@@ -1215,7 +1215,7 @@ ui.terminal\isocline\ic_enable_multiline_indent(input_enable)
 
 **C implementation:** [isocline.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-239)
 
-Source: [isocline.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-359) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-362) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+Source: [isocline.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-359) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527) · [isocline.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-362) · [LMX adapter: ui.lm2:11527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11527)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1237,7 +1237,7 @@ void ic_free ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`ic_free`](../ui.lm2#L11726):**
+**Call shape [`ic_free`](../ui.lm2#L11725):**
 
 ```lm2
 ui.terminal\isocline\ic_free(input_p)
@@ -1258,7 +1258,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [isocline.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-334)
 
-Source: [isocline.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-612) · [LMX adapter: ui.lm2:11721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11721) · [isocline.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-613) · [LMX adapter: ui.lm2:11721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11721)
+Source: [isocline.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-612) · [LMX adapter: ui.lm2:11720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11720) · [isocline.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-613) · [LMX adapter: ui.lm2:11720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11720)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1280,7 +1280,7 @@ const char * ic_get_continuation_prompt_marker ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`ic_get_continuation_prompt_marker`](../ui.lm2#L11644):**
+**Call shape [`ic_get_continuation_prompt_marker`](../ui.lm2#L11643):**
 
 ```lm2
 ui.terminal\isocline\ic_get_continuation_prompt_marker()
@@ -1288,7 +1288,7 @@ ui.terminal\isocline\ic_get_continuation_prompt_marker()
 
 **C implementation:** [isocline.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-173)
 
-Source: [isocline.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-330) · [LMX adapter: ui.lm2:11638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638) · [isocline.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-331) · [LMX adapter: ui.lm2:11638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638)
+Source: [isocline.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-330) · [LMX adapter: ui.lm2:11637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11637) · [isocline.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-331) · [LMX adapter: ui.lm2:11637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11637)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1310,7 +1310,7 @@ const char * ic_get_prompt_marker ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`ic_get_prompt_marker`](../ui.lm2#L11650):**
+**Call shape [`ic_get_prompt_marker`](../ui.lm2#L11649):**
 
 ```lm2
 ui.terminal\isocline\ic_get_prompt_marker()
@@ -1318,7 +1318,7 @@ ui.terminal\isocline\ic_get_prompt_marker()
 
 **C implementation:** [isocline.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-168)
 
-Source: [isocline.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-327) · [LMX adapter: ui.lm2:11638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638) · [isocline.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-328) · [LMX adapter: ui.lm2:11638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638)
+Source: [isocline.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-327) · [LMX adapter: ui.lm2:11637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11637) · [isocline.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-328) · [LMX adapter: ui.lm2:11637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11637)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1342,7 +1342,7 @@ bool ic_has_completions ( const ic_completion_env_t * cenv )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_has_completions`](../ui.lm2#L11738):**
+**Call shape [`ic_has_completions`](../ui.lm2#L11737):**
 
 ```lm2
 ui.terminal\isocline\ic_has_completions(input_cenv)
@@ -1364,7 +1364,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [completions.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-161)
 
-Source: [isocline.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-420) · [LMX adapter: ui.lm2:11731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731) · [isocline.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-421) · [LMX adapter: ui.lm2:11731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731)
+Source: [isocline.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-420) · [LMX adapter: ui.lm2:11730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11730) · [isocline.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-421) · [LMX adapter: ui.lm2:11730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11730)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1389,7 +1389,7 @@ void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const ch
 
 **Native result:** `void`.
 
-**Call shape [`ic_highlight`](../ui.lm2#L11511):**
+**Call shape [`ic_highlight`](../ui.lm2#L11510):**
 
 ```lm2
 ui.terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
@@ -1397,7 +1397,7 @@ ui.terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
 
 **C implementation:** [highlight.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-106)
 
-Source: [isocline.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-283) · [LMX adapter: ui.lm2:11501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11501) · [isocline.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-284) · [LMX adapter: ui.lm2:11501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11501)
+Source: [isocline.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-283) · [LMX adapter: ui.lm2:11500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11500) · [isocline.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-284) · [LMX adapter: ui.lm2:11500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11500)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1421,7 +1421,7 @@ void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , c
 
 **Native result:** `void`.
 
-**Call shape [`ic_highlight_formatted`](../ui.lm2#L11496):**
+**Call shape [`ic_highlight_formatted`](../ui.lm2#L11495):**
 
 ```lm2
 ui.terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
@@ -1429,7 +1429,7 @@ ui.terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatt
 
 **C implementation:** [highlight.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-111)
 
-Source: [isocline.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-290) · [LMX adapter: ui.lm2:11485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11485) · [isocline.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-294) · [LMX adapter: ui.lm2:11485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11485)
+Source: [isocline.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-290) · [LMX adapter: ui.lm2:11484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11484) · [isocline.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-294) · [LMX adapter: ui.lm2:11484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11484)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1451,7 +1451,7 @@ void ic_history_add ( const char * entry )
 
 **Native result:** `void`.
 
-**Call shape [`ic_history_add`](../ui.lm2#L10964):**
+**Call shape [`ic_history_add`](../ui.lm2#L10963):**
 
 ```lm2
 ui.terminal\isocline\ic_history_add(input_entry)
@@ -1459,7 +1459,7 @@ ui.terminal\isocline\ic_history_add(input_entry)
 
 **C implementation:** [isocline.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-215)
 
-Source: [isocline.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-140) · [LMX adapter: ui.lm2:10959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10959) · [isocline.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-141) · [LMX adapter: ui.lm2:10959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10959)
+Source: [isocline.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-140) · [LMX adapter: ui.lm2:10958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10958) · [isocline.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-141) · [LMX adapter: ui.lm2:10958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10958)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1479,7 +1479,7 @@ void ic_history_clear ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_history_clear`](../ui.lm2#L11678):**
+**Call shape [`ic_history_clear`](../ui.lm2#L11677):**
 
 ```lm2
 ui.terminal\isocline\ic_history_clear()
@@ -1487,7 +1487,7 @@ ui.terminal\isocline\ic_history_clear()
 
 **C implementation:** [isocline.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-220)
 
-Source: [isocline.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-137) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-138) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+Source: [isocline.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-137) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672) · [isocline.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-138) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1507,7 +1507,7 @@ void ic_history_remove_last ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_history_remove_last`](../ui.lm2#L11685):**
+**Call shape [`ic_history_remove_last`](../ui.lm2#L11684):**
 
 ```lm2
 ui.terminal\isocline\ic_history_remove_last()
@@ -1515,7 +1515,7 @@ ui.terminal\isocline\ic_history_remove_last()
 
 **C implementation:** [isocline.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-210)
 
-Source: [isocline.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-133) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-135) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+Source: [isocline.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-133) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672) · [isocline.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-135) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1567,7 +1567,7 @@ long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token
 
 **Native result:** `long`.
 
-**Call shape [`ic_is_token`](../ui.lm2#L11211):**
+**Call shape [`ic_is_token`](../ui.lm2#L11210):**
 
 ```lm2
 ui.terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
@@ -1582,7 +1582,7 @@ Convenience: If this is a token start, returns the length (or <= 0 if not found)
 
 **C implementation:** [stringbuf.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1012)
 
-Source: [stringbuf.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1011) · [isocline.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-492) · [LMX adapter: ui.lm2:11201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11201) · [isocline.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-493) · [LMX adapter: ui.lm2:11201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11201)
+Source: [stringbuf.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1011) · [isocline.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-492) · [LMX adapter: ui.lm2:11200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11200) · [isocline.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-493) · [LMX adapter: ui.lm2:11200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11200)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1607,7 +1607,7 @@ bool ic_istarts_with ( const char * s , const char * prefix )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_istarts_with`](../ui.lm2#L11019):**
+**Call shape [`ic_istarts_with`](../ui.lm2#L11018):**
 
 ```lm2
 ui.terminal\isocline\ic_istarts_with(input_s input_prefix)
@@ -1615,7 +1615,7 @@ ui.terminal\isocline\ic_istarts_with(input_s input_prefix)
 
 **C implementation:** [common.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-103)
 
-Source: [isocline.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-458) · [LMX adapter: ui.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012) · [isocline.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-459) · [LMX adapter: ui.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012)
+Source: [isocline.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-458) · [LMX adapter: ui.lm2:11011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11011) · [isocline.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-459) · [LMX adapter: ui.lm2:11011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11011)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1639,7 +1639,7 @@ void * ic_malloc ( size_t sz )
 
 **Native result:** `void *`.
 
-**Call shape [`ic_malloc`](../ui.lm2#L11767):**
+**Call shape [`ic_malloc`](../ui.lm2#L11766):**
 
 ```lm2
 ui.terminal\isocline\ic_malloc(input_sz)
@@ -1659,7 +1659,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [isocline.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-339)
 
-Source: [isocline.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-615) · [LMX adapter: ui.lm2:11761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11761) · [isocline.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-616) · [LMX adapter: ui.lm2:11761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11761)
+Source: [isocline.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-615) · [LMX adapter: ui.lm2:11760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11760) · [isocline.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-616) · [LMX adapter: ui.lm2:11760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11760)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1686,7 +1686,7 @@ long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * i
 
 **Native result:** `long`.
 
-**Call shape [`ic_match_any_token`](../ui.lm2#L11249):**
+**Call shape [`ic_match_any_token`](../ui.lm2#L11248):**
 
 ```lm2
 ui.terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
@@ -1704,7 +1704,7 @@ E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` r
 
 **C implementation:** [stringbuf.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1045)
 
-Source: [stringbuf.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1041) · [isocline.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-502) · [LMX adapter: ui.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11235) · [isocline.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-506) · [LMX adapter: ui.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11235)
+Source: [stringbuf.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1041) · [isocline.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-502) · [LMX adapter: ui.lm2:11234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11234) · [isocline.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-506) · [LMX adapter: ui.lm2:11234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11234)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1731,7 +1731,7 @@ long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_to
 
 **Native result:** `long`.
 
-**Call shape [`ic_match_token`](../ui.lm2#L11230):**
+**Call shape [`ic_match_token`](../ui.lm2#L11229):**
 
 ```lm2
 ui.terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
@@ -1748,7 +1748,7 @@ E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0.
 
 **C implementation:** [stringbuf.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1030)
 
-Source: [stringbuf.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1027) · [isocline.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-495) · [LMX adapter: ui.lm2:11216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11216) · [isocline.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-499) · [LMX adapter: ui.lm2:11216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11216)
+Source: [stringbuf.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1027) · [isocline.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-495) · [LMX adapter: ui.lm2:11215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11215) · [isocline.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-499) · [LMX adapter: ui.lm2:11215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11215)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1773,7 +1773,7 @@ long ic_next_char ( const char * s , long pos )
 
 **Native result:** `long`.
 
-**Call shape [`ic_next_char`](../ui.lm2#L11188):**
+**Call shape [`ic_next_char`](../ui.lm2#L11187):**
 
 ```lm2
 ui.terminal\isocline\ic_next_char(input_s input_pos)
@@ -1781,7 +1781,7 @@ ui.terminal\isocline\ic_next_char(input_s input_pos)
 
 **C implementation:** [stringbuf.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-926)
 
-Source: [isocline.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-451) · [LMX adapter: ui.lm2:11179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179) · [isocline.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-453) · [LMX adapter: ui.lm2:11179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179)
+Source: [isocline.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-451) · [LMX adapter: ui.lm2:11178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11178) · [isocline.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-453) · [LMX adapter: ui.lm2:11178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11178)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1798,15 +1798,15 @@ MoreSystemsIsoclineUtf8Positions:
     return: int
     run:
         text :[]char "Aé猫"
-        Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 0) = 1)
-        Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 1) = 3)
-        Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 3) = 6)
-        Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 6) = -1)
-        Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 6) = 3)
-        Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 3) = 1)
-        Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 1) = 0)
-        Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 0) = -1)
-        Standard\puts("UTF-8 boundaries = 0, 1, 3, 6")
+        standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 0) = 1)
+        standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 1) = 3)
+        standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 3) = 6)
+        standard.assert(ui.terminal\isocline\ic_next_char(@text[0] 6) = -1)
+        standard.assert(ui.terminal\isocline\ic_prev_char(@text[0] 6) = 3)
+        standard.assert(ui.terminal\isocline\ic_prev_char(@text[0] 3) = 1)
+        standard.assert(ui.terminal\isocline\ic_prev_char(@text[0] 1) = 0)
+        standard.assert(ui.terminal\isocline\ic_prev_char(@text[0] 0) = -1)
+        standard.puts("UTF-8 boundaries = 0, 1, 3, 6")
         return: 0
 ```
 
@@ -1835,7 +1835,7 @@ long ic_prev_char ( const char * s , long pos )
 
 **Native result:** `long`.
 
-**Call shape [`ic_prev_char`](../ui.lm2#L11196):**
+**Call shape [`ic_prev_char`](../ui.lm2#L11195):**
 
 ```lm2
 ui.terminal\isocline\ic_prev_char(input_s input_pos)
@@ -1855,7 +1855,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [stringbuf.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-918)
 
-Source: [stringbuf.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-914) · [isocline.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-449) · [LMX adapter: ui.lm2:11179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179)
+Source: [stringbuf.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-914) · [isocline.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-449) · [LMX adapter: ui.lm2:11178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11178)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1875,7 +1875,7 @@ void ic_print ( const char * s )
 
 **Native result:** `void`.
 
-**Call shape [`ic_print`](../ui.lm2#L11034):**
+**Call shape [`ic_print`](../ui.lm2#L11033):**
 
 ```lm2
 ui.terminal\isocline\ic_print(input_s)
@@ -1883,7 +1883,7 @@ ui.terminal\isocline\ic_print(input_s)
 
 **C implementation:** [isocline.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-123)
 
-Source: [isocline.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-92) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+Source: [isocline.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-92) · [LMX adapter: ui.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11029)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -1941,7 +1941,7 @@ void ic_println ( const char * s )
 
 **Native result:** `void`.
 
-**Call shape [`ic_println`](../ui.lm2#L11040):**
+**Call shape [`ic_println`](../ui.lm2#L11039):**
 
 ```lm2
 ui.terminal\isocline\ic_println(input_s)
@@ -1969,7 +1969,7 @@ see: ic_print()
 
 **C implementation:** [isocline.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-128)
 
-Source: [isocline.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-94) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030) · [isocline.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-96) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+Source: [isocline.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-94) · [LMX adapter: ui.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11029) · [isocline.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-96) · [LMX adapter: ui.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11029)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2000,7 +2000,7 @@ the input is read directly from the input stream up to the
 next line without editing capability.
 See also `ic_set_prompt_marker`(), `ic_style_def`()
 
-**Call shape [`ic_readline`](../ui.lm2#L10998):**
+**Call shape [`ic_readline`](../ui.lm2#L10997):**
 
 ```lm2
 ui.terminal\isocline\ic_readline(input_prompt_text)
@@ -2027,7 +2027,7 @@ see: ic_set_prompt_marker(), ic_style_def()
 
 **C implementation:** [isocline.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-58)
 
-Source: [isocline.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-51) · [LMX adapter: ui.lm2:10986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10986) · [isocline.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-64) · [LMX adapter: ui.lm2:10986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10986)
+Source: [isocline.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-51) · [LMX adapter: ui.lm2:10985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10985) · [isocline.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-64) · [LMX adapter: ui.lm2:10985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10985)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2055,7 +2055,7 @@ char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * complete
 
 **Native result:** `char *`.
 
-**Call shape [`ic_readline_ex`](../ui.lm2#L11269):**
+**Call shape [`ic_readline_ex`](../ui.lm2#L11268):**
 
 ```lm2
 ui.terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
@@ -2063,7 +2063,7 @@ ui.terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_comp
 
 **C implementation:** [isocline.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-459)
 
-Source: [isocline.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-455) · [isocline.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-309) · [LMX adapter: ui.lm2:11254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11254)
+Source: [isocline.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-455) · [isocline.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-309) · [LMX adapter: ui.lm2:11253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11253)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2086,7 +2086,7 @@ void ic_set_default_completer ( ic_completer_fun_t * completer , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_default_completer`](../ui.lm2#L11327):**
+**Call shape [`ic_set_default_completer`](../ui.lm2#L11326):**
 
 ```lm2
 ui.terminal\isocline\ic_set_default_completer(input_completer input_arg)
@@ -2094,7 +2094,7 @@ ui.terminal\isocline\ic_set_default_completer(input_completer input_arg)
 
 **C implementation:** [completions.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-291)
 
-Source: [isocline.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-167) · [LMX adapter: ui.lm2:11319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11319) · [isocline.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-172) · [LMX adapter: ui.lm2:11319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11319)
+Source: [isocline.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-167) · [LMX adapter: ui.lm2:11318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11318) · [isocline.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-172) · [LMX adapter: ui.lm2:11318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11318)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2117,7 +2117,7 @@ void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg 
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_default_highlighter`](../ui.lm2#L11523):**
+**Call shape [`ic_set_default_highlighter`](../ui.lm2#L11522):**
 
 ```lm2
 ui.terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
@@ -2125,7 +2125,7 @@ ui.terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
 
 **C implementation:** [isocline.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-327)
 
-Source: [isocline.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-279) · [LMX adapter: ui.lm2:11516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11516) · [isocline.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-281) · [LMX adapter: ui.lm2:11516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11516)
+Source: [isocline.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-279) · [LMX adapter: ui.lm2:11515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11515) · [isocline.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-281) · [LMX adapter: ui.lm2:11515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11515)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2149,7 +2149,7 @@ long ic_set_hint_delay ( long delay_ms )
 
 **Native result:** `long`.
 
-**Call shape [`ic_set_hint_delay`](../ui.lm2#L11083):**
+**Call shape [`ic_set_hint_delay`](../ui.lm2#L11082):**
 
 ```lm2
 ui.terminal\isocline\ic_set_hint_delay(input_delay_ms)
@@ -2157,7 +2157,7 @@ ui.terminal\isocline\ic_set_hint_delay(input_delay_ms)
 
 **C implementation:** [isocline.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-253)
 
-Source: [isocline.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-374) · [LMX adapter: ui.lm2:11077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11077) · [isocline.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-375) · [LMX adapter: ui.lm2:11077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11077)
+Source: [isocline.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-374) · [LMX adapter: ui.lm2:11076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11076) · [isocline.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-375) · [LMX adapter: ui.lm2:11076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11076)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2178,7 +2178,7 @@ void ic_set_history ( const char * fname , long max_entries )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_history`](../ui.lm2#L11106):**
+**Call shape [`ic_set_history`](../ui.lm2#L11105):**
 
 ```lm2
 ui.terminal\isocline\ic_set_history(input_fname input_max_entries)
@@ -2186,7 +2186,7 @@ ui.terminal\isocline\ic_set_history(input_fname input_max_entries)
 
 **C implementation:** [isocline.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-205)
 
-Source: [isocline.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-131) · [LMX adapter: ui.lm2:11100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11100)
+Source: [isocline.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-131) · [LMX adapter: ui.lm2:11099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11099)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2208,7 +2208,7 @@ void ic_set_insertion_braces ( const char * brace_pairs )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_insertion_braces`](../ui.lm2#L10949):**
+**Call shape [`ic_set_insertion_braces`](../ui.lm2#L10948):**
 
 ```lm2
 ui.terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
@@ -2216,7 +2216,7 @@ ui.terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
 
 **C implementation:** [isocline.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-307)
 
-Source: [isocline.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-398) · [LMX adapter: ui.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944) · [isocline.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-400) · [LMX adapter: ui.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944)
+Source: [isocline.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-398) · [LMX adapter: ui.lm2:10943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10943) · [isocline.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-400) · [LMX adapter: ui.lm2:10943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10943)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2238,7 +2238,7 @@ void ic_set_matching_braces ( const char * brace_pairs )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_matching_braces`](../ui.lm2#L10955):**
+**Call shape [`ic_set_matching_braces`](../ui.lm2#L10954):**
 
 ```lm2
 ui.terminal\isocline\ic_set_matching_braces(input_brace_pairs)
@@ -2246,7 +2246,7 @@ ui.terminal\isocline\ic_set_matching_braces(input_brace_pairs)
 
 **C implementation:** [isocline.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-288)
 
-Source: [isocline.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-391) · [LMX adapter: ui.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944) · [isocline.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-393) · [LMX adapter: ui.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944)
+Source: [isocline.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-391) · [LMX adapter: ui.lm2:10943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10943) · [isocline.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-393) · [LMX adapter: ui.lm2:10943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10943)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2267,7 +2267,7 @@ void ic_set_prompt_marker ( const char * prompt_marker , const char * continuati
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_prompt_marker`](../ui.lm2#L10982):**
+**Call shape [`ic_set_prompt_marker`](../ui.lm2#L10981):**
 
 ```lm2
 ui.terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
@@ -2275,7 +2275,7 @@ ui.terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation
 
 **C implementation:** [isocline.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-178)
 
-Source: [isocline.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-325) · [LMX adapter: ui.lm2:10977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10977)
+Source: [isocline.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-325) · [LMX adapter: ui.lm2:10976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10976)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2298,7 +2298,7 @@ void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_tty_esc_delay`](../ui.lm2#L11095):**
+**Call shape [`ic_set_tty_esc_delay`](../ui.lm2#L11094):**
 
 ```lm2
 ui.terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
@@ -2306,7 +2306,7 @@ ui.terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_
 
 **C implementation:** [isocline.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-260)
 
-Source: [isocline.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-383) · [LMX adapter: ui.lm2:11087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11087) · [isocline.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-386) · [LMX adapter: ui.lm2:11087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11087)
+Source: [isocline.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-383) · [LMX adapter: ui.lm2:11086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11086) · [isocline.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-386) · [LMX adapter: ui.lm2:11086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11086)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2331,7 +2331,7 @@ bool ic_starts_with ( const char * s , const char * prefix )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_starts_with`](../ui.lm2#L11026):**
+**Call shape [`ic_starts_with`](../ui.lm2#L11025):**
 
 ```lm2
 ui.terminal\isocline\ic_starts_with(input_s input_prefix)
@@ -2348,7 +2348,7 @@ String matching
 
 **C implementation:** [common.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-80)
 
-Source: [common.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-76) · [isocline.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-455) · [LMX adapter: ui.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012) · [isocline.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-456) · [LMX adapter: ui.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012)
+Source: [common.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-76) · [isocline.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-455) · [LMX adapter: ui.lm2:11011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11011) · [isocline.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-456) · [LMX adapter: ui.lm2:11011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11011)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2372,7 +2372,7 @@ bool ic_stop_completing ( const ic_completion_env_t * cenv )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_stop_completing`](../ui.lm2#L11745):**
+**Call shape [`ic_stop_completing`](../ui.lm2#L11744):**
 
 ```lm2
 ui.terminal\isocline\ic_stop_completing(input_cenv)
@@ -2394,7 +2394,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [completions.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-165)
 
-Source: [isocline.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-423) · [LMX adapter: ui.lm2:11731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731) · [isocline.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-424) · [LMX adapter: ui.lm2:11731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731)
+Source: [isocline.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-423) · [LMX adapter: ui.lm2:11730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11730) · [isocline.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-424) · [LMX adapter: ui.lm2:11730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11730)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2418,7 +2418,7 @@ const char * ic_strdup ( const char * s )
 
 **Native result:** `const char *`.
 
-**Call shape [`ic_strdup`](../ui.lm2#L11008):**
+**Call shape [`ic_strdup`](../ui.lm2#L11007):**
 
 ```lm2
 ui.terminal\isocline\ic_strdup(input_s)
@@ -2426,7 +2426,7 @@ ui.terminal\isocline\ic_strdup(input_s)
 
 **C implementation:** [isocline.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-344)
 
-Source: [isocline.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-618) · [LMX adapter: ui.lm2:11002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11002) · [isocline.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-619) · [LMX adapter: ui.lm2:11002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11002)
+Source: [isocline.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-618) · [LMX adapter: ui.lm2:11001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11001) · [isocline.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-619) · [LMX adapter: ui.lm2:11001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11001)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2446,7 +2446,7 @@ void ic_style_close ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_style_close`](../ui.lm2#L11691):**
+**Call shape [`ic_style_close`](../ui.lm2#L11690):**
 
 ```lm2
 ui.terminal\isocline\ic_style_close()
@@ -2467,7 +2467,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [isocline.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-143)
 
-Source: [isocline.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-116) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-117) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+Source: [isocline.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-116) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672) · [isocline.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-117) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2490,7 +2490,7 @@ void ic_style_def ( const char * style_name , const char * fmt )
 
 **Native result:** `void`.
 
-**Call shape [`ic_style_def`](../ui.lm2#L11063):**
+**Call shape [`ic_style_def`](../ui.lm2#L11062):**
 
 ```lm2
 ui.terminal\isocline\ic_style_def(input_style_name input_fmt)
@@ -2498,7 +2498,7 @@ ui.terminal\isocline\ic_style_def(input_style_name input_fmt)
 
 **C implementation:** [isocline.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-133)
 
-Source: [isocline.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-106) · [LMX adapter: ui.lm2:11056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11056) · [isocline.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111) · [LMX adapter: ui.lm2:11056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11056)
+Source: [isocline.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-106) · [LMX adapter: ui.lm2:11055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11055) · [isocline.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111) · [LMX adapter: ui.lm2:11055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11055)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2520,7 +2520,7 @@ void ic_style_open ( const char * fmt )
 
 **Native result:** `void`.
 
-**Call shape [`ic_style_open`](../ui.lm2#L10973):**
+**Call shape [`ic_style_open`](../ui.lm2#L10972):**
 
 ```lm2
 ui.terminal\isocline\ic_style_open(input_fmt)
@@ -2541,7 +2541,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [isocline.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-138)
 
-Source: [isocline.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-113) · [LMX adapter: ui.lm2:10968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10968) · [isocline.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-114) · [LMX adapter: ui.lm2:10968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10968)
+Source: [isocline.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-113) · [LMX adapter: ui.lm2:10967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10967) · [isocline.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-114) · [LMX adapter: ui.lm2:10967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10967)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2563,7 +2563,7 @@ void ic_term_bold ( bool enable )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_bold`](../ui.lm2#L11616):**
+**Call shape [`ic_term_bold`](../ui.lm2#L11615):**
 
 ```lm2
 ui.terminal\isocline\ic_term_bold(input_enable)
@@ -2571,7 +2571,7 @@ ui.terminal\isocline\ic_term_bold(input_enable)
 
 **C implementation:** [isocline.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-420)
 
-Source: [isocline.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-548) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611) · [isocline.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-549) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+Source: [isocline.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-548) · [LMX adapter: ui.lm2:11610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11610) · [isocline.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-549) · [LMX adapter: ui.lm2:11610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11610)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2594,7 +2594,7 @@ void ic_term_color_ansi ( bool foreground , int color )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_color_ansi`](../ui.lm2#L11301):**
+**Call shape [`ic_term_color_ansi`](../ui.lm2#L11300):**
 
 ```lm2
 ui.terminal\isocline\ic_term_color_ansi(input_foreground input_color)
@@ -2602,7 +2602,7 @@ ui.terminal\isocline\ic_term_color_ansi(input_foreground input_color)
 
 **C implementation:** [isocline.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-440)
 
-Source: [isocline.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-560) · [LMX adapter: ui.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11293) · [isocline.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-562) · [LMX adapter: ui.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11293)
+Source: [isocline.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-560) · [LMX adapter: ui.lm2:11292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11292) · [isocline.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-562) · [LMX adapter: ui.lm2:11292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11292)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2625,7 +2625,7 @@ void ic_term_color_rgb ( bool foreground , uint32_t color )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_color_rgb`](../ui.lm2#L11314):**
+**Call shape [`ic_term_color_rgb`](../ui.lm2#L11313):**
 
 ```lm2
 ui.terminal\isocline\ic_term_color_rgb(input_foreground input_color)
@@ -2633,7 +2633,7 @@ ui.terminal\isocline\ic_term_color_rgb(input_foreground input_color)
 
 **C implementation:** [isocline.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-447)
 
-Source: [isocline.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-564) · [LMX adapter: ui.lm2:11306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306) · [isocline.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-566) · [LMX adapter: ui.lm2:11306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306)
+Source: [isocline.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-564) · [LMX adapter: ui.lm2:11305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11305) · [isocline.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-566) · [LMX adapter: ui.lm2:11305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11305)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2653,7 +2653,7 @@ void ic_term_done ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_done`](../ui.lm2#L11697):**
+**Call shape [`ic_term_done`](../ui.lm2#L11696):**
 
 ```lm2
 ui.terminal\isocline\ic_term_done()
@@ -2661,7 +2661,7 @@ ui.terminal\isocline\ic_term_done()
 
 **C implementation:** [isocline.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-365)
 
-Source: [isocline.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-524) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-525) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+Source: [isocline.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-524) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672) · [isocline.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-525) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2681,7 +2681,7 @@ void ic_term_flush ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_flush`](../ui.lm2#L11703):**
+**Call shape [`ic_term_flush`](../ui.lm2#L11702):**
 
 ```lm2
 ui.terminal\isocline\ic_term_flush()
@@ -2689,7 +2689,7 @@ ui.terminal\isocline\ic_term_flush()
 
 **C implementation:** [isocline.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-371)
 
-Source: [isocline.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-527) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-529) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+Source: [isocline.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-527) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672) · [isocline.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-529) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2711,7 +2711,7 @@ int ic_term_get_color_bits ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ic_term_get_color_bits`](../ui.lm2#L11660):**
+**Call shape [`ic_term_get_color_bits`](../ui.lm2#L11659):**
 
 ```lm2
 ui.terminal\isocline\ic_term_get_color_bits()
@@ -2730,7 +2730,7 @@ ui.terminal\isocline\ic_term_get_color_bits()
 
 **C implementation:** [isocline.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-414)
 
-Source: [isocline.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-571) · [LMX adapter: ui.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11653) · [isocline.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-580) · [LMX adapter: ui.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11653)
+Source: [isocline.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-571) · [LMX adapter: ui.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11652) · [isocline.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-580) · [LMX adapter: ui.lm2:11652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11652)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2750,7 +2750,7 @@ void ic_term_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_init`](../ui.lm2#L11710):**
+**Call shape [`ic_term_init`](../ui.lm2#L11709):**
 
 ```lm2
 ui.terminal\isocline\ic_term_init()
@@ -2758,7 +2758,7 @@ ui.terminal\isocline\ic_term_init()
 
 **C implementation:** [isocline.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-359)
 
-Source: [isocline.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-355) · [isocline.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-522) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+Source: [isocline.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-355) · [isocline.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-522) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2780,7 +2780,7 @@ void ic_term_italic ( bool enable )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_italic`](../ui.lm2#L11622):**
+**Call shape [`ic_term_italic`](../ui.lm2#L11621):**
 
 ```lm2
 ui.terminal\isocline\ic_term_italic(input_enable)
@@ -2788,7 +2788,7 @@ ui.terminal\isocline\ic_term_italic(input_enable)
 
 **C implementation:** [isocline.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-430)
 
-Source: [isocline.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-554) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611) · [isocline.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-555) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+Source: [isocline.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-554) · [LMX adapter: ui.lm2:11610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11610) · [isocline.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-555) · [LMX adapter: ui.lm2:11610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11610)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2808,7 +2808,7 @@ void ic_term_reset ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_reset`](../ui.lm2#L11716):**
+**Call shape [`ic_term_reset`](../ui.lm2#L11715):**
 
 ```lm2
 ui.terminal\isocline\ic_term_reset()
@@ -2816,7 +2816,7 @@ ui.terminal\isocline\ic_term_reset()
 
 **C implementation:** [isocline.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-402)
 
-Source: [isocline.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-568) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-569) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+Source: [isocline.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-568) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672) · [isocline.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-569) · [LMX adapter: ui.lm2:11672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11672)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2838,7 +2838,7 @@ void ic_term_reverse ( bool enable )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_reverse`](../ui.lm2#L11628):**
+**Call shape [`ic_term_reverse`](../ui.lm2#L11627):**
 
 ```lm2
 ui.terminal\isocline\ic_term_reverse(input_enable)
@@ -2846,7 +2846,7 @@ ui.terminal\isocline\ic_term_reverse(input_enable)
 
 **C implementation:** [isocline.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-435)
 
-Source: [isocline.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-557) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611) · [isocline.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-558) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+Source: [isocline.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-557) · [LMX adapter: ui.lm2:11610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11610) · [isocline.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-558) · [LMX adapter: ui.lm2:11610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11610)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2868,7 +2868,7 @@ void ic_term_style ( const char * style )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_style`](../ui.lm2#L11072):**
+**Call shape [`ic_term_style`](../ui.lm2#L11071):**
 
 ```lm2
 ui.terminal\isocline\ic_term_style(input_style)
@@ -2876,7 +2876,7 @@ ui.terminal\isocline\ic_term_style(input_style)
 
 **C implementation:** [isocline.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-408)
 
-Source: [isocline.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-545) · [LMX adapter: ui.lm2:11067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11067) · [isocline.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-546) · [LMX adapter: ui.lm2:11067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11067)
+Source: [isocline.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-545) · [LMX adapter: ui.lm2:11066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11066) · [isocline.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-546) · [LMX adapter: ui.lm2:11066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11066)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2898,7 +2898,7 @@ void ic_term_underline ( bool enable )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_underline`](../ui.lm2#L11634):**
+**Call shape [`ic_term_underline`](../ui.lm2#L11633):**
 
 ```lm2
 ui.terminal\isocline\ic_term_underline(input_enable)
@@ -2906,7 +2906,7 @@ ui.terminal\isocline\ic_term_underline(input_enable)
 
 **C implementation:** [isocline.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-425)
 
-Source: [isocline.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-551) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611) · [isocline.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-552) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+Source: [isocline.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-551) · [LMX adapter: ui.lm2:11610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11610) · [isocline.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-552) · [LMX adapter: ui.lm2:11610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11610)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2929,7 +2929,7 @@ void ic_term_vwritef ( const char * fmt , va_list args )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_vwritef`](../ui.lm2#L11281):**
+**Call shape [`ic_term_vwritef`](../ui.lm2#L11280):**
 
 ```lm2
 ui.terminal\isocline\ic_term_vwritef(input_fmt input_args)
@@ -2937,7 +2937,7 @@ ui.terminal\isocline\ic_term_vwritef(input_fmt input_args)
 
 **C implementation:** [isocline.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-396)
 
-Source: [isocline.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-542) · [LMX adapter: ui.lm2:11274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274) · [isocline.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-543) · [LMX adapter: ui.lm2:11274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274)
+Source: [isocline.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-542) · [LMX adapter: ui.lm2:11273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11273) · [isocline.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-543) · [LMX adapter: ui.lm2:11273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11273)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -2959,7 +2959,7 @@ void ic_term_write ( const char * s )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_write`](../ui.lm2#L11046):**
+**Call shape [`ic_term_write`](../ui.lm2#L11045):**
 
 ```lm2
 ui.terminal\isocline\ic_term_write(input_s)
@@ -2967,7 +2967,7 @@ ui.terminal\isocline\ic_term_write(input_s)
 
 **C implementation:** [isocline.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-377)
 
-Source: [isocline.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-531) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030) · [isocline.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-532) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+Source: [isocline.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-531) · [LMX adapter: ui.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11029) · [isocline.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-532) · [LMX adapter: ui.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11029)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -3018,7 +3018,7 @@ void ic_term_writeln ( const char * s )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_writeln`](../ui.lm2#L11052):**
+**Call shape [`ic_term_writeln`](../ui.lm2#L11051):**
 
 ```lm2
 ui.terminal\isocline\ic_term_writeln(input_s)
@@ -3026,7 +3026,7 @@ ui.terminal\isocline\ic_term_writeln(input_s)
 
 **C implementation:** [isocline.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-383)
 
-Source: [isocline.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-534) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030) · [isocline.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-536) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+Source: [isocline.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-534) · [LMX adapter: ui.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11029) · [isocline.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-536) · [LMX adapter: ui.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11029)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
@@ -3049,7 +3049,7 @@ void ic_vprintf ( const char * fmt , va_list args )
 
 **Native result:** `void`.
 
-**Call shape [`ic_vprintf`](../ui.lm2#L11288):**
+**Call shape [`ic_vprintf`](../ui.lm2#L11287):**
 
 ```lm2
 ui.terminal\isocline\ic_vprintf(input_fmt input_args)
@@ -3064,6 +3064,6 @@ see: ic_print
 
 **C implementation:** [isocline.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-118)
 
-Source: [isocline.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-102) · [LMX adapter: ui.lm2:11274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274) · [isocline.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104) · [LMX adapter: ui.lm2:11274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274)
+Source: [isocline.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-102) · [LMX adapter: ui.lm2:11273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11273) · [isocline.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104) · [LMX adapter: ui.lm2:11273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11273)
 
 [Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)

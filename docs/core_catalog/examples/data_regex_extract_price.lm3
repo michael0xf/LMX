@@ -11,8 +11,8 @@ RegexExtractPrice:
         int:
             length := 0
             offset := text.re_match(@pricePattern[0], input, @length)
-        Standard\assert(offset = 7 && length = 5)
-        Standard\assert(Standard\memcmp(@inputBytes[offset], "12.50", length) = 0)
-        Standard\assert(Standard\memcmp(@inputBytes[offset] "12.50" length) = 0)
-        Standard\puts("price: 12.50")
+        standard.assert(offset = 7 && length = 5)
+        standard.assert(standard.memcmp(@inputBytes[offset], "12.50", length) = 0)
+        standard.assert(standard.memcmp(@inputBytes[offset] "12.50" length) = 0)
+        standard.puts("price: 12.50")
         return: 0

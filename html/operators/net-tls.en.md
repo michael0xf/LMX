@@ -12,7 +12,7 @@ TLS protects an underlying transport connection. Prepare settings and trusted ce
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L31798) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L31797) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 
 ## Contents
 
@@ -41,9 +41,9 @@ The following methods operate on the selected family’s state and data.
 | `buf`, `buf_len`, `olen` | Context_save writes state into buf of capacity buf_len and reports required/written length through olen; success resets ssl, which no longer represents the saved connection. Context_load reads len bytes from buf. |
 | `prf`, `secret`, `slen`, `label`, `random`, `rlen`, `dstbuf`, `dlen` | PRF reads secret of length slen, label, and random data of length rlen; prf selects the algorithm and dstbuf receives dlen bytes. |
 
-- [`net.tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31840)
+- [`net.tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31839)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31840):**
+  **Call shape [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31839):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
@@ -51,7 +51,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_ciphersuites.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1862)
 
-  Source: [ssl_ciphersuites.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-464) · [LMX adapter: net.lm2:31835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31835)
+  Source: [ssl_ciphersuites.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-464) · [LMX adapter: net.lm2:31834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31834)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3338ccb25d7041a2).
 
@@ -59,9 +59,9 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31818)
+- [`net.tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31817)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31818):**
+  **Call shape [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31817):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
@@ -69,7 +69,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_ciphersuites.c:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1842)
 
-  Source: [ssl_ciphersuites.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-463) · [LMX adapter: net.lm2:31813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31813)
+  Source: [ssl_ciphersuites.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-463) · [LMX adapter: net.lm2:31812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31812)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_935e8501d1dce361).
 
@@ -77,13 +77,13 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32072)
+- [`net.tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32071)
 
   Set the supported Application Layer Protocols.
 
   **Result:** 0 on success, or MBEDTLS_ERR_SSL_BAD_INPUT_DATA.
 
-  **Call shape [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32072):**
+  **Call shape [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32071):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
@@ -91,7 +91,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2895)
 
-  Source: [ssl.h:4302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4302) · [LMX adapter: net.lm2:32061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32061) · [ssl.h:4314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4314) · [LMX adapter: net.lm2:32061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32061)
+  Source: [ssl.h:4302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4302) · [LMX adapter: net.lm2:32060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32060) · [ssl.h:4314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4314) · [LMX adapter: net.lm2:32060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32060)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_83efa9ea40a5edff).
 
@@ -99,11 +99,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32653)
+- [`net.tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32652)
 
   Configure asynchronous private key operation callbacks.
 
-  **Call shape [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32653):**
+  **Call shape [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32652):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
@@ -119,7 +119,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3121)
 
-  Source: [ssl.h:2976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2976) · [LMX adapter: net.lm2:32630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32630) · [ssl.h:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3006) · [LMX adapter: net.lm2:32630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32630)
+  Source: [ssl.h:2976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2976) · [LMX adapter: net.lm2:32629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32629) · [ssl.h:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3006) · [LMX adapter: net.lm2:32629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9edee5b021cad9a7).
 
@@ -127,11 +127,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32512)
+- [`net.tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32511)
 
   Set the trusted certificate callback.
 
-  **Call shape [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32512):**
+  **Call shape [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32511):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
@@ -186,7 +186,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1910)
 
-  Source: [ssl.h:3641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3641) · [LMX adapter: net.lm2:32503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32503) · [ssl.h:3692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3692) · [LMX adapter: net.lm2:32503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32503)
+  Source: [ssl.h:3641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3641) · [LMX adapter: net.lm2:32502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32502) · [ssl.h:3692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3692) · [LMX adapter: net.lm2:32502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32502)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_636168f3d6784d04).
 
@@ -194,11 +194,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32715)
+- [`net.tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32714)
 
   Set the data required to verify peer certificate
 
-  **Call shape [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32715):**
+  **Call shape [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32714):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
@@ -215,7 +215,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1894)
 
-  Source: [ssl.h:3605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3605) · [LMX adapter: net.lm2:32706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32706) · [ssl.h:3616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3616) · [LMX adapter: net.lm2:32706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32706)
+  Source: [ssl.h:3605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3605) · [LMX adapter: net.lm2:32705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32705) · [ssl.h:3616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3616) · [LMX adapter: net.lm2:32705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32705)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_99e0bffd0e9bad2c).
 
@@ -223,7 +223,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32736)
+- [`net.tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32735)
 
   Specify the length of Connection IDs for incoming encrypted DTLS records, as well as the behaviour on unexpected CIDs.
 
@@ -231,7 +231,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if `len`
   is too large.
 
-  **Call shape [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32736):**
+  **Call shape [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32735):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
@@ -256,7 +256,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-82)
 
-  Source: [ssl_tls.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-80) · [ssl.h:3555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3555) · [LMX adapter: net.lm2:32720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32720)
+  Source: [ssl_tls.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-80) · [ssl.h:3555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3555) · [LMX adapter: net.lm2:32719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32719)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_beea4094105e208d).
 
@@ -264,11 +264,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32105)
+- [`net.tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32104)
 
   Set the list of allowed ciphersuites and the preference order. First in the list has the highest preference.
 
-  **Call shape [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32105):**
+  **Call shape [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32104):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
@@ -312,7 +312,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1800)
 
-  Source: [ssl.h:3461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3461) · [LMX adapter: net.lm2:32097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32097) · [ssl.h:3502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3502) · [LMX adapter: net.lm2:32097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32097)
+  Source: [ssl.h:3461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3461) · [LMX adapter: net.lm2:32096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32096) · [ssl.h:3502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3502) · [LMX adapter: net.lm2:32096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32096)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_575a324f28f19b2b).
 
@@ -320,11 +320,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32554)
+- [`net.tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32553)
 
   Set the allowed curves in order of preference.
 
-  **Call shape [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32554):**
+  **Call shape [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32553):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
@@ -377,7 +377,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2765)
 
-  Source: [ssl_tls.c:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2757) · [ssl.h:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3954) · [LMX adapter: net.lm2:32546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32546)
+  Source: [ssl_tls.c:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2757) · [ssl.h:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3954) · [LMX adapter: net.lm2:32545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_28875745a6781058).
 
@@ -385,11 +385,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32398)
+- [`net.tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32397)
 
   Set the debug callback
 
-  **Call shape [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32398):**
+  **Call shape [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32397):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
@@ -409,7 +409,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1692)
 
-  Source: [ssl.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2270) · [LMX adapter: net.lm2:32389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32389) · [ssl.h:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2284) · [LMX adapter: net.lm2:32389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32389)
+  Source: [ssl.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2270) · [LMX adapter: net.lm2:32388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32388) · [ssl.h:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2284) · [LMX adapter: net.lm2:32388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f251fdbbd8f9ebf1).
 
@@ -417,13 +417,13 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32150)
+- [`net.tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32149)
 
   Set the Diffie-Hellman public P and G values from big-endian binary presentations. (Default values: MBEDTLS_DHM_RFC3526_MODP_2048_[PG]_BIN)
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32150):**
+  **Call shape [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32149):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
@@ -431,7 +431,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2682)
 
-  Source: [ssl.h:3910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3910) · [LMX adapter: net.lm2:32134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32134) · [ssl.h:3923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3923) · [LMX adapter: net.lm2:32134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32134)
+  Source: [ssl.h:3910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3910) · [LMX adapter: net.lm2:32133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32133) · [ssl.h:3923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3923) · [LMX adapter: net.lm2:32133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_456cdf4bbaeb4793).
 
@@ -439,13 +439,13 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32611)
+- [`net.tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32610)
 
   Set the Diffie-Hellman public P and G values, read from existing context (server-side only)
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32611):**
+  **Call shape [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32610):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
@@ -453,7 +453,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2701)
 
-  Source: [ssl.h:3927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3927) · [LMX adapter: net.lm2:32602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32602) · [ssl.h:3936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3936) · [LMX adapter: net.lm2:32602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32602)
+  Source: [ssl.h:3927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3927) · [LMX adapter: net.lm2:32601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32601) · [ssl.h:3936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3936) · [LMX adapter: net.lm2:32601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d8d62ef6d03e5580).
 
@@ -461,11 +461,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32766)
+- [`net.tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32765)
 
   Set the minimum length for Diffie-Hellman parameters. (Client-side only.) (Default: 1024 bits.)
 
-  **Call shape [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32766):**
+  **Call shape [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32765):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
@@ -480,7 +480,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2725)
 
-  Source: [ssl_tls.c:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2722) · [ssl.h:3940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3940) · [LMX adapter: net.lm2:32759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32759)
+  Source: [ssl_tls.c:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2722) · [ssl.h:3940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3940) · [LMX adapter: net.lm2:32758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fc09e4af65bfeac0).
 
@@ -488,11 +488,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32585)
+- [`net.tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32584)
 
   Set DN hints sent to client in CertificateRequest message
 
-  **Call shape [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32585):**
+  **Call shape [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32584):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
@@ -507,9 +507,9 @@ The following methods operate on the selected family’s state and data.
 
   </details>
 
-  **Implementation in header:** [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3633) · [LMX adapter: net.lm2:32577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32577)
+  **Implementation in header:** [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3633) · [LMX adapter: net.lm2:32576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32576)
 
-  Source: [ssl.h:3621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3621) · [LMX adapter: net.lm2:32577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32577) · [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3633) · [LMX adapter: net.lm2:32577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32577)
+  Source: [ssl.h:3621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3621) · [LMX adapter: net.lm2:32576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32576) · [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3633) · [LMX adapter: net.lm2:32576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32576)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_95ffe9d92893b6e1).
 
@@ -517,11 +517,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32056)
+- [`net.tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32055)
 
   Enable or disable anti-replay protection for DTLS. (DTLS only, no effect on TLS.) Default: enabled.
 
-  **Call shape [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32056):**
+  **Call shape [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32055):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
@@ -541,7 +541,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1642)
 
-  Source: [ssl.h:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3149) · [LMX adapter: net.lm2:32049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32049) · [ssl.h:3164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3164) · [LMX adapter: net.lm2:32049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32049)
+  Source: [ssl.h:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3149) · [LMX adapter: net.lm2:32048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32048) · [ssl.h:3164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3164) · [LMX adapter: net.lm2:32048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0e91d0d2ca784c53).
 
@@ -549,11 +549,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32778)
+- [`net.tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32777)
 
   Set a limit on the number of records with a bad MAC before terminating the connection. (DTLS only, no effect on TLS.) Default: 0 (disabled).
 
-  **Call shape [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32778):**
+  **Call shape [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32777):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
@@ -580,7 +580,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1648)
 
-  Source: [ssl.h:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3167) · [LMX adapter: net.lm2:32770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32770) · [ssl.h:3190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3190) · [LMX adapter: net.lm2:32770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32770)
+  Source: [ssl.h:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3167) · [LMX adapter: net.lm2:32769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32769) · [ssl.h:3190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3190) · [LMX adapter: net.lm2:32769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d244d84ae50caae).
 
@@ -588,11 +588,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32669)
+- [`net.tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32668)
 
   Register callbacks for DTLS cookies (Server only. DTLS only.)
 
-  **Call shape [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32669):**
+  **Call shape [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32668):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
@@ -624,7 +624,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls12_server.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-68)
 
-  Source: [ssl.h:3090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3090) · [LMX adapter: net.lm2:32658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32658) · [ssl.h:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3118) · [LMX adapter: net.lm2:32658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32658)
+  Source: [ssl.h:3090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3090) · [LMX adapter: net.lm2:32657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32657) · [ssl.h:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3118) · [LMX adapter: net.lm2:32657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32657)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_035ba72b033d8629).
 
@@ -632,7 +632,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32572)
+- [`net.tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32571)
 
   Set the supported DTLS-SRTP protection profiles.
 
@@ -640,7 +640,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA when the list of
   protection profiles is incorrect.
 
-  **Call shape [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32572):**
+  **Call shape [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32571):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
@@ -648,7 +648,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2952)
 
-  Source: [ssl.h:4362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4362) · [LMX adapter: net.lm2:32559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32559) · [ssl.h:4381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4381) · [LMX adapter: net.lm2:32559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32559)
+  Source: [ssl.h:4362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4362) · [LMX adapter: net.lm2:32558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32558) · [ssl.h:4381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4381) · [LMX adapter: net.lm2:32558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_236598e8b073a198).
 
@@ -656,11 +656,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32245)
+- [`net.tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32244)
 
   Set the early data mode Default: disabled on server and client
 
-  **Call shape [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32245):**
+  **Call shape [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32244):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
@@ -668,7 +668,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1814)
 
-  Source: [ssl.h:2174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2174) · [LMX adapter: net.lm2:32229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32229) · [ssl.h:2200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2200) · [LMX adapter: net.lm2:32229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32229)
+  Source: [ssl.h:2174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2174) · [LMX adapter: net.lm2:32228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32228) · [ssl.h:2200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2200) · [LMX adapter: net.lm2:32228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d4b3d70f72276dfa).
 
@@ -676,11 +676,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32256)
+- [`net.tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32255)
 
   Set the current endpoint type
 
-  **Call shape [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32256):**
+  **Call shape [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32255):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
@@ -695,7 +695,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1631)
 
-  Source: [ssl_tls.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1628) · [ssl.h:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2108) · [LMX adapter: net.lm2:32249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32249)
+  Source: [ssl_tls.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1628) · [ssl.h:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2108) · [LMX adapter: net.lm2:32248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b70d269742e02fdc).
 
@@ -703,11 +703,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32034)
+- [`net.tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32033)
 
   Enable or disable Extended Master Secret negotiation. (Default: MBEDTLS_SSL_EXTENDED_MS_ENABLED)
 
-  **Call shape [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32034):**
+  **Call shape [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32033):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
@@ -724,7 +724,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3026)
 
-  Source: [ssl.h:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4539) · [LMX adapter: net.lm2:32027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32027) · [ssl.h:4550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4550) · [LMX adapter: net.lm2:32027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32027)
+  Source: [ssl.h:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4539) · [LMX adapter: net.lm2:32026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32026) · [ssl.h:4550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4550) · [LMX adapter: net.lm2:32026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32026)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5686907876a2099b).
 
@@ -732,11 +732,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32183)
+- [`net.tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32182)
 
   Set the allowed groups in order of preference.
 
-  **Call shape [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32183):**
+  **Call shape [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32182):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
@@ -780,7 +780,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2777)
 
-  Source: [ssl_tls.c:2774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2774) · [ssl.h:4000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4000) · [LMX adapter: net.lm2:32175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32175)
+  Source: [ssl_tls.c:2774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2774) · [ssl.h:4000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4000) · [LMX adapter: net.lm2:32174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_76a7427e60b16453).
 
@@ -788,13 +788,13 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32754)
+- [`net.tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32753)
 
   Set the maximum fragment length to emit and/or negotiate. (Typical: the smaller of #MBEDTLS_SSL_IN_CONTENT_LEN and #MBEDTLS_SSL_OUT_CONTENT_LEN, usually `2^14` bytes) (Server: set maximum fragment length to emit, usually negotiated by the client during handshake) (Client: set maximum fragment length to emit *and* negotiate with the server during handshake) (Default: #MBEDTLS_SSL_MAX_FRAG_LEN_NONE)
 
   **Result:** 0 if successful or MBEDTLS_ERR_SSL_BAD_INPUT_DATA
 
-  **Call shape [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32754):**
+  **Call shape [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32753):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
@@ -841,7 +841,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3033)
 
-  Source: [ssl.h:4568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4568) · [LMX adapter: net.lm2:32741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32741) · [ssl.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4606) · [LMX adapter: net.lm2:32741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32741)
+  Source: [ssl.h:4568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4568) · [LMX adapter: net.lm2:32740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32740) · [ssl.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4606) · [LMX adapter: net.lm2:32740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32740)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_045f75a2976a6e08).
 
@@ -849,11 +849,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32281)
+- [`net.tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32280)
 
   Pick the ciphersuites order according to the second parameter in the SSL Server module (MBEDTLS_SSL_SRV_C). (Default, if never called: MBEDTLS_SSL_SRV_CIPHERSUITE_ORDER_SERVER)
 
-  **Call shape [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32281):**
+  **Call shape [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32280):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
@@ -861,7 +861,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls12_server.c:4306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-4306)
 
-  Source: [ssl.h:4610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4610) · [LMX adapter: net.lm2:32272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32272) · [ssl.h:4619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4619) · [LMX adapter: net.lm2:32272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32272)
+  Source: [ssl.h:4610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4610) · [LMX adapter: net.lm2:32271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32271) · [ssl.h:4619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4619) · [LMX adapter: net.lm2:32271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b4dcd35d4717429d).
 
@@ -869,11 +869,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32625)
+- [`net.tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32624)
 
   Set the random number generator callback
 
-  **Call shape [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32625):**
+  **Call shape [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32624):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
@@ -890,7 +890,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1684)
 
-  Source: [ssl.h:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2255) · [LMX adapter: net.lm2:32616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32616) · [ssl.h:2266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2266) · [LMX adapter: net.lm2:32616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32616)
+  Source: [ssl.h:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2255) · [LMX adapter: net.lm2:32615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32615) · [ssl.h:2266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2266) · [LMX adapter: net.lm2:32615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32615)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c4441e224880d7ce).
 
@@ -898,11 +898,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32197)
+- [`net.tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32196)
 
   Configure allowed signature algorithms for use in TLS key exchange.
 
-  **Call shape [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32197):**
+  **Call shape [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32196):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
@@ -921,7 +921,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2745)
 
-  Source: [ssl_tls.c:2744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2744) · [ssl.h:4077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4077) · [LMX adapter: net.lm2:32187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32187)
+  Source: [ssl_tls.c:2744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2744) · [ssl.h:4077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4077) · [LMX adapter: net.lm2:32186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32186)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_56116e47fd87ab04).
 
@@ -929,11 +929,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32117)
+- [`net.tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32116)
 
   Set the allowed hashes for signatures during the handshake.
 
-  **Call shape [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32117):**
+  **Call shape [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32116):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
@@ -972,7 +972,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2737)
 
-  Source: [ssl_tls.c:2734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2734) · [ssl.h:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4042) · [LMX adapter: net.lm2:32109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32109)
+  Source: [ssl_tls.c:2734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2734) · [ssl.h:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4042) · [LMX adapter: net.lm2:32108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dc2280a87ea9452a).
 
@@ -980,11 +980,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32332)
+- [`net.tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32331)
 
   Set the transport type (TLS or DTLS). Default: TLS
 
-  **Call shape [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32332):**
+  **Call shape [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32331):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
@@ -1003,7 +1003,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1636)
 
-  Source: [ssl.h:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2129) · [LMX adapter: net.lm2:32324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32324) · [ssl.h:2143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2143) · [LMX adapter: net.lm2:32324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32324)
+  Source: [ssl.h:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2129) · [LMX adapter: net.lm2:32323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32323) · [ssl.h:2143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2143) · [LMX adapter: net.lm2:32323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a9686cb055999dbb).
 
@@ -1011,7 +1011,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32898)
+- [`net.tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32897)
 
   Load serialized connection data to an SSL context.
 
@@ -1021,7 +1021,7 @@ The following methods operate on the selected family’s state and data.
   comes from a different Mbed TLS version or build.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if input data is invalid.
 
-  **Call shape [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32898):**
+  **Call shape [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32897):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
@@ -1111,7 +1111,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:5599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5599)
 
-  Source: [ssl_tls.c:5596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5596) · [ssl.h:5678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5678) · [LMX adapter: net.lm2:32883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32883)
+  Source: [ssl_tls.c:5596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5596) · [ssl.h:5678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5678) · [LMX adapter: net.lm2:32882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32882)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b740677474e23180).
 
@@ -1119,7 +1119,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33348)
+- [`net.tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33347)
 
   Save an active connection as serialized data in a buffer. This allows the freeing or re-using of the SSL context while still picking up the connection later in a way that it entirely transparent to the peer.
 
@@ -1132,7 +1132,7 @@ The following methods operate on the selected family’s state and data.
   or the connection does not use DTLS 1.2 with an AEAD
   ciphersuite, or renegotiation is enabled.
 
-  **Call shape [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33348):**
+  **Call shape [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33347):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
@@ -1229,7 +1229,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:5127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5127)
 
-  Source: [ssl_tls.c:5089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5089) · [ssl.h:5604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5604) · [LMX adapter: net.lm2:33328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33328)
+  Source: [ssl_tls.c:5089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5089) · [ssl.h:5604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5604) · [LMX adapter: net.lm2:33327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d355874ce8776f86).
 
@@ -1237,9 +1237,9 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33571)
+- [`net.tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33570)
 
-  **Call shape [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33571):**
+  **Call shape [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33570):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_list_ciphersuites()
@@ -1247,7 +1247,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation — source variants:** [ssl_ciphersuites.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1796) · [ssl_ciphersuites.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1814)
 
-  Source: [ssl_ciphersuites.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-461) · [LMX adapter: net.lm2:33566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33566)
+  Source: [ssl_ciphersuites.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-461) · [LMX adapter: net.lm2:33565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33565)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf03703c910fc4c0).
 
@@ -1255,13 +1255,13 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31876)
+- [`net.tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31875)
 
   TLS-PRF function for key derivation.
 
   **Result:** 0 on success. An SSL specific error on failure.
 
-  **Call shape [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31876):**
+  **Call shape [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31875):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
@@ -1269,7 +1269,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-469)
 
-  Source: [ssl.h:5827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5827) · [LMX adapter: net.lm2:31855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31855) · [ssl.h:5842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5842) · [LMX adapter: net.lm2:31855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31855)
+  Source: [ssl.h:5827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5827) · [LMX adapter: net.lm2:31854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31854) · [ssl.h:5842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5842) · [LMX adapter: net.lm2:31854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8dc63f728a2243a3).
 
@@ -1288,17 +1288,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `support_mki_value`, `mki_value`, `mki_len` | support_mki_value enables SRTP MKI; mki_value holds a key identifier of mki_len bytes. |
 | `enabled`, `own_cid`, `own_cid_len` | get_own_cid outputs receive the CID-enabled flag, bytes, and length. own_cid has MBEDTLS_SSL_CID_IN_LEN_MAX capacity. |
 
-- [`net.tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33592)
+- [`net.tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33591)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33592):**
+  **Call shape [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33591):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
   ```
 
-  **Implementation in header:** [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-471) · [LMX adapter: net.lm2:33586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33586)
+  **Implementation in header:** [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-471) · [LMX adapter: net.lm2:33585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33585)
 
-  Source: [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-471) · [LMX adapter: net.lm2:33586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33586)
+  Source: [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-471) · [LMX adapter: net.lm2:33585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33585)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1c862de0c6bdf45a).
 
@@ -1306,17 +1306,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33582)
+- [`net.tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33581)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33582):**
+  **Call shape [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33581):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
   ```
 
-  **Implementation in header:** [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-466) · [LMX adapter: net.lm2:33576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33576)
+  **Implementation in header:** [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-466) · [LMX adapter: net.lm2:33575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33575)
 
-  Source: [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-466) · [LMX adapter: net.lm2:33576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33576)
+  Source: [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-466) · [LMX adapter: net.lm2:33575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33575)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9f976055b824ec16).
 
@@ -1324,14 +1324,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33625)
+- [`net.tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33624)
 
   Retrieve the configuration data set by mbedtls_ssl_conf_async_private_cb().
 
   **Result:** The configuration data set by
   mbedtls_ssl_conf_async_private_cb().
 
-  **Call shape [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33625):**
+  **Call shape [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33624):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
@@ -1339,7 +1339,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3136)
 
-  Source: [ssl.h:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3013) · [LMX adapter: net.lm2:33618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33618) · [ssl.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3021) · [LMX adapter: net.lm2:33618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33618)
+  Source: [ssl.h:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3013) · [LMX adapter: net.lm2:33617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33617) · [ssl.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3021) · [LMX adapter: net.lm2:33617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fef002cc15ab010a).
 
@@ -1347,22 +1347,22 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33614)
+- [`net.tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33613)
 
   Get the current endpoint type
 
   **Result:** Endpoint type, either MBEDTLS_SSL_IS_CLIENT
   or MBEDTLS_SSL_IS_SERVER
 
-  **Call shape [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33614):**
+  **Call shape [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33613):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
   ```
 
-  **Implementation in header:** [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2124) · [LMX adapter: net.lm2:33607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33607)
+  **Implementation in header:** [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2124) · [LMX adapter: net.lm2:33606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33606)
 
-  Source: [ssl.h:2116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2116) · [LMX adapter: net.lm2:33607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33607) · [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2124) · [LMX adapter: net.lm2:33607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33607)
+  Source: [ssl.h:2116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2116) · [LMX adapter: net.lm2:33606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33606) · [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2124) · [LMX adapter: net.lm2:33606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33606)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6b9ebe2a57d44dcc).
 
@@ -1370,13 +1370,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33837)
+- [`net.tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33836)
 
   Retrieve the user data in an SSL configuration as an integer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33837):**
+  **Call shape [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33836):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
@@ -1392,9 +1392,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2906) · [LMX adapter: net.lm2:33830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33830)
+  **Implementation in header:** [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2906) · [LMX adapter: net.lm2:33829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33829)
 
-  Source: [ssl.h:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2896) · [LMX adapter: net.lm2:33830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33830) · [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2906) · [LMX adapter: net.lm2:33830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33830)
+  Source: [ssl.h:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2896) · [LMX adapter: net.lm2:33829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33829) · [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2906) · [LMX adapter: net.lm2:33829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33829)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6978dad60671b81e).
 
@@ -1402,13 +1402,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33826)
+- [`net.tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33825)
 
   Retrieve the user data in an SSL configuration as a pointer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33826):**
+  **Call shape [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33825):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
@@ -1424,9 +1424,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2890) · [LMX adapter: net.lm2:33819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33819)
+  **Implementation in header:** [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2890) · [LMX adapter: net.lm2:33818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33818)
 
-  Source: [ssl.h:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2880) · [LMX adapter: net.lm2:33819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33819) · [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2890) · [LMX adapter: net.lm2:33819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33819)
+  Source: [ssl.h:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2880) · [LMX adapter: net.lm2:33818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33818) · [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2890) · [LMX adapter: net.lm2:33818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33818)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8b056455ebcbac4f).
 
@@ -1434,11 +1434,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32802)
+- [`net.tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32801)
 
   Set the maximum amount of 0-RTT data in bytes Default: #MBEDTLS_SSL_MAX_EARLY_DATA_SIZE
 
-  **Call shape [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32802):**
+  **Call shape [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32801):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
@@ -1468,7 +1468,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1821)
 
-  Source: [ssl.h:2204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2204) · [LMX adapter: net.lm2:32795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32795) · [ssl.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2228) · [LMX adapter: net.lm2:32795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32795)
+  Source: [ssl.h:2204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2204) · [LMX adapter: net.lm2:32794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32794) · [ssl.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2228) · [LMX adapter: net.lm2:32794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32794)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7d1ac4a11c210731).
 
@@ -1476,11 +1476,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32468)
+- [`net.tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32467)
 
   Set the maximum supported version sent from the client side and/or accepted at the server side.
 
-  **Call shape [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32468):**
+  **Call shape [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32467):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
@@ -1495,9 +1495,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4460) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460)
+  **Implementation in header:** [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4460) · [LMX adapter: net.lm2:32459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32459)
 
-  Source: [ssl.h:4448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4448) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460) · [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4460) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460)
+  Source: [ssl.h:4448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4448) · [LMX adapter: net.lm2:32459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32459) · [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4460) · [LMX adapter: net.lm2:32459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5ad3b61b879d62d9).
 
@@ -1505,11 +1505,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32359)
+- [`net.tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32358)
 
   Set the maximum supported version sent from the client side and/or accepted at the server side.
 
-  **Call shape [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32359):**
+  **Call shape [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32358):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
@@ -1530,7 +1530,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2999)
 
-  Source: [ssl.h:4427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4427) · [LMX adapter: net.lm2:32349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32349) · [ssl.h:4444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4444) · [LMX adapter: net.lm2:32349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32349)
+  Source: [ssl.h:4427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4427) · [LMX adapter: net.lm2:32348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32348) · [ssl.h:4444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4444) · [LMX adapter: net.lm2:32348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2bf02a9c1d512f2e).
 
@@ -1538,11 +1538,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32476)
+- [`net.tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32475)
 
   Set the minimum supported version sent from the client side and/or accepted at the server side.
 
-  **Call shape [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32476):**
+  **Call shape [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32475):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
@@ -1557,9 +1557,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4517) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460)
+  **Implementation in header:** [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4517) · [LMX adapter: net.lm2:32459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32459)
 
-  Source: [ssl.h:4505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4505) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460) · [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4517) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460)
+  Source: [ssl.h:4505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4505) · [LMX adapter: net.lm2:32459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32459) · [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4517) · [LMX adapter: net.lm2:32459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_850a5aa1e4685be1).
 
@@ -1567,11 +1567,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32368)
+- [`net.tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32367)
 
   Set the minimum accepted SSL/TLS protocol version
 
-  **Call shape [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32368):**
+  **Call shape [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32367):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
@@ -1610,7 +1610,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3004)
 
-  Source: [ssl.h:4467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4467) · [LMX adapter: net.lm2:32349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32349) · [ssl.h:4501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4501) · [LMX adapter: net.lm2:32349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32349)
+  Source: [ssl.h:4467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4467) · [LMX adapter: net.lm2:32348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32348) · [ssl.h:4501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4501) · [LMX adapter: net.lm2:32348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0718942e0dc46e19).
 
@@ -1618,11 +1618,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32320)
+- [`net.tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32319)
 
   Manage support for mki(master key id) value in use_srtp extension. MKI is an optional part of SRTP used for key management and re-keying. See RFC3711 section 3.1 for details. The default value is #MBEDTLS_SSL_DTLS_SRTP_MKI_UNSUPPORTED.
 
-  **Call shape [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32320):**
+  **Call shape [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32319):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
@@ -1630,7 +1630,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2929)
 
-  Source: [ssl.h:4346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4346) · [LMX adapter: net.lm2:32310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32310) · [ssl.h:4359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4359) · [LMX adapter: net.lm2:32310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32310)
+  Source: [ssl.h:4346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4346) · [LMX adapter: net.lm2:32309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32309) · [ssl.h:4359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4359) · [LMX adapter: net.lm2:32309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_74e5bd03726241c8).
 
@@ -1638,13 +1638,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33726)
+- [`net.tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33725)
 
   Return the SSL configuration structure associated with the given SSL context.
 
   **Result:** Pointer to the SSL configuration associated with `ssl.`
 
-  **Call shape [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33726):**
+  **Call shape [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33725):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
@@ -1658,9 +1658,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2298) · [LMX adapter: net.lm2:33719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33719)
+  **Implementation in header:** [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2298) · [LMX adapter: net.lm2:33718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33718)
 
-  Source: [ssl.h:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2288) · [LMX adapter: net.lm2:33719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33719) · [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2298) · [LMX adapter: net.lm2:33719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33719)
+  Source: [ssl.h:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2288) · [LMX adapter: net.lm2:33718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33718) · [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2298) · [LMX adapter: net.lm2:33718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a383c763e28b1a0b).
 
@@ -1668,7 +1668,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33364)
+- [`net.tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33363)
 
   Set the mki_value for the current DTLS-SRTP session.
 
@@ -1676,7 +1676,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE
 
-  **Call shape [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33364):**
+  **Call shape [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33363):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
@@ -1694,7 +1694,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2935)
 
-  Source: [ssl.h:4385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4385) · [LMX adapter: net.lm2:33353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33353) · [ssl.h:4401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4401) · [LMX adapter: net.lm2:33353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33353)
+  Source: [ssl.h:4385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4385) · [LMX adapter: net.lm2:33352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33352) · [ssl.h:4401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4401) · [LMX adapter: net.lm2:33352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_746d5dc7eeae7f45).
 
@@ -1702,13 +1702,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33638)
+- [`net.tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33637)
 
   Get the name of the negotiated Application Layer Protocol. This function should be called after the handshake is completed.
 
   **Result:** Protocol name, or NULL if no protocol was negotiated.
 
-  **Call shape [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33638):**
+  **Call shape [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33637):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
@@ -1716,7 +1716,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2922)
 
-  Source: [ssl.h:4316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4316) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630) · [ssl.h:4325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4325) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630)
+  Source: [ssl.h:4316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4316) · [LMX adapter: net.lm2:33629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33629) · [ssl.h:4325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4325) · [LMX adapter: net.lm2:33629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_50148febf4a6ceb3).
 
@@ -1724,7 +1724,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33715)
+- [`net.tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33714)
 
   Retrieve the asynchronous operation user context.
 
@@ -1733,7 +1733,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   mbedtls_ssl_set_async_operation_data() has not yet been
   called during the current handshake, this function returns
 
-  **Call shape [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33715):**
+  **Call shape [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33714):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
@@ -1751,7 +1751,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3141)
 
-  Source: [ssl.h:3023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3023) · [LMX adapter: net.lm2:33706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33706) · [ssl.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3037) · [LMX adapter: net.lm2:33706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33706)
+  Source: [ssl.h:3023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3023) · [LMX adapter: net.lm2:33705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33705) · [ssl.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3037) · [LMX adapter: net.lm2:33705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33705)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23eb3b692f81f948).
 
@@ -1759,14 +1759,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33751)
+- [`net.tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33750)
 
   Return the number of application data bytes remaining to be read from the current record.
 
   **Result:** How many bytes are available in the application
   data record read buffer.
 
-  **Call shape [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33751):**
+  **Call shape [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33750):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
@@ -1786,7 +1786,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_msg.c:5588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5588)
 
-  Source: [ssl_msg.c:5585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5585) · [ssl.h:4852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4852) · [LMX adapter: net.lm2:33744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33744)
+  Source: [ssl_msg.c:5585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5585) · [ssl.h:4852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4852) · [LMX adapter: net.lm2:33743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33743)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6172b6075fb989a5).
 
@@ -1794,13 +1794,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33645)
+- [`net.tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33644)
 
   Return the name of the current ciphersuite
 
   **Result:** a string containing the ciphersuite name
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33645):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33644):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
@@ -1808,7 +1808,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3184)
 
-  Source: [ssl.h:4892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4892) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630) · [ssl.h:4899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4899) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630)
+  Source: [ssl.h:4892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4892) · [LMX adapter: net.lm2:33629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33629) · [ssl.h:4899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4899) · [LMX adapter: net.lm2:33629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d5fd9f597860cbd).
 
@@ -1816,13 +1816,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31809)
+- [`net.tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31808)
 
   Return the ID of the ciphersuite associated with the given name
 
   **Result:** the ID with the ciphersuite or 0 if not found
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31809):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31808):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
@@ -1830,7 +1830,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_ciphersuites.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1890)
 
-  Source: [ssl.h:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2043) · [LMX adapter: net.lm2:31802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31802) · [ssl.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2051) · [LMX adapter: net.lm2:31802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31802)
+  Source: [ssl.h:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2043) · [LMX adapter: net.lm2:31801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31801) · [ssl.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2051) · [LMX adapter: net.lm2:31801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31801)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91a400a77cbc5c84).
 
@@ -1838,13 +1838,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33670)
+- [`net.tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33669)
 
   Return the id of the current ciphersuite
 
   **Result:** a ciphersuite id
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33670):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33669):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
@@ -1852,7 +1852,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3175)
 
-  Source: [ssl.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4883) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4890) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
+  Source: [ssl.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4883) · [LMX adapter: net.lm2:33655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33655) · [ssl.h:4890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4890) · [LMX adapter: net.lm2:33655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d35309cea96c41a1).
 
@@ -1860,13 +1860,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31830)
+- [`net.tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31829)
 
   Return the name of the ciphersuite associated with the given ID
 
   **Result:** a string containing the ciphersuite name
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31830):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31829):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
@@ -1874,7 +1874,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_ciphersuites.c:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1877)
 
-  Source: [ssl.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2033) · [LMX adapter: net.lm2:31823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31823) · [ssl.h:2041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2041) · [LMX adapter: net.lm2:31823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31823)
+  Source: [ssl.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2033) · [LMX adapter: net.lm2:31822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31822) · [ssl.h:2041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2041) · [LMX adapter: net.lm2:31822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31822)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4ffa4f0e043501b9).
 
@@ -1882,7 +1882,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33891)
+- [`net.tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33890)
 
   Get the status of the negotiation of the use of early data.
 
@@ -1906,7 +1906,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   mbedtls_ssl_write_early_data() as ordinary post-handshake
   application data by calling mbedtls_ssl_write().
 
-  **Call shape [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33891):**
+  **Call shape [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33890):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
@@ -1914,7 +1914,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls13_client.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls13_client.c&lang=en#line-2347)
 
-  Source: [ssl.h:5565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5565) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870) · [ssl.h:5591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5591) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
+  Source: [ssl.h:5565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5565) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869) · [ssl.h:5591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5591) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0100501611ea13cf).
 
@@ -1922,14 +1922,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33209)
+- [`net.tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33208)
 
   Get information about our request for usage of the CID extension in the current connection.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33209):**
+  **Call shape [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33208):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
@@ -1951,7 +1951,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-132)
 
-  Source: [ssl.h:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2434) · [LMX adapter: net.lm2:33191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33191) · [ssl.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2463) · [LMX adapter: net.lm2:33191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33191)
+  Source: [ssl.h:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2434) · [LMX adapter: net.lm2:33190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33190) · [ssl.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2463) · [LMX adapter: net.lm2:33190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d765d7283e12cfd7).
 
@@ -1959,17 +1959,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31850)
+- [`net.tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31849)
 
-  **Call shape [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31850):**
+  **Call shape [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31849):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
   ```
 
-  **Implementation in header:** [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4330) · [LMX adapter: net.lm2:31845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31845)
+  **Implementation in header:** [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4330) · [LMX adapter: net.lm2:31844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31844)
 
-  Source: [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4330) · [LMX adapter: net.lm2:31845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31845)
+  Source: [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4330) · [LMX adapter: net.lm2:31844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31844)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4dee9d12cbe5c8c2).
 
@@ -1977,13 +1977,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33968)
+- [`net.tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33967)
 
   Retrieve the user data in an SSL context as an integer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33968):**
+  **Call shape [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33967):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
@@ -1999,9 +1999,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2969) · [LMX adapter: net.lm2:33961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33961)
+  **Implementation in header:** [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2969) · [LMX adapter: net.lm2:33960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33960)
 
-  Source: [ssl.h:2959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2959) · [LMX adapter: net.lm2:33961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33961) · [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2969) · [LMX adapter: net.lm2:33961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33961)
+  Source: [ssl.h:2959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2959) · [LMX adapter: net.lm2:33960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33960) · [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2969) · [LMX adapter: net.lm2:33960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5a1425638fdc2ff2).
 
@@ -2009,13 +2009,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33957)
+- [`net.tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33956)
 
   Retrieve the user data in an SSL context as a pointer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33957):**
+  **Call shape [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33956):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
@@ -2031,9 +2031,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2953) · [LMX adapter: net.lm2:33950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33950)
+  **Implementation in header:** [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2953) · [LMX adapter: net.lm2:33949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33949)
 
-  Source: [ssl.h:2943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2943) · [LMX adapter: net.lm2:33950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33950) · [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2953) · [LMX adapter: net.lm2:33950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33950)
+  Source: [ssl.h:2943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2943) · [LMX adapter: net.lm2:33949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33949) · [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2953) · [LMX adapter: net.lm2:33949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33949)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3da6c841da593ff3).
 
@@ -2041,13 +2041,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33652)
+- [`net.tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33651)
 
   Return the current TLS version
 
   **Result:** a string containing the TLS version
 
-  **Call shape [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33652):**
+  **Call shape [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33651):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
@@ -2067,7 +2067,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3193)
 
-  Source: [ssl.h:4919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4919) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630) · [ssl.h:4926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4926) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630)
+  Source: [ssl.h:4919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4919) · [LMX adapter: net.lm2:33629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33629) · [ssl.h:4926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4926) · [LMX adapter: net.lm2:33629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33629)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02859286543d80c9).
 
@@ -2075,13 +2075,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33702)
+- [`net.tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33701)
 
   Return the (D)TLS protocol version negotiated in the given connection.
 
   **Result:** The negotiated protocol version.
 
-  **Call shape [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33702):**
+  **Call shape [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33701):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
@@ -2096,9 +2096,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4913) · [LMX adapter: net.lm2:33695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33695)
+  **Implementation in header:** [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4913) · [LMX adapter: net.lm2:33694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33694)
 
-  Source: [ssl.h:4902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4902) · [LMX adapter: net.lm2:33695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33695) · [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4913) · [LMX adapter: net.lm2:33695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33695)
+  Source: [ssl.h:4902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4902) · [LMX adapter: net.lm2:33694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33694) · [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4913) · [LMX adapter: net.lm2:33694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33694)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3c1138d6a45cb1bb).
 
@@ -2119,11 +2119,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `enable`, `own_cid`, `own_cid_len`, `info`, `ilen`, `allow_packing`, `mtu` | enable and own_cid configure the local CID. info/ilen supplies the client transport ID for DTLS cookies. allow_packing permits record packing; mtu limits datagram byte size. |
 | `ca_chain`, `ca_crl`, `crt`, `pw`, `pw_len`, `pwd` | The current handshake receives a trust chain/CRL and CA hints. EC-JPAKE takes password pw of pw_len bytes or opaque key ID pwd. |
 
-- [`net.tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32838)
+- [`net.tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32837)
 
   Set the user data in an SSL configuration to an integer.
 
-  **Call shape [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32838):**
+  **Call shape [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32837):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
@@ -2136,9 +2136,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2873) · [LMX adapter: net.lm2:32831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32831)
+  **Implementation in header:** [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2873) · [LMX adapter: net.lm2:32830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32830)
 
-  Source: [ssl.h:2866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2866) · [LMX adapter: net.lm2:32831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32831) · [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2873) · [LMX adapter: net.lm2:32831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32831)
+  Source: [ssl.h:2866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2866) · [LMX adapter: net.lm2:32830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32830) · [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2873) · [LMX adapter: net.lm2:32830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ab04621720bcbf2c).
 
@@ -2146,11 +2146,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32524)
+- [`net.tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32523)
 
   Set the user data in an SSL configuration to a pointer.
 
-  **Call shape [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32524):**
+  **Call shape [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32523):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
@@ -2166,9 +2166,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2859) · [LMX adapter: net.lm2:32517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32517)
+  **Implementation in header:** [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2859) · [LMX adapter: net.lm2:32516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32516)
 
-  Source: [ssl.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2849) · [LMX adapter: net.lm2:32517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32517) · [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2859) · [LMX adapter: net.lm2:32517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32517)
+  Source: [ssl.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2849) · [LMX adapter: net.lm2:32516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32516) · [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2859) · [LMX adapter: net.lm2:32516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_27e770f665a69aae).
 
@@ -2176,14 +2176,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32384)
+- [`net.tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32383)
 
   Load reasonable default SSL configuration values. (You need to call mbedtls_ssl_config_init() first.)
 
   **Result:** 0 if successful, or
   MBEDTLS_ERR_XXX_ALLOC_FAILED on memory allocation error.
 
-  **Call shape [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32384):**
+  **Call shape [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32383):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
@@ -2200,7 +2200,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:5927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5927)
 
-  Source: [ssl_tls.c:5924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5924) · [ssl.h:5784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5784) · [LMX adapter: net.lm2:32373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32373)
+  Source: [ssl_tls.c:5924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5924) · [ssl.h:5784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5784) · [LMX adapter: net.lm2:32372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c557f7a29541c419).
 
@@ -2208,11 +2208,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33478)
+- [`net.tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33477)
 
   Set expiration delay for cookies (Default MBEDTLS_SSL_COOKIE_TIMEOUT)
 
-  **Call shape [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33478):**
+  **Call shape [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33477):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
@@ -2220,7 +2220,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_cookie.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-80)
 
-  Source: [ssl_cookie.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-76) · [LMX adapter: net.lm2:33470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33470) · [ssl_cookie.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-85) · [LMX adapter: net.lm2:33470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33470)
+  Source: [ssl_cookie.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-76) · [LMX adapter: net.lm2:33469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33469) · [ssl_cookie.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-85) · [LMX adapter: net.lm2:33469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33469)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ff3bc3e9556d562f).
 
@@ -2228,11 +2228,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33465)
+- [`net.tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33464)
 
   Setup cookie context (generate keys)
 
-  **Call shape [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33465):**
+  **Call shape [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33464):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
@@ -2240,7 +2240,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_cookie.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-104)
 
-  Source: [ssl_cookie.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-69) · [LMX adapter: net.lm2:33454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33454) · [ssl_cookie.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-72) · [LMX adapter: net.lm2:33454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33454)
+  Source: [ssl_cookie.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-69) · [LMX adapter: net.lm2:33453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33453) · [ssl_cookie.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-72) · [LMX adapter: net.lm2:33453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52882d721535dfaa).
 
@@ -2248,11 +2248,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33071)
+- [`net.tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33070)
 
   Retrieve the asynchronous operation user context.
 
-  **Call shape [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33071):**
+  **Call shape [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33070):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
@@ -2268,7 +2268,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:3150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3150)
 
-  Source: [ssl.h:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3039) · [LMX adapter: net.lm2:33063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33063) · [ssl.h:3050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3050) · [LMX adapter: net.lm2:33063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33063)
+  Source: [ssl.h:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3039) · [LMX adapter: net.lm2:33062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33062) · [ssl.h:3050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3050) · [LMX adapter: net.lm2:33062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33062)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_edfb86301c55ae30).
 
@@ -2276,11 +2276,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33100)
+- [`net.tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33099)
 
   Set the underlying BIO callbacks for write, read and read-with-timeout.
 
-  **Call shape [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33100):**
+  **Call shape [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33099):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
@@ -2314,7 +2314,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1700)
 
-  Source: [ssl.h:2304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2304) · [LMX adapter: net.lm2:33087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33087) · [ssl.h:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2334) · [LMX adapter: net.lm2:33087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33087)
+  Source: [ssl.h:2304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2304) · [LMX adapter: net.lm2:33086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33086) · [ssl.h:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2334) · [LMX adapter: net.lm2:33086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1d272ce0b9947dce).
 
@@ -2322,7 +2322,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33014)
+- [`net.tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33013)
 
   Configure the use of the Connection ID (CID) extension in subsequent handshakes.
 
@@ -2330,7 +2330,7 @@ Settings control subsequent work; a callback connects an event to an application
   applies to subsequent handshakes.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33014):**
+  **Call shape [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33013):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
@@ -2406,7 +2406,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-100)
 
-  Source: [ssl.h:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2345) · [LMX adapter: net.lm2:32995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32995) · [ssl.h:2429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2429) · [LMX adapter: net.lm2:32995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32995)
+  Source: [ssl.h:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2345) · [LMX adapter: net.lm2:32994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32994) · [ssl.h:2429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2429) · [LMX adapter: net.lm2:32994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32994)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_14165147fe78d4fd).
 
@@ -2414,7 +2414,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32948)
+- [`net.tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32947)
 
   Set client's transport-level identification info. (Server only. DTLS only.)
 
@@ -2422,7 +2422,7 @@ Settings control subsequent work; a callback connects an event to an application
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA if used on client,
   MBEDTLS_ERR_SSL_ALLOC_FAILED if out of memory.
 
-  **Call shape [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32948):**
+  **Call shape [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32947):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
@@ -2442,7 +2442,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls12_server.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-48)
 
-  Source: [ssl.h:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3123) · [LMX adapter: net.lm2:32936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32936) · [ssl.h:3142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3142) · [LMX adapter: net.lm2:32936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32936)
+  Source: [ssl.h:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3123) · [LMX adapter: net.lm2:32935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32935) · [ssl.h:3142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3142) · [LMX adapter: net.lm2:32935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f7a52eaa387f3e70).
 
@@ -2450,11 +2450,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33422)
+- [`net.tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33421)
 
   Allow or disallow packing of multiple handshake records within a single datagram.
 
-  **Call shape [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33422):**
+  **Call shape [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33421):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
@@ -2482,7 +2482,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1655)
 
-  Source: [ssl.h:3194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3194) · [LMX adapter: net.lm2:33413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33413) · [ssl.h:3222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3222) · [LMX adapter: net.lm2:33413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33413)
+  Source: [ssl.h:3194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3194) · [LMX adapter: net.lm2:33412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33412) · [ssl.h:3222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3222) · [LMX adapter: net.lm2:33412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d2a68c5d8606f29).
 
@@ -2490,11 +2490,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33253)
+- [`net.tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33252)
 
   Set the data required to verify peer certificate for the current handshake
 
-  **Call shape [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33253):**
+  **Call shape [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33252):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
@@ -2510,7 +2510,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1941)
 
-  Source: [ssl.h:4189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4189) · [LMX adapter: net.lm2:33244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33244) · [ssl.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4200) · [LMX adapter: net.lm2:33244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33244)
+  Source: [ssl.h:4189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4189) · [LMX adapter: net.lm2:33243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33243) · [ssl.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4200) · [LMX adapter: net.lm2:33243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33243)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0da4bfe23e3516c).
 
@@ -2518,11 +2518,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33163)
+- [`net.tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33162)
 
   Set DN hints sent to client in CertificateRequest message
 
-  **Call shape [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33163):**
+  **Call shape [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33162):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
@@ -2538,7 +2538,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1950)
 
-  Source: [ssl.h:4205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4205) · [LMX adapter: net.lm2:33155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33155) · [ssl.h:4215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4215) · [LMX adapter: net.lm2:33155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33155)
+  Source: [ssl.h:4205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4205) · [LMX adapter: net.lm2:33154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33154) · [ssl.h:4215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4215) · [LMX adapter: net.lm2:33154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_66000048fce30246).
 
@@ -2546,13 +2546,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32978)
+- [`net.tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32977)
 
   Set the EC J-PAKE password for current handshake.
 
   **Result:** 0 on success, or a negative error code.
 
-  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32978):**
+  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32977):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
@@ -2575,7 +2575,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation — source variants:** [ssl_tls.c:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2034) · [ssl_tls.c:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2093)
 
-  Source: [ssl.h:4261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4261) · [LMX adapter: net.lm2:32967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32967) · [ssl.h:4279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4279) · [LMX adapter: net.lm2:32967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32967)
+  Source: [ssl.h:4261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4261) · [LMX adapter: net.lm2:32966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32966) · [ssl.h:4279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4279) · [LMX adapter: net.lm2:32966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32966)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7123b2f4605509cb).
 
@@ -2583,13 +2583,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33058)
+- [`net.tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33057)
 
   Set the EC J-PAKE opaque password for current handshake.
 
   **Result:** 0 on success, or a negative error code.
 
-  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33058):**
+  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33057):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
@@ -2622,7 +2622,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2071)
 
-  Source: [ssl.h:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4283) · [LMX adapter: net.lm2:33049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33049) · [ssl.h:4297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4297) · [LMX adapter: net.lm2:33049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33049)
+  Source: [ssl.h:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4283) · [LMX adapter: net.lm2:33048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33048) · [ssl.h:4297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4297) · [LMX adapter: net.lm2:33048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_696d0506754a164e).
 
@@ -2630,11 +2630,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33437)
+- [`net.tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33436)
 
   Set the Maximum Transport Unit (MTU). Special value: 0 means unset (no limit). This represents the maximum size of a datagram payload handled by the transport layer (usually UDP) as determined by the network link and stack. In practice, this controls the maximum size datagram the DTLS layer will pass to the f_send() callback set using `mbedtls_ssl_set_bio`().
 
-  **Call shape [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33437):**
+  **Call shape [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33436):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
@@ -2674,7 +2674,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1713)
 
-  Source: [ssl.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2512) · [LMX adapter: net.lm2:33427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33427) · [ssl.h:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2551) · [LMX adapter: net.lm2:33427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33427)
+  Source: [ssl.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2512) · [LMX adapter: net.lm2:33426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33426) · [ssl.h:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2551) · [LMX adapter: net.lm2:33426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33426)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f06cf9086c412951).
 
@@ -2682,11 +2682,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33116)
+- [`net.tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33115)
 
   Set the timer callbacks (Mandatory for DTLS.)
 
-  **Call shape [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33116):**
+  **Call shape [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33115):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
@@ -2711,7 +2711,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1724)
 
-  Source: [ssl.h:2644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2644) · [LMX adapter: net.lm2:33105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33105) · [ssl.h:2664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2664) · [LMX adapter: net.lm2:33105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33105)
+  Source: [ssl.h:2644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2644) · [LMX adapter: net.lm2:33104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33104) · [ssl.h:2664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2664) · [LMX adapter: net.lm2:33104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5190f7ba22d80092).
 
@@ -2719,11 +2719,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33449)
+- [`net.tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33448)
 
   Set the user data in an SSL context to an integer.
 
-  **Call shape [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33449):**
+  **Call shape [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33448):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
@@ -2736,9 +2736,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2936) · [LMX adapter: net.lm2:33442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33442)
+  **Implementation in header:** [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2936) · [LMX adapter: net.lm2:33441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33441)
 
-  Source: [ssl.h:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2929) · [LMX adapter: net.lm2:33442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33442) · [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2936) · [LMX adapter: net.lm2:33442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33442)
+  Source: [ssl.h:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2929) · [LMX adapter: net.lm2:33441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33441) · [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2936) · [LMX adapter: net.lm2:33441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33441)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ce7b1bebd0defa8d).
 
@@ -2746,11 +2746,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33082)
+- [`net.tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33081)
 
   Set the user data in an SSL context to a pointer.
 
-  **Call shape [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33082):**
+  **Call shape [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33081):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
@@ -2766,9 +2766,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2922) · [LMX adapter: net.lm2:33075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33075)
+  **Implementation in header:** [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2922) · [LMX adapter: net.lm2:33074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33074)
 
-  Source: [ssl.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2912) · [LMX adapter: net.lm2:33075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33075) · [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2922) · [LMX adapter: net.lm2:33075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33075)
+  Source: [ssl.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2912) · [LMX adapter: net.lm2:33074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33074) · [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2922) · [LMX adapter: net.lm2:33074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33074)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_69508b38a00b7247).
 
@@ -2776,14 +2776,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33130)
+- [`net.tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33129)
 
   Set up an SSL context for use
 
   **Result:** 0 if successful, or MBEDTLS_ERR_SSL_ALLOC_FAILED if
   memory allocation failed
 
-  **Call shape [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33130):**
+  **Call shape [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33129):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
@@ -2821,7 +2821,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1384)
 
-  Source: [ssl_tls.c:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1380) · [ssl.h:2062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2062) · [LMX adapter: net.lm2:33121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33121)
+  Source: [ssl_tls.c:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1380) · [ssl.h:2062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2062) · [LMX adapter: net.lm2:33120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_00457f07f7cc4342).
 
@@ -2835,11 +2835,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `conf`, `ctx`, and `ssl` are respectively TLS configuration, cookie context, and connection. The corresponding free function releases their owned resources.
 
-- [`net.tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33846)
+- [`net.tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33845)
 
   Free an SSL configuration context
 
-  **Call shape [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33846):**
+  **Call shape [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33845):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_config_free(input_conf)
@@ -2854,7 +2854,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_tls.c:6156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-6156)
 
-  Source: [ssl_tls.c:6153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-6153) · [ssl.h:5802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5802) · [LMX adapter: net.lm2:33841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33841)
+  Source: [ssl_tls.c:6153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-6153) · [ssl.h:5802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5802) · [LMX adapter: net.lm2:33840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_322be2c7778cc2f9).
 
@@ -2862,11 +2862,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33994)
+- [`net.tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33993)
 
   Free cookie context
 
-  **Call shape [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33994):**
+  **Call shape [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33993):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
@@ -2874,7 +2874,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_cookie.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-85)
 
-  Source: [ssl_cookie.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-87) · [LMX adapter: net.lm2:33988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33988) · [ssl_cookie.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-90) · [LMX adapter: net.lm2:33988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33988)
+  Source: [ssl_cookie.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-87) · [LMX adapter: net.lm2:33987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33987) · [ssl_cookie.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-90) · [LMX adapter: net.lm2:33987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46d14b012a9b2b06).
 
@@ -2882,11 +2882,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33977)
+- [`net.tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33976)
 
   Free referenced items in an SSL context and clear memory
 
-  **Call shape [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33977):**
+  **Call shape [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33976):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_free(input_ssl)
@@ -2914,7 +2914,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_tls.c:5616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5616)
 
-  Source: [ssl_tls.c:5613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5613) · [ssl.h:5596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5596) · [LMX adapter: net.lm2:33972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33972)
+  Source: [ssl_tls.c:5613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5613) · [ssl.h:5596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5596) · [LMX adapter: net.lm2:33971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_144d5377e6f3d506).
 
@@ -2928,11 +2928,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `conf`, `ctx`, and `ssl` are caller-allocated configuration, cookie, and connection structures. Init prepares them for subsequent setup and use.
 
-- [`net.tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33853)
+- [`net.tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33852)
 
   Initialize an SSL configuration context Just makes the context ready for mbedtls_ssl_config_defaults() or mbedtls_ssl_config_free().
 
-  **Call shape [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33853):**
+  **Call shape [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33852):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_config_init(input_conf)
@@ -2950,7 +2950,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:5691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5691)
 
-  Source: [ssl_tls.c:5688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5688) · [ssl.h:5772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5772) · [LMX adapter: net.lm2:33841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33841)
+  Source: [ssl_tls.c:5688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5688) · [ssl.h:5772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5772) · [LMX adapter: net.lm2:33840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_35bc1a3d2b1a0f1a).
 
@@ -2958,11 +2958,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34001)
+- [`net.tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34000)
 
   Initialize cookie context
 
-  **Call shape [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34001):**
+  **Call shape [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34000):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
@@ -2978,7 +2978,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_cookie.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-61)
 
-  Source: [ssl_cookie.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-55) · [ssl_cookie.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-64) · [LMX adapter: net.lm2:33988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33988)
+  Source: [ssl_cookie.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-55) · [ssl_cookie.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-64) · [LMX adapter: net.lm2:33987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1320d2d257c02851).
 
@@ -2986,11 +2986,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33983)
+- [`net.tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33982)
 
   Initialize an SSL context Just makes the context ready for mbedtls_ssl_setup() or mbedtls_ssl_free()
 
-  **Call shape [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33983):**
+  **Call shape [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33982):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_init(input_ssl)
@@ -3018,7 +3018,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1316)
 
-  Source: [ssl_tls.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1313) · [ssl.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2053) · [LMX adapter: net.lm2:33972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33972)
+  Source: [ssl_tls.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1313) · [ssl.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2053) · [LMX adapter: net.lm2:33971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b844e25a57e75b7).
 
@@ -3040,9 +3040,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `ssl`, `info` | ssl is the connection to query; queries return its hostname, peer certificate, or verification flags. info selects a cipher suite whose key length is returned in bits. |
 | `name_len`, `enabled`, `peer_cid`, `peer_cid_len` | Get_hs_sni returns SNI-name bytes and writes their length to name_len. Get_peer_cid fills enabled, peer_cid, and its length; buffer capacity is MBEDTLS_SSL_CID_OUT_LEN_MAX. |
 
-- [`net.tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33602)
+- [`net.tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33601)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33602):**
+  **Call shape [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33601):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
@@ -3062,7 +3062,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_ciphersuites.c:1903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1903)
 
-  Source: [ssl_ciphersuites.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-476) · [LMX adapter: net.lm2:33596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33596)
+  Source: [ssl_ciphersuites.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-476) · [LMX adapter: net.lm2:33595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c2247abdfd7ddbcf).
 
@@ -3070,21 +3070,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33866)
+- [`net.tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33865)
 
   Get the hostname that checked against the received server certificate. It is used to set the ServerName TLS extension, too, if that extension is enabled. (client-side only)
 
   **Result:** const pointer to the hostname value
 
-  **Call shape [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33866):**
+  **Call shape [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33865):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
   ```
 
-  **Implementation in header:** [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4142) · [LMX adapter: net.lm2:33858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33858)
+  **Implementation in header:** [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4142) · [LMX adapter: net.lm2:33857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33857)
 
-  Source: [ssl.h:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4132) · [LMX adapter: net.lm2:33858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33858) · [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4142) · [LMX adapter: net.lm2:33858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33858)
+  Source: [ssl.h:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4132) · [LMX adapter: net.lm2:33857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33857) · [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4142) · [LMX adapter: net.lm2:33857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33857)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_614fe4d72c306c5e).
 
@@ -3092,7 +3092,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33272)
+- [`net.tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33271)
 
   Retrieve SNI extension value for the current handshake. Available in `f_cert_cb` of `mbedtls_ssl_conf_cert_cb`(), this is the same value passed to `f_sni` callback of mbedtls_ssl_conf_sni() and may be used instead of mbedtls_ssl_conf_sni().
 
@@ -3103,7 +3103,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   - value is not '\0'-terminated. Use `name_len` for len.
   - value must not be freed.
 
-  **Call shape [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33272):**
+  **Call shape [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33271):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
@@ -3111,7 +3111,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1926)
 
-  Source: [ssl.h:4149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4149) · [LMX adapter: net.lm2:33258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33258) · [ssl.h:4167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4167) · [LMX adapter: net.lm2:33258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33258)
+  Source: [ssl.h:4149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4149) · [LMX adapter: net.lm2:33257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33257) · [ssl.h:4167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4167) · [LMX adapter: net.lm2:33257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7db9d97f32407e0e).
 
@@ -3119,7 +3119,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33740)
+- [`net.tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33739)
 
   Return the peer certificate from the current connection.
 
@@ -3132,7 +3132,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #MBEDTLS_SSL_KEEP_PEER_CERTIFICATE has been disabled,
   allowing the stack to free the peer's CRT to save memory.
 
-  **Call shape [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33740):**
+  **Call shape [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33739):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
@@ -3161,7 +3161,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3407)
 
-  Source: [ssl.h:4986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4986) · [LMX adapter: net.lm2:33730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33730) · [ssl.h:5016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5016) · [LMX adapter: net.lm2:33730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33730)
+  Source: [ssl.h:4986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4986) · [LMX adapter: net.lm2:33729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33729) · [ssl.h:5016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5016) · [LMX adapter: net.lm2:33729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33729)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_759374ca3404d3ea).
 
@@ -3169,14 +3169,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33186)
+- [`net.tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33185)
 
   Get information about the use of the CID extension in the current connection.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33186):**
+  **Call shape [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33185):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
@@ -3203,7 +3203,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-162)
 
-  Source: [ssl.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2468) · [LMX adapter: net.lm2:33168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33168) · [ssl.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2505) · [LMX adapter: net.lm2:33168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33168)
+  Source: [ssl.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2468) · [LMX adapter: net.lm2:33167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33167) · [ssl.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2505) · [LMX adapter: net.lm2:33167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d25abd9b26373505).
 
@@ -3211,7 +3211,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33764)
+- [`net.tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33763)
 
   Return the result of the certificate verification
 
@@ -3222,7 +3222,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   A bitwise combination of `MBEDTLS_X509_BADCERT_XXX`
   and `MBEDTLS_X509_BADCRL_XXX` failure flags; see x509.h.
 
-  **Call shape [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33764):**
+  **Call shape [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33763):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
@@ -3237,7 +3237,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3162)
 
-  Source: [ssl_tls.c:3159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3159) · [ssl.h:4869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4869) · [LMX adapter: net.lm2:33755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33755)
+  Source: [ssl_tls.c:3159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3159) · [ssl.h:4869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4869) · [LMX adapter: net.lm2:33754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d3b708c51367862).
 
@@ -3256,11 +3256,11 @@ The following methods operate on the selected family’s state and data.
 | `f_cert_cb`, `f_psk`, `p_psk`, `f_sni`, `p_sni`, `f_vrfy`, `p_vrfy` | Callbacks select a certificate, PSK by identity, SNI-specific settings, and verification result; p_psk/p_sni/p_vrfy holds user state. |
 | `out`, `key_len`, `label`, `label_len`, `context`, `context_len`, `use_context` | Export_keying_material writes key_len bytes to out. label and its length distinguish the key purpose; use_context enables additional context/context_len. |
 
-- [`net.tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32225)
+- [`net.tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32224)
 
   Set the certificate verification mode Default: NONE on server, REQUIRED on client
 
-  **Call shape [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32225):**
+  **Call shape [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32224):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
@@ -3279,7 +3279,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1669)
 
-  Source: [ssl.h:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2145) · [LMX adapter: net.lm2:32214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32214) · [ssl.h:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2171) · [LMX adapter: net.lm2:32214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32214)
+  Source: [ssl.h:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2145) · [LMX adapter: net.lm2:32213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32213) · [ssl.h:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2171) · [LMX adapter: net.lm2:32213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b6825a8d9244aae).
 
@@ -3287,11 +3287,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32455)
+- [`net.tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32454)
 
   Set the certificate selection callback (server-side only).
 
-  **Call shape [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32455):**
+  **Call shape [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32454):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
@@ -3305,9 +3305,9 @@ The following methods operate on the selected family’s state and data.
 
   </details>
 
-  **Implementation in header:** [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2680) · [LMX adapter: net.lm2:32447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32447)
+  **Implementation in header:** [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2680) · [LMX adapter: net.lm2:32446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32446)
 
-  Source: [ssl.h:2670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2670) · [LMX adapter: net.lm2:32447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32447) · [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2680) · [LMX adapter: net.lm2:32447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32447)
+  Source: [ssl.h:2670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2670) · [LMX adapter: net.lm2:32446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32446) · [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2680) · [LMX adapter: net.lm2:32446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32446)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8770af14e4ebc429).
 
@@ -3315,11 +3315,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32597)
+- [`net.tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32596)
 
   Set the X.509 security profile used for verification
 
-  **Call shape [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32597):**
+  **Call shape [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32596):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
@@ -3336,7 +3336,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1832)
 
-  Source: [ssl.h:3592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3592) · [LMX adapter: net.lm2:32590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32590) · [ssl.h:3602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3602) · [LMX adapter: net.lm2:32590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32590)
+  Source: [ssl.h:3592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3592) · [LMX adapter: net.lm2:32589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32589) · [ssl.h:3602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3602) · [LMX adapter: net.lm2:32589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2a830d4dc1a740bb).
 
@@ -3344,11 +3344,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32023)
+- [`net.tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32022)
 
   Whether to send a list of acceptable CAs in CertificateRequest messages. (Default: do send)
 
-  **Call shape [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32023):**
+  **Call shape [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32022):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
@@ -3356,7 +3356,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3011)
 
-  Source: [ssl.h:4554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4554) · [LMX adapter: net.lm2:32016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32016) · [ssl.h:4563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4563) · [LMX adapter: net.lm2:32016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32016)
+  Source: [ssl.h:4554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4554) · [LMX adapter: net.lm2:32015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32015) · [ssl.h:4563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4563) · [LMX adapter: net.lm2:32015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32015)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc996aa48e9e86b8).
 
@@ -3364,13 +3364,13 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32701)
+- [`net.tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32700)
 
   Set own certificate chain and private key
 
   **Result:** 0 on success or MBEDTLS_ERR_SSL_ALLOC_FAILED
 
-  **Call shape [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32701):**
+  **Call shape [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32700):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
@@ -3410,7 +3410,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1887)
 
-  Source: [ssl.h:3697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3697) · [LMX adapter: net.lm2:32690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32690) · [ssl.h:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3733) · [LMX adapter: net.lm2:32690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32690)
+  Source: [ssl.h:3697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3697) · [LMX adapter: net.lm2:32689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32689) · [ssl.h:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3733) · [LMX adapter: net.lm2:32689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d7a6fe34ea72de88).
 
@@ -3418,7 +3418,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32170)
+- [`net.tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32169)
 
   Configure pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites.
 
@@ -3427,7 +3427,7 @@ The following methods operate on the selected family’s state and data.
   can be configured. In this case, the old PSK(s) remain intact.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32170):**
+  **Call shape [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32169):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
@@ -3456,7 +3456,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2196)
 
-  Source: [ssl.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3739) · [LMX adapter: net.lm2:32154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32154) · [ssl.h:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3771) · [LMX adapter: net.lm2:32154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32154)
+  Source: [ssl.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3739) · [LMX adapter: net.lm2:32153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32153) · [ssl.h:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3771) · [LMX adapter: net.lm2:32153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_22dd9c17076d8f0b).
 
@@ -3464,11 +3464,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32413)
+- [`net.tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32412)
 
   Set the PSK callback (server-side only).
 
-  **Call shape [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32413):**
+  **Call shape [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32412):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
@@ -3511,7 +3511,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2362)
 
-  Source: [ssl.h:3864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3864) · [LMX adapter: net.lm2:32403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32403) · [ssl.h:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3902) · [LMX adapter: net.lm2:32403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32403)
+  Source: [ssl.h:3864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3864) · [LMX adapter: net.lm2:32402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32402) · [ssl.h:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3902) · [LMX adapter: net.lm2:32402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf25b9a938aa3ce6).
 
@@ -3519,7 +3519,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32498)
+- [`net.tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32497)
 
   Configure one or more opaque pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites.
 
@@ -3528,7 +3528,7 @@ The following methods operate on the selected family’s state and data.
   can be configured. In this case, the old PSK(s) remain intact.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32498):**
+  **Call shape [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32497):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
@@ -3571,7 +3571,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2319)
 
-  Source: [ssl.h:3776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3776) · [LMX adapter: net.lm2:32481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32481) · [ssl.h:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3813) · [LMX adapter: net.lm2:32481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32481)
+  Source: [ssl.h:3776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3776) · [LMX adapter: net.lm2:32480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32480) · [ssl.h:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3813) · [LMX adapter: net.lm2:32480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32480)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_86cda8e0f50add2e).
 
@@ -3579,11 +3579,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32427)
+- [`net.tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32426)
 
   Set server side ServerName TLS extension callback (optional, server-side only).
 
-  **Call shape [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32427):**
+  **Call shape [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32426):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
@@ -3612,7 +3612,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2884)
 
-  Source: [ssl.h:4232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4232) · [LMX adapter: net.lm2:32418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32418) · [ssl.h:4254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4254) · [LMX adapter: net.lm2:32418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32418)
+  Source: [ssl.h:4232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4232) · [LMX adapter: net.lm2:32417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32417) · [ssl.h:4254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4254) · [LMX adapter: net.lm2:32417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32417)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_191de635002098c2).
 
@@ -3620,11 +3620,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32092)
+- [`net.tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32091)
 
   Set the supported key exchange modes for TLS 1.3 connections.
 
-  **Call shape [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32092):**
+  **Call shape [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32091):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
@@ -3655,7 +3655,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1807)
 
-  Source: [ssl.h:3506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3506) · [LMX adapter: net.lm2:32077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32077) · [ssl.h:3548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3548) · [LMX adapter: net.lm2:32077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32077)
+  Source: [ssl.h:3506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3506) · [LMX adapter: net.lm2:32076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32076) · [ssl.h:3548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3548) · [LMX adapter: net.lm2:32076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_521d96346ac7d9fd).
 
@@ -3663,11 +3663,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32442)
+- [`net.tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32441)
 
   Set the verification callback (Optional).
 
-  **Call shape [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32442):**
+  **Call shape [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32441):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
@@ -3688,7 +3688,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1675)
 
-  Source: [ssl.h:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2235) · [LMX adapter: net.lm2:32432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32432) · [ssl.h:2250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2250) · [LMX adapter: net.lm2:32432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32432)
+  Source: [ssl.h:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2235) · [LMX adapter: net.lm2:32431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32431) · [ssl.h:2250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2250) · [LMX adapter: net.lm2:32431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32431)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4b40080bc0605811).
 
@@ -3696,7 +3696,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33392)
+- [`net.tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33391)
 
   TLS-Exporter to derive shared symmetric keys between server and client.
 
@@ -3704,7 +3704,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA if the handshake is not yet completed.
   An SSL-specific error on failure.
 
-  **Call shape [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33392):**
+  **Call shape [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33391):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
@@ -3722,7 +3722,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:10190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-10190)
 
-  Source: [ssl.h:5855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5855) · [LMX adapter: net.lm2:33369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33369) · [ssl.h:5877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5877) · [LMX adapter: net.lm2:33369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33369)
+  Source: [ssl.h:5855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5855) · [LMX adapter: net.lm2:33368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33368) · [ssl.h:5877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5877) · [LMX adapter: net.lm2:33368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_51321357f28e9167).
 
@@ -3740,11 +3740,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `psk`, `psk_len` | Set_hs_psk takes psk_len secret bytes; set_hs_psk_opaque takes a PSA key ID as psk. |
 | `f_export_keys`, `p_export_keys`, `f_vrfy`, `p_vrfy` | Key-export and verification callbacks receive their respective user-state pointers. |
 
-- [`net.tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33223)
+- [`net.tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33222)
 
   Configure a key export callback. (Default: none.)
 
-  **Call shape [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33223):**
+  **Call shape [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33222):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
@@ -3764,7 +3764,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3112)
 
-  Source: [ssl.h:2827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2827) · [LMX adapter: net.lm2:33214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33214) · [ssl.h:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2845) · [LMX adapter: net.lm2:33214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33214)
+  Source: [ssl.h:2827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2827) · [LMX adapter: net.lm2:33213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33213) · [ssl.h:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2845) · [LMX adapter: net.lm2:33213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bb1d0c75f781b9a2).
 
@@ -3772,7 +3772,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32856)
+- [`net.tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32855)
 
   Set or reset the hostname to check against the received peer certificate. On a client, this also sets the ServerName TLS extension, if that extension is enabled. On a TLS 1.3 client, this also sets the server name in the session resumption ticket, if that feature is enabled.
 
@@ -3784,7 +3784,7 @@ Settings control subsequent work; a callback connects an event to an application
   when NULL). On allocation failure hostname is cleared.
   On too long input failure, old hostname is unchanged.
 
-  **Call shape [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32856):**
+  **Call shape [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32855):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
@@ -3809,7 +3809,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:2839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2839)
 
-  Source: [ssl.h:4099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4099) · [LMX adapter: net.lm2:32843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32843) · [ssl.h:4130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4130) · [LMX adapter: net.lm2:32843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32843)
+  Source: [ssl.h:4099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4099) · [LMX adapter: net.lm2:32842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32842) · [ssl.h:4130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4130) · [LMX adapter: net.lm2:32842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32842)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef3fc7f8e0868f6a).
 
@@ -3817,11 +3817,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32990)
+- [`net.tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32989)
 
   Set authmode for the current handshake.
 
-  **Call shape [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32990):**
+  **Call shape [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32989):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
@@ -3837,7 +3837,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1957)
 
-  Source: [ssl.h:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4219) · [LMX adapter: net.lm2:32983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32983) · [ssl.h:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4229) · [LMX adapter: net.lm2:32983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32983)
+  Source: [ssl.h:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4219) · [LMX adapter: net.lm2:32982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32982) · [ssl.h:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4229) · [LMX adapter: net.lm2:32982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32982)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d4dce6d4da36ff3e).
 
@@ -3845,13 +3845,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33239)
+- [`net.tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33238)
 
   Set own certificate and key for the current handshake
 
   **Result:** 0 on success or MBEDTLS_ERR_SSL_ALLOC_FAILED
 
-  **Call shape [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33239):**
+  **Call shape [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33238):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
@@ -3870,7 +3870,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1933)
 
-  Source: [ssl.h:4170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4170) · [LMX adapter: net.lm2:33228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33228) · [ssl.h:4185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4185) · [LMX adapter: net.lm2:33228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33228)
+  Source: [ssl.h:4170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4170) · [LMX adapter: net.lm2:33227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33227) · [ssl.h:4185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4185) · [LMX adapter: net.lm2:33227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_07c08b398ed5ed70).
 
@@ -3878,14 +3878,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32963)
+- [`net.tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32962)
 
   Set the pre-shared Key (PSK) for the current handshake.
 
   **Result:** `0` if successful.
   An `MBEDTLS_ERR_SSL_XXX` error code on failure.
 
-  **Call shape [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32963):**
+  **Call shape [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32962):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
@@ -3904,7 +3904,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2255)
 
-  Source: [ssl.h:3819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3819) · [LMX adapter: net.lm2:32952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32952) · [ssl.h:3835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3835) · [LMX adapter: net.lm2:32952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32952)
+  Source: [ssl.h:3819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3819) · [LMX adapter: net.lm2:32951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32951) · [ssl.h:3835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3835) · [LMX adapter: net.lm2:32951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7c703521245ac206).
 
@@ -3912,14 +3912,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33045)
+- [`net.tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33044)
 
   Set an opaque pre-shared Key (PSK) for the current handshake.
 
   **Result:** `0` if successful.
   An `MBEDTLS_ERR_SSL_XXX` error code on failure.
 
-  **Call shape [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33045):**
+  **Call shape [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33044):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
@@ -3951,7 +3951,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2347)
 
-  Source: [ssl.h:3839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3839) · [LMX adapter: net.lm2:33034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33034) · [ssl.h:3859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3859) · [LMX adapter: net.lm2:33034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33034)
+  Source: [ssl.h:3839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3839) · [LMX adapter: net.lm2:33033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33033) · [ssl.h:3859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3859) · [LMX adapter: net.lm2:33033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fd684eab918b6822).
 
@@ -3959,11 +3959,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33029)
+- [`net.tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33028)
 
   Set a connection-specific verification callback (optional).
 
-  **Call shape [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33029):**
+  **Call shape [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33028):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
@@ -3987,7 +3987,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1965)
 
-  Source: [ssl.h:2555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2555) · [LMX adapter: net.lm2:33019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33019) · [ssl.h:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2573) · [LMX adapter: net.lm2:33019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33019)
+  Source: [ssl.h:2555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2555) · [LMX adapter: net.lm2:33018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33018) · [ssl.h:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2573) · [LMX adapter: net.lm2:33018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33018)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_de0a20a80d83050f).
 
@@ -4006,11 +4006,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 | `min`, `max`, `allow_legacy`, `renegotiation`, `max_records`, `period` | min/max are DTLS timeout bounds in milliseconds. Flags control renegotiation; max_records limits waiting for the peer response. period is a record-counter threshold encoded as a big-endian 64-bit integer, not a time interval. |
 | `dtls_srtp_info` | Output structure receiving the negotiated DTLS-SRTP profile and related parameters. |
 
-- [`net.tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32826)
+- [`net.tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32825)
 
   Set retransmit timeout values for the DTLS handshake. (DTLS only, no effect on TLS.)
 
-  **Call shape [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32826):**
+  **Call shape [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32825):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
@@ -4044,7 +4044,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1661)
 
-  Source: [ssl.h:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3225) · [LMX adapter: net.lm2:32818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32818) · [ssl.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3256) · [LMX adapter: net.lm2:32818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32818)
+  Source: [ssl.h:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3225) · [LMX adapter: net.lm2:32817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32817) · [ssl.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3256) · [LMX adapter: net.lm2:32817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32817)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5cce765a69ec5b16).
 
@@ -4052,11 +4052,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32210)
+- [`net.tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32209)
 
   Prevent or allow legacy renegotiation. (Default: MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION)
 
-  **Call shape [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32210):**
+  **Call shape [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32209):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
@@ -4087,7 +4087,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:3046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3046)
 
-  Source: [ssl.h:4714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4714) · [LMX adapter: net.lm2:32202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32202) · [ssl.h:4741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4741) · [LMX adapter: net.lm2:32202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32202)
+  Source: [ssl.h:4714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4714) · [LMX adapter: net.lm2:32201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32201) · [ssl.h:4741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4741) · [LMX adapter: net.lm2:32201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_557c9f02c85d8a28).
 
@@ -4095,11 +4095,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32294)
+- [`net.tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32293)
 
   Enable / Disable renegotiation support for connection when initiated by peer (Default: MBEDTLS_SSL_RENEGOTIATION_DISABLED)
 
-  **Call shape [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32294):**
+  **Call shape [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32293):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
@@ -4120,7 +4120,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3052)
 
-  Source: [ssl.h:4694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4694) · [LMX adapter: net.lm2:32285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32285) · [ssl.h:4711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4711) · [LMX adapter: net.lm2:32285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32285)
+  Source: [ssl.h:4694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4694) · [LMX adapter: net.lm2:32284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32284) · [ssl.h:4711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4711) · [LMX adapter: net.lm2:32284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46fe76af87eaed95).
 
@@ -4128,11 +4128,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32268)
+- [`net.tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32267)
 
   Enforce renegotiation requests. (Default: enforced, max_records = 16)
 
-  **Call shape [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32268):**
+  **Call shape [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32267):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
@@ -4173,7 +4173,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3057)
 
-  Source: [ssl.h:4744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4744) · [LMX adapter: net.lm2:32260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32260) · [ssl.h:4781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4781) · [LMX adapter: net.lm2:32260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32260)
+  Source: [ssl.h:4744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4744) · [LMX adapter: net.lm2:32259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32259) · [ssl.h:4781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4781) · [LMX adapter: net.lm2:32259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_45c988ea5d84160b).
 
@@ -4181,11 +4181,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32129)
+- [`net.tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32128)
 
   Set record counter threshold for periodic renegotiation. (Default: 2^48 - 1)
 
-  **Call shape [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32129):**
+  **Call shape [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32128):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
@@ -4216,7 +4216,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:3062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3062)
 
-  Source: [ssl.h:4783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4783) · [LMX adapter: net.lm2:32122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32122) · [ssl.h:4808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4808) · [LMX adapter: net.lm2:32122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32122)
+  Source: [ssl.h:4783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4783) · [LMX adapter: net.lm2:32121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32121) · [ssl.h:4808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4808) · [LMX adapter: net.lm2:32121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e0fca0091589b19).
 
@@ -4224,11 +4224,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31946)
+- [`net.tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31945)
 
   Get the negotiated DTLS-SRTP information: Protection profile and MKI value.
 
-  **Call shape [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31946):**
+  **Call shape [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31945):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
@@ -4245,7 +4245,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2983)
 
-  Source: [ssl.h:4404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4404) · [LMX adapter: net.lm2:31936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31936) · [ssl.h:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4422) · [LMX adapter: net.lm2:31936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31936)
+  Source: [ssl.h:4404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4404) · [LMX adapter: net.lm2:31935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31935) · [ssl.h:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4422) · [LMX adapter: net.lm2:31935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9ccc437a7b7e35df).
 
@@ -4253,7 +4253,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33913)
+- [`net.tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33912)
 
   Perform the SSL handshake
 
@@ -4288,7 +4288,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   Another SSL error code - in this case you must stop using
   the context (see below).
 
-  **Call shape [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33913):**
+  **Call shape [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33912):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
@@ -4349,7 +4349,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:4677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4677)
 
-  Source: [ssl_tls.c:4674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4674) · [ssl.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5051) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
+  Source: [ssl_tls.c:4674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4674) · [ssl.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5051) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f26d693f39a2ab5d).
 
@@ -4357,13 +4357,13 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33920)
+- [`net.tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33919)
 
   Perform a single step of the SSL handshake
 
   **Result:** See mbedtls_ssl_handshake().
 
-  **Call shape [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33920):**
+  **Call shape [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33919):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
@@ -4404,7 +4404,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4588)
 
-  Source: [ssl.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5151) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870) · [ssl.h:5186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5186) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
+  Source: [ssl.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5151) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869) · [ssl.h:5186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5186) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9b59fe02771060d).
 
@@ -4412,13 +4412,13 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33929)
+- [`net.tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33928)
 
   After calling mbedtls_ssl_handshake() to start the SSL handshake you can call this function to check whether the handshake is over for a given SSL context. This function should be also used to determine when to stop calling mbedtls_handshake_step() for that context.
 
   **Result:** `1` if handshake is over, `0` if it is still ongoing.
 
-  **Call shape [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33929):**
+  **Call shape [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33928):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
@@ -4437,9 +4437,9 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   After this call the count is 1 for true and 0 for false.
 
-  **Implementation in header:** [ssl.h:5146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5146) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
+  **Implementation in header:** [ssl.h:5146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5146) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869)
 
-  Source: [ssl.h:5135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5135) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870) · [ssl.h:5146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5146) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
+  Source: [ssl.h:5135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5135) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869) · [ssl.h:5146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5146) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5287956b5db49442).
 
@@ -4447,7 +4447,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33938)
+- [`net.tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33937)
 
   Initiate an SSL renegotiation on the running connection. Client: perform the renegotiation right now. Server: request renegotiation, which will be performed during the next call to mbedtls_ssl_read() if honored by client.
 
@@ -4455,7 +4455,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   value except #MBEDTLS_ERR_SSL_CLIENT_RECONNECT that can't
   happen during a renegotiation.
 
-  **Call shape [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33938):**
+  **Call shape [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33937):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
@@ -4480,7 +4480,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4788)
 
-  Source: [ssl_tls.c:4784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4784) · [ssl.h:5189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5189) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
+  Source: [ssl_tls.c:4784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4784) · [ssl.h:5189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5189) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bd50ad5e9fb2bb40).
 
@@ -4499,11 +4499,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `cache`, `ctx`, and `session` are the session cache, ticket context, and saved session to release, respectively.
 
-- [`net.tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33808)
+- [`net.tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33807)
 
   Free referenced items in a cache context and clear memory
 
-  **Call shape [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33808):**
+  **Call shape [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33807):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
@@ -4524,7 +4524,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_cache.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-390)
 
-  Source: [ssl_cache.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-176) · [LMX adapter: net.lm2:33803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33803) · [ssl_cache.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-181) · [LMX adapter: net.lm2:33803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33803)
+  Source: [ssl_cache.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-176) · [LMX adapter: net.lm2:33802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33802) · [ssl_cache.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-181) · [LMX adapter: net.lm2:33802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_795ffe3e44f5d086).
 
@@ -4532,11 +4532,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34011)
+- [`net.tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34010)
 
   Free referenced items in an SSL session including the peer certificate and clear memory
 
-  **Call shape [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34011):**
+  **Call shape [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34010):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_session_free(input_session)
@@ -4552,7 +4552,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_tls.c:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5011)
 
-  Source: [ssl.h:5816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5816) · [LMX adapter: net.lm2:34006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34006) · [ssl.h:5825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5825) · [LMX adapter: net.lm2:34006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34006)
+  Source: [ssl.h:5816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5816) · [LMX adapter: net.lm2:34005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34005) · [ssl.h:5825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5825) · [LMX adapter: net.lm2:34005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34005)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_51219455e6be4ce9).
 
@@ -4560,11 +4560,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34027)
+- [`net.tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34026)
 
   Free a context's content and zeroize it.
 
-  **Call shape [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34027):**
+  **Call shape [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34026):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
@@ -4579,7 +4579,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_ticket.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-535)
 
-  Source: [ssl_ticket.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-532) · [ssl_ticket.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-188) · [LMX adapter: net.lm2:34022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34022)
+  Source: [ssl_ticket.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-532) · [ssl_ticket.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-188) · [LMX adapter: net.lm2:34021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ade087c28481a06).
 
@@ -4596,7 +4596,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `cache`, `data`, `session_id`, `session_id_len` | cache/data selects the cache; cache_get looks up session_id of session_id_len bytes. Get_timeout returns cache lifetime in seconds. |
 | `ssl`, `session`, `ticket_creation_time` | Get_session copies connection ssl’s session into session; cache_get also fills session. Other queries read it; ticket_creation_time receives ticket creation time in milliseconds. |
 
-- [`net.tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31931)
+- [`net.tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31930)
 
   Cache get callback implementation (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
@@ -4605,7 +4605,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   no cache entry with specified session ID found, or
   any other negative error code for other failures.
 
-  **Call shape [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31931):**
+  **Call shape [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31930):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
@@ -4613,7 +4613,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_cache.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-74)
 
-  Source: [ssl_cache.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-83) · [LMX adapter: net.lm2:31916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31916) · [ssl_cache.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-99) · [LMX adapter: net.lm2:31916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31916)
+  Source: [ssl_cache.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-83) · [LMX adapter: net.lm2:31915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31915) · [ssl_cache.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-99) · [LMX adapter: net.lm2:31915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31915)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b801434d69547ce).
 
@@ -4621,13 +4621,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33799)
+- [`net.tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33798)
 
   Get the cache timeout
 
   **Result:** cache entry timeout in seconds
 
-  **Call shape [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33799):**
+  **Call shape [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33798):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
@@ -4640,9 +4640,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-161) · [LMX adapter: net.lm2:33792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33792)
+  **Implementation in header:** [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-161) · [LMX adapter: net.lm2:33791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33791)
 
-  Source: [ssl_cache.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-152) · [LMX adapter: net.lm2:33792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33792) · [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-161) · [LMX adapter: net.lm2:33792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33792)
+  Source: [ssl_cache.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-152) · [LMX adapter: net.lm2:33791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33791) · [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-161) · [LMX adapter: net.lm2:33791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33791)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ed315a64c0c37275).
 
@@ -4650,7 +4650,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31964)
+- [`net.tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31963)
 
   Export a session in order to resume it later.
 
@@ -4659,7 +4659,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   and serialized for storage via mbedtls_ssl_session_save().
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31964):**
+  **Call shape [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31963):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
@@ -4685,7 +4685,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3422)
 
-  Source: [ssl.h:5020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5020) · [LMX adapter: net.lm2:31951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31951) · [ssl.h:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5047) · [LMX adapter: net.lm2:31951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31951)
+  Source: [ssl.h:5020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5020) · [LMX adapter: net.lm2:31950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31950) · [ssl.h:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5047) · [LMX adapter: net.lm2:31950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_16a88148c20e61af).
 
@@ -4693,21 +4693,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33776)
+- [`net.tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33775)
 
   Get the ciphersuite-id.
 
   **Result:** int represetation for ciphersuite.
 
-  **Call shape [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33776):**
+  **Call shape [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33775):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
   ```
 
-  **Implementation in header:** [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2822) · [LMX adapter: net.lm2:33769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33769)
+  **Implementation in header:** [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2822) · [LMX adapter: net.lm2:33768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33768)
 
-  Source: [ssl.h:2815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2815) · [LMX adapter: net.lm2:33769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33769) · [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2822) · [LMX adapter: net.lm2:33769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33769)
+  Source: [ssl.h:2815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2815) · [LMX adapter: net.lm2:33768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33768) · [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2822) · [LMX adapter: net.lm2:33768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33768)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_621c7744588a72c0).
 
@@ -4715,13 +4715,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33787)
+- [`net.tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33786)
 
   Get the size of the session-id.
 
   **Result:** size_t size of session-id buffer.
 
-  **Call shape [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33787):**
+  **Call shape [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33786):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
@@ -4739,9 +4739,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
-  **Implementation in header:** [ssl.h:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2810) · [LMX adapter: net.lm2:33780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33780)
+  **Implementation in header:** [ssl.h:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2810) · [LMX adapter: net.lm2:33779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33779)
 
-  Source: [ssl.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2803) · [LMX adapter: net.lm2:33780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33780) · [ssl.h:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2810) · [LMX adapter: net.lm2:33780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33780)
+  Source: [ssl.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2803) · [LMX adapter: net.lm2:33779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33779) · [ssl.h:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2810) · [LMX adapter: net.lm2:33779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33779)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef1f92a96f78ef03).
 
@@ -4749,14 +4749,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33515)
+- [`net.tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33514)
 
   Get the creation time of a session ticket.
 
   **Result:** 0 on success,
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA if an input is not valid.
 
-  **Call shape [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33515):**
+  **Call shape [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33514):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
@@ -4770,9 +4770,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2775) · [LMX adapter: net.lm2:33506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33506)
+  **Implementation in header:** [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2775) · [LMX adapter: net.lm2:33505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33505)
 
-  Source: [ssl.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2762) · [LMX adapter: net.lm2:33506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33506) · [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2775) · [LMX adapter: net.lm2:33506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33506)
+  Source: [ssl.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2762) · [LMX adapter: net.lm2:33505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33505) · [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2775) · [LMX adapter: net.lm2:33505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33505)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f0a43f64786f0690).
 
@@ -4789,11 +4789,11 @@ Creation and initialization prepare working state; reset returns it to the start
 | `cache`, `ctx`, `session`, `ssl` | Init prepares cache, ticket, or session structures. Session_reset clears connection ssl for reuse while retaining application-set variables and callbacks. |
 | `conf`, `num_tickets`, `signal_new_session_tickets` | In the configuration, num_tickets sets the number of new TLS 1.3 tickets; signal_new_session_tickets enables notifying the application when they arrive. |
 
-- [`net.tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33814)
+- [`net.tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33813)
 
   Initialize an SSL cache context
 
-  **Call shape [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33814):**
+  **Call shape [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33813):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
@@ -4809,7 +4809,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_cache.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-24)
 
-  Source: [ssl_cache.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-7) · [ssl_cache.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-76) · [LMX adapter: net.lm2:33803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33803)
+  Source: [ssl_cache.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-7) · [ssl_cache.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-76) · [LMX adapter: net.lm2:33802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3774247418e53f58).
 
@@ -4817,11 +4817,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32790)
+- [`net.tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32789)
 
   Number of NewSessionTicket messages for the server to send after handshake completion.
 
-  **Call shape [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32790):**
+  **Call shape [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32789):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
@@ -4843,7 +4843,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3093)
 
-  Source: [ssl.h:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4670) · [LMX adapter: net.lm2:32783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32783) · [ssl.h:4687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4687) · [LMX adapter: net.lm2:32783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32783)
+  Source: [ssl.h:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4670) · [LMX adapter: net.lm2:32782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32782) · [ssl.h:4687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4687) · [LMX adapter: net.lm2:32782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_25e68b32fc89861d).
 
@@ -4851,11 +4851,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32306)
+- [`net.tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32305)
 
   Enable / Disable handling of TLS 1.3 NewSessionTicket messages (client only, TLS 1.3 only).
 
-  **Call shape [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32306):**
+  **Call shape [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32305):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
@@ -4884,7 +4884,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:3080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3080)
 
-  Source: [ssl.h:4636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4636) · [LMX adapter: net.lm2:32298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32298) · [ssl.h:4661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4661) · [LMX adapter: net.lm2:32298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32298)
+  Source: [ssl.h:4636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4636) · [LMX adapter: net.lm2:32297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32297) · [ssl.h:4661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4661) · [LMX adapter: net.lm2:32297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97edd31bdd160c62).
 
@@ -4892,11 +4892,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34017)
+- [`net.tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34016)
 
   Initialize SSL session structure
 
-  **Call shape [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34017):**
+  **Call shape [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34016):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_session_init(input_session)
@@ -4904,7 +4904,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1054)
 
-  Source: [ssl.h:5809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5809) · [LMX adapter: net.lm2:34006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34006) · [ssl.h:5814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5814) · [LMX adapter: net.lm2:34006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34006)
+  Source: [ssl.h:5809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5809) · [LMX adapter: net.lm2:34005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34005) · [ssl.h:5814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5814) · [LMX adapter: net.lm2:34005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34005)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f99d2d402dc93103).
 
@@ -4912,14 +4912,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33946)
+- [`net.tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33945)
 
   Reset an already initialized SSL context for re-use while retaining application-set variables, function pointers and data.
 
   **Result:** 0 if successful, or MBEDTLS_ERR_SSL_ALLOC_FAILED or
   MBEDTLS_ERR_SSL_HW_ACCEL_FAILED
 
-  **Call shape [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33946):**
+  **Call shape [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33945):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
@@ -4946,7 +4946,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1623)
 
-  Source: [ssl_tls.c:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1619) · [ssl.h:2097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2097) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
+  Source: [ssl_tls.c:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1619) · [ssl.h:2097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2097) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_947631777c9cecc2).
 
@@ -4954,11 +4954,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34033)
+- [`net.tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34032)
 
   Initialize a ticket context. (Just make it ready for mbedtls_ssl_ticket_setup() or mbedtls_ssl_ticket_free().)
 
-  **Call shape [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34033):**
+  **Call shape [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34032):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
@@ -4973,7 +4973,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_ticket.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-36)
 
-  Source: [ssl_ticket.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-33) · [ssl_ticket.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-87) · [LMX adapter: net.lm2:34022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34022)
+  Source: [ssl_ticket.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-33) · [ssl_ticket.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-87) · [LMX adapter: net.lm2:34021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_00b9df1e1a7d7dd1).
 
@@ -4992,7 +4992,7 @@ The following methods operate on the selected family’s state and data.
 | `session`, `buf`, `len`, `buf_len`, `olen` | Session_load reads len bytes from buf into session; save writes it to buf of capacity buf_len and reports required/written length through olen. |
 | `ctx`, `name`, `nlength`, `k`, `klength`, `lifetime` | Ticket_rotate changes context ctx’s key: name/nlength is the key name and k/klength its bytes. lifetime is ticket lifetime in seconds. |
 
-- [`net.tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31893)
+- [`net.tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31892)
 
   Remove the cache entry by the session ID (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
@@ -5001,7 +5001,7 @@ The following methods operate on the selected family’s state and data.
   exist.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31893):**
+  **Call shape [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31892):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
@@ -5022,7 +5022,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_cache.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-321)
 
-  Source: [ssl_cache.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-122) · [LMX adapter: net.lm2:31881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31881) · [ssl_cache.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-136) · [LMX adapter: net.lm2:31881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31881)
+  Source: [ssl_cache.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-122) · [LMX adapter: net.lm2:31880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31880) · [ssl_cache.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-136) · [LMX adapter: net.lm2:31880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31880)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_162ac2f2b9b4b41d).
 
@@ -5030,11 +5030,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32541)
+- [`net.tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32540)
 
   Set the session cache callbacks (server-side only) If not set, no session resuming is done (except if session tickets are enabled too).
 
-  **Call shape [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32541):**
+  **Call shape [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32540):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
@@ -5074,7 +5074,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1738)
 
-  Source: [ssl.h:3260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3260) · [LMX adapter: net.lm2:32529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32529) · [ssl.h:3297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3297) · [LMX adapter: net.lm2:32529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32529)
+  Source: [ssl.h:3260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3260) · [LMX adapter: net.lm2:32528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32528) · [ssl.h:3297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3297) · [LMX adapter: net.lm2:32528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32528)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_239c49c960ed4308).
 
@@ -5082,11 +5082,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32344)
+- [`net.tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32343)
 
   Enable / Disable TLS 1.2 session tickets (client only, TLS 1.2 only). Enabled by default.
 
-  **Call shape [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32344):**
+  **Call shape [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32343):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
@@ -5101,7 +5101,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3072)
 
-  Source: [ssl.h:4623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4623) · [LMX adapter: net.lm2:32336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32336) · [ssl.h:4633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4633) · [LMX adapter: net.lm2:32336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32336)
+  Source: [ssl.h:4623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4623) · [LMX adapter: net.lm2:32335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32335) · [ssl.h:4633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4633) · [LMX adapter: net.lm2:32335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3bcb30552182a80f).
 
@@ -5109,11 +5109,11 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32685)
+- [`net.tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32684)
 
   Configure SSL session ticket callbacks (server only). (Default: none.)
 
-  **Call shape [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32685):**
+  **Call shape [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32684):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
@@ -5131,7 +5131,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3100)
 
-  Source: [ssl.h:2742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2742) · [LMX adapter: net.lm2:32674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32674) · [ssl.h:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2756) · [LMX adapter: net.lm2:32674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32674)
+  Source: [ssl.h:2742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2742) · [LMX adapter: net.lm2:32673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32673) · [ssl.h:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2756) · [LMX adapter: net.lm2:32673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32673)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_90356865043fcfd7).
 
@@ -5139,7 +5139,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33501)
+- [`net.tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33500)
 
   Load serialized session data into a session structure. On client, this can be used for loading saved sessions before resuming them with mbedtls_ssl_set_session(). On server, this can be used for alternative implementations of session cache or session tickets.
 
@@ -5152,7 +5152,7 @@ The following methods operate on the selected family’s state and data.
   Another negative value for other kinds of errors (for
   example, unsupported features in the embedded certificate).
 
-  **Call shape [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33501):**
+  **Call shape [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33500):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
@@ -5197,7 +5197,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:4536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4536)
 
-  Source: [ssl_tls.c:4533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4533) · [ssl.h:3353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3353) · [LMX adapter: net.lm2:33483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33483)
+  Source: [ssl_tls.c:4533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4533) · [ssl.h:3353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3353) · [LMX adapter: net.lm2:33482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_682fff43be86772f).
 
@@ -5205,7 +5205,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31988)
+- [`net.tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31987)
 
   Save session structure as serialized data in a buffer. On client, this can be used for saving session data, potentially in non-volatile storage, for resuming later. On server, this can be used for alternative implementations of session cache or session tickets.
 
@@ -5215,7 +5215,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_SSL_SESSION_TICKETS configuration option is disabled
   and the session is a TLS 1.3 session.
 
-  **Call shape [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31988):**
+  **Call shape [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31987):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
@@ -5255,7 +5255,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:4459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4459)
 
-  Source: [ssl_tls.c:4456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4456) · [ssl.h:3410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3410) · [LMX adapter: net.lm2:31969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31969)
+  Source: [ssl_tls.c:4456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4456) · [ssl.h:3410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3410) · [LMX adapter: net.lm2:31968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31968)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0645b3c25608b8d4).
 
@@ -5263,14 +5263,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33540)
+- [`net.tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33539)
 
   Rotate session ticket encryption key to new specified key. Provides for external control of session ticket encryption key rotation, e.g. for synchronization between different machines. If this function is not used, or if not called before ticket lifetime expires, then a new session ticket encryption key is generated internally in order to avoid unbounded session ticket encryption key lifetimes.
 
   **Result:** 0 if successful,
   or a specific MBEDTLS_ERR_XXX error code
 
-  **Call shape [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33540):**
+  **Call shape [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33539):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
@@ -5303,7 +5303,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_ticket.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-154)
 
-  Source: [ssl_ticket.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-151) · [ssl_ticket.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-131) · [LMX adapter: net.lm2:33520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33520)
+  Source: [ssl_ticket.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-151) · [ssl_ticket.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-131) · [LMX adapter: net.lm2:33519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33519)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_38a897fd3d13785c).
 
@@ -5321,14 +5321,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `cache`, `max`, `timeout` | max limits cache entries; timeout supplies cache lifetime in seconds. |
 | `ctx`, `f_rng`, `p_rng`, `cipher`, `lifetime` | Ticket_setup takes a random-byte generator and its state, ticket-protection cipher, and lifetime in seconds. |
 
-- [`net.tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31911)
+- [`net.tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31910)
 
   Cache set callback implementation (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31911):**
+  **Call shape [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31910):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
@@ -5336,7 +5336,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_cache.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-246)
 
-  Source: [ssl_cache.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-104) · [LMX adapter: net.lm2:31898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31898) · [ssl_cache.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-117) · [LMX adapter: net.lm2:31898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31898)
+  Source: [ssl_cache.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-104) · [LMX adapter: net.lm2:31897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31897) · [ssl_cache.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-117) · [LMX adapter: net.lm2:31897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31897)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_84d2646f16f8e5af).
 
@@ -5344,11 +5344,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32000)
+- [`net.tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L31999)
 
   Set the maximum number of cache entries (Default: MBEDTLS_SSL_CACHE_DEFAULT_MAX_ENTRIES (50))
 
-  **Call shape [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32000):**
+  **Call shape [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L31999):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
@@ -5356,7 +5356,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_cache.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-381)
 
-  Source: [ssl_cache.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-167) · [LMX adapter: net.lm2:31993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31993) · [ssl_cache.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-174) · [LMX adapter: net.lm2:31993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31993)
+  Source: [ssl_cache.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-167) · [LMX adapter: net.lm2:31992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31992) · [ssl_cache.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-174) · [LMX adapter: net.lm2:31992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31992)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da91bcd33e2bf95e).
 
@@ -5364,11 +5364,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32011)
+- [`net.tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32010)
 
   Set the cache timeout (Default: MBEDTLS_SSL_CACHE_DEFAULT_TIMEOUT (1 day))
 
-  **Call shape [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32011):**
+  **Call shape [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32010):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
@@ -5383,7 +5383,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_cache.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-371)
 
-  Source: [ssl_cache.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-141) · [LMX adapter: net.lm2:32004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32004) · [ssl_cache.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-150) · [LMX adapter: net.lm2:32004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32004)
+  Source: [ssl_cache.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-141) · [LMX adapter: net.lm2:32003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32003) · [ssl_cache.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-150) · [LMX adapter: net.lm2:32003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32003)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dfa84f879f80a18e).
 
@@ -5391,7 +5391,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33150)
+- [`net.tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33149)
 
   Load a session for session resumption.
 
@@ -5403,7 +5403,7 @@ Settings control subsequent work; a callback connects an event to an application
   to be loaded.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33150):**
+  **Call shape [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33149):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
@@ -5453,7 +5453,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1750)
 
-  Source: [ssl.h:3304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3304) · [LMX adapter: net.lm2:33135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33135) · [ssl.h:3350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3350) · [LMX adapter: net.lm2:33135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33135)
+  Source: [ssl.h:3304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3304) · [LMX adapter: net.lm2:33134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33134) · [ssl.h:3350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3350) · [LMX adapter: net.lm2:33134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b5c6e7cc0487f26a).
 
@@ -5461,14 +5461,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33562)
+- [`net.tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33561)
 
   Prepare context to be actually used
 
   **Result:** 0 if successful,
   or a specific MBEDTLS_ERR_XXX error code
 
-  **Call shape [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33562):**
+  **Call shape [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33561):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
@@ -5495,7 +5495,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_ticket.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-214)
 
-  Source: [ssl_ticket.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-96) · [LMX adapter: net.lm2:33545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33545) · [ssl_ticket.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-126) · [LMX adapter: net.lm2:33545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33545)
+  Source: [ssl_ticket.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-96) · [LMX adapter: net.lm2:33544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33544) · [ssl_ticket.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-126) · [LMX adapter: net.lm2:33544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33544)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef3a85f25783b92b).
 
@@ -5514,13 +5514,13 @@ Read and write process application bytes through an established TLS session.
 | `buf`, `len`, `buflen` | Read fills buf of capacity len; write reads len bytes; a successful result reports the actual byte count. Check_record checks the first DTLS record in a buflen-byte buffer and modifies that buffer. |
 | `level`, `message` | Level and code of the TLS alert to send to the peer; close_notify sends the connection-close notification. |
 
-- [`net.tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33663)
+- [`net.tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33662)
 
   Check if there is data already read from the underlying transport but not yet processed.
 
   **Result:** 0 if nothing's pending, 1 otherwise.
 
-  **Call shape [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33663):**
+  **Call shape [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33662):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
@@ -5576,7 +5576,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5593)
 
-  Source: [ssl.h:4812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4812) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4850) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
+  Source: [ssl.h:4812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4812) · [LMX adapter: net.lm2:33655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33655) · [ssl.h:4850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4850) · [LMX adapter: net.lm2:33655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8fa7b1f1b08677fa).
 
@@ -5584,7 +5584,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32878)
+- [`net.tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32877)
 
   Check whether a buffer contains a valid and authentic record that has not been seen before. (DTLS only).
 
@@ -5602,7 +5602,7 @@ Read and write process application bytes through an established TLS session.
   In this case, the SSL context becomes unusable and needs
   to be freed or reset before reuse.
 
-  **Call shape [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32878):**
+  **Call shape [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32877):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
@@ -5636,7 +5636,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-320)
 
-  Source: [ssl.h:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2596) · [LMX adapter: net.lm2:32861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32861) · [ssl.h:2640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2640) · [LMX adapter: net.lm2:32861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32861)
+  Source: [ssl.h:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2596) · [LMX adapter: net.lm2:32860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32860) · [ssl.h:2640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2640) · [LMX adapter: net.lm2:32860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23c458326d72f4b2).
 
@@ -5644,13 +5644,13 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33877)
+- [`net.tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33876)
 
   Notify the peer that the connection is being closed
 
   **Result:** 0 if successful, or a specific SSL error code.
 
-  **Call shape [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33877):**
+  **Call shape [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33876):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
@@ -5669,7 +5669,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6394)
 
-  Source: [ssl.h:5408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5408) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870) · [ssl.h:5421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5421) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
+  Source: [ssl.h:5408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5408) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869) · [ssl.h:5421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5421) · [LMX adapter: net.lm2:33869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52e3d2c9f9f76d64).
 
@@ -5677,11 +5677,11 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32045)
+- [`net.tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32044)
 
   Enable or disable Encrypt-then-MAC (Default: MBEDTLS_SSL_ETM_ENABLED)
 
-  **Call shape [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32045):**
+  **Call shape [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32044):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
@@ -5698,7 +5698,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_tls.c:3019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3019)
 
-  Source: [ssl.h:4524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4524) · [LMX adapter: net.lm2:32038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32038) · [ssl.h:4535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4535) · [LMX adapter: net.lm2:32038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32038)
+  Source: [ssl.h:4524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4524) · [LMX adapter: net.lm2:32037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32037) · [ssl.h:4535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4535) · [LMX adapter: net.lm2:32037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5a501fe645e0815c).
 
@@ -5706,11 +5706,11 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32813)
+- [`net.tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32812)
 
   Set the timeout period for mbedtls_ssl_read() (Default: no timeout.)
 
-  **Call shape [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32813):**
+  **Call shape [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32812):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
@@ -5731,7 +5731,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_tls.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1719)
 
-  Source: [ssl.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2578) · [LMX adapter: net.lm2:32806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32806) · [ssl.h:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2594) · [LMX adapter: net.lm2:32806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32806)
+  Source: [ssl.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2578) · [LMX adapter: net.lm2:32805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32805) · [ssl.h:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2594) · [LMX adapter: net.lm2:32805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32805)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b4a957069c7ee4e1).
 
@@ -5739,14 +5739,14 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33677)
+- [`net.tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33676)
 
   Return the current maximum incoming record payload in bytes.
 
   **Result:** Current maximum payload for an incoming record,
   or a negative error code.
 
-  **Call shape [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33677):**
+  **Call shape [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33676):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
@@ -5769,7 +5769,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_tls.c:3387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3387)
 
-  Source: [ssl.h:4965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4965) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4983) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
+  Source: [ssl.h:4965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4965) · [LMX adapter: net.lm2:33655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33655) · [ssl.h:4983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4983) · [LMX adapter: net.lm2:33655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e33f031aa69524f7).
 
@@ -5777,14 +5777,14 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33684)
+- [`net.tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33683)
 
   Return the current maximum outgoing record payload in bytes.
 
   **Result:** Current maximum payload for an outgoing record,
   or a negative error code.
 
-  **Call shape [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33684):**
+  **Call shape [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33683):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
@@ -5814,7 +5814,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_tls.c:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3315)
 
-  Source: [ssl.h:4938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4938) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4963) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
+  Source: [ssl.h:4938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4938) · [LMX adapter: net.lm2:33655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33655) · [ssl.h:4963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4963) · [LMX adapter: net.lm2:33655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2fbdc3f591a2ed36).
 
@@ -5822,13 +5822,13 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33691)
+- [`net.tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33690)
 
   Return the (maximum) number of bytes added by the record layer: header + encryption/MAC overhead (inc. padding)
 
   **Result:** Current maximum record expansion in bytes
 
-  **Call shape [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33691):**
+  **Call shape [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33690):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
@@ -5836,7 +5836,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:5646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5646)
 
-  Source: [ssl.h:4928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4928) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4936) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
+  Source: [ssl.h:4928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4928) · [LMX adapter: net.lm2:33655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33655) · [ssl.h:4936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4936) · [LMX adapter: net.lm2:33655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f9b59591795aeb7c).
 
@@ -5844,7 +5844,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33310)
+- [`net.tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33309)
 
   Read at most 'len' application data bytes
 
@@ -5895,7 +5895,7 @@ Read and write process application bytes through an established TLS session.
   Another SSL error code - in this case you must stop using
   the context (see below).
 
-  **Call shape [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33310):**
+  **Call shape [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33309):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
@@ -5954,7 +5954,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:5989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5989)
 
-  Source: [ssl_msg.c:5986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5986) · [ssl.h:5215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5215) · [LMX adapter: net.lm2:33277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33277)
+  Source: [ssl_msg.c:5986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5986) · [ssl.h:5215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5215) · [LMX adapter: net.lm2:33276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33276)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b9e14ce70bc29964).
 
@@ -5962,7 +5962,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33323)
+- [`net.tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33322)
 
   Read at most 'len' bytes of early data
 
@@ -5976,7 +5976,7 @@ Read and write process application bytes through an established TLS session.
   mbedtls_ssl_write() for `ssl` that has returned
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA.
 
-  **Call shape [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33323):**
+  **Call shape [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33322):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
@@ -6019,7 +6019,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:6163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6163)
 
-  Source: [ssl.h:5426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5426) · [LMX adapter: net.lm2:33277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33277) · [ssl.h:5473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5473) · [LMX adapter: net.lm2:33277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33277)
+  Source: [ssl.h:5426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5426) · [LMX adapter: net.lm2:33276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33276) · [ssl.h:5473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5473) · [LMX adapter: net.lm2:33276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33276)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_89b2578404f024d7).
 
@@ -6027,13 +6027,13 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33408)
+- [`net.tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33407)
 
   Send an alert message
 
   **Result:** 0 if successful, or a specific SSL error code.
 
-  **Call shape [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33408):**
+  **Call shape [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33407):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
@@ -6052,7 +6052,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:5344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5344)
 
-  Source: [ssl.h:5389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5389) · [LMX adapter: net.lm2:33397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33397) · [ssl.h:5405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5405) · [LMX adapter: net.lm2:33397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33397)
+  Source: [ssl.h:5389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5389) · [LMX adapter: net.lm2:33396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33396) · [ssl.h:5405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5405) · [LMX adapter: net.lm2:33396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33396)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23c0f54abfb64c04).
 
@@ -6060,7 +6060,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32920)
+- [`net.tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32919)
 
   Try to write exactly 'len' application data bytes
 
@@ -6093,7 +6093,7 @@ Read and write process application bytes through an established TLS session.
   Another SSL error code - in this case you must stop using
   the context (see below).
 
-  **Call shape [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32920):**
+  **Call shape [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32919):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
@@ -6145,7 +6145,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:6255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6255)
 
-  Source: [ssl_msg.c:6252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6252) · [ssl.h:5314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5314) · [LMX adapter: net.lm2:32883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32883)
+  Source: [ssl_msg.c:6252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6252) · [ssl.h:5314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5314) · [LMX adapter: net.lm2:32882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32882)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da5046946eac0683).
 
@@ -6153,7 +6153,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net.tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32932)
+- [`net.tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32931)
 
   Try to write exactly 'len' application data bytes while performing the handshake (early data).
 
@@ -6167,7 +6167,7 @@ Read and write process application bytes through an established TLS session.
   #MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA is returned when it
   is not possible to write early data for the SSL context
 
-  **Call shape [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32932):**
+  **Call shape [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32931):**
 
   ```lm2
   net.tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
@@ -6247,7 +6247,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:6287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6287)
 
-  Source: [ssl.h:5478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5478) · [LMX adapter: net.lm2:32883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32883) · [ssl.h:5562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5562) · [LMX adapter: net.lm2:32883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32883)
+  Source: [ssl.h:5478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5478) · [LMX adapter: net.lm2:32882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32882) · [ssl.h:5562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5562) · [LMX adapter: net.lm2:32882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32882)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6405ca305e26891b).
 

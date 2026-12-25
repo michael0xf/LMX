@@ -41,9 +41,12 @@ sides. `@x` takes an address, `p@` dereferences, and leading `\` selects lexical
 scope. To address a complete path, write `@(S\field)`. A whole transition is one
 Structure headed by `\` with ready pointers and computed pointer steps.
 
-Every kernel package uses one dot at its first field boundary and `\` for later
-steps: `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`.
-Import the package as `import: math.*`. Ordinary user Structures keep their own
+An [included file](LMX_grammar.en.md#paths) is a Structure named after the file
+without its directory or extension. After `include: "parts.lm2"` its fields are
+available as `parts.limit`, `parts.const\size` and `parts.Parser\read`. Kernel
+packages use the same first dot and subsequent `\`, as in `math.cephes\sqrt`,
+`sys.c\layout` and `crypto.monocypher\crypto_aead_lock`. Use `import: math.*`
+to bring eligible names into scope. Ordinary user Structures keep their own
 paths, including a local `net\layers`. Any identifier root may use the first dot,
 as in `library.member\child` and `import: library.*`; the parser does not need
 a known package name. Name existence and meaning are resolved later.

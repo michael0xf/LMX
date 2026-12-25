@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| Hubbub | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L61625) | Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками. |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L61794) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| Hubbub | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L61624) | Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L61793) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Содержание
 
@@ -32,13 +32,13 @@ HTML разбирают целиком или порциями через кон
 | `filename`, `size`, `enc`, `options`, `buffer`, `chunk`, `encoding` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `sax`, `user_data`, `userData` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document.html\htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61866)
+- [`document.html\htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61865)
 
   Создайте context синтаксического анализатора для чтения из файла.
 
   **Результат:** новый context синтаксического анализатора или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61866):**
+  **Форма вызова [`htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61865):**
 
   ```lm2
   document.html\libxml2\htmlCreateFileParserCtxt(input_filename input_encoding)
@@ -57,7 +57,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5322)
 
-  Источник: [HTMLparser.c:5307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5307) · [HTMLparser.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-162) · [LMX adapter: document.lm2:61858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61858)
+  Источник: [HTMLparser.c:5307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5307) · [HTMLparser.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-162) · [LMX adapter: document.lm2:61857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61857)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8393bec132e885e2).
 
@@ -65,13 +65,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61940)
+- [`document.html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61939)
 
   Создайте context синтаксического анализатора для документа HTML, находящегося в memory. input buffer не должен содержать null terminator.
 
   **Результат:** новый context parser или NULL
 
-  **Форма вызова [`htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61940):**
+  **Форма вызова [`htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61939):**
 
   ```lm2
   document.html\libxml2\htmlCreateMemoryParserCtxt(input_buffer input_size)
@@ -86,7 +86,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4681)
 
-  Источник: [HTMLparser.c:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4670) · [HTMLparser.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-147) · [LMX adapter: document.lm2:61930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61930)
+  Источник: [HTMLparser.c:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4670) · [HTMLparser.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-147) · [LMX adapter: document.lm2:61929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61929)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c226153d6de3468).
 
@@ -94,13 +94,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62257)
+- [`document.html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62256)
 
   Интерфейсы для режима Push.
 
   **Результат:** новый context синтаксического анализатора или NULL, если memory allocation не удалось.
 
-  **Форма вызова [`htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62257):**
+  **Форма вызова [`htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62256):**
 
   ```lm2
   document.html\libxml2\htmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename input_enc)
@@ -115,7 +115,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5218)
 
-  Источник: [HTMLparser.c:5205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5205) · [HTMLparser.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-193) · [LMX adapter: document.lm2:62240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62240)
+  Источник: [HTMLparser.c:5205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5205) · [HTMLparser.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-193) · [LMX adapter: document.lm2:62239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62239)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d8af7ab2f6a3d1dd).
 
@@ -123,11 +123,11 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L62732)
+- [`document.html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L62731)
 
   Сбросить context parser
 
-  **Форма вызова [`htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L62732):**
+  **Форма вызова [`htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L62731):**
 
   ```lm2
   document.html\libxml2\htmlCtxtReset(input_ctxt)
@@ -142,7 +142,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5491)
 
-  Источник: [HTMLparser.c:5483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5483) · [HTMLparser.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-299) · [LMX adapter: document.lm2:62727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62727)
+  Источник: [HTMLparser.c:5483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5483) · [HTMLparser.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-299) · [LMX adapter: document.lm2:62726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62726)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b9a749a3cfdd86f8).
 
@@ -150,13 +150,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62200)
+- [`document.html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62199)
 
   Применяет параметры к context синтаксического анализатора. Неустановленные параметры удаляются.
 
   **Результат:** 0 в случае успеха, набор неизвестных или нереализованных опций в случае ошибки.
 
-  **Форма вызова [`htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62200):**
+  **Форма вызова [`htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62199):**
 
   ```lm2
   document.html\libxml2\htmlCtxtSetOptions(input_ctxt input_options)
@@ -173,7 +173,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5567)
 
-  Источник: [HTMLparser.c:5553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5553) · [HTMLparser.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-301) · [LMX adapter: document.lm2:62191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62191)
+  Источник: [HTMLparser.c:5553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5553) · [HTMLparser.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-301) · [LMX adapter: document.lm2:62190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_54666ed822a6148a).
 
@@ -181,13 +181,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62208)
+- [`document.html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62207)
 
   Применяет параметры к context синтаксического анализатора. Следующие параметры никогда не сбрасываются и могут быть только включены:
 
   **Результат:** 0 в случае успеха, набор неизвестных или нереализованных опций в случае ошибки.
 
-  **Форма вызова [`htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62208):**
+  **Форма вызова [`htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62207):**
 
   ```lm2
   document.html\libxml2\htmlCtxtUseOptions(input_ctxt input_options)
@@ -211,7 +211,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5593)
 
-  Источник: [HTMLparser.c:5572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5572) · [HTMLparser.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-304) · [LMX adapter: document.lm2:62191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62191)
+  Источник: [HTMLparser.c:5572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5572) · [HTMLparser.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-304) · [LMX adapter: document.lm2:62190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fc747a640127d44a).
 
@@ -219,11 +219,11 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62738)
+- [`document.html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62737)
 
   Освободите всю memory, используемую context анализатора. Однако проанализированный документ в `ctxt->myDoc` не освобождается.
 
-  **Форма вызова [`htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62738):**
+  **Форма вызова [`htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62737):**
 
   ```lm2
   document.html\libxml2\htmlFreeParserCtxt(input_ctxt)
@@ -231,7 +231,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4583)
 
-  Источник: [HTMLparser.c:4576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4576) · [HTMLparser.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-211) · [LMX adapter: document.lm2:62727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62727)
+  Источник: [HTMLparser.c:4576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4576) · [HTMLparser.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-211) · [LMX adapter: document.lm2:62726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62726)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ad7ae0db4d717ae).
 
@@ -239,13 +239,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62616)
+- [`document.html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62615)
 
   Выделите и инициализируйте новый context анализатора HTML.
 
   **Результат:** htmlParserCtxt или NULL в случае ошибки распределения
 
-  **Форма вызова [`htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62616):**
+  **Форма вызова [`htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62615):**
 
   ```lm2
   document.html\libxml2\htmlNewParserCtxt()
@@ -266,7 +266,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4603)
 
-  Источник: [HTMLparser.c:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4588) · [HTMLparser.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-141) · [LMX adapter: document.lm2:62609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62609)
+  Источник: [HTMLparser.c:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4588) · [HTMLparser.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-141) · [LMX adapter: document.lm2:62608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62608)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9d8fb9ada012a8a9).
 
@@ -274,13 +274,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62119)
+- [`document.html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62118)
 
   Выделите и инициализируйте новый context анализатора HTML SAX . Если `userData` — NULL, context анализатора будет передан как пользовательские данные.
 
   **Результат:** htmlParserCtxt или NULL в случае ошибки распределения
 
-  **Форма вызова [`htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62119):**
+  **Форма вызова [`htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62118):**
 
   ```lm2
   document.html\libxml2\htmlNewSAXParserCtxt(input_sax input_userData)
@@ -300,7 +300,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4624)
 
-  Источник: [HTMLparser.c:4608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4608) · [HTMLparser.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-143) · [LMX adapter: document.lm2:62109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62109)
+  Источник: [HTMLparser.c:4608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4608) · [HTMLparser.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-143) · [LMX adapter: document.lm2:62108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59fef8f394eab9e5).
 
@@ -308,13 +308,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L61653)
+- [`document.html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L61652)
 
   Создать анализатор шума
 
   **Результат:** HUBBUB_OK в случае успеха, HUBBUB_BADPARM в случае неверных parameter, HUBBUB_NOMEM в случае нехватки memory, HUBBUB_BADENCODING, если `enc` не поддерживается.
 
-  **Форма вызова [`hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L61653):**
+  **Форма вызова [`hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L61652):**
 
   ```lm2
   document.html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
@@ -322,7 +322,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-41)
 
-  Источник: [parser.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-30) · [parser.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-66) · [LMX adapter: document.lm2:61641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61641)
+  Источник: [parser.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-30) · [parser.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-66) · [LMX adapter: document.lm2:61640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61640)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_86a323297ca71ae4).
 
@@ -330,13 +330,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L61727)
+- [`document.html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L61726)
 
   Уничтожить parser гомона
 
   **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L61727):**
+  **Форма вызова [`hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L61726):**
 
   ```lm2
   document.html\libhubbub\hubbub_parser_destroy(input_parser)
@@ -359,7 +359,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-102)
 
-  Источник: [parser.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-96) · [parser.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-69) · [LMX adapter: document.lm2:61713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
+  Источник: [parser.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-96) · [parser.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-69) · [LMX adapter: document.lm2:61712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_8d1840bcbefef2a3).
 
@@ -367,13 +367,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L61708)
+- [`document.html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L61707)
 
   Прочитать кодировку документа
 
   **Результат:** pointer на имя набора символов (постоянный; не освобождать) или NULL, если неизвестно.
 
-  **Форма вызова [`hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L61708):**
+  **Форма вызова [`hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L61707):**
 
   ```lm2
   document.html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
@@ -381,7 +381,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-305)
 
-  Источник: [parser.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-298) · [parser.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-101) · [LMX adapter: document.lm2:61699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61699)
+  Источник: [parser.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-298) · [parser.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-101) · [LMX adapter: document.lm2:61698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61698)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_e2784a553a9c62f1).
 
@@ -389,13 +389,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L61694)
+- [`document.html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L61693)
 
   Настройка parser хаба
 
   **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L61694):**
+  **Форма вызова [`hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L61693):**
 
   ```lm2
   document.html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
@@ -403,7 +403,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-126)
 
-  Источник: [parser.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-118) · [parser.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-72) · [LMX adapter: document.lm2:61683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61683)
+  Источник: [parser.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-118) · [parser.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-72) · [LMX adapter: document.lm2:61682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_53e6c2b008cdd53d).
 
@@ -419,13 +419,13 @@ HTML разбирают целиком или порциями через кон
 | `encoding`, `options`, `URL`, `filename`, `size`, `fd`, `buffer`, `len` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `sax`, `ioread`, `ioclose`, `ioctx`, `userData` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document.html\htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62235)
+- [`document.html\htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62234)
 
   Разберите документ HTML и верните результирующее дерево документа.
 
   **Результат:** результирующее дерево документов или NULL
 
-  **Форма вызова [`htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62235):**
+  **Форма вызова [`htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62234):**
 
   ```lm2
   document.html\libxml2\htmlCtxtParseDocument(input_ctxt input_input)
@@ -440,7 +440,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5622)
 
-  Источник: [HTMLparser.c:5612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5612) · [HTMLparser.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-334) · [LMX adapter: document.lm2:62226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62226)
+  Источник: [HTMLparser.c:5612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5612) · [HTMLparser.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-334) · [LMX adapter: document.lm2:62225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11f1ae941b26a5e2).
 
@@ -448,13 +448,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62547)
+- [`document.html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62546)
 
   Разберите документ HTML в memory и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62547):**
+  **Форма вызова [`htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62546):**
 
   ```lm2
   document.html\libxml2\htmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
@@ -469,7 +469,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5850)
 
-  Источник: [HTMLparser.c:5837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5837) · [HTMLparser.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-337) · [LMX adapter: document.lm2:62533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62533)
+  Источник: [HTMLparser.c:5837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5837) · [HTMLparser.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-337) · [LMX adapter: document.lm2:62532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62532)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed04e8707b462b55).
 
@@ -477,13 +477,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L62528)
+- [`document.html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L62527)
 
   Проанализируйте HTML из file descriptor и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L62528):**
+  **Форма вызова [`htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L62527):**
 
   ```lm2
   document.html\libxml2\htmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
@@ -500,7 +500,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5950)
 
-  Источник: [HTMLparser.c:5934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5934) · [HTMLparser.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-355) · [LMX adapter: document.lm2:62514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62514)
+  Источник: [HTMLparser.c:5934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5934) · [HTMLparser.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-355) · [LMX adapter: document.lm2:62513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb909daa38e0818c).
 
@@ -508,13 +508,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L62488)
+- [`document.html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L62487)
 
   Анализируйте файл HTML из файловой системы, сети или пользовательского loader ресурсов.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L62488):**
+  **Форма вызова [`htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L62487):**
 
   ```lm2
   document.html\libxml2\htmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
@@ -529,7 +529,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5882)
 
-  Источник: [HTMLparser.c:5869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5869) · [HTMLparser.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-343) · [LMX adapter: document.lm2:62476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62476)
+  Источник: [HTMLparser.c:5869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5869) · [HTMLparser.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-343) · [LMX adapter: document.lm2:62475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1b903145c34b1de2).
 
@@ -537,13 +537,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L62570)
+- [`document.html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L62569)
 
   Разберите документ HTML на основе function ввода-вывода, исходного кода и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L62570):**
+  **Форма вызова [`htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L62569):**
 
   ```lm2
   document.html\libxml2\htmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
@@ -558,7 +558,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5983)
 
-  Источник: [HTMLparser.c:5968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5968) · [HTMLparser.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-361) · [LMX adapter: document.lm2:62552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62552)
+  Источник: [HTMLparser.c:5968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5968) · [HTMLparser.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-361) · [LMX adapter: document.lm2:62551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_31f4aada4be6f0d2).
 
@@ -566,13 +566,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62509)
+- [`document.html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62508)
 
   Разберите документ HTML в memory и постройте дерево. input buffer не должен содержать null terminator.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62509):**
+  **Форма вызова [`htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62508):**
 
   ```lm2
   document.html\libxml2\htmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
@@ -587,7 +587,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5915)
 
-  Источник: [HTMLparser.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5900) · [HTMLparser.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-348) · [LMX adapter: document.lm2:62493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62493)
+  Источник: [HTMLparser.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5900) · [HTMLparser.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-348) · [LMX adapter: document.lm2:62492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e8940987c859ecda).
 
@@ -595,13 +595,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62186)
+- [`document.html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62185)
 
   Разобрать фрагмент memory в режиме push-parser.
 
   **Результат:** код xmlParserErrors (0 в случае успеха).
 
-  **Форма вызова [`htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62186):**
+  **Форма вызова [`htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62185):**
 
   ```lm2
   document.html\libxml2\htmlParseChunk(input_ctxt input_chunk input_size input_terminate)
@@ -623,7 +623,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5157)
 
-  Источник: [HTMLparser.c:5134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5134) · [HTMLparser.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-204) · [LMX adapter: document.lm2:62174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62174)
+  Источник: [HTMLparser.c:5134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5134) · [HTMLparser.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-204) · [LMX adapter: document.lm2:62173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_672df058f269aa56).
 
@@ -631,13 +631,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62133)
+- [`document.html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62132)
 
   Разберите документ HTML в memory и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62133):**
+  **Форма вызова [`htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62132):**
 
   ```lm2
   document.html\libxml2\htmlParseDoc(input_cur input_encoding)
@@ -654,7 +654,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5302)
 
-  Источник: [HTMLparser.c:5289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5289) · [HTMLparser.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-159) · [LMX adapter: document.lm2:62124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62124)
+  Источник: [HTMLparser.c:5289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5289) · [HTMLparser.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-159) · [LMX adapter: document.lm2:62123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62123)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_81286061657f6dc4).
 
@@ -662,13 +662,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62723)
+- [`document.html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62722)
 
   Разберите документ HTML и вызовите обработчики SAX. Это полезно, если вас интересуют только пользовательские callback SAX. Если вам нужно дерево документов, используйте #htmlCtxtParseDocument.
 
   **Результат:** 0, -1  в случае ошибки.
 
-  **Форма вызова [`htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62723):**
+  **Форма вызова [`htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62722):**
 
   ```lm2
   document.html\libxml2\htmlParseDocument(input_ctxt)
@@ -676,7 +676,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4397)
 
-  Источник: [HTMLparser.c:4388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4388) · [HTMLparser.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-151) · [LMX adapter: document.lm2:62715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62715)
+  Источник: [HTMLparser.c:4388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4388) · [HTMLparser.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-151) · [LMX adapter: document.lm2:62714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62714)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad5b75884791da72).
 
@@ -684,11 +684,11 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L62711)
+- [`document.html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L62710)
 
   Это сохранено для совместимости с предыдущими версиями кода.
 
-  **Форма вызова [`htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L62711):**
+  **Форма вызова [`htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L62710):**
 
   ```lm2
   document.html\libxml2\htmlParseElement(input_ctxt)
@@ -703,7 +703,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4307)
 
-  Источник: [HTMLparser.c:4299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4299) · [HTMLparser.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-138) · [LMX adapter: document.lm2:62705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62705)
+  Источник: [HTMLparser.c:4299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4299) · [HTMLparser.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-138) · [LMX adapter: document.lm2:62704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1dd78901faf0e1aa).
 
@@ -711,13 +711,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L61878)
+- [`document.html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L61877)
 
   Разберите файл HTML и постройте дерево.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L61878):**
+  **Форма вызова [`htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L61877):**
 
   ```lm2
   document.html\libxml2\htmlParseFile(input_filename input_encoding)
@@ -737,7 +737,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5401)
 
-  Источник: [HTMLparser.c:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5392) · [HTMLparser.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-171) · [LMX adapter: document.lm2:61870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61870)
+  Источник: [HTMLparser.c:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5392) · [HTMLparser.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-171) · [LMX adapter: document.lm2:61869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61869)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_63fb2f2c9da20a24).
 
@@ -745,13 +745,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62150)
+- [`document.html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62149)
 
   Удобная function для анализа документа HTML из string с нулевым завершением.
 
   **Результат:** полученное дерево документов.
 
-  **Форма вызова [`htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62150):**
+  **Форма вызова [`htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62149):**
 
   ```lm2
   document.html\libxml2\htmlReadDoc(input_cur input_URL input_encoding input_options)
@@ -766,7 +766,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5666)
 
-  Источник: [HTMLparser.c:5653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5653) · [HTMLparser.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-307) · [LMX adapter: document.lm2:62138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62138)
+  Источник: [HTMLparser.c:5653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5653) · [HTMLparser.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-307) · [LMX adapter: document.lm2:62137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62137)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_87eccb35e77d2c9f).
 
@@ -774,13 +774,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62025)
+- [`document.html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62024)
 
   Удобная function для анализа документа HTML по file descriptor.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62025):**
+  **Форма вызова [`htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62024):**
 
   ```lm2
   document.html\libxml2\htmlReadFd(input_fd input_URL input_encoding input_options)
@@ -797,7 +797,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5778)
 
-  Источник: [HTMLparser.c:5762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5762) · [HTMLparser.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-322) · [LMX adapter: document.lm2:62013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62013)
+  Источник: [HTMLparser.c:5762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5762) · [HTMLparser.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-322) · [LMX adapter: document.lm2:62012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62012)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3bd21c478838235).
 
@@ -805,13 +805,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L61906)
+- [`document.html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L61905)
 
   Удобная function для анализа файла HTML из файловой системы, сети или глобального loader ресурсов, определяемых пользователем.
 
   **Результат:** полученное дерево документов.
 
-  **Форма вызова [`htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L61906):**
+  **Форма вызова [`htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L61905):**
 
   ```lm2
   document.html\libxml2\htmlReadFile(input_URL input_encoding input_options)
@@ -826,7 +826,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5701)
 
-  Источник: [HTMLparser.c:5689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5689) · [HTMLparser.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-312) · [LMX adapter: document.lm2:61895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61895)
+  Источник: [HTMLparser.c:5689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5689) · [HTMLparser.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-312) · [LMX adapter: document.lm2:61894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61894)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34acf63c3ecc1941).
 
@@ -834,13 +834,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L62591)
+- [`document.html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L62590)
 
   Удобная function для анализа документа HTML на основе function ввода-вывода и context.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L62591):**
+  **Форма вызова [`htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L62590):**
 
   ```lm2
   document.html\libxml2\htmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
@@ -855,7 +855,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5814)
 
-  Источник: [HTMLparser.c:5799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5799) · [HTMLparser.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-327) · [LMX adapter: document.lm2:62575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62575)
+  Источник: [HTMLparser.c:5799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5799) · [HTMLparser.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-327) · [LMX adapter: document.lm2:62574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62574)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e7a3144acdb46a0d).
 
@@ -863,13 +863,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L61960)
+- [`document.html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L61959)
 
   Удобная function анализа документа HTML из memory. input buffer не должен содержать null terminator.
 
   **Результат:** Полученное дерево документа.
 
-  **Форма вызова [`htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L61960):**
+  **Форма вызова [`htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L61959):**
 
   ```lm2
   document.html\libxml2\htmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
@@ -884,7 +884,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5736)
 
-  Источник: [HTMLparser.c:5722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5722) · [HTMLparser.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-316) · [LMX adapter: document.lm2:61945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61945)
+  Источник: [HTMLparser.c:5722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5722) · [HTMLparser.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-316) · [LMX adapter: document.lm2:61944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61944)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8de8fd71e53ca73c).
 
@@ -892,13 +892,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62169)
+- [`document.html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62168)
 
   Разберите документ HTML в memory. Если sax не NULL, используйте callback SAX для обработки событий синтаксического анализа. Если sax равен NULL, вернитесь к поведению DOM по умолчанию и верните дерево.
 
   **Результат:** результирующее дерево документа, если только SAX не является NULL или документ неправильно сформирован.
 
-  **Форма вызова [`htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62169):**
+  **Форма вызова [`htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62168):**
 
   ```lm2
   document.html\libxml2\htmlSAXParseDoc(input_cur input_encoding input_sax input_userData)
@@ -913,7 +913,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5265)
 
-  Источник: [HTMLparser.c:5249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5249) · [HTMLparser.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-154) · [LMX adapter: document.lm2:62155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62155)
+  Источник: [HTMLparser.c:5249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5249) · [HTMLparser.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-154) · [LMX adapter: document.lm2:62154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62154)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4bb4b6c3b7f9c1d9).
 
@@ -921,13 +921,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L61925)
+- [`document.html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L61924)
 
   проанализировать файл HTML и построить дерево. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции. Он использует данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
   **Результат:** результирующее дерево документа, если только SAX не является NULL или документ неправильно сформирован.
 
-  **Форма вызова [`htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L61925):**
+  **Форма вызова [`htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L61924):**
 
   ```lm2
   document.html\libxml2\htmlSAXParseFile(input_filename input_encoding input_sax input_userData)
@@ -942,7 +942,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5366)
 
-  Источник: [HTMLparser.c:5349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5349) · [HTMLparser.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-166) · [LMX adapter: document.lm2:61911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61911)
+  Источник: [HTMLparser.c:5349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5349) · [HTMLparser.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-166) · [LMX adapter: document.lm2:61910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61910)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a7c7622ba7fcaac8).
 
@@ -950,13 +950,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L61720)
+- [`document.html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L61719)
 
   Сообщите parser, что последний фрагмент данных был проанализирован.
 
   **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L61720):**
+  **Форма вызова [`hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L61719):**
 
   ```lm2
   document.html\libhubbub\hubbub_parser_completed(input_parser)
@@ -964,7 +964,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-279)
 
-  Источник: [parser.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-273) · [parser.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-98) · [LMX adapter: document.lm2:61713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
+  Источник: [parser.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-273) · [parser.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-98) · [LMX adapter: document.lm2:61712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_4cd886a8d69706ad).
 
@@ -972,13 +972,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L61669)
+- [`document.html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L61668)
 
   Вставьте фрагмент данных во input stream parser шума.
 
   **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L61669):**
+  **Форма вызова [`hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L61668):**
 
   ```lm2
   document.html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
@@ -999,7 +999,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-218)
 
-  Источник: [parser.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-206) · [parser.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-82) · [LMX adapter: document.lm2:61658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
+  Источник: [parser.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-206) · [parser.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-82) · [LMX adapter: document.lm2:61657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_08a5921e4bfab31c).
 
@@ -1007,13 +1007,13 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L61678)
+- [`document.html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L61677)
 
   Эти данные закодированы во входной кодировке
 
   **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L61678):**
+  **Форма вызова [`hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L61677):**
 
   ```lm2
   document.html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
@@ -1028,7 +1028,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-235)
 
-  Источник: [parser.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-227) · [parser.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-78) · [LMX adapter: document.lm2:61658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
+  Источник: [parser.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-227) · [parser.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-78) · [LMX adapter: document.lm2:61657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_23415260c32947c8).
 
@@ -1051,18 +1051,18 @@ HTML разбирают целиком или порциями через кон
       run:
           parser :@document.html\libhubbub\hubbub_parser
           options :document.html\libhubbub\hubbub_parser_optparams
-          HubbubNative.Tokens: output
-          Standard\memset(@output, 0, sizeof(output))
-          Standard\assert(document.html\hubbub_parser_create("UTF-8", true, @parser) = HubbubNative.HUBBUB_OK())
-          options\token_handler\handler := HubbubNative.tokenCallback()
+          netsurf_extra_libhubbub.Tokens: output
+          standard.memset(@output, 0, sizeof(output))
+          standard.assert(document.html\hubbub_parser_create("UTF-8", true, @parser) = netsurf_extra_libhubbub.HUBBUB_OK())
+          options\token_handler\handler := netsurf_extra_libhubbub.tokenCallback()
           options\token_handler\pw := @output
-          Standard\assert(document.html\hubbub_parser_setopt(parser, HubbubNative.HUBBUB_PARSER_TOKEN_HANDLER(), @options) = HubbubNative.HUBBUB_OK())
-          Standard\assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "<p>A&am"), 7) = HubbubNative.HUBBUB_OK())
-          Standard\assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "p;B</p>"), 7) = HubbubNative.HUBBUB_OK())
-          Standard\assert(document.html\hubbub_parser_completed(parser) = HubbubNative.HUBBUB_OK())
-          Standard\assert(output\starts = 1 && output\ends = 1 && Standard\strcmp(@(output\text[0]), "A&B") = 0)
-          Standard\assert(document.html\hubbub_parser_destroy(parser) = HubbubNative.HUBBUB_OK())
-          Standard\puts("HTML tokens: 1 start, 1 end, text A&B")
+          standard.assert(document.html\hubbub_parser_setopt(parser, netsurf_extra_libhubbub.HUBBUB_PARSER_TOKEN_HANDLER(), @options) = netsurf_extra_libhubbub.HUBBUB_OK())
+          standard.assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "<p>A&am"), 7) = netsurf_extra_libhubbub.HUBBUB_OK())
+          standard.assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "p;B</p>"), 7) = netsurf_extra_libhubbub.HUBBUB_OK())
+          standard.assert(document.html\hubbub_parser_completed(parser) = netsurf_extra_libhubbub.HUBBUB_OK())
+          standard.assert(output\starts = 1 && output\ends = 1 && standard.strcmp(@(output\text[0]), "A&B") = 0)
+          standard.assert(document.html\hubbub_parser_destroy(parser) = netsurf_extra_libhubbub.HUBBUB_OK())
+          standard.puts("HTML tokens: 1 start, 1 end, text A&B")
           return: 0
   ```
 
@@ -1098,11 +1098,11 @@ FinishParagraph:
 | `ctxt`, `doc`, `elem` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `arg1`, `arg2`, `name`, `elem`, `doc`, `out`, `outlen`, `in` | Имена элемента/атрибута для проверки HTML-модели либо текст для преобразования сущностей. Inlen/outlen ограничивают вход/выход и возвращают обработанные размеры в конвертерах. |
 
-- [`document.html\htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L62104)
+- [`document.html\htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L62103)
 
   Здесь используется htmlElemDesc вместо имени, чтобы подчеркнуть тот факт, что в противном случае возникнут накладные расходы на поиск.
 
-  **Форма вызова [`htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L62104):**
+  **Форма вызова [`htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L62103):**
 
   ```lm2
   document.html\libxml2\htmlAttrAllowed(input_arg1 input_arg2 input_arg3)
@@ -1110,7 +1110,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:5457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5457)
 
-  Источник: [HTMLparser.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-380) · [LMX adapter: document.lm2:62091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62091) · [HTMLparser.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-384) · [LMX adapter: document.lm2:62091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62091)
+  Источник: [HTMLparser.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-380) · [LMX adapter: document.lm2:62090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62090) · [HTMLparser.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-384) · [LMX adapter: document.lm2:62090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62090)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d290060082c8b3e9).
 
@@ -1118,13 +1118,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62347)
+- [`document.html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62346)
 
   HTML DTD  позволяет тегу неявно закрывать другие теги. Список хранится в array htmlStartClose. Эта function проверяет, будет ли элемент или один из его дочерних элементов автоматически закрывать данный тег.
 
   **Результат:** 1, если автозакрытие, 0 в противном случае.
 
-  **Форма вызова [`htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62347):**
+  **Форма вызова [`htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62346):**
 
   ```lm2
   document.html\libxml2\htmlAutoCloseTag(input_doc input_name input_elem)
@@ -1139,7 +1139,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1438)
 
-  Источник: [HTMLparser.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1424) · [HTMLparser.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-126) · [LMX adapter: document.lm2:62335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62335)
+  Источник: [HTMLparser.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1424) · [HTMLparser.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-126) · [LMX adapter: document.lm2:62334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62334)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f853e8ad985646c8).
 
@@ -1147,9 +1147,9 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62086)
+- [`document.html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62085)
 
-  **Форма вызова [`htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62086):**
+  **Форма вызова [`htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62085):**
 
   ```lm2
   document.html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
@@ -1157,7 +1157,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:5430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5430)
 
-  Источник: [HTMLparser.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-386) · [LMX adapter: document.lm2:62077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62077) · [HTMLparser.c:5430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5430)
+  Источник: [HTMLparser.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-386) · [LMX adapter: document.lm2:62076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62076) · [HTMLparser.c:5430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f28a22cf311da822).
 
@@ -1165,9 +1165,9 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L62629)
+- [`document.html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L62628)
 
-  **Форма вызова [`htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L62629):**
+  **Форма вызова [`htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L62628):**
 
   ```lm2
   document.html\libxml2\htmlElementStatusHere(input_arg1 input_arg2)
@@ -1175,7 +1175,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:5443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5443)
 
-  Источник: [HTMLparser.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-388) · [LMX adapter: document.lm2:62621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62621) · [HTMLparser.c:5443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5443)
+  Источник: [HTMLparser.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-388) · [LMX adapter: document.lm2:62620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62620) · [HTMLparser.c:5443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5443)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b25acf0a3821f4ab).
 
@@ -1183,14 +1183,14 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62299)
+- [`document.html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62298)
 
   Возьмите блок символов UTF-8  и попытайтесь преобразовать его в блок символов ASCII плюс HTML.
 
   **Результат:** 0 в случае успеха, -2 в случае сбоя перекодирования или -1 в противном случае. Значение `inlen` после возврата представляет собой количество октетов, использованных, поскольку return value положительное, в противном случае оно непредсказуемо.
   Значение `outlen` после возврата — это количество использованных октетов.
 
-  **Форма вызова [`htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62299):**
+  **Форма вызова [`htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62298):**
 
   ```lm2
   document.html\libxml2\htmlEncodeEntities(input_out input_outlen input_in input_inlen input_quoteChar)
@@ -1205,7 +1205,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2053)
 
-  Источник: [HTMLparser.c:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2036) · [HTMLparser.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-181) · [LMX adapter: document.lm2:62282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62282)
+  Источник: [HTMLparser.c:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2036) · [HTMLparser.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-181) · [LMX adapter: document.lm2:62281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0c524fcd50efe970).
 
@@ -1213,13 +1213,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L62679)
+- [`document.html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L62678)
 
   Найдите данную сущность в EntitiesTable
 
   **Результат:** связанный htmlEntityDesc, если найден, NULL в противном случае.
 
-  **Форма вызова [`htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L62679):**
+  **Форма вызова [`htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L62678):**
 
   ```lm2
   document.html\libxml2\htmlEntityLookup(input_name)
@@ -1236,7 +1236,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1894)
 
-  Источник: [HTMLparser.c:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1883) · [HTMLparser.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-115) · [LMX adapter: document.lm2:62672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62672)
+  Источник: [HTMLparser.c:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1883) · [HTMLparser.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-115) · [LMX adapter: document.lm2:62671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62671)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16d58fa24bc5d4dd).
 
@@ -1244,13 +1244,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L62762)
+- [`document.html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L62761)
 
   Найдите данную сущность в EntitiesTable
 
   **Результат:** связанный htmlEntityDesc, если найден, NULL в противном случае.
 
-  **Форма вызова [`htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L62762):**
+  **Форма вызова [`htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L62761):**
 
   ```lm2
   document.html\libxml2\htmlEntityValueLookup(input_value)
@@ -1279,7 +1279,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1925)
 
-  Источник: [HTMLparser.c:1914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1914) · [HTMLparser.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-118) · [LMX adapter: document.lm2:62755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62755)
+  Источник: [HTMLparser.c:1914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1914) · [HTMLparser.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-118) · [LMX adapter: document.lm2:62754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e79d9d41fda12bb).
 
@@ -1287,13 +1287,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L61890)
+- [`document.html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L61889)
 
   Установите и верните предыдущее значение для обработки пропущенных тегов HTML.
 
   **Результат:** последнее значение 0 для отсутствия обработки, 1 для автоматической вставки.
 
-  **Форма вызова [`htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L61890):**
+  **Форма вызова [`htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L61889):**
 
   ```lm2
   document.html\libxml2\htmlHandleOmittedElem(input_val)
@@ -1308,7 +1308,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:5415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5415)
 
-  Источник: [HTMLparser.c:5405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5405) · [HTMLparser.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-190) · [LMX adapter: document.lm2:61883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61883)
+  Источник: [HTMLparser.c:5405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5405) · [HTMLparser.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-190) · [LMX adapter: document.lm2:61882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61882)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4468d0dba82a2fb5).
 
@@ -1316,11 +1316,11 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L62606)
+- [`document.html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L62605)
 
   Общественных function всего несколько.
 
-  **Форма вызова [`htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L62606):**
+  **Форма вызова [`htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L62605):**
 
   ```lm2
   document.html\libxml2\htmlInitAutoClose()
@@ -1335,7 +1335,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1245)
 
-  Источник: [HTMLparser.c:1241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1241) · [HTMLparser.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-104) · [LMX adapter: document.lm2:62595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62595)
+  Источник: [HTMLparser.c:1241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1241) · [HTMLparser.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-104) · [LMX adapter: document.lm2:62594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_051ff4681a148e3e).
 
@@ -1343,13 +1343,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62394)
+- [`document.html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62393)
 
   HTML DTD  позволяет тегу неявно закрывать другие теги. Список хранится в array htmlStartClose. Эта function проверяет, закрывается ли тег автоматически одним из его дочерних элементов.
 
   **Результат:** 1, если автозакрытие, 0 в противном случае.
 
-  **Форма вызова [`htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62394):**
+  **Форма вызова [`htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62393):**
 
   ```lm2
   document.html\libxml2\htmlIsAutoClosed(input_doc input_elem)
@@ -1364,7 +1364,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1464)
 
-  Источник: [HTMLparser.c:1452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1452) · [HTMLparser.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-122) · [LMX adapter: document.lm2:62384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62384)
+  Источник: [HTMLparser.c:1452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1452) · [HTMLparser.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-122) · [LMX adapter: document.lm2:62383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62383)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_db9c43b7f028951b).
 
@@ -1372,13 +1372,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L62668)
+- [`document.html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L62667)
 
   Проверьте, имеет ли атрибут type контента «Скрипт».
 
   **Результат:** 1 — атрибут является скриптом 0, иначе
 
-  **Форма вызова [`htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L62668):**
+  **Форма вызова [`htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L62667):**
 
   ```lm2
   document.html\libxml2\htmlIsScriptAttribute(input_name)
@@ -1393,7 +1393,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1568)
 
-  Источник: [HTMLparser.c:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1559) · [HTMLparser.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-187) · [LMX adapter: document.lm2:62654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62654)
+  Источник: [HTMLparser.c:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1559) · [HTMLparser.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-187) · [LMX adapter: document.lm2:62653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0b2f5e39c4f7b3b).
 
@@ -1401,9 +1401,9 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62407)
+- [`document.html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62406)
 
-  **Форма вызова [`htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62407):**
+  **Форма вызова [`htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62406):**
 
   ```lm2
   document.html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
@@ -1411,7 +1411,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:5472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5472)
 
-  Источник: [HTMLparser.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-390) · [LMX adapter: document.lm2:62399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62399) · [HTMLparser.c:5472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5472)
+  Источник: [HTMLparser.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-390) · [LMX adapter: document.lm2:62398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62398) · [HTMLparser.c:5472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5eb083bf48cb1e56).
 
@@ -1419,9 +1419,9 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L62701)
+- [`document.html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L62700)
 
-  **Форма вызова [`htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L62701):**
+  **Форма вызова [`htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L62700):**
 
   ```lm2
   document.html\libxml2\htmlParseCharRef(input_ctxt)
@@ -1429,7 +1429,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-3414)
 
-  Источник: [HTMLparser.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-135) · [LMX adapter: document.lm2:62695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62695)
+  Источник: [HTMLparser.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-135) · [LMX adapter: document.lm2:62694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62694)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb45d178916ffdae).
 
@@ -1437,9 +1437,9 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62221)
+- [`document.html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62220)
 
-  **Форма вызова [`htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62221):**
+  **Форма вызова [`htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62220):**
 
   ```lm2
   document.html\libxml2\htmlParseEntityRef(input_ctxt input_str)
@@ -1447,7 +1447,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2858)
 
-  Источник: [HTMLparser.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-131) · [LMX adapter: document.lm2:62213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62213)
+  Источник: [HTMLparser.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-131) · [LMX adapter: document.lm2:62212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62212)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e1b998525c62ee99).
 
@@ -1455,13 +1455,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L62690)
+- [`document.html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L62689)
 
   Найдите тег HTML в ElementTable.
 
   **Результат:** соответствующий htmlElemDesc или NULL, если не найден.
 
-  **Форма вызова [`htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L62690):**
+  **Форма вызова [`htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L62689):**
 
   ```lm2
   document.html\libxml2\htmlTagLookup(input_tag)
@@ -1476,7 +1476,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1265)
 
-  Источник: [HTMLparser.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1256) · [HTMLparser.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-112) · [LMX adapter: document.lm2:62683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62683)
+  Источник: [HTMLparser.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1256) · [HTMLparser.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-112) · [LMX adapter: document.lm2:62682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34f49b53634b8f84).
 
@@ -1484,14 +1484,14 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62277)
+- [`document.html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62276)
 
   Возьмите блок символов UTF-8  и попытайтесь преобразовать его в блок символов ASCII плюс HTML.
 
   **Результат:** 0 в случае успеха, -2 в случае сбоя перекодирования или -1 в противном случае. Значение `inlen` после возврата представляет собой количество октетов, использованных, поскольку return value положительное, в противном случае оно непредсказуемо.
   Значение `outlen` после возврата — это количество использованных октетов.
 
-  **Форма вызова [`htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62277):**
+  **Форма вызова [`htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62276):**
 
   ```lm2
   document.html\libxml2\htmlUTF8ToHtml(input_out input_outlen input_in input_inlen)
@@ -1506,7 +1506,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1952)
 
-  Источник: [HTMLparser.c:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1936) · [HTMLparser.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-175) · [LMX adapter: document.lm2:62262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62262)
+  Источник: [HTMLparser.c:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1936) · [HTMLparser.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-175) · [LMX adapter: document.lm2:62261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62261)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c11e7de2ea85a2a).
 
@@ -1524,9 +1524,9 @@ FinishParagraph:
 | `cur`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `encoding`, `buf`, `format`, `filename`, `mem`, `size`, `f` | Назначение сериализации: файл, поток или получаемый буфер с длиной. Encoding/format/options задают запись, depth — начальный уровень вывода узла. |
 
-- [`document.html\htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62437)
+- [`document.html\htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62436)
 
-  **Форма вызова [`htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62437):**
+  **Форма вызова [`htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62436):**
 
   ```lm2
   document.html\libxml2\htmlDocContentDumpFormatOutput(input_buf input_cur input_encoding input_format)
@@ -1534,7 +1534,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1159)
 
-  Источник: [HTMLtree.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-104) · [LMX adapter: document.lm2:62426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62426)
+  Источник: [HTMLtree.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-104) · [LMX adapter: document.lm2:62425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c731cf166741cf73).
 
@@ -1542,9 +1542,9 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62421)
+- [`document.html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62420)
 
-  **Форма вызова [`htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62421):**
+  **Форма вызова [`htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62420):**
 
   ```lm2
   document.html\libxml2\htmlDocContentDumpOutput(input_buf input_cur input_encoding)
@@ -1552,7 +1552,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1175)
 
-  Источник: [HTMLtree.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-100) · [LMX adapter: document.lm2:62412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62412)
+  Источник: [HTMLtree.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-100) · [LMX adapter: document.lm2:62411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62411)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efccc1b94bd67996).
 
@@ -1560,13 +1560,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62039)
+- [`document.html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62038)
 
   Сериализуйте документ HTML в открытый документ `FILE`.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62039):**
+  **Форма вызова [`htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62038):**
 
   ```lm2
   document.html\libxml2\htmlDocDump(input_f input_cur)
@@ -1586,7 +1586,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1205)
 
-  Источник: [HTMLtree.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1186) · [HTMLtree.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-75) · [LMX adapter: document.lm2:62030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62030)
+  Источник: [HTMLtree.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1186) · [HTMLtree.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-75) · [LMX adapter: document.lm2:62029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62029)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3a5bf4c89e476eb2).
 
@@ -1594,11 +1594,11 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62362)
+- [`document.html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62361)
 
   То же, что #htmlDocDumpMemoryFormat с `format`, установленным на 1, что обычно нежелательно. Также посмотрите предупреждения там. Использование этой function — DISCOURAGED в пользу #htmlDocContentDumpFormatOutput.
 
-  **Форма вызова [`htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62362):**
+  **Форма вызова [`htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62361):**
 
   ```lm2
   document.html\libxml2\htmlDocDumpMemory(input_cur input_mem input_size)
@@ -1606,7 +1606,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-651)
 
-  Источник: [HTMLtree.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-640) · [HTMLtree.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-50) · [LMX adapter: document.lm2:62352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62352)
+  Источник: [HTMLtree.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-640) · [HTMLtree.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-50) · [LMX adapter: document.lm2:62351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_32961f78c865db65).
 
@@ -1614,11 +1614,11 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62379)
+- [`document.html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62378)
 
   Сериализуйте узел HTML в memory, также возвращая размер результата. Освобождение memory зависит от вызывающего абонента.
 
-  **Форма вызова [`htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62379):**
+  **Форма вызова [`htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62378):**
 
   ```lm2
   document.html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size input_format)
@@ -1633,7 +1633,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-602)
 
-  Источник: [HTMLtree.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-587) · [HTMLtree.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-54) · [LMX adapter: document.lm2:62367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62367)
+  Источник: [HTMLtree.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-587) · [HTMLtree.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-54) · [LMX adapter: document.lm2:62366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12cfd49e6d4a9b15).
 
@@ -1641,13 +1641,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62315)
+- [`document.html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62314)
 
   Сериализуйте узел HTML в узел xmlBuffer. Всегда использует UTF-8.
 
   **Результат:** количество записанных byte или -1 в случае ошибки
 
-  **Форма вызова [`htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62315):**
+  **Форма вызова [`htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62314):**
 
   ```lm2
   document.html\libxml2\htmlNodeDump(input_buf input_doc input_cur)
@@ -1655,7 +1655,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-511)
 
-  Источник: [HTMLtree.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-502) · [HTMLtree.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-71) · [LMX adapter: document.lm2:62304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62304)
+  Источник: [HTMLtree.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-502) · [HTMLtree.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-71) · [LMX adapter: document.lm2:62303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3af4115cfda5bbee).
 
@@ -1663,11 +1663,11 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62054)
+- [`document.html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62053)
 
   То же, что #htmlNodeDumpFileFormat с `format`, установленным на 1, что обычно нежелательно. Использование этой function — DISCOURAGED в пользу #htmlNodeDumpFileFormat.
 
-  **Форма вызова [`htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62054):**
+  **Форма вызова [`htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62053):**
 
   ```lm2
   document.html\libxml2\htmlNodeDumpFile(input_out input_doc input_cur)
@@ -1675,7 +1675,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-583)
 
-  Источник: [HTMLtree.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-573) · [HTMLtree.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-78) · [LMX adapter: document.lm2:62044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62044)
+  Источник: [HTMLtree.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-573) · [HTMLtree.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-78) · [LMX adapter: document.lm2:62043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_14ee6c5bfc4105f4).
 
@@ -1683,9 +1683,9 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62072)
+- [`document.html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62071)
 
-  **Форма вызова [`htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62072):**
+  **Форма вызова [`htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62071):**
 
   ```lm2
   document.html\libxml2\htmlNodeDumpFileFormat(input_out input_doc input_cur input_encoding input_format)
@@ -1693,7 +1693,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-548)
 
-  Источник: [HTMLtree.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-82) · [LMX adapter: document.lm2:62059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62059)
+  Источник: [HTMLtree.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-82) · [LMX adapter: document.lm2:62058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62058)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3d54f6a39afe1df).
 
@@ -1701,9 +1701,9 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62471)
+- [`document.html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62470)
 
-  **Форма вызова [`htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62471):**
+  **Форма вызова [`htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62470):**
 
   ```lm2
   document.html\libxml2\htmlNodeDumpFormatOutput(input_buf input_doc input_cur input_encoding input_format)
@@ -1711,7 +1711,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1128)
 
-  Источник: [HTMLtree.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-94) · [LMX adapter: document.lm2:62458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62458)
+  Источник: [HTMLtree.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-94) · [LMX adapter: document.lm2:62457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bca5c497b46a5686).
 
@@ -1719,9 +1719,9 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62453)
+- [`document.html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62452)
 
-  **Форма вызова [`htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62453):**
+  **Форма вызова [`htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62452):**
 
   ```lm2
   document.html\libxml2\htmlNodeDumpOutput(input_buf input_doc input_cur input_encoding)
@@ -1729,7 +1729,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1145)
 
-  Источник: [HTMLtree.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-89) · [LMX adapter: document.lm2:62442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62442)
+  Источник: [HTMLtree.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-89) · [LMX adapter: document.lm2:62441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8b4eb78c9f6bff90).
 
@@ -1737,13 +1737,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L61974)
+- [`document.html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L61973)
 
   Сериализуйте документ HTML в файл.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L61974):**
+  **Форма вызова [`htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L61973):**
 
   ```lm2
   document.html\libxml2\htmlSaveFile(input_filename input_cur)
@@ -1774,7 +1774,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1243)
 
-  Источник: [HTMLtree.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1229) · [HTMLtree.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-59) · [LMX adapter: document.lm2:61965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61965)
+  Источник: [HTMLtree.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1229) · [HTMLtree.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-59) · [LMX adapter: document.lm2:61964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61964)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed6778065df8e8b0).
 
@@ -1782,13 +1782,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L61990)
+- [`document.html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L61989)
 
   Сериализуйте документ HTML в файл.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L61990):**
+  **Форма вызова [`htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L61989):**
 
   ```lm2
   document.html\libxml2\htmlSaveFileEnc(input_filename input_cur input_encoding)
@@ -1803,7 +1803,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1308)
 
-  Источник: [HTMLtree.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1295) · [HTMLtree.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-62) · [LMX adapter: document.lm2:61979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61979)
+  Источник: [HTMLtree.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1295) · [HTMLtree.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-62) · [LMX adapter: document.lm2:61978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61978)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d0119b3a4c861ae0).
 
@@ -1811,13 +1811,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62008)
+- [`document.html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62007)
 
   Сериализуйте документ HTML в файл, используя заданную кодировку.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62008):**
+  **Форма вызова [`htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62007):**
 
   ```lm2
   document.html\libxml2\htmlSaveFileFormat(input_filename input_cur input_encoding input_format)
@@ -1836,7 +1836,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1266)
 
-  Источник: [HTMLtree.c:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1247) · [HTMLtree.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-66) · [LMX adapter: document.lm2:61995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61995)
+  Источник: [HTMLtree.c:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1247) · [HTMLtree.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-66) · [LMX adapter: document.lm2:61994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61994)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59a27fc74244c192).
 
@@ -1854,9 +1854,9 @@ FinishParagraph:
 | `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `URI`, `ExternalID`, `name`, `encoding`, `error` | Идентификаторы документа/DTD, кодировка и код HTML-ошибки для диагностического текста. |
 
-- [`document.html\htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L62600)
+- [`document.html\htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L62599)
 
-  **Форма вызова [`htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L62600):**
+  **Форма вызова [`htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L62599):**
 
   ```lm2
   document.html\libxml2\htmlDefaultSAXHandlerInit()
@@ -1871,7 +1871,7 @@ FinishParagraph:
 
   **Реализация C:** [SAX2.c:2838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2838)
 
-  Источник: [SAX2.c:2833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2833) · [SAX2.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-165) · [LMX adapter: document.lm2:62595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62595)
+  Источник: [SAX2.c:2833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2833) · [SAX2.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-165) · [LMX adapter: document.lm2:62594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3037e19b85c044a6).
 
@@ -1879,13 +1879,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62750)
+- [`document.html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62749)
 
   Найдите объявление и кодировку в метатегах.
 
   **Результат:** кодировка NULL, если не найдена.
 
-  **Форма вызова [`htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62750):**
+  **Форма вызова [`htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62749):**
 
   ```lm2
   document.html\libxml2\htmlGetMetaEncoding(input_doc)
@@ -1912,7 +1912,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-264)
 
-  Источник: [HTMLtree.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-253) · [HTMLtree.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-44) · [LMX adapter: document.lm2:62743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62743)
+  Источник: [HTMLtree.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-253) · [HTMLtree.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-44) · [LMX adapter: document.lm2:62742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62742)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_988e44ca2edb0836).
 
@@ -1920,13 +1920,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L62661)
+- [`document.html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L62660)
 
   Определите, является ли данный атрибут boolean атрибутом. Это не обрабатывает HTML5.
 
   **Результат:** false, если атрибут не является boolean, в противном случае — true.
 
-  **Форма вызова [`htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L62661):**
+  **Форма вызова [`htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L62660):**
 
   ```lm2
   document.html\libxml2\htmlIsBooleanAttr(input_name)
@@ -1941,7 +1941,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-361)
 
-  Источник: [HTMLtree.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-351) · [HTMLtree.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-113) · [LMX adapter: document.lm2:62654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62654)
+  Источник: [HTMLtree.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-351) · [HTMLtree.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-113) · [LMX adapter: document.lm2:62653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_30d6fec7ef74dd90).
 
@@ -1949,13 +1949,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L62642)
+- [`document.html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L62641)
 
   Создает новый документ HTML.
 
   **Результат:** новый документ
 
-  **Форма вызова [`htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L62642):**
+  **Форма вызова [`htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L62641):**
 
   ```lm2
   document.html\libxml2\htmlNewDoc(input_URI input_ExternalID)
@@ -1963,7 +1963,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2279)
 
-  Источник: [HTMLparser.c:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2271) · [HTMLtree.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-35) · [LMX adapter: document.lm2:62634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62634)
+  Источник: [HTMLparser.c:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2271) · [HTMLtree.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-35) · [LMX adapter: document.lm2:62633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ae9c41d03439067e).
 
@@ -1971,13 +1971,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L62650)
+- [`document.html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L62649)
 
   Создает новый документ HTML без узла DTD, если `URI` и `publicId` — это NULL.
 
   **Результат:** новый документ, не инициализируйте DTD, если он не указан.
 
-  **Форма вызова [`htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L62650):**
+  **Форма вызова [`htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L62649):**
 
   ```lm2
   document.html\libxml2\htmlNewDocNoDtD(input_URI input_ExternalID)
@@ -1985,7 +1985,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:2229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2229)
 
-  Источник: [HTMLparser.c:2220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2220) · [HTMLtree.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-41) · [LMX adapter: document.lm2:62634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62634)
+  Источник: [HTMLparser.c:2220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2220) · [HTMLtree.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-41) · [LMX adapter: document.lm2:62633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_768c5290e505c981).
 
@@ -1993,13 +1993,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62330)
+- [`document.html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62329)
 
   Создает или обновляет метатег с объявлением кодировки.
 
   **Результат:** 0 в случае успеха, 1, если головной элемент не найден или argument недействительны, и -1, если memory allocation не удалось.
 
-  **Форма вызова [`htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62330):**
+  **Форма вызова [`htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62329):**
 
   ```lm2
   document.html\libxml2\htmlSetMetaEncoding(input_doc input_encoding)
@@ -2014,7 +2014,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-299)
 
-  Источник: [HTMLtree.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-288) · [HTMLtree.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-46) · [LMX adapter: document.lm2:62320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62320)
+  Источник: [HTMLtree.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-288) · [HTMLtree.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-46) · [LMX adapter: document.lm2:62319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62319)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1889663e66243c7c).
 
@@ -2022,13 +2022,13 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document.html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L61636)
+- [`document.html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L61635)
 
   Преобразование значения ошибки гомона в string
 
   **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-  **Форма вызова [`hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L61636):**
+  **Форма вызова [`hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L61635):**
 
   ```lm2
   document.html\libhubbub\hubbub_error_to_string(input_error)
@@ -2043,7 +2043,7 @@ FinishParagraph:
 
   **Реализация C:** [errors.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
-  Источник: [errors.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=ru#line-34) · [LMX adapter: document.lm2:61629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61629)
+  Источник: [errors.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=ru#line-34) · [LMX adapter: document.lm2:61628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61628)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_17cca74c4d6d4e21).
 

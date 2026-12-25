@@ -366,10 +366,10 @@ The fragment computes one dot product at one sliding-window position. Moving the
     samples := [2, 4, 6]
 result :float
 filter :audio.dsp\liquid_dsp\dotprod_rrrf audio.dsp\dotprod_rrrf_create(@weights[0] 3)
-Standard\assert(filter != 0)
-Standard\assert(audio.dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative.okay())
-Standard\assert(result = 4)
-Standard\assert(audio.dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative.okay())
+standard.assert(filter != 0)
+standard.assert(audio.dsp\dotprod_rrrf_execute(filter @samples[0] @result) = acoustic_liquid_dsp.okay())
+standard.assert(result = 4)
+standard.assert(audio.dsp\dotprod_rrrf_destroy(filter) = acoustic_liquid_dsp.okay())
 ```
 
 The weighted sum for `[2,4,6]` is `0.5 + 2 + 1.5 = 4`. Imagine putting 7 in all three positions. The output would also be 7 because the weights add up to one. This gives us a quick check that the [filter](../read.html?doc=html/operators/math-filter.en.md&lang=en#purpose-processing) preserves a constant signal away from the edges.
@@ -415,8 +415,8 @@ while: i < 4
 math.transform\kiss_fft(inverse @product[0] @output[0])
 i := 0
 while: i < 4
-    Standard\assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-    Standard\assert(math.fabs(output[i]\i) < 1e-5)
+    standard.assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+    standard.assert(math.fabs(output[i]\i) < 1e-5)
     i := i + 1
 ```
 
@@ -448,8 +448,8 @@ Data boundaries also need a rule. A buffer is memory containing a portion of sam
 The buffer contains four mono samples [10,20,30,40]. Reading begins near the end to check the number actually available.
 
 ```lmx
-Standard\assert(audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative.MA_SUCCESS())
-Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative.MA_FALSE()) = 1 && output[0] = 40)
+standard.assert(audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = media_miniaudio.MA_SUCCESS())
+standard.assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 media_miniaudio.MA_FALSE()) = 1 && output[0] = 40)
 audio.miniaudio\ma_audio_buffer_ref_uninit(@buffer)
 ```
 

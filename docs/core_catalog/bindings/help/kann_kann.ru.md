@@ -56,7 +56,7 @@ kad_node_t * kad_1minus ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_1minus`](../ml.lm2#L1519):**
+**Форма вызова [`kad_1minus`](../ml.lm2#L1518):**
 
 ```lm2
 ml.kann\kad_1minus(input_x)
@@ -64,7 +64,7 @@ ml.kann\kad_1minus(input_x)
 
 **Реализация через макрос:** [kautodiff.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-121) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-Источник: [kautodiff.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-180) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-180) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -89,7 +89,7 @@ kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_add`](../ml.lm2#L1601):**
+**Форма вызова [`kad_add`](../ml.lm2#L1600):**
 
 ```lm2
 ml.kann\kad_add(input_x input_y)
@@ -97,7 +97,7 @@ ml.kann\kad_add(input_x input_y)
 
 **Реализация через макрос:** [kautodiff.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-102) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-Источник: [kautodiff.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-147) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594) · [kautodiff.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-148) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+Источник: [kautodiff.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-147) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593) · [kautodiff.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-148) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -122,7 +122,7 @@ kad_node_t * kad_avg ( int n , kad_node_t * * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_avg`](../ml.lm2#L682):**
+**Форма вызова [`kad_avg`](../ml.lm2#L681):**
 
 ```lm2
 ml.kann\kad_avg(input_n input_x)
@@ -130,7 +130,7 @@ ml.kann\kad_avg(input_n input_x)
 
 **Реализация C:** [kautodiff.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-240)
 
-Источник: [kautodiff.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-187) · [LMX adapter: ml.lm2:674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674) · [kautodiff.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-188) · [LMX adapter: ml.lm2:674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674)
+Источник: [kautodiff.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-187) · [LMX adapter: ml.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-673) · [kautodiff.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-188) · [LMX adapter: ml.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-673)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -157,7 +157,7 @@ kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_avg1d`](../ml.lm2#L1101):**
+**Форма вызова [`kad_avg1d`](../ml.lm2#L1100):**
 
 ```lm2
 ml.kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
@@ -165,7 +165,7 @@ ml.kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
 
 **Реализация C:** [kautodiff.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-216)
 
-Источник: [kautodiff.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-169) · [LMX adapter: ml.lm2:1090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1090)
+Источник: [kautodiff.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-169) · [LMX adapter: ml.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1089)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -190,7 +190,7 @@ kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_ce_bin`](../ml.lm2#L1608):**
+**Форма вызова [`kad_ce_bin`](../ml.lm2#L1607):**
 
 ```lm2
 ml.kann\kad_ce_bin(input_x input_y)
@@ -198,7 +198,7 @@ ml.kann\kad_ce_bin(input_x input_y)
 
 **Реализация через макрос:** [kautodiff.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-108) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-Источник: [kautodiff.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-158) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+Источник: [kautodiff.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-158) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -223,7 +223,7 @@ kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_ce_bin_neg`](../ml.lm2#L1615):**
+**Форма вызова [`kad_ce_bin_neg`](../ml.lm2#L1614):**
 
 ```lm2
 ml.kann\kad_ce_bin_neg(input_x input_y)
@@ -231,7 +231,7 @@ ml.kann\kad_ce_bin_neg(input_x input_y)
 
 **Реализация через макрос:** [kautodiff.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-109) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-Источник: [kautodiff.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-159) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+Источник: [kautodiff.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-159) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -256,7 +256,7 @@ kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_ce_multi`](../ml.lm2#L1622):**
+**Форма вызова [`kad_ce_multi`](../ml.lm2#L1621):**
 
 ```lm2
 ml.kann\kad_ce_multi(input_x input_y)
@@ -264,7 +264,7 @@ ml.kann\kad_ce_multi(input_x input_y)
 
 **Реализация через макрос:** [kautodiff.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-107) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-Источник: [kautodiff.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-157) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+Источник: [kautodiff.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-157) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -288,7 +288,7 @@ kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , ka
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_ce_multi_weighted`](../ml.lm2#L1509):**
+**Форма вызова [`kad_ce_multi_weighted`](../ml.lm2#L1508):**
 
 ```lm2
 ml.kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
@@ -296,7 +296,7 @@ ml.kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
 
 **Реализация C:** [kautodiff.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-125)
 
-Источник: [kautodiff.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-160) · [LMX adapter: ml.lm2:1502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1502)
+Источник: [kautodiff.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-160) · [LMX adapter: ml.lm2:1501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1501)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -318,7 +318,7 @@ void kad_check_grad ( int n , kad_node_t * * a , int from )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kad_check_grad`](../ml.lm2#L724):**
+**Форма вызова [`kad_check_grad`](../ml.lm2#L723):**
 
 ```lm2
 ml.kann\kad_check_grad(input_n input_a input_from)
@@ -326,7 +326,7 @@ ml.kann\kad_check_grad(input_n input_a input_from)
 
 **Реализация C:** [kautodiff.c:2407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2407)
 
-Источник: [kautodiff.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-224) · [LMX adapter: ml.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-716)
+Источник: [kautodiff.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-224) · [LMX adapter: ml.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-715)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -350,7 +350,7 @@ kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )
 
 **Нативный результат:** `kad_node_t * *`.
 
-**Форма вызова [`kad_clone`](../ml.lm2#L760):**
+**Форма вызова [`kad_clone`](../ml.lm2#L759):**
 
 ```lm2
 ml.kann\kad_clone(input_n input_v input_batch_size)
@@ -358,7 +358,7 @@ ml.kann\kad_clone(input_n input_v input_batch_size)
 
 **Реализация C:** [kautodiff.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-698)
 
-Источник: [kautodiff.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-140) · [LMX adapter: ml.lm2:750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-750)
+Источник: [kautodiff.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-140) · [LMX adapter: ml.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-749)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -383,7 +383,7 @@ kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_cmul`](../ml.lm2#L1629):**
+**Форма вызова [`kad_cmul`](../ml.lm2#L1628):**
 
 ```lm2
 ml.kann\kad_cmul(input_x input_y)
@@ -391,7 +391,7 @@ ml.kann\kad_cmul(input_x input_y)
 
 **Реализация через макрос:** [kautodiff.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-105) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-Источник: [kautodiff.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-153) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+Источник: [kautodiff.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-153) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -449,7 +449,7 @@ kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * r
 
 **Результат:** список узлов размером *n_node
 
-**Форма вызова [`kad_compile_array`](../ml.lm2#L906):**
+**Форма вызова [`kad_compile_array`](../ml.lm2#L905):**
 
 ```lm2
 ml.kann\kad_compile_array(input_n_node input_n_roots input_roots)
@@ -464,7 +464,7 @@ ml.kann\kad_compile_array(input_n_node input_n_roots input_roots)
 
 **Реализация C:** [kautodiff.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-432)
 
-Источник: [kautodiff.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-431) · [kautodiff.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-89) · [LMX adapter: ml.lm2:895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-895) · [kautodiff.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-98) · [LMX adapter: ml.lm2:895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-895)
+Источник: [kautodiff.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-431) · [kautodiff.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-89) · [LMX adapter: ml.lm2:894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-894) · [kautodiff.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-98) · [LMX adapter: ml.lm2:894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-894)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -522,7 +522,7 @@ kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_concat_array`](../ml.lm2#L598):**
+**Форма вызова [`kad_concat_array`](../ml.lm2#L597):**
 
 ```lm2
 ml.kann\kad_concat_array(input_axis input_n input_p)
@@ -542,7 +542,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [kautodiff.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-306)
 
-Источник: [kautodiff.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-200) · [LMX adapter: ml.lm2:589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-589)
+Источник: [kautodiff.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-200) · [LMX adapter: ml.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-588)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -601,7 +601,7 @@ kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_conv1d`](../ml.lm2#L1198):**
+**Форма вызова [`kad_conv1d`](../ml.lm2#L1197):**
 
 ```lm2
 ml.kann\kad_conv1d(input_x input_w input_stride input_pad)
@@ -609,7 +609,7 @@ ml.kann\kad_conv1d(input_x input_w input_stride input_pad)
 
 **Реализация C:** [kautodiff.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-194)
 
-Источник: [kautodiff.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-167) · [LMX adapter: ml.lm2:1187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1187)
+Источник: [kautodiff.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-167) · [LMX adapter: ml.lm2:1186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1186)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -638,7 +638,7 @@ kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_conv2d`](../ml.lm2#L1217):**
+**Форма вызова [`kad_conv2d`](../ml.lm2#L1216):**
 
 ```lm2
 ml.kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
@@ -646,7 +646,7 @@ ml.kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad inp
 
 **Реализация C:** [kautodiff.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-163)
 
-Источник: [kautodiff.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-165) · [LMX adapter: ml.lm2:1203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1203)
+Источник: [kautodiff.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-165) · [LMX adapter: ml.lm2:1202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1202)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -669,7 +669,7 @@ void kad_delete ( int n , kad_node_t * * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kad_delete`](../ml.lm2#L652):**
+**Форма вызова [`kad_delete`](../ml.lm2#L651):**
 
 ```lm2
 ml.kann\kad_delete(input_n input_a)
@@ -685,7 +685,7 @@ ml.kann\kad_delete(input_n input_a)
 
 **Реализация C:** [kautodiff.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-500)
 
-Источник: [kautodiff.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-496) · [kautodiff.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-101) · [LMX adapter: ml.lm2:645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-645)
+Источник: [kautodiff.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-496) · [kautodiff.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-101) · [LMX adapter: ml.lm2:644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-644)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -707,7 +707,7 @@ double kad_drand ( void * d )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`kad_drand`](../ml.lm2#L1454):**
+**Форма вызова [`kad_drand`](../ml.lm2#L1453):**
 
 ```lm2
 ml.kann\kad_drand(input_d)
@@ -715,7 +715,7 @@ ml.kann\kad_drand(input_d)
 
 **Реализация C:** [kautodiff.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1036)
 
-Источник: [kautodiff.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-217) · [LMX adapter: ml.lm2:1449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1449)
+Источник: [kautodiff.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-217) · [LMX adapter: ml.lm2:1448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1448)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -737,7 +737,7 @@ double kad_drand_normal ( void * d )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`kad_drand_normal`](../ml.lm2#L1459):**
+**Форма вызова [`kad_drand_normal`](../ml.lm2#L1458):**
 
 ```lm2
 ml.kann\kad_drand_normal(input_d)
@@ -745,7 +745,7 @@ ml.kann\kad_drand_normal(input_d)
 
 **Реализация C:** [kautodiff.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1043)
 
-Источник: [kautodiff.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-218) · [LMX adapter: ml.lm2:1449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1449)
+Источник: [kautodiff.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-218) · [LMX adapter: ml.lm2:1448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1448)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -770,7 +770,7 @@ kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_dropout`](../ml.lm2#L1590):**
+**Форма вызова [`kad_dropout`](../ml.lm2#L1589):**
 
 ```lm2
 ml.kann\kad_dropout(input_x input_r)
@@ -785,7 +785,7 @@ ml.kann\kad_dropout(input_x input_r)
 
 **Реализация C:** [kautodiff.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-275)
 
-Источник: [kautodiff.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-273) · [kautodiff.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-171) · [LMX adapter: ml.lm2:1583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1583)
+Источник: [kautodiff.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-273) · [kautodiff.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-171) · [LMX adapter: ml.lm2:1582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1582)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -811,7 +811,7 @@ const float * kad_eval_at ( int n , kad_node_t * * a , int from )
 
 **Результат:** pointer на значение (указывающий на kad_node_t::x, поэтому не вызывайте для него free()!)
 
-**Форма вызова [`kad_eval_at`](../ml.lm2#L712):**
+**Форма вызова [`kad_eval_at`](../ml.lm2#L711):**
 
 ```lm2
 ml.kann\kad_eval_at(input_n input_a input_from)
@@ -819,7 +819,7 @@ ml.kann\kad_eval_at(input_n input_a input_from)
 
 **Реализация C:** [kautodiff.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-564)
 
-Источник: [kautodiff.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-103) · [LMX adapter: ml.lm2:701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-701) · [kautodiff.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-113) · [LMX adapter: ml.lm2:701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-701)
+Источник: [kautodiff.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-103) · [LMX adapter: ml.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-700) · [kautodiff.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-113) · [LMX adapter: ml.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-700)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -840,7 +840,7 @@ void kad_eval_marked ( int n , kad_node_t * * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kad_eval_marked`](../ml.lm2#L658):**
+**Форма вызова [`kad_eval_marked`](../ml.lm2#L657):**
 
 ```lm2
 ml.kann\kad_eval_marked(input_n input_a)
@@ -848,7 +848,7 @@ ml.kann\kad_eval_marked(input_n input_a)
 
 **Реализация C:** [kautodiff.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-554)
 
-Источник: [kautodiff.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-115) · [LMX adapter: ml.lm2:645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-645)
+Источник: [kautodiff.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-115) · [LMX adapter: ml.lm2:644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-644)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -872,7 +872,7 @@ kad_node_t * kad_exp ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_exp`](../ml.lm2#L1525):**
+**Форма вызова [`kad_exp`](../ml.lm2#L1524):**
 
 ```lm2
 ml.kann\kad_exp(input_x)
@@ -880,7 +880,7 @@ ml.kann\kad_exp(input_x)
 
 **Реализация через макрос:** [kautodiff.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-115) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-Источник: [kautodiff.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-181) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-181) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -935,7 +935,7 @@ void kad_grad ( int n , kad_node_t * * a , int from )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kad_grad`](../ml.lm2#L732):**
+**Форма вызова [`kad_grad`](../ml.lm2#L731):**
 
 ```lm2
 ml.kann\kad_grad(input_n input_a input_from)
@@ -943,7 +943,7 @@ ml.kann\kad_grad(input_n input_a input_from)
 
 **Реализация C:** [kautodiff.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-573)
 
-Источник: [kautodiff.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-118) · [LMX adapter: ml.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-716) · [kautodiff.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-125) · [LMX adapter: ml.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-716)
+Источник: [kautodiff.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-118) · [LMX adapter: ml.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-715) · [kautodiff.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-125) · [LMX adapter: ml.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-715)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -959,22 +959,22 @@ include: "../bindings/extensions/kann_kann.lm2"
 SquareGradient:
     return: int
     run:
-        x :@ml.kann\kad_node_t ml.kann_new_scalar(KannNative.variableFlag() 3)
-        Standard\assert(x != 0)
+        x :@ml.kann\kad_node_t ml.kann_new_scalar(kann_kann.variableFlag() 3)
+        standard.assert(x != 0)
         gradient :float 0
         x\g := @gradient
         y :@ml.kann\kad_node_t ml.kad_mul(x x)
         roots :[1]@ml.kann\kad_node_t [y]
         count :int
         graph :@@ml.kann\kad_node_t ml.kad_compile_array(@count 1 @roots[0])
-        Standard\assert(graph != 0)
+        standard.assert(graph != 0)
         const: value :@float ml.kad_eval_at(count graph count - 1)
-        Standard\assert(value[0] = 9)
+        standard.assert(value[0] = 9)
         ml.kad_grad(count graph count - 1)
-        Standard\assert(x\g[0] = 6)
-        Standard\free(x\x)
+        standard.assert(x\g[0] = 6)
+        standard.free(x\x)
         ml.kad_delete(count graph)
-        Standard\puts("y = 9; dy/dx = 6")
+        standard.puts("y = 9; dy/dx = 6")
         return: 0
 ```
 
@@ -1000,15 +1000,15 @@ static int kad_len ( const kad_node_t * p )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kad_len`](../ml.lm2#L1488):**
+**Форма вызова [`kad_len`](../ml.lm2#L1487):**
 
 ```lm2
 ml.kann\kad_len(input_p)
 ```
 
-**Реализация в заголовке:** [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [LMX adapter: ml.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1483)
+**Реализация в заголовке:** [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [LMX adapter: ml.lm2:1482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1482)
 
-Источник: [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [LMX adapter: ml.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1483)
+Источник: [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [LMX adapter: ml.lm2:1482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1482)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1031,7 +1031,7 @@ kad_node_t * * kad_load ( FILE * fp , int * _n_node )
 
 **Нативный результат:** `kad_node_t * *`.
 
-**Форма вызова [`kad_load`](../ml.lm2#L830):**
+**Форма вызова [`kad_load`](../ml.lm2#L829):**
 
 ```lm2
 ml.kann\kad_load(input_fp input__n_node)
@@ -1039,7 +1039,7 @@ ml.kann\kad_load(input_fp input__n_node)
 
 **Реализация C:** [kautodiff.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-654)
 
-Источник: [kautodiff.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-211) · [LMX adapter: ml.lm2:823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-823)
+Источник: [kautodiff.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-211) · [LMX adapter: ml.lm2:822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-822)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1063,7 +1063,7 @@ kad_node_t * kad_log ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_log`](../ml.lm2#L1531):**
+**Форма вызова [`kad_log`](../ml.lm2#L1530):**
 
 ```lm2
 ml.kann\kad_log(input_x)
@@ -1071,7 +1071,7 @@ ml.kann\kad_log(input_x)
 
 **Реализация через макрос:** [kautodiff.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-114) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-Источник: [kautodiff.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-182) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-182) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1096,7 +1096,7 @@ kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_matmul`](../ml.lm2#L1636):**
+**Форма вызова [`kad_matmul`](../ml.lm2#L1635):**
 
 ```lm2
 ml.kann\kad_matmul(input_x input_y)
@@ -1116,7 +1116,7 @@ hasAddress :int (address != 0)
 
 **Реализация через макрос:** [kautodiff.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-106) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-Источник: [kautodiff.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-152) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+Источник: [kautodiff.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-152) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1141,7 +1141,7 @@ kad_node_t * kad_max ( int n , kad_node_t * * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_max`](../ml.lm2#L689):**
+**Форма вызова [`kad_max`](../ml.lm2#L688):**
 
 ```lm2
 ml.kann\kad_max(input_n input_x)
@@ -1161,7 +1161,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [kautodiff.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-241)
 
-Источник: [kautodiff.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-189) · [LMX adapter: ml.lm2:674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674)
+Источник: [kautodiff.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-189) · [LMX adapter: ml.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-673)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1188,7 +1188,7 @@ kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_max1d`](../ml.lm2#L1111):**
+**Форма вызова [`kad_max1d`](../ml.lm2#L1110):**
 
 ```lm2
 ml.kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
@@ -1196,7 +1196,7 @@ ml.kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
 
 **Реализация C:** [kautodiff.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-205)
 
-Источник: [kautodiff.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-168) · [LMX adapter: ml.lm2:1090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1090)
+Источник: [kautodiff.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-168) · [LMX adapter: ml.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1089)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1226,7 +1226,7 @@ kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_st
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_max2d`](../ml.lm2#L1147):**
+**Форма вызова [`kad_max2d`](../ml.lm2#L1146):**
 
 ```lm2
 ml.kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
@@ -1234,7 +1234,7 @@ ml.kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_s
 
 **Реализация C:** [kautodiff.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-174)
 
-Источник: [kautodiff.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-166) · [LMX adapter: ml.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1132)
+Источник: [kautodiff.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-166) · [LMX adapter: ml.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1131)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1259,7 +1259,7 @@ kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_mse`](../ml.lm2#L1643):**
+**Форма вызова [`kad_mse`](../ml.lm2#L1642):**
 
 ```lm2
 ml.kann\kad_mse(input_x input_y)
@@ -1267,7 +1267,7 @@ ml.kann\kad_mse(input_x input_y)
 
 **Реализация через макрос:** [kautodiff.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-110) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-Источник: [kautodiff.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-155) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594) · [kautodiff.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-156) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+Источник: [kautodiff.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-155) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593) · [kautodiff.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-156) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1292,7 +1292,7 @@ kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_mul`](../ml.lm2#L1650):**
+**Форма вызова [`kad_mul`](../ml.lm2#L1649):**
 
 ```lm2
 ml.kann\kad_mul(input_x input_y)
@@ -1300,7 +1300,7 @@ ml.kann\kad_mul(input_x input_y)
 
 **Реализация через макрос:** [kautodiff.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-104) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-Источник: [kautodiff.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-150) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+Источник: [kautodiff.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-150) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1323,7 +1323,7 @@ int kad_n_pivots ( int n_v , kad_node_t * * v )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kad_n_pivots`](../ml.lm2#L641):**
+**Форма вызова [`kad_n_pivots`](../ml.lm2#L640):**
 
 ```lm2
 ml.kann\kad_n_pivots(input_n_v input_v)
@@ -1331,7 +1331,7 @@ ml.kann\kad_n_pivots(input_n_v input_v)
 
 **Реализация C:** [kautodiff.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-785)
 
-Источник: [kautodiff.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-138) · [LMX adapter: ml.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-634)
+Источник: [kautodiff.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-138) · [LMX adapter: ml.lm2:633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-633)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1353,7 +1353,7 @@ void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kad_print_graph`](../ml.lm2#L818):**
+**Форма вызова [`kad_print_graph`](../ml.lm2#L817):**
 
 ```lm2
 ml.kann\kad_print_graph(input_fp input_n input_v)
@@ -1361,7 +1361,7 @@ ml.kann\kad_print_graph(input_fp input_n input_v)
 
 **Реализация C:** [kautodiff.c:2369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2369)
 
-Источник: [kautodiff.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-223) · [LMX adapter: ml.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-810)
+Источник: [kautodiff.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-223) · [LMX adapter: ml.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-809)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1383,7 +1383,7 @@ uint64_t kad_rand ( void * d )
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`kad_rand`](../ml.lm2#L1468):**
+**Форма вызова [`kad_rand`](../ml.lm2#L1467):**
 
 ```lm2
 ml.kann\kad_rand(input_d)
@@ -1391,7 +1391,7 @@ ml.kann\kad_rand(input_d)
 
 **Реализация C:** [kautodiff.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1034)
 
-Источник: [kautodiff.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-216) · [LMX adapter: ml.lm2:1463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1463)
+Источник: [kautodiff.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-216) · [LMX adapter: ml.lm2:1462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1462)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1416,7 +1416,7 @@ kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_reduce_mean`](../ml.lm2#L1019):**
+**Форма вызова [`kad_reduce_mean`](../ml.lm2#L1018):**
 
 ```lm2
 ml.kann\kad_reduce_mean(input_x input_axis)
@@ -1424,7 +1424,7 @@ ml.kann\kad_reduce_mean(input_x input_axis)
 
 **Реализация C:** [kautodiff.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-271)
 
-Источник: [kautodiff.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-195) · [LMX adapter: ml.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011)
+Источник: [kautodiff.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-195) · [LMX adapter: ml.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1010)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1449,7 +1449,7 @@ kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_reduce_sum`](../ml.lm2#L1026):**
+**Форма вызова [`kad_reduce_sum`](../ml.lm2#L1025):**
 
 ```lm2
 ml.kann\kad_reduce_sum(input_x input_axis)
@@ -1457,7 +1457,7 @@ ml.kann\kad_reduce_sum(input_x input_axis)
 
 **Реализация C:** [kautodiff.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-270)
 
-Источник: [kautodiff.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-193) · [LMX adapter: ml.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011) · [kautodiff.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-194) · [LMX adapter: ml.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011)
+Источник: [kautodiff.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-193) · [LMX adapter: ml.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1010) · [kautodiff.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-194) · [LMX adapter: ml.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1010)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1481,7 +1481,7 @@ kad_node_t * kad_relu ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_relu`](../ml.lm2#L1537):**
+**Форма вызова [`kad_relu`](../ml.lm2#L1536):**
 
 ```lm2
 ml.kann\kad_relu(input_x)
@@ -1489,7 +1489,7 @@ ml.kann\kad_relu(input_x)
 
 **Реализация через макрос:** [kautodiff.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-120) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-Источник: [kautodiff.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-178) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-178) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1515,7 +1515,7 @@ kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_reshape`](../ml.lm2#L1182):**
+**Форма вызова [`kad_reshape`](../ml.lm2#L1181):**
 
 ```lm2
 ml.kann\kad_reshape(input_x input_n_d input_d)
@@ -1523,7 +1523,7 @@ ml.kann\kad_reshape(input_x input_n_d input_d)
 
 **Реализация C:** [kautodiff.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-333)
 
-Источник: [kautodiff.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-201) · [LMX adapter: ml.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1172)
+Источник: [kautodiff.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-201) · [LMX adapter: ml.lm2:1171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1171)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1546,7 +1546,7 @@ kad_node_t * kad_reverse ( kad_node_t * x , int axis )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_reverse`](../ml.lm2#L1032):**
+**Форма вызова [`kad_reverse`](../ml.lm2#L1031):**
 
 ```lm2
 ml.kann\kad_reverse(input_x input_axis)
@@ -1554,7 +1554,7 @@ ml.kann\kad_reverse(input_x input_axis)
 
 **Реализация C:** [kautodiff.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-346)
 
-Источник: [kautodiff.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-202) · [LMX adapter: ml.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011)
+Источник: [kautodiff.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-202) · [LMX adapter: ml.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1010)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1576,7 +1576,7 @@ void * kad_rng ( void )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`kad_rng`](../ml.lm2#L1436):**
+**Форма вызова [`kad_rng`](../ml.lm2#L1435):**
 
 ```lm2
 ml.kann\kad_rng()
@@ -1584,7 +1584,7 @@ ml.kann\kad_rng()
 
 **Реализация C:** [kautodiff.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1025)
 
-Источник: [kautodiff.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-213) · [LMX adapter: ml.lm2:1430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1430) · [kautodiff.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-214) · [LMX adapter: ml.lm2:1430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1430)
+Источник: [kautodiff.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-213) · [LMX adapter: ml.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1429) · [kautodiff.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-214) · [LMX adapter: ml.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1429)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1608,7 +1608,7 @@ kad_node_t * kad_sample_normal ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_sample_normal`](../ml.lm2#L1543):**
+**Форма вызова [`kad_sample_normal`](../ml.lm2#L1542):**
 
 ```lm2
 ml.kann\kad_sample_normal(input_x)
@@ -1616,7 +1616,7 @@ ml.kann\kad_sample_normal(input_x)
 
 **Реализация C:** [kautodiff.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-283)
 
-Источник: [kautodiff.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-172) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-172) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1642,7 +1642,7 @@ int kad_save ( FILE * fp , int n_node , kad_node_t * * node )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kad_save`](../ml.lm2#L806):**
+**Форма вызова [`kad_save`](../ml.lm2#L805):**
 
 ```lm2
 ml.kann\kad_save(input_fp input_n_node input_node)
@@ -1650,7 +1650,7 @@ ml.kann\kad_save(input_fp input_n_node input_node)
 
 **Реализация C:** [kautodiff.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-644)
 
-Источник: [kautodiff.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-209) · [LMX adapter: ml.lm2:796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-796) · [kautodiff.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-210) · [LMX adapter: ml.lm2:796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-796)
+Источник: [kautodiff.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-209) · [LMX adapter: ml.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-795) · [kautodiff.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-210) · [LMX adapter: ml.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-795)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1673,7 +1673,7 @@ void kad_saxpy ( int n , float a , const float * x , float * y )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kad_saxpy`](../ml.lm2#L584):**
+**Форма вызова [`kad_saxpy`](../ml.lm2#L583):**
 
 ```lm2
 ml.kann\kad_saxpy(input_n input_a input_x input_y)
@@ -1681,7 +1681,7 @@ ml.kann\kad_saxpy(input_n input_a input_x input_y)
 
 **Реализация C:** [kautodiff.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-941)
 
-Источник: [kautodiff.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-219) · [LMX adapter: ml.lm2:574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-574)
+Источник: [kautodiff.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-219) · [LMX adapter: ml.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-573)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1707,7 +1707,7 @@ kad_node_t * kad_select ( int n , kad_node_t * * x , int which )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_select`](../ml.lm2#L774):**
+**Форма вызова [`kad_select`](../ml.lm2#L773):**
 
 ```lm2
 ml.kann\kad_select(input_n input_x input_which)
@@ -1715,7 +1715,7 @@ ml.kann\kad_select(input_n input_x input_which)
 
 **Реализация C:** [kautodiff.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-244)
 
-Источник: [kautodiff.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-191) · [LMX adapter: ml.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-764)
+Источник: [kautodiff.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-191) · [LMX adapter: ml.lm2:763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-763)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1739,7 +1739,7 @@ kad_node_t * kad_sigm ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_sigm`](../ml.lm2#L1549):**
+**Форма вызова [`kad_sigm`](../ml.lm2#L1548):**
 
 ```lm2
 ml.kann\kad_sigm(input_x)
@@ -1747,7 +1747,7 @@ ml.kann\kad_sigm(input_x)
 
 **Реализация через макрос:** [kautodiff.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-118) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-Источник: [kautodiff.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-176) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-176) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1771,7 +1771,7 @@ kad_node_t * kad_sin ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_sin`](../ml.lm2#L1555):**
+**Форма вызова [`kad_sin`](../ml.lm2#L1554):**
 
 ```lm2
 ml.kann\kad_sin(input_x)
@@ -1779,7 +1779,7 @@ ml.kann\kad_sin(input_x)
 
 **Реализация через макрос:** [kautodiff.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-116) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-Источник: [kautodiff.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-183) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-183) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1804,7 +1804,7 @@ int kad_size_const ( int n , kad_node_t * const * v )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kad_size_const`](../ml.lm2#L622):**
+**Форма вызова [`kad_size_const`](../ml.lm2#L621):**
 
 ```lm2
 ml.kann\kad_size_const(input_n input_v)
@@ -1812,7 +1812,7 @@ ml.kann\kad_size_const(input_n input_v)
 
 **Реализация C:** [kautodiff.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-522)
 
-Источник: [kautodiff.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-207) · [LMX adapter: ml.lm2:614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-614)
+Источник: [kautodiff.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-207) · [LMX adapter: ml.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-613)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1837,7 +1837,7 @@ int kad_size_var ( int n , kad_node_t * const * v )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kad_size_var`](../ml.lm2#L629):**
+**Форма вызова [`kad_size_var`](../ml.lm2#L628):**
 
 ```lm2
 ml.kann\kad_size_var(input_n input_v)
@@ -1856,7 +1856,7 @@ int: measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
 
 **Реализация C:** [kautodiff.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-513)
 
-Источник: [kautodiff.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-205) · [LMX adapter: ml.lm2:614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-614) · [kautodiff.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-206) · [LMX adapter: ml.lm2:614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-614)
+Источник: [kautodiff.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-205) · [LMX adapter: ml.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-613) · [kautodiff.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-206) · [LMX adapter: ml.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-613)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1883,7 +1883,7 @@ kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_slice`](../ml.lm2#L1086):**
+**Форма вызова [`kad_slice`](../ml.lm2#L1085):**
 
 ```lm2
 ml.kann\kad_slice(input_x input_axis input_start input_end)
@@ -1898,7 +1898,7 @@ ml.kann\kad_slice(input_x input_axis input_start input_end)
 
 **Реализация C:** [kautodiff.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-293)
 
-Источник: [kautodiff.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-291) · [kautodiff.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-197) · [LMX adapter: ml.lm2:1076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1076) · [kautodiff.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-198) · [LMX adapter: ml.lm2:1076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1076)
+Источник: [kautodiff.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-291) · [kautodiff.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-197) · [LMX adapter: ml.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1075) · [kautodiff.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-198) · [LMX adapter: ml.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1075)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1922,7 +1922,7 @@ kad_node_t * kad_softmax ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_softmax`](../ml.lm2#L1561):**
+**Форма вызова [`kad_softmax`](../ml.lm2#L1560):**
 
 ```lm2
 ml.kann\kad_softmax(input_x)
@@ -1942,7 +1942,7 @@ hasAddress :int (address != 0)
 
 **Реализация через макрос:** [kautodiff.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-122) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-Источник: [kautodiff.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-179) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-179) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1966,7 +1966,7 @@ kad_node_t * kad_square ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_square`](../ml.lm2#L1567):**
+**Форма вызова [`kad_square`](../ml.lm2#L1566):**
 
 ```lm2
 ml.kann\kad_square(input_x)
@@ -1974,7 +1974,7 @@ ml.kann\kad_square(input_x)
 
 **Реализация через макрос:** [kautodiff.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-117) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-Источник: [kautodiff.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-174) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513) · [kautodiff.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-175) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-174) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512) · [kautodiff.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-175) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -1995,7 +1995,7 @@ void kad_srand ( void * d , uint64_t seed )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kad_srand`](../ml.lm2#L853):**
+**Форма вызова [`kad_srand`](../ml.lm2#L852):**
 
 ```lm2
 ml.kann\kad_srand(input_d input_seed)
@@ -2003,7 +2003,7 @@ ml.kann\kad_srand(input_d input_seed)
 
 **Реализация C:** [kautodiff.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1017)
 
-Источник: [kautodiff.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-215) · [LMX adapter: ml.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-847)
+Источник: [kautodiff.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-215) · [LMX adapter: ml.lm2:846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-846)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2028,7 +2028,7 @@ kad_node_t * kad_stack ( int n , kad_node_t * * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_stack`](../ml.lm2#L696):**
+**Форма вызова [`kad_stack`](../ml.lm2#L695):**
 
 ```lm2
 ml.kann\kad_stack(input_n input_x)
@@ -2036,7 +2036,7 @@ ml.kann\kad_stack(input_n input_x)
 
 **Реализация C:** [kautodiff.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-242)
 
-Источник: [kautodiff.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-190) · [LMX adapter: ml.lm2:674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674)
+Источник: [kautodiff.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-190) · [LMX adapter: ml.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-673)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2060,7 +2060,7 @@ kad_node_t * kad_stdnorm ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_stdnorm`](../ml.lm2#L1573):**
+**Форма вызова [`kad_stdnorm`](../ml.lm2#L1572):**
 
 ```lm2
 ml.kann\kad_stdnorm(input_x)
@@ -2068,7 +2068,7 @@ ml.kann\kad_stdnorm(input_x)
 
 **Реализация через макрос:** [kautodiff.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-123) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-Источник: [kautodiff.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-185) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-185) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2093,7 +2093,7 @@ kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_sub`](../ml.lm2#L1657):**
+**Форма вызова [`kad_sub`](../ml.lm2#L1656):**
 
 ```lm2
 ml.kann\kad_sub(input_x input_y)
@@ -2101,7 +2101,7 @@ ml.kann\kad_sub(input_x input_y)
 
 **Реализация через макрос:** [kautodiff.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-103) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-Источник: [kautodiff.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-149) · [LMX adapter: ml.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+Источник: [kautodiff.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-149) · [LMX adapter: ml.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1593)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2126,7 +2126,7 @@ kad_node_t * kad_switch ( int n , kad_node_t * * p )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_switch`](../ml.lm2#L670):**
+**Форма вызова [`kad_switch`](../ml.lm2#L669):**
 
 ```lm2
 ml.kann\kad_switch(input_n input_p)
@@ -2134,7 +2134,7 @@ ml.kann\kad_switch(input_n input_p)
 
 **Реализация C:** [kautodiff.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-357)
 
-Источник: [kautodiff.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-203) · [LMX adapter: ml.lm2:662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-662)
+Источник: [kautodiff.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-203) · [LMX adapter: ml.lm2:661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-661)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2158,7 +2158,7 @@ int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kad_sync_dim`](../ml.lm2#L746):**
+**Форма вызова [`kad_sync_dim`](../ml.lm2#L745):**
 
 ```lm2
 ml.kann\kad_sync_dim(input_n input_v input_batch_size)
@@ -2166,7 +2166,7 @@ ml.kann\kad_sync_dim(input_n input_v input_batch_size)
 
 **Реализация C:** [kautodiff.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-401)
 
-Источник: [kautodiff.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-116) · [LMX adapter: ml.lm2:736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-736)
+Источник: [kautodiff.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-116) · [LMX adapter: ml.lm2:735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-735)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2190,7 +2190,7 @@ kad_node_t * kad_tanh ( kad_node_t * x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kad_tanh`](../ml.lm2#L1579):**
+**Форма вызова [`kad_tanh`](../ml.lm2#L1578):**
 
 ```lm2
 ml.kann\kad_tanh(input_x)
@@ -2198,7 +2198,7 @@ ml.kann\kad_tanh(input_x)
 
 **Реализация через макрос:** [kautodiff.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-119) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-Источник: [kautodiff.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-177) · [LMX adapter: ml.lm2:1513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+Источник: [kautodiff.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-177) · [LMX adapter: ml.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2218,7 +2218,7 @@ void kad_trap_fe ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kad_trap_fe`](../ml.lm2#L1444):**
+**Форма вызова [`kad_trap_fe`](../ml.lm2#L1443):**
 
 ```lm2
 ml.kann\kad_trap_fe()
@@ -2235,7 +2235,7 @@ ml.kann\kad_trap_fe()
 
 **Реализация C:** [kautodiff.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2362)
 
-Источник: [kautodiff.c:2358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2358) · [kautodiff.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-221) · [LMX adapter: ml.lm2:1439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1439) · [kautodiff.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-222) · [LMX adapter: ml.lm2:1439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1439)
+Источник: [kautodiff.c:2358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2358) · [kautodiff.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-221) · [LMX adapter: ml.lm2:1438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1438) · [kautodiff.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-222) · [LMX adapter: ml.lm2:1438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1438)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2262,7 +2262,7 @@ kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len
 
 **Результат:** список узлов в развернутом графе
 
-**Форма вызова [`kad_unroll`](../ml.lm2#L791):**
+**Форма вызова [`kad_unroll`](../ml.lm2#L790):**
 
 ```lm2
 ml.kann\kad_unroll(input_n_v input_v input_new_n input_len)
@@ -2270,7 +2270,7 @@ ml.kann\kad_unroll(input_n_v input_v input_new_n input_len)
 
 **Реализация C:** [kautodiff.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-793)
 
-Источник: [kautodiff.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-127) · [LMX adapter: ml.lm2:779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-779) · [kautodiff.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-137) · [LMX adapter: ml.lm2:779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-779)
+Источник: [kautodiff.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-127) · [LMX adapter: ml.lm2:778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-778) · [kautodiff.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-137) · [LMX adapter: ml.lm2:778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-778)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2331,7 +2331,7 @@ void kann_RMSprop ( int n , float h0 , const float * h , float decay , const flo
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_RMSprop`](../ml.lm2#L569):**
+**Форма вызова [`kann_RMSprop`](../ml.lm2#L568):**
 
 ```lm2
 ml.kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
@@ -2348,7 +2348,7 @@ ml.kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_
 
 **Реализация C — варианты исходников:** [kann.c:802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-802) · [kann.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-826)
 
-Источник: [kann.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-795) · [kann.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-190) · [LMX adapter: ml.lm2:553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-553) · [kann.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-201) · [LMX adapter: ml.lm2:553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-553)
+Источник: [kann.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-795) · [kann.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-190) · [LMX adapter: ml.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-552) · [kann.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-201) · [LMX adapter: ml.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-552)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2371,7 +2371,7 @@ const float * kann_apply1 ( kann_t * a , float * x )
 
 **Нативный результат:** `const float *`.
 
-**Форма вызова [`kann_apply1`](../ml.lm2#L1355):**
+**Форма вызова [`kann_apply1`](../ml.lm2#L1354):**
 
 ```lm2
 ml.kann\kann_apply1(input_a input_x)
@@ -2379,7 +2379,7 @@ ml.kann\kann_apply1(input_a input_x)
 
 **Реализация C:** [kann.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-989)
 
-Источник: [kann.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-237) · [LMX adapter: ml.lm2:1348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1348)
+Источник: [kann.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-237) · [LMX adapter: ml.lm2:1347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1347)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2404,7 +2404,7 @@ const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_l
 
 **Нативный результат:** `const float *`.
 
-**Форма вызова [`kann_apply1_to`](../ml.lm2#L1370):**
+**Форма вызова [`kann_apply1_to`](../ml.lm2#L1369):**
 
 ```lm2
 ml.kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
@@ -2412,7 +2412,7 @@ ml.kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
 
 **Реализация C:** [kann.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-978)
 
-Источник: [kann.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-236) · [LMX adapter: ml.lm2:1360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1360)
+Источник: [kann.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-236) · [LMX adapter: ml.lm2:1359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1359)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2435,7 +2435,7 @@ int kann_class_error ( const kann_t * ann , int * base )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kann_class_error`](../ml.lm2#L865):**
+**Форма вызова [`kann_class_error`](../ml.lm2#L864):**
 
 ```lm2
 ml.kann\kann_class_error(input_ann input_base)
@@ -2443,7 +2443,7 @@ ml.kann\kann_class_error(input_ann input_base)
 
 **Реализация C — варианты исходников:** [kann.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-442) · [kann.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-469)
 
-Источник: [kann.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-137) · [LMX adapter: ml.lm2:858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-858)
+Источник: [kann.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-137) · [LMX adapter: ml.lm2:857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-857)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2466,7 +2466,7 @@ kann_t * kann_clone ( kann_t * a , int batch_size )
 
 **Нативный результат:** `kann_t *`.
 
-**Форма вызова [`kann_clone`](../ml.lm2#L1278):**
+**Форма вызова [`kann_clone`](../ml.lm2#L1277):**
 
 ```lm2
 ml.kann\kann_clone(input_a input_batch_size)
@@ -2474,7 +2474,7 @@ ml.kann\kann_clone(input_a input_batch_size)
 
 **Реализация C:** [kann.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-94)
 
-Источник: [kann.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-95) · [LMX adapter: ml.lm2:1270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1270)
+Источник: [kann.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-95) · [LMX adapter: ml.lm2:1269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1269)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2498,7 +2498,7 @@ void kann_copy_mt ( kann_t * a , int mbs , int i )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_copy_mt`](../ml.lm2#L1316):**
+**Форма вызова [`kann_copy_mt`](../ml.lm2#L1315):**
 
 ```lm2
 ml.kann\kann_copy_mt(input_a input_mbs input_i)
@@ -2513,7 +2513,7 @@ ml.kann\kann_copy_mt(input_a input_mbs input_i)
 
 **Реализация C:** [kann.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-409)
 
-Источник: [kann.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-139) · [LMX adapter: ml.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1308) · [kann.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-149) · [LMX adapter: ml.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1308)
+Источник: [kann.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-139) · [LMX adapter: ml.lm2:1307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1307) · [kann.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-149) · [LMX adapter: ml.lm2:1307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1307)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2539,7 +2539,7 @@ float kann_cost ( kann_t * a , int cost_label , int cal_grad )
 
 **Результат:** стоимость
 
-**Форма вызова [`kann_cost`](../ml.lm2#L1304):**
+**Форма вызова [`kann_cost`](../ml.lm2#L1303):**
 
 ```lm2
 ml.kann\kann_cost(input_a input_cost_label input_cal_grad)
@@ -2560,7 +2560,7 @@ float:
 
 **Реализация C — варианты исходников:** [kann.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-375) · [kann.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-467)
 
-Источник: [kann.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-124) · [LMX adapter: ml.lm2:1294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1294) · [kann.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-133) · [LMX adapter: ml.lm2:1294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1294)
+Источник: [kann.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-124) · [LMX adapter: ml.lm2:1293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1293) · [kann.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-133) · [LMX adapter: ml.lm2:1293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1293)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2585,7 +2585,7 @@ float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`kann_cost_fnn1`](../ml.lm2#L1343):**
+**Форма вызова [`kann_cost_fnn1`](../ml.lm2#L1342):**
 
 ```lm2
 ml.kann\kann_cost_fnn1(input_a input_n input_x input_y)
@@ -2593,7 +2593,7 @@ ml.kann\kann_cost_fnn1(input_a input_n input_x input_y)
 
 **Реализация C:** [kann.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-949)
 
-Источник: [kann.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-235) · [LMX adapter: ml.lm2:1333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1333)
+Источник: [kann.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-235) · [LMX adapter: ml.lm2:1332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1332)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2613,7 +2613,7 @@ void kann_data_free ( kann_data_t * d )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_data_free`](../ml.lm2#L1666):**
+**Форма вызова [`kann_data_free`](../ml.lm2#L1665):**
 
 ```lm2
 ml.kann\kann_data_free(input_d)
@@ -2621,7 +2621,7 @@ ml.kann\kann_data_free(input_d)
 
 **Реализация C:** [kann_data.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=ru#line-100)
 
-Источник: [kann_data.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=ru#line-16) · [LMX adapter: ml.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1662)
+Источник: [kann_data.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=ru#line-16) · [LMX adapter: ml.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1661)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2643,7 +2643,7 @@ kann_data_t * kann_data_read ( const char * fn )
 
 **Нативный результат:** `kann_data_t *`.
 
-**Форма вызова [`kann_data_read`](../ml.lm2#L461):**
+**Форма вызова [`kann_data_read`](../ml.lm2#L460):**
 
 ```lm2
 ml.kann\kann_data_read(input_fn)
@@ -2651,7 +2651,7 @@ ml.kann\kann_data_read(input_fn)
 
 **Реализация C:** [kann_data.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=ru#line-15)
 
-Источник: [kann_data.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=ru#line-15) · [LMX adapter: ml.lm2:456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-456)
+Источник: [kann_data.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=ru#line-15) · [LMX adapter: ml.lm2:455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-455)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2673,7 +2673,7 @@ void kann_delete ( kann_t * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_delete`](../ml.lm2#L1685):**
+**Форма вызова [`kann_delete`](../ml.lm2#L1684):**
 
 ```lm2
 ml.kann\kann_delete(input_a)
@@ -2681,7 +2681,7 @@ ml.kann\kann_delete(input_a)
 
 **Реализация C:** [kann.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-135)
 
-Источник: [kann.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-96) · [LMX adapter: ml.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
+Источник: [kann.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-96) · [LMX adapter: ml.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1679)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2703,7 +2703,7 @@ void kann_delete_unrolled ( kann_t * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_delete_unrolled`](../ml.lm2#L1691):**
+**Форма вызова [`kann_delete_unrolled`](../ml.lm2#L1690):**
 
 ```lm2
 ml.kann\kann_delete_unrolled(input_a)
@@ -2711,7 +2711,7 @@ ml.kann\kann_delete_unrolled(input_a)
 
 **Реализация C:** [kann.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-128)
 
-Источник: [kann.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-97) · [LMX adapter: ml.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
+Источник: [kann.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-97) · [LMX adapter: ml.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1679)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2735,7 +2735,7 @@ int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kann_eval`](../ml.lm2#L1396):**
+**Форма вызова [`kann_eval`](../ml.lm2#L1395):**
 
 ```lm2
 ml.kann\kann_eval(input_a input_ext_flag input_ext_label)
@@ -2743,7 +2743,7 @@ ml.kann\kann_eval(input_a input_ext_flag input_ext_label)
 
 **Реализация C:** [kann.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-192)
 
-Источник: [kann.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-135) · [LMX adapter: ml.lm2:1387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1387)
+Источник: [kann.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-135) · [LMX adapter: ml.lm2:1386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1386)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2765,7 +2765,7 @@ int kann_eval_out ( kann_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kann_eval_out`](../ml.lm2#L1676):**
+**Форма вызова [`kann_eval_out`](../ml.lm2#L1675):**
 
 ```lm2
 ml.kann\kann_eval_out(input_a)
@@ -2773,7 +2773,7 @@ ml.kann\kann_eval_out(input_a)
 
 **Реализация C — варианты исходников:** [kann.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-427) · [kann.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-468)
 
-Источник: [kann.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-136) · [LMX adapter: ml.lm2:1671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1671)
+Источник: [kann.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-136) · [LMX adapter: ml.lm2:1670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1670)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2800,7 +2800,7 @@ int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float 
 
 **Результат:** количество совпадающих узлов подачи
 
-**Форма вызова [`kann_feed_bind`](../ml.lm2#L1414):**
+**Форма вызова [`kann_feed_bind`](../ml.lm2#L1413):**
 
 ```lm2
 ml.kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
@@ -2808,7 +2808,7 @@ ml.kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
 
 **Реализация C:** [kann.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-162)
 
-Источник: [kann.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-112) · [LMX adapter: ml.lm2:1401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1401) · [kann.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-122) · [LMX adapter: ml.lm2:1401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1401)
+Источник: [kann.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-112) · [LMX adapter: ml.lm2:1400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1400) · [kann.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-122) · [LMX adapter: ml.lm2:1400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1400)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2834,7 +2834,7 @@ int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 
 **Результат:** размер>=0; -1 если не найден; -2, если обнаружено несколько
 
-**Форма вызова [`kann_feed_dim`](../ml.lm2#L881):**
+**Форма вызова [`kann_feed_dim`](../ml.lm2#L880):**
 
 ```lm2
 ml.kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
@@ -2842,7 +2842,7 @@ ml.kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
 
 **Реализация C:** [kann.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-172)
 
-Источник: [kann.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-162) · [LMX adapter: ml.lm2:870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870) · [kann.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-171) · [LMX adapter: ml.lm2:870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870)
+Источник: [kann.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-162) · [LMX adapter: ml.lm2:869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-869) · [kann.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-171) · [LMX adapter: ml.lm2:869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-869)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2868,7 +2868,7 @@ int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 
 **Результат:** >=0, если найден; -1, если не найден; -2, если обнаружено несколько
 
-**Форма вызова [`kann_find`](../ml.lm2#L890):**
+**Форма вызова [`kann_find`](../ml.lm2#L889):**
 
 ```lm2
 ml.kann\kann_find(input_a input_ext_flag input_ext_label)
@@ -2876,7 +2876,7 @@ ml.kann\kann_find(input_a input_ext_flag input_ext_label)
 
 **Реализация C:** [kann.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-153)
 
-Источник: [kann.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-151) · [LMX adapter: ml.lm2:870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870) · [kann.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-160) · [LMX adapter: ml.lm2:870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870)
+Источник: [kann.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-151) · [LMX adapter: ml.lm2:869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-869) · [kann.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-160) · [LMX adapter: ml.lm2:869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-869)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2900,7 +2900,7 @@ float kann_grad_clip ( float thres , int n , float * g )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`kann_grad_clip`](../ml.lm2#L548):**
+**Форма вызова [`kann_grad_clip`](../ml.lm2#L547):**
 
 ```lm2
 ml.kann\kann_grad_clip(input_thres input_n input_g)
@@ -2908,7 +2908,7 @@ ml.kann\kann_grad_clip(input_thres input_n input_g)
 
 **Реализация C:** [kann.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-837)
 
-Источник: [kann.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-204) · [LMX adapter: ml.lm2:539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-539) · [kann.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-837)
+Источник: [kann.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-204) · [LMX adapter: ml.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-538) · [kann.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-837)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2934,7 +2934,7 @@ kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int 
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_conv1d`](../ml.lm2#L1127):**
+**Форма вызова [`kann_layer_conv1d`](../ml.lm2#L1126):**
 
 ```lm2
 ml.kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
@@ -2942,7 +2942,7 @@ ml.kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_p
 
 **Реализация C:** [kann.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-756)
 
-Источник: [kann.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-215) · [LMX adapter: ml.lm2:1116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1116)
+Источник: [kann.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-215) · [LMX adapter: ml.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1115)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -2971,7 +2971,7 @@ kad_node_t * kann_layer_conv2d ( kad_node_t * in , int n_flt , int k_rows , int 
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_conv2d`](../ml.lm2#L1167):**
+**Форма вызова [`kann_layer_conv2d`](../ml.lm2#L1166):**
 
 ```lm2
 ml.kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
@@ -2979,7 +2979,7 @@ ml.kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_s
 
 **Реализация C:** [kann.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-749)
 
-Источник: [kann.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-214) · [LMX adapter: ml.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1152)
+Источник: [kann.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-214) · [LMX adapter: ml.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1151)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3003,7 +3003,7 @@ kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_cost`](../ml.lm2#L1071):**
+**Форма вызова [`kann_layer_cost`](../ml.lm2#L1070):**
 
 ```lm2
 ml.kann\kann_layer_cost(input_t input_n_out input_cost_type)
@@ -3023,7 +3023,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [kann.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-763)
 
-Источник: [kann.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-216) · [LMX adapter: ml.lm2:1063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1063)
+Источник: [kann.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-216) · [LMX adapter: ml.lm2:1062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1062)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3046,7 +3046,7 @@ kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_dense`](../ml.lm2#L1007):**
+**Форма вызова [`kann_layer_dense`](../ml.lm2#L1006):**
 
 ```lm2
 ml.kann\kann_layer_dense(input_in input_n1)
@@ -3054,7 +3054,7 @@ ml.kann\kann_layer_dense(input_in input_n1)
 
 **Реализация C:** [kann.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-682)
 
-Источник: [kann.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-208) · [LMX adapter: ml.lm2:1000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1000)
+Источник: [kann.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-208) · [LMX adapter: ml.lm2:999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-999)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3079,7 +3079,7 @@ kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * 
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_dense2`](../ml.lm2#L940):**
+**Форма вызова [`kann_layer_dense2`](../ml.lm2#L939):**
 
 ```lm2
 ml.kann\kann_layer_dense2(input_offset input_par input_in input_n1)
@@ -3087,7 +3087,7 @@ ml.kann\kann_layer_dense2(input_offset input_par input_in input_n1)
 
 **Реализация C:** [kann.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-568)
 
-Источник: [kann.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-226) · [LMX adapter: ml.lm2:928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-928)
+Источник: [kann.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-226) · [LMX adapter: ml.lm2:927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-927)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3110,7 +3110,7 @@ kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_dropout`](../ml.lm2#L995):**
+**Форма вызова [`kann_layer_dropout`](../ml.lm2#L994):**
 
 ```lm2
 ml.kann\kann_layer_dropout(input_t input_r)
@@ -3118,7 +3118,7 @@ ml.kann\kann_layer_dropout(input_t input_r)
 
 **Реализация C:** [kann.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-683)
 
-Источник: [kann.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-209) · [LMX adapter: ml.lm2:988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-988)
+Источник: [kann.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-209) · [LMX adapter: ml.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-987)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3143,7 +3143,7 @@ kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t 
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_dropout2`](../ml.lm2#L923):**
+**Форма вызова [`kann_layer_dropout2`](../ml.lm2#L922):**
 
 ```lm2
 ml.kann\kann_layer_dropout2(input_offset input_par input_t input_r)
@@ -3151,7 +3151,7 @@ ml.kann\kann_layer_dropout2(input_offset input_par input_t input_r)
 
 **Реализация C:** [kann.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-578)
 
-Источник: [kann.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-227) · [LMX adapter: ml.lm2:911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-911)
+Источник: [kann.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-227) · [LMX adapter: ml.lm2:910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-910)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3175,7 +3175,7 @@ kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_gru`](../ml.lm2#L1045):**
+**Форма вызова [`kann_layer_gru`](../ml.lm2#L1044):**
 
 ```lm2
 ml.kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
@@ -3183,7 +3183,7 @@ ml.kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
 
 **Реализация C:** [kann.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-694)
 
-Источник: [kann.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-213) · [LMX adapter: ml.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1037)
+Источник: [kann.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-213) · [LMX adapter: ml.lm2:1036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1036)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3209,7 +3209,7 @@ kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * 
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_gru2`](../ml.lm2#L973):**
+**Форма вызова [`kann_layer_gru2`](../ml.lm2#L972):**
 
 ```lm2
 ml.kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
@@ -3217,7 +3217,7 @@ ml.kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
 
 **Реализация C:** [kann.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-619)
 
-Источник: [kann.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-230) · [LMX adapter: ml.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-960)
+Источник: [kann.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-230) · [LMX adapter: ml.lm2:959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-959)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3241,7 +3241,7 @@ kad_node_t * kann_layer_input ( int n1 )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_input`](../ml.lm2#L481):**
+**Форма вызова [`kann_layer_input`](../ml.lm2#L480):**
 
 ```lm2
 ml.kann\kann_layer_input(input_n1)
@@ -3249,7 +3249,7 @@ ml.kann\kann_layer_input(input_n1)
 
 **Реализация C:** [kann.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-675)
 
-Источник: [kann.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-206) · [LMX adapter: ml.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-475) · [kann.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-207) · [LMX adapter: ml.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-475)
+Источник: [kann.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-206) · [LMX adapter: ml.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-474) · [kann.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-207) · [LMX adapter: ml.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-474)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3271,7 +3271,7 @@ kad_node_t * kann_layer_layernorm ( kad_node_t * in )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_layernorm`](../ml.lm2#L1498):**
+**Форма вызова [`kann_layer_layernorm`](../ml.lm2#L1497):**
 
 ```lm2
 ml.kann\kann_layer_layernorm(input_in)
@@ -3279,7 +3279,7 @@ ml.kann\kann_layer_layernorm(input_in)
 
 **Реализация C:** [kann.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-684)
 
-Источник: [kann.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-210) · [LMX adapter: ml.lm2:1493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1493)
+Источник: [kann.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-210) · [LMX adapter: ml.lm2:1492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1492)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3303,7 +3303,7 @@ kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_nod
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_layernorm2`](../ml.lm2#L955):**
+**Форма вызова [`kann_layer_layernorm2`](../ml.lm2#L954):**
 
 ```lm2
 ml.kann\kann_layer_layernorm2(input_offset input_par input_in)
@@ -3311,7 +3311,7 @@ ml.kann\kann_layer_layernorm2(input_offset input_par input_in)
 
 **Реализация C:** [kann.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-586)
 
-Источник: [kann.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-228) · [LMX adapter: ml.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-945)
+Источник: [kann.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-228) · [LMX adapter: ml.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-944)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3335,7 +3335,7 @@ kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_lstm`](../ml.lm2#L1052):**
+**Форма вызова [`kann_layer_lstm`](../ml.lm2#L1051):**
 
 ```lm2
 ml.kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
@@ -3343,7 +3343,7 @@ ml.kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
 
 **Реализация C:** [kann.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-707)
 
-Источник: [kann.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-212) · [LMX adapter: ml.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1037)
+Источник: [kann.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-212) · [LMX adapter: ml.lm2:1036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1036)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3367,7 +3367,7 @@ kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_rnn`](../ml.lm2#L1059):**
+**Форма вызова [`kann_layer_rnn`](../ml.lm2#L1058):**
 
 ```lm2
 ml.kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
@@ -3375,7 +3375,7 @@ ml.kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
 
 **Реализация C:** [kann.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-686)
 
-Источник: [kann.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-211) · [LMX adapter: ml.lm2:1037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1037)
+Источник: [kann.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-211) · [LMX adapter: ml.lm2:1036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1036)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3401,7 +3401,7 @@ kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * 
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_layer_rnn2`](../ml.lm2#L983):**
+**Форма вызова [`kann_layer_rnn2`](../ml.lm2#L982):**
 
 ```lm2
 ml.kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
@@ -3409,7 +3409,7 @@ ml.kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
 
 **Реализация C:** [kann.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-601)
 
-Источник: [kann.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-229) · [LMX adapter: ml.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-960)
+Источник: [kann.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-229) · [LMX adapter: ml.lm2:959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-959)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3431,7 +3431,7 @@ kann_t * kann_load ( const char * fn )
 
 **Нативный результат:** `kann_t *`.
 
-**Форма вызова [`kann_load`](../ml.lm2#L470):**
+**Форма вызова [`kann_load`](../ml.lm2#L469):**
 
 ```lm2
 ml.kann\kann_load(input_fn)
@@ -3439,7 +3439,7 @@ ml.kann\kann_load(input_fn)
 
 **Реализация C:** [kann.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-520)
 
-Источник: [kann.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-243) · [LMX adapter: ml.lm2:465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-465)
+Источник: [kann.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-243) · [LMX adapter: ml.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-464)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3461,7 +3461,7 @@ kann_t * kann_load_fp ( FILE * fp )
 
 **Нативный результат:** `kann_t *`.
 
-**Форма вызова [`kann_load_fp`](../ml.lm2#L1478):**
+**Форма вызова [`kann_load_fp`](../ml.lm2#L1477):**
 
 ```lm2
 ml.kann\kann_load_fp(input_fp)
@@ -3469,7 +3469,7 @@ ml.kann\kann_load_fp(input_fp)
 
 **Реализация C:** [kann.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-496)
 
-Источник: [kann.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-242) · [LMX adapter: ml.lm2:1473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1473)
+Источник: [kann.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-242) · [LMX adapter: ml.lm2:1472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1472)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3493,7 +3493,7 @@ void kann_mt ( kann_t * ann , int n_threads , int max_batch_size )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_mt`](../ml.lm2#L1328):**
+**Форма вызова [`kann_mt`](../ml.lm2#L1327):**
 
 ```lm2
 ml.kann\kann_mt(input_ann input_n_threads input_max_batch_size)
@@ -3508,7 +3508,7 @@ KANN разбивает мини-пакет на мини-мини-пакеты 
 
 **Реализация C — варианты исходников:** [kann.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-319) · [kann.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-466)
 
-Источник: [kann.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-99) · [LMX adapter: ml.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1320) · [kann.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-110) · [LMX adapter: ml.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1320)
+Источник: [kann.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-99) · [LMX adapter: ml.lm2:1319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1319) · [kann.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-110) · [LMX adapter: ml.lm2:1319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1319)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3571,7 +3571,7 @@ kad_node_t * kann_new_bias ( int n )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_new_bias`](../ml.lm2#L523):**
+**Форма вызова [`kann_new_bias`](../ml.lm2#L522):**
 
 ```lm2
 ml.kann\kann_new_bias(input_n)
@@ -3579,7 +3579,7 @@ ml.kann\kann_new_bias(input_n)
 
 **Реализация C:** [kann.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-671)
 
-Источник: [kann.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-221) · [LMX adapter: ml.lm2:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-518)
+Источник: [kann.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-221) · [LMX adapter: ml.lm2:517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-517)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3668,7 +3668,7 @@ kad_node_t * kann_new_scalar ( uint8_t flag , float x )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_new_scalar`](../ml.lm2#L1426):**
+**Форма вызова [`kann_new_scalar`](../ml.lm2#L1425):**
 
 ```lm2
 ml.kann\kann_new_scalar(input_flag input_x)
@@ -3676,7 +3676,7 @@ ml.kann\kann_new_scalar(input_flag input_x)
 
 **Реализация C:** [kann.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-668)
 
-Источник: [kann.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-219) · [LMX adapter: ml.lm2:1419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1419)
+Источник: [kann.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-219) · [LMX adapter: ml.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1418)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3699,7 +3699,7 @@ kad_node_t * kann_new_weight ( int n_row , int n_col )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_new_weight`](../ml.lm2#L514):**
+**Форма вызова [`kann_new_weight`](../ml.lm2#L513):**
 
 ```lm2
 ml.kann\kann_new_weight(input_n_row input_n_col)
@@ -3707,7 +3707,7 @@ ml.kann\kann_new_weight(input_n_row input_n_col)
 
 **Реализация C:** [kann.c:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-669)
 
-Источник: [kann.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-220) · [LMX adapter: ml.lm2:508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-508)
+Источник: [kann.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-220) · [LMX adapter: ml.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-507)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3731,7 +3731,7 @@ kad_node_t * kann_new_weight_conv1d ( int n_out , int n_in , int kernel_len )
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_new_weight_conv1d`](../ml.lm2#L504):**
+**Форма вызова [`kann_new_weight_conv1d`](../ml.lm2#L503):**
 
 ```lm2
 ml.kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
@@ -3739,7 +3739,7 @@ ml.kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
 
 **Реализация C:** [kann.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-673)
 
-Источник: [kann.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-223) · [LMX adapter: ml.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-497)
+Источник: [kann.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-223) · [LMX adapter: ml.lm2:496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-496)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3764,7 +3764,7 @@ kad_node_t * kann_new_weight_conv2d ( int n_out , int n_in , int k_row , int k_c
 
 **Нативный результат:** `kad_node_t *`.
 
-**Форма вызова [`kann_new_weight_conv2d`](../ml.lm2#L493):**
+**Форма вызова [`kann_new_weight_conv2d`](../ml.lm2#L492):**
 
 ```lm2
 ml.kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
@@ -3772,7 +3772,7 @@ ml.kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
 
 **Реализация C:** [kann.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-672)
 
-Источник: [kann.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-222) · [LMX adapter: ml.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-485)
+Источник: [kann.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-222) · [LMX adapter: ml.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-484)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3792,7 +3792,7 @@ void kann_rnn_end ( kann_t * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_rnn_end`](../ml.lm2#L1696):**
+**Форма вызова [`kann_rnn_end`](../ml.lm2#L1695):**
 
 ```lm2
 ml.kann\kann_rnn_end(input_a)
@@ -3800,7 +3800,7 @@ ml.kann\kann_rnn_end(input_a)
 
 **Реализация C:** [kann.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-218)
 
-Источник: [kann.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-180) · [LMX adapter: ml.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
+Источник: [kann.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-180) · [LMX adapter: ml.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1679)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3822,7 +3822,7 @@ void kann_rnn_start ( kann_t * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_rnn_start`](../ml.lm2#L1702):**
+**Форма вызова [`kann_rnn_start`](../ml.lm2#L1701):**
 
 ```lm2
 ml.kann\kann_rnn_start(input_a)
@@ -3830,7 +3830,7 @@ ml.kann\kann_rnn_start(input_a)
 
 **Реализация C:** [kann.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-202)
 
-Источник: [kann.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-173) · [LMX adapter: ml.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680) · [kann.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-178) · [LMX adapter: ml.lm2:1680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
+Источник: [kann.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-173) · [LMX adapter: ml.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1679) · [kann.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-178) · [LMX adapter: ml.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1679)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3851,7 +3851,7 @@ void kann_save ( const char * fn , kann_t * ann )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_save`](../ml.lm2#L534):**
+**Форма вызова [`kann_save`](../ml.lm2#L533):**
 
 ```lm2
 ml.kann\kann_save(input_fn input_ann)
@@ -3859,7 +3859,7 @@ ml.kann\kann_save(input_fn input_ann)
 
 **Реализация C:** [kann.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-488)
 
-Источник: [kann.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-241) · [LMX adapter: ml.lm2:528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-528)
+Источник: [kann.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-241) · [LMX adapter: ml.lm2:527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-527)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3882,7 +3882,7 @@ void kann_save_fp ( FILE * fp , kann_t * ann )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_save_fp`](../ml.lm2#L842):**
+**Форма вызова [`kann_save_fp`](../ml.lm2#L841):**
 
 ```lm2
 ml.kann\kann_save_fp(input_fp input_ann)
@@ -3899,7 +3899,7 @@ ml.kann\kann_save_fp(input_fp input_ann)
 
 **Реализация C:** [kann.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-479)
 
-Источник: [kann.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-473) · [kann.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-239) · [LMX adapter: ml.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-835) · [kann.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-240) · [LMX adapter: ml.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-835)
+Источник: [kann.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-473) · [kann.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-239) · [LMX adapter: ml.lm2:834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-834) · [kann.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-240) · [LMX adapter: ml.lm2:834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-834)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3920,7 +3920,7 @@ void kann_shuffle ( int n , int * s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_shuffle`](../ml.lm2#L609):**
+**Форма вызова [`kann_shuffle`](../ml.lm2#L608):**
 
 ```lm2
 ml.kann\kann_shuffle(input_n input_s)
@@ -3928,7 +3928,7 @@ ml.kann\kann_shuffle(input_n input_s)
 
 **Реализация C:** [kann.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-785)
 
-Источник: [kann.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-203) · [LMX adapter: ml.lm2:603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-603)
+Источник: [kann.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-203) · [LMX adapter: ml.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-602)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3951,7 +3951,7 @@ void kann_switch ( kann_t * a , int is_train )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kann_switch`](../ml.lm2#L1289):**
+**Форма вызова [`kann_switch`](../ml.lm2#L1288):**
 
 ```lm2
 ml.kann\kann_switch(input_a input_is_train)
@@ -3959,7 +3959,7 @@ ml.kann\kann_switch(input_a input_is_train)
 
 **Реализация C — варианты исходников:** [kann.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-454) · [kann.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-470)
 
-Источник: [kann.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-182) · [LMX adapter: ml.lm2:1282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1282) · [kann.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-188) · [LMX adapter: ml.lm2:1282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1282)
+Источник: [kann.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-182) · [LMX adapter: ml.lm2:1281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1281) · [kann.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-188) · [LMX adapter: ml.lm2:1281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1281)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -3989,7 +3989,7 @@ int kann_train_fnn1 ( kann_t * ann , float lr , int mini_size , int max_epoch , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kann_train_fnn1`](../ml.lm2#L1240):**
+**Форма вызова [`kann_train_fnn1`](../ml.lm2#L1239):**
 
 ```lm2
 ml.kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
@@ -3997,7 +3997,7 @@ ml.kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input
 
 **Реализация C:** [kann.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-944)
 
-Источник: [kann.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-234) · [LMX adapter: ml.lm2:1222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1222)
+Источник: [kann.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-234) · [LMX adapter: ml.lm2:1221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1221)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -4030,7 +4030,7 @@ int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`kann_train_fnn1b`](../ml.lm2#L1265):**
+**Форма вызова [`kann_train_fnn1b`](../ml.lm2#L1264):**
 
 ```lm2
 ml.kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
@@ -4047,7 +4047,7 @@ ml.kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch inpu
 
 **Реализация C:** [kann.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-854)
 
-Источник: [kann.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-850) · [kann.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-232) · [LMX adapter: ml.lm2:1245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1245) · [kann.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-233) · [LMX adapter: ml.lm2:1245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1245)
+Источник: [kann.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-850) · [kann.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-232) · [LMX adapter: ml.lm2:1244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1244) · [kann.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-233) · [LMX adapter: ml.lm2:1244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1244)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -4101,7 +4101,7 @@ kann_t * kann_unroll_array ( kann_t * a , int * len )
 
 **Нативный результат:** `kann_t *`.
 
-**Форма вызова [`kann_unroll_array`](../ml.lm2#L1382):**
+**Форма вызова [`kann_unroll_array`](../ml.lm2#L1381):**
 
 ```lm2
 ml.kann\kann_unroll_array(input_a input_len)
@@ -4109,6 +4109,6 @@ ml.kann\kann_unroll_array(input_a input_len)
 
 **Реализация C:** [kann.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-104)
 
-Источник: [kann.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-94) · [LMX adapter: ml.lm2:1375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1375)
+Источник: [kann.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-94) · [LMX adapter: ml.lm2:1374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1374)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)

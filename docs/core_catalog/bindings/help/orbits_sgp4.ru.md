@@ -86,7 +86,7 @@ void dpper ( double e3 , double ee2 , double peo , double pgho , double pho , do
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dpper`](../orbit.lm2#L95):**
+**Форма вызова [`dpper`](../orbit.lm2#L94):**
 
 ```lm2
 orbit.sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
@@ -126,7 +126,7 @@ Hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Реализация C:** [SGP4.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-130)
 
-Источник: [SGP4.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-63) · [SGP4.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-251) · [LMX adapter: orbit.lm2:52](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-52)
+Источник: [SGP4.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-63) · [SGP4.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-251) · [LMX adapter: orbit.lm2:51](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-51)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -155,7 +155,7 @@ void dscom ( double epoch , double ep , double argpp , double tc , double inclp 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dscom`](../orbit.lm2#L115):**
+**Форма вызова [`dscom`](../orbit.lm2#L114):**
 
 ```lm2
 orbit.sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
@@ -231,7 +231,7 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Реализация C:** [SGP4.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-331)
 
-Источник: [SGP4.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-263) · [SGP4.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-260) · [LMX adapter: orbit.lm2:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-100) · [SGP4.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-276) · [SGP4.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-275) · [SGP4.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-278) · [SGP4.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-279) · [SGP4.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-280)
+Источник: [SGP4.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-263) · [SGP4.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-260) · [LMX adapter: orbit.lm2:99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-99) · [SGP4.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-276) · [SGP4.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-275) · [SGP4.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-278) · [SGP4.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-279) · [SGP4.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-280)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -255,7 +255,7 @@ void dsinit ( double tc , double xpidot , ElsetRec * rec )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dsinit`](../orbit.lm2#L129):**
+**Форма вызова [`dsinit`](../orbit.lm2#L128):**
 
 ```lm2
 orbit.sgp4\dsinit(input_tc input_xpidot input_rec)
@@ -291,7 +291,7 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Реализация C:** [SGP4.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-594)
 
-Источник: [SGP4.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-513) · [SGP4.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-263) · [LMX adapter: orbit.lm2:120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-120)
+Источник: [SGP4.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-513) · [SGP4.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-263) · [LMX adapter: orbit.lm2:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-119)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -314,7 +314,7 @@ void dspace ( double tc , ElsetRec * rec )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dspace`](../orbit.lm2#L154):**
+**Форма вызова [`dspace`](../orbit.lm2#L153):**
 
 ```lm2
 orbit.sgp4\dspace(input_tc input_rec)
@@ -352,7 +352,7 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Реализация C:** [SGP4.c:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-874)
 
-Источник: [SGP4.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-801) · [SGP4.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-265) · [LMX adapter: orbit.lm2:146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-146)
+Источник: [SGP4.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-801) · [SGP4.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-265) · [LMX adapter: orbit.lm2:145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-145)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -375,7 +375,7 @@ void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`getRV`](../orbit.lm2#L229):**
+**Форма вызова [`getRV`](../orbit.lm2#L228):**
 
 ```lm2
 orbit.sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
@@ -383,7 +383,7 @@ orbit.sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
 
 **Реализация C:** [TLE.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-173)
 
-Источник: [TLE.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-34) · [LMX adapter: orbit.lm2:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-220)
+Источник: [TLE.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-34) · [LMX adapter: orbit.lm2:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-219)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -401,10 +401,10 @@ SatelliteEpochState:
     return: int
     run:
         [70]char: line1 line2
-        Standard\strcpy(@line1[0] "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753")
-        Standard\strcpy(@line2[0] "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667")
+        standard.strcpy(@line1[0] "1 00005U 58002B   00179.78495062  .00000023  00000-0  28098-4 0  4753")
+        standard.strcpy(@line2[0] "2 00005  34.2682 348.7242 1859667 331.7664  19.3264 10.82419157413667")
         tle :orbit.sgp4\TLE
-        Standard\memset(@tle 0 sizeof(tle))
+        standard.memset(@tle 0 sizeof(tle))
         [3]double:
             position
             velocity
@@ -412,13 +412,13 @@ SatelliteEpochState:
             expected_velocity := [1.893841015, 6.405893759, 4.534807250]
         orbit.parseLines(@tle @line1[0] @line2[0])
         orbit.getRV(@tle 0 @position[0] @velocity[0])
-        Standard\assert(tle\sgp4Error = 0)
+        standard.assert(tle\sgp4Error = 0)
         i :int 0
         while: i < 3
-            Standard\assert(math.fabs(position[i] - expected_position[i]) < 1e-5)
-            Standard\assert(math.fabs(velocity[i] - expected_velocity[i]) < 1e-8)
+            standard.assert(math.fabs(position[i] - expected_position[i]) < 1e-5)
+            standard.assert(math.fabs(velocity[i] - expected_velocity[i]) < 1e-8)
             i := i + 1
-        Standard\puts("SGP4 epoch state matches position (km) and velocity (km/s) reference")
+        standard.puts("SGP4 epoch state matches position (km) and velocity (km/s) reference")
         return: 0
 ```
 
@@ -445,7 +445,7 @@ void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`getRVForDate`](../orbit.lm2#L243):**
+**Форма вызова [`getRVForDate`](../orbit.lm2#L242):**
 
 ```lm2
 orbit.sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
@@ -453,7 +453,7 @@ orbit.sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
 
 **Реализация C:** [TLE.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-166)
 
-Источник: [TLE.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-32) · [LMX adapter: orbit.lm2:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-234)
+Источник: [TLE.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-32) · [LMX adapter: orbit.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-233)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -476,7 +476,7 @@ void getgravconst ( int whichconst , ElsetRec * rec )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`getgravconst`](../orbit.lm2#L186):**
+**Форма вызова [`getgravconst`](../orbit.lm2#L185):**
 
 ```lm2
 orbit.sgp4\getgravconst(input_whichconst input_rec)
@@ -510,7 +510,7 @@ tumin - минуты в одной единице времени mu - грави
 
 **Реализация C:** [SGP4.c:1859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1859)
 
-Источник: [SGP4.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1829) · [SGP4.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-273) · [LMX adapter: orbit.lm2:178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-178) · [SGP4.c:1839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1839)
+Источник: [SGP4.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1829) · [SGP4.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-273) · [LMX adapter: orbit.lm2:177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-177) · [SGP4.c:1839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1839)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -542,7 +542,7 @@ orbit.sgp4\gstime(2451545.0)
 
 Ожидаемый результат — `4.894961212823059`.
 
-**Форма вызова [`gstime`](../orbit.lm2#L34):**
+**Форма вызова [`gstime`](../orbit.lm2#L33):**
 
 ```lm2
 orbit.sgp4\gstime(input_jdut1)
@@ -576,7 +576,7 @@ temp - временная переменная для двойников rad tut
 
 **Реализация C:** [SGP4.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1928)
 
-Источник: [SGP4.c:1902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1902) · [SGP4.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-275) · [LMX adapter: orbit.lm2:28](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-28) · [SGP4.c:1911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1911)
+Источник: [SGP4.c:1902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1902) · [SGP4.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-275) · [LMX adapter: orbit.lm2:27](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-27) · [SGP4.c:1911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1911)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -599,7 +599,7 @@ void initl ( double epoch , ElsetRec * rec )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`initl`](../orbit.lm2#L142):**
+**Форма вызова [`initl`](../orbit.lm2#L141):**
 
 ```lm2
 orbit.sgp4\initl(input_epoch input_rec)
@@ -638,7 +638,7 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Реализация C:** [SGP4.c:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1066)
 
-Источник: [SGP4.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1013) · [SGP4.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-267) · [LMX adapter: orbit.lm2:134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-134) · [SGP4.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1027)
+Источник: [SGP4.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1013) · [SGP4.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-267) · [LMX adapter: orbit.lm2:133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-133) · [SGP4.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1027)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -667,7 +667,7 @@ void jday ( int year , int mon , int day , int hr , int minute , double sec , do
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`jday`](../orbit.lm2#L173):**
+**Форма вызова [`jday`](../orbit.lm2#L172):**
 
 ```lm2
 orbit.sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
@@ -709,7 +709,7 @@ jd — дни юлианской даты от 4713 до н. э. jdfrac — до
 
 **Реализация C:** [SGP4.c:1977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1977)
 
-Источник: [SGP4.c:1944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1944) · [SGP4.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-277) · [LMX adapter: orbit.lm2:159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-159) · [SGP4.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1958) · [SGP4.c:1959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1959) · [SGP4.c:1964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1964) · [SGP4.c:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1965) · [SGP4.c:1957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1957) · [SGP4.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1961) · [SGP4.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1956)
+Источник: [SGP4.c:1944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1944) · [SGP4.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-277) · [LMX adapter: orbit.lm2:158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-158) · [SGP4.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1958) · [SGP4.c:1959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1959) · [SGP4.c:1964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1964) · [SGP4.c:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1965) · [SGP4.c:1957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1957) · [SGP4.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1961) · [SGP4.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1956)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -732,7 +732,7 @@ long parseEpoch ( ElsetRec * rec , char * str )
 
 **Нативный результат:** `long`.
 
-**Форма вызова [`parseEpoch`](../orbit.lm2#L215):**
+**Форма вызова [`parseEpoch`](../orbit.lm2#L214):**
 
 ```lm2
 orbit.sgp4\parseEpoch(input_rec input_str)
@@ -752,7 +752,7 @@ matches :int (observed = expected)
 
 **Реализация C:** [TLE.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-90)
 
-Источник: [TLE.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-30) · [LMX adapter: orbit.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-207)
+Источник: [TLE.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-30) · [LMX adapter: orbit.lm2:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-206)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -774,7 +774,7 @@ void parseLines ( TLE * tle , char * line1 , char * line2 )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`parseLines`](../orbit.lm2#L256):**
+**Форма вызова [`parseLines`](../orbit.lm2#L255):**
 
 ```lm2
 orbit.sgp4\parseLines(input_tle input_line1 input_line2)
@@ -782,7 +782,7 @@ orbit.sgp4\parseLines(input_tle input_line1 input_line2)
 
 **Реализация C:** [TLE.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-16)
 
-Источник: [TLE.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-28) · [LMX adapter: orbit.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-248)
+Источник: [TLE.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-28) · [LMX adapter: orbit.lm2:247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-247)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -809,7 +809,7 @@ bool sgp4 ( ElsetRec * satrec , double tsince , double * r , double * v )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`sgp4`](../orbit.lm2#L202):**
+**Форма вызова [`sgp4`](../orbit.lm2#L201):**
 
 ```lm2
 orbit.sgp4\sgp4(input_satrec input_tsince input_r input_v)
@@ -852,7 +852,7 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Реализация C:** [SGP4.c:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1543)
 
-Источник: [SGP4.c:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1456) · [SGP4.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-271) · [LMX adapter: orbit.lm2:191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-191) · [SGP4.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1473) · [SGP4.c:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1469) · [SGP4.c:1470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1470) · [SGP4.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1474)
+Источник: [SGP4.c:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1456) · [SGP4.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-271) · [LMX adapter: orbit.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-190) · [SGP4.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1473) · [SGP4.c:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1469) · [SGP4.c:1470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1470) · [SGP4.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1474)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
@@ -877,7 +877,7 @@ bool sgp4init ( char opsmode , ElsetRec * satrec )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`sgp4init`](../orbit.lm2#L47):**
+**Форма вызова [`sgp4init`](../orbit.lm2#L46):**
 
 ```lm2
 orbit.sgp4\sgp4init(input_opsmode input_satrec)
@@ -980,6 +980,6 @@ hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Х�
 
 **Реализация C:** [SGP4.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1211)
 
-Источник: [SGP4.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1129) · [SGP4.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-269) · [LMX adapter: orbit.lm2:39](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-39) · [SGP4.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1138) · [SGP4.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1151)
+Источник: [SGP4.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1129) · [SGP4.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-269) · [LMX adapter: orbit.lm2:38](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-38) · [SGP4.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1138) · [SGP4.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1151)
 
 [По теме: Как time scales, coordinates и orbit models описывают небо](../../../../html/read.html?doc=html/reading/astronomy.ru.md&lang=ru)

@@ -2,11 +2,10 @@
 include: "../geo.lm2"
 include: "../../examples/more_science_spatial_match.h"
 
-RtreeNative:
-    CollectMatchedIdsCall:
-        return: geo\rtree\rtree_search_iter_callback
-        run:
-            return: c.more_science_spatial_match
-    ---
-    CollectMatchedIdsCallSignature :: CollectMatchedIdsCall
-    collectMatchedIds :@CollectMatchedIdsCallSignature @(CollectMatchedIdsCall\run)
+CollectMatchedIdsCall:
+    return: geo.rtree\rtree_search_iter_callback
+    run:
+        return: c.more_science_spatial_match
+---
+CollectMatchedIdsCallSignature :: CollectMatchedIdsCall
+collectMatchedIds :@CollectMatchedIdsCallSignature @(CollectMatchedIdsCall\run)

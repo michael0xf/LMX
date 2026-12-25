@@ -819,10 +819,10 @@
 
 ```lmx
 encoded :@ image.qoi\qoi_encode(@pixels[0] @format @size)
-Standard\assert(encoded != 0 && size > 0)
+standard.assert(encoded != 0 && size > 0)
 decoded :@ image.qoi\qoi_decode(encoded size @restored 4)
-Standard\assert(decoded != 0 && restored\width = 3 && restored\height = 1 && restored\channels = 4)
-Standard\assert(Standard\memcmp(decoded @pixels[0] 12) = 0)
+standard.assert(decoded != 0 && restored\width = 3 && restored\height = 1 && restored\channels = 4)
+standard.assert(standard.memcmp(decoded @pixels[0] 12) = 0)
 ```
 
 Round trip сравнивает все двенадцать bytes, включая RGB полностью прозрачного pixel: отсутствие видимого вклада не удаляет сохранённые компоненты.
@@ -854,9 +854,9 @@ Round trip сравнивает все двенадцать bytes, включа�
 
 ```lmx
 error := image.lodepng_decode32(@rgba @width @height png size)
-Standard\free(png)
+standard.free(png)
 if: error != 0
-    Standard\free(rgba)
+    standard.free(rgba)
     return: 1
 ```
 

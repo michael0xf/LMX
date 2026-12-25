@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/science_extra_erfa.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [astro](../bindings/astro.lm2#L4).
+Адаптеры: [astro](../bindings/astro.lm2#L3).
 
 Версия: `2.0.1`.
 Записей: **259**; кандидатов вызова: **254**; scalar prototypes: **48**.
